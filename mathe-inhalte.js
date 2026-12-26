@@ -1,14 +1,30 @@
 /* Inhalte für Mathematik. Diese Datei kannst du direkt auf GitHub bearbeiten.
 
    THEMEN: kürzel: { titel, info, zeichen, merke:[...], beispiel:[Aufgabe, Schritt, Schritt ...], aufgaben:[[Frage, Antwort, Lösungsweg], ...], videos:[[Titel, Link], ...] }
+   bild               = Bilddatei der Kachel, zum Beispiel "bilder/mathe/nat.svg" (auch .jpg oder .png). Ohne bild erscheint das Zeichen.
    zeichen            = das große Zeichen oben in der Kachel.
    Antwort als Text   = Eingabefeld. Mehrere richtige Antworten mit ~ trennen, zum Beispiel "1/2~0,5".
    Antwort als Liste  = Auswahl. Vor der richtigen Antwort steht ein *.
    Themen ohne "merke" werden als "kommt bald" angezeigt. */
-const BALKEN = "<svg viewBox=\"0 0 60 50\" fill=\"#fff\"><path d=\"M4 28h11v20H4zM19 14h11v34H19zM34 22h11v26H34zM49 4h11v44H49z\"/></svg>";
+const BALKEN = "<svg viewBox=\"0 0 60 50\" ><path d=\"M4 28h11v20H4zM19 14h11v34H19zM34 22h11v26H34zM49 4h11v44H49z\"/></svg>";
 const THEMEN = {
+gw5: {
+  titel: "Grundwissen", bild: "bilder/mathe/gw5.svg", info: "Das kannst du schon aus der Grundschule", zeichen: "7 · 8",
+  merke: [
+    "Summand + Summand = Summe. Minuend − Subtrahend = Differenz.",
+    "Faktor · Faktor = Produkt. Dividend : Divisor = Quotient.",
+    "Beim schriftlichen Rechnen stehen Einer unter Einern und Zehner unter Zehnern. Du beginnst rechts.",
+  ],
+  beispiel: ["638 + 275", "Einer: 8 + 5 = 13, schreibe 3, merke 1", "Zehner: 3 + 7 + 1 = 11, schreibe 1, merke 1", "Hunderter: 6 + 2 + 1 = 9. Ergebnis: 913"],
+  aufgaben: [
+    ["Berechne schriftlich 457 + 268", "725", "Einer: 7 + 8 = 15. Zehner: 5 + 6 + 1 = 12. Hunderter: 4 + 2 + 1 = 7. Ergebnis: 725."],
+    ["Berechne schriftlich 702 − 348", "354", "Probe: 354 + 348 = 702."],
+    ["Berechne 7 · 8", "56", "7 · 8 = 56."],
+  ],
+  videos: [],
+},
 nat: {
-  titel: "Natürliche Zahlen", info: "Stellenwerte, Grundrechenarten, Rechengesetze", zeichen: "1 2 3",
+  titel: "Natürliche Zahlen", bild: "bilder/mathe/nat.svg", info: "Stellenwerte, Grundrechenarten, Rechengesetze", zeichen: "1 2 3",
   merke: [
     "Reihenfolge: zuerst Klammern, dann Punkt vor Strich, sonst von links nach rechts.",
     "Bei Summen und Produkten darfst du vertauschen und Klammern anders setzen.",
@@ -23,7 +39,7 @@ nat: {
   videos: [],
 },
 ganz: {
-  titel: "Ganze Zahlen", info: "Negative Zahlen, Betrag, Rechnen mit Vorzeichen", zeichen: "−5 + 3",
+  titel: "Ganze Zahlen", bild: "bilder/mathe/ganz.svg", info: "Negative Zahlen, Betrag, Rechnen mit Vorzeichen", zeichen: "−5 + 3",
   merke: [
     "Der Betrag ist der Abstand einer Zahl zur Null: |−5| = 5.",
     "Eine negative Zahl subtrahieren heißt addieren: 3 − (−4) = 3 + 4.",
@@ -38,7 +54,7 @@ ganz: {
   videos: [],
 },
 geo5: {
-  titel: "Geometrische Grundvorstellungen und Grundbegriffe", info: "Geraden, Winkel, Koordinatensystem, Körper", zeichen: "90°",
+  titel: "Geometrische Grundvorstellungen und Grundbegriffe", bild: "bilder/mathe/geo5.svg", info: "Geraden, Winkel, Koordinatensystem, Körper", zeichen: "90°",
   merke: [
     "Strecke: zwei Endpunkte. Halbgerade: ein Anfangspunkt. Gerade: kein Anfang, kein Ende.",
     "Winkel: spitz unter 90°, recht genau 90°, stumpf zwischen 90° und 180°.",
@@ -53,7 +69,7 @@ geo5: {
   videos: [],
 },
 groe: {
-  titel: "Größen", info: "Einheiten umrechnen, Maßstab, Dreisatz", zeichen: "1 : 100",
+  titel: "Größen", bild: "bilder/mathe/groe.svg", info: "Einheiten umrechnen, Maßstab, Dreisatz", zeichen: "1 : 100",
   merke: [
     "Eine Größe besteht aus Maßzahl und Einheit, zum Beispiel 5 kg.",
     "Länge: 1 km = 1000 m, 1 m = 10 dm = 100 cm = 1000 mm.",
@@ -68,7 +84,7 @@ groe: {
   videos: [],
 },
 umf: {
-  titel: "Umfang und Flächeninhalt ebener Figuren", info: "Rechteck, Quadrat und zusammengesetzte Figuren", zeichen: "A = l · b",
+  titel: "Umfang und Flächeninhalt ebener Figuren", bild: "bilder/mathe/umf.svg", info: "Rechteck, Quadrat und zusammengesetzte Figuren", zeichen: "A = l · b",
   merke: [
     "Rechteck: A = l · b und u = 2 · (l + b)",
     "Quadrat: A = a² und u = 4 · a",
@@ -83,7 +99,7 @@ umf: {
   videos: [],
 },
 dat5: {
-  titel: "Auswertung von Daten", info: "Tabellen und Diagramme lesen und prüfen", zeichen: BALKEN,
+  titel: "Auswertung von Daten", bild: "bilder/mathe/dat5.svg", info: "Tabellen und Diagramme lesen und prüfen", zeichen: BALKEN,
   merke: [
     "Lies zuerst Überschrift, Achsen und Einheiten.",
     "Balken- und Säulendiagramme vergleichen Mengen.",
@@ -631,7 +647,7 @@ dat10: {
 
 /* KLASSEN: Lernbereiche in der Reihenfolge des LehrplanPLUS. ["kürzel", "Name"] = in dieser Klasse anderer Name. -i = Zweig I, -ii = Zweig II / III */
 const KLASSEN = {
-  "5": ["nat", "ganz", "geo5", "groe", "umf", "dat5"],
+  "5": ["gw5", "nat", "ganz", "geo5", "groe", "umf", "dat5"],
   "6": ["rat", "achs", "fla6", "raum6", "ter6", "pro6"],
   "7-i": ["pot7", "ver7", "dre7", "rau7", "ort7", "ter7", "pro7", "dat7"],
   "7-ii": ["pot7", "ver7", "ort7", "ter7", "pro7", "dat7"],
