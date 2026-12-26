@@ -35,8 +35,8 @@ Mit Strg + F findest du in `index.html` schnell die richtige Stelle:
 | Größe von Überschrift und Logo | `--k` |
 | Kacheln | `id="kacheln"` |
 | Text hinter den Kacheln | `const B=` und `id="leer"` |
-| Formeln in der Mathematik-Kachel | `class="zeichen m"` |
-| Zeichen und Logos in der Informatik-Kachel | `class="zeichen i"` |
+| Formeln und Programme auf dem Pflaster | `class="pflaster"` |
+| Formeln und Programme unter den Kacheln | `class="kreide` |
 | Farben der Kacheln | `.blau` und `.gruen` |
 | Logo | `class="logo"` |
 | Zeichnung der Schule | `class="schule"` |
