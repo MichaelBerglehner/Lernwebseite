@@ -129,7 +129,7 @@ gw6: {
   videos: [],
 },
 rat: {
-  titel: "Rationale Zahlen", bild: "bilder/mathe/rat.svg", info: "Brüche, Dezimalzahlen, Prozent", zeichen: "½ + ¼",
+  titel: "Rationale Zahlen (Brüche)", bild: "bilder/mathe/rat.svg", info: "Brüche, Dezimalzahlen, Prozent", zeichen: "½ + ¼",
   merke: [
     "Erweitern und Kürzen ändern den Wert eines Bruchs nicht.",
     "Plus und minus: erst gleichnamig machen, dann die Zähler verrechnen.",
