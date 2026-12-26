@@ -37,6 +37,7 @@ main{position:relative;padding-top:8px!important;flex:1 0 auto;background:#ded7c
 .kreide svg{height:1.5em!important;margin-left:.2em;vertical-align:middle;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
 @media(max-width:1000px){.kreide{font-size:15px}}
 @media(max-width:640px){.kreide{grid-template-columns:repeat(3,minmax(0,1fr));font-size:clamp(12px,3.7vw,16px);padding:0 6px}.kreide.unten{row-gap:0}}
+.kreide img{display:block;height:2em;width:auto}.nur-handy{display:none}@media(max-width:640px) and (orientation:portrait){.nur-handy{display:block}.nicht-handy{display:none}}
 .handy{display:none}@media(max-width:640px){.pflaster{display:none}.pflaster.handy{display:inline}}
 .pflaster{font-weight:700}.pflaster text{opacity:.88}.pflaster .m{fill:#11181b;font-family:"Comic Relief","Comic Sans MS",cursive}.pflaster .i{color:#11181b;font-family:"DejaVu Mono",ui-monospace,Consolas,monospace}.pflaster text.i{fill:#11181b}
 .kacheln{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(12px,2vw,22px);width:100%;max-width:1080px;margin:auto}
@@ -61,7 +62,7 @@ main{display:flex;flex-direction:column;justify-content:space-evenly;flex:1 0 au
 .leer{margin:auto;padding:clamp(12px,3vh,40px)}.leer a{margin-top:4px}
 .kreide.unten{flex:none;padding-block:0;max-width:max(1320px,72vw)}.kreide span{line-height:clamp(34px,6vh,54px)}
 footer{flex:none;padding:0 16px;font-size:15px}footer a{min-height:clamp(30px,5vh,44px)}
-@media(max-width:640px) and (orientation:portrait){.kacheln{max-height:420px}.kacheln a{min-height:clamp(66px,14vh,150px)}.kacheln h2{font-size:min(15.5cqw,24px)}.kreide span:nth-child(n+4){display:none}}
+@media(max-width:640px) and (orientation:portrait){.kacheln{max-height:420px}.kacheln a{min-height:clamp(66px,14vh,150px)}.kacheln h2{font-size:min(15.5cqw,24px)}.kreide span:nth-child(n+5){display:none}}
 @media(max-height:560px),(max-height:700px) and (orientation:landscape){.kreide.unten{display:none}}
 /* Handy hochkant: Überschrift neben dem Logo, zweite Zeile über die ganze Breite */
 @media(max-width:640px) and (orientation:portrait){header{--k:min(5.5vw,4.4vh);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 8px;padding-inline:14px}header>div{display:contents}h1{align-self:end;padding-bottom:.35em}.logo{grid-area:1/2}.logo svg{width:3.2em}.logo figcaption{font-size:max(9px,.44em)}.unter{grid-column:1/-1;font-size:min(3.85vw,3.2vh);margin-top:.3em;letter-spacing:-.015em}.unter .lang{display:none}}
@@ -762,7 +763,7 @@ footer{flex:none;padding:0 16px;font-size:15px}footer a{min-height:clamp(30px,5v
 <text class="i" transform="translate(722 394) rotate(4)" font-size="22">01101</text>
 <image href="bilder/python-logo.png" x="1150" y="352" width="52" height="52"/>
 <text class="m" transform="translate(1312 400) rotate(4)" font-size="36">∞</text>
-<text class="i" transform="translate(110 458) rotate(-4)" font-size="26">HTML</text>
+<image href="bilder/scratch-logo.png" x="48" y="425" width="122" height="45.5"/>
 <text class="m" transform="translate(262 460) rotate(3)" font-size="26">25 %</text>
 <text class="m" transform="translate(520 460) rotate(-2)" font-size="28">a² + b² = c²</text>
 <text class="i" transform="translate(765 458) rotate(2)" font-size="24">print("Hallo")</text>
@@ -878,7 +879,8 @@ footer{flex:none;padding:0 16px;font-size:15px}footer a{min-height:clamp(30px,5v
     </nav>
     <section class="leer" id="leer" hidden><h2 id="name"></h2><p>Dieser Bereich wird noch gefüllt.</p><a href="#start">← Zurück zur Titelseite</a></section>
     <div class="kreide unten" aria-hidden="true">
-      <span class="i">Scratch <svg viewBox="0 0 74 58" style="height:38px"><path d="M4 5q0-3 3-3H52q3 0 3 3V13q0 3-3 3H7q-3 0-3-3ZM4 23q0-3 3-3H66q3 0 3 3V29q0 3-3 3H17V42H66q3 0 3 3V53q0 3-3 3H7q-3 0-3-3Z"/><path d="M12 9H32M12 26H42M23 37H58"/></svg></span>
+      <span class="i nur-handy"><img src="bilder/scratch-logo.png" alt="" width="520" height="194"></span>
+      <span class="i nicht-handy">HTML</span>
       <span class="m">V = ⅓ · G · h</span>
       <span class="i">SQL</span>
       <span class="m">sin α</span>

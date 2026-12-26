@@ -11,7 +11,7 @@ Kostenlose Lernwebseite für Mathematik und Informatik an der Realschule in Baye
 | `index.html` | Titelseite mit Logo, Comiczeichnung der Schule und Kacheln |
 | `impressum.html` | Impressum |
 | `datenschutz.html` | Datenschutzerklärung |
-| `bilder/` | Bilder, zurzeit das Python-Logo (Marke der Python Software Foundation) |
+| `bilder/` | Bilder, zurzeit die Logos von Python (Marke der Python Software Foundation) und Scratch (Marke der Scratch Foundation) |
 | `schriften/` | Schriftarten der Seite mit Lizenzen |
 | `.nojekyll` | Leere Datei. Sie sorgt dafür, dass GitHub die Seiten unverändert anzeigt. Bitte nicht löschen. |
 
