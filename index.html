@@ -64,13 +64,13 @@ footer{flex:none;padding:0 16px;font-size:15px}footer a{min-height:clamp(30px,5v
 @media(max-width:640px) and (orientation:portrait){.kacheln{max-height:420px}.kacheln a{min-height:clamp(66px,14vh,150px)}.kacheln h2{font-size:min(15.5cqw,24px)}.kreide span:nth-child(n+4){display:none}}
 @media(max-height:560px),(max-height:700px) and (orientation:landscape){.kreide.unten{display:none}}
 /* Handy hochkant: Überschrift neben dem Logo, zweite Zeile über die ganze Breite */
-@media(max-width:640px) and (orientation:portrait){header{--k:min(5.5vw,4.4vh);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 8px;padding-inline:14px}header>div{display:contents}h1{align-self:end;padding-bottom:.35em}.logo{grid-area:1/2}.logo svg{width:3.2em}.logo figcaption{font-size:max(9px,.44em)}.unter{grid-column:1/-1;font-size:min(3.2vw,3vh);margin-top:.3em;letter-spacing:-.015em}}
+@media(max-width:640px) and (orientation:portrait){header{--k:min(5.5vw,4.4vh);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 8px;padding-inline:14px}header>div{display:contents}h1{align-self:end;padding-bottom:.35em}.logo{grid-area:1/2}.logo svg{width:3.2em}.logo figcaption{font-size:max(9px,.44em)}.unter{grid-column:1/-1;font-size:min(3.85vw,3.2vh);margin-top:.3em;letter-spacing:-.015em}.unter .lang{display:none}}
 </style>
 </head>
 <body>
 <div class="seite">
   <header>
-    <div><h1>Kostenlose Lernwebseite</h1><p class="unter"><b class="fm">Mathematik</b> und <b class="fi">Informatik</b> <span>für die Realschule in Bayern</span></p></div>
+    <div><h1>Kostenlose Lernwebseite</h1><p class="unter"><b class="fm">Mathematik</b> und <b class="fi">Informatik</b> <span>für die Realschule<span class="lang"> in Bayern</span></span></p></div>
     <figure class="logo">
       <svg viewBox="0 0 240 240" role="img" aria-label="Logo: Ein Strichmännchen mit Brille und Dreitagebart lehnt mit dem Ellbogen an einem Berg">
         <clipPath id="rund"><circle cx="120" cy="120" r="114"/></clipPath>
