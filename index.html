@@ -28,16 +28,6 @@ header{position:relative;z-index:1;padding-inline:16px;display:flex;justify-cont
 .schule{display:block;flex:none;width:max(100%,520px);align-self:center;margin:auto 0 -2px;position:relative}
 main{position:relative;padding-top:8px!important;flex:1 0 auto;background:#ded7c8;padding:6px 0 0;overflow:hidden}
 .kacheln,main>.leer{width:calc(100% - 32px)!important}
-/* Kreidezeichen: m = Mathematik, i = Informatik, im Raster gleichmäßig verteilt */
-.kreide{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));align-items:center;justify-items:center;width:100%;max-width:1320px;margin:auto;padding:0 10px;font-size:clamp(19px,1.8vw,25px);font-weight:700;user-select:none}
-.kreide span{white-space:nowrap;line-height:54px;opacity:.85;transform:rotate(-3deg)}
-.kreide span:nth-child(3n+2){transform:translateY(5px) rotate(3deg)}.kreide span:nth-child(4n+3){transform:translateY(-3px) rotate(4deg)}
-.kreide.unten{padding-block:16px 22px;row-gap:8px}
-.kreide .m{color:#11181b;font-family:"Comic Relief","Comic Sans MS",cursive;font-size:1.1em}.kreide .i{color:#11181b;font-family:"DejaVu Mono",ui-monospace,Consolas,monospace}
-.kreide svg{height:1.5em!important;margin-left:.2em;vertical-align:middle;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
-@media(max-width:1000px){.kreide{font-size:15px}}
-@media(max-width:640px){.kreide{grid-template-columns:repeat(3,minmax(0,1fr));font-size:clamp(12px,3.7vw,16px);padding:0 6px}.kreide.unten{row-gap:0}}
-.kreide img{display:block;height:2em;width:auto}.nur-handy{display:none}@media(max-width:640px) and (orientation:portrait){.nur-handy{display:block}.nicht-handy{display:none}}
 .handy{display:none}@media(max-width:640px){.pflaster{display:none}.pflaster.handy{display:inline}}
 .pflaster{font-weight:700}.pflaster text{opacity:.88}.pflaster .m{fill:#11181b;font-family:"Comic Relief","Comic Sans MS",cursive}.pflaster .i{color:#11181b;font-family:"DejaVu Mono",ui-monospace,Consolas,monospace}.pflaster text.i{fill:#11181b}
 .kacheln{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(12px,2vw,22px);width:100%;max-width:1080px;margin:auto}
@@ -55,17 +45,17 @@ footer{background:#11181b;padding:8px 16px;text-align:center;font-size:17px}foot
 header{flex:none;align-items:center}
 header>div{padding-top:0}h1{white-space:nowrap}.unter{font-size:.5em}.unter span{display:inline}.logo{width:max-content}.logo svg{width:2.55em;margin:auto}.logo figcaption{font-size:.36em;margin-top:.3em}
 .schule{flex:0 1 calc(max(100vw,520px)*.332);min-height:0;height:0;margin:0 0 -1px;overflow:visible}
-main{display:flex;flex-direction:column;justify-content:space-evenly;flex:1 0 auto;padding:clamp(4px,1vh,10px) 0!important;overflow:visible}
-.kacheln{flex:1 0 auto;margin:0 auto;max-height:max(230px,20vh);max-width:max(1080px,62vw)}
-.kacheln a{min-height:clamp(66px,17vh,240px);gap:4px;padding:clamp(8px,1.8vh,24px) clamp(12px,1.8vw,24px);border-radius:clamp(12px,2.4vh,20px)}
-.kacheln h2{font-size:min(15.5cqw,4.6vh,54px)}.kacheln svg{width:auto;height:clamp(20px,6.4vh,84px);align-self:flex-start}
+main{padding-bottom:clamp(8px,2vh,24px)!important;display:flex;flex-direction:column;justify-content:space-evenly;flex:1 0 auto;padding-top:clamp(4px,1vh,10px)!important;overflow:visible}
+.kacheln{flex:1 0 auto;margin:0 auto;max-height:max(300px,30vh);max-width:max(1240px,72vw)}
+.kacheln a{min-height:clamp(74px,23vh,340px);gap:4px;padding:clamp(8px,1.8vh,24px) clamp(12px,1.8vw,24px);border-radius:clamp(12px,2.4vh,20px)}
+.kacheln h2{font-size:min(15.5cqw,5.4vh,64px)}.kacheln svg{width:auto;height:clamp(20px,8vh,100px);align-self:flex-start}
 .leer{margin:auto;padding:clamp(12px,3vh,40px)}.leer a{margin-top:4px}
-.kreide.unten{flex:none;padding-block:0;max-width:max(1320px,72vw)}.kreide span{line-height:clamp(34px,6vh,54px)}
 footer{flex:none;padding:0 16px;font-size:15px}footer a{min-height:clamp(30px,5vh,44px)}
-@media(max-width:640px) and (orientation:portrait){.kacheln{max-height:420px}.kacheln a{min-height:clamp(66px,14vh,150px)}.kacheln h2{font-size:min(15.5cqw,24px)}.kreide span:nth-child(n+5){display:none}}
-@media(max-height:560px),(max-height:700px) and (orientation:landscape){.kreide.unten{display:none}}
+@media(max-width:640px) and (orientation:portrait){.kacheln{max-height:560px}.kacheln a{min-height:clamp(66px,15vh,170px)}.kacheln h2{font-size:min(15.5cqw,24px)}}
 /* Handy hochkant: Überschrift neben dem Logo, zweite Zeile über die ganze Breite */
 @media(max-width:640px) and (orientation:portrait){header{--k:min(5.5vw,4.4vh);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 8px;padding-inline:14px}header>div{display:contents}h1{align-self:end;padding-bottom:.35em}.logo{grid-area:1/2}.logo svg{width:3.2em}.logo figcaption{font-size:max(9px,.44em)}.unter{grid-column:1/-1;font-size:min(3.85vw,3.2vh);margin-top:.3em;letter-spacing:-.015em}.unter .lang{display:none}}
+/* Tablet hochkant: zwei mal zwei große Kacheln */
+@media(min-width:641px) and (max-width:1100px) and (orientation:portrait){.kacheln{grid-template-columns:repeat(2,minmax(0,1fr));max-height:640px}.kacheln a{min-height:17vh}.kacheln h2{font-size:min(13cqw,5vh)}}
 </style>
 </head>
 <body>
@@ -782,12 +772,12 @@ footer{flex:none;padding:0 16px;font-size:15px}footer a{min-height:clamp(30px,5v
 </g>
 <!-- Handy: weniger und größere Zeichen -->
 <g class="pflaster handy" stroke="none" text-anchor="middle">
-<text class="i" transform="translate(500 398) rotate(5)" font-size="32">{ }</text>
+<text class="m" transform="translate(500 402) rotate(-4)" font-size="46">π</text>
 <text class="m" transform="translate(610 400) rotate(-5)" font-size="40">√2</text>
-<text class="m" transform="translate(722 400) rotate(4)" font-size="44">π</text>
-<text class="m" transform="translate(550 464) rotate(-2)" font-size="34">a² + b² = c²</text>
-<text class="i" transform="translate(838 460) rotate(2)" font-size="32">print("Hallo")</text>
-<image href="bilder/python-logo.png" x="1018" y="410" width="62" height="62"/>
+<text class="m" transform="translate(722 402) rotate(4)" font-size="42">Σ</text>
+<text class="i" transform="translate(772 462) rotate(2)" font-size="34">print("Hallo")</text>
+<image href="bilder/scratch-logo.png" x="440" y="416" width="150" height="55.9"/>
+<image href="bilder/python-logo.png" x="968" y="410" width="64" height="64"/>
 </g>
 <ellipse cx="925" cy="394" rx="104" ry="13" fill="#8dbb55" stroke-width="2.5"/>
 <path d="M900 392 908 374H942L950 392Z" fill="#8d979d" stroke-width="3"/>
@@ -887,15 +877,6 @@ footer{flex:none;padding:0 16px;font-size:15px}footer a{min-height:clamp(30px,5v
       <a href="#kachel-4"><svg viewBox="0 0 76 60" aria-hidden="true"><path d="M38 12V48M20 30H56" stroke="currentColor" stroke-width="7" stroke-linecap="round"/></svg><h2>Noch frei</h2></a>
     </nav>
     <section class="leer" id="leer" hidden><h2 id="name"></h2><p>Dieser Bereich wird noch gefüllt.</p><a href="#start">← Zurück zur Titelseite</a></section>
-    <div class="kreide unten" aria-hidden="true">
-      <span class="i nur-handy"><img src="bilder/scratch-logo.png" alt="" width="520" height="194"></span>
-      <span class="i nicht-handy">HTML</span>
-      <span class="m">V = ⅓ · G · h</span>
-      <span class="i">SQL</span>
-      <span class="m">sin α</span>
-      <span class="i">=SUMME(A1:A5)</span>
-      <span class="m">A = r² · π</span>
-    </div>
   </main>
   <footer><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a></footer>
 </div>
