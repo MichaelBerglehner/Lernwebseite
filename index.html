@@ -52,7 +52,7 @@ footer{background:#11181b;padding:8px 16px;text-align:center;font-size:17px}foot
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 .seite{height:100vh;height:100dvh;min-height:300px;padding-top:clamp(6px,1.6vh,16px);overflow:visible;overflow-x:clip}
 header{flex:none;align-items:center}
-header>div{padding-top:0}h1{white-space:nowrap}.unter{font-size:.5em}.unter span{display:inline}.logo{width:3.3em}
+header>div{padding-top:0}h1{white-space:nowrap}.unter{font-size:.5em}.unter span{display:inline}.logo{width:max-content}.logo svg{width:2.55em;margin:auto}.logo figcaption{font-size:.36em;margin-top:.3em}
 .schule{flex:0 1 calc(max(100vw,520px)*.332);min-height:0;height:0;margin:0 0 -1px;overflow:visible}
 main{display:flex;flex-direction:column;justify-content:space-evenly;flex:1 0 auto;padding:clamp(4px,1vh,10px) 0!important;overflow:visible}
 .kacheln{flex:1 0 auto;margin:0 auto;max-height:max(230px,20vh);max-width:max(1080px,62vw)}
@@ -64,7 +64,7 @@ footer{flex:none;padding:0 16px;font-size:15px}footer a{min-height:clamp(30px,5v
 @media(max-width:640px) and (orientation:portrait){.kacheln{max-height:420px}.kacheln a{min-height:clamp(66px,14vh,150px)}.kacheln h2{font-size:min(15.5cqw,24px)}.kreide span:nth-child(n+4){display:none}}
 @media(max-height:560px),(max-height:700px) and (orientation:landscape){.kreide.unten{display:none}}
 /* Handy hochkant: Überschrift neben dem Logo, zweite Zeile über die ganze Breite */
-@media(max-width:640px) and (orientation:portrait){header{--k:min(5.5vw,4.4vh);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 8px;padding-inline:14px}header>div{display:contents}h1{align-self:end;padding-bottom:.35em}.logo{grid-area:1/2;width:4.1em}.unter{grid-column:1/-1;font-size:min(3.2vw,3vh);margin-top:.3em;letter-spacing:-.015em}}
+@media(max-width:640px) and (orientation:portrait){header{--k:min(5.5vw,4.4vh);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 8px;padding-inline:14px}header>div{display:contents}h1{align-self:end;padding-bottom:.35em}.logo{grid-area:1/2}.logo svg{width:3.2em}.logo figcaption{font-size:max(9px,.44em)}.unter{grid-column:1/-1;font-size:min(3.2vw,3vh);margin-top:.3em;letter-spacing:-.015em}}
 </style>
 </head>
 <body>
