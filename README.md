@@ -9,6 +9,8 @@ Kostenlose Lernwebseite für Mathematik und Informatik an der Realschule in Baye
 | Datei | Inhalt |
 | --- | --- |
 | `index.html` | Titelseite mit Logo, Comiczeichnung der Schule und Kacheln |
+| `mathe.html` | Mathematik: Klassenauswahl, Themen und Aufgaben |
+| `mathe-inhalte.js` | Texte, Aufgaben und Video-Links für Mathematik. Oben in der Datei steht, wie sie aufgebaut ist. |
 | `impressum.html` | Impressum |
 | `datenschutz.html` | Datenschutzerklärung |
 | `bilder/` | Bilder, zurzeit die Logos von Python (Marke der Python Software Foundation) und Scratch (Marke der Scratch Foundation) |

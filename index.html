@@ -881,7 +881,7 @@ footer{flex:none;padding:0 16px;font-size:15px}footer a{min-height:clamp(30px,5v
   </svg>
   <main>
     <nav class="kacheln" id="kacheln" aria-label="Bereiche">
-      <a class="blau" href="#mathematik"><svg viewBox="0 0 76 60" aria-hidden="true"><path d="M6 54V6L70 54ZM18 43H38L18 28Z" fill="#fff" fill-rule="evenodd"/></svg><h2>Mathematik</h2></a>
+      <a class="blau" href="mathe.html"><svg viewBox="0 0 76 60" aria-hidden="true"><path d="M6 54V6L70 54ZM18 43H38L18 28Z" fill="#fff" fill-rule="evenodd"/></svg><h2>Mathematik</h2></a>
       <a class="gruen" href="#informatik"><svg viewBox="0 0 76 60" aria-hidden="true"><rect x="8" y="4" width="60" height="40" rx="5" fill="#fff"/><path d="M28 16 20 24l8 8M48 16l8 8-8 8M41 13 35 35" fill="none" stroke="#2c7a16" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M32 44h12v8h10v5H22v-5h10Z" fill="#fff"/></svg><h2>Informatik</h2></a>
       <a href="#kachel-3"><svg viewBox="0 0 76 60" aria-hidden="true"><path d="M38 12V48M20 30H56" stroke="currentColor" stroke-width="7" stroke-linecap="round"/></svg><h2>Noch frei</h2></a>
       <a href="#kachel-4"><svg viewBox="0 0 76 60" aria-hidden="true"><path d="M38 12V48M20 30H56" stroke="currentColor" stroke-width="7" stroke-linecap="round"/></svg><h2>Noch frei</h2></a>
@@ -901,7 +901,7 @@ footer{flex:none;padding:0 16px;font-size:15px}footer a{min-height:clamp(30px,5v
 </div>
 <script>
 {
-const B={mathematik:['Mathematik','blau'],informatik:['Informatik','gruen'],'kachel-3':['Noch frei',''],'kachel-4':['Noch frei','']},$=i=>document.getElementById(i);
+const B={informatik:['Informatik','gruen'],'kachel-3':['Noch frei',''],'kachel-4':['Noch frei','']},$=i=>document.getElementById(i);
 const zeige=()=>{const b=B[location.hash.slice(1)];$('kacheln').hidden=!!b;$('leer').hidden=!b;if(b){$('name').textContent=b[0];$('leer').className='leer '+b[1]}};
 addEventListener('hashchange',zeige);zeige();
 }
