@@ -219,6 +219,21 @@ pro6: {
   ],
   videos: [],
 },
+gw7: {
+  titel: "Grundwissen", bild: "bilder/mathe/gw7.svg", info: "Das kannst du schon aus Klasse 5 und 6", zeichen: "½",
+  merke: [
+    "Brüche addieren: erst gleichnamig machen, dann die Zähler addieren. Der Nenner bleibt.",
+    "Brüche multiplizieren: Zähler mal Zähler, Nenner mal Nenner. Dividieren: mit dem Kehrbruch multiplizieren.",
+    "Prozent heißt Hundertstel: 25 % = 25/100 = 0,25",
+  ],
+  beispiel: ["2/3 + 1/4", "Hauptnenner: 12", "2/3 = 8/12 und 1/4 = 3/12", "8/12 + 3/12 = 11/12"],
+  aufgaben: [
+    ["Berechne 1/2 + 1/4", "3/4~0,75", "1/2 = 2/4. Dann 2/4 + 1/4 = 3/4."],
+    ["Wie viel sind 25 % von 80 €? Antwort in €", "20", "25 % sind ein Viertel. 80 € : 4 = 20 €."],
+    ["Ein Dreieck hat g = 6 cm und h = 5 cm. Flächeninhalt in cm²?", "15", "A = ½ · 6 cm · 5 cm = 15 cm²."],
+  ],
+  videos: [],
+},
 pot7: {
   titel: "Potenzen", bild: "bilder/mathe/pot7.svg", info: "Negative Exponenten, Potenzgesetze, Zehnerpotenzen", zeichen: "2³",
   merke: [
@@ -664,8 +679,8 @@ dat10: {
 const KLASSEN = {
   "5": ["gw5", "nat", "ganz", "geo5", "groe", "umf", "dat5"],
   "6": ["gw6", "rat", "achs", "fla6", "raum6", "ter6", "pro6"],
-  "7-i": ["pot7", "ver7", "dre7", "rau7", "ort7", "ter7", "pro7", "dat7"],
-  "7-ii": ["pot7", "ver7", "ort7", "ter7", "pro7", "dat7"],
+  "7-i": ["gw7", "pot7", "ver7", "dre7", "rau7", "ort7", "ter7", "pro7", "dat7"],
+  "7-ii": ["gw7", "pot7", "ver7", "ort7", "ter7", "pro7", "dat7"],
   "8-i": ["vie8", "dre8", "rau8", "ter8", "bru8", ["fun8", "Funktionen"], "dat8"],
   "8-ii": ["dv8", "rau7", ["ter8", "Terme und Gleichungen"], "bru8", ["fun8", "Funktionen"], "dat8"],
   "9-i": ["ree9", "str9", "rec9", "kre9", "rau9", "lgs9", "qua9", "dat9"],
