@@ -5,6 +5,7 @@
    zeichen            = das große Zeichen oben in der Kachel.
    Antwort als Text   = Eingabefeld. Mehrere richtige Antworten mit ~ trennen, zum Beispiel "1/2~0,5".
    Antwort als Liste  = Auswahl. Vor der richtigen Antwort steht ein *.
+   links statt aufgaben = Linkliste: [[Überschrift, [[Name, Link], ...]], ...], zum Beispiel bei den Abschlussprüfungen (apa = Zweig I, apb = Zweig II/III).
    Themen ohne "merke" werden als "kommt bald" angezeigt. */
 const BALKEN = "<svg viewBox=\"0 0 60 50\" ><path d=\"M4 28h11v20H4zM19 14h11v34H19zM34 22h11v26H34zM49 4h11v44H49z\"/></svg>";
 const THEMEN = {
@@ -627,6 +628,21 @@ dat9: {
   ],
   videos: [],
 },
+gw10: {
+  titel: "Grundwissen", bild: "bilder/mathe/gw9.svg", info: "Das kannst du schon aus Klasse 5 bis 9", zeichen: "a² + b²",
+  merke: [
+    "Satz des Pythagoras im rechtwinkligen Dreieck: a² + b² = c² (c ist die Hypotenuse)",
+    "Kreis: Umfang u = 2 · r · π, Flächeninhalt A = r² · π",
+    "Lineares Gleichungssystem: Die Lösung ist der Schnittpunkt der beiden Geraden.",
+  ],
+  beispiel: ["y = 2x − 1 und y = −x + 5", "Gleichsetzen: 2x − 1 = −x + 5", "3x = 6, also x = 2", "y = 2 · 2 − 1 = 3. Lösung: (2|3)"],
+  aufgaben: [
+    ["Rechtwinkliges Dreieck mit den Katheten 6 cm und 8 cm. Wie lang ist die Hypotenuse in cm?", "10", "c² = 36 + 64 = 100, also c = 10."],
+    ["Kreis mit r = 3 cm. Flächeninhalt in cm², auf eine Dezimale gerundet?", "28,3", "A = 9 · π ≈ 28,3."],
+    ["Löse x + y = 7 und x − y = 1. x = ?", "4", "Beide Gleichungen addieren: 2x = 8, also x = 4 (und y = 3)."],
+  ],
+  videos: [],
+},
 tri10: {
   titel: "Trigonometrie", bild: "bilder/mathe/tri10.svg", info: "Einheitskreis, Sinussatz, Kosinussatz", zeichen: "sin α",
   merke: [
@@ -689,7 +705,7 @@ exp10: {
   videos: [],
 },
 dat10: {
-  titel: "Daten und Zufall", bild: "bilder/mathe/dat10.svg", info: "Mehrstufige Experimente, Pfadregeln", zeichen: "¼ + ¾",
+  titel: "Daten und Zufall", bild: "bilder/mathe/dat8.svg", info: "Mehrstufige Experimente, Pfadregeln", zeichen: "¼ + ¾",
   merke: [
     "1. Pfadregel: Entlang eines Pfades werden Wahrscheinlichkeiten multipliziert.",
     "2. Pfadregel: Die Wahrscheinlichkeiten passender Pfade werden addiert.",
@@ -703,6 +719,36 @@ dat10: {
   ],
   videos: [],
 },
+apa: {
+  titel: "Abschlussprüfungen", bild: "bilder/mathe/ap10.svg", info: "Mathematik I", zeichen: "AP",
+  merke: [
+    "Teil A löst du ohne Taschenrechner. Die zugelassene Formelsammlung darfst du benutzen.",
+    "In der Prüfung 2025 waren für Teil A 35 Minuten vorgesehen und für die ganze Prüfung 170 Minuten.",
+    "In Teil B darfst du nach der Abgabe von Teil A alle zugelassenen Hilfsmittel benutzen.",
+    "Übe mit Uhr und vergleiche erst danach mit der Lösung.",
+  ],
+  links: [
+    ["Prüfung 2026", [["Aufgaben", "https://www.isb.bayern.de/fileadmin/user_upload/Realschule/Leistungserhebungen/Abschlusspruefung/Mathematik/2026/2026_mi_ht.pdf"], ["Lösungen", "https://www.isb.bayern.de/fileadmin/user_upload/Realschule/Leistungserhebungen/Abschlusspruefung/Mathematik/2026/2026_mi_ht_l.pdf"]]],
+    ["Prüfung 2025", [["Aufgaben", "https://www.isb.bayern.de/fileadmin/user_upload/Realschule/Leistungserhebungen/Abschlusspruefung/Mathematik/2025/2025_mi_ht.pdf"], ["Lösungen", "https://www.isb.bayern.de/fileadmin/user_upload/Realschule/Leistungserhebungen/Abschlusspruefung/Mathematik/2025/2025_mi_ht_l.pdf"]]],
+    ["Prüfung 2024", [["Aufgaben", "https://www.isb.bayern.de/fileadmin/user_upload/Realschule/Leistungserhebungen/Abschlusspruefung/Mathematik/2024/2024_mi_ht.pdf"], ["Lösungen", "https://www.isb.bayern.de/fileadmin/user_upload/Realschule/Leistungserhebungen/Abschlusspruefung/Mathematik/2024/2024_mi_ht_l.pdf"]]],
+    ["Mehr zum Üben", [["Alle Jahrgänge", "https://www.isb.bayern.de/schularten/realschule/leistungserhebungen/abschlusspruefungen/mathematik/"], ["Beispielaufgaben", "https://www.isb.bayern.de/schularten/realschule/leistungserhebungen/abschlusspruefungen/mathematik/informationen/beispielaufgaben/"], ["Formelsammlung", "https://www.isb.bayern.de/schularten/realschule/faecher/mathematik/formelsammlung-realschule/"]]],
+  ],
+},
+apb: {
+  titel: "Abschlussprüfungen", bild: "bilder/mathe/ap10.svg", info: "Mathematik II (Zweig II/III)", zeichen: "AP",
+  merke: [
+    "Teil A löst du ohne Taschenrechner. Die zugelassene Formelsammlung darfst du benutzen.",
+    "In der Prüfung 2025 waren für Teil A 35 Minuten vorgesehen und für die ganze Prüfung 170 Minuten.",
+    "In Teil B darfst du nach der Abgabe von Teil A alle zugelassenen Hilfsmittel benutzen.",
+    "Übe mit Uhr und vergleiche erst danach mit der Lösung.",
+  ],
+  links: [
+    ["Prüfung 2026", [["Aufgaben", "https://www.isb.bayern.de/fileadmin/user_upload/Realschule/Leistungserhebungen/Abschlusspruefung/Mathematik/2026/2026_mii_ht.pdf"], ["Lösungen", "https://www.isb.bayern.de/fileadmin/user_upload/Realschule/Leistungserhebungen/Abschlusspruefung/Mathematik/2026/2026_mii_ht_l.pdf"]]],
+    ["Prüfung 2025", [["Aufgaben", "https://www.isb.bayern.de/fileadmin/user_upload/Realschule/Leistungserhebungen/Abschlusspruefung/Mathematik/2025/2025_mii_ht.pdf"], ["Lösungen", "https://www.isb.bayern.de/fileadmin/user_upload/Realschule/Leistungserhebungen/Abschlusspruefung/Mathematik/2025/2025_mii_ht_l.pdf"]]],
+    ["Prüfung 2024", [["Aufgaben", "https://www.isb.bayern.de/fileadmin/user_upload/Realschule/Leistungserhebungen/Abschlusspruefung/Mathematik/2024/2024_mii_ht.pdf"], ["Lösungen", "https://www.isb.bayern.de/fileadmin/user_upload/Realschule/Leistungserhebungen/Abschlusspruefung/Mathematik/2024/2024_mii_ht_l.pdf"]]],
+    ["Mehr zum Üben", [["Alle Jahrgänge", "https://www.isb.bayern.de/schularten/realschule/leistungserhebungen/abschlusspruefungen/mathematik/"], ["Beispielaufgaben", "https://www.isb.bayern.de/schularten/realschule/leistungserhebungen/abschlusspruefungen/mathematik/informationen/beispielaufgaben/"], ["Formelsammlung", "https://www.isb.bayern.de/schularten/realschule/faecher/mathematik/formelsammlung-realschule/"]]],
+  ],
+},
 };
 
 /* KLASSEN: Lernbereiche in der Reihenfolge des LehrplanPLUS. ["kürzel", "Name"] = in dieser Klasse anderer Name. -i = Zweig I, -ii = Zweig II / III */
@@ -715,6 +761,6 @@ const KLASSEN = {
   "8-ii": ["gw8", "dv8", "rau7", ["ter8", "Terme und Gleichungen"], "bru8", ["fun8", "Funktionen"], "dat8"],
   "9-i": ["gw9", "ree9", "str9", "rec9", "kre9", "rau9", "lgs9", "qua9", "dat9"],
   "9-ii": ["gw9", "fun8", "dat9", "lgs9", "ree9", "kre9", "rec9", "str9"],
-  "10-i": ["tri10", "abb10", "pot10", "exp10", "dat10"],
-  "10-ii": ["tri10", "rau9", ["exp10", "Exponentialfunktionen, Logarithmen"], "qua9", "dat10"],
+  "10-i": ["gw10", "tri10", "abb10", "pot10", "exp10", "dat10", "apa"],
+  "10-ii": ["gw10", "tri10", "qua9", "rau9", "dat10", ["exp10", "Exponentialfunktionen, Logarithmen"], "apb"],
 };
