@@ -11,6 +11,7 @@ Kostenlose Lernwebseite für Mathematik und Informatik an der Realschule in Baye
 | `index.html` | Titelseite mit Logo, Comiczeichnung der Schule und Kacheln |
 | `impressum.html` | Impressum |
 | `datenschutz.html` | Datenschutzerklärung |
+| `schriften/` | Schriftarten der Seite mit Lizenzen |
 | `.nojekyll` | Leere Datei. Sie sorgt dafür, dass GitHub die Seiten unverändert anzeigt. Bitte nicht löschen. |
 
 Es gibt kein Programm, das vorher laufen muss: Was in den Dateien steht, ist genau das, was online erscheint.
@@ -28,6 +29,7 @@ Mit Strg + F findest du in `index.html` schnell die richtige Stelle:
 | --- | --- |
 | Überschrift | `<h1>` |
 | Zeile unter der Überschrift | `class="unter"` |
+| Größe von Überschrift und Logo | `--k` |
 | Kacheln | `id="kacheln"` |
 | Text hinter den Kacheln | `const B=` und `id="leer"` |
 | Formeln und Programme auf dem Vorplatz | `class="kreide` |
