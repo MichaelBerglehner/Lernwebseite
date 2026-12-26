@@ -113,6 +113,21 @@ dat5: {
   ],
   videos: [],
 },
+gw6: {
+  titel: "Grundwissen", bild: "bilder/mathe/gw6.svg", info: "Das kannst du schon aus Klasse 5", zeichen: "−1 0 1",
+  merke: [
+    "Natürliche Zahlen: 1, 2, 3, … Mit der 0 und den negativen Zahlen −1, −2, −3, … erhältst du die ganzen Zahlen.",
+    "Klammer zuerst, dann Punkt vor Strich, sonst von links nach rechts.",
+    "Rechteck: Umfang u = 2 · (l + b), Flächeninhalt A = l · b",
+  ],
+  beispiel: ["20 − 2 · (3 + 4)", "Klammer: 3 + 4 = 7", "Punkt vor Strich: 2 · 7 = 14", "20 − 14 = 6"],
+  aufgaben: [
+    ["Berechne −8 + 5", "-3", "Von −8 aus gehst du 5 Schritte nach rechts und landest bei −3."],
+    ["Berechne 6 + 4 · (9 − 2)", "34", "Klammer: 9 − 2 = 7. Dann 4 · 7 = 28 und 6 + 28 = 34."],
+    ["Ein Rechteck ist 7 cm lang und 4 cm breit. Flächeninhalt in cm²?", "28", "A = 7 cm · 4 cm = 28 cm²."],
+  ],
+  videos: [],
+},
 rat: {
   titel: "Rationale Zahlen", bild: "bilder/mathe/rat.svg", info: "Brüche, Dezimalzahlen, Prozent", zeichen: "½ + ¼",
   merke: [
@@ -648,7 +663,7 @@ dat10: {
 /* KLASSEN: Lernbereiche in der Reihenfolge des LehrplanPLUS. ["kürzel", "Name"] = in dieser Klasse anderer Name. -i = Zweig I, -ii = Zweig II / III */
 const KLASSEN = {
   "5": ["gw5", "nat", "ganz", "geo5", "groe", "umf", "dat5"],
-  "6": ["rat", "achs", "fla6", "raum6", "ter6", "pro6"],
+  "6": ["gw6", "rat", "achs", "fla6", "raum6", "ter6", "pro6"],
   "7-i": ["pot7", "ver7", "dre7", "rau7", "ort7", "ter7", "pro7", "dat7"],
   "7-ii": ["pot7", "ver7", "ort7", "ter7", "pro7", "dat7"],
   "8-i": ["vie8", "dre8", "rau8", "ter8", "bru8", ["fun8", "Funktionen"], "dat8"],
