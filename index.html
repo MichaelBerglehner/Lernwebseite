@@ -22,7 +22,7 @@ h1{font-size:1em;letter-spacing:-.025em;line-height:1.06}
 .seite{position:relative;isolation:isolate;min-height:100vh;display:flex;flex-direction:column;padding:16px 0 0;overflow:hidden}
 header{position:relative;z-index:1;padding-inline:16px;display:flex;justify-content:space-between;align-items:flex-start;gap:.3em}header>div{padding:.3em 0 0 .1em}
 .logo{width:3.55em;flex:none;margin:0;text-align:center}.logo svg{display:block;width:100%}
-.logo figcaption{margin-top:.35em;font:700 .42em/1.1 Poppins,"Trebuchet MS",sans-serif;letter-spacing:-.02em;white-space:nowrap}
+
 .schule{display:block;flex:none;width:max(100%,520px);align-self:center;margin:auto 0 -2px;position:relative}
 main{position:relative;padding-top:8px!important;flex:1 0 auto;background:#ded7c8;padding:6px 0 0;overflow:hidden}
 .kacheln,main>.leer{width:calc(100% - 32px)!important}
@@ -39,7 +39,7 @@ footer{background:#11181b;padding:8px 16px;text-align:center;font-size:17px}foot
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 .seite{height:100vh;height:100dvh;min-height:300px;padding-top:clamp(6px,1.6vh,16px);overflow:visible;overflow-x:clip}
 header{flex:none;align-items:center}
-header>div{padding-top:0}h1{white-space:nowrap}.unter{font-size:.5em}.unter span{display:inline}.logo{width:max-content}.logo svg{width:2.55em;margin:auto}.logo figcaption{font-size:.36em;margin-top:.3em}
+header>div{padding-top:0}h1{white-space:nowrap}.unter{font-size:.5em}.unter span{display:inline}.logo{width:max-content}.logo svg{width:3em;margin:auto}
 .schule{flex:0 1 calc(max(100vw,520px)*.3098);min-height:0;height:0;margin:0 0 -1px;overflow:visible}
 main{padding-bottom:clamp(8px,2vh,24px)!important;display:flex;flex-direction:column;justify-content:space-evenly;flex:1 0 auto;padding-top:clamp(4px,1vh,10px)!important;overflow:visible}
 .kacheln{flex:1 0 auto;margin:0 auto;max-height:max(300px,30vh);max-width:max(1240px,72vw)}
@@ -49,7 +49,7 @@ main{padding-bottom:clamp(8px,2vh,24px)!important;display:flex;flex-direction:co
 footer{flex:none;padding:0 16px;font-size:15px}footer a{min-height:clamp(30px,5vh,44px)}
 @media(max-width:640px) and (orientation:portrait){.kacheln{max-height:560px}.kacheln a{min-height:clamp(66px,15vh,170px)}.kacheln h2{font-size:min(15.5cqw,24px)}}
 /* Handy hochkant: Überschrift neben dem Logo, zweite Zeile über die ganze Breite */
-@media(max-width:640px) and (orientation:portrait){header{--k:min(5.5vw,4.4vh);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 8px;padding-inline:14px}header>div{display:contents}h1{align-self:end;padding-bottom:.35em}.logo{grid-area:1/2}.logo svg{width:3.2em}.logo figcaption{font-size:max(9px,.44em)}.unter{grid-column:1/-1;font-size:min(3.85vw,3.2vh);margin-top:.3em;letter-spacing:-.015em}.unter .lang{display:none}}
+@media(max-width:640px) and (orientation:portrait){header{--k:min(5.5vw,4.4vh);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 8px;padding-inline:14px}header>div{display:contents}h1{align-self:end;padding-bottom:.35em}.logo{grid-area:1/2}.logo svg{width:4em}.unter{grid-column:1/-1;font-size:min(3.85vw,3.2vh);margin-top:.3em;letter-spacing:-.015em}.unter .lang{display:none}}
 /* Tablet hochkant: zwei mal zwei große Kacheln */
 @media(min-width:641px) and (max-width:1100px) and (orientation:portrait){.kacheln{grid-template-columns:repeat(2,minmax(0,1fr));max-height:640px}.kacheln a{min-height:17vh}.kacheln h2{font-size:min(13cqw,5vh)}}
 </style>
@@ -59,15 +59,15 @@ footer{flex:none;padding:0 16px;font-size:15px}footer a{min-height:clamp(30px,5v
   <header>
     <div><h1>Kostenlose Lernwebseite</h1><p class="unter"><b class="fm">Mathematik</b> und <b class="fi">Informatik</b> <span>für die Realschule<span class="lang"> in Bayern</span></span></p></div>
     <figure class="logo">
-      <svg viewBox="0 0 240 240" role="img" aria-label="Logo: Ein lächelndes Strichmännchen mit grauen Haaren, Brille und Dreitagebart lehnt mit dem Ellbogen an einem Berg">
+      <svg viewBox="0 0 240 240" role="img" aria-label="Logo Herr Berglehner: Ein lächelndes Strichmännchen mit grauen Haaren, Brille und Dreitagebart lehnt mit dem Ellbogen an einem Berg">
         <clipPath id="rund"><circle cx="120" cy="120" r="114"/></clipPath>
         <circle cx="120" cy="120" r="114" fill="#fff"/>
-        <g clip-path="url(#rund)" stroke-linecap="round" stroke-linejoin="round">
+        <g clip-path="url(#rund)" stroke-linecap="round" stroke-linejoin="round"><g transform="translate(12 1.8) scale(.9)">
           <path d="M-8 178Q14 142 30 118Q38 128 44 126Q54 140 62 152" fill="#fff" stroke="#000" stroke-width="3.5"/>
           <path d="M-14 204Q26 142 54 88Q66 62 78 42Q84 40 88 48Q100 78 122 122Q142 162 164 204Z" fill="#000"/>
           <path d="M79 49Q68 68 57 91Q63 90 67 84Q71 92 75 99Q80 92 83 86Q88 92 92 95Q95 90 100 88Q91 69 84 50Q82 47 79 49Z" fill="#fff"/>
           <path d="M103 116Q113 138 124 158M91 122Q99 142 108 158M112 170Q117 180 121 187" fill="none" stroke="#fff" stroke-width="3"/>
-          <path d="M-5 200Q60 190 122 197T245 194V245H-5Z" fill="#000"/>
+          <path d="M-5 200Q60 190 122 197T245 194V290H-5Z" fill="#000"/>
           <g fill="none" stroke="#000" stroke-width="4.6">
             <path d="M164 116Q163 121 164 125Q169 146 181 163"/>
             <path d="M181 163Q186 180 193 196L201 195M181 163Q177 181 174 196L182 196"/>
@@ -93,10 +93,12 @@ footer{flex:none;padding:0 16px;font-size:15px}footer a{min-height:clamp(30px,5v
             <!-- Hand -->
             <path d="M129 96Q134 92 137 98Q139 106 134 109Q128 111 127 104Q126 99 129 96Z" fill="#fff" stroke-width="3.2"/>
           </g>
-        </g>
+        </g></g>
+        <!-- Name in Weiß auf dem Boden -->
+        <path id="namensbogen" d="M16.5 120a103.5 103.5 0 0 0 207 0" fill="none"/>
+        <text font-family="Poppins,'Trebuchet MS',sans-serif" font-weight="700" font-size="19.2" fill="#fff" text-anchor="middle"><textPath href="#namensbogen" startOffset="50%">Herr Berglehner</textPath></text>
         <circle cx="120" cy="120" r="114" fill="none" stroke="#000" stroke-width="7"/>
       </svg>
-      <figcaption>Herr Berglehner</figcaption>
     </figure>
   </header>
   <svg class="schule" viewBox="0 0 1440 446" preserveAspectRatio="xMidYMax meet" role="img" aria-label="Comiczeichnung der Georg-Büchner-Realschule mit Turnhalle, Vorplatz, Skulptur und rotem Ahorn">
