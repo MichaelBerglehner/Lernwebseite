@@ -2,4 +2,39 @@
 
 Kostenlose Lernwebseite für Mathematik und Informatik an der Realschule in Bayern.
 
-Die Seite besteht aus einer einzigen Datei: `index.html`. Änderungen am Zweig `main` erscheinen nach kurzer Zeit auf GitHub Pages.
+**Online:** https://michaelberglehner.github.io/Lernwebseite/
+
+## Dateien
+
+| Datei | Inhalt |
+| --- | --- |
+| `index.html` | Titelseite mit Logo, Comiczeichnung der Schule und Kacheln |
+| `impressum.html` | Impressum |
+| `datenschutz.html` | Datenschutzerklärung |
+| `.nojekyll` | Leere Datei. Sie sorgt dafür, dass GitHub die Seiten unverändert anzeigt. Bitte nicht löschen. |
+
+Es gibt kein Programm, das vorher laufen muss: Was in den Dateien steht, ist genau das, was online erscheint.
+
+## Selbst etwas ändern
+
+1. Hier auf GitHub die Datei anklicken, zum Beispiel `index.html`.
+2. Oben rechts auf den Stift klicken („Edit this file“).
+3. Text ändern und auf **Commit changes** klicken.
+4. Ein bis zwei Minuten warten und die Webseite neu laden.
+
+Mit Strg + F findest du in `index.html` schnell die richtige Stelle:
+
+| Das möchte ich ändern | Danach suchen |
+| --- | --- |
+| Überschrift | `<h1>` |
+| Zeile unter der Überschrift | `class="unter"` |
+| Kacheln | `id="kacheln"` |
+| Text hinter den Kacheln | `const B=` und `id="leer"` |
+| Formeln und Programme auf dem Vorplatz | `class="kreide` |
+| Farben der Kacheln | `.blau` und `.gruen` |
+| Logo | `class="logo"` |
+| Zeichnung der Schule | `class="schule"` |
+
+## Etwas rückgängig machen
+
+GitHub speichert jede Version. In der Datei oben rechts auf **History** klicken, dort die ältere Fassung öffnen und ihren Inhalt wieder übernehmen.
