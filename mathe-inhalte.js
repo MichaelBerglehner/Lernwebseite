@@ -114,7 +114,7 @@ dat5: {
   videos: [],
 },
 rat: {
-  titel: "Rationale Zahlen", info: "Brüche, Dezimalzahlen, Prozent", zeichen: "½ + ¼",
+  titel: "Rationale Zahlen", bild: "bilder/mathe/rat.svg", info: "Brüche, Dezimalzahlen, Prozent", zeichen: "½ + ¼",
   merke: [
     "Erweitern und Kürzen ändern den Wert eines Bruchs nicht.",
     "Plus und minus: erst gleichnamig machen, dann die Zähler verrechnen.",
@@ -129,7 +129,7 @@ rat: {
   videos: [],
 },
 achs: {
-  titel: "Achsenspiegelung und Symmetrie", info: "Spiegeln, Mittelsenkrechte, Symmetrieachsen", zeichen: "P → P′",
+  titel: "Achsenspiegelung und Symmetrie", bild: "bilder/mathe/achs.svg", info: "Spiegeln, Mittelsenkrechte, Symmetrieachsen", zeichen: "P → P′",
   merke: [
     "Punkt und Bildpunkt sind gleich weit von der Achse entfernt.",
     "Die Verbindungsstrecke steht senkrecht auf der Spiegelachse.",
@@ -144,7 +144,7 @@ achs: {
   videos: [],
 },
 fla6: {
-  titel: "Flächeninhalt ebener Figuren", info: "Dreieck, Parallelogramm, Trapez, Oberfläche", zeichen: "A = ½ · g · h",
+  titel: "Flächeninhalt ebener Figuren", bild: "bilder/mathe/fla6.svg", info: "Dreieck, Parallelogramm, Trapez, Oberfläche", zeichen: "A = ½ · g · h",
   merke: [
     "Parallelogramm: A = g · h",
     "Dreieck: A = ½ · g · h",
@@ -160,7 +160,7 @@ fla6: {
   videos: [],
 },
 raum6: {
-  titel: "Raumgeometrie", info: "Volumen von Quader und Würfel, Raumeinheiten", zeichen: "V = l · b · h",
+  titel: "Raumgeometrie", bild: "bilder/mathe/raum6.svg", info: "Volumen von Quader und Würfel, Raumeinheiten", zeichen: "V = l · b · h",
   merke: [
     "Quader: V = l · b · h",
     "Würfel: V = a³",
@@ -175,7 +175,7 @@ raum6: {
   videos: [],
 },
 ter6: {
-  titel: "Terme und Gleichungen", info: "Variablen, Termwerte, einfache Gleichungen", zeichen: "x + 15",
+  titel: "Terme und Gleichungen", bild: "bilder/mathe/ter6.svg", info: "Variablen, Termwerte, einfache Gleichungen", zeichen: "x + 15",
   merke: [
     "Eine Variable ist ein Platzhalter für eine Zahl.",
     "Den Termwert berechnest du, indem du die Zahl einsetzt.",
@@ -190,7 +190,7 @@ ter6: {
   videos: [],
 },
 pro6: {
-  titel: "Direkte Proportionalität", info: "Zuordnungen, Dreisatz, Prozent", zeichen: "25 %",
+  titel: "Direkte Proportionalität", bild: "bilder/mathe/pro6.svg", info: "Zuordnungen, Dreisatz, Prozent", zeichen: "25 %",
   merke: [
     "Direkt proportional: doppelt so viel führt zu doppelt so viel.",
     "Dreisatz: erst auf 1 Einheit, dann auf die gesuchte Menge.",
@@ -205,7 +205,7 @@ pro6: {
   videos: [],
 },
 pot7: {
-  titel: "Potenzen", info: "Negative Exponenten, Potenzgesetze, Zehnerpotenzen", zeichen: "2³",
+  titel: "Potenzen", bild: "bilder/mathe/pot7.svg", info: "Negative Exponenten, Potenzgesetze, Zehnerpotenzen", zeichen: "2³",
   merke: [
     "a⁻ⁿ = 1/aⁿ, zum Beispiel 3⁻² = 1/9. Außerdem a⁰ = 1 (a ≠ 0).",
     "Gleiche Basis: beim Malnehmen Exponenten addieren, beim Teilen subtrahieren.",
@@ -220,7 +220,7 @@ pot7: {
   videos: [],
 },
 ver7: {
-  titel: "Parallelverschiebung", info: "Vektoren, Winkel an Parallelen, Winkelsummen", zeichen: "(3|5)",
+  titel: "Parallelverschiebung", bild: "bilder/mathe/ver7.svg", info: "Vektoren, Winkel an Parallelen, Winkelsummen", zeichen: "(3|5)",
   merke: [
     "Vektor von A nach B: Koordinaten von B minus Koordinaten von A („Spitze minus Fuß“).",
     "Dreieck aus zwei Vektoren: A = ½ · (x₁ · y₂ − x₂ · y₁), Betrag nehmen.",
@@ -235,7 +235,7 @@ ver7: {
   videos: [],
 },
 dre7: {
-  titel: "Dreiecke", info: "Konstruktion und Kongruenzsätze", zeichen: "α β γ",
+  titel: "Dreiecke", bild: "bilder/mathe/dre7.svg", info: "Konstruktion und Kongruenzsätze", zeichen: "α β γ",
   merke: [
     "Zwei Seiten müssen zusammen länger sein als die dritte.",
     "Der größten Seite liegt der größte Winkel gegenüber.",
@@ -250,7 +250,7 @@ dre7: {
   videos: [],
 },
 rau7: {
-  titel: "Raumgeometrie", info: "Lagebeziehungen, Prisma und Pyramide zeichnen", zeichen: "3D",
+  titel: "Raumgeometrie", bild: "bilder/mathe/rau7.svg", info: "Lagebeziehungen, Prisma und Pyramide zeichnen", zeichen: "3D",
   merke: [
     "Im Schrägbild werden Strecken nach hinten mit dem Faktor q verkürzt und im Winkel ω gezeichnet.",
     "Oft gilt q = 0,5 und ω = 45°.",
@@ -265,7 +265,7 @@ rau7: {
   videos: [],
 },
 ort7: {
-  titel: "Geometrische Ortslinien und Ortsbereiche", info: "Kreis, Mittelsenkrechte, Thaleskreis", zeichen: "r = 3 cm",
+  titel: "Geometrische Ortslinien und Ortsbereiche", bild: "bilder/mathe/ort7.svg", info: "Kreis, Mittelsenkrechte, Thaleskreis", zeichen: "r = 3 cm",
   merke: [
     "Kreis: alle Punkte mit gleichem Abstand zum Mittelpunkt.",
     "Umkreismittelpunkt: Schnitt der Mittelsenkrechten. Inkreismittelpunkt: Schnitt der Winkelhalbierenden.",
@@ -280,7 +280,7 @@ ort7: {
   videos: [],
 },
 ter7: {
-  titel: "Terme, Gleichungen und Ungleichungen", info: "Vereinfachen und äquivalent umformen", zeichen: "3x = 21",
+  titel: "Terme, Gleichungen und Ungleichungen", bild: "bilder/mathe/ter7.svg", info: "Vereinfachen und äquivalent umformen", zeichen: "3x = 21",
   merke: [
     "Nur gleichartige Glieder zusammenfassen: 5x + 2x = 7x, aber 5x + 2 bleibt.",
     "Äquivalenzumformung: auf beiden Seiten dasselbe tun.",
@@ -295,7 +295,7 @@ ter7: {
   videos: [],
 },
 pro7: {
-  titel: "Proportionalitäten", info: "Prozent, Zinsen, indirekte Proportionalität", zeichen: "2 : 3",
+  titel: "Proportionalitäten", bild: "bilder/mathe/pro7.svg", info: "Prozent, Zinsen, indirekte Proportionalität", zeichen: "2 : 3",
   merke: [
     "Indirekt proportional: doppelt so viel führt zu halb so viel.",
     "Jahreszins = Kapital · Zinssatz",
@@ -310,7 +310,7 @@ pro7: {
   videos: [],
 },
 dat7: {
-  titel: "Auswertung von Daten", info: "Mittelwert, Zentralwert, Spannweite", zeichen: BALKEN,
+  titel: "Auswertung von Daten", bild: "bilder/mathe/dat7.svg", info: "Mittelwert, Zentralwert, Spannweite", zeichen: BALKEN,
   merke: [
     "Arithmetisches Mittel: Summe aller Werte geteilt durch Anzahl.",
     "Zentralwert: der mittlere Wert der geordneten Liste.",
@@ -325,7 +325,7 @@ dat7: {
   videos: [],
 },
 vie8: {
-  titel: "Vierecke", info: "Eigenschaften von Trapez, Raute, Drachenviereck", zeichen: "α + β = 180°",
+  titel: "Vierecke", bild: "bilder/mathe/vie8.svg", info: "Eigenschaften von Trapez, Raute, Drachenviereck", zeichen: "α + β = 180°",
   merke: [
     "Parallelogramm: gegenüberliegende Seiten parallel und gleich lang, Nachbarwinkel ergeben 180°.",
     "Raute: vier gleich lange Seiten. Drachenviereck: Diagonalen stehen senkrecht aufeinander.",
@@ -340,7 +340,7 @@ vie8: {
   videos: [],
 },
 dre8: {
-  titel: "Drehung", info: "Drehzentrum, Drehwinkel, Punktspiegelung", zeichen: "360°",
+  titel: "Drehung", bild: "bilder/mathe/dre8.svg", info: "Drehzentrum, Drehwinkel, Punktspiegelung", zeichen: "360°",
   merke: [
     "Eine Drehung ist festgelegt durch Drehzentrum Z und Drehwinkel.",
     "Positive Winkel drehen gegen den Uhrzeigersinn.",
@@ -355,7 +355,7 @@ dre8: {
   videos: [],
 },
 rau8: {
-  titel: "Raumgeometrie", info: "Axialschnitte, Symmetrie, Koordinaten im Raum", zeichen: "P(x|y|z)",
+  titel: "Raumgeometrie", bild: "bilder/mathe/rau8.svg", info: "Axialschnitte, Symmetrie, Koordinaten im Raum", zeichen: "P(x|y|z)",
   merke: [
     "Zylinder, Kegel und Kugel entstehen durch Rotation einer Figur um eine Achse.",
     "Der Axialschnitt geht durch die Drehachse.",
@@ -370,7 +370,7 @@ rau8: {
   videos: [],
 },
 ter8: {
-  titel: "Terme, Gleichungen und Ungleichungen", info: "Ausmultiplizieren, faktorisieren, Extremwerte", zeichen: "(a + b)²",
+  titel: "Terme, Gleichungen und Ungleichungen", bild: "bilder/mathe/ter8.svg", info: "Ausmultiplizieren, faktorisieren, Extremwerte", zeichen: "(a + b)²",
   merke: [
     "(a + b)² = a² + 2ab + b²",
     "(a − b)² = a² − 2ab + b²",
@@ -386,7 +386,7 @@ ter8: {
   videos: [],
 },
 bru8: {
-  titel: "Bruchterme und Bruchgleichungen", info: "Definitionsmenge und Verhältnisgleichungen", zeichen: "6/x = 2",
+  titel: "Bruchterme und Bruchgleichungen", bild: "bilder/mathe/bru8.svg", info: "Definitionsmenge und Verhältnisgleichungen", zeichen: "6/x = 2",
   merke: [
     "Der Nenner darf nie 0 werden. Diese Zahlen schließt du aus der Definitionsmenge aus.",
     "Verhältnisgleichungen löst du durch Überkreuz-Malnehmen.",
@@ -401,7 +401,7 @@ bru8: {
   videos: [],
 },
 fun8: {
-  titel: "Lineare Funktionen", info: "Geraden, Steigung, Funktionsgleichung", zeichen: "y = m · x + t",
+  titel: "Lineare Funktionen", bild: "bilder/mathe/fun8.svg", info: "Geraden, Steigung, Funktionsgleichung", zeichen: "y = m · x + t",
   merke: [
     "y = m · x + t: m ist die Steigung, t der y-Achsenabschnitt.",
     "m = (y₂ − y₁) : (x₂ − x₁)",
@@ -416,7 +416,7 @@ fun8: {
   videos: [],
 },
 dat8: {
-  titel: "Daten und Zufall", info: "Zufallsexperimente und Häufigkeiten", zeichen: "12/50",
+  titel: "Daten und Zufall", bild: "bilder/mathe/dat8.svg", info: "Zufallsexperimente und Häufigkeiten", zeichen: "12/50",
   merke: [
     "Absolute Häufigkeit: Wie oft tritt etwas ein?",
     "Relative Häufigkeit = absolute Häufigkeit : Anzahl der Versuche",
@@ -431,7 +431,7 @@ dat8: {
   videos: [],
 },
 dv8: {
-  titel: "Dreiecke und Vierecke", info: "Konstruktion, Kongruenz, besondere Vierecke", zeichen: "SSS",
+  titel: "Dreiecke und Vierecke", bild: "bilder/mathe/dv8.svg", info: "Konstruktion, Kongruenz, besondere Vierecke", zeichen: "SSS",
   merke: [
     "Zwei Dreiecksseiten sind zusammen immer länger als die dritte.",
     "Kongruenzsätze: SSS, SWS, WSW, SsW",
@@ -446,7 +446,7 @@ dv8: {
   videos: [],
 },
 ree9: {
-  titel: "Reelle Zahlen", info: "Quadratwurzeln und Wurzelterme", zeichen: "√2",
+  titel: "Reelle Zahlen", bild: "bilder/mathe/ree9.svg", info: "Quadratwurzeln und Wurzelterme", zeichen: "√2",
   merke: [
     "√a ist die nicht negative Zahl, deren Quadrat a ergibt.",
     "√a · √b = √(a · b), aber √a + √b ist nicht √(a + b).",
@@ -461,7 +461,7 @@ ree9: {
   videos: [],
 },
 str9: {
-  titel: "Zentrische Streckung", info: "Streckungsfaktor und Strahlensätze", zeichen: "k = 3",
+  titel: "Zentrische Streckung", bild: "bilder/mathe/str9.svg", info: "Streckungsfaktor und Strahlensätze", zeichen: "k = 3",
   merke: [
     "Längen werden mit |k| multipliziert, Flächen mit k².",
     "Winkel bleiben gleich groß.",
@@ -476,7 +476,7 @@ str9: {
   videos: [],
 },
 rec9: {
-  titel: "Rechtwinklige Dreiecke", info: "Pythagoras, Sinus, Kosinus, Tangens", zeichen: "a² + b² = c²",
+  titel: "Rechtwinklige Dreiecke", bild: "bilder/mathe/rec9.svg", info: "Pythagoras, Sinus, Kosinus, Tangens", zeichen: "a² + b² = c²",
   merke: [
     "Pythagoras: Kathete² + Kathete² = Hypotenuse²",
     "sin α = Gegenkathete : Hypotenuse",
@@ -492,7 +492,7 @@ rec9: {
   videos: [],
 },
 kre9: {
-  titel: "Kreis", info: "Umfang, Fläche, Sektor", zeichen: "π",
+  titel: "Kreis", bild: "bilder/mathe/kre9.svg", info: "Umfang, Fläche, Sektor", zeichen: "π",
   merke: [
     "Umfang: u = 2 · r · π",
     "Flächeninhalt: A = r² · π",
@@ -507,7 +507,7 @@ kre9: {
   videos: [],
 },
 rau9: {
-  titel: "Raumgeometrie", info: "Volumen und Oberfläche von Prisma bis Kugel", zeichen: "V = ⅓ · G · h",
+  titel: "Raumgeometrie", bild: "bilder/mathe/rau9.svg", info: "Volumen und Oberfläche von Prisma bis Kugel", zeichen: "V = ⅓ · G · h",
   merke: [
     "Prisma und Zylinder: V = G · h",
     "Pyramide und Kegel: V = ⅓ · G · h",
@@ -522,7 +522,7 @@ rau9: {
   videos: [],
 },
 lgs9: {
-  titel: "Systeme linearer Gleichungen", info: "Gleichsetzen, einsetzen, addieren", zeichen: "x + y = 10",
+  titel: "Systeme linearer Gleichungen", bild: "bilder/mathe/lgs9.svg", info: "Gleichsetzen, einsetzen, addieren", zeichen: "x + y = 10",
   merke: [
     "Gleichsetzungsverfahren: beide Gleichungen nach derselben Variablen auflösen und gleichsetzen.",
     "Einsetzungsverfahren: einen Term in die andere Gleichung einsetzen.",
@@ -538,7 +538,7 @@ lgs9: {
   videos: [],
 },
 qua9: {
-  titel: "Quadratische Funktionen und quadratische Gleichungen", info: "Parabeln, Scheitelpunkt, Lösungsformel", zeichen: "x²",
+  titel: "Quadratische Funktionen und quadratische Gleichungen", bild: "bilder/mathe/qua9.svg", info: "Parabeln, Scheitelpunkt, Lösungsformel", zeichen: "x²",
   merke: [
     "Scheitelform: y = a(x − xₛ)² + yₛ mit Scheitel S(xₛ|yₛ)",
     "ax² + bx + c = 0: x = (−b ± √D) : (2a) mit D = b² − 4ac",
@@ -553,7 +553,7 @@ qua9: {
   videos: [],
 },
 dat9: {
-  titel: "Daten und Zufall", info: "Laplace, Ereignis und Gegenereignis", zeichen: "P(E)",
+  titel: "Daten und Zufall", bild: "bilder/mathe/dat9.svg", info: "Laplace, Ereignis und Gegenereignis", zeichen: "P(E)",
   merke: [
     "Laplace: P(E) = Anzahl günstiger Ergebnisse : Anzahl aller Ergebnisse",
     "Gegenereignis: P(nicht E) = 1 − P(E)",
@@ -568,7 +568,7 @@ dat9: {
   videos: [],
 },
 tri10: {
-  titel: "Trigonometrie", info: "Einheitskreis, Sinussatz, Kosinussatz", zeichen: "sin α",
+  titel: "Trigonometrie", bild: "bilder/mathe/tri10.svg", info: "Einheitskreis, Sinussatz, Kosinussatz", zeichen: "sin α",
   merke: [
     "Sinussatz: a : sin α = b : sin β = c : sin γ",
     "Kosinussatz: a² = b² + c² − 2bc · cos α",
@@ -583,7 +583,7 @@ tri10: {
   videos: [],
 },
 abb10: {
-  titel: "Abbildungen", info: "Verschieben, spiegeln, strecken, drehen", zeichen: "(x|y)",
+  titel: "Abbildungen", bild: "bilder/mathe/abb10.svg", info: "Verschieben, spiegeln, strecken, drehen", zeichen: "(x|y)",
   merke: [
     "Verschiebung: Vektor zu den Koordinaten addieren.",
     "Spiegelung an der x-Achse: (x|y) wird (x|−y).",
@@ -598,7 +598,7 @@ abb10: {
   videos: [],
 },
 pot10: {
-  titel: "Potenzen und Potenzfunktionen", info: "Rationale Exponenten und Wurzeln", zeichen: "x³",
+  titel: "Potenzen und Potenzfunktionen", bild: "bilder/mathe/pot10.svg", info: "Rationale Exponenten und Wurzeln", zeichen: "x³",
   merke: [
     "a hoch 1/n ist die n-te Wurzel aus a.",
     "a hoch m/n: n-te Wurzel ziehen, dann hoch m.",
@@ -614,7 +614,7 @@ pot10: {
   videos: [],
 },
 exp10: {
-  titel: "Exponentialfunktionen, Logarithmen und Logarithmusfunktionen", info: "Wachstum, Zerfall, Logarithmus", zeichen: "log<sub>2</sub> 32",
+  titel: "Exponentialfunktionen, Logarithmen und Logarithmusfunktionen", bild: "bilder/mathe/exp10.svg", info: "Wachstum, Zerfall, Logarithmus", zeichen: "log<sub>2</sub> 32",
   merke: [
     "Wachstum: y = y₀ · kˣ. Bei + 5 % ist k = 1,05, bei − 5 % ist k = 0,95.",
     "logₐ b ist die Zahl, mit der man a potenzieren muss, um b zu erhalten.",
@@ -629,7 +629,7 @@ exp10: {
   videos: [],
 },
 dat10: {
-  titel: "Daten und Zufall", info: "Mehrstufige Experimente, Pfadregeln", zeichen: "¼ + ¾",
+  titel: "Daten und Zufall", bild: "bilder/mathe/dat10.svg", info: "Mehrstufige Experimente, Pfadregeln", zeichen: "¼ + ¾",
   merke: [
     "1. Pfadregel: Entlang eines Pfades werden Wahrscheinlichkeiten multipliziert.",
     "2. Pfadregel: Die Wahrscheinlichkeiten passender Pfade werden addiert.",
