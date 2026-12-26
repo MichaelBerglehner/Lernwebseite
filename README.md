@@ -11,6 +11,9 @@ Kostenlose Lernwebseite für Mathematik und Informatik an der Realschule in Baye
 | `index.html` | Titelseite mit Logo, Comiczeichnung der Schule und Kacheln |
 | `mathe.html` | Mathematik: Klassenauswahl, Themen und Aufgaben |
 | `mathe-inhalte.js` | Texte, Aufgaben und Video-Links für Mathematik. Oben in der Datei steht, wie sie aufgebaut ist. |
+| `informatik.html` | Informatik: Klassenauswahl und Themen |
+| `informatik-inhalte.js` | Texte, Aufgaben und Video-Links für Informatik, gleicher Aufbau wie bei Mathematik |
+| `lernen.css` und `lernen.js` | Aussehen und Funktionen, die beide Fachseiten gemeinsam nutzen |
 | `impressum.html` | Impressum |
 | `datenschutz.html` | Datenschutzerklärung |
 | `bilder/` | Bilder, zurzeit die Logos von Python (Marke der Python Software Foundation) und Scratch (Marke der Scratch Foundation) |
@@ -35,7 +38,6 @@ Mit Strg + F findest du in `index.html` schnell die richtige Stelle:
 | Größe von Überschrift und Logo | `--k` |
 | Kacheln | `id="kacheln"` |
 | Text hinter den Kacheln | `const B=` und `id="leer"` |
-| Formeln und Programme auf dem Pflaster | `class="pflaster"` |
 | Farben der Kacheln | `.blau` und `.gruen` |
 | Logo | `class="logo"` |
 | Zeichnung der Schule | `class="schule"` |

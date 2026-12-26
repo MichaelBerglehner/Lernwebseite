@@ -5,43 +5,9 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Mathematik – Lernwebseite Herr Berglehner</title>
 <meta name="description" content="Mathematik für die Realschule in Bayern: Themen, Hefteinträge und Aufgaben für die Klassen 5 bis 10.">
-<style>
-@font-face{font-family:Poppins;font-weight:700;font-display:swap;src:url(schriften/poppins-fett.woff) format("woff")}
-@font-face{font-family:Poppins;font-weight:500;font-display:swap;src:url(schriften/poppins.woff) format("woff")}
-:root{color-scheme:light;--ink:#11181b;--blau:#1a6f8e;--stein:#ded7c8;--ok:#1f6b0f;--nein:#a3180f}
-*{box-sizing:border-box;min-width:0}
-body{margin:0;min-height:100vh;display:flex;flex-direction:column;background:#fff;color:var(--ink);font:500 17px/1.55 Poppins,Verdana,sans-serif;-webkit-text-size-adjust:100%;text-size-adjust:100%;overflow-wrap:break-word}
-h1,h2,h3{font-weight:700;line-height:1.15;margin:0;letter-spacing:-.02em}p{margin:0}a{color:var(--blau)}button,input{font:inherit;color:inherit}
-:focus-visible{outline:3px solid var(--ink);outline-offset:3px}[hidden]{display:none!important}
-.b{padding-inline:max(16px,calc((100vw - 1120px)/2))}
-header{background:var(--blau);color:#fff;padding-block:12px 0}
-.oben{display:flex;align-items:center;justify-content:space-between;gap:12px}.oben a{color:#fff;font-weight:700;min-height:44px;display:inline-flex;align-items:center}.oben svg{width:64px;height:64px;display:block}
-header h1{font-size:clamp(30px,6vw,50px)}header p{margin-top:4px}
-.klassen{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(4px,1vw,12px);align-items:end;max-width:760px;margin-top:14px}
-.klassen a{display:flex;align-items:flex-end;justify-content:center;padding-bottom:8px;color:#fff;text-decoration:none;font-weight:700;font-size:clamp(22px,4vw,32px);line-height:1;background:#ffffff3d;clip-path:polygon(50% 0,100% 58%,100% 100%,0 100%,0 58%)}
-.klassen a:hover{background:#ffffff66}.klassen a[aria-current]{background:var(--stein);color:var(--ink)}.klassen a:focus-visible{background:#ffd21f;color:var(--ink)}
-main{flex:1;background:var(--stein);padding-block:26px 44px}
-.zeile{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between;margin-bottom:18px}h2{font-size:clamp(22px,3.4vw,30px)}
-.zweig{display:flex;border:2px solid var(--blau);border-radius:12px;overflow:hidden;background:#fff}.zweig a{padding:9px 16px;min-height:44px;font-weight:700;text-decoration:none}.zweig a[aria-current]{background:var(--blau);color:#fff}.zweig a:focus-visible{outline-offset:-5px}
-.themen{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:14px}
-.themen a,.themen div{height:100%;display:flex;flex-direction:column;padding:18px;border-radius:16px;background:#fff;border:3px solid #fff;color:var(--ink);text-decoration:none}.themen a:hover{border-color:var(--blau)}
-.themen h3{font-size:20px}.themen p{margin:6px 0 14px;font-size:16px;color:#3f4a50}.themen small{margin-top:auto;font-size:15px;font-weight:700;color:var(--blau)}.themen div{background:#f3efe7;border-color:#c9c1b0;border-style:dashed}.themen div small{color:#5b5444}
-.lernen{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:start}.lernen h2{margin-bottom:14px}
-.heft{padding:26px 20px 24px 50px;border-radius:6px 14px 14px 6px;background-color:#fff;border:1px solid #b9c8e6;background-image:linear-gradient(90deg,transparent 35px,#e2447a 35px,#e2447a 37px,transparent 37px),linear-gradient(#dbe6f7 1px,transparent 1px),linear-gradient(90deg,#dbe6f7 1px,transparent 1px);background-size:100% 100%,20px 20px,20px 20px}
-.heft h3{font-size:22px;margin-bottom:10px}.heft ul{margin:0 0 18px;padding-left:20px}.heft li{margin-bottom:8px}.bsp{background:#fff3b8;border-radius:8px;padding:14px 16px}.bsp ol{margin:4px 0 0;padding-left:22px}.bsp li{margin:0}
-.q{background:#fff;border:3px solid #fff;border-radius:16px;padding:18px;margin-bottom:14px}.q.fertig{border-color:var(--ok)}.q>p{font-weight:700;margin-bottom:12px}
-.q form{display:flex;flex-wrap:wrap;gap:10px}.q input{flex:1 1 130px;min-height:46px;padding:8px 12px;border:2px solid #6b767b;border-radius:10px;background:#fff;font-size:17px}
-.q button{min-height:46px;padding:9px 18px;border-radius:10px;border:2px solid var(--blau);background:var(--blau);color:#fff;font-weight:700;cursor:pointer}
-.wahl{display:grid;gap:8px}.wahl button{background:#fff;color:var(--ink);border-color:#a9b2b6;text-align:left;font-weight:500}.wahl button:hover{border-color:var(--blau)}.wahl .ja{border-color:var(--ok);font-weight:700}.wahl .nein{border-color:var(--nein);text-decoration:line-through}
-.antwort{font-weight:700;margin-top:10px}.antwort:empty{display:none}.gut{color:var(--ok)}.falsch{color:var(--nein)}
-summary{cursor:pointer;min-height:44px;display:flex;align-items:center;color:var(--blau);text-decoration:underline;margin-top:4px}
-.video{grid-column:1/-1;background:#fff;border-radius:16px;padding:18px}.video a{display:flex;min-height:44px;align-items:center;font-weight:700}
-.weiter{grid-column:1/-1;display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 20px}.weiter a,.zur{font-weight:700;min-height:44px;display:inline-flex;align-items:center}
-@media(max-width:760px){.lernen{grid-template-columns:minmax(0,1fr)}}
-footer{background:#11181b;text-align:center;font-size:15px}footer a{color:#fff;display:inline-flex;align-items:center;min-height:44px;margin:0 12px}
-</style>
+<link rel="stylesheet" href="lernen.css">
 </head>
-<body>
+<body class="mathe">
 <header class="b">
   <div class="oben"><a href="./">← Titelseite</a><a href="./" aria-label="Zur Titelseite"><svg viewBox="0 0 240 240" aria-hidden="true" aria-label="Logo: Ein lächelndes Strichmännchen mit grauen Haaren, Brille und Dreitagebart lehnt mit dem Ellbogen an einem Berg">
         <clipPath id="rund"><circle cx="120" cy="120" r="114"/></clipPath>
@@ -86,50 +52,6 @@ footer{background:#11181b;text-align:center;font-size:15px}footer a{color:#fff;d
 <main class="b" id="inhalt"></main>
 <footer><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a></footer>
 <script src="mathe-inhalte.js"></script>
-<script>
-{
-const $=s=>document.querySelector(s),haupt=$('#inhalt');
-const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
-const id=x=>Array.isArray(x)?x[0]:x,titel=x=>Array.isArray(x)?x[1]:THEMEN[x].titel;
-const geloest={};let zweig='i';            // Fortschritt gilt nur, solange die Seite offen ist
-const norm=s=>s.toLowerCase().replace(/[−–]/g,'-').replace(/[\s€°]/g,'').replace(/,/g,'.');
-const zahl=s=>{s=s.replace(/^x=|^y=/,'');const m=s.match(/^([+-]?\d*\.?\d+)(?:\/(\d+))?/);return m&&(s==m[0]||/^(%|[a-zäöü]+[²³23]?)$/.test(s.slice(m[0].length)))?{v:m[1]/(m[2]||1),pc:s.endsWith('%'),br:!!m[2]}:null};
-function stimmt(ein,soll){
-  const roh=norm(ein);if(!roh)return false;
-  const v=[roh];if(/^-?[1-9]\d{0,2}(\.\d{3})+$/.test(roh))v.push(roh.replace(/\./g,''));
-  return soll.split('~').some(a=>{a=norm(a);return v.some(e=>{if(e==a)return true;const p=zahl(e),q=zahl(a);return p&&q&&p.br==q.br&&p.pc==q.pc&&Math.abs(p.v-q.v)<1e-9})});
-}
-function liste(k){
-  const p=k>6?k+'-'+zweig:String(k);
-  haupt.innerHTML=`<div class="zeile"><h2>Themen in Klasse ${k}</h2>${k>6?`<nav class="zweig" aria-label="Wahlpflichtfächergruppe"><a href="#${k}-i"${zweig=='i'?' aria-current="true"':''}>Zweig I</a><a href="#${k}-ii"${zweig=='ii'?' aria-current="true"':''}>Zweig II / III</a></nav>`:''}</div>
-  <ul class="themen">${KLASSEN[p].map(x=>{const t=THEMEN[id(x)],n=(geloest[id(x)]||new Set).size,g=t.aufgaben?.length;
-    return `<li>${t.merke?`<a href="#${p}-${id(x)}"><h3>${titel(x)}</h3><p>${t.info}</p><small>${n?`${n} von ${g} Aufgaben gelöst`:`Hefteintrag und ${g} Aufgaben`}</small></a>`:`<div><h3>${titel(x)}</h3><p>${t.info}</p><small>Kommt bald</small></div>`}</li>`}).join('')}</ul>`;
-}
-function thema(p,i){
-  const r=KLASSEN[p],x=r[i],t=THEMEN[id(x)],k=parseInt(p),fertig=geloest[id(x)]=geloest[id(x)]||new Set,nb=j=>r[j]&&THEMEN[id(r[j])].merke?r[j]:null;
-  haupt.innerHTML=`<a class="zur" href="#${p}">← Alle Themen in Klasse ${k}</a><div class="lernen">
-  <section><h2>Hefteintrag</h2><div class="heft"><h3>${titel(x)}</h3><ul>${t.merke.map(m=>`<li>${m}</li>`).join('')}</ul><div class="bsp"><b>Beispiel: ${t.beispiel[0]}</b><ol>${t.beispiel.slice(1).map(m=>`<li>${m}</li>`).join('')}</ol></div></div></section>
-  <section><h2>Aufgaben</h2>${t.aufgaben.map(([f,a,l],n)=>`<div class="q"><p id="f${n}">${f}</p>${Array.isArray(a)?`<div class="wahl" role="group" aria-labelledby="f${n}">${a.map(o=>`<button type="button"${o[0]=='*'?' data-r':''}>${esc(o.replace(/^\*/,''))}</button>`).join('')}</div>`:`<form><input type="text" id="a${n}" aria-labelledby="f${n}" autocomplete="off" autocapitalize="off" placeholder="Deine Antwort"><button>Prüfen</button></form>`}<div class="antwort" role="status"></div><details><summary>Lösungsweg zeigen</summary><p>${l}</p></details></div>`).join('')}</section>
-  <section class="video"><h2>Videos</h2>${t.videos?.length?t.videos.map(([n,u])=>`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(n)}</a>`).join(''):'<p>Zu diesem Thema gibt es noch kein Video.</p>'}</section>
-  <nav class="weiter" aria-label="Weitere Themen">${nb(i-1)?`<a href="#${p}-${id(r[i-1])}">← ${titel(r[i-1])}</a>`:'<span></span>'}${nb(i+1)?`<a href="#${p}-${id(r[i+1])}">${titel(r[i+1])} →</a>`:''}</nav></div>`;
-  haupt.querySelectorAll('.q').forEach((q,n)=>{
-    const a=t.aufgaben[n][1],out=q.querySelector('.antwort'),
-      gut=()=>{fertig.add(n);q.classList.add('fertig');out.className='antwort gut';out.textContent='Richtig!';q.querySelector('[data-r]')?.classList.add('ja')},
-      nein=m=>{if(q.classList.contains('fertig'))return;out.className='antwort falsch';out.textContent=m};
-    q.querySelector('form')?.addEventListener('submit',e=>{e.preventDefault();const w=q.querySelector('input').value;if(!w.trim())return nein('Schreib zuerst eine Antwort hinein.');stimmt(w,a)?gut():(q.classList.remove('fertig'),fertig.delete(n),nein('Noch nicht richtig. Versuch es noch einmal.'))});
-    q.querySelectorAll('.wahl button').forEach(b=>b.addEventListener('click',()=>{if('r' in b.dataset)gut();else if(!q.classList.contains('fertig')){b.classList.add('nein');nein('Das stimmt nicht. Versuch es noch einmal.')}}));
-  });
-}
-function zeige(e){
-  const h=location.hash.slice(1).split('-');let k=+h.shift();if(!(k>=5&&k<=10))k=5;
-  if(h[0]=='i'||h[0]=='ii')zweig=h.shift();
-  $('#klassen').innerHTML=[5,6,7,8,9,10].map((n,i)=>`<a href="#${n}" style="height:${56+i*9}px" aria-label="Klasse ${n}"${n==k?' aria-current="page"':''}>${n}</a>`).join('');
-  const p=k>6?k+'-'+zweig:String(k),i=KLASSEN[p].findIndex(x=>id(x)==h[0]);
-  i>=0&&THEMEN[h[0]].merke?thema(p,i):liste(k);
-  if(e){const y=haupt.getBoundingClientRect().top+scrollY;i>=0?scrollTo(0,y):scrollTo(0,0)}
-}
-addEventListener('hashchange',zeige);zeige();
-}
-</script>
+<script src="lernen.js"></script>
 </body>
 </html>

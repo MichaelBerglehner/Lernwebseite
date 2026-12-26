@@ -1,12 +1,14 @@
 /* Inhalte für Mathematik. Diese Datei kannst du direkt auf GitHub bearbeiten.
 
-   THEMEN: kürzel: { titel, info, merke:[...], beispiel:[Aufgabe, Schritt, Schritt ...], aufgaben:[[Frage, Antwort, Lösungsweg], ...], videos:[[Titel, Link], ...] }
+   THEMEN: kürzel: { titel, info, zeichen, merke:[...], beispiel:[Aufgabe, Schritt, Schritt ...], aufgaben:[[Frage, Antwort, Lösungsweg], ...], videos:[[Titel, Link], ...] }
+   zeichen            = das große Zeichen oben in der Kachel.
    Antwort als Text   = Eingabefeld. Mehrere richtige Antworten mit ~ trennen, zum Beispiel "1/2~0,5".
    Antwort als Liste  = Auswahl. Vor der richtigen Antwort steht ein *.
    Themen ohne "merke" werden als "kommt bald" angezeigt. */
+const BALKEN = "<svg viewBox=\"0 0 60 50\" fill=\"#fff\"><path d=\"M4 28h11v20H4zM19 14h11v34H19zM34 22h11v26H34zM49 4h11v44H49z\"/></svg>";
 const THEMEN = {
 nat: {
-  titel: "Natürliche Zahlen", info: "Stellenwerte, Grundrechenarten, Rechengesetze",
+  titel: "Natürliche Zahlen", info: "Stellenwerte, Grundrechenarten, Rechengesetze", zeichen: "1 2 3",
   merke: [
     "Reihenfolge: zuerst Klammern, dann Punkt vor Strich, sonst von links nach rechts.",
     "Bei Summen und Produkten darfst du vertauschen und Klammern anders setzen.",
@@ -21,7 +23,7 @@ nat: {
   videos: [],
 },
 ganz: {
-  titel: "Ganze Zahlen", info: "Negative Zahlen, Betrag, Rechnen mit Vorzeichen",
+  titel: "Ganze Zahlen", info: "Negative Zahlen, Betrag, Rechnen mit Vorzeichen", zeichen: "−5 + 3",
   merke: [
     "Der Betrag ist der Abstand einer Zahl zur Null: |−5| = 5.",
     "Eine negative Zahl subtrahieren heißt addieren: 3 − (−4) = 3 + 4.",
@@ -36,7 +38,7 @@ ganz: {
   videos: [],
 },
 geo5: {
-  titel: "Geometrische Grundbegriffe", info: "Geraden, Winkel, Koordinatensystem, Körper",
+  titel: "Geometrische Grundbegriffe", info: "Geraden, Winkel, Koordinatensystem, Körper", zeichen: "90°",
   merke: [
     "Strecke: zwei Endpunkte. Halbgerade: ein Anfangspunkt. Gerade: kein Anfang, kein Ende.",
     "Winkel: spitz unter 90°, recht genau 90°, stumpf zwischen 90° und 180°.",
@@ -51,7 +53,7 @@ geo5: {
   videos: [],
 },
 groe: {
-  titel: "Größen", info: "Einheiten umrechnen, Maßstab, Dreisatz",
+  titel: "Größen", info: "Einheiten umrechnen, Maßstab, Dreisatz", zeichen: "1 : 100",
   merke: [
     "Eine Größe besteht aus Maßzahl und Einheit, zum Beispiel 5 kg.",
     "Länge: 1 km = 1000 m, 1 m = 10 dm = 100 cm = 1000 mm.",
@@ -66,7 +68,7 @@ groe: {
   videos: [],
 },
 umf: {
-  titel: "Umfang und Flächeninhalt", info: "Rechteck, Quadrat und zusammengesetzte Figuren",
+  titel: "Umfang und Flächeninhalt", info: "Rechteck, Quadrat und zusammengesetzte Figuren", zeichen: "A = l · b",
   merke: [
     "Rechteck: A = l · b und u = 2 · (l + b)",
     "Quadrat: A = a² und u = 4 · a",
@@ -81,7 +83,7 @@ umf: {
   videos: [],
 },
 dat5: {
-  titel: "Auswertung von Daten", info: "Tabellen und Diagramme lesen und prüfen",
+  titel: "Auswertung von Daten", info: "Tabellen und Diagramme lesen und prüfen", zeichen: BALKEN,
   merke: [
     "Lies zuerst Überschrift, Achsen und Einheiten.",
     "Balken- und Säulendiagramme vergleichen Mengen.",
@@ -95,41 +97,41 @@ dat5: {
   ],
   videos: [],
 },
-rat: { titel: "Rationale Zahlen", info: "Brüche, Dezimalzahlen, Prozent" },
-achs: { titel: "Achsenspiegelung und Symmetrie", info: "Spiegeln, Mittelsenkrechte, Symmetrieachsen" },
-fla6: { titel: "Flächeninhalt ebener Figuren", info: "Dreieck, Parallelogramm, Trapez, Oberfläche" },
-raum6: { titel: "Rauminhalt", info: "Volumen von Quader und Würfel, Raumeinheiten" },
-ter6: { titel: "Terme und Gleichungen", info: "Variablen, Termwerte, einfache Gleichungen" },
-pro6: { titel: "Direkte Proportionalität", info: "Zuordnungen, Dreisatz, Prozent" },
-pot7: { titel: "Potenzen", info: "Negative Exponenten, Potenzgesetze, Zehnerpotenzen" },
-ver7: { titel: "Parallelverschiebung", info: "Vektoren, Winkel an Parallelen, Winkelsummen" },
-dre7: { titel: "Dreiecke", info: "Konstruktion und Kongruenzsätze" },
-rau7: { titel: "Raumgeometrie: Schrägbilder", info: "Lagebeziehungen, Prisma und Pyramide zeichnen" },
-ort7: { titel: "Ortslinien und Ortsbereiche", info: "Kreis, Mittelsenkrechte, Thaleskreis" },
-ter7: { titel: "Terme, Gleichungen, Ungleichungen", info: "Vereinfachen und äquivalent umformen" },
-pro7: { titel: "Proportionalitäten", info: "Prozent, Zinsen, indirekte Proportionalität" },
-dat7: { titel: "Auswertung von Daten", info: "Mittelwert, Zentralwert, Spannweite" },
-vie8: { titel: "Vierecke", info: "Eigenschaften von Trapez, Raute, Drachenviereck" },
-dre8: { titel: "Drehung", info: "Drehzentrum, Drehwinkel, Punktspiegelung" },
-rau8: { titel: "Raumgeometrie: Rotationskörper", info: "Axialschnitte, Symmetrie, Koordinaten im Raum" },
-ter8: { titel: "Terme und binomische Formeln", info: "Ausmultiplizieren, faktorisieren, Extremwerte" },
-bru8: { titel: "Bruchterme und Bruchgleichungen", info: "Definitionsmenge und Verhältnisgleichungen" },
-fun8: { titel: "Lineare Funktionen", info: "Geraden, Steigung, Funktionsgleichung" },
-dat8: { titel: "Daten und Zufall", info: "Zufallsexperimente und Häufigkeiten" },
-dv8: { titel: "Dreiecke und Vierecke", info: "Konstruktion, Kongruenz, besondere Vierecke" },
-ree9: { titel: "Reelle Zahlen", info: "Quadratwurzeln und Wurzelterme" },
-str9: { titel: "Zentrische Streckung", info: "Streckungsfaktor und Strahlensätze" },
-rec9: { titel: "Rechtwinklige Dreiecke", info: "Pythagoras, Sinus, Kosinus, Tangens" },
-kre9: { titel: "Kreis", info: "Umfang, Fläche, Sektor" },
-rau9: { titel: "Raumgeometrie: Körper berechnen", info: "Volumen und Oberfläche von Prisma bis Kugel" },
-lgs9: { titel: "Systeme linearer Gleichungen", info: "Gleichsetzen, einsetzen, addieren" },
-qua9: { titel: "Quadratische Funktionen und Gleichungen", info: "Parabeln, Scheitelpunkt, Lösungsformel" },
-dat9: { titel: "Daten und Zufall", info: "Laplace, Ereignis und Gegenereignis" },
-tri10: { titel: "Trigonometrie", info: "Einheitskreis, Sinussatz, Kosinussatz" },
-abb10: { titel: "Abbildungen", info: "Verschieben, spiegeln, strecken, drehen" },
-pot10: { titel: "Potenzen und Potenzfunktionen", info: "Rationale Exponenten und Wurzeln" },
-exp10: { titel: "Exponentialfunktionen und Logarithmen", info: "Wachstum, Zerfall, Logarithmus" },
-dat10: { titel: "Daten und Zufall", info: "Mehrstufige Experimente, Pfadregeln" },
+rat: { titel: "Rationale Zahlen", info: "Brüche, Dezimalzahlen, Prozent", zeichen: "½ + ¼" },
+achs: { titel: "Achsenspiegelung und Symmetrie", info: "Spiegeln, Mittelsenkrechte, Symmetrieachsen", zeichen: "P → P′" },
+fla6: { titel: "Flächeninhalt ebener Figuren", info: "Dreieck, Parallelogramm, Trapez, Oberfläche", zeichen: "A = ½ · g · h" },
+raum6: { titel: "Rauminhalt", info: "Volumen von Quader und Würfel, Raumeinheiten", zeichen: "V = l · b · h" },
+ter6: { titel: "Terme und Gleichungen", info: "Variablen, Termwerte, einfache Gleichungen", zeichen: "x + 15" },
+pro6: { titel: "Direkte Proportionalität", info: "Zuordnungen, Dreisatz, Prozent", zeichen: "25 %" },
+pot7: { titel: "Potenzen", info: "Negative Exponenten, Potenzgesetze, Zehnerpotenzen", zeichen: "2³" },
+ver7: { titel: "Parallelverschiebung", info: "Vektoren, Winkel an Parallelen, Winkelsummen", zeichen: "(3|5)" },
+dre7: { titel: "Dreiecke", info: "Konstruktion und Kongruenzsätze", zeichen: "α β γ" },
+rau7: { titel: "Raumgeometrie: Schrägbilder", info: "Lagebeziehungen, Prisma und Pyramide zeichnen", zeichen: "3D" },
+ort7: { titel: "Ortslinien und Ortsbereiche", info: "Kreis, Mittelsenkrechte, Thaleskreis", zeichen: "r = 3 cm" },
+ter7: { titel: "Terme, Gleichungen, Ungleichungen", info: "Vereinfachen und äquivalent umformen", zeichen: "3x = 21" },
+pro7: { titel: "Proportionalitäten", info: "Prozent, Zinsen, indirekte Proportionalität", zeichen: "2 : 3" },
+dat7: { titel: "Auswertung von Daten", info: "Mittelwert, Zentralwert, Spannweite", zeichen: BALKEN },
+vie8: { titel: "Vierecke", info: "Eigenschaften von Trapez, Raute, Drachenviereck", zeichen: "α + β = 180°" },
+dre8: { titel: "Drehung", info: "Drehzentrum, Drehwinkel, Punktspiegelung", zeichen: "360°" },
+rau8: { titel: "Raumgeometrie: Rotationskörper", info: "Axialschnitte, Symmetrie, Koordinaten im Raum", zeichen: "P(x|y|z)" },
+ter8: { titel: "Terme und binomische Formeln", info: "Ausmultiplizieren, faktorisieren, Extremwerte", zeichen: "(a + b)²" },
+bru8: { titel: "Bruchterme und Bruchgleichungen", info: "Definitionsmenge und Verhältnisgleichungen", zeichen: "6/x = 2" },
+fun8: { titel: "Lineare Funktionen", info: "Geraden, Steigung, Funktionsgleichung", zeichen: "y = m · x + t" },
+dat8: { titel: "Daten und Zufall", info: "Zufallsexperimente und Häufigkeiten", zeichen: "12/50" },
+dv8: { titel: "Dreiecke und Vierecke", info: "Konstruktion, Kongruenz, besondere Vierecke", zeichen: "SSS" },
+ree9: { titel: "Reelle Zahlen", info: "Quadratwurzeln und Wurzelterme", zeichen: "√2" },
+str9: { titel: "Zentrische Streckung", info: "Streckungsfaktor und Strahlensätze", zeichen: "k = 3" },
+rec9: { titel: "Rechtwinklige Dreiecke", info: "Pythagoras, Sinus, Kosinus, Tangens", zeichen: "a² + b² = c²" },
+kre9: { titel: "Kreis", info: "Umfang, Fläche, Sektor", zeichen: "π" },
+rau9: { titel: "Raumgeometrie: Körper berechnen", info: "Volumen und Oberfläche von Prisma bis Kugel", zeichen: "V = ⅓ · G · h" },
+lgs9: { titel: "Systeme linearer Gleichungen", info: "Gleichsetzen, einsetzen, addieren", zeichen: "x + y = 10" },
+qua9: { titel: "Quadratische Funktionen und Gleichungen", info: "Parabeln, Scheitelpunkt, Lösungsformel", zeichen: "x²" },
+dat9: { titel: "Daten und Zufall", info: "Laplace, Ereignis und Gegenereignis", zeichen: "P(E)" },
+tri10: { titel: "Trigonometrie", info: "Einheitskreis, Sinussatz, Kosinussatz", zeichen: "sin α" },
+abb10: { titel: "Abbildungen", info: "Verschieben, spiegeln, strecken, drehen", zeichen: "(x|y)" },
+pot10: { titel: "Potenzen und Potenzfunktionen", info: "Rationale Exponenten und Wurzeln", zeichen: "x³" },
+exp10: { titel: "Exponentialfunktionen und Logarithmen", info: "Wachstum, Zerfall, Logarithmus", zeichen: "log<sub>2</sub> 32" },
+dat10: { titel: "Daten und Zufall", info: "Mehrstufige Experimente, Pfadregeln", zeichen: "¼ + ¾" },
 };
 
 /* KLASSEN: welche Themen in welcher Klasse stehen. -i = Zweig I, -ii = Zweig II / III */

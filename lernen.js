@@ -1,0 +1,45 @@
+/* Funktionen der Fachseiten: Klassenauswahl, Themen, Aufgaben prüfen */
+{
+const $=s=>document.querySelector(s),haupt=$('#inhalt');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const id=x=>Array.isArray(x)?x[0]:x,titel=x=>Array.isArray(x)?x[1]:THEMEN[x].titel;
+const bild=t=>t.zeichen?`<span class="zeichen${t.zeichen.replace(/<[^>]*>|&\w+;/g,"-").length>11?" lang":""}" aria-hidden="true">${t.zeichen}</span>`:"";
+const geloest={};let zweig='i';            // Fortschritt gilt nur, solange die Seite offen ist
+const norm=s=>s.toLowerCase().replace(/[−–]/g,'-').replace(/[\s€°]/g,'').replace(/,/g,'.');
+const zahl=s=>{s=s.replace(/^x=|^y=/,'');const m=s.match(/^([+-]?\d*\.?\d+)(?:\/(\d+))?/);return m&&(s==m[0]||/^(%|[a-zäöü]+[²³23]?)$/.test(s.slice(m[0].length)))?{v:m[1]/(m[2]||1),pc:s.endsWith('%'),br:!!m[2]}:null};
+function stimmt(ein,soll){
+  const roh=norm(ein);if(!roh)return false;
+  const v=[roh];if(/^-?[1-9]\d{0,2}(\.\d{3})+$/.test(roh))v.push(roh.replace(/\./g,''));
+  return soll.split('~').some(a=>{a=norm(a);return v.some(e=>{if(e==a)return true;const p=zahl(e),q=zahl(a);return p&&q&&p.br==q.br&&p.pc==q.pc&&Math.abs(p.v-q.v)<1e-9})});
+}
+function liste(k){
+  const p=KLASSEN[k+"-i"]?k+'-'+zweig:String(k);
+  haupt.innerHTML=`<div class="zeile"><h2>Themen in Klasse ${k}</h2>${KLASSEN[k+"-i"]?`<nav class="zweig" aria-label="Wahlpflichtfächergruppe"><a href="#${k}-i"${zweig=='i'?' aria-current="true"':''}>Zweig I</a><a href="#${k}-ii"${zweig=='ii'?' aria-current="true"':''}>Zweig II / III</a></nav>`:''}</div>
+  <ul class="themen">${KLASSEN[p].map(x=>{const t=THEMEN[id(x)],n=(geloest[id(x)]||new Set).size,g=t.aufgaben?.length;
+    return `<li>${t.merke?`<a href="#${p}-${id(x)}">${bild(t)}<h3>${titel(x)}</h3><p>${t.info}</p><small>${n?`${n} von ${g} Aufgaben gelöst`:`Hefteintrag und ${g} Aufgaben`}</small></a>`:`<div class="bald">${bild(t)}<h3>${titel(x)}</h3><p>${t.info}</p><small>Kommt bald</small></div>`}</li>`}).join('')}</ul>`;
+}
+function thema(p,i){
+  const r=KLASSEN[p],x=r[i],t=THEMEN[id(x)],k=parseInt(p),fertig=geloest[id(x)]=geloest[id(x)]||new Set,nb=j=>r[j]&&THEMEN[id(r[j])].merke?r[j]:null;
+  haupt.innerHTML=`<a class="zur" href="#${p}">← Alle Themen in Klasse ${k}</a><div class="lernen">
+  <section><h2>Hefteintrag</h2><div class="heft"><h3>${titel(x)}</h3><ul>${t.merke.map(m=>`<li>${m}</li>`).join('')}</ul><div class="bsp"><b>Beispiel: ${t.beispiel[0]}</b><ol>${t.beispiel.slice(1).map(m=>`<li>${m}</li>`).join('')}</ol></div></div></section>
+  <section><h2>Aufgaben</h2>${t.aufgaben.map(([f,a,l],n)=>`<div class="q"><p id="f${n}">${f}</p>${Array.isArray(a)?`<div class="wahl" role="group" aria-labelledby="f${n}">${a.map(o=>`<button type="button"${o[0]=='*'?' data-r':''}>${esc(o.replace(/^\*/,''))}</button>`).join('')}</div>`:`<form><input type="text" id="a${n}" aria-labelledby="f${n}" autocomplete="off" autocapitalize="off" placeholder="Deine Antwort"><button>Prüfen</button></form>`}<div class="antwort" role="status"></div><details><summary>Lösungsweg zeigen</summary><p>${l}</p></details></div>`).join('')}</section>
+  <section class="video"><h2>Videos</h2>${t.videos?.length?t.videos.map(([n,u])=>`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(n)}</a>`).join(''):'<p>Zu diesem Thema gibt es noch kein Video.</p>'}</section>
+  <nav class="weiter" aria-label="Weitere Themen">${nb(i-1)?`<a href="#${p}-${id(r[i-1])}">← ${titel(r[i-1])}</a>`:'<span></span>'}${nb(i+1)?`<a href="#${p}-${id(r[i+1])}">${titel(r[i+1])} →</a>`:''}</nav></div>`;
+  haupt.querySelectorAll('.q').forEach((q,n)=>{
+    const a=t.aufgaben[n][1],out=q.querySelector('.antwort'),
+      gut=()=>{fertig.add(n);q.classList.add('fertig');out.className='antwort gut';out.textContent='Richtig!';q.querySelector('[data-r]')?.classList.add('ja')},
+      nein=m=>{if(q.classList.contains('fertig'))return;out.className='antwort falsch';out.textContent=m};
+    q.querySelector('form')?.addEventListener('submit',e=>{e.preventDefault();const w=q.querySelector('input').value;if(!w.trim())return nein('Schreib zuerst eine Antwort hinein.');stimmt(w,a)?gut():(q.classList.remove('fertig'),fertig.delete(n),nein('Noch nicht richtig. Versuch es noch einmal.'))});
+    q.querySelectorAll('.wahl button').forEach(b=>b.addEventListener('click',()=>{if('r' in b.dataset)gut();else if(!q.classList.contains('fertig')){b.classList.add('nein');nein('Das stimmt nicht. Versuch es noch einmal.')}}));
+  });
+}
+function zeige(e){
+  const h=location.hash.slice(1).split('-');let k=+h.shift();if(!(k>=5&&k<=10))k=5;
+  if(h[0]=='i'||h[0]=='ii')zweig=h.shift();
+  $('#klassen').innerHTML=[5,6,7,8,9,10].map((n,i)=>`<a href="#${n}" style="height:${56+i*9}px" aria-label="Klasse ${n}"${n==k?' aria-current="page"':''}>${n}</a>`).join('');
+  const p=KLASSEN[k+"-i"]?k+'-'+zweig:String(k),i=KLASSEN[p].findIndex(x=>id(x)==h[0]);
+  i>=0&&THEMEN[h[0]].merke?thema(p,i):liste(k);
+  if(e){const y=haupt.getBoundingClientRect().top+scrollY;i>=0?scrollTo(0,y):scrollTo(0,0)}
+}
+addEventListener('hashchange',zeige);zeige();
+}

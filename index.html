@@ -9,8 +9,6 @@
 <style>
 @font-face{font-family:Poppins;font-weight:700;font-display:swap;src:url(schriften/poppins-fett.woff) format("woff")}
 @font-face{font-family:Poppins;font-weight:500;font-display:swap;src:url(schriften/poppins.woff) format("woff")}
-@font-face{font-family:"Comic Relief";font-weight:700;font-display:swap;src:url(schriften/comic-relief.woff) format("woff")}
-@font-face{font-family:"DejaVu Mono";font-weight:700;font-display:swap;src:url(schriften/dejavu-mono.woff) format("woff")}
 :root{color-scheme:light;--ink:#11181b;--card:#fff}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:#fff;color:var(--ink);font:500 18px/1.5 Poppins,Verdana,sans-serif;-webkit-text-size-adjust:100%;text-size-adjust:100%;overflow-x:clip}
@@ -28,8 +26,6 @@ header{position:relative;z-index:1;padding-inline:16px;display:flex;justify-cont
 .schule{display:block;flex:none;width:max(100%,520px);align-self:center;margin:auto 0 -2px;position:relative}
 main{position:relative;padding-top:8px!important;flex:1 0 auto;background:#ded7c8;padding:6px 0 0;overflow:hidden}
 .kacheln,main>.leer{width:calc(100% - 32px)!important}
-.handy{display:none}@media(max-width:640px){.pflaster{display:none}.pflaster.handy{display:inline}}
-.pflaster{font-weight:700}.pflaster text{opacity:.88}.pflaster .m{fill:#11181b;font-family:"Comic Relief","Comic Sans MS",cursive}.pflaster .i{color:#11181b;font-family:"DejaVu Mono",ui-monospace,Consolas,monospace}.pflaster text.i{fill:#11181b}
 .kacheln{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(12px,2vw,22px);width:100%;max-width:1080px;margin:auto}
 .kacheln a,.leer{border:3px solid #c3cbce}
 .kacheln a{display:flex;flex-direction:column;justify-content:space-between;gap:18px;min-height:clamp(136px,20vh,180px);padding:clamp(14px,2.4vw,26px);border-radius:20px;background:var(--card);color:var(--ink);text-decoration:none;transition:transform .16s}
@@ -44,7 +40,7 @@ footer{background:#11181b;padding:8px 16px;text-align:center;font-size:17px}foot
 .seite{height:100vh;height:100dvh;min-height:300px;padding-top:clamp(6px,1.6vh,16px);overflow:visible;overflow-x:clip}
 header{flex:none;align-items:center}
 header>div{padding-top:0}h1{white-space:nowrap}.unter{font-size:.5em}.unter span{display:inline}.logo{width:max-content}.logo svg{width:2.55em;margin:auto}.logo figcaption{font-size:.36em;margin-top:.3em}
-.schule{flex:0 1 calc(max(100vw,520px)*.3625);min-height:0;height:0;margin:0 0 -1px;overflow:visible}
+.schule{flex:0 1 calc(max(100vw,520px)*.3098);min-height:0;height:0;margin:0 0 -1px;overflow:visible}
 main{padding-bottom:clamp(8px,2vh,24px)!important;display:flex;flex-direction:column;justify-content:space-evenly;flex:1 0 auto;padding-top:clamp(4px,1vh,10px)!important;overflow:visible}
 .kacheln{flex:1 0 auto;margin:0 auto;max-height:max(300px,30vh);max-width:max(1240px,72vw)}
 .kacheln a{min-height:clamp(74px,23vh,340px);gap:4px;padding:clamp(8px,1.8vh,24px) clamp(12px,1.8vw,24px);border-radius:clamp(12px,2.4vh,20px)}
@@ -103,7 +99,7 @@ footer{flex:none;padding:0 16px;font-size:15px}footer a{min-height:clamp(30px,5v
       <figcaption>Herr Berglehner</figcaption>
     </figure>
   </header>
-  <svg class="schule" viewBox="0 0 1440 522" preserveAspectRatio="xMidYMax meet" role="img" aria-label="Comiczeichnung der Georg-Büchner-Realschule mit Turnhalle, Vorplatz, Skulptur und rotem Ahorn">
+  <svg class="schule" viewBox="0 0 1440 446" preserveAspectRatio="xMidYMax meet" role="img" aria-label="Comiczeichnung der Georg-Büchner-Realschule mit Turnhalle, Vorplatz, Skulptur und rotem Ahorn">
     <defs><pattern id="pkt" width="14" height="14" patternUnits="userSpaceOnUse"><circle cx="4" cy="4" r="2.1" fill="#bfe0ec"/><circle cx="11" cy="11" r="2.1" fill="#bfe0ec"/></pattern><pattern id="sch" width="8" height="8" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.6" fill="#8d897d"/><circle cx="6" cy="6" r="1.6" fill="#8d897d"/></pattern><linearGradient id="aus" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/></linearGradient></defs>
     <g stroke="#111" stroke-linejoin="round" stroke-linecap="round">
 <rect x="-1500" width="4440" height="340" fill="url(#pkt)" stroke="none"/><rect x="-1500" width="4440" height="340" fill="url(#aus)" stroke="none"/>
@@ -754,41 +750,6 @@ footer{flex:none;padding:0 16px;font-size:15px}footer a{min-height:clamp(30px,5v
 <path d="M-1468 378q6 -8 13 -1q7 -6 12 2" fill="none" stroke-width="2"/>
 <path d="M-1472 374q6 -8 13 -1q7 -6 12 2" fill="none" stroke-width="2"/>
 </g>
-<!-- Kreide auf dem Pflaster: m = Mathematik, i = Informatik -->
-<g class="pflaster" stroke="none" text-anchor="middle">
-<text class="i" transform="translate(186 505) rotate(-3)" font-size="25">HTML</text>
-<text class="m" transform="translate(396 507) rotate(2)" font-size="26">V = ⅓ · G · h</text>
-<text class="i" transform="translate(642 505) rotate(-4)" font-size="25">SQL</text>
-<text class="m" transform="translate(820 507) rotate(3)" font-size="28">sin α</text>
-<text class="i" transform="translate(1006 505) rotate(-2)" font-size="23">=SUMME(A1:A5)</text>
-<text class="m" transform="translate(1226 507) rotate(3)" font-size="27">A = r² · π</text>
-<text class="m" transform="translate(262 396) rotate(-6)" font-size="34">π</text>
-<text class="i" transform="translate(500 396) rotate(5)" font-size="26">{ }</text>
-<text class="m" transform="translate(610 396) rotate(-5)" font-size="28">√2</text>
-<text class="i" transform="translate(722 394) rotate(4)" font-size="22">01101</text>
-<image href="bilder/python-logo.png" x="1150" y="352" width="52" height="52"/>
-<text class="m" transform="translate(1312 400) rotate(4)" font-size="36">∞</text>
-<image href="bilder/scratch-logo.png" x="48" y="425" width="122" height="45.5"/>
-<text class="m" transform="translate(262 460) rotate(3)" font-size="26">25 %</text>
-<text class="m" transform="translate(520 460) rotate(-2)" font-size="28">a² + b² = c²</text>
-<text class="i" transform="translate(765 458) rotate(2)" font-size="24">print("Hallo")</text>
-<text class="m" transform="translate(962 460) rotate(-5)" font-size="32">Σ</text>
-<text class="i" transform="translate(1100 460) rotate(3)" font-size="23">if … else</text>
-<text class="m" transform="translate(1310 460) rotate(-3)" font-size="26">y = m · x + t</text>
-</g>
-<!-- Handy: weniger und größere Zeichen -->
-<g class="pflaster handy" stroke="none" text-anchor="middle">
-<text class="m" transform="translate(378 508) rotate(-2)" font-size="36">a² + b² = c²</text>
-<text class="i" transform="translate(616 508) rotate(3)" font-size="32">HTML</text>
-<text class="i" transform="translate(925 508) rotate(-4)" font-size="32">SQL</text>
-<text class="m" transform="translate(1108 505) rotate(3)" font-size="36">sin α</text>
-<text class="m" transform="translate(500 402) rotate(-4)" font-size="46">π</text>
-<text class="m" transform="translate(610 400) rotate(-5)" font-size="40">√2</text>
-<text class="m" transform="translate(722 402) rotate(4)" font-size="42">Σ</text>
-<text class="i" transform="translate(772 462) rotate(2)" font-size="34">print("Hallo")</text>
-<image href="bilder/scratch-logo.png" x="440" y="416" width="150" height="55.9"/>
-<image href="bilder/python-logo.png" x="968" y="410" width="64" height="64"/>
-</g>
 <ellipse cx="925" cy="394" rx="104" ry="13" fill="#8dbb55" stroke-width="2.5"/>
 <path d="M900 392 908 374H942L950 392Z" fill="#8d979d" stroke-width="3"/>
 <path d="M838 322 868 306 908 310 918 344 910 376 868 366Z" fill="#c9d1d5" stroke-width="3.2"/>
@@ -882,7 +843,7 @@ footer{flex:none;padding:0 16px;font-size:15px}footer a{min-height:clamp(30px,5v
   <main>
     <nav class="kacheln" id="kacheln" aria-label="Bereiche">
       <a class="blau" href="mathe.html"><svg viewBox="0 0 76 60" aria-hidden="true"><path d="M6 54V6L70 54ZM18 43H38L18 28Z" fill="#fff" fill-rule="evenodd"/></svg><h2>Mathematik</h2></a>
-      <a class="gruen" href="#informatik"><svg viewBox="0 0 76 60" aria-hidden="true"><rect x="8" y="4" width="60" height="40" rx="5" fill="#fff"/><path d="M28 16 20 24l8 8M48 16l8 8-8 8M41 13 35 35" fill="none" stroke="#2c7a16" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M32 44h12v8h10v5H22v-5h10Z" fill="#fff"/></svg><h2>Informatik</h2></a>
+      <a class="gruen" href="informatik.html"><svg viewBox="0 0 76 60" aria-hidden="true"><rect x="8" y="4" width="60" height="40" rx="5" fill="#fff"/><path d="M28 16 20 24l8 8M48 16l8 8-8 8M41 13 35 35" fill="none" stroke="#2c7a16" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M32 44h12v8h10v5H22v-5h10Z" fill="#fff"/></svg><h2>Informatik</h2></a>
       <a href="#kachel-3"><svg viewBox="0 0 76 60" aria-hidden="true"><path d="M38 12V48M20 30H56" stroke="currentColor" stroke-width="7" stroke-linecap="round"/></svg><h2>Noch frei</h2></a>
       <a href="#kachel-4"><svg viewBox="0 0 76 60" aria-hidden="true"><path d="M38 12V48M20 30H56" stroke="currentColor" stroke-width="7" stroke-linecap="round"/></svg><h2>Noch frei</h2></a>
     </nav>
@@ -892,7 +853,7 @@ footer{flex:none;padding:0 16px;font-size:15px}footer a{min-height:clamp(30px,5v
 </div>
 <script>
 {
-const B={informatik:['Informatik','gruen'],'kachel-3':['Noch frei',''],'kachel-4':['Noch frei','']},$=i=>document.getElementById(i);
+const B={'kachel-3':['Noch frei',''],'kachel-4':['Noch frei','']},$=i=>document.getElementById(i);
 const zeige=()=>{const b=B[location.hash.slice(1)];$('kacheln').hidden=!!b;$('leer').hidden=!b;if(b){$('name').textContent=b[0];$('leer').className='leer '+b[1]}};
 addEventListener('hashchange',zeige);zeige();
 }
