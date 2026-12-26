@@ -39,6 +39,8 @@ Mit Strg + F findest du in `index.html` schnell die richtige Stelle:
 | Logo | `class="logo"` |
 | Zeichnung der Schule | `class="schule"` |
 
+Die Titelseite passt sich der Bildschirmhöhe an, damit man nicht scrollen muss. Längere Texte in den Kacheln machen die Zeichnung der Schule kleiner.
+
 ## Etwas rückgängig machen
 
 GitHub speichert jede Version. In der Datei oben rechts auf **History** klicken, dort die ältere Fassung öffnen und ihren Inhalt wieder übernehmen.
