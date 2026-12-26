@@ -38,7 +38,7 @@ ganz: {
   videos: [],
 },
 geo5: {
-  titel: "Geometrische Grundbegriffe", info: "Geraden, Winkel, Koordinatensystem, Körper", zeichen: "90°",
+  titel: "Geometrische Grundvorstellungen und Grundbegriffe", info: "Geraden, Winkel, Koordinatensystem, Körper", zeichen: "90°",
   merke: [
     "Strecke: zwei Endpunkte. Halbgerade: ein Anfangspunkt. Gerade: kein Anfang, kein Ende.",
     "Winkel: spitz unter 90°, recht genau 90°, stumpf zwischen 90° und 180°.",
@@ -68,7 +68,7 @@ groe: {
   videos: [],
 },
 umf: {
-  titel: "Umfang und Flächeninhalt", info: "Rechteck, Quadrat und zusammengesetzte Figuren", zeichen: "A = l · b",
+  titel: "Umfang und Flächeninhalt ebener Figuren", info: "Rechteck, Quadrat und zusammengesetzte Figuren", zeichen: "A = l · b",
   merke: [
     "Rechteck: A = l · b und u = 2 · (l + b)",
     "Quadrat: A = a² und u = 4 · a",
@@ -144,7 +144,7 @@ fla6: {
   videos: [],
 },
 raum6: {
-  titel: "Rauminhalt", info: "Volumen von Quader und Würfel, Raumeinheiten", zeichen: "V = l · b · h",
+  titel: "Raumgeometrie", info: "Volumen von Quader und Würfel, Raumeinheiten", zeichen: "V = l · b · h",
   merke: [
     "Quader: V = l · b · h",
     "Würfel: V = a³",
@@ -234,7 +234,7 @@ dre7: {
   videos: [],
 },
 rau7: {
-  titel: "Raumgeometrie: Schrägbilder", info: "Lagebeziehungen, Prisma und Pyramide zeichnen", zeichen: "3D",
+  titel: "Raumgeometrie", info: "Lagebeziehungen, Prisma und Pyramide zeichnen", zeichen: "3D",
   merke: [
     "Im Schrägbild werden Strecken nach hinten mit dem Faktor q verkürzt und im Winkel ω gezeichnet.",
     "Oft gilt q = 0,5 und ω = 45°.",
@@ -249,7 +249,7 @@ rau7: {
   videos: [],
 },
 ort7: {
-  titel: "Ortslinien und Ortsbereiche", info: "Kreis, Mittelsenkrechte, Thaleskreis", zeichen: "r = 3 cm",
+  titel: "Geometrische Ortslinien und Ortsbereiche", info: "Kreis, Mittelsenkrechte, Thaleskreis", zeichen: "r = 3 cm",
   merke: [
     "Kreis: alle Punkte mit gleichem Abstand zum Mittelpunkt.",
     "Umkreismittelpunkt: Schnitt der Mittelsenkrechten. Inkreismittelpunkt: Schnitt der Winkelhalbierenden.",
@@ -264,7 +264,7 @@ ort7: {
   videos: [],
 },
 ter7: {
-  titel: "Terme, Gleichungen, Ungleichungen", info: "Vereinfachen und äquivalent umformen", zeichen: "3x = 21",
+  titel: "Terme, Gleichungen und Ungleichungen", info: "Vereinfachen und äquivalent umformen", zeichen: "3x = 21",
   merke: [
     "Nur gleichartige Glieder zusammenfassen: 5x + 2x = 7x, aber 5x + 2 bleibt.",
     "Äquivalenzumformung: auf beiden Seiten dasselbe tun.",
@@ -339,7 +339,7 @@ dre8: {
   videos: [],
 },
 rau8: {
-  titel: "Raumgeometrie: Rotationskörper", info: "Axialschnitte, Symmetrie, Koordinaten im Raum", zeichen: "P(x|y|z)",
+  titel: "Raumgeometrie", info: "Axialschnitte, Symmetrie, Koordinaten im Raum", zeichen: "P(x|y|z)",
   merke: [
     "Zylinder, Kegel und Kugel entstehen durch Rotation einer Figur um eine Achse.",
     "Der Axialschnitt geht durch die Drehachse.",
@@ -354,7 +354,7 @@ rau8: {
   videos: [],
 },
 ter8: {
-  titel: "Terme und binomische Formeln", info: "Ausmultiplizieren, faktorisieren, Extremwerte", zeichen: "(a + b)²",
+  titel: "Terme, Gleichungen und Ungleichungen", info: "Ausmultiplizieren, faktorisieren, Extremwerte", zeichen: "(a + b)²",
   merke: [
     "(a + b)² = a² + 2ab + b²",
     "(a − b)² = a² − 2ab + b²",
@@ -491,7 +491,7 @@ kre9: {
   videos: [],
 },
 rau9: {
-  titel: "Raumgeometrie: Körper berechnen", info: "Volumen und Oberfläche von Prisma bis Kugel", zeichen: "V = ⅓ · G · h",
+  titel: "Raumgeometrie", info: "Volumen und Oberfläche von Prisma bis Kugel", zeichen: "V = ⅓ · G · h",
   merke: [
     "Prisma und Zylinder: V = G · h",
     "Pyramide und Kegel: V = ⅓ · G · h",
@@ -522,7 +522,7 @@ lgs9: {
   videos: [],
 },
 qua9: {
-  titel: "Quadratische Funktionen und Gleichungen", info: "Parabeln, Scheitelpunkt, Lösungsformel", zeichen: "x²",
+  titel: "Quadratische Funktionen und quadratische Gleichungen", info: "Parabeln, Scheitelpunkt, Lösungsformel", zeichen: "x²",
   merke: [
     "Scheitelform: y = a(x − xₛ)² + yₛ mit Scheitel S(xₛ|yₛ)",
     "ax² + bx + c = 0: x = (−b ± √D) : (2a) mit D = b² − 4ac",
@@ -598,7 +598,7 @@ pot10: {
   videos: [],
 },
 exp10: {
-  titel: "Exponentialfunktionen und Logarithmen", info: "Wachstum, Zerfall, Logarithmus", zeichen: "log<sub>2</sub> 32",
+  titel: "Exponentialfunktionen, Logarithmen und Logarithmusfunktionen", info: "Wachstum, Zerfall, Logarithmus", zeichen: "log<sub>2</sub> 32",
   merke: [
     "Wachstum: y = y₀ · kˣ. Bei + 5 % ist k = 1,05, bei − 5 % ist k = 0,95.",
     "logₐ b ist die Zahl, mit der man a potenzieren muss, um b zu erhalten.",
@@ -629,16 +629,16 @@ dat10: {
 },
 };
 
-/* KLASSEN: welche Themen in welcher Klasse stehen. -i = Zweig I, -ii = Zweig II / III */
+/* KLASSEN: Lernbereiche in der Reihenfolge des LehrplanPLUS. ["kürzel", "Name"] = in dieser Klasse anderer Name. -i = Zweig I, -ii = Zweig II / III */
 const KLASSEN = {
   "5": ["nat", "ganz", "geo5", "groe", "umf", "dat5"],
   "6": ["rat", "achs", "fla6", "raum6", "ter6", "pro6"],
   "7-i": ["pot7", "ver7", "dre7", "rau7", "ort7", "ter7", "pro7", "dat7"],
   "7-ii": ["pot7", "ver7", "ort7", "ter7", "pro7", "dat7"],
   "8-i": ["vie8", "dre8", "rau8", "ter8", "bru8", ["fun8", "Funktionen"], "dat8"],
-  "8-ii": ["dv8", "rau7", "ter8", "bru8", ["fun8", "Funktionen"], "dat8"],
+  "8-ii": ["dv8", "rau7", ["ter8", "Terme und Gleichungen"], "bru8", ["fun8", "Funktionen"], "dat8"],
   "9-i": ["ree9", "str9", "rec9", "kre9", "rau9", "lgs9", "qua9", "dat9"],
   "9-ii": ["ree9", "str9", "rec9", "kre9", "fun8", "lgs9", "dat9"],
   "10-i": ["tri10", "abb10", "pot10", "exp10", "dat10"],
-  "10-ii": ["tri10", "rau9", "exp10", "qua9", "dat10"],
+  "10-ii": ["tri10", "rau9", ["exp10", "Exponentialfunktionen, Logarithmen"], "qua9", "dat10"],
 };

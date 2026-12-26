@@ -41,3 +41,4 @@ summary{cursor:pointer;min-height:44px;display:flex;align-items:center;color:var
 footer{background:#11181b;text-align:center;font-size:15px}footer a{color:#fff;display:inline-flex;align-items:center;min-height:44px;margin:0 12px}
 .informatik{--fach:#2c7a16}
 .hinweis{background:var(--stein);padding-bottom:26px;font-size:15px}.hinweis::before{content:"";display:block}
+.nr{display:block;font-size:15px;font-weight:700;color:var(--fach);margin-bottom:4px}.themen .bald .nr{color:inherit}
