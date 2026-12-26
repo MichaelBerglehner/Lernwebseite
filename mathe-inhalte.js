@@ -354,6 +354,21 @@ dat7: {
   ],
   videos: [],
 },
+gw8: {
+  titel: "Grundwissen", bild: "bilder/mathe/gw7.svg", info: "Das kannst du schon aus Klasse 5 bis 7", zeichen: "2³",
+  merke: [
+    "Potenzen mit gleicher Basis multiplizieren: Exponenten addieren, zum Beispiel 2³ · 2² = 2⁵",
+    "Gleichung lösen: auf beiden Seiten dasselbe tun, bis x allein steht.",
+    "Vektor von A nach B: Spitze minus Fuß",
+  ],
+  beispiel: ["4x − 3 = 13", "auf beiden Seiten + 3: 4x = 16", "auf beiden Seiten : 4: x = 4"],
+  aufgaben: [
+    ["Berechne 2³ · 2²", "32", "2³ · 2² = 2⁵ = 32."],
+    ["Löse 3x + 5 = 20. x = ?", "5", "3x = 15, also x = 5."],
+    ["4 Personen brauchen 6 Stunden. Wie viele Stunden brauchen 8 Personen bei gleichem Tempo?", "3", "Doppelt so viele Personen brauchen halb so lange: 6 : 2 = 3."],
+  ],
+  videos: [],
+},
 vie8: {
   titel: "Vierecke", bild: "bilder/mathe/vie8.svg", info: "Eigenschaften von Trapez, Raute, Drachenviereck", zeichen: "α + β = 180°",
   merke: [
@@ -475,6 +490,21 @@ dv8: {
   ],
   videos: [],
 },
+gw9: {
+  titel: "Grundwissen", bild: "bilder/mathe/gw9.svg", info: "Das kannst du schon aus Klasse 5 bis 8", zeichen: "(a + b)²",
+  merke: [
+    "Binomische Formeln: (a + b)² = a² + 2ab + b², (a − b)² = a² − 2ab + b², (a + b)(a − b) = a² − b²",
+    "Gerade: y = mx + t mit Steigung m und y-Achsenabschnitt t",
+    "Wahrscheinlichkeit (alle Ergebnisse gleich wahrscheinlich): Anzahl der günstigen durch Anzahl aller Ergebnisse",
+  ],
+  beispiel: ["(x + 3)²", "a = x und b = 3", "x² + 2 · x · 3 + 3²", "x² + 6x + 9"],
+  aufgaben: [
+    ["Welcher Term ist gleich (x + 5)²?", ["x² + 25", "*x² + 10x + 25", "x² + 5x + 25"], "a = x und b = 5: x² + 2 · x · 5 + 25 = x² + 10x + 25."],
+    ["Gegeben ist y = 2x − 3. Welchen y-Wert hat die Gerade bei x = 4?", "5", "y = 2 · 4 − 3 = 5."],
+    ["Löse 6/x = 2. x = ?", "3", "Mit x multiplizieren: 6 = 2x, also x = 3."],
+  ],
+  videos: [],
+},
 ree9: {
   titel: "Reelle Zahlen", bild: "bilder/mathe/ree9.svg", info: "Quadratwurzeln und Wurzelterme", zeichen: "√2",
   merke: [
@@ -583,7 +613,7 @@ qua9: {
   videos: [],
 },
 dat9: {
-  titel: "Daten und Zufall", bild: "bilder/mathe/dat9.svg", info: "Laplace, Ereignis und Gegenereignis", zeichen: "P(E)",
+  titel: "Daten und Zufall", bild: "bilder/mathe/dat8.svg", info: "Laplace, Ereignis und Gegenereignis", zeichen: "P(E)",
   merke: [
     "Laplace: P(E) = Anzahl günstiger Ergebnisse : Anzahl aller Ergebnisse",
     "Gegenereignis: P(nicht E) = 1 − P(E)",
@@ -681,10 +711,10 @@ const KLASSEN = {
   "6": ["gw6", "rat", "achs", "fla6", "raum6", "ter6", "pro6"],
   "7-i": ["gw7", "pot7", "ver7", "dre7", "rau7", "ort7", "ter7", "pro7", "dat7"],
   "7-ii": ["gw7", "pot7", "ver7", "ort7", "ter7", "pro7", "dat7"],
-  "8-i": ["vie8", "dre8", "rau8", "ter8", "bru8", ["fun8", "Funktionen"], "dat8"],
-  "8-ii": ["dv8", "rau7", ["ter8", "Terme und Gleichungen"], "bru8", ["fun8", "Funktionen"], "dat8"],
-  "9-i": ["ree9", "str9", "rec9", "kre9", "rau9", "lgs9", "qua9", "dat9"],
-  "9-ii": ["ree9", "str9", "rec9", "kre9", "fun8", "lgs9", "dat9"],
+  "8-i": ["gw8", "vie8", "dre8", "rau8", "ter8", "bru8", ["fun8", "Funktionen"], "dat8"],
+  "8-ii": ["gw8", "dv8", "rau7", ["ter8", "Terme und Gleichungen"], "bru8", ["fun8", "Funktionen"], "dat8"],
+  "9-i": ["gw9", "ree9", "str9", "rec9", "kre9", "rau9", "lgs9", "qua9", "dat9"],
+  "9-ii": ["gw9", "fun8", "dat9", "lgs9", "ree9", "kre9", "rec9", "str9"],
   "10-i": ["tri10", "abb10", "pot10", "exp10", "dat10"],
   "10-ii": ["tri10", "rau9", ["exp10", "Exponentialfunktionen, Logarithmen"], "qua9", "dat10"],
 };
