@@ -21,7 +21,6 @@ Kostenlose Lernwebseite für Mathematik und Informatik an der Realschule in Baye
 | `werkstatt/` | Programme, mit denen Claude Bilder, Stunden und Arbeitsblätter erzeugt. Für die Webseite selbst nicht nötig. |
 | `folien.js` | Zeigt den Inhalt jeder Kachel Seite für Seite: eine Aufgabe pro Bildschirm, Pfeile links und rechts, oben der Berg mit dem Fortschritt. |
 | `stunde.js` | Baut die Unterrichtsstunden in Informatik aus Schritten: Lesetext, Lückentext, Zuordnung, Tabelle, Freitext, Fehlersuche. Oben in der Datei stehen alle Arten. |
-| `rechenblatt.js` | Die Übungstabelle für Modul 1.6: rechnet wie Excel (SUMME, MITTELWERT, ANZAHL, MIN, MAX), prüft Aufträge und zeichnet Diagramme. |
 | `werkzeuge.js` | Die Werkzeuge zum Ausprobieren: Morse-Übersetzer, Lampen, Umrechnungs-Training, Pixelbild. |
 | `bilder/informatik/` | Bilder der Kacheln in Informatik. Welches Modul in welcher Klasse steht, legst du unten in `informatik-inhalte.js` bei `KLASSEN` fest. |
 | `bilder/mathe/` | Bilder der Kacheln in Mathematik. Eigenes Bild: Datei hier hochladen und in `mathe-inhalte.js` bei `bild` den Namen eintragen. |

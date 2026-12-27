@@ -16,6 +16,7 @@ def mappe(B,loes):
     for d in B:
         w=wb.create_sheet(d['name'])
         if d['roh']:geheim(w,d,loes);continue
+        if 'ueb' in d:uebung(w,d,loes);continue
         R=d['rows'];n=max(len(r) for r in R);k=d['kopf']
         for z,r in enumerate(R,1):
             for s,v in enumerate(r,1):
@@ -47,6 +48,55 @@ def mappe(B,loes):
         for i in range(5):w.column_dimensions[gl(x+i)].width=10
         w.page_setup.orientation='landscape';w.page_setup.fitToWidth=1;w.page_setup.fitToHeight=0;w.sheet_properties.pageSetUpPr.fitToPage=True
     return wb
+def wert(e):
+    """deutsche Eingabe in Wert und Zahlenformat uebersetzen"""
+    e=str(e);m=re.fullmatch(r'(-?\d+(?:,\d+)?)\s*(€?)',e)
+    if m:v=float(m[1].replace(',','.'));return (int(v) if v==int(v) else v),(ZFX['€'] if m[2] else None)
+    m=re.fullmatch(r'(\d+)[./](\d+)[./](\d+)',e)
+    if m:return datetime.date(int(m[3])+(2000 if int(m[3])<100 else 0),int(m[2]),int(m[1])),'dd.mm.yyyy'
+    m=re.fullmatch(r'(\d+):(\d\d)',e)
+    if m:return datetime.time(int(m[1]),int(m[2])),'hh:mm'
+    return e,None
+def aufgabenfeld(w,x,z,T):
+    h=max(8,sum(1+len(t)//44 for t in T)+len(T)//2)
+    w.merge_cells(start_row=z,start_column=x,end_row=z+h,end_column=x+4);c=w.cell(z,x);c.value='\n'.join(T);c.alignment=Alignment(wrap_text=True,vertical='top');c.fill=fl('E3F1FB');c.font=Font(name='Calibri',size=12)
+    for i in range(5):w.column_dimensions[gl(x+i)].width=10
+def uebung(w,d,loes):
+    t=d['ueb'];n=t['spalten'];auf=[re.sub(r'<[^>]*>','',a) for a in d['auf']];gelb=False
+    for c,e in t['zellen'].items():
+        v,f=wert(e);w[c].value=v
+        if f:w[c].number_format=f
+    felder=lambda b:[c for row in (w[b] if ':' in b else ((w[b],),)) for c in row]
+    for b,f in t.get('format',{}).items():
+        for c in felder(b):
+            if 'fett' in f:c.font=Font(name='Calibri',bold=True)
+            if 'grau' in f:c.fill=fl('DFE4E8')
+    euro=lambda f:any(w[r].number_format==ZFX['€'] for r in re.findall(r'[A-Z]\d+',f.replace('$','')) ) and 'ANZAHL' not in f
+    for _,b,p in d['ziele']:
+        if 'l' not in p:continue
+        l=p['l'];C=felder(b);bezug=isinstance(l,str) and re.match(r'=.*[A-Z]\d',l)
+        if not d['ohne']:
+            for c in C:c.fill=fl('FFF0A3');gelb=True
+        if isinstance(l,str) and l[0]=='=':
+            a=C[0].coordinate;g=en(l)[1:];x0,y0=C[0].column,C[0].row;eu=bool(bezug) and euro(l)
+            for c in C:
+                if eu:c.number_format=ZFX['€']
+                if loes:c.value=schieb(en(l),c.column-x0,c.row-y0)
+            if d['still']:continue
+            w.conditional_formatting.add(b,FormulaRule(formula=[f'AND(ISNUMBER({a}),ABS({a}-({g}))<0.0005)'],fill=fl('BFE8A8'),stopIfTrue=True))
+            if bezug:w.conditional_formatting.add(b,FormulaRule(formula=[f'AND(NOT(ISBLANK({a})),ABS(N({a})-({g}))>=0.0005)'],fill=fl('F9C0BA')))
+        else:
+            for c,e in zip(C,l if isinstance(l,list) else [l]):
+                v,f=wert(e);k=c.coordinate
+                if loes:
+                    c.value=v
+                    if f:c.number_format=f
+                q=f'ABS({k}-DATE({v.year},{v.month},{v.day}))<0.5' if isinstance(v,datetime.date) else f'ABS({k}-TIME({v.hour},{v.minute},0))<0.001' if isinstance(v,datetime.time) else f'ABS({k}-{v})<0.0005' if isinstance(v,(int,float)) else f'{k}="{v}"'
+                w.conditional_formatting.add(k,FormulaRule(formula=[q if isinstance(v,str) else f'AND(ISNUMBER({k}),{q})'],fill=fl('BFE8A8')))
+    for s in range(1,n+1):w.column_dimensions[gl(s)].width=max(12,round(t.get('breiten',{}).get(gl(s),84)/7))
+    w.column_dimensions[gl(n+1)].width=4
+    aufgabenfeld(w,n+2,1,['Aufgaben']+[f'{i}. {a}' for i,a in enumerate(auf,1)]+(['Gelbe Zellen werden grün, wenn sie stimmen.'] if gelb else []))
+    w.page_setup.orientation='landscape';w.page_setup.fitToWidth=1;w.page_setup.fitToHeight=0;w.sheet_properties.pageSetUpPr.fitToPage=True
 def geheim(w,d,loes):
     import random;r=random.Random(5);A=['C12','F9','B15','H11','D14','A10','G13'];W='ZELLTYP'
     w['A1']='Das geheime Wort';w['A1'].font=Font(name='Calibri',bold=True,size=16)
@@ -66,6 +116,8 @@ def geheim(w,d,loes):
     w.column_dimensions['J'].width=12;w.column_dimensions['K'].width=12
 shutil.rmtree('/tmp/lx',ignore_errors=True);os.makedirs('/tmp/lx/in')
 for n,Bl in DATEI.items():
+    Bl.sort(key=lambda d:bool(d.get('zusatz')))
+    assert len({d['name'] for d in Bl})==len(Bl),n
     mappe(Bl,False).save(f'excel/IT-1-6-{n}.xlsx');mappe(Bl,True).save(f'/tmp/lx/in/{n}.xlsx')
 subprocess.run('cd /tmp/lx/in && soffice --headless --convert-to xlsx --outdir ../out *.xlsx',shell=True,capture_output=True,timeout=170)
 WERT={n:load_workbook(f'/tmp/lx/out/{n}.xlsx',data_only=True) for n in DATEI}
@@ -73,13 +125,26 @@ def kz(c):
     v=WERT[c[1]][c[2]][c[3]].value;assert isinstance(v,(int,float)),(c,v);assert abs(v-round(v,2))<1e-6,(c,v);return ('%g'%round(v,2) if abs(v)<1e5 else str(round(v,2))).replace('.',',')
 KZL=[]
 for k in K:
+    erst=True
+    for s in k['schritte']:
+        c=s.get('kontrolle',{}).get('code')
+        if isinstance(c,tuple) and c[0]=='KZ?':
+            v=WERT[c[1]][c[2]][c[3]].value
+            if isinstance(v,(int,float)) and abs(v-round(v,2))<1e-9:s['kontrolle']['code']=('KZ',)+c[1:]
+            else:del s['kontrolle']
+        if s.get('datei'):
+            b=s['text'][0].replace('Blatt ','')
+            s['text'][0]=(f'Lade die Datei herunter und öffne sie in Excel. Klicke auf „Bearbeitung aktivieren“, falls oben ein gelber Balken erscheint. Öffne dann das Blatt {b}.' if erst else f'Wechsle in deiner Excel-Datei zum Blatt {b}.')
+            if not erst:s['noch']=True
+            erst=False
+for k in K:
     for s in k['schritte']:
         c=s.get('kontrolle',{}).get('code')
         if isinstance(c,tuple):s['kontrolle']['code']=kz(c);KZL.append((c[1:],s['kontrolle']['code']))
 print(KZL)
 json.dump(DIAS,open('/tmp/dias.json','w'))
 # Diagrammbilder mit rechenblatt.js zeichnen
-open('/tmp/dia.js','w').write(r"""const fs=require('fs'),R=new Function(fs.readFileSync('rechenblatt.js','utf8')+';return RECHENBLATT')(),D=JSON.parse(fs.readFileSync('/tmp/dias.json'));
+open('/tmp/dia.js','w').write(r"""const fs=require('fs'),R=new Function(fs.readFileSync('werkstatt/rechenblatt.js','utf8')+';return RECHENBLATT')(),D=JSON.parse(fs.readFileSync('/tmp/dias.json'));
 for(const n in D){const d=D[n];fs.writeFileSync('bilder/informatik/i16-dia-'+n+'.svg',R.diagramm(d.art,d.K,d.V,d.titel,{werte:d.werte}).replace('<svg class="dia"','<svg xmlns="http://www.w3.org/2000/svg"').replace('>','><rect width="520" height="300" fill="#fff"/>'))}""")
 subprocess.run(['node','/tmp/dia.js'],check=True)
 def schrift(f):

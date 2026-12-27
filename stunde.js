@@ -2,7 +2,7 @@
    lies (Text), luecke (Lückentext mit [[Lösung]]), paare ([[links, rechts], ...]), ordnen (gruppen + dinge [[Name, Gruppe], ...]),
    tabelle (kopf + zeilen, Lücken als [[Lösung]]), frei (Felder [[Frage, Beispiel-Lösung], ...]), finde (teile [[Text, Grund oder ""], ...]),
    aufgaben (wie bei den Themen), werkzeug (name, daten), auftrag (Liste), blatt (Aufgabe auf dem Arbeitsblatt, mit loesung oder kontrolle),
-   excel (wie blatt, dazu datei: Excel-Datei im Ordner excel), rechenblatt (Übungstabelle mit tabelle und auftraege, siehe rechenblatt.js),
+   excel (wie blatt, dazu datei: Excel-Datei im Ordner excel),
    memo (Kartenpaare [[blau, gelb], ...]), schloesser (Aufgaben nacheinander, ende), check (Liste zum Abhaken).
    Dazu bei jedem Schritt möglich: min (Minuten), blatt (Nummer der Aufgabe auf dem Arbeitsblatt), stopp (Hinweis zum Besprechen),
    zusatz ("Für Schnelle" oder "Hausaufgabe", zählt nicht zur Zeit). Beim Kapitel: arbeitsblatt (PDF) und material (was man braucht). */
@@ -11,8 +11,8 @@ const misch=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.r
 const wahl=(liste,name)=>`<select aria-label="${name}"><option value="">…</option>${misch([...new Set(liste)]).map(w=>`<option>${w}</option>`).join("")}</select>`;
 const L=/\[\[(.*?)\]\]/g;
 const pruefen='<div class="pruefzeile"><button type="button" class="pr">Prüfen</button><button type="button" class="hell lo">Lösung zeigen</button><div class="antwort" role="status"></div></div>';
-const PRUEFBAR=["luecke","paare","ordnen","tabelle","finde","memo","rechenblatt"];
-const anzahl=k=>k.schritte.reduce((n,s)=>n+(s.aufgaben?.length||+(PRUEFBAR.includes(s.art)&&(s.art!="rechenblatt"||!!s.auftraege))),0);
+const PRUEFBAR=["luecke","paare","ordnen","tabelle","finde","memo"];
+const anzahl=k=>k.schritte.reduce((n,s)=>n+(s.aufgaben?.length||+PRUEFBAR.includes(s.art)),0);
 const absatz=T=>T.map(t=>/^<(div|ul|ol)/.test(t)?t:`<p>${t}</p>`).join("");
 const html={
 lies:s=>`${s.bild?`<img class="gross-bild" src="${s.bild}" alt="${s.alt||""}">`:""}${absatz(s.text)}`,
@@ -23,14 +23,13 @@ tabelle:s=>{let i=0;const feld=c=>String(c).replace(L,()=>`<input type="text" au
 frei:s=>`${s.felder.map(([f,m],i)=>`<label class="frei"><b>${f}</b><textarea rows="${s.zeilen||2}"></textarea></label>`).join("")}${s.felder.some(f=>f[1])?`<details><summary>Beispiel-Lösung zeigen</summary><ul>${s.felder.filter(f=>f[1]).map(([f,m])=>`<li>${m}</li>`).join("")}</ul></details>`:""}<p class="quelle">Deine Texte werden nicht gespeichert. Schreib sie ab oder drucke diese Seite.</p><div class="knoepfe"><button type="button" class="hell druck">Seite drucken</button></div>`,
 finde:s=>`<div class="suche"><div class="profil">${s.teile.map(([t],i)=>`<button type="button" aria-pressed="false">${t}</button>`).join("")}</div><div><p class="stand" role="status"></p><ul class="gruende"></ul></div></div>`,
 werkzeug:()=>'<div class="wz"></div>',
-blatt:s=>`${absatz(s.text)}${s.datei?`<p><a class="laden" href="excel/${s.datei}.xlsx" download>Excel-Datei herunterladen</a></p>`:""}${s.kontrolle?`<form class="kontrolle"><label><b>${s.kontrolle.frage}</b><input type="text" inputmode="numeric" autocomplete="off"></label><button>Lösung öffnen</button></form><div class="antwort" role="status"></div><div class="loesung" hidden>${s.loesung}</div>`:s.loesung?`<details><summary>Lösung vergleichen</summary><div class="loesung">${s.loesung}</div></details>`:""}`,
-rechenblatt:()=>'<div class="rb"></div>',
+blatt:s=>`${absatz(s.text)}${s.datei?`<p><a class="laden${s.noch?" hell":""}" href="excel/${s.datei}.xlsx" download>${s.noch?"Datei noch einmal laden":"Excel-Datei herunterladen"}</a></p>`:""}${s.kontrolle?`<form class="kontrolle"><label><b>${s.kontrolle.frage}</b><input type="text" inputmode="numeric" autocomplete="off"></label><button>Lösung öffnen</button></form><div class="antwort" role="status"></div><div class="loesung" hidden>${s.loesung}</div>`:s.loesung?`<details><summary>Lösung vergleichen</summary><div class="loesung">${s.loesung}</div></details>`:""}`,
 memo:s=>`<div class="memo">${misch(s.paare.flatMap(([a,b],i)=>[[a,i,"a"],[b,i,"b"]])).map(([t,i,k])=>`<button type="button" class="${k}" data-i="${i}" aria-pressed="false">${t}</button>`).join("")}</div><p class="stand" role="status"></p>`,
 check:s=>`<ul class="check">${s.liste.map(m=>`<li><label><input type="checkbox"> ${m}</label></li>`).join("")}</ul>`,
 auftrag:s=>`<ol>${s.liste.map(m=>`<li>${m}</li>`).join("")}</ol>`,
 };
 html.excel=html.blatt;
-const NAME={excel:"Arbeite in Excel",rechenblatt:"Übungstabelle",lies:"Lies",luecke:"Lückentext",paare:"Ordne zu",ordnen:"Entscheide",tabelle:"Fülle aus",frei:"Schreib auf",finde:"Finde die Fehler",aufgaben:"Löse",werkzeug:"Probier aus",auftrag:"Auftrag",blatt:"Arbeitsblatt",memo:"Finde die Paare",schloesser:"Knacke die Schlösser",check:"Hake ab"};
+const NAME={excel:"Arbeite in Excel",lies:"Lies",luecke:"Lückentext",paare:"Ordne zu",ordnen:"Entscheide",tabelle:"Fülle aus",frei:"Schreib auf",finde:"Finde die Fehler",aufgaben:"Löse",werkzeug:"Probier aus",auftrag:"Auftrag",blatt:"Arbeitsblatt",memo:"Finde die Paare",schloesser:"Knacke die Schlösser",check:"Hake ab"};
 // Felder vergleichen und einfärben
 function felder(el,F,soll,gleich,gut){
   const out=el.querySelector(".antwort"),wert=f=>f.value;
@@ -50,8 +49,6 @@ function aktiv(el,s,h,gut){
   if(s.art=="finde"){const alle=s.teile.filter(t=>t[1]).length,st=el.querySelector(".stand"),li=el.querySelector(".gruende");let n=0;const zeig=x=>st.textContent=`${n} von ${alle} gefunden. ${x||""}`;zeig();
     el.querySelectorAll(".profil button").forEach((b,i)=>b.onclick=()=>{if(b.classList.contains("ja"))return;const g=s.teile[i][1];if(!g)return zeig("Diese Stelle ist in Ordnung. Such weiter!");b.classList.add("ja");b.setAttribute("aria-pressed",true);n++;li.insertAdjacentHTML("beforeend",`<li>${g}</li>`);zeig(n==alle?"Super, du hast alles entdeckt!":"");if(n==alle)gut()})}
   if(s.art=="werkzeug")WERKZEUGE[s.name].bau(el.querySelector(".wz"),s.daten);
-  if(s.art=="rechenblatt"){const L=el.closest(".folie").querySelector(".auftraege");L?.querySelectorAll(".hilfe").forEach(b=>b.onclick=()=>{const zu=!b.nextElementSibling.hidden;L.querySelectorAll(".hilfe").forEach(x=>{x.setAttribute("aria-expanded",x==b&&!zu);x.nextElementSibling.hidden=x!=b||zu});dispatchEvent(new Event("resize"))})}
-  if(s.art=="rechenblatt")RECHENBLATT.bau(el.querySelector(".rb"),s.tabelle,s.auftraege,el.closest(".folie").querySelector(".auftraege"),gut);
   if(s.kontrolle){const out=el.querySelector(".antwort"),lo=el.querySelector(".loesung");let n=0;el.querySelector("form").onsubmit=e=>{e.preventDefault();const w=el.querySelector("input").value;if(!w.trim())return;
     if(h.stimmt(w,s.kontrolle.code)){out.className="antwort gut";out.textContent="Die Kontrollzahl stimmt. Vergleiche jetzt genau.";lo.hidden=false}
     else if(++n<3){out.className="antwort falsch";out.textContent="Diese Kontrollzahl passt nicht. Rechne noch einmal nach."}
@@ -67,9 +64,9 @@ const start=k=>`<p class="gross-text">${k.start}</p><div class="material"><div><
 return {anzahl,start,folien(k,h){
   const pflicht=k.schritte.filter(s=>!s.zusatz).length;
   return k.schritte.flatMap((s,i)=>{
-    const f={art:s.art,name:NAME[s.art],titel:s.titel,info:s.info,stopp:s.stopp,min:s.min,zusatz:s.zusatz,g:"s"+i,anker:String(i+1),pdf:s.blatt&&k.arbeitsblatt,zaehl:s.zusatz?"":`Schritt ${i+1} von ${pflicht}`,kurz:"Schritt "+(i+1),liste:s.auftraege?`<ol class="auftraege">${s.auftraege.map(a=>`<li>${a[0]} <button type="button" class="hilfe" aria-expanded="false" aria-label="Hilfe zu diesem Auftrag">?</button><span class="tipp" hidden>${a[2].tipp?a[2].tipp+" ":""}${RECHENBLATT.loesung(a)}</span></li>`).join("")}</ol>`:""};
+    const f={art:s.art,name:NAME[s.art],titel:s.titel,info:s.info,stopp:s.stopp,min:s.min,zusatz:s.zusatz,g:"s"+i,anker:String(i+1),pdf:s.blatt&&k.arbeitsblatt,zaehl:s.zusatz?"":`Schritt ${i+1} von ${pflicht}`,kurz:"Schritt "+(i+1)};
     if(s.blatt)f.name=s.art=="blatt"?"Arbeitsblatt, Aufgabe "+s.blatt:NAME[s.art]+" und Arbeitsblatt, Aufgabe "+s.blatt;
-    if(!s.aufgaben)return {...f,key:i,pruefbar:PRUEFBAR.includes(s.art)&&(s.art!="rechenblatt"||!!s.auftraege),html:html[s.art](s),aktiv:(el,gut)=>aktiv(el,s,h,gut)};
+    if(!s.aufgaben)return {...f,key:i,pruefbar:PRUEFBAR.includes(s.art),html:html[s.art](s),aktiv:(el,gut)=>aktiv(el,s,h,gut)};
     // Mehrere Aufgaben in einem Schritt: jede bekommt eine eigene Seite
     const n=s.aufgaben.length;
     return s.aufgaben.map((a,j)=>({...f,teil:j+1,von:n,anker:i+1+(j?"."+(j+1):""),stopp:j==n-1?s.stopp:"",key:i+"."+j,pruefbar:true,sperre:s.art=="schloesser",html:h.frage(a,i+"-"+j)+(s.ende&&j==n-1?`<p class="ende" hidden>${s.ende}</p>`:""),
