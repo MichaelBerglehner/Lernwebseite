@@ -2,7 +2,7 @@
    ANTWORT.passt(Eingabe, Lösung) liefert {ok: richtig?, m: Hinweis, wenn fast alles stimmt}. Eine Lösung ist
    eine Zahl (12.5), ein Bruch "3/4" (gleichwertige Brüche und Dezimalzahlen gelten auch, "!3/4" verlangt den gekürzten Bruch),
    ein Term "term:5x+4" (fertig zusammengefasst, Reihenfolge egal), eine Funktionsgleichung "y=0,5x²-2x-5" (mit oder ohne y=, jede Form),
-   mehrere Zahlen "2;-3" (Reihenfolge egal) oder eine Liste davon (eine genügt). */
+   mehrere Zahlen "2;-3" (Reihenfolge egal), eine gerundete Zahl "≈5,39" (kleine Abweichungen durch Zwischenrunden gelten auch) oder eine Liste davon (eine genügt). */
 const ANTWORT=(()=>{
 const HOCH="⁰¹²³⁴⁵⁶⁷⁸⁹",glatt=s=>String(s).trim().toLowerCase().replace(/[−–—]/g,"-").replace(/[\u00a0\u202f\u2009]/g," ").replace(/[·×∙]/g,"*").replace(/÷/g,":");
 // Zahl, Bruch oder gemischte Zahl. Einheiten dahinter werden überlesen. Punkt und Leerzeichen als Tausendertrennung sind erlaubt: Dann gibt es zwei Lesarten.
@@ -35,7 +35,10 @@ function passt(ein,soll){
   if(Array.isArray(soll)){let r={ok:false};for(const s of soll){const x=passt(ein,s);if(x.ok)return x;if(x.m)r=x}return r}
   if(!String(ein).trim())return {ok:false,m:"Schreib zuerst eine Antwort hinein."};
   if(typeof soll=="number")return {ok:zahlen(ein).some(z=>nah(z.v,soll))};
-  if(soll.startsWith("term:")){const t=soll.slice(5),r=gleich(ein,t);if(r==null)return {ok:false,m:"Das kann ich nicht lesen. Schreib den Term zum Beispiel so: 3x − 5"};if(!r)return {ok:false};
+  if(soll[0]=="≈"){const S=+soll.slice(1).replace("-","-").replace(",","."),d=(soll.split(",")[1]||"").length,T=zahlen(ein).map(z=>z.v).sort((a,b)=>Math.abs(a-S)-Math.abs(b-S))[0];if(T==null)return {ok:false,m:"Schreib eine Zahl, zum Beispiel 12,34"};const ab=Math.abs(T-S);
+    if(ab<=.5000001*10**-d)return {ok:true};if(ab<=Math.max(1.5*10**-d,Math.abs(S)*.004))return {ok:true,m:"Kleiner Unterschied: Rechne im Taschenrechner mit allen Stellen weiter und runde erst am Ende."};
+    if(nah(T,-S))return {ok:false,m:"Der Betrag stimmt, aber achte auf das Vorzeichen."};return {ok:false,m:ab<=Math.abs(S)*.03?"Ganz knapp daneben. Hast du zwischendurch gerundet oder dich vertippt?":""}}
+  if(soll.startsWith("term:")){ein=String(ein).replace(/^[^=]*=\s*(?=[^=]*$)/,"");const t=soll.slice(5),r=gleich(ein,t);if(r==null)return {ok:false,m:"Das kann ich nicht lesen. Schreib den Term zum Beispiel so: 3x − 5"};if(!r)return {ok:false};
     if(glieder(ein)>glieder(t)||/\(/.test(ein)&&!/\(/.test(t))return {ok:false,m:/\(/.test(ein)&&!/\(/.test(t)?"Der Wert stimmt, aber löse die Klammer noch auf.":"Der Wert stimmt, aber fasse noch weiter zusammen."};return {ok:true}}
   if(/^[yf]\S*\s*=/.test(glatt(soll))){const o=s=>glatt(s).replace(/^\s*[a-z][\wₐ-ₜ]*(\(x\))?\s*[:=]\s*(y\s*=)?/,""),r=gleich(o(ein),o(soll));return r==null?{ok:false,m:"Das kann ich nicht lesen. Schreib zum Beispiel: y = 2x² − 3"}:{ok:r}}
   if(soll.includes(";")){const S=soll.split(";").map(x=>zahlen(x)[0].v),E=glatt(ein).replace(/x\s*[₁₂12]?\s*=/g," ").replace(/[{}]/g,"").split(/\s*(?:;|und|oder|\||\/(?=\s))\s*|,\s+/).filter(Boolean).map(zahlen);if(E.some(e=>!e.length))return {ok:false,m:"Trenne die Zahlen mit einem Strichpunkt, zum Beispiel: 2 ; −3"};if(E.length<S.length)return {ok:false,m:E.some(e=>S.some(s=>e.some(z=>nah(z.v,s))))?`Eine stimmt. Gesucht sind ${S.length} Zahlen, getrennt mit einem Strichpunkt.`:`Gesucht sind ${S.length} Zahlen, getrennt mit einem Strichpunkt.`};const rest=[...S];for(const e of E){const k=rest.findIndex(s=>e.some(z=>nah(z.v,s)));if(k<0)return {ok:false};rest.splice(k,1)}return {ok:!rest.length}}

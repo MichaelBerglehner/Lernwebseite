@@ -7,6 +7,7 @@
    vektor und pixel (Aufträge in der Vektorwerkstatt oder Pixelwerkstatt, siehe werkstatt.js: text, bild, start, ziel, datei, auftraege; k ist die Kurzform für die Liste),
    web (Aufträge in der Webwerkstatt, Angaben wie bei vektor und pixel, siehe web.js und webvorlagen.js),
    memo (Kartenpaare [[blau, gelb], ...]), schloesser (Aufgaben nacheinander, ende), check (Liste zum Abhaken).
+   Bei lies steht das Bild mit neben: true links neben dem Text.
    Dazu bei jedem Schritt möglich: hilfe (Liste mit Tipps, die nacheinander erscheinen), min (Minuten), blatt (Nummer der Aufgabe auf dem Arbeitsblatt), stopp (Hinweis zum Besprechen),
    zusatz ("Für Schnelle" oder "Hausaufgabe", zählt nicht zur Zeit). Beim Kapitel: arbeitsblatt (PDF) und material (was man braucht), blattname und blatttext (wenn das PDF kein Arbeitsblatt ist), ohne: true (Kachel ohne Nummer). */
 const STUNDE = (() => {
@@ -26,7 +27,7 @@ const PROGRAMM={vektor:"Vektorwerkstatt",pixel:"Pixelwerkstatt",web:"Webwerkstat
 const anzahl=k=>k.schritte.reduce((n,s)=>n+(s.aufgaben?.length||+PRUEFBAR.includes(s.art)),0);
 const absatz=T=>T.map(t=>/^<(div|ul|ol|pre|figure|table)/.test(t)?t:`<p>${t}</p>`).join("");
 const html={
-lies:s=>`${s.bild?`<img class="gross-bild" src="${s.bild}" alt="${s.alt||""}">`:""}${absatz(s.text)}`,
+lies:s=>s.bild&&s.neben?`<div class="mit-bild"><img class="gross-bild" src="${s.bild}" alt="${s.alt||""}"><div>${absatz(s.text)}</div></div>`:`${s.bild?`<img class="gross-bild" src="${s.bild}" alt="${s.alt||""}">`:""}${absatz(s.text)}`,
 luecke:s=>{const w=[...s.text.matchAll(L)].map(m=>m[1]);let i=0;const t=s.text.replace(L,()=>wahl(w,"Lücke "+ ++i));return (s.code?`<pre class="code luecke">${t}</pre>`:`<p class="luecke">${t}</p>`)+pruefen},
 paare:s=>`${s.bild?`<div class="mit-bild${s.paare.length>6?" hoch":""}"><img class="gross-bild" src="${s.bild}" alt="${s.alt||""}">`:""}<ul class="paare${s.gross?" kacheln":s.bilder?" bilder":""}">${s.paare.map(([a])=>`<li><b${s.gross?' class="riesig"':''}>${a}</b>${wahl(s.paare.map(p=>p[1]),"Passt zu "+ohne(a))}</li>`).join("")}</ul>${s.bild?"</div>":""}`+pruefen,
 ordnen:s=>`<ul class="ordnen${s.dinge.length>5?" viele":""}">${s.dinge.map(([a],i)=>`<li><b>${a}</b><span role="group" aria-label="${ohne(a)}">${s.gruppen.map((g,j)=>`<button type="button" data-g="${j}" aria-pressed="false">${g}</button>`).join("")}</span></li>`).join("")}</ul>`+pruefen,
