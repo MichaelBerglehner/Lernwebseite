@@ -31,7 +31,7 @@ const stand=(k,t)=>t.kapitel?t.kapitel.reduce(([n,g],c,i)=>[n+(geloest[k+"."+(i+
 function kapitel(p,i){
   const x=KLASSEN[p][i],m=id(x),t=THEMEN[m];
   haupt.innerHTML=`<a class="zur" href="#${p}">← Übersicht Klasse ${parseInt(p)}</a><p class="nr">Modul ${t.nr}</p><div class="zeile"><h2>${titel(x)}</h2></div>
-  <ul class="themen">${t.kapitel.map((c,j)=>{const n=geloest[m+"."+(j+1)]?.size;return `<li><a href="#${p}-${m}-${j+1}">${bild(c,j)}<h3><span>${j+1}: ${c.titel}</span></h3>${n?`<small>${n} von ${umfang(c)} gelöst</small>`:""}</a></li>`}).join('')}</ul>`;
+  <ul class="themen">${t.kapitel.map((c,j)=>{const n=geloest[m+"."+(j+1)]?.size;return `<li><a href="#${p}-${m}-${j+1}">${bild(c,j)}<h3><span>${c.ohne?"":j+1+": "}${c.titel}</span></h3>${n?`<small>${n} von ${umfang(c)} gelöst</small>`:""}</a></li>`}).join('')}</ul>`;
 }
 function liste(k){
   const p=KLASSEN[k+"-i"]?k+'-'+zweig:String(k);
@@ -67,8 +67,8 @@ function thema(p,i,c,anker){
   else if(t.links)F.push({art:"links",name:"Prüfungen",titel:"Prüfungen zum Üben",g:"links",anker:"pruefungen",info:"Die Links öffnen die Seiten des ISB, des Staatsinstituts für Schulqualität und Bildungsforschung.",html:t.links.map(([n,l])=>`<div class="pruef"><h3>${esc(n)}</h3>${l.map(([a,u])=>`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(a)}</a>`).join('')}</div>`).join('')});
   else F.push(...t.aufgaben.map((a,j)=>({art:"aufgaben",name:"Löse",titel:`Aufgabe ${j+1}`,g:"a"+j,anker:String(j+1),zaehl:`Aufgabe ${j+1} von ${n}`,kurz:"Offen",key:j,pruefbar:true,html:frage(a,j),tipps:tippsZu(a),aktiv:(el,gut)=>frageAktiv(el.querySelector('.q'),a,gut)})));
   if(!t.links){const e={art:"ende",g:"ende",anker:"ende",titel:"Geschafft!"},z=F.findIndex(f=>f.zusatz);z<0?F.push(e):F.splice(z,0,e)}
-  FOLIEN.bau({basis:`#${p}-${m}${K?"-"+(c+1):""}`,titel:K?`${c+1}: ${name}`:vor(p,i,x)+name,zur:[`#${p}${K?"-"+m:""}`,K?"Alle Kapitel":"Klasse "+parseInt(p)],folien:F,danach,fertig:geloest[key]=geloest[key]||new Set,
-    schluss:(t.arbeitsblatt?"<p>Speichere jetzt dein Arbeitsblatt auf dem Tablet.</p>":"")+(t.videos?.length?`<p>Videos zum Thema: ${t.videos.map(([n,u])=>`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(n)}</a>`).join(", ")}</p>`:"")},anker);
+  FOLIEN.bau({basis:`#${p}-${m}${K?"-"+(c+1):""}`,titel:K?(t.ohne?"":c+1+": ")+name:vor(p,i,x)+name,zur:[`#${p}${K?"-"+m:""}`,K?"Alle Kapitel":"Klasse "+parseInt(p)],folien:F,danach,fertig:geloest[key]=geloest[key]||new Set,
+    schluss:(t.arbeitsblatt&&!t.blattname?"<p>Speichere jetzt dein Arbeitsblatt auf dem Tablet.</p>":"")+(t.videos?.length?`<p>Videos zum Thema: ${t.videos.map(([n,u])=>`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(n)}</a>`).join(", ")}</p>`:"")},anker);
 }
 function zeige(e){
   const [adresse,anker]=location.hash.slice(1).split('/'),h=adresse.split('-');let k=+h.shift();if(!STUFEN.includes(k))k=STUFEN[0];

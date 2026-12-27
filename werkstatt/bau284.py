@@ -12,7 +12,7 @@ for n,d in enumerate(K,1):
 os.makedirs('/tmp/w',exist_ok=True);json.dump(L,open('/tmp/w/l284.json','w'),ensure_ascii=False)
 o='i284: {\n  nr: "2.8.4", titel: "Webdesign", bild: "bilder/informatik/i284.svg", info: "HTML für Inhalt, CSS für Aussehen", zeichen: "&lt;/&gt;",\n  kapitel: [\n'
 for d in K:
-    o+='  {\n    '+', '.join(f'{x}: {J(d[x])}' for x in('titel','bild','info'))+',\n    '+(f'arbeitsblatt: {J(d["arbeitsblatt"])}, ' if 'arbeitsblatt' in d else '')+f'material: {J(d["material"])},\n    start: {J(d["start"])},\n    schritte: [\n'
+    o+='  {\n    '+', '.join(f'{x}: {J(d[x])}' for x in('titel','bild','info'))+',\n    '+''.join(f'{x}: {J(d[x])}, ' for x in('ohne','arbeitsblatt','blattname','blatttext') if x in d)+f'material: {J(d["material"])},\n    start: {J(d["start"])},\n    schritte: [\n'
     for s in d['schritte']:
         s={a:b for a,b in s.items() if a!='ab'};kurz={a:b for a,b in s.items() if not isinstance(b,list) or a in('gruppen','kopf')};lang={a:b for a,b in s.items() if a not in kurz}
         o+='      { '+', '.join(f'{a}: {J(b)}' for a,b in kurz.items())+(',\n'+''.join(liste(a,b,'        ') for a,b in lang.items())+'      },\n' if lang else ' },\n')
@@ -49,7 +49,7 @@ seiten={}
 with sync_playwright() as p:
     b=p.chromium.launch(executable_path='/usr/bin/google-chrome',args=['--no-sandbox','--allow-file-access-from-files']);g=b.new_page()
     for i,d in enumerate(K,1):
-        if 'arbeitsblatt' not in d:continue
+        if not any('ab' in s for s in d['schritte']):continue   # Kapitel 15: Die Angabe baut probe284.py
         ab=''.join(f'<section><h2><b>{s["blatt"]}</b> {s["titel"]}<i>Webseite, Schritt {k+1}</i></h2>{s["ab"]}</section>' for k,s in enumerate(d['schritte']) if 'ab' in s)
         ab=re.sub(r'_{4,}',lambda m:f'<u class="l" style="width:{len(m[0])*2.1:.0f}mm"></u>',ab)
         h=f'<!doctype html><html lang="de"><meta charset="utf-8"><title>{d["titel"]}</title><style>{CSS}</style><header><p>Informationstechnologie, Modul 2.8.4 Webdesign, Kapitel {i}</p><h1>{d["titel"]}</h1><p class="name"><span>Name:</span><span>Klasse:</span><span>Datum:</span></p></header>{ab}'

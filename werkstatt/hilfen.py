@@ -443,7 +443,11 @@ H['2.8.4']={
 "Teste dich":"max-width heißt „höchstens so breit“."},
 14:{"Rundgang mit Rückmeldung":"Gute Rückmeldung sagt genau, was gemeint ist: nicht „schön“, sondern „Das Menü findet man sofort“.|Formuliere den Tipp als Vorschlag: „Ich würde die Schrift größer machen, weil …“",
 "Ab ins Internet?":"Ein Webserver ist ein Computer, der immer läuft und deine Dateien an alle schickt, die sie aufrufen. Die Domain ist seine Adresse, zum Beispiel br.de.",
-"Fünf Schlösser":"Denk an die Kapitel 2, 6, 5, 11 und 10, in dieser Reihenfolge.|Bei der Karte: Innenabstand und Rahmen zählen links und rechts."}}
+"Fünf Schlösser":"Denk an die Kapitel 2, 6, 5, 11 und 10, in dieser Reihenfolge.|Bei der Karte: Innenabstand und Rahmen zählen links und rechts."},
+15:{"Bist du bereit?":"Unsicher bei mehreren Punkten? Öffne in jedem Kapitel „Teste dich“. Das dauert nur drei Minuten und zeigt dir schnell, was fehlt.",
+"So läuft es ab":"Eine ZIP-Datei ist wie ein Karton: Darin liegen alle Dateien der Webseite. Du öffnest den ganzen Karton in der Webwerkstatt, auspacken musst du ihn nicht.|Der Prüfer ist die Zeile unter dem Code. Er sagt dir, in welcher Zeile ein Fehler steckt. Klicke darauf, dann springst du hin.",
+"Die Probeprüfung":"Datei nicht gefunden? Drücke im Browser Strg + J. Dort stehen alle Downloads.|Öffne die ZIP-Datei nicht mit einem Doppelklick. Das übernimmt die Webwerkstatt: Datei, Öffnen.|Die Zeit reicht nicht? Mach nach der Meldung einfach weiter und merke dir, wie weit du in 35 Minuten gekommen bist. Beim zweiten Mal geht es schneller.",
+"Was heißt dein Ergebnis?":"Ein ✗ heißt: Diese Stelle fehlt noch oder stimmt nicht genau. Klicke auf „Weiterarbeiten“, verbessere sie und werte noch einmal aus.|Nimm dir nicht alles auf einmal vor. Ein Kapitel am Tag reicht."}}
 def maske(f):
     """Formel mit Luecke: die letzte Adresse fehlt"""
     L='<i class="loch"></i>';g,n=_re.subn(r'\$?[A-Z]\$?\d+(\)*)$',lambda m:L+m[1],f)

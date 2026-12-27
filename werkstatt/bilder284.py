@@ -123,6 +123,16 @@ b=strahl('#ffe39a','#ffefc2',285,160)+fenster(28,82,196,166,'#fff',tab=78,adr=Fa
 b+=P('M246 98Q222 98 226 124T264 156','none',12)+P('M246 98Q222 98 226 124T264 156','none',5,'#ffb52e')+P('M326 98Q350 98 346 124T308 156','none',12)+P('M326 98Q350 98 346 124T308 156','none',5,'#ffb52e')+P('M242 84H330Q330 166 286 174 242 166 242 84Z','#ffd21f',5.5)+P('M278 172H294L298 212H274Z','#ffb52e',5)+r(252,212,68,26,'#7a4a21',4,5)+mono(286,136,'</>',27,'#111',.5)+L('M254 96Q254 128 264 144',5,'#fff7c9')
 sv(14,b)
 
+# 15 Probeprüfung: Aufgabenblatt und Stoppuhr
+ku=lambda x,y,R,g:(x+R*math.sin(math.radians(g)),y-R*math.cos(math.radians(g)))
+b=strahl('#bcdff7','#d8edfb',282,150)+tisch(236,'#c98a4b')
+b+=Gr('rotate(-5 120 150)',r(34,40,176,192,'#fff',5,5.5)+r(50,56,104,18,'#2c7a16',4,0)+mono(102,70,'PROBE',15,'#fff',.5)+r(166,54,30,22,'#fff',4,3.5)+mono(181,70,'/40',11,'#111',.5)
+  +''.join(nr(62,y,i+1,'#ffe14d',12)+strich(84,y-5,w,'#6f7b82',5)+strich(84,y+8,w*.7,'#b9c3c9',5)+(haken(190,y,.85) if i<2 else r(181,y-9,18,18,'#fff',3,3)) for i,(y,w) in enumerate(((100,82),(134,74),(168,86),(202,66)))))
+X,Y=284,154;b+=r(X-9,Y-94,18,20,'#8b969b',2,4.5)+r(X-18,Y-108,36,17,'#e8483b',5,5)+Gr(f'rotate(38 {X} {Y})',r(X-8,Y-92,16,18,'#8b969b',3,4.5))
+b+=ci(X,Y,74,'#ffd21f',6)+ci(X,Y,57,'#fff',5);e=ku(X,Y,54,210);b+=P(f'M{X} {Y}V{Y-54}A54 54 0 1 1 {e[0]:.1f} {e[1]:.1f}Z','#cdeebc',0)
+b+=''.join(L('M{:.1f} {:.1f}L{:.1f} {:.1f}'.format(*ku(X,Y,50,g),*ku(X,Y,42 if g%90 else 38,g)),4 if g%90 else 6) for g in range(0,360,30) if g!=90)+L('M{} {}L{:.1f} {:.1f}'.format(X,Y,*ku(X,Y,40,210)),7,'#c8102e')+ci(X,Y,7,'#111',0)+mono(X+24,Y+9,'35',24,'#111',.5)
+sv(15,b)
+
 # ================= Zeichnungen in den Stunden =================
 # Element mit fuenf Nummern
 T=[('<p ','t'),('lang','a'),('=','t'),('"en"','w'),('>','t'),('Hello','x'),('</p>','t')];x0=34;s=34;m=MG['a'].width*s/MU

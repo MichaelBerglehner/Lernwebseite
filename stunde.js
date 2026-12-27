@@ -8,7 +8,7 @@
    web (Aufträge in der Webwerkstatt, Angaben wie bei vektor und pixel, siehe web.js und webvorlagen.js),
    memo (Kartenpaare [[blau, gelb], ...]), schloesser (Aufgaben nacheinander, ende), check (Liste zum Abhaken).
    Dazu bei jedem Schritt möglich: hilfe (Liste mit Tipps, die nacheinander erscheinen), min (Minuten), blatt (Nummer der Aufgabe auf dem Arbeitsblatt), stopp (Hinweis zum Besprechen),
-   zusatz ("Für Schnelle" oder "Hausaufgabe", zählt nicht zur Zeit). Beim Kapitel: arbeitsblatt (PDF) und material (was man braucht). */
+   zusatz ("Für Schnelle" oder "Hausaufgabe", zählt nicht zur Zeit). Beim Kapitel: arbeitsblatt (PDF) und material (was man braucht), blattname und blatttext (wenn das PDF kein Arbeitsblatt ist), ohne: true (Kachel ohne Nummer). */
 const STUNDE = (() => {
 const misch=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 const wahl=(liste,name)=>`<select aria-label="${name}"><option value="">…</option>${misch([...new Set(liste)]).map(w=>`<option>${w}</option>`).join("")}</select>`;
@@ -36,7 +36,7 @@ finde:s=>`<div class="suche${s.bild?" mitbild":""}"><div class="profil${s.chat?"
 werkzeug:()=>'<div class="wz"></div>',
 blatt:s=>`${absatz(s.text)}${s.datei?`<p><a class="laden${s.noch?" hell":""}" href="excel/${s.datei}.xlsx" download>${s.noch?"Datei noch einmal laden":"Excel-Datei herunterladen"}</a></p>`:""}${s.kontrolle?`<form class="kontrolle"><label><b>${s.kontrolle.frage}</b><input type="text" inputmode="numeric" autocomplete="off"></label><button>Lösung öffnen</button></form><div class="antwort" role="status"></div><div class="loesung" hidden>${s.loesung}</div>`:s.loesung?`<details><summary>Lösung vergleichen</summary><div class="loesung">${s.loesung}</div></details>`:""}`,
 memo:s=>`<div class="memo">${misch(s.paare.flatMap(([a,b],i)=>[[a,i,"a"],[b,i,"b"]])).map(([t,i,k])=>`<button type="button" class="${k}" data-i="${i}" aria-pressed="false">${t}</button>`).join("")}</div><p class="stand" role="status"></p>`,
-check:s=>`<ul class="check">${s.liste.map(m=>`<li><label><input type="checkbox"> ${m}</label></li>`).join("")}</ul>`,
+check:s=>`<ul class="check">${s.liste.map(m=>`<li><label><input type="checkbox"><span>${m}</span></label></li>`).join("")}</ul>`,
 video:s=>`${absatz(s.text)}<p><a class="laden" href="${s.url}" target="_blank" rel="noopener">Video auf YouTube ansehen</a></p><p class="quelle">${s.quelle} Der Link öffnet YouTube in einem neuen Fenster.</p><p><b>${s.zusatz?"Achte":"Achtet"} beim Ansehen auf diese Fragen:</b></p><ul>${s.fragen.map(f=>`<li>${f}</li>`).join("")}</ul>`,
 auftrag:s=>`<ol>${s.liste.map(m=>`<li>${m}</li>`).join("")}</ol>`,
 };
@@ -87,7 +87,7 @@ function aktiv(el,s,h,gut,ort){
       else{offen.setAttribute("aria-pressed",false);offen=null;zeig("Das passt nicht zusammen.")}})}
 }
 const zeit=k=>k.schritte.reduce((n,s)=>n+(s.zusatz?0:s.min||0),0);
-const start=k=>`<p class="gross-text">${k.start}</p><div class="material"><div><p><b>Zeit:</b> etwa ${zeit(k)} Minuten</p>${k.material?`<p><b>Du brauchst:</b> ${k.material}</p>`:""}${k.arbeitsblatt?`<p><a class="laden" href="arbeitsblaetter/${k.arbeitsblatt}.pdf" target="_blank" rel="noopener">Arbeitsblatt öffnen (PDF)</a></p><p class="quelle">Fülle es mit dem Stift auf dem Tablet aus oder drucke es. Speichere es am Ende in deinen Dateien.</p>`:""}</div>${k.arbeitsblatt?`<figure><img src="arbeitsblaetter/${k.arbeitsblatt}.svg" alt="QR-Code zum Arbeitsblatt" width="150" height="150"><figcaption>Mit dem Tablet scannen</figcaption></figure>`:""}</div>`;
+const start=k=>`<p class="gross-text">${k.start}</p><div class="material"><div><p><b>Zeit:</b> etwa ${zeit(k)} Minuten</p>${k.material?`<p><b>Du brauchst:</b> ${k.material}</p>`:""}${k.arbeitsblatt?`<p><a class="laden" href="arbeitsblaetter/${k.arbeitsblatt}.pdf" target="_blank" rel="noopener">${k.blattname||"Arbeitsblatt"} öffnen (PDF)</a></p><p class="quelle">${k.blatttext||"Fülle es mit dem Stift auf dem Tablet aus oder drucke es. Speichere es am Ende in deinen Dateien."}</p>`:""}</div>${k.arbeitsblatt?`<figure><img src="arbeitsblaetter/${k.arbeitsblatt}.svg" alt="QR-Code: ${k.blattname||"Arbeitsblatt"}" width="150" height="150"><figcaption>Mit dem Tablet scannen</figcaption></figure>`:""}</div>`;
 // h enthält frage und aktiv (einzelne Aufgabe) und stimmt (Antwort vergleichen) aus lernen.js
 return {anzahl,start,folien(k,h){
   const pflicht=k.schritte.filter(s=>!s.zusatz).length;
