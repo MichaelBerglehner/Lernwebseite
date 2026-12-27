@@ -355,7 +355,7 @@ i14: {
       },
       { art: "blatt", titel: "Zwei Tabellen", min: 6, kontrolle: {"frage": "Kontrollzahl", "code": "45"}, loesung: "<p>60 938 = 60 000 + 0 + 900 + 30 + 8</p><p>101101₂: Stellenwerte 32, 16, 8, 4, 2, 1. Also 32 + 8 + 4 + 1 = 45.</p>", blatt: 4,
         text: [
-          "Fülle beide Tabellen aus: die Dezimalzahl 60 938 und die Dualzahl 101101.",
+          "Fülle beide Tabellen aus: die Dezimalzahl 60&nbsp;938 und die Dualzahl 101101.",
           "Die Dezimalzahl zu 101101₂ ist deine Kontrollzahl.",
         ],
       },

@@ -18,6 +18,7 @@ Kostenlose Lernwebseite für Mathematik und Informatik an der Realschule in Baye
 | `datenschutz.html` | Datenschutzerklärung |
 | `arbeitsblaetter/` | Die Arbeitsblätter als PDF und die QR-Codes dazu. Eigenes Blatt: PDF mit demselben Namen hier hochladen, dann bleiben Link und QR-Code gleich. |
 | `werkstatt/` | Programme, mit denen Claude Bilder, Stunden und Arbeitsblätter erzeugt. Für die Webseite selbst nicht nötig. |
+| `folien.js` | Zeigt den Inhalt jeder Kachel Seite für Seite: eine Aufgabe pro Bildschirm, Pfeile links und rechts, oben der Berg mit dem Fortschritt. |
 | `stunde.js` | Baut die Unterrichtsstunden in Informatik aus Schritten: Lesetext, Lückentext, Zuordnung, Tabelle, Freitext, Fehlersuche. Oben in der Datei stehen alle Arten. |
 | `werkzeuge.js` | Die Werkzeuge zum Ausprobieren: Morse-Übersetzer, Lampen, Umrechnungs-Training, Pixelbild. |
 | `bilder/informatik/` | Bilder der Kacheln in Informatik. Welches Modul in welcher Klasse steht, legst du unten in `informatik-inhalte.js` bei `KLASSEN` fest. |
@@ -49,6 +50,10 @@ Mit Strg + F findest du in `index.html` schnell die richtige Stelle:
 | Zeichnung der Schule | `class="schule"` |
 
 Die Titelseite passt sich der Bildschirmhöhe an, damit man nicht scrollen muss. Längere Texte in den Kacheln machen die Zeichnung der Schule kleiner.
+
+Farben in den Kacheln: In `lernen.css` stehen bei `--ton` die Farben der linken Spalte (zum Beispiel Gelb für das Arbeitsblatt, Grün für „Löse“).
+
+Direkt zu einer Aufgabe verlinken: Klicke dich bis zur Aufgabe und kopiere die Adresse. `informatik.html#8-i-i14-3/5` öffnet zum Beispiel Kapitel 3, Schritt 5.
 
 ## Etwas rückgängig machen
 

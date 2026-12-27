@@ -1,4 +1,4 @@
-/* Baut eine Unterrichtsstunde aus Schritten. Jeder Schritt in informatik-inhalte.js hat eine art:
+/* Baut aus den Schritten einer Unterrichtsstunde die einzelnen Seiten für folien.js. Jeder Schritt in informatik-inhalte.js hat eine art:
    lies (Text), luecke (Lückentext mit [[Lösung]]), paare ([[links, rechts], ...]), ordnen (gruppen + dinge [[Name, Gruppe], ...]),
    tabelle (kopf + zeilen, Lücken als [[Lösung]]), frei (Felder [[Frage, Beispiel-Lösung], ...]), finde (teile [[Text, Grund oder ""], ...]),
    aufgaben (wie bei den Themen), werkzeug (name, daten), auftrag (Liste), blatt (Aufgabe auf dem Arbeitsblatt, mit loesung oder kontrolle),
@@ -9,22 +9,21 @@ const STUNDE = (() => {
 const misch=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 const wahl=(liste,name)=>`<select aria-label="${name}"><option value="">…</option>${misch([...new Set(liste)]).map(w=>`<option>${w}</option>`).join("")}</select>`;
 const L=/\[\[(.*?)\]\]/g;
-const pruefen='<div class="knoepfe"><button type="button" class="pr">Prüfen</button><button type="button" class="hell lo">Lösung zeigen</button></div><div class="antwort" role="status"></div>';
-const zahl={luecke:()=>1,paare:()=>1,ordnen:()=>1,tabelle:()=>1,finde:()=>1,memo:()=>1,schloesser:s=>s.aufgaben.length,aufgaben:s=>s.aufgaben.length};
-const anzahl=k=>k.schritte.reduce((n,s)=>n+(zahl[s.art]?.(s)||0),0);
+const pruefen='<div class="pruefzeile"><button type="button" class="pr">Prüfen</button><button type="button" class="hell lo">Lösung zeigen</button><div class="antwort" role="status"></div></div>';
+const PRUEFBAR=["luecke","paare","ordnen","tabelle","finde","memo"];
+const anzahl=k=>k.schritte.reduce((n,s)=>n+(s.aufgaben?.length||+PRUEFBAR.includes(s.art)),0);
+const absatz=T=>T.map(t=>/^<(div|ul|ol)/.test(t)?t:`<p>${t}</p>`).join("");
 const html={
-lies:s=>`${s.bild?`<img class="gross-bild" src="${s.bild}" alt="${s.alt||""}">`:""}${s.text.map(t=>/^<(div|ul)/.test(t)?t:`<p>${t}</p>`).join("")}`,
+lies:s=>`${s.bild?`<img class="gross-bild" src="${s.bild}" alt="${s.alt||""}">`:""}${absatz(s.text)}`,
 luecke:s=>{const w=[...s.text.matchAll(L)].map(m=>m[1]);let i=0;return `<p class="luecke">${s.text.replace(L,()=>wahl(w,"Lücke "+ ++i))}</p>`+pruefen},
-paare:s=>`${s.bild?`<img class="gross-bild" src="${s.bild}" alt="${s.alt||""}">`:""}<ul class="paare">${s.paare.map(([a])=>`<li><b${s.gross?' class="riesig"':''}>${a}</b>${wahl(s.paare.map(p=>p[1]),"Passt zu "+a.replace(/<[^>]*>/g,""))}</li>`).join("")}</ul>`+pruefen,
-ordnen:s=>`<ul class="ordnen">${s.dinge.map(([a],i)=>`<li><b>${a}</b><span role="group" aria-label="${a}">${s.gruppen.map((g,j)=>`<button type="button" data-g="${j}" aria-pressed="false">${g}</button>`).join("")}</span></li>`).join("")}</ul>`+pruefen,
+paare:s=>`${s.bild?`<div class="mit-bild"><img class="gross-bild" src="${s.bild}" alt="${s.alt||""}">`:""}<ul class="paare${s.gross?" kacheln":""}">${s.paare.map(([a])=>`<li><b${s.gross?' class="riesig"':''}>${a}</b>${wahl(s.paare.map(p=>p[1]),"Passt zu "+a.replace(/<[^>]*>/g,""))}</li>`).join("")}</ul>${s.bild?"</div>":""}`+pruefen,
+ordnen:s=>`<ul class="ordnen${s.dinge.length>5?" viele":""}">${s.dinge.map(([a],i)=>`<li><b>${a}</b><span role="group" aria-label="${a}">${s.gruppen.map((g,j)=>`<button type="button" data-g="${j}" aria-pressed="false">${g}</button>`).join("")}</span></li>`).join("")}</ul>`+pruefen,
 tabelle:s=>{let i=0;const feld=c=>String(c).replace(L,()=>`<input type="text" autocomplete="off" autocapitalize="off" aria-label="Feld ${++i}">`);return `<div class="tabelle"><table>${s.kopf?`<thead><tr>${s.kopf.map(k=>`<th scope="col">${feld(k)}</th>`).join("")}</tr></thead>`:""}<tbody>${s.zeilen.map(z=>`<tr>${z.map((c,j)=>`<${j?"td":'th scope="row"'}>${feld(c)}</${j?"td":"th"}>`).join("")}</tr>`).join("")}</tbody></table></div>`+pruefen},
-frei:s=>`${s.felder.map(([f,m],i)=>`<label class="frei"><b>${f}</b><textarea rows="${s.zeilen||2}"></textarea></label>`).join("")}${s.felder.some(f=>f[1])?`<details><summary>Beispiel-Lösung zeigen</summary><ul>${s.felder.filter(f=>f[1]).map(([f,m])=>`<li>${m}</li>`).join("")}</ul></details>`:""}<p class="quelle">Deine Texte werden nicht gespeichert. Schreib sie ab oder drucke die Seite.</p><div class="knoepfe"><button type="button" class="hell druck">Seite drucken</button></div>`,
-finde:s=>`<div class="profil">${s.teile.map(([t],i)=>`<button type="button" aria-pressed="false">${t}</button>`).join("")}</div><p class="stand" role="status"></p><ul class="gruende"></ul>`,
-aufgaben:(s,h)=>s.aufgaben.map((a,n)=>h.frage(a,h.nr+"-"+n)).join(""),
+frei:s=>`${s.felder.map(([f,m],i)=>`<label class="frei"><b>${f}</b><textarea rows="${s.zeilen||2}"></textarea></label>`).join("")}${s.felder.some(f=>f[1])?`<details><summary>Beispiel-Lösung zeigen</summary><ul>${s.felder.filter(f=>f[1]).map(([f,m])=>`<li>${m}</li>`).join("")}</ul></details>`:""}<p class="quelle">Deine Texte werden nicht gespeichert. Schreib sie ab oder drucke diese Seite.</p><div class="knoepfe"><button type="button" class="hell druck">Seite drucken</button></div>`,
+finde:s=>`<div class="suche"><div class="profil">${s.teile.map(([t],i)=>`<button type="button" aria-pressed="false">${t}</button>`).join("")}</div><div><p class="stand" role="status"></p><ul class="gruende"></ul></div></div>`,
 werkzeug:()=>'<div class="wz"></div>',
-blatt:s=>`${s.text.map(t=>/^<(div|ul|ol)/.test(t)?t:`<p>${t}</p>`).join("")}${s.kontrolle?`<form class="kontrolle"><label><b>${s.kontrolle.frage}</b><input type="text" inputmode="numeric" autocomplete="off"></label><button>Lösung öffnen</button></form><div class="antwort" role="status"></div><div class="loesung" hidden>${s.loesung}</div>`:s.loesung?`<details><summary>Lösung vergleichen</summary><div class="loesung">${s.loesung}</div></details>`:""}`,
+blatt:s=>`${absatz(s.text)}${s.kontrolle?`<form class="kontrolle"><label><b>${s.kontrolle.frage}</b><input type="text" inputmode="numeric" autocomplete="off"></label><button>Lösung öffnen</button></form><div class="antwort" role="status"></div><div class="loesung" hidden>${s.loesung}</div>`:s.loesung?`<details><summary>Lösung vergleichen</summary><div class="loesung">${s.loesung}</div></details>`:""}`,
 memo:s=>`<div class="memo">${misch(s.paare.flatMap(([a,b],i)=>[[a,i,"a"],[b,i,"b"]])).map(([t,i,k])=>`<button type="button" class="${k}" data-i="${i}" aria-pressed="false">${t}</button>`).join("")}</div><p class="stand" role="status"></p>`,
-schloesser:(s,h)=>s.aufgaben.map((a,n)=>h.frage(a,h.nr+"-"+n)).join("")+`<p class="ende" hidden>${s.ende}</p>`,
 check:s=>`<ul class="check">${s.liste.map(m=>`<li><label><input type="checkbox"> ${m}</label></li>`).join("")}</ul>`,
 auftrag:s=>`<ol>${s.liste.map(m=>`<li>${m}</li>`).join("")}</ol>`,
 };
@@ -56,13 +55,20 @@ function aktiv(el,s,h,gut){
     el.querySelectorAll(".memo button").forEach(b=>b.onclick=()=>{if(!offen||offen==b||offen.className==b.className){offen?.setAttribute("aria-pressed",false);offen=offen==b?null:b;offen?.setAttribute("aria-pressed",true);return}
       if(s.paare[offen.dataset.i][offen.className=="a"?0:1]==s.paare[b.dataset.i][offen.className=="a"?0:1]||offen.dataset.i==b.dataset.i){n++;[offen,b].forEach(k=>{k.disabled=true;k.setAttribute("aria-pressed",false)});offen=null;zeig(n==s.paare.length?"Alle gefunden!":"Passt!");if(n==s.paare.length)gut()}
       else{offen.setAttribute("aria-pressed",false);offen=null;zeig("Das passt nicht zusammen.")}})}
-  if(s.art=="schloesser"){const Q=[...el.querySelectorAll(".q")],auf=new Set,weiter=()=>{let n=Q.findIndex((_,j)=>!auf.has(j));if(n<0)n=Q.length;Q.forEach((q,j)=>q.hidden=j>n);el.querySelector(".ende").hidden=n<Q.length};Q.forEach((q,n)=>h.aktiv(q,s.aufgaben[n],()=>{auf.add(n);gut(n);weiter()}));weiter()}
-  if(s.art=="aufgaben")el.querySelectorAll(".q").forEach((q,n)=>h.aktiv(q,s.aufgaben[n],()=>gut(n)));
 }
 const zeit=k=>k.schritte.reduce((n,s)=>n+(s.zusatz?0:s.min||0),0);
-return {anzahl,bau(ziel,k,fertig,h){
-  const kopf=`<section class="material"><div><p><b>Zeit:</b> etwa ${zeit(k)} Minuten</p>${k.material?`<p><b>Du brauchst:</b> ${k.material}</p>`:""}${k.arbeitsblatt?`<p><a class="laden" href="arbeitsblaetter/${k.arbeitsblatt}.pdf" target="_blank" rel="noopener">Arbeitsblatt öffnen (PDF)</a></p><p class="quelle">Fülle es mit dem Stift auf dem Tablet aus oder drucke es. Speichere es am Ende in deinen Dateien.</p>`:""}</div>${k.arbeitsblatt?`<figure><img src="arbeitsblaetter/${k.arbeitsblatt}.svg" alt="QR-Code zum Arbeitsblatt" width="132" height="132"><figcaption>Mit dem Tablet scannen</figcaption></figure>`:""}</section>`;
-  ziel.innerHTML=kopf+k.schritte.map((s,i)=>`${s.zusatz&&k.schritte[i-1]?.zusatz!=s.zusatz?`<h2 class="zusatz">${s.zusatz}</h2>`:""}<section class="schritt s-${s.art}"><p class="art"><span>${i+1}</span> ${NAME[s.art]}${s.min?`<i>${s.min} min</i>`:""}${s.blatt?`<i class="ab">Arbeitsblatt, Aufgabe ${s.blatt}</i>`:""}</p><h3>${s.titel}</h3>${s.info?`<p>${s.info}</p>`:""}<div class="inhalt">${html[s.art](s,{...h,nr:i})}</div>${s.stopp?`<p class="stopp"><b>Stopp!</b> ${s.stopp}</p>`:""}</section>`).join("");
-  ziel.querySelectorAll(".schritt").forEach((el,i)=>{const s=k.schritte[i];aktiv(el,s,h,n=>{fertig.add(i+(n==null?"":"."+n));if(n==null)el.classList.add("fertig")})});
+const start=k=>`<p class="gross-text">${k.start}</p><div class="material"><div><p><b>Zeit:</b> etwa ${zeit(k)} Minuten</p>${k.material?`<p><b>Du brauchst:</b> ${k.material}</p>`:""}${k.arbeitsblatt?`<p><a class="laden" href="arbeitsblaetter/${k.arbeitsblatt}.pdf" target="_blank" rel="noopener">Arbeitsblatt öffnen (PDF)</a></p><p class="quelle">Fülle es mit dem Stift auf dem Tablet aus oder drucke es. Speichere es am Ende in deinen Dateien.</p>`:""}</div>${k.arbeitsblatt?`<figure><img src="arbeitsblaetter/${k.arbeitsblatt}.svg" alt="QR-Code zum Arbeitsblatt" width="150" height="150"><figcaption>Mit dem Tablet scannen</figcaption></figure>`:""}</div>`;
+// h enthält frage und aktiv (einzelne Aufgabe) und stimmt (Antwort vergleichen) aus lernen.js
+return {anzahl,start,folien(k,h){
+  const pflicht=k.schritte.filter(s=>!s.zusatz).length;
+  return k.schritte.flatMap((s,i)=>{
+    const f={art:s.art,name:NAME[s.art],titel:s.titel,info:s.info,stopp:s.stopp,min:s.min,zusatz:s.zusatz,g:"s"+i,anker:String(i+1),pdf:s.blatt&&k.arbeitsblatt,zaehl:s.zusatz?"":`Schritt ${i+1} von ${pflicht}`,kurz:"Schritt "+(i+1)};
+    if(s.blatt)f.name=s.art=="blatt"?"Arbeitsblatt, Aufgabe "+s.blatt:NAME[s.art]+" und Arbeitsblatt, Aufgabe "+s.blatt;
+    if(!s.aufgaben)return {...f,key:i,pruefbar:PRUEFBAR.includes(s.art),html:html[s.art](s),aktiv:(el,gut)=>aktiv(el,s,h,gut)};
+    // Mehrere Aufgaben in einem Schritt: jede bekommt eine eigene Seite
+    const n=s.aufgaben.length;
+    return s.aufgaben.map((a,j)=>({...f,teil:j+1,von:n,anker:i+1+(j?"."+(j+1):""),stopp:j==n-1?s.stopp:"",key:i+"."+j,pruefbar:true,sperre:s.art=="schloesser",html:h.frage(a,i+"-"+j)+(s.ende&&j==n-1?`<p class="ende" hidden>${s.ende}</p>`:""),
+      aktiv:(el,gut)=>h.aktiv(el.querySelector(".q"),a,()=>{const e=el.querySelector(".ende");if(e)e.hidden=false;gut()})}));
+  });
 }};
 })();

@@ -49,25 +49,29 @@ function frageAktiv(q,auf,fertigDamit){
     q.querySelector('form')?.addEventListener('submit',e=>{e.preventDefault();const w=q.querySelector('input').value;if(!w.trim())return nein('Schreib zuerst eine Antwort hinein.');stimmt(w,a)?gut():(q.classList.remove('fertig'),nein('Noch nicht richtig. Versuch es noch einmal.'))});
     q.querySelectorAll('.wahl button').forEach(b=>b.addEventListener('click',()=>{if('r' in b.dataset)gut();else if(!q.classList.contains('fertig')){b.classList.add('nein');nein('Das stimmt nicht. Versuch es noch einmal.')}}));
 }
-function thema(p,i,c){
-  const r=KLASSEN[p],x=r[i],m=id(x),K=c>=0&&THEMEN[m].kapitel,t=K?K[c]:THEMEN[m],k=parseInt(p),key=K?m+"."+(c+1):m,fertig=geloest[key]=geloest[key]||new Set,name=K?t.titel:titel(x);
-  const nb=j=>K?K[j]&&[`#${p}-${m}-${j+1}`,K[j].titel]:r[j]&&(THEMEN[id(r[j])].merke||THEMEN[id(r[j])].kapitel)?[`#${p}-${id(r[j])}`,titel(r[j])]:null,[vorher,danach]=K?[nb(c-1),nb(c+1)]:[nb(i-1),nb(i+1)];
-  haupt.innerHTML=`<a class="zur" href="#${p}${K?"-"+m:""}">← ${K?"Alle Kapitel":"Übersicht Klasse "+k}</a>${K?`<p class="nr">Modul ${THEMEN[m].nr}, Kapitel ${c+1}</p>`:mitNr(x)?`<p class="nr">${nummer(p,i)?"Lernbereich "+nummer(p,i):"Grundwissen"}</p>`:t.nr?`<p class="nr">Modul ${t.nr}</p>`:""}${t.start?`<div class="start"><h2>${name}</h2><p>${t.start}</p></div>`:""}<div class="lernen${mathe||t.links?"":" schmal"}">
-  ${t.schritte?`<div class="stunde"></div>`:`${!mathe&&!t.links?"":`<section><h2>${t.links?"So läuft die Prüfung":"Hefteintrag"}</h2><div class="heft"><h3>${name}</h3><ul>${t.merke.map(m=>`<li>${m}</li>`).join('')}</ul>${t.beispiel?`<div class="bsp"><b>Beispiel: ${t.beispiel[0]}</b><ol>${t.beispiel.slice(1).map(m=>`<li>${m}</li>`).join('')}</ol></div>`:''}</div></section>
-  `}${t.links?`<section><h2>Prüfungen zum Üben</h2>${t.links.map(([n,l])=>`<div class="q pruef"><h3>${esc(n)}</h3>${l.map(([a,u])=>`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(a)}</a>`).join('')}</div>`).join('')}<p class="quelle">Die Links öffnen die Seiten des ISB, des Staatsinstituts für Schulqualität und Bildungsforschung.</p></section>`:`<section><h2>Aufgaben</h2>${t.aufgaben.map(frage).join('')}</section>
-  ${K&&!t.videos?.length?'':`<section class="video"><h2>Videos</h2>${t.videos?.length?t.videos.map(([n,u])=>`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(n)}</a>`).join(''):'<p>Zu diesem Thema gibt es noch kein Video.</p>'}</section>`}`}
-  `}<nav class="weiter" aria-label="Weitere Themen">${vorher?`<a href="${vorher[0]}">← ${vorher[1]}</a>`:'<span></span>'}${danach?`<a href="${danach[0]}">${danach[1]} →</a>`:''}</nav></div>`;
-  if(t.schritte)STUNDE.bau(haupt.querySelector('.stunde'),t,fertig,{frage,aktiv:frageAktiv,stimmt});
-  t.aufgaben&&haupt.querySelectorAll('.q').forEach((q,n)=>frageAktiv(q,t.aufgaben[n],()=>fertig.add(n)));
+// Inhalt einer Kachel: Die Seiten zusammenstellen, gezeigt werden sie von folien.js. "anker" ist die Seite aus der Adresse (hinter dem "/").
+function thema(p,i,c,anker){
+  const r=KLASSEN[p],x=r[i],m=id(x),K=c>=0&&THEMEN[m].kapitel,t=K?K[c]:THEMEN[m],key=K?m+"."+(c+1):m,name=K?t.titel:titel(x),wort=K?"Nächstes Kapitel":mathe?"Nächstes Thema":"Nächstes Modul";
+  const danach=K?K[c+1]&&[`#${p}-${m}-${c+2}`,K[c+1].titel,wort]:r[i+1]&&(THEMEN[id(r[i+1])].merke||THEMEN[id(r[i+1])].kapitel)?[`#${p}-${id(r[i+1])}`,titel(r[i+1]),wort]:null;
+  const heft=`<div class="heft"><div><h3>${t.links?"So läuft die Prüfung":"Hefteintrag"}</h3><ul>${t.merke?.map(m=>`<li>${m}</li>`).join('')}</ul></div>${t.beispiel?`<div class="bsp"><b>Beispiel: ${t.beispiel[0]}</b><ol>${t.beispiel.slice(1).map(m=>`<li>${m}</li>`).join('')}</ol></div>`:''}</div>`;
+  const erste={art:"start",g:"start",anker:"start",titel:name,bild:t.bild,info:mathe?t.info:""},n=t.aufgaben?.length;
+  const F=[t.schritte?{...erste,html:STUNDE.start(t)}:t.links?{...erste,art:"heft",html:heft}:mathe?{...erste,art:"heft",html:heft}:{...erste,html:`<p class="gross-text">${t.info||""}</p><p>Auf dich warten ${n} Aufgaben.</p>`}];
+  if(t.schritte)F.push(...STUNDE.folien(t,{frage,aktiv:frageAktiv,stimmt}));
+  else if(t.links)F.push({art:"links",name:"Prüfungen",titel:"Prüfungen zum Üben",g:"links",anker:"pruefungen",info:"Die Links öffnen die Seiten des ISB, des Staatsinstituts für Schulqualität und Bildungsforschung.",html:t.links.map(([n,l])=>`<div class="pruef"><h3>${esc(n)}</h3>${l.map(([a,u])=>`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(a)}</a>`).join('')}</div>`).join('')});
+  else F.push(...t.aufgaben.map((a,j)=>({art:"aufgaben",name:"Löse",titel:`Aufgabe ${j+1}`,g:"a"+j,anker:String(j+1),zaehl:`Aufgabe ${j+1} von ${n}`,kurz:"Offen",key:j,pruefbar:true,html:frage(a,j),aktiv:(el,gut)=>frageAktiv(el.querySelector('.q'),a,gut)})));
+  if(!t.links){const e={art:"ende",g:"ende",anker:"ende",titel:"Geschafft!"},z=F.findIndex(f=>f.zusatz);z<0?F.push(e):F.splice(z,0,e)}
+  FOLIEN.bau({basis:`#${p}-${m}${K?"-"+(c+1):""}`,titel:K?`${c+1}: ${name}`:vor(p,i,x)+name,zur:[`#${p}${K?"-"+m:""}`,K?"Alle Kapitel":"Klasse "+parseInt(p)],folien:F,danach,fertig:geloest[key]=geloest[key]||new Set,
+    schluss:(t.arbeitsblatt?"<p>Speichere jetzt dein Arbeitsblatt auf dem Tablet.</p>":"")+(t.videos?.length?`<p>Videos zum Thema: ${t.videos.map(([n,u])=>`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(n)}</a>`).join(", ")}</p>`:"")},anker);
 }
 function zeige(e){
-  const h=location.hash.slice(1).split('-');let k=+h.shift();if(!STUFEN.includes(k))k=STUFEN[0];
+  const [adresse,anker]=location.hash.slice(1).split('/'),h=adresse.split('-');let k=+h.shift();if(!STUFEN.includes(k))k=STUFEN[0];
   if(h[0] in ZWEIGE)zweig=h.shift();
   $('#klassen').innerHTML=STUFEN.map((n,i)=>`<a href="#${n}" style="height:${56+i*9}px" aria-label="Klasse ${n}"${n==k?' aria-current="page"':''}>${n}</a>`).join('');
   const p=KLASSEN[k+"-i"]?k+'-'+zweig:String(k),i=KLASSEN[p].findIndex(x=>id(x)==h[0]);
   const c=h[1]-1,T=i>=0&&THEMEN[h[0]];
-  T?.kapitel?T.kapitel[c]?thema(p,i,c):kapitel(p,i):T?.merke?thema(p,i):liste(k);
-  if(e){const y=haupt.getBoundingClientRect().top+scrollY;i>=0&&!(T.kapitel&&!T.kapitel[c])?scrollTo(0,y):scrollTo(0,0)}
+  FOLIEN.weg();
+  T?.kapitel?T.kapitel[c]?thema(p,i,c,anker):kapitel(p,i):T?.merke?thema(p,i,-1,anker):liste(k);
+  if(e)scrollTo(0,0);
 }
 addEventListener('hashchange',zeige);zeige();
 }

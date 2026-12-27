@@ -3,7 +3,7 @@ const WERKZEUGE = (() => {
 const MORSE={A:".-",B:"-...",C:"-.-.",D:"-..",E:".",F:"..-.",G:"--.",H:"....",I:"..",J:".---",K:"-.-",L:".-..",M:"--",N:"-.",O:"---",P:".--.",Q:"--.-",R:".-.",S:"...",T:"-",U:"..-",V:"...-",W:".--",X:"-..-",Y:"-.--",Z:"--..","Ä":".-.-","Ö":"---.","Ü":"..--","0":"-----","1":".----","2":"..---","3":"...--","4":"....-","5":".....","6":"-....","7":"--...","8":"---..","9":"----."};
 const zeige=c=>c.replace(/\./g,"·").replace(/-/g,"−");
 const zufall=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
-let ton=null;const stopp=()=>{if(ton){ton.close();ton=null}};addEventListener("hashchange",stopp);
+let ton=null;const stopp=()=>{if(ton){ton.close();ton=null}};["hashchange","folie"].forEach(e=>addEventListener(e,stopp));
 
 return {
 morse:{titel:"Morse-Übersetzer",bau(el){
