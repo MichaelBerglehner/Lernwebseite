@@ -16,6 +16,8 @@ finde:'<circle cx="20" cy="20" r="14"/><path d="M31 31l12 12" stroke-width="6"/>
 aufgaben:'<path d="M8 31L31 8l9 9-23 23-13 4z"/><path d="M25 14l9 9"/><path class="v" d="M8 31l9 9-13 4z"/>',
 werkzeug:'<path d="M17 15l24 12-11 3-5 11z"/><path d="M14 4v6M4 14h6M7 7l4 4M22 6l-2 4M6 22l4-2"/>',
 blatt:'<rect x="6" y="4" width="28" height="40" rx="4"/><path d="M12 13h14M12 21h10M12 29h6"/><path class="v" d="M22 37l1-7 15-15 6 6-15 15z"/>',
+excel:'<rect x="4" y="6" width="40" height="30" rx="4"/><path d="M4 16h40M17 6v30M17 26h27"/><path class="v" d="M4 6h13v10H4z"/><path d="M16 43h16M24 36v7"/>',
+rechenblatt:'<rect x="4" y="7" width="40" height="34" rx="3"/><path class="v" d="M4 7h11v34H4z"/><path d="M15 18h29M15 30h29M30 7v34"/>',
 memo:'<rect class="v" x="5" y="6" width="22" height="30" rx="4"/><rect x="21" y="13" width="22" height="30" rx="4"/><path d="M27 28l4 4 7-8" fill="none"/>',
 schloesser:'<path d="M14 22v-7a10 10 0 0 1 20 0v7" fill="none"/><rect class="v" x="8" y="21" width="32" height="23" rx="5"/><path d="M24 30v6" stroke-width="5"/>',
 auftrag:'<path d="M5 6h26v18H17l-7 7v-7H5z"/><path class="v" d="M20 29h23V15h-6"/><path class="v" d="M31 15h12v17h-4v7l-7-7H20v-8h11z"/>',
@@ -31,7 +33,7 @@ let A=null;                                 // was gerade gezeigt wird
 // Trennstellen für lange Wörter in der schmalen Spalte links
 const trenn=t=>t.replace(/(Kommunikations|Informations|Stellenwert|Exponential|Logarithmus|Tabellen|Objekt|Computer|Software|Parallel|Achsen|Potenz|Proportio|Abschluss|Daten|Grundvor|Stichwort|Privat|Recht|Produkt|veröffent)(?=[a-zäöüß]{4})/g,"$1\u00AD");
 const seite=f=>`<div class="seite"><div>${f.bild?`<img class="titelbild" src="${f.bild}" alt="">`:f.art=="ende"?GIPFEL:`<p class="was">${z(ZEICHEN[f.art]||ZEICHEN.lies)}<b>${f.name}</b></p>`}
-  <h2 tabindex="-1">${trenn(f.titel)}</h2>${f.zusatz?`<p class="marke">${f.zusatz}</p>`:""}${f.info?`<p>${f.info}</p>`:""}${f.stopp?`<p class="stopp"><b>Stopp!</b> ${f.stopp}</p>`:""}
+  <h2 tabindex="-1">${trenn(f.titel)}</h2>${f.zusatz?`<p class="marke">${f.zusatz}</p>`:""}${f.info?`<p>${f.info}</p>`:""}${f.liste||""}${f.stopp?`<p class="stopp"><b>Stopp!</b> ${f.stopp}</p>`:""}
   <div class="fuss">${f.pdf?`<a href="arbeitsblaetter/${f.pdf}.pdf" target="_blank" rel="noopener">Arbeitsblatt öffnen</a>`:""}<p>${[f.zaehl?`<b>${f.zaehl}</b>`:"",f.teil?`Aufgabe ${f.teil} von ${f.von}`:"",f.min?`etwa ${f.min} ${f.min==1?"Minute":"Minuten"}${f.von>1?" für alle "+f.von:""}`:""].filter(Boolean).join("<br>")}</p></div></div></div>`;
 // Größe anpassen, damit jede Seite ohne Scrollen auf den Bildschirm passt
 function passt(nurKleiner){

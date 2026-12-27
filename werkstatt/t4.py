@@ -21,6 +21,14 @@ with sync_playwright() as p:
             const lo=e.querySelector('.lo');if(lo){n++;const pr=e.querySelector('.pr');if(!offen()&&!erledigt.has(i+c))bad.push([...m,'schon bereit']);pr.click();if(!/falsch/.test(out()))bad.push([...m,'leer ok']);lo.click();if(!offen()&&!erledigt.has(i+c))bad.push([...m,'Lösung zeigen zählt']);pr.click();if(!/gut/.test(out())||offen())bad.push([...m,'Lösung falsch'])}
             if(art=='finde'){n++;e.querySelectorAll('.profil button').forEach(b=>b.click());if(offen())bad.push([...m,'finde'])}
             if(art=='memo'){n++;const B=[...e.querySelectorAll('.memo button')];B[0].click();B.find(z=>z.className!=B[0].className&&z.dataset.i!=B[0].dataset.i).click();s.paare.forEach((_,q)=>B.filter(z=>z.dataset.i==q).forEach(z=>z.click()));if(offen())bad.push([...m,'memo'])}
+            if(art=='rechenblatt'){n++;const rb=e.querySelector('.rb').rb,ber=b=>{const [x,y=x]=b.split(':');const r=[];for(let z=+x.slice(1);z<=+y.slice(1);z++)for(let q=x.charCodeAt(0);q<=y.charCodeAt(0);q++)r.push(String.fromCharCode(q)+z);return r};
+              s.auftraege.forEach((a,q)=>{const b=a[1],p=a[2],C=ber(b),e1=C[C.length-1];if(rb.liste[q]&&!/chen|Wechsle/.test(a[0]))bad.push([...m,q,'schon erfüllt']);
+                if(p.l!=null){if(typeof p.l=='string'&&p.l[0]=='='){rb.tu(C[0],'123,456');if(C.length>1)rb.fuelle(C[0]+':'+C[0],e1);if(rb.liste[q])bad.push([...m,q,'Zahl statt Formel ok']);rb.tu(C[0],p.l);if(C.length>1){const eck=C[0][0]+e1.slice(1);if(eck!=C[0])rb.fuelle(C[0]+':'+C[0],eck);if(eck!=e1)rb.fuelle(C[0]+':'+eck,e1)}}
+                  else if(Array.isArray(p.l)){rb.tu(C[0],p.l[0]);rb.fuelle(C[0]+':'+C[0],e1);if(!rb.liste[q]){rb.tu(C[0],p.l[0]);rb.tu(C[1],p.l[1]);rb.fuelle(C[0]+':'+C[1],e1)}}else rb.tu(C[0],p.l)}
+                if(p.fmt){rb.waehle(b);p.fmt.split(' ').forEach(x=>rb.klick(x=='farbe'?'f-gelb':x))}
+                if(p.zf){rb.waehle(b);const [f,x]=p.zf.split(':');if(f=='eigen'){e.querySelector('[data-k=einheit]').value=x;rb.klick('eigen')}else{rb.klick('zf',f);if(x=='3')rb.klick('mehr')}}
+                if(p.dia){rb.waehle(b);rb.klick('dia',p.dia)}
+                if(!rb.liste[q])bad.push([...m,q,'nicht erfüllt',a[0]])});if(offen())bad.push([...m,'Rechenblatt'])}
             if(s?.kontrolle){const I=e.querySelector('.kontrolle input'),B=e.querySelector('.kontrolle button');I.value='1';B.click();if(!e.querySelector('.loesung').hidden)bad.push([...m,'Kontrolle zu früh']);I.value=s.kontrolle.code;B.click();if(e.querySelector('.loesung').hidden)bad.push([...m,'Kontrolle'])}
             if(art=='werkzeug')e.querySelectorAll('.wz button').forEach(b=>{if(!b.disabled)b.click()});
             if(art=='ende'){const t=e.querySelector('.inhalt').textContent,z=t.match(/(\\d+) von (\\d+)/);if(!z||z[1]!=z[2]||e.querySelector('h2').textContent!='Geschafft!')bad.push([...m,t.slice(0,60)])}
