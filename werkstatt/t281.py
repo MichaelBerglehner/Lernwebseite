@@ -177,6 +177,11 @@ with sync_playwright() as p:
         Vek([]);farbe('#ffffff','fuellung');farbe('#000000','kontur');kn('ellipse');zieh((167,160),(297,290),mod='Control');Vek([]);farbe('#000000','fuellung');kn('ellipse');zieh((216,202),(272,258),mod='Control');weiter();ids=I('O.filter(o=>o.art=="ellipse").map(o=>o.id)');Vek(ids);T('Control+g','Control+d','h');zieh((180,225),(320,225),mod='Control');weiter()
         Vek([]);farbe('#d9a066','fuellung');kn('ellipse');zieh((205,340),(395,540));Vek([]);farbe('#f58220');kn('stern');s.click('.ws [data-k=sternart] button:nth-child(2)');feld('ecken',3);zieh((270,280),(330,335));T('v');s.screenshot(path='/tmp/w/y10c.png');weiter()
         Vek([I('O.find(o=>o.art=="pfad").id')]);T('Control+d');farbe('#ffe14d','kontur');feld('dicke',40,'.ws-seite');kn('runde');kn('r-anordnen');kn('unten');s.screenshot(path='/tmp/w/y10d.png');weiter();T('Control+s');lade();weiter();ende()
+        auf(10,'Deine eigene Skizze')
+        with s.expect_file_chooser() as f:menue('datei','d-bild')
+        f.value.set_files('/home/claude/lernwebseite/bilder/werkstatt/skizze-eule.png');s.wait_for_timeout(400);weiter();kn('r-ebenen');reg('e-deck',40);s.click('.ws .ebene:first-child .wk:nth-child(2)');kn('e-neu');weiter();kn('kurve')
+        for q in((300,120),(150,200),(180,450),(300,500),(300,120)):klick(*q)
+        T('Control+d','h');kn('auswahl');zieh((220,300),(372,300),mod='Control');T('Control+a');kn('r-pfad');kn('plus');s.screenshot(path='/tmp/w/y10e.png');print('    Objekte',I('O.length'));weiter();T('Control+s');lade();weiter();ende()
       if 12 in nur:
         auf(12,'Zeichne dein Logo')
         with s.expect_file_chooser() as f:menue('datei','d-bild')
