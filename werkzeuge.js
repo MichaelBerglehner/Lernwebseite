@@ -41,5 +41,25 @@ pixel:{titel:"Pixelbild und sein Code",bau(el){
   Z.forEach((d,y)=>d.querySelectorAll("button").forEach((k,x)=>k.onclick=()=>{b[y][x]^=1;neu()}));
   el.querySelector("#pxl").onclick=()=>{b=b.map(z=>z.map(()=>0));neu()};el.querySelector("#pxh").onclick=()=>{b=HERZ.map(z=>[...z].map(Number));neu()};neu();
 }},
+melodie:{titel:"Melodie",bau(el){
+  const T=["C","D","E","F","G","A","H","C’"],Hz=[262,294,330,349,392,440,494,523],M=[4,2,4,2,5,4,2,0],code=M.map(t=>t.toString(2).padStart(3,"0"));
+  el.innerHTML=`<p>Rostis Nachricht: <code class="funk">${code.join("")}</code></p><p>Teile sie in 3er-Blöcke und wähle zu jedem Block den Ton.</p><ul class="tab">${T.map((t,i)=>`<li><b>${t}</b> ${i.toString(2).padStart(3,"0")}</li>`).join("")}</ul>
+  <div class="toene">${M.map((_,i)=>`<label>Ton ${i+1}<select><option value="">…</option>${T.map((t,j)=>`<option value="${j}">${t}</option>`).join("")}</select></label>`).join("")}</div><div class="knoepfe"><button type="button" id="mep">Prüfen</button><button type="button" class="hell" id="meh">Anhören</button></div><p id="mea" aria-live="polite"></p>`;
+  const S=[...el.querySelectorAll("select")],aus=el.querySelector("#mea");
+  el.querySelector("#mep").onclick=()=>{let ok=0;S.forEach((x,i)=>{const r=x.value!==""&&+x.value==M[i];x.classList.toggle("ja",r);x.classList.toggle("nein",x.value!==""&&!r);ok+=r});aus.innerHTML=ok==M.length?'<b class="gut">Richtig! Hör dir die Melodie an.</b>':`<b class="falsch">${ok} von ${M.length} Tönen stimmen.</b>`};
+  el.querySelector("#meh").onclick=()=>{const W=S.filter(x=>x.value!=="").map(x=>+x.value);if(!W.length){aus.textContent="Wähle zuerst Töne aus.";return}stopp();ton=new AudioContext;const ich=ton;let t=ton.currentTime+.05,o;for(const n of W){o=ton.createOscillator();const g=ton.createGain();o.type="triangle";o.frequency.value=Hz[n];g.gain.setValueAtTime(.3,t);g.gain.exponentialRampToValueAtTime(.001,t+.42);o.connect(g).connect(ton.destination);o.start(t);o.stop(t+.45);t+=.45}o.onended=()=>{if(ton==ich)stopp()}};
+}},
+bildcode:{titel:"Bildnachricht",bau(el){
+  const Z=["00011000","00111100","01111110","00111100","00111100","00111100","01111110","01000010"],b=Z.map(()=>Array(8).fill(0));
+  el.innerHTML=`<div class="pixel">${Z.map((z,y)=>`<div>${[...z].map((_,x)=>`<button type="button" aria-label="Zeile ${y+1}, Spalte ${x+1}"></button>`).join("")}<code>${z}</code></div>`).join("")}</div><div class="knoepfe"><button type="button" id="bip">Prüfen</button></div><p id="bia" aria-live="polite"></p>`;
+  el.querySelectorAll(".pixel div").forEach((d,y)=>d.querySelectorAll("button").forEach((k,x)=>{k.setAttribute("aria-pressed",false);k.onclick=()=>{b[y][x]^=1;k.setAttribute("aria-pressed",!!b[y][x])}}));
+  el.querySelector("#bip").onclick=()=>{const f=b.map((z,y)=>z.join("")==Z[y]?0:y+1).filter(Boolean);el.querySelector("#bia").innerHTML=f.length?`<b class="falsch">Schau noch einmal in Zeile ${f.join(", ")}.</b>`:'<b class="gut">Richtig! Rosti schickt eine Rakete.</b>'};
+}},
+finger:{titel:"Fingerzählen",bau(el){
+  const F=[["Daumen",1],["Zeigefinger",2],["Mittelfinger",4],["Ringfinger",8],["Kleiner Finger",16]],an=F.map(()=>0);let ziel=19;
+  el.innerHTML=`<div class="hand">${F.map(([n,w])=>`<button type="button" aria-pressed="false" aria-label="${n}, Wert ${w}"><i></i><span>${w}</span></button>`).join("")}</div><p class="gross" id="fis" aria-live="polite"></p><p id="fiz" aria-live="polite"></p><div class="knoepfe"><button type="button" id="fin">Neue Aufgabe</button></div>`;
+  const B=[...el.querySelectorAll(".hand button")],neu=()=>{const s=an.reduce((a,b,i)=>a+b*F[i][1],0);B.forEach((k,i)=>k.setAttribute("aria-pressed",!!an[i]));el.querySelector("#fis").textContent=`${[...an].reverse().join("")}₂ = ${s}`;el.querySelector("#fiz").innerHTML=s==ziel?`<b class="gut">Richtig! So zeigst du die ${ziel}.</b>`:`Deine Aufgabe: Zeige die Zahl <b>${ziel}</b>.`};
+  B.forEach((k,i)=>k.onclick=()=>{an[i]^=1;neu()});el.querySelector("#fin").onclick=()=>{const a=ziel;while(ziel==a)ziel=zufall(3,31);an.fill(0);neu()};neu();
+}},
 };
 })();

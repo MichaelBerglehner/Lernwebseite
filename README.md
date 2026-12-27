@@ -16,6 +16,7 @@ Kostenlose Lernwebseite für Mathematik und Informatik an der Realschule in Baye
 | `lernen.css` und `lernen.js` | Aussehen und Funktionen, die beide Fachseiten gemeinsam nutzen |
 | `impressum.html` | Impressum |
 | `datenschutz.html` | Datenschutzerklärung |
+| `stunde.js` | Baut die Unterrichtsstunden in Informatik aus Schritten: Lesetext, Lückentext, Zuordnung, Tabelle, Freitext, Fehlersuche. Oben in der Datei stehen alle Arten. |
 | `werkzeuge.js` | Die Werkzeuge zum Ausprobieren: Morse-Übersetzer, Lampen, Umrechnungs-Training, Pixelbild. |
 | `bilder/informatik/` | Bilder der Kacheln in Informatik. Welches Modul in welcher Klasse steht, legst du unten in `informatik-inhalte.js` bei `KLASSEN` fest. |
 | `bilder/mathe/` | Bilder der Kacheln in Mathematik. Eigenes Bild: Datei hier hochladen und in `mathe-inhalte.js` bei `bild` den Namen eintragen. |
