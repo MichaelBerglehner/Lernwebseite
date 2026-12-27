@@ -12,6 +12,8 @@ const mitNr=x=>mathe&&!id(x).startsWith("ap");
 const STUFEN=[...new Set(Object.keys(KLASSEN).map(k=>parseInt(k)))].sort((a,b)=>a-b);
 // Zweige der Fachseite. In KLASSEN steht der Zweig hinter der Klasse, zum Beispiel "8-iiib".
 const ZWEIGE=mathe?{i:"Zweig I",ii:"Zweig II / III"}:{i:"I",ii:"II",iiia:"IIIa",iiib:"IIIb"};
+// Zweige mit genau denselben Modulen werden zu einem Knopf zusammengefasst, zum Beispiel "I / IIIb".
+const gruppen=k=>Object.keys(ZWEIGE).reduce((r,z)=>{const l=JSON.stringify(KLASSEN[k+"-"+z]),g=!mathe&&r.find(g=>JSON.stringify(KLASSEN[k+"-"+g[0]])==l);g?g.push(z):r.push([z]);return r},[]);
 const vor=(p,i,x)=>mathe?(mitNr(x)?nummer(p,i)+": ":""):THEMEN[id(x)].nr+": ";
 const lang=z=>z.replace(/<[^>]*>|&\w+;/g,"-").length>11?" lang":"";
 const bild=(t,i)=>t.bild?`<img class="foto" src="${esc(t.bild)}" alt="" loading="lazy">`:`<span class="zeichen f${i%6}${lang(t.zeichen||"")}" aria-hidden="true">${t.zeichen||""}</span>`;
@@ -25,7 +27,7 @@ function stimmt(ein,soll){
 }
 function liste(k){
   const p=KLASSEN[k+"-i"]?k+'-'+zweig:String(k);
-  haupt.innerHTML=`<div class="zeile"><h2>${mathe?"Lernbereiche":"Module"} in Klasse ${k}</h2>${KLASSEN[k+"-i"]?`<nav class="zweig" aria-label="Wahlpflichtfächergruppe">${mathe?"":"<span>Zweig</span>"}${Object.entries(ZWEIGE).map(([z,n])=>`<a href="#${k}-${z}"${z==zweig?' aria-current="true"':''}${mathe?'':` aria-label="Zweig ${n}"`}>${n}</a>`).join('')}</nav>`:''}</div>
+  haupt.innerHTML=`<div class="zeile"><h2>${mathe?"Lernbereiche":"Module"} in Klasse ${k}</h2>${KLASSEN[k+"-i"]?`<nav class="zweig" aria-label="Wahlpflichtfächergruppe">${mathe?"":"<span>Zweig</span>"}${gruppen(k).map(g=>`<a href="#${k}-${g[0]}"${g.includes(zweig)?' aria-current="true"':''}${mathe?'':` aria-label="Zweig ${g.map(z=>ZWEIGE[z]).join(' und ')}"`}>${g.map(z=>ZWEIGE[z]).join(' / ')}</a>`).join('')}</nav>`:''}</div>
   <ul class="themen">${KLASSEN[p].map((x,i)=>{const t=THEMEN[id(x)],n=(geloest[id(x)]||new Set).size,g=t.aufgaben?.length,
     innen=`${bild(t,i)}<h3><span>${vor(p,i,x)}${titel(x)}</span></h3>${n?`<small>${n} von ${g} gelöst</small>`:t.merke?"":"<small>Kommt bald</small>"}`;
     return `<li>${t.merke?`<a href="#${p}-${id(x)}">${innen}</a>`:`<div class="bald">${innen}</div>`}</li>`}).join('')}</ul>${KLASSEN[p].length?'':`<p class="leer">Im Zweig ${ZWEIGE[zweig]} gibt es in Klasse ${k} keine Module.</p>`}`;
