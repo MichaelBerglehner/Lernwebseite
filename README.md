@@ -18,7 +18,7 @@ Kostenlose Lernwebseite für Mathematik und Informatik an der Realschule in Baye
 | `spiele/` | Jedes Spiel hat eine eigene Datei: `training.js` (10-Minuten-Training), `duell.js` (Kopfrechen-Duell), `nuss.js` (Zahlenstrahl), `winkel.js` (Winkel schätzen), `sterne.js` (Geraden und Parabeln), `rover.js` (Programmieren), `binaer.js` (Binärzahlen), `tippen.js` (Zehnfingersystem). In `aufgaben.js` stehen alle Zufallsaufgaben für das Training und ganz unten, welche in welcher Klasse vorkommen. |
 | `pruefungen.html` und `pruefungen.js` | Abschlussprüfungen: Auswahl, Termin mit Countdown, Ablauf und Links zu den echten Prüfungen |
 | `pruefung-inhalte.js` | Texte, Termine und Links der Abschlussprüfungen. Hier trägst du jedes Jahr den neuen Termin und die neue Prüfung ein. |
-| `pruefung-m2.js` | Prüfungstraining Mathematik II/III: sieben Kacheln mit je etwa 45 Minuten. Jede Aufgabe steht in einer Zeile: Frage, Lösung, Lösungsweg, Tipps. |
+| `pruefung-m1.js` und `pruefung-m2.js` | Prüfungstraining Mathematik I und Mathematik II/III: je sieben Kacheln mit etwa 45 Minuten. Jede Aufgabe steht in einer Zeile: Frage, Lösung, Lösungsweg, Tipps. |
 | `pruefung-it.js` | Prüfungstraining für die freiwillige IT-Prüfung: eine Kachel für jedes der sechs Module. Ganz oben stehen die Tabellen für die Abfragen und die Excel-Aufgaben. |
 | `pruef-schritte.js` | Neue Arten von Seiten im Training: Programme schreiben, Datenbankabfragen stellen, Punkte zählen |
 | `python.js` | Ein kleines Python für den Browser. Es führt Übungsprogramme aus, prüft sie und erklärt Fehler auf Deutsch. |
@@ -26,7 +26,7 @@ Kostenlose Lernwebseite für Mathematik und Informatik an der Realschule in Baye
 | `netz.js` | Kleine Netze zum Reparieren: Der Weg eines Pakets wird mit IP-Adresse, Subnetzmaske, Gateway und DNS-Server nachgerechnet. |
 | `pruef-werkzeuge.js` | Bewegliche Zeichnungen im Prüfungstraining, zum Beispiel das Dreieck zwischen Parabel und Gerade |
 | `fragen.js` | Zeichnet und prüft einzelne Aufgaben. Oben in der Datei steht, wie man Lösungen schreibt, zum Beispiel `"§≈5,39\|cm"` für eine gerundete Zahl mit Einheit. |
-| `antworten.js` | Prüft Antworten in den Spielen und beim Prüfungstraining: Zahlen, Brüche, Terme und Funktionsgleichungen, auch wenn sie anders geschrieben sind |
+| `antworten.js` | Prüft Antworten in den Spielen und beim Prüfungstraining: Zahlen, Brüche, Punkte und Vektoren, Terme und Funktionsgleichungen mit Potenzen und Logarithmen, auch wenn sie anders geschrieben sind |
 | `impressum.html` | Impressum |
 | `datenschutz.html` | Datenschutzerklärung |
 | `arbeitsblaetter/` | Die Arbeitsblätter als PDF und die QR-Codes dazu. Eigenes Blatt: PDF mit demselben Namen hier hochladen, dann bleiben Link und QR-Code gleich. |
@@ -50,7 +50,7 @@ Kostenlose Lernwebseite für Mathematik und Informatik an der Realschule in Baye
 | `bilder/web/` | Die Zeichnungen der Bildersammlung für eigene Webseiten |
 | `medien/` | Countdown (Ton) und Raketenstart (Film) für Modul 2.8.4, beide selbst erzeugt |
 | `bilder/informatik/` | Bilder der Kacheln in Informatik. Welches Modul in welcher Klasse steht, legst du unten in `informatik-inhalte.js` bei `KLASSEN` fest. |
-| `bilder/pruefung/` | Zeichnungen und Titelbilder im Prüfungstraining, erzeugt mit den Programmen `ap_m2.py`, `ap_it.py` und `bilderap.py` im Ordner `werkstatt` |
+| `bilder/pruefung/` | Zeichnungen und Titelbilder im Prüfungstraining, erzeugt mit den Programmen `ap_m1.py`, `ap_m2.py`, `ap_it.py` und `bilderap.py` im Ordner `werkstatt` |
 | `bilder/spiele/` | Bilder der Lernspiele und das Eichhörnchen |
 | `bilder/mathe/` | Bilder der Kacheln in Mathematik. Eigenes Bild: Datei hier hochladen und in `mathe-inhalte.js` bei `bild` den Namen eintragen. |
 | `bilder/` | Bilder, zurzeit die Logos von Python (Marke der Python Software Foundation) und Scratch (Marke der Scratch Foundation) |

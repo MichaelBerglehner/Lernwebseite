@@ -1,13 +1,13 @@
 /* Einzelne Aufgaben zeichnen, prüfen und Hilfen dazu geben. Genutzt von lernen.js und pruefungen.js.
    Eine Aufgabe ist [Frage, Lösung, Lösungsweg, Tipps]. Beginnt die Frage mit einem Bild oder einem Stück Code, steht es links und die Frage rechts daneben. Eine Excel-Tabelle steht zwischen Frage und Eingabefeld. Tipps (Liste) dürfen fehlen.
    Lösung: Liste = Auswahl, die richtige Antwort beginnt mit *. Sind es nur Buchstaben von A bis F, werden die Knöpfe klein und das Bild groß. Text = Eingabefeld, mehrere erlaubte Schreibweisen mit ~ getrennt.
-   Beginnt der Text mit §, prüft antworten.js: "§12,5|cm" (Zahl mit Einheit), "§≈5,39|cm" (gerundet, kleine Abweichungen sind erlaubt), "§3/4", "§2;-3" (zwei Zahlen), "§term:5x+4", "§y=0,5x²-2x-5".
+   Beginnt der Text mit §, prüft antworten.js: "§12,5|cm" (Zahl mit Einheit), "§≈5,39|cm" (gerundet, kleine Abweichungen sind erlaubt), "§3/4", "§2;-3" (zwei Zahlen), "§term:5x+4", "§y=0,5x²-2x-5", "§(3|-1)" (Punkt oder Vektor).
    "§=B2*C2|D2:D7|lager" ist eine Excel-Formel, geprüft von formeln.js. Die Frage beginnt dann mit <div class="excel" data-b="lager" data-z="D2:D7"></div>, daraus wird die Tabelle. */
 const FRAGEN=(()=>{
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const norm=s=>s.toLowerCase().replace(/[−–]/g,'-').replace(/[\s€°]/g,'').replace(/,/g,'.');
 const zahl=s=>{s=s.replace(/^x=|^y=/,'');const m=s.match(/^([+-]?\d*\.?\d+)(?:\/(\d+))?/);return m&&(s==m[0]||/^(%|[a-zäöü]+[²³23]?)$/.test(s.slice(m[0].length)))?{v:m[1]/(m[2]||1),pc:s.endsWith('%'),br:!!m[2]}:null};
-const soll2=a=>a.slice(1).split("|");                                  // "§12,5|cm" -> Lösung und Einheit
+const soll2=a=>/^§\(/.test(a)?[a.slice(1)]:a.slice(1).split("|");                                  // "§12,5|cm" -> Lösung und Einheit
 const vergleiche=(ein,soll)=>/^§=/.test(soll)?FORMEL.pruefe(ein,...soll2(soll)):soll[0]=="§"?ANTWORT.passt(ein,soll2(soll)[0]):{ok:stimmt(ein,soll)};
 function stimmt(ein,soll){
   if(soll[0]=="§")return vergleiche(ein,soll).ok;
@@ -15,8 +15,8 @@ function stimmt(ein,soll){
   const v=[roh];if(/^-?[1-9]\d{0,2}(\.\d{3})+$/.test(roh))v.push(roh.replace(/\./g,''));
   return soll.split('~').some(a=>{a=norm(a);return v.some(e=>{if(e==a)return true;const p=zahl(e),q=zahl(a);return p&&q&&p.br==q.br&&p.pc==q.pc&&Math.abs(p.v-q.v)<1e-9})});
 }
-const feld=(a,n)=>{const [s,e0]=a[0]=="§"?soll2(a):[],formel=/^§=/.test(a),e=formel?"":e0,art=!s?"Deine Antwort":formel?"= …":/^y=/.test(s)?"y = …":/^term:/.test(s)?"Term":s.includes(";")?"zum Beispiel: 3 ; −1":"Deine Antwort";
-  return `<form${formel?' class="formel"':""}><input type="text" id="a${n}" aria-labelledby="f${n}" autocomplete="off" autocapitalize="off"${formel?' spellcheck="false"':""} placeholder="${art}">${e?`<span class="einheit">${e}</span>`:""}<button>Prüfen</button></form>${s&&/\^/.test(s)?'<p class="schreibhilfe">Hoch schreibst du mit ^, zum Beispiel 1,2^x</p>':s&&/^(y=|term:).*²/.test(s)?'<p class="schreibhilfe">x² kannst du auch so schreiben: x^2</p>':""}`};
+const feld=(a,n)=>{const [s,e0]=a[0]=="§"?soll2(a):[],formel=/^§=/.test(a),e=formel?"":e0,art=!s?"Deine Antwort":formel?"= …":/^y=/.test(s)?"y = …":/^term:/.test(s)?"Term":/^\(/.test(s)?"zum Beispiel: (3 | −1)":s.includes(";")?"zum Beispiel: 3 ; −1":"Deine Antwort";
+  return `<form${formel?' class="formel"':""}><input type="text" id="a${n}" aria-labelledby="f${n}" autocomplete="off" autocapitalize="off"${formel?' spellcheck="false"':""} placeholder="${art}">${e?`<span class="einheit">${e}</span>`:""}<button>Prüfen</button></form>${/^\(/.test(s||"")?'<p class="schreibhilfe">Statt des Strichs | geht auch ein Strichpunkt: 3 ; −1</p>':s&&/log\d/.test(s)?'<p class="schreibhilfe">Den Logarithmus zur Basis 2 schreibst du so: log2(x + 3)</p>':s&&/\^/.test(s)?'<p class="schreibhilfe">Hoch schreibst du mit ^, zum Beispiel 1,2^x</p>':s&&/^(y=|term:).*²/.test(s)?'<p class="schreibhilfe">x² kannst du auch so schreiben: x^2</p>':""}`};
 const frage=([F,a,l],n)=>{const m=/^(<pre[\s\S]*?<\/pre>|<img[^>]*>|<div class="excel"[^>]*><\/div>)([\s\S]*)$/.exec(F),f=m?m[2]:F,x=m&&/^<div class="excel" data-b="(.*?)" data-z="(.*?)"/.exec(m[1]);if(x)return `<div class="q excelfrage"><p id="f${n}">${f}</p><div class="blaetter">${FORMEL.bild(x[1],x[2])}</div>${feld(a,n)}<div class="antwort" role="status"></div><details><summary>Lösungsweg zeigen</summary><p>${l}</p></details></div>`;const kurz=Array.isArray(a)&&a.every(o=>/^\*?[A-F]$/.test(o))?" kurz":"";return `<div class="q${m?' zwei':''}${kurz}">${m?`<div>${m[1]}</div><div>`:''}<p id="f${n}">${f}</p>${Array.isArray(a)?`<div class="wahl" role="group" aria-labelledby="f${n}">${a.map(o=>`<button type="button"${/^\*?[·−]+$/.test(o)?' class="mo"':''}${o[0]=='*'?' data-r':''}>${esc(o.replace(/^\*/,''))}</button>`).join('')}</div>`:feld(a,n)}<div class="antwort" role="status"></div><details><summary>Lösungsweg zeigen</summary><p>${l}</p></details>${m?'</div>':''}</div>`};
 // Hilfe zu einer Aufgabe: zuerst eigene Tipps. Bei Auswahlfragen eine falsche Antwort streichen, sonst den Lösungsweg mit Lücke zeigen
 function tipps([f,a,l,eigene]){

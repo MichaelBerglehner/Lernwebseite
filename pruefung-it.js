@@ -38,7 +38,7 @@ const PRUEFUNG_IT=[
     schritte: [
       { art: "lies", titel: "Ein Brief nach DIN 5008", min: 3,
         text: [
-          "<b>Ränder:</b> links 2,5 cm, rechts 2 cm. <b>Datum:</b> 23.02.2027 oder 23. Februar 2027.",
+          "<b>Ränder:</b> links 2,5 cm, rechts 2 cm. <b>Datum:</b> 23.02.2027 oder 23. Februar 2027.",
           "<b>Betreff:</b> fett, ohne das Wort „Betreff“ und ohne Punkt am Ende. Davor und danach stehen zwei Leerzeilen.",
           "<b>Anrede:</b> mit dem Namen, wenn du ihn kennst. Danach kommt ein Komma, eine Leerzeile und dann geht es klein weiter.",
           "<b>Text:</b> Zwischen zwei Absätzen steht eine Leerzeile.",
@@ -372,7 +372,7 @@ const PRUEFUNG_IT=[
         ],
       },
       { art: "abfrage", titel: "Große Hunde", min: 3, spalten: 3,
-        info: "Gesucht sind alle Hunde, die mindestens 20 kg wiegen, der schwerste zuerst. Zeig Name und Gewicht.",
+        info: "Gesucht sind alle Hunde, die mindestens 20 kg wiegen, der schwerste zuerst. Zeig Name und Gewicht.",
         loesung: [{"f": "Name"}, {"f": "Gewicht", "k": ">=20", "s": "ab"}, {"f": "Tierart", "k": "\"Hund\"", "z": false}],
         tabelle: "tiere",
         hilfe: [
@@ -408,7 +408,7 @@ const PRUEFUNG_IT=[
         ],
       },
       { art: "abfrage", titel: "Leicht oder günstig", min: 2, spalten: 3,
-        info: "Zeig Name, Gewicht und Gebühr aller Tiere, die leichter als 3 kg sind oder höchstens 30 € kosten.",
+        info: "Zeig Name, Gewicht und Gebühr aller Tiere, die leichter als 3 kg sind oder höchstens 30 € kosten.",
         loesung: [{"f": "Name"}, {"f": "Gewicht", "k": "<3"}, {"f": "Gebühr", "o": "<=30"}],
         tabelle: "tiere",
         hilfe: [
@@ -466,7 +466,7 @@ const PRUEFUNG_IT=[
         ],
       },
       { art: "abfrage", titel: "Knifflige Suche", zusatz: "Für Schnelle", spalten: 3,
-        info: "Zeig nur die Namen aller Tiere, die geimpft sind, weniger als 100 € kosten und deren Name auf a endet. Sortiere von A bis Z.",
+        info: "Zeig nur die Namen aller Tiere, die geimpft sind, weniger als 100 € kosten und deren Name auf a endet. Sortiere von A bis Z.",
         loesung: [{"f": "Name", "k": "Wie \"*a\"", "s": "auf"}, {"f": "Geimpft", "k": "Ja", "z": false}, {"f": "Gebühr", "k": "<100", "z": false}],
         tabelle: "tiere",
         hilfe: [
@@ -544,7 +544,7 @@ const PRUEFUNG_IT=[
         ],
       },
       { art: "aufgaben", titel: "Maßstab und Volumen", min: 5,
-        info: "Maßstab 1:2 heißt: 1 mm in der Zeichnung sind 2 mm in Wirklichkeit. Bei 2:1 ist die Zeichnung doppelt so groß.",
+        info: "Maßstab 1:2 heißt: 1 mm in der Zeichnung sind 2 mm in Wirklichkeit. Bei 2:1 ist die Zeichnung doppelt so groß.",
         aufgaben: [
           ["Eine Kante ist in Wirklichkeit 80 mm lang. Wie lang zeichnest du sie im Maßstab 1:2?", "§40|mm", "80 mm : 2 = 40 mm", ["1:2 ist eine Verkleinerung."]],
           ["Eine kleine Schraube ist im Maßstab 5:1 gezeichnet. In der Zeichnung ist sie 60 mm lang. Wie lang ist sie wirklich?", "§12|mm", "60 mm : 5 = 12 mm", ["5:1 ist eine Vergrößerung. In Wirklichkeit ist die Schraube kleiner."]],
@@ -828,7 +828,7 @@ const PRUEFUNG_IT=[
         bild: "bilder/pruefung/it-6a.svg",
         alt: "Struktogramm: Eingabe alter. Entscheidung alter kleiner 18: ja preis = 3, nein preis = 5. Ausgabe preis.",
         text: [
-          "<pre class=\"code\">alter = int(input(<i class=\"py-s\">\"Alter: \"</i>))\n<i class=\"py-k\">if</i> alter &lt; 18:\n    preis = 3\n<i class=\"py-k\">else</i>:\n    preis = 5\nprint(preis)</pre>",
+          "<pre class=\"code\">alter = int(input(<i class=\"py-s\">\"Alter: \"</i>))\n<i class=\"py-k\">if</i> alter &lt; 18:\n    preis = 3\n<i class=\"py-k\">else</i>:\n    preis = 5\nprint(preis)</pre>",
           "Bild und Programm bedeuten genau dasselbe.",
           "<b>input</b> liefert immer Text. Zum Rechnen brauchst du <b>int(…)</b> oder für Kommazahlen <b>float(…)</b>.",
           "Nach <b>if</b>, <b>else</b>, <b>while</b>, <b>for</b> und <b>def</b> steht ein Doppelpunkt. Die Zeilen darunter rückst du ein.",
@@ -962,7 +962,7 @@ print(monate)
         ],
       },
       { art: "python", titel: "Wie in der Prüfung: a) Die Funktion (6 Punkte)", min: 4,
-        info: "Hallenbad: Kinder unter 6 Jahren zahlen nichts, von 6 bis 17 kostet der Eintritt 2,50 €, ab 18 Jahren 4 €. Schreib die Funktion preis(alter), die den Preis zurückgibt.",
+        info: "Hallenbad: Kinder unter 6 Jahren zahlen nichts, von 6 bis 17 kostet der Eintritt 2,50 €, ab 18 Jahren 4 €. Schreib die Funktion preis(alter), die den Preis zurückgibt.",
         start: `def preis(alter):
     `,
         loesung: `def preis(alter):
@@ -1024,7 +1024,7 @@ print("Gesamtpreis:", summe, "Euro")
         ],
       },
       { art: "python", titel: "c) Falsche Eingaben und Rabatt (6 Punkte)", min: 4,
-        info: "Ist ein Alter kleiner als 0, fragt das Programm noch einmal nach. Kostet alles zusammen 10 € oder mehr, gibt es 10 % Rabatt.",
+        info: "Ist ein Alter kleiner als 0, fragt das Programm noch einmal nach. Kostet alles zusammen 10 € oder mehr, gibt es 10 % Rabatt.",
         start: `def preis(alter):
     if alter < 6:
         return 0

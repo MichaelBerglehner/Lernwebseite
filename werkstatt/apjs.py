@@ -1,8 +1,21 @@
 # Schreibt die Inhalte des Pruefungstrainings als gut lesbare JS-Datei
 import json,re
 def j(v):return re.sub(r'\((\d+) Punkte\)','(\\1\u00a0Punkte)',json.dumps(v,ensure_ascii=False))
+OP={'−','+','·',':','∘','=','<','>','≤','≥'}
+def nb(s,n=27):
+    "Kurze Formeln nicht mitten im Rechenzeichen umbrechen"
+    if not isinstance(s,str) or '<img' in s:return s
+    T=re.split(r'( )',s);o=T[0];k=len(re.sub('<[^>]*>','',T[0]))
+    for i in range(1,len(T)-1,2):
+        w=T[i+1];l=len(re.sub('<[^>]*>','',w));vor=re.sub('<[^>]*>','',o.replace('\u00a0',' ').split(' ')[-1]);nach=re.sub('<[^>]*>','',w)
+        fest=(nach in OP and nach!='=' or vor in OP or '|' in (nach,vor) or re.fullmatch(r'(cm[²³]?|mm[²³]?|LE|FE|km|kg|mg|g|€|Punkte|Tagen?|Minuten)[.,;)?]?',nach) and re.fullmatch(r'[(]?[\d,]+',vor)) and k+1+l<=n
+        o+=('\u00a0' if fest else ' ')+w;k=k+1+l if fest else l
+    return o
 def code(v):return '`'+v.replace('\\','\\\\').replace('`','\\`').replace('${','\\${')+'`'
 def schritt(s,e='      '):
+    s={**s};
+    if 'info' in s:s['info']=nb(s['info'])
+    if isinstance(s.get('text'),list):s['text']=[nb(t) for t in s['text']]
     kopf=', '.join(f'{k}: {j(s[k])}' for k in ('art','titel','min','zusatz','name','gross','breit','code','neben','brief','dns','spalten') if k in s);o=f'{e}{{ {kopf},'
     for k in ('info','bild','alt','stopp','datei','start','loesung','braucht','tabelle','ziele','fest','ziel'):
         if k in s:o+=f'\n{e}  {k}: {code(s[k]) if isinstance(s[k],str) and chr(10) in s[k] else j(s[k])},'

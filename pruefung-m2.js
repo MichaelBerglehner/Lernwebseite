@@ -9,10 +9,10 @@ const PRUEFUNG_M2=[
         bild: "bilder/pruefung/m2-1a.svg",
         alt: "Parabel mit Scheitel S(2 | −3)",
         text: [
-          "<b>Scheitelform:</b> y = a(x − x<sub>S</sub>)² + y<sub>S</sub>. Den Scheitel S(x<sub>S</sub> | y<sub>S</sub>) liest du direkt ab. Achte auf das Minus in der Klammer.",
+          "<b>Scheitelform:</b> y = a(x − x<sub>S</sub>)² + y<sub>S</sub>. Den Scheitel S(x<sub>S</sub> | y<sub>S</sub>) liest du direkt ab. Achte auf das Minus in der Klammer.",
           "<b>Den Faktor a ablesen:</b> Geh vom Scheitel 1 nach rechts. So viel, wie es dann bis zur Parabel nach oben geht, ist a. Geht es nach unten, ist a negativ.",
-          "<b>Allgemeine Form:</b> y = ax² + bx + c. Bei c schneidet die Parabel die y-Achse.",
-          "<b>Gerade:</b> y = mx + t mit der Steigung m und dem y-Achsenabschnitt t.",
+          "<b>Allgemeine Form:</b> y = ax² + bx + c. Bei c schneidet die Parabel die y-Achse.",
+          "<b>Gerade:</b> y = mx + t mit der Steigung m und dem y-Achsenabschnitt t.",
         ],
       },
       { art: "aufgaben", titel: "Aus dem Graphen ablesen", min: 8,
@@ -34,7 +34,7 @@ const PRUEFUNG_M2=[
         ],
       },
       { art: "aufgaben", titel: "Von einer Form in die andere", min: 10,
-        info: "Binomische Formeln: (a + b)² = a² + 2ab + b² und (a − b)² = a² − 2ab + b²",
+        info: "Binomische Formeln: (a + b)² = a² + 2ab + b² und (a − b)² = a² − 2ab + b²",
         aufgaben: [
           ["Bring y = (x − 3)² − 4 in die allgemeine Form.", "§term:x²-6x+5", "(x − 3)² = x² − 6x + 9, also y = x² − 6x + 9 − 4 = x² − 6x + 5", ["Löse zuerst nur die Klammer auf: (x − 3)² = x² − 6x + …", "Ziehe danach die 4 ab."]],
           ["Bring y = −2(x + 1)² + 5 in die allgemeine Form.", "§term:-2x²-4x+3", "(x + 1)² = x² + 2x + 1. Mal −2: −2x² − 4x − 2. Dann + 5: y = −2x² − 4x + 3", ["Zuerst die Klammer ausrechnen, dann mit −2 malnehmen, zum Schluss 5 addieren."]],
@@ -69,7 +69,7 @@ const PRUEFUNG_M2=[
         ],
       },
       { art: "aufgaben", titel: "Wie in der Prüfung", min: 6,
-        info: "<b>Angabe:</b> Die Parabel p hat die Gleichung y = −x² + bx + c. Die Punkte A(0 | −1) und B(4 | −1) liegen auf p.",
+        info: "<b>Angabe:</b> Die Parabel p hat die Gleichung y = −x² + bx + c. Die Punkte A(0 | −1) und B(4 | −1) liegen auf p.",
         aufgaben: [
           ["Setz A(0 | −1) ein. Wie groß ist c?", "§-1", "−1 = −0² + b · 0 + c, also c = −1", ["Für x = 0 bleibt nur c übrig."]],
           ["Setz B(4 | −1) ein. Wie groß ist b?", "§4", "−1 = −16 + 4b − 1, also 4b = 16 und b = 4", ["−1 = −(4²) + b · 4 − 1"]],
@@ -94,7 +94,7 @@ const PRUEFUNG_M2=[
     schritte: [
       { art: "lies", titel: "So holst du in Teil A Punkte", min: 2,
         text: [
-          "Du hast <b>35 Minuten</b> und keinen Taschenrechner. Die Zahlen sind so gewählt, dass du sie im Kopf oder schriftlich schaffst.",
+          "Du hast <b>35 Minuten</b> und keinen Taschenrechner. Die Zahlen sind so gewählt, dass du sie im Kopf oder schriftlich schaffst.",
           "Rechne beim Schätzen mit einfachen Zahlen: <b>π ≈ 3</b> genügt.",
           "Schreib jeden Zwischenschritt auf. Auch wenn das Ergebnis nicht stimmt, bekommst du dafür Punkte.",
           "Kommst du bei einer Aufgabe nicht weiter, nimm die nächste und komm am Ende zurück.",
@@ -121,7 +121,7 @@ const PRUEFUNG_M2=[
         ],
       },
       { art: "aufgaben", titel: "Rechtwinklig oder nicht?", min: 5,
-        info: "Der Satz des Pythagoras gilt auch umgekehrt: Stimmt a² + b² = c², dann ist das Dreieck rechtwinklig.",
+        info: "Der Satz des Pythagoras gilt auch umgekehrt: Stimmt a² + b² = c², dann ist das Dreieck rechtwinklig.",
         aufgaben: [
           ["Ein Dreieck hat die Seiten 9 cm, 12 cm und 15 cm. Ist es rechtwinklig?", ["*ja, weil 9² + 12² = 15²", "ja, weil 9 + 12 > 15", "nein, weil 9 + 12 ≠ 15"], "81 + 144 = 225 = 15²", ["Quadriere alle drei Seiten."]],
           ["Ein Dreieck hat die Seiten 5 cm, 7 cm und 9 cm. Ist es rechtwinklig?", ["ja, weil 5² + 7² = 9²", "*nein, weil 5² + 7² ≠ 9²", "nein, weil 5 + 7 > 9"], "25 + 49 = 74, aber 9² = 81.", []],
@@ -145,7 +145,7 @@ const PRUEFUNG_M2=[
         ],
       },
       { art: "aufgaben", titel: "Schrägbild zeichnen", min: 5,
-        info: "<b>Angabe:</b> Zeichne ein Schrägbild der Pyramide ABCDS. [AC] liegt auf der Schrägbildachse, q = 0,5 und ω = 45°.",
+        info: "<b>Angabe:</b> Zeichne ein Schrägbild der Pyramide ABCDS. [AC] liegt auf der Schrägbildachse, q = 0,5 und ω = 45°.",
         aufgaben: [
           ["<img class=\"fragebild\" src=\"bilder/pruefung/m2-2d.svg\" alt=\"Schrägbild einer Pyramide mit der Diagonalen AC auf der Schrägbildachse und der Höhe MS\">Die Diagonale BD ist in Wirklichkeit 8 cm lang und verläuft nach hinten. Wie lang zeichnest du sie?", "§4|cm", "Strecken nach hinten werden mit q multipliziert: 8 cm · 0,5 = 4 cm", ["q sagt dir, wie stark Strecken nach hinten verkürzt werden."]],
           ["<img class=\"fragebild\" src=\"bilder/pruefung/m2-2d.svg\" alt=\"Schrägbild einer Pyramide mit der Diagonalen AC auf der Schrägbildachse und der Höhe MS\">Die Höhe MS ist 7 cm lang. Wie lang zeichnest du sie?", "§7|cm", "Strecken nach oben und Strecken auf der Schrägbildachse bleiben gleich lang, also 7 cm.", []],
@@ -169,8 +169,8 @@ const PRUEFUNG_M2=[
       { art: "lies", titel: "Das brauchst du", min: 3,
         text: [
           "<b>Pfadregeln:</b> Entlang eines Pfads multiplizieren. Mehrere passende Pfade addieren. An jeder Verzweigung ergeben die Wahrscheinlichkeiten zusammen 100 %.",
-          "<b>Wachstum in Prozent:</b> y = y₀ · q<sup>x</sup>. Bei 15 % Zunahme ist q = 1 + 0,15 = 1,15. Bei 15 % Abnahme ist q = 1 − 0,15 = 0,85.",
-          "<b>Nach x auflösen:</b> Aus q<sup>x</sup> = 5 wird x = log 5 : log q.",
+          "<b>Wachstum in Prozent:</b> y = y₀ · q<sup>x</sup>. Bei 15 % Zunahme ist q = 1 + 0,15 = 1,15. Bei 15 % Abnahme ist q = 1 − 0,15 = 0,85.",
+          "<b>Nach x auflösen:</b> Aus q<sup>x</sup> = 5 wird x = log 5 : log q.",
           "<b>Runden:</b> Rechne im Taschenrechner mit allen Stellen weiter und runde erst am Ende auf zwei Stellen nach dem Komma.",
         ],
       },
@@ -202,7 +202,7 @@ const PRUEFUNG_M2=[
         ],
       },
       { art: "aufgaben", titel: "Jetzt allein", min: 8,
-        info: "<b>Angabe:</b> Ein E-Bike kostet neu 3200 €. Es verliert jedes Jahr 18 % an Wert.",
+        info: "<b>Angabe:</b> Ein E-Bike kostet neu 3200 €. Es verliert jedes Jahr 18 % an Wert.",
         aufgaben: [
           ["Wie viel ist es nach 5 Jahren noch wert?", "§≈1186,37|€", "y = 3200 · 0,82⁵ = 1186,37", ["q = 1 − 0,18"]],
           ["Nach wie vielen vollen Jahren ist es zum ersten Mal weniger als 1000 € wert?", "§6|Jahre", "0,82<sup>x</sup> = 1000 : 3200 = 0,3125, also x = log 0,3125 : log 0,82 ≈ 5,86. Also nach 6 Jahren.", ["3200 · 0,82<sup>x</sup> = 1000. Teile zuerst durch 3200."]],
@@ -225,9 +225,9 @@ const PRUEFUNG_M2=[
     schritte: [
       { art: "lies", titel: "Das steht in deiner Formelsammlung", min: 3,
         text: [
-          "<b>Zylinder:</b> V = r²πh, Mantel M = 2rπh",
-          "<b>Kegel:</b> V = ⅓ · r²πh, Mantel M = rπs. Die Mantellinie s bekommst du mit dem Satz des Pythagoras: s² = r² + h²",
-          "<b>Kugel:</b> V = ⁴⁄₃ · r³π, Oberfläche O = 4r²π. Bei einer Halbkugel nimmst du jeweils die Hälfte.",
+          "<b>Zylinder:</b> V = r²πh, Mantel M = 2rπh",
+          "<b>Kegel:</b> V = ⅓ · r²πh, Mantel M = rπs. Die Mantellinie s bekommst du mit dem Satz des Pythagoras: s² = r² + h²",
+          "<b>Kugel:</b> V = ⁴⁄₃ · r³π, Oberfläche O = 4r²π. Bei einer Halbkugel nimmst du jeweils die Hälfte.",
           "<b>Achtung bei der Oberfläche:</b> Zähl nur Flächen, die man von außen anfassen kann. Flächen zwischen zwei Teilen gehören nicht dazu.",
         ],
       },
@@ -241,7 +241,7 @@ const PRUEFUNG_M2=[
         ],
       },
       { art: "aufgaben", titel: "Eistüte mit einer halben Kugel", min: 13,
-        info: "<b>Angabe:</b> Das Bild zeigt den Achsenschnitt einer Eistüte (Kegel) mit einer halben Kugel Eis. Radius 3 cm, Höhe der Tüte 11 cm. Runde auf zwei Stellen nach dem Komma.",
+        info: "<b>Angabe:</b> Das Bild zeigt den Achsenschnitt einer Eistüte (Kegel) mit einer halben Kugel Eis. Radius 3 cm, Höhe der Tüte 11 cm. Runde auf zwei Stellen nach dem Komma.",
         aufgaben: [
           ["<img class=\"fragebild\" src=\"bilder/pruefung/m2-4a.svg\" alt=\"Achsenschnitt einer Eistüte: Dreieck mit Radius 3 cm und Höhe 11 cm, darauf ein Halbkreis\">Wie lang ist die Mantellinie s?", "§≈11,40|cm", "s = √(3² + 11²) = √130 = 11,40", ["Im rechtwinkligen Dreieck SBM sind 3 cm und 11 cm die Katheten."]],
           ["<img class=\"fragebild\" src=\"bilder/pruefung/m2-4a.svg\" alt=\"Achsenschnitt einer Eistüte: Dreieck mit Radius 3 cm und Höhe 11 cm, darauf ein Halbkreis\">Wie groß ist das Volumen des Kegels?", "§≈103,67|cm³", "V = ⅓ · 3² · π · 11 = 33π = 103,67", ["V = ⅓ · r² · π · h"]],
@@ -251,7 +251,7 @@ const PRUEFUNG_M2=[
         ],
       },
       { art: "aufgaben", titel: "Zylinder mit Bohrung", min: 13,
-        info: "<b>Angabe:</b> Aus einem Zylinder (r = 4 cm, h = 10 cm) wird oben ein Kegel mit demselben Radius herausgebohrt. Die Bohrung ist 6 cm tief.",
+        info: "<b>Angabe:</b> Aus einem Zylinder (r = 4 cm, h = 10 cm) wird oben ein Kegel mit demselben Radius herausgebohrt. Die Bohrung ist 6 cm tief.",
         aufgaben: [
           ["<img class=\"fragebild\" src=\"bilder/pruefung/m2-4b.svg\" alt=\"Achsenschnitt: Zylinder mit Radius 4 cm und Höhe 10 cm, aus dem oben ein Kegel mit Tiefe 6 cm herausgebohrt ist\">Wie groß ist das Volumen des ganzen Zylinders?", "§≈502,65|cm³", "V = 4² · π · 10 = 160π = 502,65", ["V = r² · π · h"]],
           ["<img class=\"fragebild\" src=\"bilder/pruefung/m2-4b.svg\" alt=\"Achsenschnitt: Zylinder mit Radius 4 cm und Höhe 10 cm, aus dem oben ein Kegel mit Tiefe 6 cm herausgebohrt ist\">Wie groß ist das Volumen der Bohrung?", "§≈100,53|cm³", "V = ⅓ · 4² · π · 6 = 32π = 100,53", ["Die Bohrung ist ein Kegel mit h = 6 cm."]],
@@ -260,7 +260,7 @@ const PRUEFUNG_M2=[
         ],
       },
       { art: "aufgaben", titel: "Jetzt allein: Fünfeck", min: 11,
-        info: "<b>Angabe:</b> Das achsensymmetrische Fünfeck ABCSD dreht sich um seine Symmetrieachse. Der Winkel DSC ist 80° groß. Der Körper ist aus Holz: 1 cm³ wiegt 0,7 g.",
+        info: "<b>Angabe:</b> Das achsensymmetrische Fünfeck ABCSD dreht sich um seine Symmetrieachse. Der Winkel DSC ist 80° groß. Der Körper ist aus Holz: 1 cm³ wiegt 0,7 g.",
         aufgaben: [
           ["<img class=\"fragebild\" src=\"bilder/pruefung/m2-4c.svg\" alt=\"Fünfeck ABCSD als Achsenschnitt: unten ein Rechteck mit 10 cm Breite und 8 cm Höhe, oben ein Dreieck mit 80 Grad an der Spitze\">Wie hoch ist der Kegel?", "§≈5,96|cm", "Halber Winkel: 40°. tan 40° = 5 : h, also h = 5 : tan 40° = 5,96", ["Halbiere zuerst den Winkel an der Spitze.", "tan 40° = 5 : h. Löse nach h auf."]],
           ["<img class=\"fragebild\" src=\"bilder/pruefung/m2-4c.svg\" alt=\"Fünfeck ABCSD als Achsenschnitt: unten ein Rechteck mit 10 cm Breite und 8 cm Höhe, oben ein Dreieck mit 80 Grad an der Spitze\">Wie groß ist das Volumen des ganzen Körpers?", "§≈784,32|cm³", "Zylinder: 5² · π · 8 = 628,32. Kegel: ⅓ · 5² · π · 5,96 = 156,00. Zusammen 784,32", ["Zylinder plus Kegel, beide mit r = 5 cm"]],
@@ -268,7 +268,7 @@ const PRUEFUNG_M2=[
         ],
       },
       { art: "aufgaben", titel: "Schmilzt das Eis?", zusatz: "Für Schnelle",
-        info: "Zurück zur Eistüte: Kegel und Halbkugel zusammen haben ein Volumen von 160,22 cm³.",
+        info: "Zurück zur Eistüte: Kegel und Halbkugel zusammen haben ein Volumen von 160,22 cm³.",
         aufgaben: [
           ["Passt die halbe Kugel Eis geschmolzen in die leere Tüte?", ["*ja, die Tüte fasst mehr", "nein, das Eis läuft über"], "Die Tüte fasst 103,67 cm³, das Eis hat nur 56,55 cm³. Beim Schmelzen wird es sogar noch weniger.", []],
           ["Welchen Radius hätte eine Kugel mit demselben Volumen wie Tüte und Eis zusammen?", "§≈3,37|cm", "r³ = 3V : (4π) = 38,25, also r = 3,37", ["Löse V = ⁴⁄₃ · r³ · π nach r³ auf.", "Zieh am Ende die dritte Wurzel."]],
@@ -282,7 +282,7 @@ const PRUEFUNG_M2=[
     start: "Zwischen einer Parabel und einer Geraden wandern Dreiecke hin und her. Diese Aufgabe kommt fast jedes Jahr und bringt viele Punkte. Der Ablauf ist immer gleich, und genau den lernst du hier.",
     schritte: [
       { art: "aufgaben", titel: "Zuerst die Gleichung", min: 7,
-        info: "<b>Angabe:</b> Die Parabel p hat die Gleichung y = −0,25x² + bx + c. Sie geht durch P(−2 | 1) und Q(4 | 4).",
+        info: "<b>Angabe:</b> Die Parabel p hat die Gleichung y = −0,25x² + bx + c. Sie geht durch P(−2 | 1) und Q(4 | 4).",
         aufgaben: [
           ["Setz P(−2 | 1) ein. Welche Gleichung entsteht?", ["*−2b + c = 2", "2b + c = 2", "−2b + c = 0", "−2b + c = 1"], "1 = −0,25 · 4 − 2b + c, also 1 = −1 − 2b + c und −2b + c = 2", ["(−2)² = 4 und −0,25 · 4 = −1", "Bring die −1 auf die andere Seite."]],
           ["Setz Q(4 | 4) ein. Welche Gleichung entsteht?", ["*4b + c = 8", "4b + c = 0", "16b + c = 8", "4b + c = 4"], "4 = −0,25 · 16 + 4b + c, also 4 = −4 + 4b + c und 4b + c = 8", ["4² = 16 und −0,25 · 16 = −4"]],
@@ -299,7 +299,7 @@ const PRUEFUNG_M2=[
         daten: {"p": [-0.25, 1, 4], "g": [0.5, -3], "x": [-4.3, 6.3, -1], "b": 4, "fenster": [-5, 11, -6, 6]},
       },
       { art: "aufgaben", titel: "Die Länge der Strecke", min: 11,
-        info: "<b>Angabe:</b> p: y = −0,25x² + x + 4 und g: y = 0,5x − 3. Punkte A<sub>n</sub> auf p und C<sub>n</sub> auf g haben dieselbe x-Koordinate x. Die Punkte B<sub>n</sub> liegen 4 Einheiten rechts von der Strecke [A<sub>n</sub>C<sub>n</sub>].",
+        info: "<b>Angabe:</b> p: y = −0,25x² + x + 4 und g: y = 0,5x − 3. Punkte A<sub>n</sub> auf p und C<sub>n</sub> auf g haben dieselbe x-Koordinate x. Die Punkte B<sub>n</sub> liegen 4 Einheiten rechts von der Strecke [A<sub>n</sub>C<sub>n</sub>].",
         aufgaben: [
           ["<img class=\"fragebild\" src=\"bilder/pruefung/m2-5a.svg\" alt=\"Parabel p und Gerade g, dazu das Dreieck A1B1C1 für x = −1\">Berechne die y-Koordinate von A<sub>1</sub> für x = −1.", "§2,75", "y = −0,25 · 1 − 1 + 4 = 2,75", ["Setz x = −1 in die Gleichung von p ein."]],
           ["<img class=\"fragebild\" src=\"bilder/pruefung/m2-5a.svg\" alt=\"Parabel p und Gerade g, dazu das Dreieck A1B1C1 für x = −1\">Berechne die y-Koordinate von C<sub>1</sub> für x = −1.", "§-3,5", "y = 0,5 · (−1) − 3 = −3,5", ["Setz x = −1 in die Gleichung von g ein."]],
@@ -310,7 +310,7 @@ const PRUEFUNG_M2=[
         ],
       },
       { art: "aufgaben", titel: "Der Flächeninhalt", min: 9,
-        info: "Die Strecke <span class=\"ueber\">A<sub>n</sub>C<sub>n</sub></span> = (−0,25x² + 0,5x + 7) LE ist die Grundlinie. Die Höhe ist immer 4 LE.",
+        info: "Die Strecke <span class=\"ueber\">A<sub>n</sub>C<sub>n</sub></span> = (−0,25x² + 0,5x + 7) LE ist die Grundlinie. Die Höhe ist immer 4 LE.",
         aufgaben: [
           ["<img class=\"fragebild\" src=\"bilder/pruefung/m2-5b.svg\" alt=\"Parabel p und Gerade g mit zwei Dreiecken der Schar\">Stell den Flächeninhalt A der Dreiecke in Abhängigkeit von x auf.", "§term:-0,5x²+x+14", "A(x) = ½ · (−0,25x² + 0,5x + 7) · 4 = 2 · (−0,25x² + 0,5x + 7) = −0,5x² + x + 14", ["A = ½ · Grundlinie · Höhe", "½ · 4 = 2. Multipliziere jedes Glied mit 2."]],
           ["<img class=\"fragebild\" src=\"bilder/pruefung/m2-5b.svg\" alt=\"Parabel p und Gerade g mit zwei Dreiecken der Schar\">Für welche Werte von x ist der Flächeninhalt 10 FE groß? Gib beide an.", "§-2;4", "−0,5x² + x + 14 = 10, also x² − 2x − 8 = 0 und x = 1 ± √9, damit x = 4 oder x = −2", ["Setz −0,5x² + x + 14 = 10 und bring alles auf eine Seite.", "Mal −2: x² − 2x − 8 = 0. Dann die Lösungsformel."]],
@@ -319,7 +319,7 @@ const PRUEFUNG_M2=[
         ],
       },
       { art: "aufgaben", titel: "Jetzt allein: Rechtecke", min: 11,
-        info: "<b>Angabe:</b> p: y = 0,5x² − 2x − 1 und g: y = −0,5x + 6. Punkte P<sub>n</sub>(x | 0,5x² − 2x − 1) auf p und S<sub>n</sub>(x | −0,5x + 6) auf g sind mit Q<sub>n</sub> und R<sub>n</sub> Eckpunkte von Rechtecken, die 3 LE breit sind.",
+        info: "<b>Angabe:</b> p: y = 0,5x² − 2x − 1 und g: y = −0,5x + 6. Punkte P<sub>n</sub>(x | 0,5x² − 2x − 1) auf p und S<sub>n</sub>(x | −0,5x + 6) auf g sind mit Q<sub>n</sub> und R<sub>n</sub> Eckpunkte von Rechtecken, die 3 LE breit sind.",
         aufgaben: [
           ["<img class=\"fragebild\" src=\"bilder/pruefung/m2-5c.svg\" alt=\"Parabel p, Gerade g und das Rechteck P1Q1R1S1 für x = 1\">Welchen y-Wert hat der Scheitel von p?", "§-3", "0,5(x² − 4x) − 1 = 0,5(x − 2)² − 3, also S(2 | −3)", ["Bring p in die Scheitelform."]],
           ["<img class=\"fragebild\" src=\"bilder/pruefung/m2-5c.svg\" alt=\"Parabel p, Gerade g und das Rechteck P1Q1R1S1 für x = 1\">Stell die Länge <span class=\"ueber\">P<sub>n</sub>S<sub>n</sub></span> in Abhängigkeit von x auf.", "§term:-0,5x²+1,5x+7", "−0,5x + 6 − (0,5x² − 2x − 1) = −0,5x² + 1,5x + 7", ["Hier liegt die Gerade oben: Term von g minus Term von p"]],
@@ -329,7 +329,7 @@ const PRUEFUNG_M2=[
         ],
       },
       { art: "aufgaben", titel: "Ein Dreieck mit rechtem Winkel", zusatz: "Für Schnelle",
-        info: "Wieder die Dreiecke A<sub>n</sub>B<sub>n</sub>C<sub>n</sub> mit der Grundlinie −0,25x² + 0,5x + 7 und der Höhe 4. B<sub>n</sub> liegt auf halber Höhe zwischen A<sub>n</sub> und C<sub>n</sub>.",
+        info: "Wieder die Dreiecke A<sub>n</sub>B<sub>n</sub>C<sub>n</sub> mit der Grundlinie −0,25x² + 0,5x + 7 und der Höhe 4. B<sub>n</sub> liegt auf halber Höhe zwischen A<sub>n</sub> und C<sub>n</sub>.",
         aufgaben: [
           ["Wie lang muss die Grundlinie [A<sub>n</sub>C<sub>n</sub>] sein, damit der Winkel bei B<sub>n</sub> genau 90° groß ist?", "§8", "Dann ist das halbe Dreieck gleichschenklig-rechtwinklig: halbe Grundlinie = Höhe = 4, also 8.", ["Halber Winkel: 45°. Wie lang ist dann die halbe Grundlinie?"]],
           ["Gibt es in der Schar ein solches Dreieck?", ["ja, eines", "ja, zwei", "*nein"], "Die Grundlinie ist höchstens 7,25 lang, gebraucht werden 8.", ["Wie lang ist die Grundlinie höchstens?"]],
@@ -344,10 +344,10 @@ const PRUEFUNG_M2=[
     schritte: [
       { art: "lies", titel: "Welche Formel wann?", min: 3,
         text: [
-          "<b>Rechtwinkliges Dreieck:</b> sin = Gegenkathete : Hypotenuse, cos = Ankathete : Hypotenuse, tan = Gegenkathete : Ankathete",
-          "<b>Kosinussatz:</b> Du kennst zwei Seiten und den Winkel dazwischen, oder alle drei Seiten. a² = b² + c² − 2bc · cos α",
-          "<b>Sinussatz:</b> Du kennst eine Seite und den Winkel gegenüber, dazu noch etwas. a : sin α = b : sin β",
-          "<b>Fläche:</b> A = ½ · b · c · sin α. <b>Kreissektor:</b> A = φ : 360° · r²π, Bogen b = φ : 360° · 2rπ",
+          "<b>Rechtwinkliges Dreieck:</b> sin = Gegenkathete : Hypotenuse, cos = Ankathete : Hypotenuse, tan = Gegenkathete : Ankathete",
+          "<b>Kosinussatz:</b> Du kennst zwei Seiten und den Winkel dazwischen, oder alle drei Seiten. a² = b² + c² − 2bc · cos α",
+          "<b>Sinussatz:</b> Du kennst eine Seite und den Winkel gegenüber, dazu noch etwas. a : sin α = b : sin β",
+          "<b>Fläche:</b> A = ½ · b · c · sin α. <b>Kreissektor:</b> A = φ : 360° · r²π, Bogen b = φ : 360° · 2rπ",
         ],
       },
       { art: "ordnen", titel: "Sinussatz oder Kosinussatz?", min: 4,
@@ -364,7 +364,7 @@ const PRUEFUNG_M2=[
         gruppen: ["Kosinussatz", "Sinussatz"],
       },
       { art: "aufgaben", titel: "Das Trapez ABCD", min: 12,
-        info: "<b>Angabe:</b> Im Trapez ABCD mit [AB] ∥ [CD] gilt: <span class=\"ueber\">AB</span> = 11 cm, <span class=\"ueber\">AD</span> = 6 cm, <span class=\"ueber\">CD</span> = 5 cm, Winkel BAD = 65°. Runde auf zwei Stellen nach dem Komma.",
+        info: "<b>Angabe:</b> Im Trapez ABCD mit [AB] ∥ [CD] gilt: <span class=\"ueber\">AB</span> = 11 cm, <span class=\"ueber\">AD</span> = 6 cm, <span class=\"ueber\">CD</span> = 5 cm, Winkel BAD = 65°. Runde auf zwei Stellen nach dem Komma.",
         aufgaben: [
           ["<img class=\"fragebild\" src=\"bilder/pruefung/m2-6a.svg\" alt=\"Trapez ABCD mit AB = 11 cm, AD = 6 cm, CD = 5 cm und 65 Grad bei A, dazu die Diagonale BD\">Wie hoch ist das Trapez?", "§≈5,44|cm", "h = 6 · sin 65° = 5,44", ["Fäll von D das Lot auf [AB]. Dann hast du ein rechtwinkliges Dreieck mit der Hypotenuse 6 cm."]],
           ["<img class=\"fragebild\" src=\"bilder/pruefung/m2-6a.svg\" alt=\"Trapez ABCD mit AB = 11 cm, AD = 6 cm, CD = 5 cm und 65 Grad bei A, dazu die Diagonale BD\">Wie lang ist die Diagonale [BD]?", "§≈10,06|cm", "Kosinussatz: <span class=\"ueber\">BD</span>² = 6² + 11² − 2 · 6 · 11 · cos 65°, also <span class=\"ueber\">BD</span> = √101,21 = 10,06", ["Im Dreieck ABD kennst du zwei Seiten und den Winkel dazwischen.", "<span class=\"ueber\">BD</span>² = 6² + 11² − 2 · 6 · 11 · cos 65°. Wurzel nicht vergessen."]],
@@ -373,7 +373,7 @@ const PRUEFUNG_M2=[
         ],
       },
       { art: "aufgaben", titel: "Der Kreisbogen kommt dazu", min: 12,
-        info: "<b>Angabe:</b> Der Kreis um A mit dem Radius 6 cm geht durch D und schneidet [AB] in E.",
+        info: "<b>Angabe:</b> Der Kreis um A mit dem Radius 6 cm geht durch D und schneidet [AB] in E.",
         aufgaben: [
           ["<img class=\"fragebild\" src=\"bilder/pruefung/m2-6b.svg\" alt=\"Dasselbe Trapez mit einem Kreisbogen um A durch D, der AB in E schneidet\">Wie lang ist der Bogen von E nach D?", "§≈6,81|cm", "b = 65 : 360 · 2 · 6 · π = 6,81", ["b = φ : 360° · 2rπ mit φ = 65° und r = 6 cm"]],
           ["<img class=\"fragebild\" src=\"bilder/pruefung/m2-6b.svg\" alt=\"Dasselbe Trapez mit einem Kreisbogen um A durch D, der AB in E schneidet\">Wie groß ist der Flächeninhalt des Kreissektors AED?", "§≈20,42|cm²", "A = 65 : 360 · 6² · π = 20,42", ["A = φ : 360° · r²π"]],
@@ -383,7 +383,7 @@ const PRUEFUNG_M2=[
         ],
       },
       { art: "aufgaben", titel: "Jetzt allein: Dreieck mit Kreis", min: 12,
-        info: "<b>Angabe:</b> Im Dreieck ABC gilt: <span class=\"ueber\">AB</span> = 9 cm, <span class=\"ueber\">BC</span> = 7 cm, <span class=\"ueber\">AC</span> = 8 cm. Der Kreis um B berührt die Seite [AC] im Punkt F.",
+        info: "<b>Angabe:</b> Im Dreieck ABC gilt: <span class=\"ueber\">AB</span> = 9 cm, <span class=\"ueber\">BC</span> = 7 cm, <span class=\"ueber\">AC</span> = 8 cm. Der Kreis um B berührt die Seite [AC] im Punkt F.",
         aufgaben: [
           ["<img class=\"fragebild\" src=\"bilder/pruefung/m2-6c.svg\" alt=\"Dreieck ABC mit AB = 9 cm, BC = 7 cm und AC = 8 cm. Ein Kreisbogen um B berührt die Seite AC in F.\">Wie groß ist der Winkel β?", "§≈58,41|°", "cos β = (9² + 7² − 8²) : (2 · 9 · 7) = 0,5238, also β = 58,41°", ["Alle drei Seiten sind bekannt: Kosinussatz nach cos β umstellen.", "8² = 9² + 7² − 2 · 9 · 7 · cos β"]],
           ["<img class=\"fragebild\" src=\"bilder/pruefung/m2-6c.svg\" alt=\"Dreieck ABC mit AB = 9 cm, BC = 7 cm und AC = 8 cm. Ein Kreisbogen um B berührt die Seite AC in F.\">Wie groß ist der Flächeninhalt des Dreiecks?", "§≈26,83|cm²", "A = ½ · 9 · 7 · sin 58,41° = 26,83", ["A = ½ · a · c · sin β"]],
@@ -392,7 +392,7 @@ const PRUEFUNG_M2=[
         ],
       },
       { art: "aufgaben", titel: "Weiter gedacht", zusatz: "Für Schnelle",
-        info: "Noch einmal das Trapez mit 11 cm, 6 cm, 5 cm und 65°.",
+        info: "Noch einmal das Trapez mit 11 cm, 6 cm, 5 cm und 65°.",
         aufgaben: [
           ["<img class=\"fragebild\" src=\"bilder/pruefung/m2-6a.svg\" alt=\"Trapez ABCD mit AB = 11 cm, AD = 6 cm, CD = 5 cm und 65 Grad bei A, dazu die Diagonale BD\">Wie groß ist der Winkel BDC?", "§≈32,72|°", "[AB] und [CD] sind parallel. Der Winkel BDC ist Wechselwinkel zu ABD, also auch 32,72° groß.", ["Schau auf die Parallelen [AB] und [CD] und die Diagonale [BD]."]],
           ["<img class=\"fragebild\" src=\"bilder/pruefung/m2-6a.svg\" alt=\"Trapez ABCD mit AB = 11 cm, AD = 6 cm, CD = 5 cm und 65 Grad bei A, dazu die Diagonale BD\">Welchen Flächeninhalt hat das Dreieck BCD?", "§≈13,59|cm²", "½ · 5 · 5,44 = 13,59", ["Grundlinie [CD], Höhe wie im Trapez"]],
@@ -406,7 +406,7 @@ const PRUEFUNG_M2=[
     start: "Bei der Pyramide geht es immer um rechtwinklige Dreiecke, die im Raum versteckt sind. Wenn du sie findest, ist der Rest wie in der Ebene.",
     schritte: [
       { art: "aufgaben", titel: "Die Pyramide verstehen", min: 9,
-        info: "<b>Angabe:</b> Die Grundfläche der Pyramide ABCDS ist das Drachenviereck ABCD mit der Symmetrieachse AC. <span class=\"ueber\">AC</span> = 10 cm, <span class=\"ueber\">BD</span> = 8 cm, <span class=\"ueber\">AM</span> = 4 cm. Die Spitze S liegt senkrecht über M, <span class=\"ueber\">MS</span> = 8 cm.",
+        info: "<b>Angabe:</b> Die Grundfläche der Pyramide ABCDS ist das Drachenviereck ABCD mit der Symmetrieachse AC. <span class=\"ueber\">AC</span> = 10 cm, <span class=\"ueber\">BD</span> = 8 cm, <span class=\"ueber\">AM</span> = 4 cm. Die Spitze S liegt senkrecht über M, <span class=\"ueber\">MS</span> = 8 cm.",
         aufgaben: [
           ["<img class=\"fragebild\" src=\"bilder/pruefung/m2-7a.svg\" alt=\"Schrägbild der Pyramide ABCDS, die Grundfläche ist ein Drachenviereck\">Im Schrägbild liegt [AC] auf der Schrägbildachse, q = 0,5 und ω = 45°. Wie lang zeichnest du [BD]?", "§4|cm", "[BD] verläuft nach hinten: 8 cm · 0,5 = 4 cm", ["Alles, was nach hinten geht, wird mit q = 0,5 verkürzt."]],
           ["<img class=\"fragebild\" src=\"bilder/pruefung/m2-7a.svg\" alt=\"Schrägbild der Pyramide ABCDS, die Grundfläche ist ein Drachenviereck\">Wie lang ist [MC]?", "§6|cm", "10 cm − 4 cm = 6 cm", []],
@@ -415,7 +415,7 @@ const PRUEFUNG_M2=[
         ],
       },
       { art: "aufgaben", titel: "Längen, Winkel, Volumen", min: 9,
-        info: "<b>Weiter:</b> <span class=\"ueber\">MC</span> = 6 cm, <span class=\"ueber\">MS</span> = 8 cm, Grundfläche 40 cm². Runde auf zwei Stellen nach dem Komma.",
+        info: "<b>Weiter:</b> <span class=\"ueber\">MC</span> = 6 cm, <span class=\"ueber\">MS</span> = 8 cm, Grundfläche 40 cm². Runde auf zwei Stellen nach dem Komma.",
         aufgaben: [
           ["<img class=\"fragebild\" src=\"bilder/pruefung/m2-7a.svg\" alt=\"Schrägbild der Pyramide ABCDS, die Grundfläche ist ein Drachenviereck\">Wie lang ist die Kante [CS]?", "§10|cm", "√(6² + 8²) = √100 = 10", ["Satz des Pythagoras im Dreieck MCS"]],
           ["<img class=\"fragebild\" src=\"bilder/pruefung/m2-7a.svg\" alt=\"Schrägbild der Pyramide ABCDS, die Grundfläche ist ein Drachenviereck\">Wie groß ist der Winkel SCM?", "§≈53,13|°", "tan = 8 : 6, also 53,13°", ["Der Winkel liegt bei C. Gegenkathete ist [MS], Ankathete ist [MC]."]],
@@ -432,7 +432,7 @@ const PRUEFUNG_M2=[
         daten: {"ac": 10, "bd": 8, "am": 4, "h": 8, "x": [0, 10, 5]},
       },
       { art: "aufgaben", titel: "Rechnen mit x", min: 13,
-        info: "<b>Angabe:</b> Punkte P<sub>n</sub> liegen auf der Kante [CS] mit <span class=\"ueber\">CP<sub>n</sub></span> = x cm. Es gilt <span class=\"ueber\">CS</span> = 10 cm, <span class=\"ueber\">MC</span> = 6 cm und <span class=\"ueber\">MS</span> = 8 cm.",
+        info: "<b>Angabe:</b> Punkte P<sub>n</sub> liegen auf der Kante [CS] mit <span class=\"ueber\">CP<sub>n</sub></span> = x cm. Es gilt <span class=\"ueber\">CS</span> = 10 cm, <span class=\"ueber\">MC</span> = 6 cm und <span class=\"ueber\">MS</span> = 8 cm.",
         aufgaben: [
           ["<img class=\"fragebild\" src=\"bilder/pruefung/m2-7b.svg\" alt=\"Schrägbild der Pyramide mit einem Punkt Pn auf der Kante CS\">Wie hoch liegt P<sub>n</sub> über der Grundfläche? Stell einen Term mit x auf.", "§term:0,8x", "sin C = 8 : 10 = 0,8. Also h = x · 0,8 = 0,8x", ["Der Winkel bei C ist immer derselbe. Wie groß ist sein Sinus?", "sin C = [MS] : [CS] = 8 : 10. Und h = x · sin C."]],
           ["<img class=\"fragebild\" src=\"bilder/pruefung/m2-7b.svg\" alt=\"Schrägbild der Pyramide mit einem Punkt Pn auf der Kante CS\">Das Dreieck BCD ist die Grundfläche der Pyramiden BCDP<sub>n</sub>. Wie groß ist sein Flächeninhalt?", "§24|cm²", "½ · 8 · 6 = 24", ["Grundlinie [BD], Höhe [MC]"]],
@@ -443,7 +443,7 @@ const PRUEFUNG_M2=[
         ],
       },
       { art: "aufgaben", titel: "Jetzt allein", min: 8,
-        info: "<b>Angabe:</b> Eine Pyramide hat als Grundfläche ein Quadrat mit 9 cm Seitenlänge. Die Spitze S liegt 11 cm senkrecht über dem Mittelpunkt M des Quadrats.",
+        info: "<b>Angabe:</b> Eine Pyramide hat als Grundfläche ein Quadrat mit 9 cm Seitenlänge. Die Spitze S liegt 11 cm senkrecht über dem Mittelpunkt M des Quadrats.",
         aufgaben: [
           ["Wie lang ist die Diagonale des Quadrats?", "§≈12,73|cm", "√(9² + 9²) = 12,73", ["Pythagoras in einer Hälfte des Quadrats"]],
           ["Wie lang ist eine Seitenkante, zum Beispiel [AS]?", "§≈12,71|cm", "<span class=\"ueber\">AM</span> ist die halbe Diagonale: 6,36. Also √(6,36² + 11²) = 12,71", ["Du brauchst die halbe Diagonale und die Höhe."]],
@@ -452,7 +452,7 @@ const PRUEFUNG_M2=[
         ],
       },
       { art: "aufgaben", titel: "Pyramide durchgeschnitten", zusatz: "Für Schnelle",
-        info: "<b>Angabe:</b> In die große Pyramide (Grundfläche 40 cm², Höhe 8 cm) wird eine Ebene parallel zur Grundfläche gelegt. Der Schnitt liegt y cm über der Grundfläche.",
+        info: "<b>Angabe:</b> In die große Pyramide (Grundfläche 40 cm², Höhe 8 cm) wird eine Ebene parallel zur Grundfläche gelegt. Der Schnitt liegt y cm über der Grundfläche.",
         aufgaben: [
           ["Auf welche Fläche ist die Grundfläche bei y = 4 geschrumpft?", "§10|cm²", "Auf halber Höhe sind alle Längen halb so groß, die Fläche also ein Viertel: 40 : 4 = 10", ["Auf halber Höhe sind alle Längen halb so groß. Und die Fläche?"]],
           ["Wie viel Prozent vom Volumen der großen Pyramide hat die kleine Pyramide über dem Schnitt?", "§12,5|%", "Längenfaktor 0,5, Volumenfaktor 0,5³ = 0,125 = 12,5 %", ["Das Volumen wächst mit k³."]],
