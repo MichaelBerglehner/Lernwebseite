@@ -1,4 +1,4 @@
-# Bilder für die Vektorwerkstatt und die Pixelwerkstatt
+# Bilder für Vektorwerkstatt, Pixelwerkstatt und Webwerkstatt
 
 | Datei | Herkunft |
 | --- | --- |

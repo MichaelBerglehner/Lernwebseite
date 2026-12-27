@@ -20,15 +20,21 @@ Kostenlose Lernwebseite für Mathematik und Informatik an der Realschule in Baye
 | `excel/` | Die Übungsdateien für Modul 1.6 zum Herunterladen. Gelbe Zellen werden grün, wenn das Ergebnis stimmt. |
 | `werkstatt/` | Programme, mit denen Claude Bilder, Stunden und Arbeitsblätter erzeugt. Für die Webseite selbst nicht nötig. |
 | `folien.js` | Zeigt den Inhalt jeder Kachel Seite für Seite: eine Aufgabe pro Bildschirm, Pfeile links und rechts, oben der Berg mit dem Fortschritt. |
-| `stunde.js` | Baut die Unterrichtsstunden in Informatik aus Schritten: Lesetext, Lückentext, Zuordnung, Tabelle, Freitext, Fehlersuche, Zeichenprogramm. Oben in der Datei stehen alle Arten. |
-| `werkzeuge.js` | Die Werkzeuge zum Ausprobieren, zum Beispiel Morse-Übersetzer, Pixelbild, Post-Werkstatt, Selbstcheck und die Geschichten zum Entscheiden. |
-| `werkstatt.html` | Vektorwerkstatt und Pixelwerkstatt ohne Aufträge, zum freien Arbeiten |
+| `stunde.js` | Baut die Unterrichtsstunden in Informatik aus Schritten: Lesetext, Lückentext, Zuordnung, Tabelle, Freitext, Fehlersuche, Zeichenprogramm, Webwerkstatt. Oben in der Datei stehen alle Arten. |
+| `werkzeuge.js` | Die Werkzeuge zum Ausprobieren, zum Beispiel Morse-Übersetzer, Pixelbild, Post-Werkstatt, Farbcodes, Box-Modell und die Geschichten zum Entscheiden. |
+| `werkstatt.html` | Webwerkstatt, Vektorwerkstatt und Pixelwerkstatt ohne Aufträge, zum freien Arbeiten |
+| `web.js` und `web.css` | Die Webwerkstatt (Modul 2.8.4): HTML und CSS schreiben, die Seite sofort sehen, als ZIP-Datei speichern und wieder öffnen |
+| `webcode.js` | Der Prüfer der Webwerkstatt: Er findet Fehler in HTML und CSS und erklärt sie auf Deutsch. |
+| `webvorlagen.js` | Startseiten und Ziele für die Aufträge in der Webwerkstatt, die Beispiel-Webseite und die Liste der Bildersammlung |
+| `codefarben.js` | Färbt HTML und CSS in den Lerntexten ein |
 | `vektor.js` | Die Vektorwerkstatt (Modul 2.8.1): Zeichenprogramm für Vektorgrafiken, ähnlich wie Inkscape |
 | `pixel.js` | Die Pixelwerkstatt (Modul 2.8.1): Bildbearbeitung, ähnlich wie GIMP |
-| `werkstatt.js` und `werkstatt.css` | Rahmen und Aussehen, die beide Programme gemeinsam nutzen: Menüs, Auftragsleiste, Speichern |
-| `vorlagen.js` | Startbilder, Schablonen und Ziele für die Aufträge in beiden Programmen |
+| `werkstatt.js` und `werkstatt.css` | Rahmen und Aussehen, die alle drei Programme gemeinsam nutzen: Menüs, Auftragsleiste, Speichern |
+| `vorlagen.js` | Startbilder, Schablonen und Ziele für die Aufträge in Vektorwerkstatt und Pixelwerkstatt |
 | `pfade.js` und `schriftformen.js` | Rechnen mit Kurven und Umrisse der Schriften für die Vektorwerkstatt |
 | `bilder/werkstatt/` | Fotos und Skizzen zum Üben, mit Quellenangaben |
+| `bilder/web/` | Die Zeichnungen der Bildersammlung für eigene Webseiten |
+| `medien/` | Countdown (Ton) und Raketenstart (Film) für Modul 2.8.4, beide selbst erzeugt |
 | `bilder/informatik/` | Bilder der Kacheln in Informatik. Welches Modul in welcher Klasse steht, legst du unten in `informatik-inhalte.js` bei `KLASSEN` fest. |
 | `bilder/mathe/` | Bilder der Kacheln in Mathematik. Eigenes Bild: Datei hier hochladen und in `mathe-inhalte.js` bei `bild` den Namen eintragen. |
 | `bilder/` | Bilder, zurzeit die Logos von Python (Marke der Python Software Foundation) und Scratch (Marke der Scratch Foundation) |
@@ -66,6 +72,10 @@ Tipps ändern: In `informatik-inhalte.js` steht bei jedem Schritt `hilfe: [ … 
 Video austauschen: In `informatik-inhalte.js` nach `art: "video"` suchen und bei `url` die neue Adresse eintragen. Auch `quelle` und `fragen` anpassen.
 
 Aufträge in der Vektorwerkstatt oder Pixelwerkstatt ändern: In `informatik-inhalte.js` nach `art: "vektor"` oder `art: "pixel"` suchen. Bei `auftraege` steht je Auftrag der Text bei `t` und die Hilfe bei `tipp`. Bei `p` steht, was das Programm prüft. Lässt du `p` weg, hakt man den Auftrag selbst ab.
+
+Aufträge in der Webwerkstatt ändern: Es geht genauso, such nach `art: "web"`. Welche Bedingungen bei `p` möglich sind, steht oben in `web.js`. Bei `start` steht, mit welcher Seite es losgeht, bei `ziel`, wie sie am Ende aussehen soll. Beide findest du unter diesem Namen in `webvorlagen.js`.
+
+Eigenes Bild in die Bildersammlung aufnehmen: Datei in `bilder/web/` hochladen und ganz unten in `webvorlagen.js` bei `WEBSAMMLUNG` eine Zeile mit Name und Dateiname ergänzen.
 
 Direkt zu einer Aufgabe verlinken: Klicke dich bis zur Aufgabe und kopiere die Adresse. `informatik.html#8-i-i14-3/5` öffnet zum Beispiel Kapitel 3, Schritt 5.
 

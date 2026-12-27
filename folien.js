@@ -7,6 +7,7 @@ const haupt=document.querySelector("#inhalt"),oben=document.querySelector(".oben
 leiste.className="leiste";oben.insertBefore(leiste,oben.lastElementChild);
 const z=d=>`<svg class="zchn" viewBox="0 0 48 48" aria-hidden="true">${d}</svg>`;
 const ZEICHEN={
+web:'<rect x="4" y="6" width="40" height="36" rx="4"/><path class="v" d="M4 10q0-4 4-4h32q4 0 4 4v5H4z"/><path d="M18 22l-7 6 7 6M30 22l7 6-7 6M26 20l-4 16" fill="none"/>',
 vektor:'<path d="M8 38Q10 12 40 10" fill="none"/><path class="v" d="M3 33h10v10H3zM35 5h10v10H35z"/><path d="M13 9l14 9" fill="none" stroke-dasharray="4 3"/><circle cx="12" cy="8" r="4.5"/>',
 pixel:'<path d="M5 5h38v38H5z"/><path class="v" d="M5 5h13v13H5zM30 18h13v12H30zM18 30h12v13H18z"/><path d="M18 5v38M30 5v38M5 18h38M5 30h38"/>',
 video:'<rect x="4" y="7" width="40" height="30" rx="4"/><path class="v" d="M19 14l14 8-14 8z"/><path d="M14 43h20M24 37v6"/>',
@@ -72,7 +73,7 @@ function bau(o,anker){
   const G=[...new Set(A.folien.map(f=>f.g))],E=G.findIndex(g=>A.folien.find(f=>f.g==g).art=="ende"),spitze=E<0?G.length-1:E,h=i=>Math.max(16,i<=spitze?16+84*i/Math.max(3,spitze):100-22*(i-spitze));
   leiste.innerHTML=`<a href="${A.zur[0]}">← ${A.zur[1]}</a><h1>${trenn(A.titel)}</h1><nav class="berg" aria-label="Schritte">${G.map((g,i)=>{const a=100-h(i-1),b=100-h(i);return `<button type="button" data-g="${g}">${i==E?'<svg viewBox="0 0 30 44" aria-hidden="true"><path d="M6 42V4l20 7-20 8"/></svg>':`<i style="clip-path:polygon(0 ${i?a:94}%,100% ${b}%,100% 100%,0 100%)"></i>`}</button>`}).join("")}</nav>`;
   haupt.innerHTML=`<div class="stapel">${A.folien.map(f=>`<section class="folie f-${f.art}" hidden>${seite(f)}<div class="feld"><div class="inhalt i-${f.art}">${f.html||""}</div></div></section>`).join("")}</div><nav class="blaettern" aria-label="Blättern"><button type="button" class="pfeil rueck"><span>${PFEIL}</span><b>Zurück</b></button><p class="zaehl"></p><button type="button" class="pfeil vor"></button></nav>`;
-  A.el=[...haupt.querySelectorAll(".folie")];
+  A.el=[...haupt.querySelectorAll(".folie")];if(typeof CODEFARBEN!="undefined")CODEFARBEN(haupt);
   A.folien.forEach((f,i)=>hilfe(A.el[i],f));
   const ich=A;A.folien.forEach((f,i)=>f.aktiv?.(A.el[i].querySelector(".inhalt"),()=>{if(ich.fertig.has(f.key))return;ich.fertig.add(f.key);if(ich!=A)return;lage();const v=haupt.querySelector(".vor");if(!v.disabled&&A.n==i){v.classList.add("neu");if(A.el[i].contains(document.activeElement))v.focus({preventScroll:true})}}));
   haupt.querySelector(".vor").onclick=()=>geh(A.n+1);haupt.querySelector(".rueck").onclick=()=>geh(A.n-1);
@@ -84,7 +85,7 @@ function bau(o,anker){
 function hilfe(e,f){
   const k=e.querySelector(".hilfe"),feld=e.querySelector(".tippfeld"),name=k?.textContent,n=f.tipps?.length;let i=0;if(!k)return;
   k.onclick=()=>{if(i==n){i=0;feld.hidden=true;k.textContent=name;return passt()}
-    const t=f.tipps[i++];feld.hidden=false;feld.innerHTML=(n>1?`<b>Tipp ${i} von ${n}</b> `:"")+(typeof t=="function"?t(e.querySelector(".inhalt")):t);k.textContent=i<n?"Nächster Tipp":"Hilfe schließen";passt()};
+    const t=f.tipps[i++];feld.hidden=false;feld.innerHTML=(n>1?`<b>Tipp ${i} von ${n}</b> `:"")+(typeof t=="function"?t(e.querySelector(".inhalt")):t);if(typeof CODEFARBEN!="undefined")CODEFARBEN(feld);k.textContent=i<n?"Nächster Tipp":"Hilfe schließen";passt()};
 }
 function weg(){A=null;document.body.classList.remove("folien");leiste.innerHTML=""}
 addEventListener("resize",()=>passt());document.fonts?.ready.then(()=>passt());
