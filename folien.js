@@ -7,6 +7,7 @@ const haupt=document.querySelector("#inhalt"),oben=document.querySelector(".oben
 leiste.className="leiste";oben.insertBefore(leiste,oben.lastElementChild);
 const z=d=>`<svg class="zchn" viewBox="0 0 48 48" aria-hidden="true">${d}</svg>`;
 const ZEICHEN={
+video:'<rect x="4" y="7" width="40" height="30" rx="4"/><path class="v" d="M19 14l14 8-14 8z"/><path d="M14 43h20M24 37v6"/>',
 lies:'<path d="M24 12C18 7 10 7 5 9v29c5-2 13-2 19 3 6-5 14-5 19-3V9c-5-2-13-2-19 3z"/><path d="M24 12v29M11 17l7 1M11 25l7 1M37 17l-7 1M37 25l-7 1"/>',
 luecke:'<rect x="4" y="7" width="40" height="34" rx="4"/><path d="M10 17h6M38 17h-4M10 31h16"/><path class="v" d="M20 12h10v10H20zM30 26h8v10h-8z"/>',
 paare:'<rect x="4" y="6" width="16" height="14" rx="3"/><rect class="v" x="28" y="28" width="16" height="14" rx="3"/><path d="M12 20v8q0 7 7 7h9M23 30l6 5-6 5" fill="none"/>',

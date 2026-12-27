@@ -21,7 +21,7 @@ Kostenlose Lernwebseite für Mathematik und Informatik an der Realschule in Baye
 | `werkstatt/` | Programme, mit denen Claude Bilder, Stunden und Arbeitsblätter erzeugt. Für die Webseite selbst nicht nötig. |
 | `folien.js` | Zeigt den Inhalt jeder Kachel Seite für Seite: eine Aufgabe pro Bildschirm, Pfeile links und rechts, oben der Berg mit dem Fortschritt. |
 | `stunde.js` | Baut die Unterrichtsstunden in Informatik aus Schritten: Lesetext, Lückentext, Zuordnung, Tabelle, Freitext, Fehlersuche. Oben in der Datei stehen alle Arten. |
-| `werkzeuge.js` | Die Werkzeuge zum Ausprobieren: Morse-Übersetzer, Lampen, Umrechnungs-Training, Pixelbild. |
+| `werkzeuge.js` | Die Werkzeuge zum Ausprobieren, zum Beispiel Morse-Übersetzer, Pixelbild, Post-Werkstatt, Selbstcheck und die Geschichten zum Entscheiden. |
 | `bilder/informatik/` | Bilder der Kacheln in Informatik. Welches Modul in welcher Klasse steht, legst du unten in `informatik-inhalte.js` bei `KLASSEN` fest. |
 | `bilder/mathe/` | Bilder der Kacheln in Mathematik. Eigenes Bild: Datei hier hochladen und in `mathe-inhalte.js` bei `bild` den Namen eintragen. |
 | `bilder/` | Bilder, zurzeit die Logos von Python (Marke der Python Software Foundation) und Scratch (Marke der Scratch Foundation) |
@@ -55,6 +55,8 @@ Die Titelseite passt sich der Bildschirmhöhe an, damit man nicht scrollen muss.
 Farben in den Kacheln: In `lernen.css` stehen bei `--ton` die Farben der linken Spalte (zum Beispiel Gelb für das Arbeitsblatt, Grün für „Löse“).
 
 Tipps ändern: In `informatik-inhalte.js` steht bei jedem Schritt `hilfe: [ … ]`. Jede Zeile ist ein Tipp, sie erscheinen nacheinander. Zusatzaufgaben erkennst du an `zusatz: "Für Schnelle"`.
+
+Video austauschen: In `informatik-inhalte.js` nach `art: "video"` suchen und bei `url` die neue Adresse eintragen. Auch `quelle` und `fragen` anpassen.
 
 Direkt zu einer Aufgabe verlinken: Klicke dich bis zur Aufgabe und kopiere die Adresse. `informatik.html#8-i-i14-3/5` öffnet zum Beispiel Kapitel 3, Schritt 5.
 

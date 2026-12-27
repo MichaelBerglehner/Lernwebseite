@@ -3,6 +3,7 @@
    tabelle (kopf + zeilen, Lücken als [[Lösung]]), frei (Felder [[Frage, Beispiel-Lösung], ...]), finde (teile [[Text, Grund oder ""], ...]),
    aufgaben (wie bei den Themen), werkzeug (name, daten), auftrag (Liste), blatt (Aufgabe auf dem Arbeitsblatt, mit loesung oder kontrolle),
    excel (wie blatt, dazu datei: Excel-Datei im Ordner excel),
+   video (url, text, fragen, quelle: öffnet das Video auf YouTube), bei finde: chat: true zeigt die Stellen als Chat-Nachrichten,
    memo (Kartenpaare [[blau, gelb], ...]), schloesser (Aufgaben nacheinander, ende), check (Liste zum Abhaken).
    Dazu bei jedem Schritt möglich: hilfe (Liste mit Tipps, die nacheinander erscheinen), min (Minuten), blatt (Nummer der Aufgabe auf dem Arbeitsblatt), stopp (Hinweis zum Besprechen),
    zusatz ("Für Schnelle" oder "Hausaufgabe", zählt nicht zur Zeit). Beim Kapitel: arbeitsblatt (PDF) und material (was man braucht). */
@@ -21,11 +22,12 @@ paare:s=>`${s.bild?`<div class="mit-bild${s.paare.length>6?" hoch":""}"><img cla
 ordnen:s=>`<ul class="ordnen${s.dinge.length>5?" viele":""}">${s.dinge.map(([a],i)=>`<li><b>${a}</b><span role="group" aria-label="${a}">${s.gruppen.map((g,j)=>`<button type="button" data-g="${j}" aria-pressed="false">${g}</button>`).join("")}</span></li>`).join("")}</ul>`+pruefen,
 tabelle:s=>{let i=0;const feld=c=>String(c).replace(L,()=>`<input type="text" autocomplete="off" autocapitalize="off" aria-label="Feld ${++i}">`);return `<div class="tabelle${s.breit?" breit":""}"><table>${s.kopf?`<thead><tr>${s.kopf.map(k=>`<th scope="col">${feld(k)}</th>`).join("")}</tr></thead>`:""}<tbody>${s.zeilen.map(z=>`<tr>${z.map((c,j)=>`<${j?"td":'th scope="row"'}>${feld(c)}</${j?"td":"th"}>`).join("")}</tr>`).join("")}</tbody></table></div>`+pruefen},
 frei:s=>`${s.felder.map(([f,m],i)=>`<label class="frei"><b>${f}</b><textarea rows="${s.zeilen||2}"></textarea></label>`).join("")}${s.felder.some(f=>f[1])?`<details><summary>Beispiel-Lösung zeigen</summary><ul>${s.felder.filter(f=>f[1]).map(([f,m])=>`<li>${m}</li>`).join("")}</ul></details>`:""}<p class="quelle">Deine Texte werden nicht gespeichert. Schreib sie ab oder drucke diese Seite.</p><div class="knoepfe"><button type="button" class="hell druck">Seite drucken</button></div>`,
-finde:s=>`<div class="suche"><div class="profil">${s.teile.map(([t],i)=>`<button type="button" aria-pressed="false">${t}</button>`).join("")}</div><div><p class="stand" role="status"></p><ul class="gruende"></ul></div></div>`,
+finde:s=>`<div class="suche"><div class="profil${s.chat?" chatform":""}">${s.teile.map(([t],i)=>`<button type="button" aria-pressed="false">${t}</button>`).join("")}</div><div><p class="stand" role="status"></p><ul class="gruende"></ul></div></div>`,
 werkzeug:()=>'<div class="wz"></div>',
 blatt:s=>`${absatz(s.text)}${s.datei?`<p><a class="laden${s.noch?" hell":""}" href="excel/${s.datei}.xlsx" download>${s.noch?"Datei noch einmal laden":"Excel-Datei herunterladen"}</a></p>`:""}${s.kontrolle?`<form class="kontrolle"><label><b>${s.kontrolle.frage}</b><input type="text" inputmode="numeric" autocomplete="off"></label><button>Lösung öffnen</button></form><div class="antwort" role="status"></div><div class="loesung" hidden>${s.loesung}</div>`:s.loesung?`<details><summary>Lösung vergleichen</summary><div class="loesung">${s.loesung}</div></details>`:""}`,
 memo:s=>`<div class="memo">${misch(s.paare.flatMap(([a,b],i)=>[[a,i,"a"],[b,i,"b"]])).map(([t,i,k])=>`<button type="button" class="${k}" data-i="${i}" aria-pressed="false">${t}</button>`).join("")}</div><p class="stand" role="status"></p>`,
 check:s=>`<ul class="check">${s.liste.map(m=>`<li><label><input type="checkbox"> ${m}</label></li>`).join("")}</ul>`,
+video:s=>`${absatz(s.text)}<p><a class="laden" href="${s.url}" target="_blank" rel="noopener">Video auf YouTube ansehen</a></p><p class="quelle">${s.quelle} Der Link öffnet YouTube in einem neuen Fenster.</p><p><b>${s.zusatz?"Achte":"Achtet"} beim Ansehen auf diese Fragen:</b></p><ul>${s.fragen.map(f=>`<li>${f}</li>`).join("")}</ul>`,
 auftrag:s=>`<ol>${s.liste.map(m=>`<li>${m}</li>`).join("")}</ol>`,
 };
 html.excel=html.blatt;
@@ -42,7 +44,7 @@ function tipps(s,h){
   if(s.art=="memo"){const f=e=>{const b=e.querySelector(".memo .a:not(:disabled)");return b?`Diese Karten gehören zusammen: „${s.paare[b.dataset.i][0]}“ und „${s.paare[b.dataset.i][1]}“`:"Du hast alle Paare gefunden."};T.push(f,f)}
   return T;
 }
-const NAME={excel:"Arbeite in Excel",lies:"Lies",luecke:"Lückentext",paare:"Ordne zu",ordnen:"Entscheide",tabelle:"Fülle aus",frei:"Schreib auf",finde:"Finde die Fehler",aufgaben:"Löse",werkzeug:"Probier aus",auftrag:"Auftrag",blatt:"Arbeitsblatt",memo:"Finde die Paare",schloesser:"Knacke die Schlösser",check:"Hake ab"};
+const NAME={video:"Schaut zusammen an",excel:"Arbeite in Excel",lies:"Lies",luecke:"Lückentext",paare:"Ordne zu",ordnen:"Entscheide",tabelle:"Fülle aus",frei:"Schreib auf",finde:"Finde die Fehler",aufgaben:"Löse",werkzeug:"Probier aus",auftrag:"Auftrag",blatt:"Arbeitsblatt",memo:"Finde die Paare",schloesser:"Knacke die Schlösser",check:"Hake ab"};
 // Felder vergleichen und einfärben
 function felder(el,F,soll,gleich,gut){
   const out=el.querySelector(".antwort"),wert=f=>f.value;
@@ -77,7 +79,7 @@ const start=k=>`<p class="gross-text">${k.start}</p><div class="material"><div><
 return {anzahl,start,folien(k,h){
   const pflicht=k.schritte.filter(s=>!s.zusatz).length;
   return k.schritte.flatMap((s,i)=>{
-    const f={art:s.art,name:NAME[s.art],titel:s.titel,info:s.info,stopp:s.stopp,min:s.min,zusatz:s.zusatz,g:"s"+i,anker:String(i+1),pdf:s.blatt&&k.arbeitsblatt,zaehl:s.zusatz?"":`Schritt ${i+1} von ${pflicht}`,kurz:"Schritt "+(i+1)};
+    const f={art:s.art,name:s.art=="video"&&s.zusatz?"Schau dir an":NAME[s.art],titel:s.titel,info:s.info,stopp:s.stopp,min:s.min,zusatz:s.zusatz,g:"s"+i,anker:String(i+1),pdf:s.blatt&&k.arbeitsblatt,zaehl:s.zusatz?"":`Schritt ${i+1} von ${pflicht}`,kurz:"Schritt "+(i+1)};
     if(s.blatt)f.name=s.art=="blatt"?"Arbeitsblatt, Aufgabe "+s.blatt:NAME[s.art]+" und Arbeitsblatt, Aufgabe "+s.blatt;
     if(!s.aufgaben)return {...f,key:i,pruefbar:PRUEFBAR.includes(s.art),html:html[s.art](s),tipps:tipps(s,h),aktiv:(el,gut)=>aktiv(el,s,h,gut)};
     // Mehrere Aufgaben in einem Schritt: jede bekommt eine eigene Seite
