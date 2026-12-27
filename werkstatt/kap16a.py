@@ -2,6 +2,8 @@
 import re,json,datetime
 _t=open('/home/claude/kap14c.py').read();exec(_t[_t.index('# ---- Bausteine'):_t.index('# 1 ---')])
 K=[];DATEI={}
+import sys;sys.path.insert(0,'/home/claude')
+from hilfen import hilfen,maske
 def kap(titel,info,start,*s,material='Computer und Tablet mit Stift'):
     n=0
     for x in s:
@@ -36,14 +38,16 @@ def weg(t,b,p):
     if isinstance(l,list):return f'{a}: {l[0]}, darunter {l[1]}. Beide Zellen markieren und am Ausfüllkästchen bis {e} ziehen.' if re.match(r'[\d]',l[0]) and not re.search('Stunde',l[0]) else f'{a}: {l[0]}. Am Ausfüllkästchen bis {e} ziehen.'
     s0=lambda c:(c[0],int(c[1:]));(x0,y0),(x1,y1)=s0(a),s0(e)
     return f'{a}: <b>{l}</b>'+('' if e==a else f', dann am Ausfüllkästchen bis {e} ziehen' if x0==x1 or y0==y1 else f', dann erst nach rechts bis {x1}{y0} und danach nach unten bis {e} ziehen')
-def R(titel,min,info,tabelle,*auf,ohne=False,still=False,bild=None,blatt=None,**k):
+def R(titel,min,info,tabelle,*auf,ohne=False,still=False,bild=None,blatt=None,datei=None,**k):
     """Uebung in Excel: ein Blatt in der Datei des Kapitels. ohne=True: Zellen nicht gelb markieren"""
-    n=f'{len(K)+1:02d}';name=blatt or re.sub(r'[:?*/\\[\]]','',titel);assert len(name)<32,name
+    n=datei or f'{len(K)+1:02d}';name=blatt or re.sub(r'[:?*/\\[\]]','',titel);assert len(name)<32,name
     DATEI.setdefault(n,[]).append(dict(name=name,titel=titel,auf=[a[0] for a in auf],ueb=tabelle,ziele=auf,ohne=ohne or still,still=still,roh=False,zusatz='zusatz' in k))
     d=dict(text=[f'Blatt <b>{name}</b>','<ol>'+''.join(f'<li>{a[0]}</li>' for a in auf)+'</ol>'],datei=f'IT-1-6-{n}',loesung='<ol>'+''.join(f'<li>{(a[2]["tipp"]+" ") if a[2].get("tipp") else ""}{weg(*a)}</li>' for a in auf)+'</ol>'+(bild or ''))
     f=[a for a in auf if isinstance(a[2].get('l'),str) and re.match(r'=.*[A-Z]\d',a[2]['l'])]
     if f:
         z=f[-1][1].split(':')[-1];d['kontrolle']={'frage':f'Kontrollzahl: Was steht in {z}?','code':('KZ?',n,name,z)}
+    m=[(a[1].split(':')[0],maske(a[2]['l'])) for a in f]
+    if m and not (still or ohne):d['masken']=m
     return S('excel',titel,min,info,**d,**k)
 def Q(*a,titel="Teste dich",min=3,**k):return S('aufgaben',titel,min,aufgaben=[list(x) for x in a],**k)
 def X(datei,blatt,titel,min,auf,rows,gelb=None,zf=None,kz=None,br=None,kopf=3,loes='',info=None,dia=None,roh=False,vor=None,**k):
@@ -53,6 +57,7 @@ def X(datei,blatt,titel,min,auf,rows,gelb=None,zf=None,kz=None,br=None,kopf=3,lo
     l=(f'<ul>{erg}</ul>' if erg else '')+(f'<p>{loes}</p>' if loes else '')
     d=dict(text=[f'Blatt <b>{blatt}</b>','<ol>'+''.join(f'<li>{a}</li>' for a in auf)+'</ol>'],datei=f'IT-1-6-{datei}',loesung=l or '<p>Vergleiche mit deiner Nachbarin oder deinem Nachbarn.</p>')
     if kz:d['kontrolle']={'frage':kz[0],'code':('KZ',datei,blatt,kz[1]) if re.fullmatch(r'[A-Z]\d+',kz[1]) else kz[1]}
+    if gelb:d['masken']=[(b.split(':')[0],maske(f)) for b,f in list(gelb.items())[:5]]
     return S('excel',titel,min,info,**d,**k)
 B='bilder/informatik/i16-'
 ic=lambda n,h=46:f'<img src="{B}{n}.svg" alt="" height="{h}">'

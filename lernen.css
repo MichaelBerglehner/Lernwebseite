@@ -65,6 +65,11 @@ footer{background:#11181b;text-align:center;font-size:15px}footer a{color:#fff;d
 .inhalt>*{margin:0 0 16px}.inhalt>:last-child{margin-bottom:0}.inhalt p{max-width:62ch}
 .gross-text{font-size:1.25em;line-height:1.5}
 
+/* Hilfe */
+.hilfe{align-self:flex-start;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:4px 16px 4px 8px;border:2px solid var(--ink);border-radius:99px;background:#fff;color:var(--ink);font:700 16px Poppins,sans-serif;cursor:pointer}.hilfe::before{content:"?";display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--ink);color:#fff}.hilfe:hover{background:var(--ink);color:#fff}.hilfe:hover::before{background:#fff;color:var(--ink)}
+.tippfeld{background:#fff;border:2px solid var(--ink);border-radius:12px;padding:10px 14px}.tippfeld ul{margin:4px 0 0;padding-left:18px}.loch{display:inline-block;width:2em;height:1.05em;border:2px solid var(--ink);border-radius:4px;background:#ffe98a;vertical-align:-.15em}
+.fuss{display:flex;flex-direction:column;align-items:flex-start;gap:8px}
+
 /* Pfeile */
 .pfeil{display:flex;align-items:center;gap:10px;min-height:56px;padding:0;border:0;background:none;color:var(--ink);font-weight:700;cursor:pointer}.pfeil span{display:grid;place-items:center;width:56px;height:56px;flex:none;border:3px solid var(--ink);border-radius:50%;background:#fff}
 .pfeil svg{width:30px;height:30px;fill:none;stroke:currentColor;stroke-width:6;stroke-linecap:round;stroke-linejoin:round}.rueck svg{transform:scaleX(-1)}
@@ -78,7 +83,7 @@ footer{background:#11181b;text-align:center;font-size:15px}footer a{color:#fff;d
 .folien .leiste{grid-template-columns:auto minmax(0,1fr)}.berg{grid-column:1/-1;height:38px}.berg svg{height:38px}.leiste h1{text-align:right;font-size:18px}.folien .oben{align-items:flex-start}
 .folien main{display:flex;flex-direction:column;padding-block:14px 0}
 .blaettern{position:sticky;bottom:0;z-index:2;margin:auto calc(50% - 50vw) 0;padding:8px max(16px,calc((100vw - 1120px)/2));display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:10px;background:var(--stein);border-top:3px solid var(--ink)}.stapel{margin-bottom:16px}.vor{justify-self:end}.pfeil span{width:52px;height:52px}
-.titelbild{max-width:240px}.fuss b,.fuss b+br{display:none}.f-ende .gipfel{max-height:170px}.fuss{display:flex;flex-wrap:wrap;gap:2px 20px;align-items:center}
+.titelbild{max-width:240px}.fuss b,.fuss b+br{display:none}.f-ende .gipfel{max-height:170px}.fuss{flex-flow:row wrap;gap:6px 20px;align-items:center}
 }
 /* Computer und Tablet im Querformat: alles passt auf einen Bildschirm */
 @media (min-width:900px) and (min-height:520px){
@@ -91,6 +96,7 @@ footer{background:#11181b;text-align:center;font-size:15px}footer a{color:#fff;d
 .feld{flex:1;overflow:auto;display:flex}.feld>.inhalt{margin:auto 0;width:100%;padding:22px 34px;font-size:19px}
 .i-aufgaben,.i-schloesser{max-width:860px}
 .fuss b{font-size:1.1em}
+.seite:has(.tippfeld:not([hidden])) .stopp{display:none}
 .folien footer{background:var(--stein);font-size:13px;line-height:1;padding-bottom:6px}.folien footer a{color:var(--ink);min-height:24px}
 }
 
@@ -155,4 +161,4 @@ summary{cursor:pointer;min-height:44px;display:flex;align-items:center;color:var
 @media(max-width:560px){.material{flex-wrap:wrap}.memo{grid-template-columns:1fr 1fr}.paare:not(.kacheln) select{width:100%}.tabelle table{font-size:15px}.tabelle th,.tabelle td{padding:5px 3px;white-space:normal}.tabelle th{font-size:13px}.inhalt .tabelle input{width:44px;font-size:14px;padding:1px}.feld>.inhalt{padding:16px 14px}.seite>div{padding:12px 14px;gap:8px;font-size:16px}.seite h2{font-size:22px}.zchn{width:38px;height:38px}.seite .titelbild{max-width:190px}
 .leiste h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.folien .oben>a svg{width:52px;height:52px}.berg{height:30px}.berg svg{height:32px}.folien .leiste{gap:0}.folien header{padding-block:4px 6px}.rueck b{display:none}.blaettern{grid-template-columns:auto minmax(0,1fr) auto}.zaehl{text-align:left}.pfeil{min-height:48px}.pfeil span{width:46px;height:46px}.q>p{font-size:1.15em;margin-bottom:14px}.gross-text{font-size:1.1em}}
 /* Drucken: nur die Seite, die gerade zu sehen ist */
-@media print{header,.zur,.blaettern,.pfeil,.zaehl,.knoepfe,.pruefzeile button,footer{display:none!important}body,.folien{height:auto;overflow:visible}main{background:#fff!important;display:block!important}.folie{height:auto!important;break-inside:avoid}}
+@media print{header,.zur,.blaettern,.pfeil,.zaehl,.knoepfe,.pruefzeile button,.hilfe,footer{display:none!important}body,.folien{height:auto;overflow:visible}main{background:#fff!important;display:block!important}.folie{height:auto!important;break-inside:avoid}}

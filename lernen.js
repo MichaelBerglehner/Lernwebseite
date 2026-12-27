@@ -42,6 +42,12 @@ function liste(k){
 }
 // Eine Aufgabe zeichnen und zum Leben erwecken
 const frage=([f,a,l],n)=>`<div class="q"><p id="f${n}">${f}</p>${Array.isArray(a)?`<div class="wahl" role="group" aria-labelledby="f${n}">${a.map(o=>`<button type="button"${/^\*?[·−]+$/.test(o)?' class="mo"':''}${o[0]=='*'?' data-r':''}>${esc(o.replace(/^\*/,''))}</button>`).join('')}</div>`:`<form><input type="text" id="a${n}" aria-labelledby="f${n}" autocomplete="off" autocapitalize="off" placeholder="Deine Antwort"><button>Prüfen</button></form>`}<div class="antwort" role="status"></div><details><summary>Lösungsweg zeigen</summary><p>${l}</p></details></div>`;
+// Hilfe zu einer Aufgabe: bei Auswahlfragen eine falsche Antwort streichen, sonst den Lösungsweg mit Lücke zeigen
+function tippsZu([f,a,l]){
+  if(Array.isArray(a))return a.length<3?[]:[e=>{const b=[...e.querySelectorAll('.wahl button:not([data-r]):not(.nein)')];if(b.length<2)return 'Jetzt sind nur noch zwei Antworten übrig.';b[Math.floor(Math.random()*b.length)].classList.add('nein');return 'Eine falsche Antwort ist durchgestrichen.'}];
+  let t=l;a.split('~').forEach(x=>{const m=/^\d{4,}$/.test(x)?x.split('').join('[ .\\u00a0]?'):x.replace(/[.*+?^${}()|[\]\\]/g,'\\$&').replace(/-/g,'[-−]');t=t.replace(new RegExp('(<[^>]*>)|(?<![\\wäöüß,.])'+m+'(?![\\wäöüß]|[.,]\\d)','gi'),(z,tag)=>tag||'<i class="loch"></i>')});
+  return ['So kannst du rechnen oder denken: '+t];
+}
 function frageAktiv(q,auf,fertigDamit){
     const a=auf[1],out=q.querySelector('.antwort'),
       gut=()=>{q.classList.add('fertig');out.className='antwort gut';out.textContent='Richtig!';q.querySelector('[data-r]')?.classList.add('ja');fertigDamit()},
@@ -56,9 +62,9 @@ function thema(p,i,c,anker){
   const heft=`<div class="heft"><div><h3>${t.links?"So läuft die Prüfung":"Hefteintrag"}</h3><ul>${t.merke?.map(m=>`<li>${m}</li>`).join('')}</ul></div>${t.beispiel?`<div class="bsp"><b>Beispiel: ${t.beispiel[0]}</b><ol>${t.beispiel.slice(1).map(m=>`<li>${m}</li>`).join('')}</ol></div>`:''}</div>`;
   const erste={art:"start",g:"start",anker:"start",titel:name,bild:t.bild,info:mathe?t.info:""},n=t.aufgaben?.length;
   const F=[t.schritte?{...erste,html:STUNDE.start(t)}:t.links?{...erste,art:"heft",html:heft}:mathe?{...erste,art:"heft",html:heft}:{...erste,html:`<p class="gross-text">${t.info||""}</p><p>Auf dich warten ${n} Aufgaben.</p>`}];
-  if(t.schritte)F.push(...STUNDE.folien(t,{frage,aktiv:frageAktiv,stimmt}));
+  if(t.schritte)F.push(...STUNDE.folien(t,{frage,aktiv:frageAktiv,stimmt,tipps:tippsZu}));
   else if(t.links)F.push({art:"links",name:"Prüfungen",titel:"Prüfungen zum Üben",g:"links",anker:"pruefungen",info:"Die Links öffnen die Seiten des ISB, des Staatsinstituts für Schulqualität und Bildungsforschung.",html:t.links.map(([n,l])=>`<div class="pruef"><h3>${esc(n)}</h3>${l.map(([a,u])=>`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(a)}</a>`).join('')}</div>`).join('')});
-  else F.push(...t.aufgaben.map((a,j)=>({art:"aufgaben",name:"Löse",titel:`Aufgabe ${j+1}`,g:"a"+j,anker:String(j+1),zaehl:`Aufgabe ${j+1} von ${n}`,kurz:"Offen",key:j,pruefbar:true,html:frage(a,j),aktiv:(el,gut)=>frageAktiv(el.querySelector('.q'),a,gut)})));
+  else F.push(...t.aufgaben.map((a,j)=>({art:"aufgaben",name:"Löse",titel:`Aufgabe ${j+1}`,g:"a"+j,anker:String(j+1),zaehl:`Aufgabe ${j+1} von ${n}`,kurz:"Offen",key:j,pruefbar:true,html:frage(a,j),tipps:tippsZu(a),aktiv:(el,gut)=>frageAktiv(el.querySelector('.q'),a,gut)})));
   if(!t.links){const e={art:"ende",g:"ende",anker:"ende",titel:"Geschafft!"},z=F.findIndex(f=>f.zusatz);z<0?F.push(e):F.splice(z,0,e)}
   FOLIEN.bau({basis:`#${p}-${m}${K?"-"+(c+1):""}`,titel:K?`${c+1}: ${name}`:vor(p,i,x)+name,zur:[`#${p}${K?"-"+m:""}`,K?"Alle Kapitel":"Klasse "+parseInt(p)],folien:F,danach,fertig:geloest[key]=geloest[key]||new Set,
     schluss:(t.arbeitsblatt?"<p>Speichere jetzt dein Arbeitsblatt auf dem Tablet.</p>":"")+(t.videos?.length?`<p>Videos zum Thema: ${t.videos.map(([n,u])=>`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(n)}</a>`).join(", ")}</p>`:"")},anker);

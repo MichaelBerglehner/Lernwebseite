@@ -10,7 +10,7 @@ with sync_playwright() as p:
         g=b.new_page(viewport={'width':w,'height':h});g.route('https://**',lambda r:r.abort());E=[];g.on('pageerror',lambda e:E.append(str(e)));res=[];zahl=0
         for f in('informatik','mathe'):
             g.goto(U+f+'.html');g.wait_for_timeout(250)
-            r=g.evaluate('''async()=>{const w=()=>new Promise(r=>requestAnimationFrame(()=>setTimeout(r))),aus=[],fertig=new Set;let n=0;await document.fonts.ready;
+            r=g.evaluate('''async()=>{const w=()=>new Promise(r=>requestAnimationFrame(()=>setTimeout(r))),aus=[],ohne=[],fertig=new Set;let n=0;await document.fonts.ready;
              const gross=innerWidth>=900&&innerHeight>=520;
              const schau=(art)=>{const f=document.querySelector('.folie:not([hidden])'),a=f.querySelector('.feld'),s=f.querySelector('.seite'),z=+a.firstElementChild.style.zoom||1,zs=+s.firstElementChild.style.zoom||1,h2=f.querySelector('h2'),max=Math.min(1.45,Math.max(1,Math.min(innerWidth/1366,innerHeight/680)));const m=[];
                if(document.documentElement.scrollWidth>innerWidth)m.push('breit');
@@ -22,8 +22,9 @@ with sync_playwright() as p:
                const N=document.querySelectorAll('.folie').length;
                for(let j=0;j<N;j++){n++;await Promise.all([...document.querySelectorAll('.folie:not([hidden]) img')].map(i=>i.decode().catch(()=>0)));schau('');
                  const d=[...document.querySelectorAll('.folie:not([hidden]) details')];if(d.length){d.forEach(e=>e.open=true);await w();await w();schau(' offen');d.forEach(e=>e.open=false);await w()}
-                 const v=document.querySelector('.vor');if(j<N-1){if(v.disabled){const I=document.querySelector('.folie:not([hidden]) .q input');const A=THEMEN[i].kapitel[c-1].schritte.find(s=>s.art=='schloesser').aufgaben[+(location.hash.split('.')[1]||1)-1];I.value=A[1].split('~')[0];I.form.requestSubmit()}v.click();await w()}}}}
-             return [n,aus]}''');zahl+=r[0];res+=r[1]
-        print(f'{w}x{h}: {zahl} Seiten, Fehler {E}, Hinweise {len(res)}')
+                 const hk=document.querySelector('.folie:not([hidden]) .hilfe');if(hk){let q=0;const name=hk.textContent;while(q++<6){hk.click();await w();if(hk.textContent==name)break;const tf=document.querySelector('.folie:not([hidden]) .tippfeld');if(!tf.textContent.trim()||/undefined|null|NaN/.test(tf.textContent))aus.push([location.hash,'Tipp leer']);schau(' Tipp '+q)}if(q>6)aus.push([location.hash,'Hilfe schließt nicht'])}else ohne.push(location.hash);const v=document.querySelector('.vor');if(j<N-1){if(v.disabled){const I=document.querySelector('.folie:not([hidden]) .q input');const A=THEMEN[i].kapitel[c-1].schritte.find(s=>s.art=='schloesser').aufgaben[+(location.hash.split('.')[1]||1)-1];I.value=A[1].split('~')[0];I.form.requestSubmit()}v.click();await w()}}}}
+             return [n,aus,ohne]}''');zahl+=r[0];res+=r[1];ohne=r[2] if f=='informatik' else ohne;om=r[2]
+        print(f'{w}x{h}: {zahl} Seiten, Fehler {E}, Hinweise {len(res)}, ohne Hilfe {len(ohne)+len(om)}')
+        print('  ohne Hilfe:',[x for x in ohne+om if '/' in x and 'ende' not in x and 'start' not in x][:40])
         for r in res[:70]:print('  ',*r)
         g.close()

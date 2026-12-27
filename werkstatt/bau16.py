@@ -11,10 +11,11 @@ en=lambda f:re.sub(r'\b(SUMME|MITTELWERT|ANZAHL)\b',lambda m:EN[m[0]],f).replace
 def schieb(f,ds,dz):return re.sub(r'(\$?)([A-Z])(\$?)(\d+)(?![A-Za-z0-9(])',lambda m:m[1]+(m[2] if m[1] else chr(ord(m[2])+ds))+m[3]+(m[4] if m[3] else str(int(m[4])+dz)),f)
 ZFX={'€':'#,##0.00\\ "€"','%':'0%','0,0':'0.0','0,00':'0.00','0':'0','zeit':'hh:mm','datum':'dd.mm.yyyy','st2:CHF':'0.00\\ "CHF"'}
 fl=lambda c:PatternFill('solid',start_color=c,end_color=c);dn=Side(style='thin',color='9AA7B0');RA=Border(left=dn,right=dn,top=dn,bottom=dn)
-def mappe(B,loes):
+def mappe(B,loes,nummer=None):
     wb=Workbook();wb.remove(wb.active)
     for d in B:
         w=wb.create_sheet(d['name'])
+        if d.get('zusatz'):w.sheet_properties.tabColor='8E5CC4'
         if d['roh']:geheim(w,d,loes);continue
         if 'ueb' in d:uebung(w,d,loes);continue
         R=d['rows'];n=max(len(r) for r in R);k=d['kopf']
@@ -47,11 +48,54 @@ def mappe(B,loes):
         w.column_dimensions[gl(n+1)].width=4
         for i in range(5):w.column_dimensions[gl(x+i)].width=10
         w.page_setup.orientation='landscape';w.page_setup.fitToWidth=1;w.page_setup.fitToHeight=0;w.sheet_properties.pageSetUpPr.fitToPage=True
+    if nummer:hilfeblatt(wb,nummer)
     return wb
+# Hilfe-Blatt am Ende jeder Datei: nur die Themen, die im Kapitel gebraucht werden
+SPICK={
+'adresse':("Eine Zelle finden","Oben steht der Buchstabe der Spalte, links die Nummer der Zeile.\nZuerst der Buchstabe, dann die Zahl.","C4 = Spalte C, Zeile 4"),
+'eingeben':("Etwas eintippen","Zelle anklicken, tippen, Enter drücken.\nÄndern: Zelle doppelt anklicken.\nLöschen: Zelle anklicken, Entf drücken.",""),
+'rueck':("Vertippt oder verklickt?","Strg und Z macht den letzten Schritt rückgängig. Das geht mehrmals.","Strg + Z"),
+'markieren':("Zellen markieren","Erste Zelle anklicken, Maustaste gedrückt halten und bis zur letzten Zelle ziehen.\nZellen, die nicht nebeneinander liegen: Strg gedrückt halten.",""),
+'format':("Schrift und Farbe","Zellen markieren.\nAuf „Start“ klicken: F macht fett, der Farbeimer füllt die Zelle.","F = fett"),
+'verbinden':("Zellen verbinden","Zellen markieren.\nAuf „Start“: „Verbinden und zentrieren“.","A1 bis C1 werden eine große Zelle"),
+'breite':("Spalten breiter machen","Maus oben zwischen zwei Buchstaben halten, bis ein Doppelpfeil erscheint.\nZiehen oder doppelt klicken.",""),
+'rahmen':("Rahmen setzen","Zellen markieren.\nAuf „Start“ neben dem Rahmen-Symbol auf den kleinen Pfeil klicken: „Alle Rahmenlinien“.",""),
+'ausfuellen':("Reihen ausfüllen","Zelle anklicken. Unten rechts sitzt ein kleines Quadrat.\nDaran ziehen.\nBei Zahlen zuerst zwei Startwerte tippen und beide markieren.","1, 2 → 3, 4, 5\nMo → Di, Mi, Do"),
+'datentyp':("Datentyp einstellen","Zellen markieren.\nAuf „Start“ in der Gruppe „Zahl“ auswählen: Währung, Prozent, Datum …","7,5 → 7,50 €\n0,25 → 25 %"),
+'datum':("Komma oder Punkt?","Zahlen haben ein Komma, ein Datum hat Punkte.","3,5 = Zahl\n3.5. = 3. Mai"),
+'einheit':("Eine Einheit anhängen","Zellen markieren, Rechtsklick, „Zellen formatieren“, „Benutzerdefiniert“.\nBei „Typ“ den Code eintippen.\n0 ohne Komma, 0,0 eine Stelle, 0,00 zwei Stellen.",'0 "Stück"\n0,0 "kg"'),
+'rauten':("##### in der Zelle","Die Spalte ist zu schmal. Mach sie breiter.",""),
+'formel':("Eine Formel schreiben","1. Gelbe Zelle anklicken.\n2. = tippen.\n3. Erste Zelle anklicken.\n4. Rechenzeichen tippen.\n5. Nächste Zelle anklicken.\n6. Enter drücken.","'=B2*C2"),
+'zeichen':("Rechenzeichen","plus +   minus -   mal *   geteilt /\nPunkt vor Strich gilt. Klammern helfen.","'=(B2+B3)/2"),
+'ziehen':("Formel für viele Zeilen","Formel nur einmal schreiben.\nZelle anklicken, unten rechts am kleinen Quadrat nach unten ziehen.","'=B2*C2 wird zu =B3*C3"),
+'summe':("Viele Zahlen addieren","=SUMME( tippen, mit der Maus über die Zahlen ziehen, ) tippen, Enter.\nDer Doppelpunkt heißt „bis“.","'=SUMME(B2:B7)"),
+'bereich':("Doppelpunkt und Semikolon","Doppelpunkt: alle Zellen von … bis.\nSemikolon: nur diese Zellen.","'=SUMME(B2:B7)\n=SUMME(B2;B7)"),
+'funktionen':("Funktionen","SUMME: alles zusammen\nMITTELWERT: Durchschnitt\nANZAHL: Wie viele Zahlen?\nMIN: kleinster Wert\nMAX: größter Wert","'=MITTELWERT(B4:B9)"),
+'prozent':("Anteil in Prozent","Teil geteilt durch das Ganze.\nDanach den Datentyp „Prozent“ wählen.","'=B4/B9"),
+'fehler':("Fehlermeldungen","#DIV/0!  durch 0 oder eine leere Zelle geteilt\n#NAME?  Funktion falsch geschrieben\n#WERT!  mit Text gerechnet",""),
+'absolut':("Eine Adresse festnageln","Steht ein Wert nur einmal da und gilt für alle Zeilen, braucht seine Adresse Dollarzeichen.\nIn der Formel auf die Adresse klicken und F4 drücken.","'=B4*$B$1"),
+'diagramm':("Diagramm einfügen","Beschriftungen und Zahlen markieren.\n„Einfügen“, Diagrammart auswählen.\nZwei getrennte Spalten: Strg gedrückt halten.","Vergleich: Säulen\nZeit: Linie\nAnteile: Kreis"),
+'teile':("Diagramm verbessern","Diagramm anklicken. Rechts erscheint ein Plus.\nDort schaltest du Titel, Beschriftungen und Legende ein oder aus.",""),
+}
+THEMA={'01':'adresse eingeben rueck','02':'markieren format verbinden rahmen breite rueck','03':'markieren format verbinden rahmen breite','04':'ausfuellen markieren format rueck','06':'datentyp datum rauten','07':'datentyp einheit rauten rueck','08':'formel zeichen ziehen rueck','09':'ausfuellen formel zeichen datentyp ziehen','10':'summe bereich ziehen','11':'funktionen bereich ziehen','12':'diagramm teile markieren','13':'formel funktionen prozent einheit fehler','14':'formel summe ziehen','15':'formel funktionen ziehen fehler','16':'absolut formel ziehen prozent','17':'formel funktionen absolut einheit diagramm teile','18':'diagramm teile absolut prozent','19':'formel funktionen absolut einheit diagramm','20':'formel funktionen absolut prozent diagramm'}
+def hilfeblatt(wb,n):
+    w=wb.create_sheet('Hilfe');w.sheet_properties.tabColor='FFD21F';w['A1']='Hilfe';w['A1'].font=Font(name='Calibri',bold=True,size=16);w['A2']='Hier findest du alles, was du für diese Datei brauchst.'
+    for s,t in enumerate(('Das willst du tun','So geht es','Beispiel'),1):
+        c=w.cell(4,s,t);c.font=Font(name='Calibri',bold=True);c.fill=fl('DFE4E8');c.border=RA
+    for z,k in enumerate(THEMA[n].split(),5):
+        a,b,e=SPICK[k]
+        for s,t in enumerate((a,b,e),1):
+            c=w.cell(z,s);text=t[1:] if t.startswith("'") else t;c.value=text;c.alignment=Alignment(wrap_text=True,vertical='top');c.border=RA;c.font=Font(name='Calibri',size=12,bold=s==1)
+            if text.startswith('='):c.data_type='s';c.quotePrefix=True
+        w.row_dimensions[z].height=17*max(1,sum(1+len(x)//62 for x in b.split('\n')),e.count('\n')+1)+6
+    for s,b in(('A',26),('B',62),('C',28)):w.column_dimensions[s].width=b
+    w.page_setup.orientation='landscape';w.page_setup.fitToWidth=1;w.page_setup.fitToHeight=0;w.sheet_properties.pageSetUpPr.fitToPage=True
 def wert(e):
     """deutsche Eingabe in Wert und Zahlenformat uebersetzen"""
     e=str(e);m=re.fullmatch(r'(-?\d+(?:,\d+)?)\s*(€?)',e)
     if m:v=float(m[1].replace(',','.'));return (int(v) if v==int(v) else v),(ZFX['€'] if m[2] else None)
+    m=re.fullmatch(r'(\d+) %',e)
+    if m:return int(m[1])/100,'0%'
     m=re.fullmatch(r'(\d+)[./](\d+)[./](\d+)',e)
     if m:return datetime.date(int(m[3])+(2000 if int(m[3])<100 else 0),int(m[2]),int(m[1])),'dd.mm.yyyy'
     m=re.fullmatch(r'(\d+):(\d\d)',e)
@@ -71,6 +115,7 @@ def uebung(w,d,loes):
         for c in felder(b):
             if 'fett' in f:c.font=Font(name='Calibri',bold=True)
             if 'grau' in f:c.fill=fl('DFE4E8')
+            if 'ganz' in f:c.number_format='0'
     euro=lambda f:any(w[r].number_format==ZFX['€'] for r in re.findall(r'[A-Z]\d+',f.replace('$','')) ) and 'ANZAHL' not in f
     for _,b,p in d['ziele']:
         if 'l' not in p:continue
@@ -80,7 +125,7 @@ def uebung(w,d,loes):
         if isinstance(l,str) and l[0]=='=':
             a=C[0].coordinate;g=en(l)[1:];x0,y0=C[0].column,C[0].row;eu=bool(bezug) and euro(l)
             for c in C:
-                if eu:c.number_format=ZFX['€']
+                if eu and c.number_format!='0':c.number_format=ZFX['€']
                 if loes:c.value=schieb(en(l),c.column-x0,c.row-y0)
             if d['still']:continue
             w.conditional_formatting.add(b,FormulaRule(formula=[f'AND(ISNUMBER({a}),ABS({a}-({g}))<0.0005)'],fill=fl('BFE8A8'),stopIfTrue=True))
@@ -118,7 +163,7 @@ shutil.rmtree('/tmp/lx',ignore_errors=True);os.makedirs('/tmp/lx/in')
 for n,Bl in DATEI.items():
     Bl.sort(key=lambda d:bool(d.get('zusatz')))
     assert len({d['name'] for d in Bl})==len(Bl),n
-    mappe(Bl,False).save(f'excel/IT-1-6-{n}.xlsx');mappe(Bl,True).save(f'/tmp/lx/in/{n}.xlsx')
+    mappe(Bl,False,n).save(f'excel/IT-1-6-{n}.xlsx');mappe(Bl,True).save(f'/tmp/lx/in/{n}.xlsx')
 subprocess.run('cd /tmp/lx/in && soffice --headless --convert-to xlsx --outdir ../out *.xlsx',shell=True,capture_output=True,timeout=170)
 WERT={n:load_workbook(f'/tmp/lx/out/{n}.xlsx',data_only=True) for n in DATEI}
 def kz(c):
@@ -134,7 +179,7 @@ for k in K:
             else:del s['kontrolle']
         if s.get('datei'):
             b=s['text'][0].replace('Blatt ','')
-            s['text'][0]=(f'Lade die Datei herunter und öffne sie in Excel. Klicke auf „Bearbeitung aktivieren“, falls oben ein gelber Balken erscheint. Öffne dann das Blatt {b}.' if erst else f'Wechsle in deiner Excel-Datei zum Blatt {b}.')
+            s['text'][0]=(f'Lade die Datei herunter und öffne sie in Excel. Klicke auf „Bearbeitung aktivieren“, falls oben ein gelber Balken erscheint. Öffne dann das Blatt {b}. Kommst du nicht weiter, hilft dir das gelbe Blatt „Hilfe“ ganz rechts.' if erst else f'Wechsle in deiner Excel-Datei zum Blatt {b}.')
             if not erst:s['noch']=True
             erst=False
 for k in K:

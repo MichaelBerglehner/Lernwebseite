@@ -4,7 +4,7 @@
    aufgaben (wie bei den Themen), werkzeug (name, daten), auftrag (Liste), blatt (Aufgabe auf dem Arbeitsblatt, mit loesung oder kontrolle),
    excel (wie blatt, dazu datei: Excel-Datei im Ordner excel),
    memo (Kartenpaare [[blau, gelb], ...]), schloesser (Aufgaben nacheinander, ende), check (Liste zum Abhaken).
-   Dazu bei jedem Schritt möglich: min (Minuten), blatt (Nummer der Aufgabe auf dem Arbeitsblatt), stopp (Hinweis zum Besprechen),
+   Dazu bei jedem Schritt möglich: hilfe (Liste mit Tipps, die nacheinander erscheinen), min (Minuten), blatt (Nummer der Aufgabe auf dem Arbeitsblatt), stopp (Hinweis zum Besprechen),
    zusatz ("Für Schnelle" oder "Hausaufgabe", zählt nicht zur Zeit). Beim Kapitel: arbeitsblatt (PDF) und material (was man braucht). */
 const STUNDE = (() => {
 const misch=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
@@ -29,6 +29,19 @@ check:s=>`<ul class="check">${s.liste.map(m=>`<li><label><input type="checkbox">
 auftrag:s=>`<ol>${s.liste.map(m=>`<li>${m}</li>`).join("")}</ol>`,
 };
 html.excel=html.blatt;
+// Hilfe zu den einzelnen Arten: Texte aus dem Feld hilfe und Tipps, die direkt in der Aufgabe helfen
+const halb=(F,soll)=>{F.forEach((f,i)=>{if(f.value!=soll[i])misch([...f.options].filter(o=>o.value&&o.value!=soll[i])).slice(1).forEach(o=>o.remove())});return "In jedem offenen Feld stehen jetzt nur noch zwei Möglichkeiten."};
+const eins=(F,soll,gleich)=>{const i=F.findIndex((f,j)=>!f.value.trim()||!gleich(f.value,soll[j]));if(i<0)return "Alle Felder stimmen. Klicke auf „Prüfen“.";F[i].value=soll[i].split("~")[0];F[i].classList.remove("nein");F[i].classList.add("ja");return `Ein Feld ist ausgefüllt: ${F[i].value}`};
+const gleichText=(a,b)=>a==b;
+function tipps(s,h){
+  const T=[...(s.hilfe||[])],wahl=e=>[...e.querySelectorAll("select")],loesungen=()=>s.art=="paare"?s.paare.map(p=>p[1]):[...s.text.matchAll(L)].map(m=>m[1]);
+  if(s.art=="luecke"||s.art=="paare")T.push(e=>halb(wahl(e),loesungen()),e=>eins(wahl(e),loesungen(),gleichText));
+  if(s.art=="tabelle"){const soll=()=>[...[...(s.kopf||[]),...s.zeilen.flat()].join("|").matchAll(L)].map(m=>m[1]),f=e=>eins([...e.querySelectorAll("input")],soll(),h.stimmt);T.push(f,f)}
+  if(s.art=="ordnen"){const f=e=>{const Z=[...e.querySelectorAll("li")],i=Z.findIndex((z,j)=>z.querySelector("[aria-pressed=true]")?.dataset.g!=s.dinge[j][1]);if(i<0)return "Alles ist richtig zugeordnet. Klicke auf „Prüfen“.";Z[i].className="ja";Z[i].querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.g==s.dinge[i][1]));return `„${s.dinge[i][0]}“ gehört zu „${s.gruppen[s.dinge[i][1]]}“.`};T.push(f,f)}
+  if(s.art=="finde"){const f=e=>{const i=[...e.querySelectorAll(".profil button")].findIndex((b,j)=>s.teile[j][1]&&!b.classList.contains("ja"));return i<0?"Du hast schon alles gefunden.":`Schau dir diese Stelle genau an: „${s.teile[i][0]}“`};T.push(f,f)}
+  if(s.art=="memo"){const f=e=>{const b=e.querySelector(".memo .a:not(:disabled)");return b?`Diese Karten gehören zusammen: „${s.paare[b.dataset.i][0]}“ und „${s.paare[b.dataset.i][1]}“`:"Du hast alle Paare gefunden."};T.push(f,f)}
+  return T;
+}
 const NAME={excel:"Arbeite in Excel",lies:"Lies",luecke:"Lückentext",paare:"Ordne zu",ordnen:"Entscheide",tabelle:"Fülle aus",frei:"Schreib auf",finde:"Finde die Fehler",aufgaben:"Löse",werkzeug:"Probier aus",auftrag:"Auftrag",blatt:"Arbeitsblatt",memo:"Finde die Paare",schloesser:"Knacke die Schlösser",check:"Hake ab"};
 // Felder vergleichen und einfärben
 function felder(el,F,soll,gleich,gut){
@@ -66,10 +79,10 @@ return {anzahl,start,folien(k,h){
   return k.schritte.flatMap((s,i)=>{
     const f={art:s.art,name:NAME[s.art],titel:s.titel,info:s.info,stopp:s.stopp,min:s.min,zusatz:s.zusatz,g:"s"+i,anker:String(i+1),pdf:s.blatt&&k.arbeitsblatt,zaehl:s.zusatz?"":`Schritt ${i+1} von ${pflicht}`,kurz:"Schritt "+(i+1)};
     if(s.blatt)f.name=s.art=="blatt"?"Arbeitsblatt, Aufgabe "+s.blatt:NAME[s.art]+" und Arbeitsblatt, Aufgabe "+s.blatt;
-    if(!s.aufgaben)return {...f,key:i,pruefbar:PRUEFBAR.includes(s.art),html:html[s.art](s),aktiv:(el,gut)=>aktiv(el,s,h,gut)};
+    if(!s.aufgaben)return {...f,key:i,pruefbar:PRUEFBAR.includes(s.art),html:html[s.art](s),tipps:tipps(s,h),aktiv:(el,gut)=>aktiv(el,s,h,gut)};
     // Mehrere Aufgaben in einem Schritt: jede bekommt eine eigene Seite
     const n=s.aufgaben.length;
-    return s.aufgaben.map((a,j)=>({...f,teil:j+1,von:n,anker:i+1+(j?"."+(j+1):""),stopp:j==n-1?s.stopp:"",key:i+"."+j,pruefbar:true,sperre:s.art=="schloesser",html:h.frage(a,i+"-"+j)+(s.ende&&j==n-1?`<p class="ende" hidden>${s.ende}</p>`:""),
+    return s.aufgaben.map((a,j)=>({...f,teil:j+1,von:n,anker:i+1+(j?"."+(j+1):""),stopp:j==n-1?s.stopp:"",key:i+"."+j,pruefbar:true,sperre:s.art=="schloesser",tipps:[...(s.hilfe||[]),...h.tipps(a)],html:h.frage(a,i+"-"+j)+(s.ende&&j==n-1?`<p class="ende" hidden>${s.ende}</p>`:""),
       aktiv:(el,gut)=>h.aktiv(el.querySelector(".q"),a,()=>{const e=el.querySelector(".ende");if(e)e.hidden=false;gut()})}));
   });
 }};

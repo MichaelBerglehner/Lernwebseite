@@ -1,6 +1,6 @@
 /* Zeigt den Inhalt einer Kachel Seite für Seite: immer eine Aufgabe, dann mit dem Pfeil weiter.
    Eine Seite (Folie) ist ein Objekt: art (bestimmt Farbe und Zeichen), name, titel, info, html, zaehl ("Schritt 3 von 12"), g (gleiche Nummer = gleicher Balken),
-   anker (steht in der Adresse hinter "/"), key + pruefbar + aktiv (für Aufgaben), sperre (Schloss: weiter erst nach der Lösung), dazu min, blatt, pdf, stopp, zusatz, bild.
+   anker (steht in der Adresse hinter "/"), key + pruefbar + aktiv (für Aufgaben), sperre (Schloss: weiter erst nach der Lösung), dazu min, blatt, pdf, stopp, zusatz, bild, tipps (Hilfe).
    Die Balken oben bilden einen Berg: Mit jedem Schritt geht es höher bis zur Fahne, die Zusatzaufgaben liegen auf der anderen Seite. */
 const FOLIEN = (() => {
 const haupt=document.querySelector("#inhalt"),oben=document.querySelector(".oben"),leiste=document.createElement("div");
@@ -32,8 +32,8 @@ let A=null;                                 // was gerade gezeigt wird
 // Trennstellen für lange Wörter in der schmalen Spalte links
 const trenn=t=>t.replace(/(Kommunikations|Informations|Stellenwert|Exponential|Logarithmus|Tabellen|Objekt|Computer|Software|Parallel|Achsen|Potenz|Proportio|Abschluss|Daten|Grundvor|Stichwort|Privat|Recht|Produkt|veröffent)(?=[a-zäöüß]{4})/g,"$1\u00AD");
 const seite=f=>`<div class="seite"><div>${f.bild?`<img class="titelbild" src="${f.bild}" alt="">`:f.art=="ende"?GIPFEL:`<p class="was">${z(ZEICHEN[f.art]||ZEICHEN.lies)}<b>${f.name}</b></p>`}
-  <h2 tabindex="-1">${trenn(f.titel)}</h2>${f.zusatz?`<p class="marke">${f.zusatz}</p>`:""}${f.info?`<p>${f.info}</p>`:""}${f.stopp?`<p class="stopp"><b>Stopp!</b> ${f.stopp}</p>`:""}
-  <div class="fuss">${f.pdf?`<a href="arbeitsblaetter/${f.pdf}.pdf" target="_blank" rel="noopener">Arbeitsblatt öffnen</a>`:""}<p>${[f.zaehl?`<b>${f.zaehl}</b>`:"",f.teil?`Aufgabe ${f.teil} von ${f.von}`:"",f.min?`etwa ${f.min} ${f.min==1?"Minute":"Minuten"}${f.von>1?" für alle "+f.von:""}`:""].filter(Boolean).join("<br>")}</p></div></div></div>`;
+  <h2 tabindex="-1">${trenn(f.titel)}</h2>${f.zusatz?`<p class="marke">${f.zusatz}</p>`:""}${f.info?`<p>${f.info}</p>`:""}${f.stopp?`<p class="stopp"><b>Stopp!</b> ${f.stopp}</p>`:""}${f.tipps?.length?'<div class="tippfeld" role="status" hidden></div>':""}
+  <div class="fuss">${f.tipps?.length?`<button type="button" class="hilfe">${f.art=="lies"?"Einfach erklärt":"Hilfe"}</button>`:""}${f.pdf?`<a href="arbeitsblaetter/${f.pdf}.pdf" target="_blank" rel="noopener">Arbeitsblatt öffnen</a>`:""}<p>${[f.zaehl?`<b>${f.zaehl}</b>`:"",f.teil?`Aufgabe ${f.teil} von ${f.von}`:"",f.min?`etwa ${f.min} ${f.min==1?"Minute":"Minuten"}${f.von>1?" für alle "+f.von:""}`:""].filter(Boolean).join("<br>")}</p></div></div></div>`;
 // Größe anpassen, damit jede Seite ohne Scrollen auf den Bildschirm passt
 function passt(nurKleiner){
   if(!A)return;const el=A.el[A.n],max=Math.min(1.45,Math.max(1,Math.min(innerWidth/1366,innerHeight/680)));
@@ -44,7 +44,7 @@ const fertig=f=>f.pruefbar?A.fertig.has(f.key):A.war.has(f.anker);
 // Bei Schlössern geht es erst weiter, wenn das Schloss davor offen ist
 const zu=n=>{const f=A.folien[n];if(!f.sperre)return n;const v=A.folien.findIndex(x=>x.g==f.g&&!fertig(x));return v>=0&&v<n?v:n};
 function lage(){
-  const f=A.folien[A.n],L=A.folien.length,vor=haupt.querySelector(".vor"),rueck=haupt.querySelector(".rueck"),offen=f.pruefbar&&!fertig(f),fest=f.sperre&&offen,ziel=A.n+1<L?null:A.danach;
+  const f=A.folien[A.n],L=A.folien.length,vor=haupt.querySelector(".vor"),rueck=haupt.querySelector(".rueck"),offen=f.pruefbar&&!fertig(f),fest=f.sperre&&offen,gipfel=A.folien.findIndex(x=>x.art=="ende"),ziel=A.n+1<L?null:A.danach||(f.zusatz&&gipfel>=0?["","","Zum Gipfel"]:null);
   vor.disabled=fest||!ziel&&A.n+1>=L;vor.classList.toggle("bereit",!offen&&!vor.disabled);vor.innerHTML=`<span>${fest?SCHLOSS:PFEIL}</span><b>${fest?"Verschlossen":A.n==0&&f.art=="start"?"Los geht’s":offen?"Überspringen":ziel?ziel[2]:A.folien[A.n+1]?.zusatz&&!f.zusatz?A.folien[A.n+1].zusatz:"Weiter"}</b>`;
   vor.hidden=!ziel&&A.n+1>=L;rueck.disabled=A.n==0;haupt.querySelector(".zaehl").textContent=f.zaehl||"";
   leiste.querySelectorAll(".berg button").forEach(b=>{const g=A.folien.filter(x=>x.g==b.dataset.g),da=g.includes(f),ok=g.every(fertig);b.className=da?"da":ok?"ok":"";b.setAttribute("aria-label",(g[0].zaehl||g[0].titel)+(g[0].zaehl?": "+g[0].titel:"")+(ok&&g[0].pruefbar?", gelöst":""));da?b.setAttribute("aria-current","step"):b.removeAttribute("aria-current")});
@@ -56,7 +56,7 @@ function ende(){
   ${extra.length?`<p>Hast du noch Zeit? Der Pfeil bringt dich zu <b>${[...new Set(extra.map(f=>f.zusatz))].map(s=>`„${s}“`).join(" und ")}</b>.</p>`:""}<p class="ziele">${A.danach?`<a class="laden" href="${A.danach[0]}">${A.danach[2]}: ${A.danach[1]}</a>`:""}<a class="laden hell" href="${A.zur[0]}">${A.zur[1]}</a></p>`;
 }
 function geh(n,erst){
-  if(n>=A.folien.length){if(A.danach)location.hash=A.danach[0].slice(1);return}
+  if(n>=A.folien.length){if(A.danach)location.hash=A.danach[0].slice(1);else if(A.folien[A.n].zusatz)geh(A.folien.findIndex(f=>f.art=="ende"));return}
   if(n<0)return;n=zu(n);const alt=A.n;A.n=n;const f=A.folien[n];
   A.el.forEach((e,j)=>{e.hidden=j!=n;e.classList.remove("von-r","von-l")});if(!erst&&n!=alt)A.el[n].classList.add(n>alt?"von-r":"von-l");
   if(!f.pruefbar)A.war.add(f.anker);if(f.art=="ende")ende();
@@ -70,14 +70,21 @@ function bau(o,anker){
   leiste.innerHTML=`<a href="${A.zur[0]}">← ${A.zur[1]}</a><h1>${trenn(A.titel)}</h1><nav class="berg" aria-label="Schritte">${G.map((g,i)=>{const a=100-h(i-1),b=100-h(i);return `<button type="button" data-g="${g}">${i==E?'<svg viewBox="0 0 30 44" aria-hidden="true"><path d="M6 42V4l20 7-20 8"/></svg>':`<i style="clip-path:polygon(0 ${i?a:94}%,100% ${b}%,100% 100%,0 100%)"></i>`}</button>`}).join("")}</nav>`;
   haupt.innerHTML=`<div class="stapel">${A.folien.map(f=>`<section class="folie f-${f.art}" hidden>${seite(f)}<div class="feld"><div class="inhalt i-${f.art}">${f.html||""}</div></div></section>`).join("")}</div><nav class="blaettern" aria-label="Blättern"><button type="button" class="pfeil rueck"><span>${PFEIL}</span><b>Zurück</b></button><p class="zaehl"></p><button type="button" class="pfeil vor"></button></nav>`;
   A.el=[...haupt.querySelectorAll(".folie")];
+  A.folien.forEach((f,i)=>hilfe(A.el[i],f));
   const ich=A;A.folien.forEach((f,i)=>f.aktiv?.(A.el[i].querySelector(".inhalt"),()=>{if(ich.fertig.has(f.key))return;ich.fertig.add(f.key);if(ich!=A)return;lage();const v=haupt.querySelector(".vor");if(!v.disabled&&A.n==i){v.classList.add("neu");if(A.el[i].contains(document.activeElement))v.focus({preventScroll:true})}}));
   haupt.querySelector(".vor").onclick=()=>geh(A.n+1);haupt.querySelector(".rueck").onclick=()=>geh(A.n-1);
   leiste.querySelectorAll(".berg button").forEach(b=>b.onclick=()=>geh(A.folien.findIndex(f=>f.g==b.dataset.g)));
   A.el.forEach(e=>{e.addEventListener("toggle",()=>passt(),true);["click","submit"].forEach(t=>e.addEventListener(t,x=>{const k=x.target.closest?.("[data-zu]");if(k)return geh(+k.dataset.zu);setTimeout(()=>passt(true))}));e.querySelectorAll("img").forEach(b=>b.addEventListener("load",()=>passt()))});
   geh(Math.max(0,A.folien.findIndex(f=>f.anker==anker)),true);
 }
+// Hilfe-Knopf: zeigt die Tipps nacheinander. Ein Tipp ist ein Text oder eine Funktion, die in der Aufgabe hilft und einen Text zurückgibt.
+function hilfe(e,f){
+  const k=e.querySelector(".hilfe"),feld=e.querySelector(".tippfeld"),name=k?.textContent,n=f.tipps?.length;let i=0;if(!k)return;
+  k.onclick=()=>{if(i==n){i=0;feld.hidden=true;k.textContent=name;return passt()}
+    const t=f.tipps[i++];feld.hidden=false;feld.innerHTML=(n>1?`<b>Tipp ${i} von ${n}</b> `:"")+(typeof t=="function"?t(e.querySelector(".inhalt")):t);k.textContent=i<n?"Nächster Tipp":"Hilfe schließen";passt()};
+}
 function weg(){A=null;document.body.classList.remove("folien");leiste.innerHTML=""}
 addEventListener("resize",()=>passt());document.fonts?.ready.then(()=>passt());
-addEventListener("keydown",e=>{if(!A||e.altKey||e.ctrlKey||e.metaKey||e.target.closest?.("input,select,textarea"))return;if(e.key=="ArrowRight"&&!haupt.querySelector(".vor").disabled&&A.n+1<A.folien.length){e.preventDefault();geh(A.n+1)}if(e.key=="ArrowLeft"){e.preventDefault();geh(A.n-1)}});
+addEventListener("keydown",e=>{if(!A||e.altKey||e.ctrlKey||e.metaKey||e.target.closest?.("input,select,textarea"))return;if(e.key=="ArrowRight"&&!haupt.querySelector(".vor").disabled&&!haupt.querySelector(".vor").hidden&&A.n+1<A.folien.length){e.preventDefault();geh(A.n+1)}if(e.key=="ArrowLeft"){e.preventDefault();geh(A.n-1)}});
 return {bau,weg};
 })();
