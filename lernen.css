@@ -66,7 +66,7 @@ footer{background:#11181b;text-align:center;font-size:15px}footer a{color:#fff;d
 .tab{list-style:none;margin:12px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:6px}.tab b{display:inline-block;width:1.4em}
 .lampen{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:clamp(3px,1vw,12px);max-width:680px}.lampen button{border:0;background:none;padding:6px 0;font:700 clamp(14px,3vw,20px) Poppins,sans-serif;color:var(--ink);cursor:pointer}.lampen i{display:block;width:min(100%,56px);aspect-ratio:1;margin:0 auto 6px;border-radius:50%;border:3px solid #111;background:#5d6b75}.lampen b,.lampen span{display:block}.lampen b{font-size:1.4em}.lampen [aria-pressed=true] i{background:#ffd21f;box-shadow:0 0 0 5px #ffe98a}
 .pixel{margin-bottom:12px}.pixel div{display:flex;align-items:center}.pixel button{width:clamp(22px,7vw,34px);aspect-ratio:1;padding:0;border:1px solid #8a98a3;border-radius:0;background:#fff;cursor:pointer}.pixel [aria-pressed=true]{background:#11181b}.pixel code{margin-left:clamp(8px,2vw,20px);font-size:clamp(14px,4vw,20px)}
-.mo{font-family:"DejaVu Mono",ui-monospace,Consolas,monospace!important;font-size:1.35em!important;font-weight:700;letter-spacing:.06em}
+.mo{white-space:pre-wrap;font-family:"DejaVu Mono",ui-monospace,Consolas,monospace!important;font-size:1.35em!important;font-weight:700;letter-spacing:.06em}
 /* Stunde aus Schritten */
 .lernen.schmal{grid-template-columns:minmax(0,820px)}.weiter{grid-column:1/-1}
 .schritt{background:#fff;border-radius:16px;padding:20px 22px;margin-bottom:18px;border:3px solid #fff}.schritt.fertig{border-color:var(--ok)}
@@ -86,3 +86,20 @@ footer{background:#11181b;text-align:center;font-size:15px}footer a{color:#fff;d
 @media(max-width:560px){.schritt{padding:16px 14px}.paare select{width:100%}.tabelle th,.tabelle td{padding:6px}.tabelle input{width:62px}}
 @media print{header,.zur,.weiter,.knoepfe,footer,.wz{display:none!important}main{background:#fff!important}.schritt{break-inside:avoid;border:1px solid #999}}
 @media(max-width:560px){.schritt .tabelle table{font-size:15px}.schritt .tabelle th,.schritt .tabelle td{padding:5px 3px;white-space:normal}.schritt .tabelle th{font-size:13px}.schritt .tabelle input{width:44px;font-size:14px;padding:1px}.luecke{line-height:2.6}}
+/* Zeitplan, Arbeitsblatt, neue Bausteine */
+.material{display:flex;gap:20px;justify-content:space-between;align-items:center;background:#fff;border-radius:16px;padding:18px 22px;margin-bottom:18px;border-left:10px solid var(--fach)}.material p{margin:0 0 10px}.material figure{margin:0;text-align:center;font-size:14px;flex:none}.material figure img{display:block;margin:0 auto 4px}
+.laden{display:inline-block;background:var(--fach);color:#fff;font-weight:700;text-decoration:none;border-radius:10px;padding:12px 18px}.laden:hover{text-decoration:underline}
+.art{flex-wrap:wrap}.art i{font-style:normal;font-size:15px;background:#e9edf0;color:var(--ink);border-radius:99px;padding:3px 12px}.art i.ab{background:#ffe14d}
+.zusatz{margin:30px 0 14px}.stopp{background:#ffe98a;border-radius:10px;padding:10px 14px;margin:14px 0 0!important}
+.kontrolle{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end;margin:6px 0 10px}.kontrolle label b{display:block;margin-bottom:6px}.kontrolle input{width:150px;min-height:46px;padding:8px 12px;border:2px solid #6b767b;border-radius:10px;font:500 17px Poppins,sans-serif}.kontrolle button{min-height:46px;padding:8px 18px;border:0;border-radius:10px;background:var(--fach);color:#fff;font:700 17px Poppins,sans-serif;cursor:pointer}
+.loesung{background:#eef6e9;border-radius:10px;padding:12px 16px;margin-top:10px}.loesung ul,.loesung ol{margin:0;padding-left:20px}
+.memo{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-bottom:12px}.memo button{min-height:62px;padding:8px 10px;border:3px solid transparent;border-radius:12px;font:700 16px Poppins,sans-serif;color:var(--ink);cursor:pointer}.memo .a{background:#bfe4f8}.memo .b{background:#ffe98a}.memo [aria-pressed=true]{border-color:#111}.memo button:disabled{opacity:.28}
+.check{list-style:none;margin:0;padding:0}.check label{display:flex;gap:12px;align-items:flex-start;padding:8px 0}.check input{width:24px;height:24px;flex:none;accent-color:var(--fach)}
+.uhren{display:flex;flex-wrap:wrap;gap:26px;align-items:center;margin-bottom:14px}.uhren svg{width:210px}.digital{background:#2b3340;color:#c9f0a8;font:700 clamp(48px,12vw,72px)/1 "DejaVu Mono",monospace;padding:22px 24px;border-radius:14px}
+.welle{width:100%;background:#fff;border:2px solid #9aa7b0;border-radius:8px}.regler{display:flex;flex-wrap:wrap;gap:10px 30px;margin:12px 0}.regler label{flex:1 1 220px;font-weight:500}.wz .regler input{width:100%;max-width:none;min-height:30px;padding:0;border:0;accent-color:var(--fach)}
+.wz .morse{width:100%;max-width:340px;min-height:110px;border:0;border-radius:18px;background:#7a4a28;color:#fff;font:700 24px Poppins,sans-serif;cursor:pointer;touch-action:none;user-select:none;-webkit-user-select:none}.wz .morse.an{background:#ffd21f;color:#111}
+.werk{display:flex;gap:8px;margin-bottom:12px}.werk b{display:grid;place-items:center;width:clamp(40px,13vw,62px);height:clamp(54px,17vw,80px);background:#2b3340;color:#fff;border-radius:10px;font:700 clamp(26px,8vw,42px)/1 "DejaVu Mono",monospace}.werk .neu{background:#ffd21f;color:#111}
+.balken{height:18px;background:#e2e7ea;border-radius:99px;overflow:hidden;margin:14px 0;max-width:520px}.balken i{display:block;height:100%}
+.schritt .ende{margin:14px 0 0}
+@media(max-width:560px){.material{flex-wrap:wrap}.memo{grid-template-columns:1fr 1fr}}
+@media print{.material{display:none}}

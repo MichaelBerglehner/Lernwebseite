@@ -16,6 +16,8 @@ Kostenlose Lernwebseite für Mathematik und Informatik an der Realschule in Baye
 | `lernen.css` und `lernen.js` | Aussehen und Funktionen, die beide Fachseiten gemeinsam nutzen |
 | `impressum.html` | Impressum |
 | `datenschutz.html` | Datenschutzerklärung |
+| `arbeitsblaetter/` | Die Arbeitsblätter als PDF und die QR-Codes dazu. Eigenes Blatt: PDF mit demselben Namen hier hochladen, dann bleiben Link und QR-Code gleich. |
+| `werkstatt/` | Programme, mit denen Claude Bilder, Stunden und Arbeitsblätter erzeugt. Für die Webseite selbst nicht nötig. |
 | `stunde.js` | Baut die Unterrichtsstunden in Informatik aus Schritten: Lesetext, Lückentext, Zuordnung, Tabelle, Freitext, Fehlersuche. Oben in der Datei stehen alle Arten. |
 | `werkzeuge.js` | Die Werkzeuge zum Ausprobieren: Morse-Übersetzer, Lampen, Umrechnungs-Training, Pixelbild. |
 | `bilder/informatik/` | Bilder der Kacheln in Informatik. Welches Modul in welcher Klasse steht, legst du unten in `informatik-inhalte.js` bei `KLASSEN` fest. |
