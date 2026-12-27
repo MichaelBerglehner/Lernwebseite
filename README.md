@@ -15,7 +15,7 @@ Kostenlose Lernwebseite für Mathematik und Informatik an der Realschule in Baye
 | `informatik-inhalte.js` | Texte, Aufgaben und Video-Links für Informatik, gleicher Aufbau wie bei Mathematik |
 | `lernen.css` und `lernen.js` | Aussehen und Funktionen, die beide Fachseiten gemeinsam nutzen |
 | `spiele.html`, `spiele.js` und `spiele.css` | Lernspiele: Übersicht, Rahmen und Aussehen |
-| `spiele/` | Jedes Spiel hat eine eigene Datei, zum Beispiel `training.js` für das 10-Minuten-Training. In `aufgaben.js` stehen alle Zufallsaufgaben und ganz unten, welche Aufgaben in welcher Klasse vorkommen. |
+| `spiele/` | Jedes Spiel hat eine eigene Datei: `training.js` (10-Minuten-Training), `duell.js` (Kopfrechen-Duell), `nuss.js` (Zahlenstrahl), `winkel.js` (Winkel schätzen), `sterne.js` (Geraden und Parabeln), `rover.js` (Programmieren), `binaer.js` (Binärzahlen), `tippen.js` (Zehnfingersystem). In `aufgaben.js` stehen alle Zufallsaufgaben für das Training und ganz unten, welche in welcher Klasse vorkommen. |
 | `pruefungen.html` und `pruefungen.js` | Abschlussprüfungen: Auswahl, Termin mit Countdown, Ablauf und Links zu den echten Prüfungen |
 | `pruefung-inhalte.js` | Texte, Termine und Links der Abschlussprüfungen. Hier trägst du jedes Jahr den neuen Termin und die neue Prüfung ein. |
 | `antworten.js` | Prüft Antworten in den Spielen und beim Prüfungstraining: Zahlen, Brüche, Terme und Funktionsgleichungen, auch wenn sie anders geschrieben sind |
@@ -89,6 +89,8 @@ Probeprüfung ändern: `uebung/probepruefung.zip` herunterladen und entpacken. I
 Neuer Prüfungstermin: In `pruefung-inhalte.js` bei `termine` das Datum ergänzen, zum Beispiel `"2028-06-26"`. Angezeigt wird immer der nächste Termin, der Countdown rechnet sich selbst aus. Neue Prüfungen des ISB kommen bei `mathePruefungen` mit der Jahreszahl dazu.
 
 Aufgabe im 10-Minuten-Training ändern: In `spiele/aufgaben.js` steht jede Aufgabe in einer Zeile, zum Beispiel `rabatt` für „Rabatt und Aufschlag“. `z(2,9)` ist eine Zufallszahl von 2 bis 9. Bei `f` steht die Frage, bei `a` die Lösung, bei `h` der Tipp und bei `l` der Lösungsweg.
+
+Aufträge im Mars-Rover ändern: Oben in `spiele/rover.js` steht jede Karte als kleines Textbild, `#` ist ein Fels, `*` ein Kristall, `>` der Rover. Übungen im Tipptrainer stehen oben in `spiele/tippen.js`. Ein Spiel ausblenden: in `spiele.html` die Zeile mit seinem Namen löschen.
 
 Eigenes Bild in die Bildersammlung aufnehmen: Datei in `bilder/web/` hochladen und ganz unten in `webvorlagen.js` bei `WEBSAMMLUNG` eine Zeile mit Name und Dateiname ergänzen.
 
