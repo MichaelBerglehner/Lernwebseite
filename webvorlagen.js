@@ -530,7 +530,7 @@ a {
   color: skyblue;
 }
 `;
-V.css0=agSeiten("");V.css1={...agSeiten(STIL),"style.css":CSS1.replace("\na {\n  color: skyblue;\n}\n","")};V.css1["style.css"]=CSS1;
+V.css0=agSeiten("");V.css1={...agSeiten(STIL),"style.css":CSS1.replace("\na {\n  color: skyblue;\n}\n","")};V.css1["style.css"]="/* Farben der Weltraum-AG */\n"+CSS1;
 V.klassen0={...agSeiten(STIL),"style.css":CSS1};
 const CSS2=CSS1+`
 .termin {
