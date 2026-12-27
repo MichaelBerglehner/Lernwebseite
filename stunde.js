@@ -1,15 +1,15 @@
 /* Baut aus den Schritten einer Unterrichtsstunde die einzelnen Seiten für folien.js. Jeder Schritt in informatik-inhalte.js hat eine art:
    lies (Text), luecke (Lückentext mit [[Lösung]], mit code: true als Programmcode), paare ([[links, rechts], ...]), ordnen (gruppen + dinge [[Name, Gruppe], ...]),
    tabelle (kopf + zeilen, Lücken als [[Lösung]]), frei (Felder [[Frage, Beispiel-Lösung], ...]), finde (teile [[Text, Grund oder ""], ...]),
-   aufgaben (wie bei den Themen), werkzeug (name, daten), auftrag (Liste), blatt (Aufgabe auf dem Arbeitsblatt, mit loesung oder kontrolle),
+   aufgaben (wie bei den Themen), werkzeug (name, daten), auftrag (Liste, dazu text und dateien [[Name, Adresse], ...] zum Herunterladen), blatt (Aufgabe auf dem Arbeitsblatt, mit loesung oder kontrolle),
    excel (wie blatt, dazu datei: Excel-Datei im Ordner excel),
-   video (url, text, fragen, quelle: öffnet das Video auf YouTube), bei finde: chat: true zeigt die Stellen als Chat-Nachrichten, bild zeigt ein Bild dazu,
+   video (url, text, fragen, quelle: öffnet das Video auf YouTube), bei finde: chat: true zeigt die Stellen als Chat-Nachrichten, brief: true als Brief, bild zeigt ein Bild dazu,
    vektor und pixel (Aufträge in der Vektorwerkstatt oder Pixelwerkstatt, siehe werkstatt.js: text, bild, start, ziel, datei, auftraege; k ist die Kurzform für die Liste),
    web (Aufträge in der Webwerkstatt, Angaben wie bei vektor und pixel, siehe web.js und webvorlagen.js),
    memo (Kartenpaare [[blau, gelb], ...]), schloesser (Aufgaben nacheinander, ende), check (Liste zum Abhaken).
    Bei lies steht das Bild mit neben: true links neben dem Text.
    Dazu bei jedem Schritt möglich: hilfe (Liste mit Tipps, die nacheinander erscheinen), min (Minuten), blatt (Nummer der Aufgabe auf dem Arbeitsblatt), stopp (Hinweis zum Besprechen),
-   zusatz ("Für Schnelle" oder "Hausaufgabe", zählt nicht zur Zeit). Beim Kapitel: arbeitsblatt (PDF) und material (was man braucht), blattname und blatttext (wenn das PDF kein Arbeitsblatt ist), ohne: true (Kachel ohne Nummer). */
+   zusatz ("Für Schnelle" oder "Hausaufgabe", zählt nicht zur Zeit), name (Text neben dem Zeichen, zum Beispiel "Arbeite in Word", ein Auftrag bekommt dann einen Bildschirm als Zeichen). Beim Kapitel: arbeitsblatt (PDF) und material (was man braucht), blattname und blatttext (wenn das PDF kein Arbeitsblatt ist), ohne: true (Kachel ohne Nummer). */
 const STUNDE = (() => {
 const misch=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 const wahl=(liste,name)=>`<select aria-label="${name}"><option value="">…</option>${misch([...new Set(liste)]).map(w=>`<option>${w}</option>`).join("")}</select>`;
@@ -30,16 +30,16 @@ const html={
 lies:s=>s.bild&&s.neben?`<div class="mit-bild"><img class="gross-bild" src="${s.bild}" alt="${s.alt||""}"><div>${absatz(s.text)}</div></div>`:`${s.bild?`<img class="gross-bild" src="${s.bild}" alt="${s.alt||""}">`:""}${absatz(s.text)}`,
 luecke:s=>{const w=[...s.text.matchAll(L)].map(m=>m[1]);let i=0;const t=s.text.replace(L,()=>wahl(w,"Lücke "+ ++i));return (s.code?`<pre class="code luecke">${t}</pre>`:`<p class="luecke">${t}</p>`)+pruefen},
 paare:s=>`${s.bild?`<div class="mit-bild${s.paare.length>6?" hoch":""}"><img class="gross-bild" src="${s.bild}" alt="${s.alt||""}">`:""}<ul class="paare${s.gross?" kacheln":s.bilder?" bilder":""}">${s.paare.map(([a])=>`<li><b${s.gross?' class="riesig"':''}>${a}</b>${wahl(s.paare.map(p=>p[1]),"Passt zu "+ohne(a))}</li>`).join("")}</ul>${s.bild?"</div>":""}`+pruefen,
-ordnen:s=>`<ul class="ordnen${s.dinge.length>5?" viele":""}">${s.dinge.map(([a],i)=>`<li><b>${a}</b><span role="group" aria-label="${ohne(a)}">${s.gruppen.map((g,j)=>`<button type="button" data-g="${j}" aria-pressed="false">${g}</button>`).join("")}</span></li>`).join("")}</ul>`+pruefen,
+ordnen:s=>`<ul class="ordnen${s.gruppen.length>3&&s.gruppen.join("").length<37?" vier":s.dinge.length>5?" viele":""}">${s.dinge.map(([a],i)=>`<li><b>${a}</b><span role="group" aria-label="${ohne(a)}">${s.gruppen.map((g,j)=>`<button type="button" data-g="${j}" aria-pressed="false">${g}</button>`).join("")}</span></li>`).join("")}</ul>`+pruefen,
 tabelle:s=>{let i=0;const feld=c=>String(c).replace(L,()=>`<input type="text" autocomplete="off" autocapitalize="off" aria-label="Feld ${++i}">`);return `<div class="tabelle${s.breit?" breit":""}"><table>${s.kopf?`<thead><tr>${s.kopf.map(k=>`<th scope="col">${feld(k)}</th>`).join("")}</tr></thead>`:""}<tbody>${s.zeilen.map(z=>`<tr>${z.map((c,j)=>`<${j?"td":'th scope="row"'}>${feld(c)}</${j?"td":"th"}>`).join("")}</tr>`).join("")}</tbody></table></div>`+pruefen},
 frei:s=>`${s.felder.map(([f,m],i)=>`<label class="frei"><b>${f}</b><textarea rows="${s.zeilen||2}"></textarea></label>`).join("")}${s.felder.some(f=>f[1])?`<details><summary>Beispiel-Lösung zeigen</summary><ul>${s.felder.filter(f=>f[1]).map(([f,m])=>`<li>${m}</li>`).join("")}</ul></details>`:""}<p class="quelle">Deine Texte werden nicht gespeichert. Schreib sie ab oder drucke diese Seite.</p><div class="knoepfe"><button type="button" class="hell druck">Seite drucken</button></div>`,
-finde:s=>`<div class="suche${s.bild?" mitbild":""}"><div class="profil${s.chat?" chatform":""}">${s.teile.map(([t],i)=>`<button type="button" aria-pressed="false">${t}</button>`).join("")}</div><div>${s.bild?`<img src="${s.bild}" alt="${s.alt||""}">`:""}<p class="stand" role="status"></p><ul class="gruende"></ul></div></div>`,
+finde:s=>`<div class="suche${s.bild?" mitbild":""}"><div class="profil${s.chat?" chatform":s.brief?" briefform":s.teile.every(t=>/^\d$/.test(t[0]))?" nummern":""}">${s.teile.map(([t],i)=>`<button type="button" aria-pressed="false">${t}</button>`).join("")}</div><div>${s.bild?`<img src="${s.bild}" alt="${s.alt||""}">`:""}<p class="stand" role="status"></p><ul class="gruende"></ul></div></div>`,
 werkzeug:()=>'<div class="wz"></div>',
 blatt:s=>`${absatz(s.text)}${s.datei?`<p><a class="laden${s.noch?" hell":""}" href="excel/${s.datei}.xlsx" download>${s.noch?"Datei noch einmal laden":"Excel-Datei herunterladen"}</a></p>`:""}${s.kontrolle?`<form class="kontrolle"><label><b>${s.kontrolle.frage}</b><input type="text" inputmode="numeric" autocomplete="off"></label><button>Lösung öffnen</button></form><div class="antwort" role="status"></div><div class="loesung" hidden>${s.loesung}</div>`:s.loesung?`<details><summary>Lösung vergleichen</summary><div class="loesung">${s.loesung}</div></details>`:""}`,
 memo:s=>`<div class="memo">${misch(s.paare.flatMap(([a,b],i)=>[[a,i,"a"],[b,i,"b"]])).map(([t,i,k])=>`<button type="button" class="${k}" data-i="${i}" aria-pressed="false">${t}</button>`).join("")}</div><p class="stand" role="status"></p>`,
 check:s=>`<ul class="check">${s.liste.map(m=>`<li><label><input type="checkbox"><span>${m}</span></label></li>`).join("")}</ul>`,
 video:s=>`${absatz(s.text)}<p><a class="laden" href="${s.url}" target="_blank" rel="noopener">Video auf YouTube ansehen</a></p><p class="quelle">${s.quelle} Der Link öffnet YouTube in einem neuen Fenster.</p><p><b>${s.zusatz?"Achte":"Achtet"} beim Ansehen auf diese Fragen:</b></p><ul>${s.fragen.map(f=>`<li>${f}</li>`).join("")}</ul>`,
-auftrag:s=>`<ol>${s.liste.map(m=>`<li>${m}</li>`).join("")}</ol>`,
+auftrag:s=>`${absatz(s.text||[])}${s.dateien?`<p class="ziele">${s.dateien.map(([n,u])=>`<a class="laden" href="${u}"${/\.pdf$/.test(u)?' target="_blank" rel="noopener"':" download"}>${n}</a>`).join("")}</p>`:""}<ol>${s.liste.map(m=>`<li>${m}</li>`).join("")}</ol>`,
 };
 html.excel=html.blatt;
 html.vektor=html.pixel=html.web=s=>`<div class="ws-start">${s.bild?`<img src="${s.bild}" alt="${s.alt||""}">`:""}<div>${absatz(s.text||[])}<ol class="auftraege">${s.auftraege.map(a=>`<li>${a.k||a.t}</li>`).join("")}</ol><p><button type="button" class="laden auf">${PROGRAMM[s.art]} öffnen</button></p><p class="quelle" role="status"></p></div></div>`;
@@ -64,7 +64,11 @@ function felder(el,F,soll,gleich,gut){
     if(ok==F.length){out.className="antwort gut";out.textContent="Alles richtig!";gut()}else{out.className="antwort falsch";out.textContent=`${ok} von ${F.length} richtig.`+(leer?" Fülle auch die leeren Felder aus.":" Verbessere die rot markierten Felder.")}};
   el.querySelector(".lo").onclick=()=>{F.forEach((f,i)=>{f.value=soll[i].split("~")[0];f.classList.remove("nein");f.classList.add("ja")});out.className="antwort";out.textContent="So lautet die Lösung."};
 }
+// Weitere Arten von Schritten, zum Beispiel aus pruef-schritte.js: STUNDE.neu("python", {name, pruefbar, html(s), aktiv(el, s, h, gut)})
+const MEHR={};
+function neu(art,o){MEHR[art]=o;html[art]=o.html;NAME[art]=o.name;if(o.pruefbar)PRUEFBAR.push(art)}
 function aktiv(el,s,h,gut,ort){
+  if(MEHR[s.art])return MEHR[s.art].aktiv?.(el,s,h,gut,ort);
   if(PROGRAMM[s.art]){const k=el.querySelector(".auf"),m=el.querySelector(".quelle"),li=[...el.querySelectorAll(".auftraege li")],name=k.textContent;
     k.onclick=async()=>{k.textContent="Wird geladen …";k.disabled=true;try{await werkstatt(s.art);await WERKSTATT.oeffne({schluessel:s.datei?s.art+"-"+s.datei:ort,...s,id:ort,standNeu:x=>li.forEach((l,i)=>l.classList.toggle("ok",!!x.ok[i])),gut,zu:()=>{m.textContent=`Deine ${s.art=="web"?"Webseite":"Zeichnung"} bleibt erhalten, bis du diese Seite schließt. Zum Aufheben: im Programm bei „Datei“ speichern.`}})}catch(e){m.textContent="Das Programm konnte nicht geladen werden. Prüfe die Internetverbindung und versuche es noch einmal."}k.textContent=name;k.disabled=false}}
   if(s.art=="luecke")felder(el,[...el.querySelectorAll("select")],[...s.text.matchAll(L)].map(m=>klar(m[1])),(a,b)=>a==b,gut);
@@ -90,10 +94,10 @@ function aktiv(el,s,h,gut,ort){
 const zeit=k=>k.schritte.reduce((n,s)=>n+(s.zusatz?0:s.min||0),0);
 const start=k=>`<p class="gross-text">${k.start}</p><div class="material"><div><p><b>Zeit:</b> etwa ${zeit(k)} Minuten</p>${k.material?`<p><b>Du brauchst:</b> ${k.material}</p>`:""}${k.arbeitsblatt?`<p><a class="laden" href="arbeitsblaetter/${k.arbeitsblatt}.pdf" target="_blank" rel="noopener">${k.blattname||"Arbeitsblatt"} öffnen (PDF)</a></p><p class="quelle">${k.blatttext||"Fülle es mit dem Stift auf dem Tablet aus oder drucke es. Speichere es am Ende in deinen Dateien."}</p>`:""}</div>${k.arbeitsblatt?`<figure><img src="arbeitsblaetter/${k.arbeitsblatt}.svg" alt="QR-Code: ${k.blattname||"Arbeitsblatt"}" width="150" height="150"><figcaption>Mit dem Tablet scannen</figcaption></figure>`:""}</div>`;
 // h enthält frage und aktiv (einzelne Aufgabe) und stimmt (Antwort vergleichen) aus lernen.js
-return {anzahl,start,folien(k,h){
+return {neu,misch,anzahl,start,folien(k,h){
   const pflicht=k.schritte.filter(s=>!s.zusatz).length;
   return k.schritte.flatMap((s,i)=>{
-    const f={art:s.art,name:s.art=="video"&&s.zusatz?"Schau dir an":NAME[s.art],titel:s.titel,info:s.info,stopp:s.stopp,min:s.min,zusatz:s.zusatz,g:"s"+i,anker:String(i+1),pdf:s.blatt&&k.arbeitsblatt,zaehl:s.zusatz?"":`Schritt ${i+1} von ${pflicht}`,kurz:"Schritt "+(i+1)};
+    const f={art:s.art=="auftrag"&&s.name?"programm":s.art,name:s.name||(s.art=="video"&&s.zusatz?"Schau dir an":NAME[s.art]),titel:s.titel,info:s.info,stopp:s.stopp,min:s.min,zusatz:s.zusatz,g:"s"+i,anker:String(i+1),pdf:s.blatt&&k.arbeitsblatt,zaehl:s.zusatz?"":`Schritt ${i+1} von ${pflicht}`,kurz:"Schritt "+(i+1)};
     if(s.blatt)f.name=s.art=="blatt"?"Arbeitsblatt, Aufgabe "+s.blatt:NAME[s.art]+" und Arbeitsblatt, Aufgabe "+s.blatt;
     if(!s.aufgaben)return {...f,key:i,pruefbar:PRUEFBAR.includes(s.art),html:html[s.art](s),tipps:tipps(s,h),aktiv:(el,gut)=>aktiv(el,s,h,gut,k.titel+i)};
     // Mehrere Aufgaben in einem Schritt: jede bekommt eine eigene Seite

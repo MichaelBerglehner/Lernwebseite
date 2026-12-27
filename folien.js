@@ -27,6 +27,11 @@ auftrag:'<path d="M5 6h26v18H17l-7 7v-7H5z"/><path class="v" d="M20 29h23V15h-6"
 frei:'<rect x="6" y="5" width="30" height="38" rx="3"/><path d="M12 14h18M12 22h18M12 30h9"/><path class="v" d="M25 38l1-6 12-12 5 5-12 12z"/>',
 check:'<rect x="5" y="5" width="38" height="38" rx="5"/><path d="M12 16l3 3 5-6M26 16h10M12 32l3 3 5-6M26 32h10" fill="none"/>',
 heft:'<rect x="9" y="4" width="33" height="40" rx="3"/><path class="v" d="M9 7q0-3 3-3h6v40h-6q-3 0-3-3z"/><path d="M4 13h9M4 24h9M4 35h9M24 15h12M24 23h12"/>',
+python:'<rect x="4" y="6" width="40" height="36" rx="4"/><path class="v" d="M4 10q0-4 4-4h32q4 0 4 4v5H4z"/><path d="M11 23l6 5-6 5M22 34h12" fill="none"/>',
+netz:'<path d="M24 14v10M12 34v-8h24v8"/><rect class="v" x="15" y="4" width="18" height="12" rx="3"/><rect class="v" x="3" y="32" width="18" height="12" rx="3"/><rect class="v" x="27" y="32" width="18" height="12" rx="3"/>',
+programm:'<rect x="4" y="5" width="40" height="29" rx="4"/><path d="M16 43h16M24 34v9"/><path class="v" d="M20 12l13 7-6 1.6 3.6 6-3 1.8-3.6-6-4 4.4z"/>',
+abfrage:'<path class="v" d="M5 6h38L29 23v18l-10-5V23z"/>',
+punkte:'<path d="M24 4l6 13 14 2-10 10 3 14-13-7-13 7 3-14L4 19l14-2z"/><path class="v" d="M24 14l3 7 7 1-5 5 1 7-6-4-6 4 1-7-5-5 7-1z"/>',
 links:'<rect x="5" y="11" width="32" height="32" rx="4"/><path class="v" d="M27 5h16v16l-6-6-13 13-4-4 13-13z"/>',
 };
 const PFEIL='<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 24h30M25 10l14 14-14 14"/></svg>',SCHLOSS='<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M15 22v-6a9 9 0 0 1 18 0v6M10 22h28v20H10z"/></svg>';

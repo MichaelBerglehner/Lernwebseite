@@ -12,7 +12,7 @@ function termin(P){
 }
 const TRAINING={m1:typeof PRUEFUNG_M1=="undefined"?[]:PRUEFUNG_M1,m2:typeof PRUEFUNG_M2=="undefined"?[]:PRUEFUNG_M2,it:typeof PRUEFUNG_IT=="undefined"?[]:PRUEFUNG_IT},geloest={}; // Fortschritt gilt nur, solange die Seite offen ist
 const {esc}=FRAGEN;
-const kacheln=(P,L)=>`<h2 class="zwischen">Üben</h2><p>${P.ueben}</p><ul class="themen">${L.map((t,i)=>{const n=geloest[P.id+"-"+(i+1)]?.size;return `<li><a href="#${P.id}-${i+1}"><img class="foto" src="${esc(t.bild)}" alt="" loading="lazy"><h3><span>${i+1}: ${t.titel}</span></h3>${n?`<small>${n} von ${STUNDE.anzahl(t)} gelöst</small>`:""}</a></li>`}).join("")}</ul>`;
+const kacheln=(P,L)=>`<h2 class="zwischen">Üben</h2><p>${P.ueben}</p><ul class="themen">${L.map((t,i)=>{const n=geloest[P.id+"-"+(i+1)]?.size;return `<li><a href="#${P.id}-${i+1}"><img class="foto" src="${esc(t.bild)}" alt="" loading="lazy"><h3><span>${i+1}: ${t.titel}</span></h3>${/^Modul/.test(t.info)?`<small class="modul">${t.info}</small>`:""}${n?`<small>${n} von ${STUNDE.anzahl(t)} gelöst</small>`:""}</a></li>`}).join("")}</ul>`;
 function thema(P,L,i,anker){
   const t=L[i],key=P.id+"-"+(i+1),F=[{art:"start",g:"start",anker:"start",titel:t.titel,bild:t.bild,html:STUNDE.start(t)},...STUNDE.folien(t,FRAGEN)],e={art:"ende",g:"ende",anker:"ende",titel:"Geschafft!"},z=F.findIndex(f=>f.zusatz);z<0?F.push(e):F.splice(z,0,e);
   FOLIEN.bau({basis:"#"+key,titel:`${i+1}: ${t.titel}`,zur:["#"+P.id,P.titel],folien:F,danach:L[i+1]&&[`#${P.id}-${i+2}`,L[i+1].titel,"Nächstes Thema"],fertig:geloest[key]=geloest[key]||new Set},anker);
