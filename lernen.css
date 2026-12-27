@@ -53,3 +53,17 @@ footer{background:#11181b;text-align:center;font-size:15px}footer a{color:#fff;d
 .quelle{font-size:15px;margin:12px 0 0}
 .zweig span{align-self:center;padding:0 4px 0 14px;font-weight:700}
 .leer{background:#fff;border-radius:14px;padding:20px;font-size:18px}
+/* Kapitel: Einstieg, Auftrag, Rätsel, Werkzeuge */
+[hidden]{display:none!important}
+.start{background:#ffe14d;border-radius:16px;padding:20px 24px;margin:6px 0 26px}.start h2{margin:0 0 8px}.start p{margin:0;font-size:19px;max-width:70ch}
+.auftrag{background:#fff;border-left:10px solid var(--fach);border-radius:6px 14px 14px 6px;padding:18px 22px;margin-top:16px}.auftrag h3{margin:0 0 8px}.auftrag ol{margin:0;padding-left:22px}.auftrag li{margin-bottom:8px}
+.ende{background:var(--ok);color:#fff;font-weight:700;font-size:20px;border-radius:16px;padding:20px}
+.werkzeug{grid-column:1/-1}.wz{background:#fff;border-radius:16px;padding:20px}.wz p{margin:0 0 12px}.wz label{display:block;font-weight:700;margin-bottom:8px}
+.wz input{width:100%;max-width:340px;min-height:46px;padding:8px 12px;border:2px solid #6b767b;border-radius:10px;background:#fff;font-size:18px}
+.wz form{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:12px}.wz form input{flex:1 1 150px}
+.wz form button,.knoepfe button{min-height:46px;padding:8px 18px;border:2px solid var(--fach);border-radius:10px;background:var(--fach);color:#fff;font:700 17px Poppins,sans-serif;cursor:pointer}.knoepfe{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:12px}.knoepfe .hell{background:#fff;color:var(--fach)}
+.wz .gross{font-size:clamp(22px,4vw,32px);font-weight:700;margin:14px 0;white-space:pre-wrap;overflow-wrap:anywhere}
+.tab{list-style:none;margin:12px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:6px}.tab b{display:inline-block;width:1.4em}
+.lampen{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:clamp(3px,1vw,12px);max-width:680px}.lampen button{border:0;background:none;padding:6px 0;font:700 clamp(14px,3vw,20px) Poppins,sans-serif;color:var(--ink);cursor:pointer}.lampen i{display:block;width:min(100%,56px);aspect-ratio:1;margin:0 auto 6px;border-radius:50%;border:3px solid #111;background:#5d6b75}.lampen b,.lampen span{display:block}.lampen b{font-size:1.4em}.lampen [aria-pressed=true] i{background:#ffd21f;box-shadow:0 0 0 5px #ffe98a}
+.pixel{margin-bottom:12px}.pixel div{display:flex;align-items:center}.pixel button{width:clamp(22px,7vw,34px);aspect-ratio:1;padding:0;border:1px solid #8a98a3;border-radius:0;background:#fff;cursor:pointer}.pixel [aria-pressed=true]{background:#11181b}.pixel code{margin-left:clamp(8px,2vw,20px);font-size:clamp(14px,4vw,20px)}
+.mo{font-family:"DejaVu Mono",ui-monospace,Consolas,monospace!important;font-size:1.35em!important;font-weight:700;letter-spacing:.06em}
