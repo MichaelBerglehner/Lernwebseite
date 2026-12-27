@@ -98,7 +98,7 @@ i16: {
   videos: [],
 },
 i17: {
-  titel: "Informationen finden und präsentieren", info: "Suchen, Quellen prüfen, Folien gestalten", zeichen: "www",
+  titel: "Informationsbeschaffung und -präsentation", info: "Suchen, Quellen prüfen, Folien gestalten", zeichen: "www",
   merke: [
     "Prüfe jede Quelle: Wer schreibt? Wann? Mit welcher Absicht?",
     "Gib Quellen immer an.",
@@ -113,7 +113,7 @@ i17: {
   videos: [],
 },
 i18: {
-  titel: "Grundlagen der Datenverarbeitung", info: "EVA-Prinzip, Binärsystem, Speicher", zeichen: "01101",
+  titel: "Grundlagen elektronischer Datenverarbeitung", info: "EVA-Prinzip, Binärsystem, Speicher", zeichen: "01101",
   merke: [
     "EVA: Eingabe, Verarbeitung, Ausgabe.",
     "Computer rechnen binär, also nur mit 0 und 1. Stellenwerte: 1, 2, 4, 8, 16 …",
@@ -386,8 +386,7 @@ i285: {
 
 /* KLASSEN: welche Themen in welcher Klasse stehen */
 const KLASSEN = {
-  "5": ["i11", "i15"],
-  "6": ["i12", "i13", "i14"],
+  "6": ["i11", "i12", "i13", "i14", "i15"],
   "7": ["i16", "i17", "i18"],
   "8": ["i19", "i21", "i22", "i24a"],
   "9": ["i23", "i24b", "i25", "i26a", "i27a", "i281", "i282", "i283"],

@@ -8,6 +8,8 @@ const mathe=document.body.classList.contains("mathe");
 const nummer=(p,i)=>i+(id(KLASSEN[p][0]).startsWith("gw")?0:1);
 // Kacheln ohne Nummer: Abschlussprüfungen (Kürzel beginnt mit "ap")
 const mitNr=x=>mathe&&!id(x).startsWith("ap");
+// Klassen, für die es Inhalte gibt (steht in KLASSEN)
+const STUFEN=[...new Set(Object.keys(KLASSEN).map(k=>parseInt(k)))].sort((a,b)=>a-b);
 const lang=z=>z.replace(/<[^>]*>|&\w+;/g,"-").length>11?" lang":"";
 const bild=(t,i)=>t.bild?`<img class="foto" src="${esc(t.bild)}" alt="" loading="lazy">`:`<span class="zeichen f${i%6}${lang(t.zeichen||"")}" aria-hidden="true">${t.zeichen||""}</span>`;
 const geloest={};let zweig='i';            // Fortschritt gilt nur, solange die Seite offen ist
@@ -41,9 +43,9 @@ function thema(p,i){
   });
 }
 function zeige(e){
-  const h=location.hash.slice(1).split('-');let k=+h.shift();if(!(k>=5&&k<=10))k=5;
+  const h=location.hash.slice(1).split('-');let k=+h.shift();if(!STUFEN.includes(k))k=STUFEN[0];
   if(h[0]=='i'||h[0]=='ii')zweig=h.shift();
-  $('#klassen').innerHTML=[5,6,7,8,9,10].map((n,i)=>`<a href="#${n}" style="height:${56+i*9}px" aria-label="Klasse ${n}"${n==k?' aria-current="page"':''}>${n}</a>`).join('');
+  $('#klassen').innerHTML=STUFEN.map((n,i)=>`<a href="#${n}" style="height:${56+i*9}px" aria-label="Klasse ${n}"${n==k?' aria-current="page"':''}>${n}</a>`).join('');
   const p=KLASSEN[k+"-i"]?k+'-'+zweig:String(k),i=KLASSEN[p].findIndex(x=>id(x)==h[0]);
   i>=0&&THEMEN[h[0]].merke?thema(p,i):liste(k);
   if(e){const y=haupt.getBoundingClientRect().top+scrollY;i>=0?scrollTo(0,y):scrollTo(0,0)}
