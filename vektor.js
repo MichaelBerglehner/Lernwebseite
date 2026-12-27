@@ -321,8 +321,8 @@ function verteile(i){const L=brauch(3);if(!L)return;const Q=L.map(o=>({o,k:kaste
 function setzeStil(s,fertig=true){Object.assign(stil,s);const L=G().flatMap(blaetter).filter(o=>o.art!="bild"||"deck" in s);for(const o of L){if(o.art=="bild")o.deck=s.deck;else Object.assign(o,s)}male();zeigFarbe();if(fertig&&L.length)tat("farbe:"+Object.keys(s)[0])}
 
 /* ---------- Verlauf (Rückgängig), Auswahl, Anzeigen auffrischen ---------- */
-function tat(name){const s=JSON.stringify(D);if(s!=F.v[F.n]){F.v.length=F.n+1;F.v.push(s);if(F.v.length>100)F.v.shift();F.n=F.v.length-1}male();zeig();WERKSTATT.tat(name)}
-function zurueck(n){if(!F.v[F.n+n])return;F.n+=n;D=F.D=JSON.parse(F.v[F.n]);A=A.filter(id=>finde(id));KN.clear();dreh=null;hilfen=[];sicht();male();zeig();WERKSTATT.tat(n<0?"rueckgaengig":"wiederholen")}
+function tat(name){const s=JSON.stringify(D),neu=s!=F.v[F.n];if(neu){F.v.length=F.n+1;F.v.push(s);if(F.v.length>100)F.v.shift();F.n=F.v.length-1}male();zeig();WERKSTATT.tat(name,neu)}
+function zurueck(n){if(!F.v[F.n+n])return;F.n+=n;D=F.D=JSON.parse(F.v[F.n]);A=A.filter(id=>finde(id));KN.clear();dreh=null;hilfen=[];sicht();male();zeig();WERKSTATT.tat(n<0?"rueckgaengig":"wiederholen",true)}
 function waehle(L,ruhig){A=L.filter(id=>finde(id));KN.clear();dreh=null;kreuzAn=false;const o=G()[0];if(o&&!o.o&&o.art!="bild"&&A.length==1){for(const k of ["fuell","rand","dicke","strich","rund","deck"])stil[k]=o[k]}else if(A.length!=1)stil.deck=1;griffe();zeig();if(!ruhig)WERKSTATT.tat("auswahl")}
 function werkzeug(w){if(linie&&w!="kurve")kurveFertig(false,true);const alt=werk;werk=w;if(w=="knoten"){const o=pfadObj();if(o)KN.clear()}hilfen=[];W.werkzeuge.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.k==w));W.tastenText(WERK[w].strg,WERK[w].shift);zeiger();griffe();zeigOptionen();if(alt!=w)WERKSTATT.tat("werkzeug:"+w)}
 function zeig(){zeigOptionen();zeigFarbe();if(W.offenerReiter=="ebenen")zeigEbenen();if(W.offenerReiter=="code")zeigCode();W.kn.rueck.disabled=!F.n&&!linie;W.kn.vor.disabled=F.n>=F.v.length-1}

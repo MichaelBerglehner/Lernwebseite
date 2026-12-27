@@ -41,8 +41,8 @@ const strg=e=>W.strg||e.ctrlKey||e.metaKey,shift=e=>W.shift||e.shiftKey;
 
 /* ---------- Verlauf ---------- */
 const bild=()=>({b:P.b,h:P.h,akt:P.akt,aus:AUS,ebenen:P.ebenen.map(l=>({...l}))});
-function tat(name){F.v.length=F.n+1;F.v.push(bild());const platz=v=>{const s=new Set;v.forEach(b=>b.ebenen.forEach(l=>{s.add(l.c);if(l.maske)s.add(l.maske);if(l.orig)s.add(l.orig.c)}));let n=0;s.forEach(c=>n+=c.width*c.height*4);return n};while(F.v.length>2&&(F.v.length>40||platz(F.v)>3e8))F.v.shift();F.n=F.v.length-1;zeige(true);zeig();WERKSTATT.tat(name)}
-function zurueck(n){const b=F.v[F.n+n];if(!b)return;F.n+=n;P=F.P={b:b.b,h:b.h,akt:b.akt,ebenen:b.ebenen.map(l=>({...l}))};auswahlSetzen(b.aus);schnitt=null;zeige(true);zeig();zeigOptionen();WERKSTATT.tat(n<0?"rueckgaengig":"wiederholen")}
+function tat(name){F.v.length=F.n+1;F.v.push(bild());const platz=v=>{const s=new Set;v.forEach(b=>b.ebenen.forEach(l=>{s.add(l.c);if(l.maske)s.add(l.maske);if(l.orig)s.add(l.orig.c)}));let n=0;s.forEach(c=>n+=c.width*c.height*4);return n};while(F.v.length>2&&(F.v.length>40||platz(F.v)>3e8))F.v.shift();F.n=F.v.length-1;zeige(true);zeig();WERKSTATT.tat(name,!/^auswahl/.test(name))}
+function zurueck(n){const b=F.v[F.n+n];if(!b)return;F.n+=n;P=F.P={b:b.b,h:b.h,akt:b.akt,ebenen:b.ebenen.map(l=>({...l}))};auswahlSetzen(b.aus);schnitt=null;zeige(true);zeig();zeigOptionen();WERKSTATT.tat(n<0?"rueckgaengig":"wiederholen",true)}
 // Vor dem Verändern: Ebene auf die ganze Bildfläche erweitern und die Leinwand kopieren
 function schreibe(l,ganz=true){
   l.orig=null;l.text=null;const x0=ganz?Math.min(l.x,0):l.x,y0=ganz?Math.min(l.y,0):l.y,x1=ganz?Math.max(l.x+l.c.width,P.b):l.x+l.c.width,y1=ganz?Math.max(l.y+l.c.height,P.h):l.y+l.c.height,gr=x0!=l.x||y0!=l.y||x1!=l.x+l.c.width||y1!=l.y+l.c.height;

@@ -5121,7 +5121,7 @@ i281: {
       },
       { art: "lies", titel: "Farbtiefe und Dateigröße", min: 3,
         text: [
-          "Die <b>Farbtiefe</b> sagt, wie viele Bit für die Farbe eines Pixels gespeichert werden. Üblich sind <b>24 Bit</b>: 8 Bit für Rot, 8 für Grün, 8 für Blau. Damit gibt es rund 16,7 Millionen Farben.",
+          "Die <b>Farbtiefe</b> sagt, wie viele Bit für die Farbe eines Pixels gespeichert werden. Üblich sind <b>24 Bit</b>: 8 Bit für Rot, 8 für Grün, 8 für Blau. Damit gibt es rund 16,8 Millionen Farben.",
           "<b>So rechnest du die Größe ohne Kompression aus:</b> Breite mal Höhe mal Farbtiefe, dann durch 8. Das Ergebnis sind Byte.",
           "Beispiel: 100 × 100 Pixel mit 24 Bit sind 100 · 100 · 24 : 8 = 30 000 Byte, also 30 kB.",
         ],
@@ -5235,7 +5235,7 @@ i281: {
       },
       { art: "lies", titel: "Warum der Druck anders aussieht", min: 2,
         text: [
-          "Ein leuchtendes Neongrün vom Bildschirm kann kein Drucker treffen, denn Druckfarbe leuchtet nicht. <b>Farbmanagement</b> sorgt dafür, dass Farben auf jedem Gerät möglichst ähnlich aussehen. Dazu gehört zu jedem Bild ein <b>Farbprofil</b>. Für das Internet nimmt man meistens „sRGB“.",
+          "Ein leuchtendes Neongrün vom Bildschirm kann ein normaler Drucker nicht treffen, denn seine Farben leuchten nicht. <b>Farbmanagement</b> sorgt dafür, dass Farben auf jedem Gerät möglichst ähnlich aussehen. Dazu gehört zu jedem Bild ein <b>Farbprofil</b>. Für das Internet nimmt man meistens „sRGB“.",
           "Wer etwas drucken lässt, macht deshalb vorher einen Probedruck.",
         ],
         hilfe: [
@@ -5294,7 +5294,7 @@ i281: {
       },
       { art: "pixel", titel: "Rette das Foto", min: 10, bild: "bilder/werkstatt/katze-misslungen.jpg", alt: "Das misslungene Foto", start: "bilder/werkstatt/katze-misslungen.jpg", ziel: "katzeFertig", dateiname: "katze", werkzeug: "zuschneiden",
         text: [
-          "Vier Schritte, die bei fast jedem Foto helfen.",
+          "Diese Schritte helfen bei fast jedem Foto.",
         ],
         auftraege: [
           {"k": "Zuschneiden", "t": "Nimm <b>Zuschneiden</b> und ziehe einen Rahmen, in dem der Finger nicht mehr vorkommt. Drücke dann <b>Enter</b>.", "p": [{"tat": "zuschneiden"}], "tipp": ["Du kannst den Rahmen an den Quadraten noch verändern.", "Lass die Augen nicht genau in der Mitte, sondern auf einer der dünnen Linien liegen. Das wirkt spannender."], "zeig": ["zuschneiden"]},
@@ -5391,7 +5391,7 @@ i281: {
           "Bei der <b>Montage</b> setzt man Teile aus mehreren Bildern zusammen. Glaubwürdig wird sie, wenn Licht, Schatten, Schärfe und Größe zusammenpassen.",
         ],
         hilfe: [
-          "Retusche: Du reparierst eine kleine Stelle, wie Schminke auf einem Pickel. Montage: Du klebst Teile aus verschiedenen Bildern zusammen, wie bei einer Collage.",
+          "Retusche: Du besserst eine kleine Stelle aus, so wie man ein Loch in der Wand zuspachtelt. Montage: Du klebst Teile aus verschiedenen Bildern zusammen, wie bei einer Collage.",
         ],
       },
       { art: "pixel", titel: "Der Aufkleber muss weg", min: 9, bild: "bilder/werkstatt/kaffee-aufkleber.jpg", alt: "Kaffeetasse, rechts unten klebt ein Aufkleber auf dem Holz", start: "bilder/werkstatt/kaffee-aufkleber.jpg", dateiname: "retusche", werkzeug: "klonen", mal: {"gr": 34, "haerte": 60, "deck": 100},
@@ -5414,7 +5414,7 @@ i281: {
       },
       { art: "lies", titel: "Was darfst du veröffentlichen?", min: 3,
         text: [
-          "<b>Recht am eigenen Bild:</b> Fotos von Menschen darfst du nur mit ihrer Einwilligung verbreiten. Bei Kindern entscheiden die Eltern mit. Das gilt auch für bearbeitete Bilder.",
+          "<b>Recht am eigenen Bild:</b> Fotos von Menschen darfst du in der Regel nur mit ihrer Einwilligung verbreiten. Bei Kindern entscheiden die Eltern mit. Das gilt auch für bearbeitete Bilder.",
           "<b>Urheberrecht:</b> Fremde Bilder gehören dem, der sie gemacht hat. Veröffentlichen darfst du sie nur mit Erlaubnis oder passender Lizenz, auch wenn du sie verändert hast.",
           "<b>Nicht täuschen, nicht bloßstellen:</b> Schreibe dazu, wenn ein Bild eine Montage ist. Bilder, die jemanden lächerlich machen oder ihm schaden, können strafbar sein.",
         ],
@@ -5517,7 +5517,7 @@ i281: {
           "Ein Quadrat hat width und height gleich.",
         ],
       },
-      { art: "tabelle", titel: "Tasten für Schnelle", min: 3, info: "Welche Taste hast du benutzt?", kopf: ["Befehl", "Tastenkürzel"],
+      { art: "tabelle", titel: "Tasten, die Zeit sparen", min: 3, info: "Welche Taste hast du benutzt?", kopf: ["Befehl", "Tastenkürzel"],
         zeilen: [
           ["Rückgängig", "Strg+[[Z]]"],
           ["Duplizieren", "Strg+[[D]]"],
@@ -5645,7 +5645,7 @@ i281: {
           {"k": "Die Spitze", "t": "Zum Schluss die Linie <b>unten</b>. Die Griffe überkreuzen sich.", "p": [{"nahe": "linie3", "max": 8}], "tipp": ["Ziehe den linken Griff weit nach rechts oben und den rechten weit nach links oben."]},
         ],
       },
-      { art: "lies", titel: "Knoten und Griffe", min: 3, bild: "bilder/informatik/i281-knoten.svg", alt: "Kurve mit drei Knoten. Quadrate sind Knoten, Kreise sind Griffe",
+      { art: "lies", titel: "Knoten und Griffe", min: 3, bild: "bilder/informatik/i281-knoten.svg", alt: "Kurve mit drei Knoten. Rauten und Quadrate sind Knoten, Kreise sind Griffe",
         text: [
           "Ein <b>Pfad</b> ist eine Linie, die durch <b>Knoten</b> läuft. Jeder Knoten kann zwei <b>Griffe</b> haben. Ihre Richtung bestimmt, wohin die Linie losläuft, ihre Länge, wie weit sie sich ausbeult.",
           "<b>Knotenarten:</b> An einer <b>Ecke</b> (Raute) sind beide Griffe unabhängig. An einem <b>runden</b> Knoten (Quadrat) liegen sie auf einer Geraden. Bei <b>symmetrischen</b> Knoten sind sie auch noch gleich lang.",
@@ -5685,7 +5685,7 @@ i281: {
           ["Spitze eines Sterns", 0],
           ["Oberster Punkt einer Welle", 1],
           ["Kerbe oben im Herz", 0],
-          ["Ecke eines Hauses", 0],
+          ["Dachspitze eines Hauses", 0],
           ["Rand einer Münze", 1],
         ],
         hilfe: [
@@ -5727,7 +5727,7 @@ i281: {
           "Vereinigung ist wie Plus, Differenz wie Minus. Überschneidung behält nur, was doppelt bedeckt ist.",
         ],
       },
-      { art: "vektor", titel: "Mond, Wolke und Halbkreis", min: 9, info: "Alle Befehle findest du rechts bei „Pfad“.", bild: "bilder/informatik/i281-mond.svg", alt: "Halbmond, Wolke und ein Halbkreis mit Bommel", start: {"b": 800, "h": 450}, stil: {"fuell": "#ffb81c", "rand": null}, dateiname: "formen2",
+      { art: "vektor", titel: "Mond, Wolke und Halbkreis", min: 9, info: "Alle Befehle findest du rechts bei „Pfad“.", bild: "bilder/informatik/i281-mond.svg", alt: "Halbmond, Wolke und Halbkreis", start: {"b": 800, "h": 450}, stil: {"fuell": "#ffb81c", "rand": null}, dateiname: "formen2",
         auftraege: [
           {"k": "Ein Halbmond", "t": "Zeichne einen gelben Kreis mit 200 px. Zeichne einen etwas kleineren darüber, nach rechts oben versetzt. Wähle beide aus und klicke auf <b>Differenz</b>.", "p": [{"tat": "minus"}], "tipp": ["Der obere Kreis wird aus dem unteren ausgeschnitten. Liegt der falsche oben? Dann schiebe ihn mit „Absenken“ nach hinten."], "zeig": ["r-pfad", "minus"]},
           {"k": "Eine Wolke", "t": "Baue daneben aus drei Kreisen und einem abgerundeten Rechteck eine Wolke. Wähle die vier Teile aus und klicke auf <b>Vereinigung</b>.", "p": [{"tat": "plus"}], "tipp": ["Lass die Unterkante gerade: Das Rechteck liegt unten, die Kreise schauen oben heraus."], "zeig": ["r-pfad", "plus"]},

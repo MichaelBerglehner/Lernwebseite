@@ -145,9 +145,9 @@ function auftragsleiste(){
 function alleFertig(){const {p}=offen,s=stand(p);if(!s.ganz&&p.auftraege.every((a,i)=>s.ok[i])){s.ganz=true;p.gut?.()}}
 const beginne=()=>{const s=stand(offen.p);s.taten=[];offen.prog.auftragBeginnt?.(offen.p.auftraege[s.n])};
 const melden=()=>offen.p.standNeu?.(stand(offen.p));
-// Das Programm meldet jede fertige Aktion: Ist der Auftrag damit gelöst?
-function tat(name){
-  if(!offen)return;const {p,prog}=offen,s=stand(p),a=p.auftraege?.[s.n];dateien[p.schluessel].neu=true;if(!a)return;if(name)s.taten.push(name);
+// Das Programm meldet jede fertige Aktion: Ist der Auftrag damit gelöst? geaendert: Die Zeichnung ist anders als vorher, vor dem Schließen der Seite wird gewarnt.
+function tat(name,geaendert){
+  if(!offen)return;const {p,prog}=offen,s=stand(p),a=p.auftraege?.[s.n];if(geaendert)dateien[p.schluessel].neu=true;if(name=="neu"||name=="oeffnen")dateien[p.schluessel].neu=false;if(!a)return;if(name)s.taten.push(name);
   if(a.p&&!s.ok[s.n]&&a.p.every(b=>b.tat?[].concat(b.tat).some(t=>s.taten.filter(x=>x==t||x.startsWith(t+":")).length>=(b.n||1)):prog.pruefe(b,s))){s.ok[s.n]=true;melden();auftragsleiste()}
 }
 function zeigZiel(z){const W=offen.prog.W;W.ziel.hidden=!z;if(!z)return;W.ziel.classList.remove("zu");offen.prog.malZiel(z,W.ziel.querySelector("canvas"))}
