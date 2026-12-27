@@ -6,7 +6,9 @@
    auto: false (End-Tags nicht selbst ergänzen), datei (Name des Projekts, das mehrere Schritte gemeinsam benutzen), zeig (diese Datei zuerst öffnen).
    Bedingungen für Aufträge (p), dazu immer möglich m (Text bei „Was fehlt?“) und nicht: true (darf nicht erfüllt sein):
    {el: Selektor, n: Mindestzahl, genau: Zahl, text: Mindestlänge oder Suchmuster, ist: genauer Text, seite: Datei, alle: true (auf jeder Seite)}, {stil: Selektor, eig: Attribut, ist / anders: Wert, min / max: Zahl in px, seite, breit: Fensterbreite},
-   {regel: Selektor in der CSS-Datei, eig: Attribut}, {code: Suchmuster, seite}, {gibt: Datei oder Suchmuster, n}, {link: Ziel, seite}, {verlinkt: true}, {bild: true, n} (Bilder mit gutem Alternativtext), {verschieden: Selektor} (auf jeder Seite anders), {label: Selektor, n} (beschriftete Felder), {passt: Breite}, {raster: true} (Grid mit mindestens zwei Spalten und zwei Elementen), {test: Name aus dem Seitentest}, {sauber: true}, {tat: Aktion}, {oder: [Bedingungen]} */
+   {regel: Selektor in der CSS-Datei, eig: Attribut}, {code: Suchmuster, seite}, {gibt: Datei oder Suchmuster, n}, {link: Ziel, seite}, {verlinkt: true}, {bild: true, n} (Bilder mit gutem Alternativtext), {verschieden: Selektor} (auf jeder Seite anders), {label: Selektor, n} (beschriftete Felder), {passt: Breite}, {raster: true} (Grid mit mindestens zwei Spalten und zwei Elementen), {test: Name aus dem Seitentest}, {sauber: true}, {tat: Aktion}, {oder: [Bedingungen]}
+   Leistungsnachweis: Steckt in der geöffneten ZIP-Datei eine pruefung.json, zeigt die Webwerkstatt unten die Aufgaben und rechts das Zielbild. Bausteine, Spickzettel, Tipps und Seitentest sind dann ausgeblendet.
+   pruefung.json: {titel, gruppe, zeit: Minuten, punkte, erlaubt: Text, ordner: Name in der Adresszeile, zielbild: Dateiname, aufgaben: [{titel, punkte, text}]}. Im Text gehen **fett** und `Code`. */
 const WEB = (() => {
 const {mach,sauber,knopf,speichere,groesse,zip,entzippe}=WERKSTATT,K=WEBCODE,c=K.c;
 const n='fill="none"',v='class="v"';
@@ -53,13 +55,14 @@ const erste=L=>(datei("index.html",L)||L.find(d=>istHtml(d.n))||L.find(d=>d.t!=n
 // Dateinamen fürs Web: klein, ohne Leerzeichen und Umlaute
 const netzname=x=>x.toLowerCase().replace(/ä/g,"ae").replace(/ö/g,"oe").replace(/ü/g,"ue").replace(/ß/g,"ss").normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9._-]+/g,"-").replace(/-+/g,"-").replace(/^[-.]+|-+(?=\.)|-+$/g,"")||"datei";
 const freiName=x=>{const m=/^(.*?)(\.[^.\/]+)?$/.exec(x);let i=2,y=x;while(datei(y))y=m[1]+"-"+i+++(m[2]||"");return y};
-async function alsZip(){const E=new TextEncoder,L=[];for(const d of P)L.push([d.n,d.t!=null?E.encode(d.t):new Uint8Array(await d.b.arrayBuffer())]);return zip(L)}
+async function alsZip(){const E=new TextEncoder,L=[],b8=async b=>new Uint8Array(await b.arrayBuffer()),x=p0.pruefung;for(const d of P)L.push([d.n,d.t!=null?E.encode(d.t):await b8(d.b)]);if(x){L.push(["pruefung.json",E.encode(JSON.stringify(x,null,1))]);if(p0.zielbild)L.push([x.zielbild,await b8(p0.zielbild)])}return zip(L)}
 // Vorschlag für den Dateinamen: Beim eigenen Projekt steht die Nummer des Kapitels dahinter, so findet man den neuesten Stand
-const vorschlagName=()=>(F.name||p0.dateiname||"meine-webseite")+(p0.datei&&STUFE<99?"-"+String(STUFE).padStart(2,"0"):"");
+const vorschlagName=()=>p0.pruefung?netzname(`leistungsnachweis-${p0.pruefung.gruppe||""}-${p0.pruefung.name||""}`)+"-"+p0.pruefung.nr:(F.name||p0.dateiname||"meine-webseite")+(p0.datei&&STUFE<99?"-"+String(STUFE).padStart(2,"0"):"");
 async function speichern(){
+  const x0=p0.pruefung,nr=x0?.nr||0;if(x0)x0.nr=nr+1;
   const b=await alsZip(),f=mach(`<label class="wzahl breit"><span>Name</span><input type="text" value="${sauber(vorschlagName())}" spellcheck="false"></label>`),i=f.querySelector("input");
-  const los=()=>{const x=netzname(i.value.replace(/\.zip$/i,""));F.name=x.replace(/-\d+$/,"");speichere(b,x+".zip");WERKSTATT.gespeichert();WERKSTATT.tat("speichern");W.melde(`„${x}.zip“ liegt jetzt bei deinen Downloads.`,true)};
-  const g=W.dialog({titel:"Projekt speichern",inhalt:[f,`<p>${P.length} ${P.length==1?"Datei":"Dateien"}, ${groesse(b.size)}. Alles steckt in einer ZIP-Datei. Hebe sie gut auf: Damit machst du in der nächsten Stunde weiter.</p>`],knoepfe:[["Speichern",los,true],["Abbrechen"]]});
+  let weg=false;const los=()=>{const x=netzname(i.value.replace(/\.zip$/i,""));weg=true;if(!x0)F.name=x.replace(/-\d+$/,"");speichere(b,x+".zip");WERKSTATT.gespeichert();gesichert=Date.now();WERKSTATT.tat("speichern");W.melde(`„${x}.zip“ liegt jetzt bei deinen Downloads.`,true)};
+  const g=W.dialog({titel:x0?"Leistungsnachweis speichern":"Projekt speichern",inhalt:[f,x0?"<p>Du kannst danach weiterarbeiten und noch einmal speichern. Gib am Ende die Datei mit der höchsten Nummer ab.</p>":`<p>${P.length} ${P.length==1?"Datei":"Dateien"}, ${groesse(b.size)}. Alles steckt in einer ZIP-Datei. Hebe sie gut auf: Damit machst du in der nächsten Stunde weiter.</p>`],knoepfe:[["Speichern",los,true],["Abbrechen"]]});if(x0)g.addEventListener("close",()=>{if(!weg)x0.nr=nr});
   i.onkeydown=e=>{if(e.key=="Enter"){e.preventDefault();los();g.close()}};i.select();
 }
 const bilderAus=menge=>menge.filter(([n])=>!/(^|\/)(__MACOSX|\.DS_Store|Thumbs\.db|desktop\.ini)/.test(n)&&!n.endsWith("/"));
@@ -70,12 +73,14 @@ async function lade(L){
   catch(e){return W.melde("Diese ZIP-Datei lässt sich nicht öffnen. Wähle die Datei, die du in der Webwerkstatt gespeichert hast.",true)}
   // Liegt alles in einem gemeinsamen Ordner, wird er weggelassen
   const o=E[0]?.[0].split("/")[0];if(E.length&&E.every(([n])=>n.startsWith(o+"/")))E=E.map(([n,b])=>[n.slice(o.length+1),b]);
-  if(!E.length)return W.melde("Diese ZIP-Datei ist leer.",true);const N=[];let weg=0;for(const [n,b] of E){if(istHtml(n)||istCss(n))N.push(text(n,(await b.text()).replace(/^\ufeff/,"").replace(/\r\n?/g,"\n")));else if(istBild(n)||istTon(n)||istFilm(n))N.push(medium(n,new Blob([b],{type:TYP(n)})));else weg++}
-  if(!N.some(d=>istHtml(d.n)))return W.melde("In dieser Datei steckt keine Webseite. Es fehlt eine HTML-Datei.",true);
-  N.sort((a,b)=>rang(a.n)-rang(b.n)||a.n.localeCompare(b.n));
+  if(!E.length)return W.melde("Diese ZIP-Datei ist leer.",true);if(E.some(([n])=>n=="pruefung.json"))return pruefungAuf(E);
+  if(p0.pruefung)return W.melde("Während des Leistungsnachweises kannst du nur eine Prüfungsdatei öffnen.",true);
+  const {N,weg}=await zuDateien(E);if(!N.some(d=>istHtml(d.n)))return W.melde("In dieser Datei steckt keine Webseite. Es fehlt eine HTML-Datei.",true);
   if(L.length==1&&/\.zip$/i.test(L[0].name))F.name=netzname(L[0].name.replace(/\.zip$/i,"").replace(/ ?\(\d+\)$/,"")).replace(/-\d+$/,"");
   ersetze(N);WERKSTATT.tat("oeffnen");W.melde(`Geöffnet: ${N.length} ${N.length==1?"Datei":"Dateien"}.`+(weg?` ${weg} andere wurden weggelassen.`:""));
 }
+// Macht aus [[Name, Inhalt], ...] die Dateien eines Projekts
+async function zuDateien(E){const N=[];let weg=0;for(const [n,b] of E){if(istHtml(n)||istCss(n))N.push(text(n,(await b.text()).replace(/^\ufeff/,"").replace(/\r\n?/g,"\n")));else if(istBild(n)||istTon(n)||istFilm(n))N.push(medium(n,new Blob([b],{type:TYP(n)})));else weg++}N.sort((a,b)=>rang(a.n)-rang(b.n)||a.n.localeCompare(b.n));return {N,weg}}
 const rang=x=>x=="index.html"?0:istHtml(x)?1:istCss(x)?2:3;
 const TYP=x=>({jpg:"image/jpeg",jpeg:"image/jpeg",png:"image/png",gif:"image/gif",svg:"image/svg+xml",webp:"image/webp",ico:"image/x-icon",mp3:"audio/mpeg",wav:"audio/wav",ogg:"audio/ogg",m4a:"audio/mp4",mp4:"video/mp4",m4v:"video/mp4",webm:"video/webm",mov:"video/quicktime"})[x.split(".").pop().toLowerCase()]||"";
 function ersetze(N){P.length=0;P.push(...N);seite=F.seite=erste(P);verlauf=[];oeffneDatei(erste(P));vorschau();pruefen()}
@@ -102,6 +107,34 @@ function medienWahl(){
     zeigDateien();if(n){WERKSTATT.geaendert();vorschau();pruefen();bewerte("medium");W.melde(n==1?"Das Bild liegt jetzt im Ordner bilder.":`${n} Bilder liegen jetzt im Ordner bilder.`)}},true],["Abbrechen"]]});
   g.classList.add("breit");k.onclick=()=>{g.close();eigeneMedien()};
 }
+
+/* ---------- Leistungsnachweis: Aufgaben und Zielbild kommen aus der geöffneten ZIP-Datei ---------- */
+let gesichert=0,erinnert=0;
+const satzbau=t=>sauber(t).replace(/\*\*(.+?)\*\*/g,"<b>$1</b>").replace(/`(.+?)`/g,"<code>$1</code>"),punkte=n=>`${String(n).replace(".",",")} ${n==1?"Punkt":"Punkte"}`;
+async function pruefungAuf(E){
+  let x;try{x=JSON.parse(await E.find(([n])=>n=="pruefung.json")[1].text());if(!x.aufgaben?.length)throw 0}catch(e){return W.melde("Diese Prüfungsdatei ist beschädigt. Lade sie noch einmal herunter.",true)}
+  const rest=E.filter(([n])=>n!="pruefung.json"&&n!=x.zielbild),bild=E.find(([n])=>n==x.zielbild)?.[1];if(!rest.some(([n])=>istHtml(n)))return W.melde("In dieser Prüfungsdatei fehlt die Webseite. Lade sie noch einmal herunter.",true);
+  const id="pruefung-"+netzname(x.titel+"-"+(x.gruppe||""));delete WERKSTATT.dateien[id];
+  await WERKSTATT.oeffne({art:"web",schluessel:id,pruefung:x,projekt:async()=>(await zuDateien(rest)).N,zielbild:bild&&new Blob([bild],{type:TYP(x.zielbild)}),dateiname:x.ordner,geraet:x.geraet||"",weg:"Beenden",ziel:bild?"pruefung":undefined,auftraege:x.aufgaben.map(a=>({t:`<b>${sauber(a.titel)}</b> (${punkte(a.punkte)})<br>${satzbau(a.text)}`}))});
+  gesichert=erinnert=Date.now();x.name?W.melde(`Weiter geht’s, ${x.name}.`):pruefungStart(x);
+}
+function pruefungStart(x){
+  const f=mach(`<label class="wzahl breit"><span>Vor- und Nachname</span><input type="text" autocomplete="off" spellcheck="false" maxlength="60"></label>`),i=f.querySelector("input"),fehlt=mach(`<p class="klein" role="alert"></p>`);
+  const los=()=>{const n=i.value.replace(/\s+/g," ").trim();if(n.length<3){fehlt.textContent="Schreibe zuerst deinen Vor- und Nachnamen in das Feld.";i.focus();return false}x.name=n;titel();setTimeout(()=>ta.focus({preventScroll:true}))};
+  const d=W.dialog({titel:x.titel+(x.gruppe?`, Gruppe ${sauber(x.gruppe)}`:""),inhalt:[`<p><b>${[x.zeit?x.zeit+" Minuten":"",x.punkte?punkte(x.punkte):""].filter(Boolean).join(", ")}</b></p>`,f,fehlt,`<ul class="wb-regeln"><li>Unten stehen die Aufgaben. Die Reihenfolge ist dir überlassen.</li>${p0.zielbild?"<li>Rechts bei „So soll es aussehen“ siehst du das Ziel.</li>":""}<li>Speichere alle 10 Minuten mit Strg + S.</li>${x.erlaubt?`<li>${satzbau(x.erlaubt)}</li>`:""}</ul>`],knoepfe:[["Los geht’s",los,true]]});
+  d.addEventListener("cancel",e=>e.preventDefault());d.addEventListener("close",()=>{if(!x.name&&p0?.pruefung==x)pruefungStart(x)});i.onkeydown=e=>{if(e.key=="Enter"){e.preventDefault();if(los()!==false)d.close()}};i.focus();
+}
+const titel=()=>{const x=p0.pruefung;W.e.querySelector(".ws-titel").textContent=x?[x.gruppe?"Gruppe "+x.gruppe:x.titel,x.name].filter(Boolean).join(": "):"Webwerkstatt"};
+function alleAufgaben(){
+  const x=p0.pruefung,s=p0.stand,e=mach(`<ol class="wb-aufgaben">${x.aufgaben.map((a,i)=>`<li${i==s.n?' class="da"':""}><button type="button" data-i="${i}"><b>${i+1}. ${sauber(a.titel)}</b><i>${punkte(a.punkte)}</i><span>${satzbau(a.text)}</span></button></li>`).join("")}</ol>`);
+  const d=W.dialog({titel:"Alle Aufgaben",inhalt:[e],knoepfe:[["Schließen",null,true]]});d.classList.add("breit");e.querySelectorAll("[data-i]").forEach(b=>b.onclick=()=>{s.n=+b.dataset.i;d.close();WERKSTATT.leiste()});e.querySelector(".da")?.scrollIntoView({block:"nearest"});
+}
+// Wer beenden will oder im Browser auf Zurück geht, wird vorher gefragt
+function fragZu(){
+  if(!p0?.pruefung||!W.e.isConnected)return false;if(W.e.querySelector("dialog[open]"))return true;const neu=WERKSTATT.dateien[p0.schluessel]?.neu;
+  W.dialog({titel:"Leistungsnachweis beenden?",inhalt:neu?"<p>Du hast seit dem letzten Speichern etwas geändert. Ohne ZIP-Datei ist deine Arbeit weg.</p>":"<p>Deine Arbeit ist gespeichert. Gib die ZIP-Datei mit der höchsten Nummer ab.</p>",knoepfe:[...(neu?[["Speichern",()=>{setTimeout(speichern)},true]]:[]),["Weiterarbeiten",null,!neu],["Beenden",()=>{setTimeout(()=>WERKSTATT.schliesse())}]]});return true;
+}
+function erinnern(){if(!p0?.pruefung||!W.e.isConnected||!WERKSTATT.dateien[p0.schluessel]?.neu||Date.now()-Math.max(gesichert,erinnert)<6e5)return;erinnert=Date.now();W.melde("Du hast seit 10 Minuten nicht gespeichert. Drücke Strg + S.",15e3)}
 
 /* ---------- Dateiliste und Bausteine ---------- */
 function zeigDateien(){
@@ -134,9 +167,9 @@ function dateiInfo(d){
 function mediumEinfuegen(d){if(!istHtml(D.n))oeffneDatei(seite);const w=K.weg(D.n,d.n);bausteinRein(istBild(d.n)?`<img src="${w}" alt="$">`:istTon(d.n)?`<audio src="${w}" controls></audio>$`:`<video src="${w}" controls width="480"></video>$`,false);if(istBild(d.n))W.melde("Schreibe in alt, was auf dem Bild zu sehen ist.")}
 let teilArt="";
 function zeigBausteine(){
-  const css=istCss(D.n),leer=!css&&!D.t.trim(),art=(css?"css":"html")+STUFE+leer;if(art==teilArt)return;teilArt=art;const l=q(".wb-liste");l.replaceChildren();
+  const css=istCss(D.n),leer=!css&&!D.t.trim(),art=(css?"css":"html")+STUFE+leer+!!p0.pruefung;if(art==teilArt)return;teilArt=art;const l=q(".wb-liste");l.replaceChildren();
   for(const [t,name,code,ab,info] of css?CSSTEILE:HTMLTEILE){if(ab>STUFE||t=="html"&&!leer)continue;const b=mach(`<button type="button" data-k="b-${sauber(t)}"><code>${sauber(css||t=="class"?t:t=="!--"?"<!-- -->":`<${t}>`)}</code><span>${name}</span></button>`);b.title=(info?info.replace(/[<>]/g,z=>z)+"\n\n":"")+code.replace("$","…");b.onclick=()=>{bausteinRein(code,css&&/;$/.test(code));W.e.classList.remove("links-auf");WERKSTATT.tat("baustein:"+t)};l.append(b)}
-  q(".wb-bausteine").hidden=!l.children.length;
+  q(".wb-bausteine").hidden=!l.children.length||!!p0.pruefung;
 }
 // Fügt einen Baustein ein. dekl: Attribut für eine CSS-Regel
 function bausteinRein(code,dekl){
@@ -182,7 +215,7 @@ function schritt(r){const i=D.vn+r;if(!D.v[i])return;const s=D.v[r<0?D.vn:i],z=D
 function knoepfe(){q("[data-k=zurueck]").disabled=!D.vn;q("[data-k=wieder]").disabled=D.vn>=D.v.length-1}
 function oeffneDatei(x,pos){
   const d=datei(x)||P.find(y=>y.t!=null);if(D&&D!=d&&D.v){const o=D.v[D.vn];o.a=ta.selectionStart;o.e=ta.selectionEnd;D.roll=rolle.scrollTop}
-  D=d;F.offen=d.n;fehler=[];ta.value=d.t;const o=d.v[d.vn];if(pos!==-1||document.activeElement==ta)ta.setSelectionRange(pos??o.a,pos??o.e);q(".ed-name").textContent=d.n;vZu();zeigDateien();zeigBausteine();knoepfe();fehler=K.pruefe(D,P);male();rolle.scrollTop=d.roll||0;zeigPruefer();
+  D=d;F.offen=d.n;fehler=[];ta.value=d.t;const o=d.v[d.vn];if(pos!==-1||document.activeElement==ta)ta.setSelectionRange(pos??o.a,pos??o.e);q(".ed-name").textContent=d.n;vZu();zeigDateien();zeigBausteine();knoepfe();fehler=hinweise();male();rolle.scrollTop=d.roll||0;zeigPruefer();
   if(istHtml(d.n)&&seite!=d.n&&F.geladen){seite=F.seite=d.n;verlauf=[];vorschau()}
 }
 // Wo auf dem Bildschirm steht das Zeichen p?
@@ -258,10 +291,12 @@ function farbAuf(){
 
 /* ---------- Prüfer ---------- */
 let pruefAuf=false;
-function pruefen(){fehler=K.pruefe(D,P);male();zeigPruefer()}
+// Im Leistungsnachweis meldet der Prüfer nur Fehler im Code, keine Tipps
+const hinweise=()=>K.pruefe(D,P).filter(x=>!p0.pruefung||x.l=="fehler");
+function pruefen(){fehler=hinweise();male();zeigPruefer()}
 function zeigPruefer(){
   const e=q(".ed-pruefer"),f=fehler.filter(x=>x.l=="fehler").length,leer=!D.t.trim(),andere=P.filter(d=>d!=D&&d.t?.trim()).flatMap(d=>K.pruefe(d,P).filter(x=>x.l=="fehler").map(x=>[d,x]));e.className="ed-pruefer "+(f?"rot":fehler.length?"gelb":leer?"":"gruen");
-  if(!fehler.length){pruefAuf=false;e.innerHTML=`<p>${leer?"Schreib los. Der Prüfer liest mit.":andere.length?`Hier ist alles in Ordnung. Aber in <button type="button" class="pl">${sauber(andere[0][0].n)}</button> steckt noch ein Fehler.`:"✓ Alles in Ordnung"}</p>`;const b=e.querySelector(".pl");if(b)b.onclick=()=>springe(andere[0][0].n,andere[0][1].i,andere[0][1].e);return}
+  if(!fehler.length){pruefAuf=false;e.innerHTML=`<p>${leer?"Schreib los. Der Prüfer liest mit.":andere.length?`Hier ist alles in Ordnung. Aber in <button type="button" class="pl">${sauber(andere[0][0].n)}</button> steckt noch ein Fehler.`:p0.pruefung?"✓ Kein Fehler im Code":"✓ Alles in Ordnung"}</p>`;const b=e.querySelector(".pl");if(b)b.onclick=()=>springe(andere[0][0].n,andere[0][1].i,andere[0][1].e);return}
   const L=pruefAuf?fehler.slice(0,30):fehler.slice(0,1);e.innerHTML=`<ul>${L.map((x,i)=>`<li class="${x.l}"><button type="button" data-i="${i}"><b>Zeile ${K.zeile(D.t,x.i)}</b><span>${x.t}</span></button></li>`).join("")}</ul>${fehler.length>1?`<button type="button" class="mehr" aria-expanded="${pruefAuf}">${pruefAuf?"Weniger":`+ ${fehler.length-1} weitere`}</button>`:""}`;
   e.querySelectorAll("[data-i]").forEach(b=>b.onclick=()=>{const x=fehler[b.dataset.i];springe(D.n,x.i,Math.min(x.e,D.t.length))});const m=e.querySelector(".mehr");if(m)m.onclick=()=>{pruefAuf=!pruefAuf;zeigPruefer()};
 }
@@ -286,7 +321,7 @@ const nichtGefunden=x=>({html:`<!DOCTYPE html><body style="font:18px sans-serif;
 let lauf=0;
 function vorschau(oben){
   if(!W.e.isConnected)return;const L=modus=="ziel"?zielP:P,x=modus=="ziel"?(datei(F.zielSeite,L)?.n||erste(L)):seite,d=L&&datei(x,L),b=d?bauen(d,L):nichtGefunden(x),ich=++lauf;
-  if(!d)W.ordner404=x;q(".br-titel").textContent=modus=="ziel"?b.titel||x:b.titel||x;q(".br-tab").classList.toggle("ohne",!b.titel);const ic=q(".br-icon");ic.innerHTML=b.zeichen?`<img src="${b.zeichen}" alt="">`:sym("fhtml");
+  if(modus!="ziel"||!p0.pruefung){q(".br-titel").textContent=b.titel||x;q(".br-tab").classList.toggle("ohne",!b.titel);const ic=q(".br-icon");ic.innerHTML=b.zeichen?`<img src="${b.zeichen}" alt="">`:sym("fhtml")}
   q(".br-adresse").textContent=`${F.name||p0.dateiname||"meine-webseite"}/${x}`;q("[data-k=v-zurueck]").disabled=!verlauf.length;messen(b);
   const neu=B,alt=A;neu.onload=()=>{if(ich!=lauf)return;const Dn=neu.contentDocument,Da=alt.contentDocument;if(!Dn)return;const y=oben?0:Da?.scrollingElement?.scrollTop||0;ereignisse(Dn);neu.classList.add("da");alt.classList.remove("da");A=neu;B=alt;if(typeof oben=="string"&&oben)Dn.getElementById(oben)?.scrollIntoView();else if(y)Dn.scrollingElement.scrollTop=y;alt.srcdoc="";alt.onload=null;lupeWeg();if(vorlesenAn)zeigVorlesen();F.geladen=true};
   neu.srcdoc=b.html;
@@ -465,10 +500,10 @@ function bau(w){
   const vs=mach('<button type="button" class="wk mit ed-seite" data-k="zur-vorschau"><span>Vorschau</span></button>');vs.onclick=()=>{W.e.classList.add("zeigt-seite");messen()};q(".ed-rechts").append(vs);
   new ResizeObserver(()=>{const b=W.e.clientWidth;W.e.classList.toggle("schmal",b<=900);messen()}).observe(schirm);
   // Menüs
-  W.neuesMenue("Datei",()=>[["Öffnen …","Strg O",oeffnen,"d-oeffnen"],["Speichern …","Strg S",speichern,"d-speichern"],"-",["Neue Seite …","",()=>neueDatei(),"d-seite"],["Neue Stilvorlage (CSS) …","",()=>neueDatei("css"),"d-css"],["Bild, Ton oder Video hinzufügen …","",medienWahl,"d-medien"],"-",...(p0.ersatz?[["Beispiel-Webseite laden","",()=>frage("Die Beispiel-Webseite ersetzt dein Projekt.",async()=>{ersetze(await ausVorlage(p0.ersatz));WERKSTATT.tat("oeffnen");W.melde("Das ist eine Beispiel-Webseite. Damit kannst du weiterarbeiten.")}),"d-ersatz"]]:[]),["Von vorne anfangen","",()=>frage("Du beginnst wieder mit dem ersten Stand.",WERKSTATT.neuAnfangen),"d-neu"]]);
+  W.neuesMenue("Datei",()=>[["Öffnen …","Strg O",oeffnen,"d-oeffnen"],["Speichern …","Strg S",speichern,"d-speichern"],"-",["Neue Seite …","",()=>neueDatei(),"d-seite"],["Neue Stilvorlage (CSS) …","",()=>neueDatei("css"),"d-css"],...(p0.pruefung?[]:[["Bild, Ton oder Video hinzufügen …","",medienWahl,"d-medien"]]),"-",...(p0.ersatz?[["Beispiel-Webseite laden","",()=>frage("Die Beispiel-Webseite ersetzt dein Projekt.",async()=>{ersetze(await ausVorlage(p0.ersatz));WERKSTATT.tat("oeffnen");W.melde("Das ist eine Beispiel-Webseite. Damit kannst du weiterarbeiten.")}),"d-ersatz"]]:[]),["Von vorne anfangen","",()=>frage("Du beginnst wieder mit dem ersten Stand.",WERKSTATT.neuAnfangen),"d-neu"]]);
   W.neuesMenue("Bearbeiten",()=>[["Rückgängig","Strg Z",D.vn?()=>schritt(-1):null,"b-zurueck"],["Wiederholen","Strg Y",D.vn<D.v.length-1?()=>schritt(1):null,"b-wieder"],"-",["Code einrücken","",aufraeumen,"b-ordnen"],["Kommentar an oder aus","",kommentar,"b-kommentar"]]);
   W.neuesMenue("Testen",()=>[["Seite testen","",seitentest,"t-test"],["Seite vorlesen","",()=>q("[data-k=vorlesen]").click(),"t-vorlesen"]]);
-  W.neuesMenue("Hilfe",()=>[["Spickzettel","",()=>spickzettel(istCss(D.n)),"h-spick"],["Tasten","",tastenhilfe,"h-tasten"]]);
+  W.neuesMenue("Hilfe",()=>[...(p0.pruefung?[]:[["Spickzettel","",()=>spickzettel(istCss(D.n)),"h-spick"]]),["Tasten","",tastenhilfe,"h-tasten"]]);
   const r1=knopf({k:"zurueck",s:"rueck",name:"Rückgängig",taste:"Strg + Z"}),r2=knopf({k:"wieder",s:"vor",name:"Wiederholen",taste:"Strg + Y"});r1.onclick=()=>schritt(-1);r2.onclick=()=>schritt(1);W.menue.append(r1,r2);
   // Tippen
   ta.addEventListener("input",e=>{if(e.inputType=="insertText"&&e.data?.length==1&&!e.isComposing)ergaenze(e.data);geaendert(/^(insertText|deleteContentBackward|insertCompositionText)$/.test(e.inputType||"")?"tippen":"einf");if(/^(insertText|deleteContentBackward|insertCompositionText)$/.test(e.inputType||""))vorschlaege();else vZu()});
@@ -479,18 +514,25 @@ function bau(w){
     if(strg&&(e.key=="/"||e.shiftKey&&e.code=="Digit7")){e.preventDefault();return kommentar()}if(strg)befehl(e)});
   document.addEventListener("selectionchange",()=>{if(document.activeElement==ta&&W.e.isConnected){paar();if(vor&&ta.selectionStart!=vor.bis&&ta.selectionStart<vor.von)vZu()}});ta.addEventListener("pointerdown",()=>{vZu()});ta.addEventListener("blur",()=>setTimeout(()=>{if(document.activeElement!=ta)vZu()},150));
   // Dateien in das Fenster ziehen
-  W.e.addEventListener("dragover",e=>{if([...e.dataTransfer.types].includes("Files"))e.preventDefault()});W.e.addEventListener("drop",e=>{const L=[...e.dataTransfer.files];if(!L.length)return;e.preventDefault();if(L.some(f=>/\.(zip|html?|css)$/i.test(f.name)))frage("Das neue Projekt ersetzt das alte.",()=>lade(L));else medienDazu(L)});
+  W.e.addEventListener("dragover",e=>{if([...e.dataTransfer.types].includes("Files"))e.preventDefault()});W.e.addEventListener("drop",e=>{const L=[...e.dataTransfer.files];if(!L.length)return;e.preventDefault();if(L.some(f=>/\.(zip|html?|css)$/i.test(f.name)))frage("Das neue Projekt ersetzt das alte.",()=>lade(L));else if(!p0.pruefung)medienDazu(L)});
   aktAuftrag=()=>{const p=WERKSTATT.p();return p?.auftraege?.[p.stand?.n??0]};
 }
 function befehl(e){const k=e.key.toLowerCase();if(k=="z"){e.preventDefault();schritt(e.shiftKey?1:-1)}else if(k=="y"){e.preventDefault();schritt(1)}else if(k=="s"){e.preventDefault();speichern()}else if(k=="o"){e.preventDefault();oeffnen()}}
 
 return WERKSTATT.programm({art:"web",titel:"Webwerkstatt",bau,
-  async neu(start){const L=await ausVorlage(start||"geruest");return {P:L,offen:erste(L),seite:erste(L),name:""}},
-  async oeffne(f,p){F=f;P=F.P;p0=p;D=null;STUFE=p.stufe||99;AUTO=p.auto!==false;teilArt="";F.geladen=false;seite=datei(F.seite)?F.seite:erste(P);verlauf=[];modus="seite";W.e.classList.remove("ist-ziel","links-auf","zeigt-seite","vorschau-gross","lupt");q("[data-k=gross]").setAttribute("aria-pressed",false);lupe=false;q("[data-k=lupe]").setAttribute("aria-pressed",false);vorlesenAn=false;zeigVorlesen();q(".br-info").hidden=true;
+  async neu(start,p){const L=p?.projekt?await p.projekt():await ausVorlage(start||"geruest");return {P:L,offen:erste(L),seite:erste(L),name:""}},
+  async oeffne(f,p){F=f;P=F.P;p0=p;D=null;W.e.classList.toggle("pruefung",!!p.pruefung);titel();clearInterval(uhr.merk);if(p.pruefung)uhr.merk=setInterval(erinnern,2e4);STUFE=p.stufe||99;AUTO=p.auto!==false;teilArt="";F.geladen=false;seite=datei(F.seite)?F.seite:erste(P);verlauf=[];modus="seite";W.e.classList.remove("ist-ziel","links-auf","zeigt-seite","vorschau-gross","lupt");q("[data-k=gross]").setAttribute("aria-pressed",false);lupe=false;q("[data-k=lupe]").setAttribute("aria-pressed",false);vorlesenAn=false;zeigVorlesen();q(".br-info").hidden=true;
     geraet=p.geraet||"";q(".br-geraete").querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x.dataset.k=="g-"+geraet));pruefAuf=false;oeffneDatei(p.zeig&&datei(p.zeig)&&!F.war?p.zeig:F.offen||erste(P));F.war=true;vorschau(true);setTimeout(()=>{if(WERKSTATT.p()==p)bewerte("start")},500)},
   schliesse(){Object.values(uhr).forEach(clearTimeout);farbZu();vZu();if(D){const o=D.v[D.vn];o.a=ta.selectionStart;o.e=ta.selectionEnd;D.roll=rolle.scrollTop}gemessen.clear();q(".wb-messen").replaceChildren();lauf++},
   auftragBeginnt(a){MD={};if(a?.datei&&datei(a.datei))oeffneDatei(a.datei);setTimeout(()=>{if(W.e.isConnected){ta.focus({preventScroll:true});bewerte("start")}},60)},
-  async zeigZiel(z){const b=q(".br-ziel");b.hidden=!z;if(!z){if(modus=="ziel")zeigModus("seite");return}if(z==zielName)return;zielName=z;const [v,s]=z.split("/");zielP=await ausVorlage(v);F.zielSeite=s||erste(zielP);if(modus=="ziel")vorschau(true)},
+  async zeigZiel(z){const b=q(".br-ziel");b.hidden=!z;if(!z){if(modus=="ziel")zeigModus("seite");return}if(z=="pruefung"){if(zielP?.von==p0.zielbild)return;zielName=z;zielP=[text("index.html",'<!DOCTYPE html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>So soll es aussehen</title><style>body{margin:0;background:#c9d2d8}img{display:block;width:100%}</style></head><body><img src="ziel.png" alt="So soll die Seite am Ende aussehen"></body></html>'),medium("ziel.png",p0.zielbild)];zielP.von=p0.zielbild;F.zielSeite="index.html";if(modus=="ziel")vorschau(true);return}
+    if(z==zielName)return;zielName=z;const [v,s]=z.split("/");zielP=await ausVorlage(v);F.zielSeite=s||erste(zielP);if(modus=="ziel")vorschau(true)},
+  // Eigene Leiste für den Leistungsnachweis: ohne Tipps und ohne Rückmeldung, ob etwas stimmt
+  leiste(el,p,s){
+    if(!p.pruefung)return false;const L=p.auftraege,letzte=s.n==L.length-1,pfeil=d=>`<svg viewBox="0 0 32 32" aria-hidden="true"><path d="${d}"/></svg>`;el.classList.remove("geloest");
+    el.innerHTML=`<button type="button" class="zr" aria-label="Vorige Aufgabe"${s.n?"":" disabled"}>${pfeil("M20 6L10 16l10 10")}</button><p class="nr"><b>${s.n+1}</b> von ${L.length}</p><p class="at" tabindex="-1"><span>${L[s.n].t}</span></p><div class="wreihe"><button type="button" class="wk mit al"><span>Alle Aufgaben</span></button><button type="button" class="wk mit haupt we reif"><span>${letzte?"Speichern":"Weiter"}</span></button></div>`;
+    const geh=n=>{s.n=n;WERKSTATT.leiste();el.querySelector(".at").focus({preventScroll:true})};el.querySelector(".zr").onclick=()=>geh(s.n-1);el.querySelector(".al").onclick=alleAufgaben;el.querySelector(".we").onclick=()=>letzte?speichern():geh(s.n+1);return true;
+  },fragZu,
   async wasFehlt(a,s){await vorbereiten(a.p);pruefen();WERKSTATT.tat("code");return a.p.map(b=>[satz(b),b.tat?tatOk(b,s):pruefe(b,s)])},
   // Was blinken soll, muss zu sehen sein: auf schmalen Bildschirmen zuerst den richtigen Teil öffnen
   vorPuls(L){const l=[].concat(L)[0]||"";if(!W.e.classList.contains("schmal"))return;W.e.classList.toggle("links-auf",/^(b-|f-|neu-)/.test(l));W.e.classList.toggle("zeigt-seite",/^(g-|lupe|vorlesen|gross|tab-|ziel|v-)/.test(l))},

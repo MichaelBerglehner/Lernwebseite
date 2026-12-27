@@ -101,8 +101,8 @@ function rahmen(prog){
   <div class="ws-leib"><nav class="ws-werkzeuge" aria-label="Werkzeuge"></nav><div class="ws-buehne"></div><aside class="ws-seite" aria-label="Eigenschaften"><div class="ws-reiter" role="tablist"></div><div class="ws-tafel"></div></aside><button type="button" class="ws-klappe" aria-expanded="false">Farbe, Ebenen …</button></div>
   <footer class="ws-auftrag"></footer><div class="ws-melde" role="status" hidden></div></div>`),q=s=>e.querySelector(s);
   const W={e,kopf:q(".ws-kopf"),menue:q(".ws-menue"),rechts:q(".ws-rechts"),opt:q(".ws-optionen"),werkzeuge:q(".ws-werkzeuge"),buehne:q(".ws-buehne"),reiter:q(".ws-reiter"),tafel:q(".ws-tafel"),auftrag:q(".ws-auftrag")};
-  let zeit;W.melde=(t,lang)=>{const m=q(".ws-melde");m.textContent=t;m.hidden=false;clearTimeout(zeit);zeit=setTimeout(()=>m.hidden=true,lang?7000:3600)};
-  q(".ws-weg").onclick=()=>schliesse();
+  let zeit;W.melde=(t,lang)=>{const m=q(".ws-melde");m.textContent=t;m.hidden=false;clearTimeout(zeit);zeit=setTimeout(()=>m.hidden=true,lang>1?lang:lang?7000:3600)};
+  q(".ws-weg").onclick=()=>prog.fragZu?.()||schliesse();
   q(".ws-klappe").onclick=x=>{const a=e.classList.toggle("seite-auf");x.currentTarget.setAttribute("aria-expanded",a);x.currentTarget.textContent=a?"Schließen":"Farbe, Ebenen …"};
   // Reiter der Seitenleiste
   const T={};W.neuerReiter=(k,name,inhalt)=>{const b=mach(`<button type="button" role="tab" data-k="r-${k}">${name}</button>`),d=mach(`<div role="tabpanel" hidden></div>`);d.append(...[].concat(inhalt));b.onclick=()=>W.zeigReiter(k);W.reiter.append(b);W.tafel.append(d);T[k]={b,d}};
@@ -137,7 +137,7 @@ function puls(L){
 /* ---------- Aufträge ---------- */
 const stand=p=>p.stand=dateien[p.schluessel].staende[p.id||"-"]=dateien[p.schluessel].staende[p.id||"-"]||{n:0,ok:[],taten:[]};
 function auftragsleiste(){
-  const {p,prog}=offen,W=prog.W,L=p.auftraege||[],s=stand(p),a=L[s.n],el=W.auftrag;el.hidden=!L.length;zeigZiel(a?.ziel??p.ziel);if(!L.length)return;
+  const {p,prog}=offen,W=prog.W,L=p.auftraege||[],s=stand(p),a=L[s.n],el=W.auftrag;el.hidden=!L.length;zeigZiel(a?.ziel??p.ziel);if(!L.length||prog.leiste?.(el,p,s))return;
   el.classList.toggle("geloest",!!s.ok[s.n]);let tipp=0;
   el.innerHTML=`<div class="tippwolke" role="status" hidden></div><button type="button" class="zr" aria-label="Voriger Auftrag"${s.n?"":" disabled"}><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M20 6L10 16l10 10"/></svg></button><p class="nr">${s.ok[s.n]?'<svg viewBox="0 0 32 32" aria-label="Gelöst"><path d="M6 17l7 7L27 8"/></svg>':`<b>${s.n+1}</b> von ${L.length}`}</p><p class="at" tabindex="-1"><span>${a.t}</span></p><div class="wreihe">${prog.wasFehlt&&a.p&&!s.ok[s.n]?`<button type="button" class="wk mit wf"><span>Was fehlt?</span></button>`:""}${a.tipp?.length||a.zeig?`<button type="button" class="wk mit tp"><span>${a.tipp?.length?"Tipp":"Zeig mir"}</span></button>`:""}<button type="button" class="wk mit haupt we"><span></span></button></div>`;
   const we=el.querySelector(".we"),frei=!a.p,letzter=s.n==L.length-1;
@@ -164,17 +164,17 @@ async function oeffne(p){
   if(offen)schliesse(true);vorher=document.activeElement;offen={p,prog};const W=prog.W;
   W.e.querySelector(".ws-weg span").textContent=p.weg||"Zurück zur Stunde";document.body.append(W.e);document.body.classList.add("ws-offen");[...document.body.children].forEach(x=>{if(x!=W.e&&x.tagName!="SCRIPT")x.inert=true});
   let d=dateien[p.schluessel];if(!d){d=dateien[p.schluessel]={staende:{},inhalt:await prog.neu(p.start,p),name:p.name||prog.titel};if(offen?.p!=p)return}
-  history.pushState({ws:1},"",location.href);await prog.oeffne(d.inhalt,p,d);if(offen?.p!=p)return;auftragsleiste();W.e.focus({preventScroll:true});
+  if(!history.state?.ws)history.pushState({ws:1},"",location.href);await prog.oeffne(d.inhalt,p,d);if(offen?.p!=p)return;auftragsleiste();W.e.focus({preventScroll:true});
 }
 function schliesse(still){
   if(!offen)return;const {prog,p}=offen;prog.schliesse?.();prog.W.menuesZu();prog.W.e.remove();document.body.classList.remove("ws-offen");[...document.body.children].forEach(x=>x.inert=false);offen=null;p.zu?.();
   if(!still){vorher?.focus?.({preventScroll:true});if(history.state?.ws)history.back()}
 }
-addEventListener("popstate",()=>{if(offen)schliesse(true)});addEventListener("hashchange",()=>{if(offen)schliesse(true)});
+addEventListener("popstate",()=>{if(!offen)return;if(offen.prog.fragZu?.())history.pushState({ws:1},"",location.href);else schliesse(true)});addEventListener("hashchange",()=>{if(offen)schliesse(true)});
 addEventListener("beforeunload",e=>{if(Object.values(dateien).some(d=>d.neu))e.preventDefault()});
 // Tasten, die nicht im Fenster landen, trotzdem an das Programm geben (und nicht an die Seite darunter)
 addEventListener("keydown",e=>{if(offen&&!offen.prog.W.e.contains(e.target)){e.stopImmediatePropagation();offen.prog.W.echteTasten(e);offen.prog.taste?.(e)}},true);
 return {oeffne,schliesse,tat,puls,sym,SYM,mach,sauber,knopf,zahl,zahlText,regler,farbwahl,hex,rgb,PALETTE,speichere,groesse,ladeBild,dateiwahl,zip,entzippe,programm:p=>PROG[p.art]=p,dateien,
   neuAnfangen:async()=>{const {p,prog}=offen,d=dateien[p.schluessel];d.inhalt=await prog.neu(p.start,p);d.staende[p.id||"-"]=null;d.neu=false;await prog.oeffne(d.inhalt,p,d);auftragsleiste();melden()},
-  gespeichert:()=>{if(offen)dateien[offen.p.schluessel].neu=false},geaendert:()=>{if(offen)dateien[offen.p.schluessel].neu=true},hatStart:()=>!!offen?.p.start,p:()=>offen?.p};
+  gespeichert:()=>{if(offen)dateien[offen.p.schluessel].neu=false},geaendert:()=>{if(offen)dateien[offen.p.schluessel].neu=true},leiste:auftragsleiste,hatStart:()=>!!offen?.p.start,p:()=>offen?.p};
 })();

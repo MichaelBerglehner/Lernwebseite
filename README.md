@@ -75,6 +75,8 @@ Aufträge in der Vektorwerkstatt oder Pixelwerkstatt ändern: In `informatik-inh
 
 Aufträge in der Webwerkstatt ändern: Es geht genauso, such nach `art: "web"`. Welche Bedingungen bei `p` möglich sind, steht oben in `web.js`. Bei `start` steht, mit welcher Seite es losgeht, bei `ziel`, wie sie am Ende aussehen soll. Beide findest du unter diesem Namen in `webvorlagen.js`.
 
+Leistungsnachweis in der Webwerkstatt: Öffnet man eine ZIP-Datei, in der `pruefung.json` steckt, zeigt die Webwerkstatt die Aufgaben daraus und blendet alle Hilfen aus. Wie die Datei aufgebaut ist, steht oben in `web.js`. **Prüfungen und Lösungen nie hier hochladen**, denn alles auf GitHub ist öffentlich.
+
 Eigenes Bild in die Bildersammlung aufnehmen: Datei in `bilder/web/` hochladen und ganz unten in `webvorlagen.js` bei `WEBSAMMLUNG` eine Zeile mit Name und Dateiname ergänzen.
 
 Direkt zu einer Aufgabe verlinken: Klicke dich bis zur Aufgabe und kopiere die Adresse. `informatik.html#8-i-i14-3/5` öffnet zum Beispiel Kapitel 3, Schritt 5.
