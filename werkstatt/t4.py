@@ -7,7 +7,7 @@ with sync_playwright() as p:
         g=b.new_page(viewport={'width':1366,'height':650});g.route('https://**',lambda r:r.abort());er=[];g.on('pageerror',lambda e:er.append(str(e)));g.goto(U+f+'.html');g.wait_for_timeout(200)
         r=g.evaluate('''async()=>{const w=()=>new Promise(r=>setTimeout(r,2)),bad=[],erledigt=new Set;let n=0,seiten=0,kacheln=0;const da=()=>document.querySelector('.folie:not([hidden])'),vor=()=>document.querySelector('.vor');
         const L=/\\[\\[(.*?)\\]\\]/g;
-        for(const k in KLASSEN)for(const x of KLASSEN[k]){const i=Array.isArray(x)?x[0]:x;for(const c of (THEMEN[i].kapitel?.map((_,j)=>j+1)||[0])){
+        for(const k in KLASSEN)for(const x of KLASSEN[k]){const i=Array.isArray(x)?x[0]:x;if(THEMEN[i].zu)continue;for(const c of (THEMEN[i].kapitel?.map((_,j)=>j+1)||[0])){
           const T=c?THEMEN[i].kapitel[c-1]:THEMEN[i],ort=k+'-'+i+(c?'-'+c:'');location.hash=ort;await w();await w();kacheln++;
           const F=document.querySelectorAll('.folie').length;if(!F){bad.push([ort,'keine Seiten']);continue}
           for(let j=0;j<F;j++){seiten++;const e=da(),h=location.hash.split('/')[1]||'start',art=[...e.classList].find(z=>/^f-/.test(z)).slice(2),m=[ort,h];

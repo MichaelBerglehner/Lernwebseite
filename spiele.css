@@ -1,0 +1,48 @@
+/* Aussehen der Lernspiele (spiele.html). Schriften, Farben und Kacheln kommen aus lernen.css. */
+.spiele{--fach:#b4530a}
+.gruppe+.gruppe{margin-top:36px}.gruppe h2{margin-bottom:16px}.gruppe.m{--fach:#1a6f8e}.gruppe.i{--fach:#2c7a16}
+
+/* ---------- Offenes Spiel: Alle Maße in rem, damit alles mit dem Bildschirm mitwächst ---------- */
+.leiste{display:none}.spielt .leiste{flex:1;display:flex;align-items:center;gap:4px 26px}
+.spielt header{padding:7px max(20px,calc((100vw - 1480px)/2))}.spielt header>h1,.spielt header>p,.spielt .oben>a:first-child{display:none}.spielt .oben>a svg{width:62px;height:62px}
+.leiste h1{font-size:clamp(19px,2vw,26px)}.stand{margin-left:auto;display:flex;flex-wrap:wrap;justify-content:flex-end;gap:2px 22px;font-weight:700;font-variant-numeric:tabular-nums}
+.spielt main{display:flex;flex-direction:column;padding:14px max(14px,calc((100vw - 1400px)/2)) 14px}
+.brett{flex:1;display:flex;flex-direction:column;background:#fff;border:3px solid var(--ink);border-radius:20px;overflow:hidden;position:relative}
+.links{flex:none;background:var(--ton);border-bottom:3px solid var(--ink);position:relative;overflow:hidden}.links svg{display:block;width:100%}.links .hoch{display:none}
+.rechts{flex:1;display:flex;flex-direction:column;gap:14px;padding:18px;font-size:1.06rem;line-height:1.5}
+.rechts h2{font-size:1.6rem;outline:0}.rechts>p{max-width:62ch}.klein{font-size:.88rem;line-height:1.45}
+.rechts button,.ziele a{min-height:48px;padding:.45em 1.25em;border:2px solid var(--fach);border-radius:.7rem;background:var(--fach);color:#fff;font:700 1.06rem Poppins,sans-serif;cursor:pointer}
+.rechts .hell{background:#fff;color:var(--fach)}.ziele a{display:inline-flex;align-items:center;gap:.6em;text-decoration:none}.ziele a:hover{text-decoration:underline}.ziele small{font-weight:500}
+.rechts .hilfe{border-color:var(--ink);background:#fff;color:var(--ink);padding:.2em 1.1em .2em .45em;align-self:auto;font-size:1rem}.rechts .hilfe:hover{background:var(--ink);color:#fff}
+.br{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.12;font-size:.84em;margin:0 .1em}.br i{font-style:normal;padding:0 .22em .06em}.br i+i{border-top:.09em solid;padding:.06em .22em 0}sup{line-height:0;font-size:.68em}
+
+/* 10-Minuten-Training */
+.klassenwahl{display:grid;grid-template-columns:auto repeat(3,minmax(0,1fr));gap:.6rem;align-items:center;max-width:34rem}.klassenwahl b{font-size:.95rem}.rechts .klassenwahl button{font-size:1.5rem;padding:.2em 0;min-height:3.4rem}.rechts .klassenwahl button:hover{background:var(--ink);border-color:var(--ink)}
+.nummer{display:flex;flex-wrap:wrap;gap:0 1.2em;font-size:.95rem}.nummer b{color:var(--fach)}
+.frage{font-size:1.5rem;line-height:1.38;font-weight:700;outline:0}
+.rechts form{display:flex;flex-wrap:wrap;gap:.7rem 1rem;align-items:center}.rechts form label{display:flex;align-items:center;gap:.5em;font-size:1.3rem;font-weight:700;white-space:nowrap}
+.rechts input[type=text]{font:700 1.4rem Poppins,sans-serif;width:9.5em;min-height:3.4rem;padding:.2em .6em;border:2px solid #6b767b;border-radius:.7rem;background:#fff;color:var(--ink)}.rechts label+label input,.rechts label:has(+label) input{width:4.6em}.rechts form button{min-height:3.4rem}
+.rechts input.ja{border-color:var(--ok);background:#e4f5da;opacity:1;-webkit-text-fill-color:var(--ink)}
+.rechts .wahl{display:grid;gap:.6rem;max-width:40rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr))}.rechts .wahl button{background:#fff;color:var(--ink);border-color:#8b969b;text-align:left;min-height:3.4rem;font-size:1.15rem}.rechts .wahl button:not(:disabled):hover{border-color:var(--fach);background:#fff4ea}
+.rechts .wahl .ja{border-color:var(--ok);background:#e4f5da}.rechts .wahl .nein{border-color:var(--nein);text-decoration:line-through}
+.meldung{font-size:1.1rem;line-height:1.55;min-height:1.6em;max-width:60ch}.meldung.gut b{color:var(--ok)}.meldung.falsch b{color:var(--nein)}
+.tasten{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;max-width:34rem;width:100%;touch-action:manipulation}.tasten button{order:var(--o);grid-column:span var(--b)}.rechts .tasten button{min-height:46px;padding:0;background:#fff1e2;border-color:#d9a878;color:var(--ink);font-size:1.35rem}.rechts .tasten button:active{background:#ffd2a3}
+.tier{transform:translateX(calc(var(--n,0)*21.4px));transition:transform .8s cubic-bezier(.4,.1,.3,1)}.zahlen text{font:700 11px Poppins,sans-serif;text-anchor:middle;stroke:none;fill:#111}.hoch .zahlen text{font-size:16px}.zahlen circle{transition:fill .4s .4s}.zahlen .da circle{fill:#ffd21f}
+.oben-an .nuss{animation:nuss .7s 1s ease-in-out 3}@keyframes nuss{50%{translate:0 -5px;rotate:9deg}}
+@media(prefers-reduced-motion:reduce){.tier,.zahlen circle{transition:none}.oben-an .nuss{animation:none}}
+
+/* Computer und Tablet im Querformat: alles passt auf einen Bildschirm */
+@media (min-width:900px) and (min-height:520px){
+html:has(.spielt){font-size:clamp(16px,min(1.171vw,2.353vh),24px)}
+.spielt{height:100vh;height:100dvh;overflow:hidden}.spielt main{min-height:0;padding-bottom:8px}.spielt footer{background:var(--stein);font-size:13px;line-height:1;padding-bottom:6px}.spielt footer a{color:var(--ink);min-height:24px}
+.brett{flex-direction:row;min-height:0}.links{width:30%;border-bottom:0;border-right:3px solid var(--ink)}.links .hoch{display:block;position:absolute;inset:0;height:100%}.links .quer{display:none}
+.rechts{overflow:auto;padding:1.4rem 2.2rem;gap:1rem}.rechts::before,.rechts::after{content:"";margin:auto}
+.tier{transform:translateY(calc(var(--n,0)*-29.6px))}
+/* Tablet quer: Tastenfeld rechts neben der Aufgabe */
+.rechts:has(.tasten){display:grid;grid-template-columns:minmax(0,1fr) minmax(0,17rem);grid-auto-rows:auto;align-content:center;column-gap:1.8rem}.rechts:has(.tasten)::before,.rechts:has(.tasten)::after{content:none}.rechts:has(.tasten)>*{grid-column:1}
+.rechts .tasten{grid-column:2!important;grid-row:1/span 7;align-self:center;grid-template-columns:repeat(4,minmax(0,1fr))}.tasten button{order:0;grid-column:span var(--q)}.rechts:has(.tasten) input[type=text]{width:6.4em}.rechts:has(.tasten) label:has(+label) input,.rechts:has(.tasten) label+label input{width:4.4em}.rechts .tasten button{min-height:3.5rem}
+}
+@media not all and (min-width:900px) and (min-height:520px){.leiste h1{font-size:18px}.stand{font-size:15px;gap:2px 14px}}
+@media(min-width:641px) and (orientation:portrait){html:has(.spielt){font-size:20px}.links .quer{max-height:24vh}.rechts{padding:26px 28px;gap:18px;justify-content:center}.rechts .tasten button{min-height:60px}}
+@media(max-width:560px){.spielt .leiste{gap:10px;white-space:nowrap}.leiste h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.spielt .oben>a svg{width:52px;height:52px}.spielt header{padding:4px 14px}.spielt main{padding:10px 10px 12px}.rechts{padding:14px;gap:10px;font-size:1rem}.rechts h2{font-size:1.35rem}.frage{font-size:1.22rem}.rechts input[type=text]{width:6.6em;min-height:50px}.rechts form button{min-height:50px}.klassenwahl b{font-size:.8rem;line-height:1.25}.meldung{font-size:1rem}}
+@media print{.spielt header,.spielt footer,.tasten{display:none}}

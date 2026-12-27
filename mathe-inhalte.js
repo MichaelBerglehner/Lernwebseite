@@ -719,36 +719,9 @@ dat10: {
   ],
   videos: [],
 },
-apa: {
-  titel: "Abschlussprüfungen", bild: "bilder/mathe/ap10.svg", info: "Mathematik I", zeichen: "AP",
-  merke: [
-    "Teil A löst du ohne Taschenrechner. Die zugelassene Formelsammlung darfst du benutzen.",
-    "In der Prüfung 2025 waren für Teil A 35 Minuten vorgesehen und für die ganze Prüfung 170 Minuten.",
-    "In Teil B darfst du nach der Abgabe von Teil A alle zugelassenen Hilfsmittel benutzen.",
-    "Übe mit Uhr und vergleiche erst danach mit der Lösung.",
-  ],
-  links: [
-    ["Prüfung 2026", [["Aufgaben", "https://www.isb.bayern.de/fileadmin/user_upload/Realschule/Leistungserhebungen/Abschlusspruefung/Mathematik/2026/2026_mi_ht.pdf"], ["Lösungen", "https://www.isb.bayern.de/fileadmin/user_upload/Realschule/Leistungserhebungen/Abschlusspruefung/Mathematik/2026/2026_mi_ht_l.pdf"]]],
-    ["Prüfung 2025", [["Aufgaben", "https://www.isb.bayern.de/fileadmin/user_upload/Realschule/Leistungserhebungen/Abschlusspruefung/Mathematik/2025/2025_mi_ht.pdf"], ["Lösungen", "https://www.isb.bayern.de/fileadmin/user_upload/Realschule/Leistungserhebungen/Abschlusspruefung/Mathematik/2025/2025_mi_ht_l.pdf"]]],
-    ["Prüfung 2024", [["Aufgaben", "https://www.isb.bayern.de/fileadmin/user_upload/Realschule/Leistungserhebungen/Abschlusspruefung/Mathematik/2024/2024_mi_ht.pdf"], ["Lösungen", "https://www.isb.bayern.de/fileadmin/user_upload/Realschule/Leistungserhebungen/Abschlusspruefung/Mathematik/2024/2024_mi_ht_l.pdf"]]],
-    ["Mehr zum Üben", [["Alle Jahrgänge", "https://www.isb.bayern.de/schularten/realschule/leistungserhebungen/abschlusspruefungen/mathematik/"], ["Beispielaufgaben", "https://www.isb.bayern.de/schularten/realschule/leistungserhebungen/abschlusspruefungen/mathematik/informationen/beispielaufgaben/"], ["Formelsammlung", "https://www.isb.bayern.de/schularten/realschule/faecher/mathematik/formelsammlung-realschule/"]]],
-  ],
-},
-apb: {
-  titel: "Abschlussprüfungen", bild: "bilder/mathe/ap10.svg", info: "Mathematik II (Zweig II/III)", zeichen: "AP",
-  merke: [
-    "Teil A löst du ohne Taschenrechner. Die zugelassene Formelsammlung darfst du benutzen.",
-    "In der Prüfung 2025 waren für Teil A 35 Minuten vorgesehen und für die ganze Prüfung 170 Minuten.",
-    "In Teil B darfst du nach der Abgabe von Teil A alle zugelassenen Hilfsmittel benutzen.",
-    "Übe mit Uhr und vergleiche erst danach mit der Lösung.",
-  ],
-  links: [
-    ["Prüfung 2026", [["Aufgaben", "https://www.isb.bayern.de/fileadmin/user_upload/Realschule/Leistungserhebungen/Abschlusspruefung/Mathematik/2026/2026_mii_ht.pdf"], ["Lösungen", "https://www.isb.bayern.de/fileadmin/user_upload/Realschule/Leistungserhebungen/Abschlusspruefung/Mathematik/2026/2026_mii_ht_l.pdf"]]],
-    ["Prüfung 2025", [["Aufgaben", "https://www.isb.bayern.de/fileadmin/user_upload/Realschule/Leistungserhebungen/Abschlusspruefung/Mathematik/2025/2025_mii_ht.pdf"], ["Lösungen", "https://www.isb.bayern.de/fileadmin/user_upload/Realschule/Leistungserhebungen/Abschlusspruefung/Mathematik/2025/2025_mii_ht_l.pdf"]]],
-    ["Prüfung 2024", [["Aufgaben", "https://www.isb.bayern.de/fileadmin/user_upload/Realschule/Leistungserhebungen/Abschlusspruefung/Mathematik/2024/2024_mii_ht.pdf"], ["Lösungen", "https://www.isb.bayern.de/fileadmin/user_upload/Realschule/Leistungserhebungen/Abschlusspruefung/Mathematik/2024/2024_mii_ht_l.pdf"]]],
-    ["Mehr zum Üben", [["Alle Jahrgänge", "https://www.isb.bayern.de/schularten/realschule/leistungserhebungen/abschlusspruefungen/mathematik/"], ["Beispielaufgaben", "https://www.isb.bayern.de/schularten/realschule/leistungserhebungen/abschlusspruefungen/mathematik/informationen/beispielaufgaben/"], ["Formelsammlung", "https://www.isb.bayern.de/schularten/realschule/faecher/mathematik/formelsammlung-realschule/"]]],
-  ],
-},
+// Die Abschlussprüfungen haben eine eigene Seite: "zu" ist die Adresse, die sich beim Anklicken öffnet
+apa: {titel: "Abschlussprüfungen", bild: "bilder/mathe/ap10.svg", info: "Mathematik I", zu: "pruefungen.html#m1"},
+apb: {titel: "Abschlussprüfungen", bild: "bilder/mathe/ap10.svg", info: "Mathematik II (Zweig II/III)", zu: "pruefungen.html#m2"},
 };
 
 /* KLASSEN: Lernbereiche in der Reihenfolge des LehrplanPLUS. ["kürzel", "Name"] = in dieser Klasse anderer Name. -i = Zweig I, -ii = Zweig II / III */

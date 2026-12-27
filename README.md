@@ -14,6 +14,11 @@ Kostenlose Lernwebseite für Mathematik und Informatik an der Realschule in Baye
 | `informatik.html` | Informatik: Klassenauswahl und Themen |
 | `informatik-inhalte.js` | Texte, Aufgaben und Video-Links für Informatik, gleicher Aufbau wie bei Mathematik |
 | `lernen.css` und `lernen.js` | Aussehen und Funktionen, die beide Fachseiten gemeinsam nutzen |
+| `spiele.html`, `spiele.js` und `spiele.css` | Lernspiele: Übersicht, Rahmen und Aussehen |
+| `spiele/` | Jedes Spiel hat eine eigene Datei, zum Beispiel `training.js` für das 10-Minuten-Training. In `aufgaben.js` stehen alle Zufallsaufgaben und ganz unten, welche Aufgaben in welcher Klasse vorkommen. |
+| `pruefungen.html` und `pruefungen.js` | Abschlussprüfungen: Auswahl, Termin mit Countdown, Ablauf und Links zu den echten Prüfungen |
+| `pruefung-inhalte.js` | Texte, Termine und Links der Abschlussprüfungen. Hier trägst du jedes Jahr den neuen Termin und die neue Prüfung ein. |
+| `antworten.js` | Prüft Antworten in den Spielen und beim Prüfungstraining: Zahlen, Brüche, Terme und Funktionsgleichungen, auch wenn sie anders geschrieben sind |
 | `impressum.html` | Impressum |
 | `datenschutz.html` | Datenschutzerklärung |
 | `arbeitsblaetter/` | Die Arbeitsblätter als PDF und die QR-Codes dazu. Eigenes Blatt: PDF mit demselben Namen hier hochladen, dann bleiben Link und QR-Code gleich. |
@@ -37,6 +42,7 @@ Kostenlose Lernwebseite für Mathematik und Informatik an der Realschule in Baye
 | `bilder/web/` | Die Zeichnungen der Bildersammlung für eigene Webseiten |
 | `medien/` | Countdown (Ton) und Raketenstart (Film) für Modul 2.8.4, beide selbst erzeugt |
 | `bilder/informatik/` | Bilder der Kacheln in Informatik. Welches Modul in welcher Klasse steht, legst du unten in `informatik-inhalte.js` bei `KLASSEN` fest. |
+| `bilder/spiele/` | Bilder der Lernspiele und das Eichhörnchen |
 | `bilder/mathe/` | Bilder der Kacheln in Mathematik. Eigenes Bild: Datei hier hochladen und in `mathe-inhalte.js` bei `bild` den Namen eintragen. |
 | `bilder/` | Bilder, zurzeit die Logos von Python (Marke der Python Software Foundation) und Scratch (Marke der Scratch Foundation) |
 | `schriften/` | Schriftarten der Seite mit Lizenzen |
@@ -59,8 +65,7 @@ Mit Strg + F findest du in `index.html` schnell die richtige Stelle:
 | Zeile unter der Überschrift | `class="unter"` |
 | Größe von Überschrift und Logo | `--k` |
 | Kacheln | `id="kacheln"` |
-| Text hinter den Kacheln | `const B=` und `id="leer"` |
-| Farben der Kacheln | `.blau` und `.gruen` |
+| Farben der Kacheln | `.blau`, `.gruen`, `.orange` und `.lila` |
 | Logo | `class="logo"` |
 | Zeichnung der Schule | `class="schule"` |
 | Eichhörnchen auf dem Ahorn | `<!-- Eichhörnchen -->` |
@@ -80,6 +85,10 @@ Aufträge in der Webwerkstatt ändern: Es geht genauso, such nach `art: "web"`. 
 Leistungsnachweis in der Webwerkstatt: Öffnet man eine ZIP-Datei, in der `pruefung.json` steckt, zeigt die Webwerkstatt die Aufgaben daraus und blendet alle Hilfen aus. Wie die Datei aufgebaut ist, steht oben in `web.js`. **Prüfungen und Lösungen nie hier hochladen**, denn alles auf GitHub ist öffentlich.
 
 Probeprüfung ändern: `uebung/probepruefung.zip` herunterladen und entpacken. In `pruefung.json` stehen bei `aufgaben` die Texte, die Punkte und bei `p`, was die Auswertung prüft. Danach alle Dateien wieder als ZIP mit demselben Namen packen und hochladen. Angabe und Musterlösung sind eigene PDF-Dateien. Alle drei zusammen erzeugt `werkstatt/probe284.py`.
+
+Neuer Prüfungstermin: In `pruefung-inhalte.js` bei `termine` das Datum ergänzen, zum Beispiel `"2028-06-26"`. Angezeigt wird immer der nächste Termin, der Countdown rechnet sich selbst aus. Neue Prüfungen des ISB kommen bei `mathePruefungen` mit der Jahreszahl dazu.
+
+Aufgabe im 10-Minuten-Training ändern: In `spiele/aufgaben.js` steht jede Aufgabe in einer Zeile, zum Beispiel `rabatt` für „Rabatt und Aufschlag“. `z(2,9)` ist eine Zufallszahl von 2 bis 9. Bei `f` steht die Frage, bei `a` die Lösung, bei `h` der Tipp und bei `l` der Lösungsweg.
 
 Eigenes Bild in die Bildersammlung aufnehmen: Datei in `bilder/web/` hochladen und ganz unten in `webvorlagen.js` bei `WEBSAMMLUNG` eine Zeile mit Name und Dateiname ergänzen.
 

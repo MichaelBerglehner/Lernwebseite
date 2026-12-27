@@ -36,9 +36,9 @@ function kapitel(p,i){
 function liste(k){
   const p=KLASSEN[k+"-i"]?k+'-'+zweig:String(k);
   haupt.innerHTML=`<div class="zeile"><h2>${mathe?"Lernbereiche":"Module"} in Klasse ${k}</h2>${KLASSEN[k+"-i"]?`<nav class="zweig" aria-label="Wahlpflichtfächergruppe">${mathe?"":"<span>Zweig</span>"}${gruppen(k).map(g=>`<a href="#${k}-${g[0]}"${g.includes(zweig)?' aria-current="true"':''}${mathe?'':` aria-label="Zweig ${g.map(z=>ZWEIGE[z]).join(' und ')}"`}>${g.map(z=>ZWEIGE[z]).join(' / ')}</a>`).join('')}</nav>`:''}</div>
-  <ul class="themen">${KLASSEN[p].map((x,i)=>{const t=THEMEN[id(x)],[n,g]=stand(id(x),t),
-    innen=`${bild(t,i)}<h3><span>${vor(p,i,x)}${titel(x)}</span></h3>${n?`<small>${n} von ${g} gelöst</small>`:t.merke||t.kapitel?"":"<small>Kommt bald</small>"}`;
-    return `<li>${t.merke||t.kapitel?`<a href="#${p}-${id(x)}">${innen}</a>`:`<div class="bald">${innen}</div>`}</li>`}).join('')}</ul>${KLASSEN[p].length?'':`<p class="leer">Im Zweig ${ZWEIGE[zweig]} gibt es in Klasse ${k} keine Module.</p>`}`;
+  <ul class="themen">${KLASSEN[p].map((x,i)=>{const t=THEMEN[id(x)],[n,g]=t.zu?[0,0]:stand(id(x),t),da=t.merke||t.kapitel||t.zu,
+    innen=`${bild(t,i)}<h3><span>${vor(p,i,x)}${titel(x)}</span></h3>${n?`<small>${n} von ${g} gelöst</small>`:da?"":"<small>Kommt bald</small>"}`;
+    return `<li>${da?`<a href="${t.zu||`#${p}-${id(x)}`}">${innen}</a>`:`<div class="bald">${innen}</div>`}</li>`}).join('')}</ul>${KLASSEN[p].length?'':`<p class="leer">Im Zweig ${ZWEIGE[zweig]} gibt es in Klasse ${k} keine Module.</p>`}`;
 }
 // Eine Aufgabe zeichnen und zum Leben erwecken
 // Beginnt eine Frage mit einem Bild oder einem Stück Code, steht es links und die Frage rechts daneben
@@ -60,13 +60,12 @@ function frageAktiv(q,auf,fertigDamit){
 function thema(p,i,c,anker){
   const r=KLASSEN[p],x=r[i],m=id(x),K=c>=0&&THEMEN[m].kapitel,t=K?K[c]:THEMEN[m],key=K?m+"."+(c+1):m,name=K?t.titel:titel(x),wort=K?"Nächstes Kapitel":mathe?"Nächstes Thema":"Nächstes Modul";
   const danach=K?K[c+1]&&[`#${p}-${m}-${c+2}`,K[c+1].titel,wort]:r[i+1]&&(THEMEN[id(r[i+1])].merke||THEMEN[id(r[i+1])].kapitel)?[`#${p}-${id(r[i+1])}`,titel(r[i+1]),wort]:null;
-  const heft=`<div class="heft"><div><h3>${t.links?"So läuft die Prüfung":"Hefteintrag"}</h3><ul>${t.merke?.map(m=>`<li>${m}</li>`).join('')}</ul></div>${t.beispiel?`<div class="bsp"><b>Beispiel: ${t.beispiel[0]}</b><ol>${t.beispiel.slice(1).map(m=>`<li>${m}</li>`).join('')}</ol></div>`:''}</div>`;
+  const heft=`<div class="heft"><div><h3>Hefteintrag</h3><ul>${t.merke?.map(m=>`<li>${m}</li>`).join('')}</ul></div>${t.beispiel?`<div class="bsp"><b>Beispiel: ${t.beispiel[0]}</b><ol>${t.beispiel.slice(1).map(m=>`<li>${m}</li>`).join('')}</ol></div>`:''}</div>`;
   const erste={art:"start",g:"start",anker:"start",titel:name,bild:t.bild,info:mathe?t.info:""},n=t.aufgaben?.length;
-  const F=[t.schritte?{...erste,html:STUNDE.start(t)}:t.links?{...erste,art:"heft",html:heft}:mathe?{...erste,art:"heft",html:heft}:{...erste,html:`<p class="gross-text">${t.info||""}</p><p>Auf dich warten ${n} Aufgaben.</p>`}];
+  const F=[t.schritte?{...erste,html:STUNDE.start(t)}:mathe?{...erste,art:"heft",html:heft}:{...erste,html:`<p class="gross-text">${t.info||""}</p><p>Auf dich warten ${n} Aufgaben.</p>`}];
   if(t.schritte)F.push(...STUNDE.folien(t,{frage,aktiv:frageAktiv,stimmt,tipps:tippsZu}));
-  else if(t.links)F.push({art:"links",name:"Prüfungen",titel:"Prüfungen zum Üben",g:"links",anker:"pruefungen",info:"Die Links öffnen die Seiten des ISB, des Staatsinstituts für Schulqualität und Bildungsforschung.",html:t.links.map(([n,l])=>`<div class="pruef"><h3>${esc(n)}</h3>${l.map(([a,u])=>`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(a)}</a>`).join('')}</div>`).join('')});
   else F.push(...t.aufgaben.map((a,j)=>({art:"aufgaben",name:"Löse",titel:`Aufgabe ${j+1}`,g:"a"+j,anker:String(j+1),zaehl:`Aufgabe ${j+1} von ${n}`,kurz:"Offen",key:j,pruefbar:true,html:frage(a,j),tipps:tippsZu(a),aktiv:(el,gut)=>frageAktiv(el.querySelector('.q'),a,gut)})));
-  if(!t.links){const e={art:"ende",g:"ende",anker:"ende",titel:"Geschafft!"},z=F.findIndex(f=>f.zusatz);z<0?F.push(e):F.splice(z,0,e)}
+  const e={art:"ende",g:"ende",anker:"ende",titel:"Geschafft!"},z=F.findIndex(f=>f.zusatz);z<0?F.push(e):F.splice(z,0,e);
   FOLIEN.bau({basis:`#${p}-${m}${K?"-"+(c+1):""}`,titel:K?(t.ohne?"":c+1+": ")+name:vor(p,i,x)+name,zur:[`#${p}${K?"-"+m:""}`,K?"Alle Kapitel":"Klasse "+parseInt(p)],folien:F,danach,fertig:geloest[key]=geloest[key]||new Set,
     schluss:(t.arbeitsblatt&&!t.blattname?"<p>Speichere jetzt dein Arbeitsblatt auf dem Tablet.</p>":"")+(t.videos?.length?`<p>Videos zum Thema: ${t.videos.map(([n,u])=>`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(n)}</a>`).join(", ")}</p>`:"")},anker);
 }
@@ -76,6 +75,7 @@ function zeige(e){
   $('#klassen').innerHTML=STUFEN.map((n,i)=>`<a href="#${n}" style="height:${56+i*9}px" aria-label="Klasse ${n}"${n==k?' aria-current="page"':''}>${n}</a>`).join('');
   const p=KLASSEN[k+"-i"]?k+'-'+zweig:String(k),i=KLASSEN[p].findIndex(x=>id(x)==h[0]);
   const c=h[1]-1,T=i>=0&&THEMEN[h[0]];
+  if(T?.zu)return location.replace(T.zu);
   FOLIEN.weg();
   T?.kapitel?T.kapitel[c]?thema(p,i,c,anker):kapitel(p,i):T?.merke?thema(p,i,-1,anker):liste(k);
   if(e)scrollTo(0,0);
