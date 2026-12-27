@@ -10,6 +10,9 @@ const nummer=(p,i)=>i+(id(KLASSEN[p][0]).startsWith("gw")?0:1);
 const mitNr=x=>mathe&&!id(x).startsWith("ap");
 // Klassen, für die es Inhalte gibt (steht in KLASSEN)
 const STUFEN=[...new Set(Object.keys(KLASSEN).map(k=>parseInt(k)))].sort((a,b)=>a-b);
+// Zweige der Fachseite. In KLASSEN steht der Zweig hinter der Klasse, zum Beispiel "8-iiib".
+const ZWEIGE=mathe?{i:"Zweig I",ii:"Zweig II / III"}:{i:"I",ii:"II",iiia:"IIIa",iiib:"IIIb"};
+const vor=(p,i,x)=>mathe?(mitNr(x)?nummer(p,i)+": ":""):THEMEN[id(x)].nr+": ";
 const lang=z=>z.replace(/<[^>]*>|&\w+;/g,"-").length>11?" lang":"";
 const bild=(t,i)=>t.bild?`<img class="foto" src="${esc(t.bild)}" alt="" loading="lazy">`:`<span class="zeichen f${i%6}${lang(t.zeichen||"")}" aria-hidden="true">${t.zeichen||""}</span>`;
 const geloest={};let zweig='i';            // Fortschritt gilt nur, solange die Seite offen ist
@@ -22,14 +25,14 @@ function stimmt(ein,soll){
 }
 function liste(k){
   const p=KLASSEN[k+"-i"]?k+'-'+zweig:String(k);
-  haupt.innerHTML=`<div class="zeile"><h2>${mathe?"Lernbereiche":"Themen"} in Klasse ${k}</h2>${KLASSEN[k+"-i"]?`<nav class="zweig" aria-label="Wahlpflichtfächergruppe"><a href="#${k}-i"${zweig=='i'?' aria-current="true"':''}>Zweig I</a><a href="#${k}-ii"${zweig=='ii'?' aria-current="true"':''}>Zweig II / III</a></nav>`:''}</div>
+  haupt.innerHTML=`<div class="zeile"><h2>${mathe?"Lernbereiche":"Module"} in Klasse ${k}</h2>${KLASSEN[k+"-i"]?`<nav class="zweig" aria-label="Wahlpflichtfächergruppe">${mathe?"":"<span>Zweig</span>"}${Object.entries(ZWEIGE).map(([z,n])=>`<a href="#${k}-${z}"${z==zweig?' aria-current="true"':''}${mathe?'':` aria-label="Zweig ${n}"`}>${n}</a>`).join('')}</nav>`:''}</div>
   <ul class="themen">${KLASSEN[p].map((x,i)=>{const t=THEMEN[id(x)],n=(geloest[id(x)]||new Set).size,g=t.aufgaben?.length,
-    innen=`${bild(t,i)}<h3><span>${mitNr(x)?nummer(p,i)+": ":""}${titel(x)}</span></h3>${n?`<small>${n} von ${g} gelöst</small>`:t.merke?"":"<small>Kommt bald</small>"}`;
-    return `<li>${t.merke?`<a href="#${p}-${id(x)}">${innen}</a>`:`<div class="bald">${innen}</div>`}</li>`}).join('')}</ul>`;
+    innen=`${bild(t,i)}<h3><span>${vor(p,i,x)}${titel(x)}</span></h3>${n?`<small>${n} von ${g} gelöst</small>`:t.merke?"":"<small>Kommt bald</small>"}`;
+    return `<li>${t.merke?`<a href="#${p}-${id(x)}">${innen}</a>`:`<div class="bald">${innen}</div>`}</li>`}).join('')}</ul>${KLASSEN[p].length?'':`<p class="leer">Im Zweig ${ZWEIGE[zweig]} gibt es in Klasse ${k} keine Module.</p>`}`;
 }
 function thema(p,i){
   const r=KLASSEN[p],x=r[i],t=THEMEN[id(x)],k=parseInt(p),fertig=geloest[id(x)]=geloest[id(x)]||new Set,nb=j=>r[j]&&THEMEN[id(r[j])].merke?r[j]:null;
-  haupt.innerHTML=`<a class="zur" href="#${p}">← Übersicht Klasse ${k}</a>${mitNr(x)?`<p class="nr">${nummer(p,i)?"Lernbereich "+nummer(p,i):"Grundwissen"}</p>`:""}<div class="lernen">
+  haupt.innerHTML=`<a class="zur" href="#${p}">← Übersicht Klasse ${k}</a>${mitNr(x)?`<p class="nr">${nummer(p,i)?"Lernbereich "+nummer(p,i):"Grundwissen"}</p>`:t.nr?`<p class="nr">Modul ${t.nr}</p>`:""}<div class="lernen">
   <section><h2>${t.links?"So läuft die Prüfung":"Hefteintrag"}</h2><div class="heft"><h3>${titel(x)}</h3><ul>${t.merke.map(m=>`<li>${m}</li>`).join('')}</ul>${t.beispiel?`<div class="bsp"><b>Beispiel: ${t.beispiel[0]}</b><ol>${t.beispiel.slice(1).map(m=>`<li>${m}</li>`).join('')}</ol></div>`:''}</div></section>
   ${t.links?`<section><h2>Prüfungen zum Üben</h2>${t.links.map(([n,l])=>`<div class="q pruef"><h3>${esc(n)}</h3>${l.map(([a,u])=>`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(a)}</a>`).join('')}</div>`).join('')}<p class="quelle">Die Links öffnen die Seiten des ISB, des Staatsinstituts für Schulqualität und Bildungsforschung.</p></section>`:`<section><h2>Aufgaben</h2>${t.aufgaben.map(([f,a,l],n)=>`<div class="q"><p id="f${n}">${f}</p>${Array.isArray(a)?`<div class="wahl" role="group" aria-labelledby="f${n}">${a.map(o=>`<button type="button"${o[0]=='*'?' data-r':''}>${esc(o.replace(/^\*/,''))}</button>`).join('')}</div>`:`<form><input type="text" id="a${n}" aria-labelledby="f${n}" autocomplete="off" autocapitalize="off" placeholder="Deine Antwort"><button>Prüfen</button></form>`}<div class="antwort" role="status"></div><details><summary>Lösungsweg zeigen</summary><p>${l}</p></details></div>`).join('')}</section>
   <section class="video"><h2>Videos</h2>${t.videos?.length?t.videos.map(([n,u])=>`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(n)}</a>`).join(''):'<p>Zu diesem Thema gibt es noch kein Video.</p>'}</section>`}
@@ -44,7 +47,7 @@ function thema(p,i){
 }
 function zeige(e){
   const h=location.hash.slice(1).split('-');let k=+h.shift();if(!STUFEN.includes(k))k=STUFEN[0];
-  if(h[0]=='i'||h[0]=='ii')zweig=h.shift();
+  if(h[0] in ZWEIGE)zweig=h.shift();
   $('#klassen').innerHTML=STUFEN.map((n,i)=>`<a href="#${n}" style="height:${56+i*9}px" aria-label="Klasse ${n}"${n==k?' aria-current="page"':''}>${n}</a>`).join('');
   const p=KLASSEN[k+"-i"]?k+'-'+zweig:String(k),i=KLASSEN[p].findIndex(x=>id(x)==h[0]);
   i>=0&&THEMEN[h[0]].merke?thema(p,i):liste(k);

@@ -16,6 +16,7 @@ Kostenlose Lernwebseite für Mathematik und Informatik an der Realschule in Baye
 | `lernen.css` und `lernen.js` | Aussehen und Funktionen, die beide Fachseiten gemeinsam nutzen |
 | `impressum.html` | Impressum |
 | `datenschutz.html` | Datenschutzerklärung |
+| `bilder/informatik/` | Bilder der Kacheln in Informatik. Welches Modul in welcher Klasse steht, legst du unten in `informatik-inhalte.js` bei `KLASSEN` fest. |
 | `bilder/mathe/` | Bilder der Kacheln in Mathematik. Eigenes Bild: Datei hier hochladen und in `mathe-inhalte.js` bei `bild` den Namen eintragen. |
 | `bilder/` | Bilder, zurzeit die Logos von Python (Marke der Python Software Foundation) und Scratch (Marke der Scratch Foundation) |
 | `schriften/` | Schriftarten der Seite mit Lizenzen |

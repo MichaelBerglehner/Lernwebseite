@@ -1,13 +1,15 @@
 /* Inhalte für Informatik. Diese Datei kannst du direkt auf GitHub bearbeiten.
 
-   THEMEN: kürzel: { titel, info, zeichen, merke:[...], beispiel:[Aufgabe, Schritt, Schritt ...], aufgaben:[[Frage, Antwort, Lösungsweg], ...], videos:[[Titel, Link], ...] }
+   THEMEN: kürzel: { nr, titel, bild, info, zeichen, merke:[...], beispiel:[Aufgabe, Schritt, Schritt ...], aufgaben:[[Frage, Antwort, Lösungsweg], ...], videos:[[Titel, Link], ...] }
+   nr                 = Nummer des Moduls im LehrplanPLUS, zum Beispiel "2.8.4".
+   bild               = Bilddatei der Kachel, zum Beispiel "bilder/informatik/i11.svg" (auch .jpg oder .png). Ohne bild erscheint das Zeichen.
    zeichen            = das große Zeichen oben in der Kachel.
    Antwort als Text   = Eingabefeld. Mehrere richtige Antworten mit ~ trennen, zum Beispiel "1/2~0,5".
    Antwort als Liste  = Auswahl. Vor der richtigen Antwort steht ein *.
    Themen ohne "merke" werden als "kommt bald" angezeigt. */
 const THEMEN = {
 i11: {
-  titel: "Texterfassung", info: "Zehnfingersystem und Arbeitsplatz", zeichen: "A S D F",
+  nr: "1.1", titel: "Texterfassung", bild: "bilder/informatik/i11.svg", info: "Zehnfingersystem und Arbeitsplatz", zeichen: "A S D F",
   merke: [
     "Grundstellung links: A S D F, rechts: J K L Ö.",
     "Die Zeigefinger finden F und J durch kleine Erhebungen.",
@@ -22,7 +24,7 @@ i11: {
   videos: [],
 },
 i12: {
-  titel: "Einführung in die Programmierung", info: "Anweisung, Wiederholung, Bedingung", zeichen: "<img src=\"bilder/scratch-logo.png\" alt=\"\">",
+  nr: "1.2", titel: "Einführung in die Programmierung", bild: "bilder/informatik/i12.svg", info: "Anweisung, Wiederholung, Bedingung", zeichen: "<img src=\"bilder/scratch-logo.png\" alt=\"\">",
   merke: [
     "Ein Algorithmus ist eine eindeutige Schritt-für-Schritt-Anleitung.",
     "Sequenz: Anweisungen nacheinander.",
@@ -37,7 +39,7 @@ i12: {
   videos: [],
 },
 i13: {
-  titel: "Einführung in die Textverarbeitung", info: "Zeichen, Absätze, Seiten formatieren", zeichen: "Abc",
+  nr: "1.3", titel: "Einführung in die Textverarbeitung", bild: "bilder/informatik/i13.svg", info: "Zeichen, Absätze, Seiten formatieren", zeichen: "Abc",
   merke: [
     "Objekte im Text: Zeichen, Absatz, Seite. Jedes hat eigene Attribute.",
     "Zeichen: Schriftart, Größe, Farbe. Absatz: Ausrichtung, Abstand, Einzug.",
@@ -52,22 +54,23 @@ i13: {
   videos: [],
 },
 i14: {
-  titel: "Informationsaustausch", info: "E-Mail, Regeln, Datenschutz", zeichen: "@",
+  nr: "1.4", titel: "Informationsaustausch", bild: "bilder/informatik/i14.svg", info: "Sender, Empfänger, Bit und Byte, Datenschutz", zeichen: "01101",
   merke: [
-    "An: Empfänger. Cc: Kopie, für alle sichtbar. Bcc: Kopie, für andere unsichtbar.",
-    "Zu jeder Mail gehören Betreff, Anrede und Gruß.",
-    "Keine unbekannten Anhänge öffnen und keine persönlichen Daten weitergeben.",
+    "Beim Informationsaustausch schickt ein Sender eine Nachricht über einen Kanal an einen Empfänger.",
+    "Damit beide sich verstehen, brauchen sie denselben Code, zum Beispiel Morse oder ASCII.",
+    "Computer codieren alles mit 0 und 1. Eine Stelle heißt Bit, 8 Bit sind 1 Byte.",
+    "Stellenwerte im Dualsystem: 1, 2, 4, 8, 16 …",
   ],
-  beispiel: ["E-Mail an eine Lehrkraft", "Betreff: „Frage zur Hausaufgabe, Klasse 6b“", "Anrede, Anliegen, Gruß mit vollem Namen"],
+  beispiel: ["Dualzahl 1011 umrechnen", "8 + 0 + 2 + 1", "Dezimal: 11"],
   aufgaben: [
-    ["In welches Feld gehören Adressen, die andere nicht sehen sollen?", ["An", "Cc", "*Bcc"], "Bcc steht für „blind carbon copy“, also unsichtbare Kopie."],
-    ["Du bekommst einen Anhang von einem unbekannten Absender. Was tust du?", ["öffnen und nachsehen", "*nicht öffnen", "an Freunde weiterleiten"], "Unbekannte Anhänge können Schadsoftware enthalten."],
-    ["Welches Zeichen trennt Benutzername und Domain in einer E-Mail-Adresse?", "@~at", "name@beispiel.de"],
+    ["Wandle die Dualzahl 1101 ins Dezimalsystem um.", "13", "8 + 4 + 0 + 1 = 13."],
+    ["Wie viele Bit hat ein Byte?", "8", "1 Byte = 8 Bit."],
+    ["Du schreibst Lena eine Nachricht. Wer ist der Empfänger?", ["du", "*Lena", "das Handy"], "Du bist der Sender, Lena empfängt die Nachricht. Das Netz ist der Kanal."],
   ],
   videos: [],
 },
 i15: {
-  titel: "Einführung in die Bildbearbeitung", info: "Pixel, Auflösung, Bildrechte", zeichen: "PNG",
+  nr: "1.5", titel: "Einführung in die Bildbearbeitung", bild: "bilder/informatik/i15.svg", info: "Pixel, Auflösung, Bildrechte", zeichen: "PNG",
   merke: [
     "Rasterbilder bestehen aus Pixeln.",
     "Beim Vergrößern werden Rasterbilder unscharf, Vektorgrafiken nicht.",
@@ -83,7 +86,7 @@ i15: {
   videos: [],
 },
 i16: {
-  titel: "Einführung in die Tabellenkalkulation", info: "Zellen, Formeln, Diagramme", zeichen: "=SUMME(A1:A5)",
+  nr: "1.6", titel: "Einführung in die Tabellenkalkulation", bild: "bilder/informatik/i16.svg", info: "Zellen, Formeln, Diagramme", zeichen: "=SUMME(A1:A5)",
   merke: [
     "Eine Zelle hat eine Adresse aus Spalte und Zeile, zum Beispiel B3.",
     "Jede Formel beginnt mit =.",
@@ -98,7 +101,7 @@ i16: {
   videos: [],
 },
 i17: {
-  titel: "Informationsbeschaffung und -präsentation", info: "Suchen, Quellen prüfen, Folien gestalten", zeichen: "www",
+  nr: "1.7", titel: "Informationsbeschaffung und -präsentation", bild: "bilder/informatik/i17.svg", info: "Suchen, Quellen prüfen, Folien gestalten", zeichen: "www",
   merke: [
     "Prüfe jede Quelle: Wer schreibt? Wann? Mit welcher Absicht?",
     "Gib Quellen immer an.",
@@ -113,22 +116,23 @@ i17: {
   videos: [],
 },
 i18: {
-  titel: "Grundlagen elektronischer Datenverarbeitung", info: "EVA-Prinzip, Binärsystem, Speicher", zeichen: "01101",
+  nr: "1.8", titel: "Grundlagen elektronischer Datenverarbeitung", bild: "bilder/informatik/i18.svg", info: "EVA-Prinzip, Aufbau des Computers, Dateien", zeichen: "EVA",
   merke: [
-    "EVA: Eingabe, Verarbeitung, Ausgabe.",
-    "Computer rechnen binär, also nur mit 0 und 1. Stellenwerte: 1, 2, 4, 8, 16 …",
-    "8 Bit = 1 Byte",
+    "EVA-Prinzip: Eingabe, Verarbeitung, Ausgabe.",
+    "Der Prozessor (CPU) rechnet und steuert. Der Arbeitsspeicher (RAM) ist schnell, verliert aber ohne Strom seinen Inhalt.",
+    "Das Betriebssystem verwaltet Geräte, Programme und Dateien.",
+    "Sichere wichtige Dateien zusätzlich an einem anderen Ort (Backup).",
   ],
-  beispiel: ["Binärzahl 1011 umrechnen", "8 + 0 + 2 + 1", "Dezimal: 11"],
+  beispiel: ["Du tippst einen Text und druckst ihn", "Eingabe: Tastatur", "Verarbeitung: Prozessor", "Ausgabe: Drucker"],
   aufgaben: [
-    ["Wandle die Binärzahl 1101 ins Dezimalsystem um.", "13", "8 + 4 + 0 + 1 = 13."],
-    ["Wie viele Bit hat ein Byte?", "8", "1 Byte = 8 Bit."],
     ["Was ist ein Ausgabegerät?", ["Tastatur", "*Drucker", "Maus"], "Der Drucker gibt Daten aus, Tastatur und Maus geben sie ein."],
+    ["Welcher Speicher verliert seinen Inhalt, wenn der Strom weg ist?", ["*Arbeitsspeicher", "Festplatte", "USB-Stick"], "Darum speicherst du deine Arbeit regelmäßig als Datei."],
+    ["Was ist ein Betriebssystem?", ["Word", "*Linux", "Google"], "Linux, Windows, macOS, Android und iOS sind Betriebssysteme."],
   ],
   videos: [],
 },
 i19: {
-  titel: "Digitale Medien", info: "Sicherheit, Rechte, bewusster Umgang", zeichen: "****",
+  nr: "1.9", titel: "Digitale Medien", bild: "bilder/informatik/i19.svg", info: "Sicherheit, Rechte, bewusster Umgang", zeichen: "****",
   merke: [
     "Sichere Passwörter sind lang, einmalig und nicht zu erraten.",
     "Recht am eigenen Bild: Vor dem Veröffentlichen fragst du die abgebildeten Personen.",
@@ -142,27 +146,29 @@ i19: {
   ],
   videos: [],
 },
-i21: {
-  titel: "Textverarbeitung I und II", info: "Formatvorlagen, Geschäftsbrief, Serienbrief", zeichen: "„Text“",
+i211: {
+  nr: "2.1.1", titel: "Textverarbeitung I", bild: "bilder/informatik/i211.svg", info: "Geschäftsbrief, Bewerbung, Tabulatoren", zeichen: "Brief",
   merke: [
-    "Formatvorlagen halten lange Dokumente einheitlich.",
-    "Aus Überschriften-Vorlagen entsteht ein automatisches Inhaltsverzeichnis.",
-    "Serienbrief: ein Hauptdokument und eine Datenquelle.",
+    "Ein Geschäftsbrief hat einen festen Aufbau nach DIN 5008: Absender, Empfänger, Datum, Betreff, Anrede, Text, Gruß.",
+    "Das Wort „Betreff“ schreibst du nicht hin. Die Betreffzeile steht ohne Punkt am Ende.",
+    "Mit Tabulatoren richtest du Text genau aus, nicht mit Leerzeichen.",
+    "Zur Bewerbung gehören Anschreiben, Lebenslauf und Zeugnisse.",
   ],
-  beispiel: ["Serienbrief erstellen", "Hauptdokument mit Datenquelle verbinden", "Seriendruckfelder einfügen und zusammenführen"],
+  beispiel: ["Anschreiben für ein Praktikum", "Betreff: Bewerbung um ein Praktikum als Mediengestalterin", "Anrede: Sehr geehrte Frau Huber,", "Gruß: Mit freundlichen Grüßen"],
   aufgaben: [
-    ["Woraus entsteht ein automatisches Inhaltsverzeichnis?", ["*aus Überschriften-Formatvorlagen", "aus fett gedrucktem Text", "aus Kopfzeilen"], "Das Programm sammelt alle Absätze mit Überschriften-Vorlage."],
-    ["Was braucht ein Serienbrief außer dem Hauptdokument?", ["ein Makro", "*eine Datenquelle", "eine Grafik"], "Die Datenquelle liefert zum Beispiel Namen und Adressen."],
-    ["Du änderst die Vorlage „Überschrift 1“. Was passiert?", ["nur die nächste ändert sich", "nichts", "*alle Überschriften 1 ändern sich"], "Die Formatierung hängt an der Vorlage."],
+    ["Womit richtest du Text in Spalten sauber aus?", ["mit Leerzeichen", "*mit Tabulatoren", "mit Bindestrichen"], "Leerzeichen sind je nach Schriftart unterschiedlich breit, Tabulatoren stehen fest."],
+    ["Welcher Gruß passt in einen Geschäftsbrief?", ["Ciao", "*Mit freundlichen Grüßen", "Bis dann"], "Das ist die übliche höfliche Grußformel."],
+    ["Nach „Sehr geehrte Frau Huber,“ beginnt der Text …", ["*klein", "immer groß"], "Nach dem Komma schreibst du klein weiter, außer das erste Wort ist ein Nomen oder eine Höflichkeitsanrede wie „Sie“."],
   ],
   videos: [],
 },
-i22: {
-  titel: "Tabellenkalkulation I und II", info: "Bezüge, WENN-Funktion, Auswertung", zeichen: "=WENN(…)",
+i221: {
+  nr: "2.2.1", titel: "Tabellenkalkulation I", bild: "bilder/informatik/i221.svg", info: "WENN-Funktion, Sortieren, bedingte Formatierung", zeichen: "=WENN(…)",
   merke: [
     "Relativer Bezug (A1) wandert beim Kopieren mit, absoluter ($A$1) bleibt fest.",
-    "=WENN(Bedingung; Dann; Sonst)",
-    "=SUMME, =MITTELWERT, =MAX und =ZÄHLENWENN werten Daten aus.",
+    "Zweiseitige Auswahl: =WENN(Bedingung; Dann; Sonst)",
+    "Bedingte Formatierung färbt Zellen automatisch, zum Beispiel alle Werte unter 0 rot.",
+    "Auf ein anderes Tabellenblatt greifst du so zu: =Tabelle2!A1",
   ],
   beispiel: ["Bestanden ab 50 Punkten (Punkte in B2)", "=WENN(B2>=50;\"ja\";\"nein\")", "Bei 62 Punkten erscheint: ja"],
   aufgaben: [
@@ -172,23 +178,39 @@ i22: {
   ],
   videos: [],
 },
-i23: {
-  titel: "Datenbanksysteme I und II", info: "Tabellen, Schlüssel, Abfragen mit SQL", zeichen: "SQL",
+i222: {
+  nr: "2.2.2", titel: "Tabellenkalkulation II", bild: "bilder/informatik/i222.svg", info: "Mehrstufige Auswahl, UND/ODER, Filter", zeichen: "=UND(…)",
   merke: [
-    "Zeile = Datensatz, Spalte = Datenfeld.",
-    "Der Primärschlüssel kennzeichnet jeden Datensatz eindeutig.",
-    "<code>SELECT Spalten FROM Tabelle WHERE Bedingung</code>",
+    "Mehrstufige Auswahl: In eine WENN-Funktion setzt du eine weitere WENN-Funktion.",
+    "UND ist wahr, wenn alle Bedingungen stimmen. ODER ist wahr, wenn mindestens eine stimmt.",
+    "Ein Filter zeigt nur passende Zeilen. Die anderen sind ausgeblendet, nicht gelöscht.",
+    "Die Gültigkeitsprüfung verhindert falsche Eingaben, der Zellschutz verhindert Änderungen.",
   ],
-  beispiel: ["Alle Namen aus Klasse 9a", "<code>SELECT Name FROM Schueler</code>", "<code>WHERE Klasse = '9a'</code>"],
+  beispiel: ["Rabatt nach Menge (Menge in A2)", "=WENN(A2>=100;10%;WENN(A2>=50;5%;0%))", "Bei 60 Stück: nicht ab 100, aber ab 50. Ergebnis: 5%"],
   aufgaben: [
-    ["Was kennzeichnet einen Datensatz eindeutig?", ["Fremdschlüssel", "*Primärschlüssel", "Datentyp"], "Jeder Primärschlüssel kommt nur einmal vor."],
-    ["Mit welchem SQL-Wort filterst du Datensätze?", "WHERE", "Nach WHERE steht die Bedingung."],
-    ["Was liefert <code>SELECT * FROM Buch</code>?", ["nur die erste Zeile", "die Anzahl der Bücher", "*alle Felder aller Bücher"], "Der Stern steht für alle Spalten."],
+    ["A1 = 8 und B1 = 3. Was ergibt =UND(A1>5;B1>5)?", ["WAHR", "*FALSCH"], "A1 ist größer als 5, B1 aber nicht. Bei UND müssen beide Bedingungen stimmen."],
+    ["A2 = 120. Wie viel Prozent zeigt =WENN(A2>=100;10%;WENN(A2>=50;5%;0%))?", "10%~10", "120 ist mindestens 100, also gilt gleich der erste Fall."],
+    ["Du filterst eine Liste nach „Klasse 9“. Was passiert mit den anderen Zeilen?", ["Sie werden gelöscht", "*Sie werden ausgeblendet", "Sie werden rot"], "Wenn du den Filter entfernst, sind alle Zeilen wieder da."],
   ],
   videos: [],
 },
-i24a: {
-  titel: "Technisches Zeichnen", info: "Ansichten, Linienarten, Bemaßung", zeichen: "90 mm",
+i231: {
+  nr: "2.3.1", titel: "Datenbanksysteme I", bild: "bilder/informatik/i231.svg", info: "Tabelle, Abfrage, Formular, Bericht", zeichen: "DB",
+  merke: [
+    "Zeile = Datensatz, Spalte = Datenfeld.",
+    "Der Primärschlüssel kennzeichnet jeden Datensatz eindeutig.",
+    "Tabellen speichern Daten, Abfragen filtern sie, Formulare helfen beim Eingeben, Berichte beim Drucken.",
+  ],
+  beispiel: ["Alle Schüler der 10a finden", "Abfrage für die Tabelle Schüler anlegen", "Felder Name und Klasse auswählen", "Bedingung bei Klasse: \"10a\""],
+  aufgaben: [
+    ["Was kennzeichnet einen Datensatz eindeutig?", ["das erste Feld", "*der Primärschlüssel", "der Datentyp"], "Jeder Primärschlüssel kommt nur einmal vor."],
+    ["Womit suchst du alle Kunden aus München heraus?", ["*mit einer Abfrage", "mit einem Formular", "mit einem Bericht"], "In der Abfrage steht die Bedingung Ort = \"München\"."],
+    ["Eine Tabelle hat 5 Felder und 30 Datensätze. Wie viele Zeilen mit Daten hat sie?", "30", "Jeder Datensatz ist eine Zeile, jedes Feld eine Spalte."],
+  ],
+  videos: [],
+},
+i241: {
+  nr: "2.4.1", titel: "Grundlagen des Technischen Zeichnens", bild: "bilder/informatik/i241.svg", info: "Ansichten, Linienarten, Bemaßung", zeichen: "90 mm",
   merke: [
     "Drei Ansichten: Vorderansicht, Seitenansicht von links, Draufsicht.",
     "Sichtbare Kanten: breite Volllinie. Verdeckte Kanten: Strichlinie. Mittellinien: Strichpunktlinie.",
@@ -202,8 +224,8 @@ i24a: {
   ],
   videos: [],
 },
-i24b: {
-  titel: "CAD und 3D-Konstruktion", info: "Vom Volumenkörper bis zur Produktentwicklung", zeichen: "3D",
+i242: {
+  nr: "2.4.2", titel: "Grundlagen des Computer Aided Design", bild: "bilder/informatik/i242.svg", info: "Skizze, Extrusion, 3D-Körper", zeichen: "3D",
   merke: [
     "Aus einer 2D-Skizze entsteht durch Extrusion ein 3D-Körper.",
     "Boolesche Operationen: vereinigen, abziehen, Schnittmenge.",
@@ -217,8 +239,23 @@ i24b: {
   ],
   videos: [],
 },
-i25: {
-  titel: "Datennetze I und II", info: "IP-Adresse, Router, Dienste", zeichen: "192.168.0.1",
+i246: {
+  nr: "2.4.6", titel: "Produktentwicklung", bild: "bilder/informatik/i246.svg", info: "Von der Idee zum gedruckten 3D-Modell", zeichen: "Idee",
+  merke: [
+    "Phasen: Aufgabe klären, Ideen sammeln, entwerfen, ausarbeiten, testen und verbessern.",
+    "Ein Prototyp ist ein erstes Muster, mit dem man das Produkt ausprobiert.",
+    "Rapid Prototyping: Ein 3D-Drucker baut das Modell schnell Schicht für Schicht auf.",
+  ],
+  beispiel: ["Handyhalter entwickeln", "Anforderung: Handy steht schräg und fest", "Entwurf als 3D-Modell", "Drucken, ausprobieren, verbessern"],
+  aufgaben: [
+    ["Wie heißt ein erstes Muster zum Ausprobieren?", "Prototyp", "Am Prototyp erkennst du Fehler, bevor viele Stücke hergestellt werden."],
+    ["Wie baut ein 3D-Drucker ein Modell auf?", ["*Schicht für Schicht", "aus einem Block gefräst", "in einem Guss"], "Schicht auf Schicht wächst das Modell in die Höhe."],
+    ["Ein Modell ist 20 mm hoch, jede Schicht 0,2 mm. Wie viele Schichten sind es?", "100", "20 : 0,2 = 100."],
+  ],
+  videos: [],
+},
+i251: {
+  nr: "2.5.1", titel: "Datennetze I", bild: "bilder/informatik/i251.svg", info: "IP-Adresse, Router, Dienste", zeichen: "192.168.0.1",
   merke: [
     "Jedes Gerät im Netz braucht eine eindeutige IP-Adresse.",
     "Switch: verbindet Geräte in einem Netz. Router: verbindet verschiedene Netze.",
@@ -232,8 +269,8 @@ i25: {
   ],
   videos: [],
 },
-i26a: {
-  titel: "Algorithmen modellieren und codieren", info: "Struktogramm, Variablen, Schleifen", zeichen: "<img class=\"weiss\" src=\"bilder/python-logo.png\" alt=\"\">",
+i261: {
+  nr: "2.6.1", titel: "Modellieren und Codieren von Algorithmen", bild: "bilder/informatik/i261.svg", info: "Struktogramm, Variablen, Schleifen", zeichen: "<img class=\"weiss\" src=\"bilder/python-logo.png\" alt=\"\">",
   merke: [
     "Variablen speichern Werte, die sich ändern können.",
     "Zählschleife: feste Anzahl. Bedingte Schleife: solange eine Bedingung gilt.",
@@ -247,8 +284,8 @@ i26a: {
   ],
   videos: [],
 },
-i26b: {
-  titel: "Objektorientierte Softwareentwicklung", info: "Klasse, Objekt, Attribut, Methode", zeichen: "{ }",
+i262: {
+  nr: "2.6.2", titel: "Objektorientierte Softwareentwicklung", info: "Klasse, Objekt, Attribut, Methode", zeichen: "{ }",
   merke: [
     "Klasse: Bauplan. Objekt: ein konkretes Exemplar.",
     "Attribute sind Eigenschaften, Methoden sind Fähigkeiten.",
@@ -262,8 +299,8 @@ i26b: {
   ],
   videos: [],
 },
-i27a: {
-  titel: "Logische Schaltungen", info: "UND, ODER, NICHT, Wahrheitstabellen", zeichen: "1 0 1",
+i271: {
+  nr: "2.7.1", titel: "Logische Schaltungen", info: "UND, ODER, NICHT, Wahrheitstabellen", zeichen: "1 0 1",
   merke: [
     "UND: 1 nur, wenn beide Eingänge 1 sind.",
     "ODER: 1, wenn mindestens ein Eingang 1 ist.",
@@ -277,8 +314,8 @@ i27a: {
   ],
   videos: [],
 },
-i27b: {
-  titel: "Robotik und eingebettete Systeme", info: "Sensor, Steuerung, Aktor", zeichen: "if … else",
+i272: {
+  nr: "2.7.2", titel: "Robotik und eingebettete Systeme", info: "Sensor, Steuerung, Aktor", zeichen: "if … else",
   merke: [
     "Sensoren messen, zum Beispiel Licht oder Abstand.",
     "Der Mikrocontroller verarbeitet die Messwerte.",
@@ -292,8 +329,8 @@ i27b: {
   ],
   videos: [],
 },
-i27c: {
-  titel: "Künstliche Intelligenz", info: "Maschinelles Lernen, Daten, Grenzen", zeichen: "KI",
+i273: {
+  nr: "2.7.3", titel: "Künstliche Intelligenz", bild: "bilder/informatik/i273.svg", info: "Maschinelles Lernen, Daten, Grenzen", zeichen: "KI",
   merke: [
     "Beim maschinellen Lernen findet ein System Muster in Trainingsdaten.",
     "Schlechte oder einseitige Daten führen zu schlechten Ergebnissen.",
@@ -308,7 +345,7 @@ i27c: {
   videos: [],
 },
 i281: {
-  titel: "Computergrafik", info: "Farbmodelle, Raster und Vektor", zeichen: "RGB",
+  nr: "2.8.1", titel: "Computergrafik", bild: "bilder/informatik/i281.svg", info: "Farbmodelle, Raster und Vektor", zeichen: "RGB",
   merke: [
     "RGB: Rot, Grün, Blau für Bildschirme.",
     "CMYK: Cyan, Magenta, Gelb, Schwarz für den Druck.",
@@ -323,7 +360,7 @@ i281: {
   videos: [],
 },
 i282: {
-  titel: "Computeranimation", info: "Einzelbilder, Schlüsselbilder, Tweening", zeichen: "24 fps",
+  nr: "2.8.2", titel: "Computeranimation", bild: "bilder/informatik/i282.svg", info: "Einzelbilder, Schlüsselbilder, Tweening", zeichen: "24 fps",
   merke: [
     "Eine Animation besteht aus vielen Einzelbildern (Frames).",
     "Schlüsselbilder legen Anfang und Ende einer Bewegung fest.",
@@ -338,7 +375,7 @@ i282: {
   videos: [],
 },
 i283: {
-  titel: "Audio und Video", info: "Aufnehmen, schneiden, exportieren", zeichen: "MP3",
+  nr: "2.8.3", titel: "Audio und Video", bild: "bilder/informatik/i283.svg", info: "Aufnehmen, schneiden, exportieren", zeichen: "MP3",
   merke: [
     "Abtastrate: Messungen pro Sekunde, bei der CD 44 100 Hz.",
     "Storyboard: Plan mit den einzelnen Szenen.",
@@ -353,7 +390,7 @@ i283: {
   videos: [],
 },
 i284: {
-  titel: "Webdesign", info: "HTML für Inhalt, CSS für Aussehen", zeichen: "&lt;/&gt;",
+  nr: "2.8.4", titel: "Webdesign", bild: "bilder/informatik/i284.svg", info: "HTML für Inhalt, CSS für Aussehen", zeichen: "&lt;/&gt;",
   merke: [
     "HTML beschreibt den Inhalt, CSS das Aussehen.",
     "Elemente haben Start- und End-Tag: <code>&lt;p&gt;Text&lt;/p&gt;</code>",
@@ -368,7 +405,7 @@ i284: {
   videos: [],
 },
 i285: {
-  titel: "IT-Projekt", info: "Planen, umsetzen, präsentieren", zeichen: "1 → 2 → 3",
+  nr: "2.8.5", titel: "IT-Projekt", bild: "bilder/informatik/i285.svg", info: "Planen, umsetzen, präsentieren", zeichen: "1 → 2 → 3",
   merke: [
     "Phasen: Ziel festlegen, planen, umsetzen, testen, präsentieren.",
     "Meilensteine sind wichtige Zwischenziele mit Termin.",
@@ -384,11 +421,21 @@ i285: {
 },
 };
 
-/* KLASSEN: welche Themen in welcher Klasse stehen */
+/* KLASSEN: Modulverteilung der Schule. Klasse 6 und 7 für alle, ab Klasse 8 je Zweig (i, ii, iiia, iiib).
+   Module, die hier nicht stehen, sind auf der Webseite nicht zu sehen (zurzeit i262, i271 und i272). */
 const KLASSEN = {
-  "6": ["i11", "i12", "i13", "i14", "i15"],
-  "7": ["i16", "i17", "i18"],
-  "8": ["i19", "i21", "i22", "i24a"],
-  "9": ["i23", "i24b", "i25", "i26a", "i27a", "i281", "i282", "i283"],
-  "10": ["i26b", "i27b", "i27c", "i284", "i285"],
+  "6": ["i11", "i17"],
+  "7": ["i12", "i13", "i15", "i18"],
+  "8-i": ["i14", "i16", "i19", "i241", "i242", "i285"],
+  "8-ii": ["i14", "i16", "i19", "i285"],
+  "8-iiia": ["i14", "i16", "i19", "i285"],
+  "8-iiib": ["i14", "i16", "i19", "i241", "i242", "i285"],
+  "9-i": ["i211", "i221", "i222", "i246", "i284", "i261"],
+  "9-ii": ["i211", "i221", "i222", "i251"],
+  "9-iiia": ["i211", "i221", "i222", "i251"],
+  "9-iiib": ["i211", "i221", "i222", "i251"],
+  "10-i": ["i231", "i251", "i273", "i283"],
+  "10-ii": ["i231", "i283"],
+  "10-iiia": [],
+  "10-iiib": ["i281", "i282"],
 };
