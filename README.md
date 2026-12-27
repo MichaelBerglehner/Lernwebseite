@@ -62,6 +62,7 @@ Mit Strg + F findest du in `index.html` schnell die richtige Stelle:
 | Farben der Kacheln | `.blau` und `.gruen` |
 | Logo | `class="logo"` |
 | Zeichnung der Schule | `class="schule"` |
+| Eichhörnchen auf dem Ahorn | `<!-- Eichhörnchen -->` |
 
 Die Titelseite passt sich der Bildschirmhöhe an, damit man nicht scrollen muss. Längere Texte in den Kacheln machen die Zeichnung der Schule kleiner.
 
