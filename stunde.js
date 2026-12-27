@@ -3,7 +3,8 @@
    tabelle (kopf + zeilen, Lücken als [[Lösung]]), frei (Felder [[Frage, Beispiel-Lösung], ...]), finde (teile [[Text, Grund oder ""], ...]),
    aufgaben (wie bei den Themen), werkzeug (name, daten), auftrag (Liste), blatt (Aufgabe auf dem Arbeitsblatt, mit loesung oder kontrolle),
    excel (wie blatt, dazu datei: Excel-Datei im Ordner excel),
-   video (url, text, fragen, quelle: öffnet das Video auf YouTube), bei finde: chat: true zeigt die Stellen als Chat-Nachrichten,
+   video (url, text, fragen, quelle: öffnet das Video auf YouTube), bei finde: chat: true zeigt die Stellen als Chat-Nachrichten, bild zeigt ein Bild dazu,
+   vektor und pixel (Aufträge in der Vektorwerkstatt oder Pixelwerkstatt, siehe werkstatt.js: text, bild, start, ziel, datei, auftraege; k ist die Kurzform für die Liste),
    memo (Kartenpaare [[blau, gelb], ...]), schloesser (Aufgaben nacheinander, ende), check (Liste zum Abhaken).
    Dazu bei jedem Schritt möglich: hilfe (Liste mit Tipps, die nacheinander erscheinen), min (Minuten), blatt (Nummer der Aufgabe auf dem Arbeitsblatt), stopp (Hinweis zum Besprechen),
    zusatz ("Für Schnelle" oder "Hausaufgabe", zählt nicht zur Zeit). Beim Kapitel: arbeitsblatt (PDF) und material (was man braucht). */
@@ -12,7 +13,12 @@ const misch=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.r
 const wahl=(liste,name)=>`<select aria-label="${name}"><option value="">…</option>${misch([...new Set(liste)]).map(w=>`<option>${w}</option>`).join("")}</select>`;
 const L=/\[\[(.*?)\]\]/g;
 const pruefen='<div class="pruefzeile"><button type="button" class="pr">Prüfen</button><button type="button" class="hell lo">Lösung zeigen</button><div class="antwort" role="status"></div></div>';
-const PRUEFBAR=["luecke","paare","ordnen","tabelle","finde","memo"];
+const PRUEFBAR=["luecke","paare","ordnen","tabelle","finde","memo","vektor","pixel"];
+// Vektorwerkstatt und Pixelwerkstatt werden erst geladen, wenn man sie braucht
+const VERSION=(document.currentScript?.src.match(/\?.*$/)||[""])[0];let geladen=null;
+const werkstatt=()=>geladen=geladen||(async()=>{const l=document.createElement("link");l.rel="stylesheet";l.href="werkstatt.css"+VERSION;document.head.append(l);
+  for(const f of ["pfade","schriftformen","vorlagen","werkstatt","vektor","pixel"])await new Promise((ja,nein)=>{const s=document.createElement("script");s.src=f+".js"+VERSION;s.onload=ja;s.onerror=()=>nein(new Error(f));document.head.append(s)})})().catch(e=>{geladen=null;throw e});
+const PROGRAMM={vektor:"Vektorwerkstatt",pixel:"Pixelwerkstatt"};
 const anzahl=k=>k.schritte.reduce((n,s)=>n+(s.aufgaben?.length||+PRUEFBAR.includes(s.art)),0);
 const absatz=T=>T.map(t=>/^<(div|ul|ol)/.test(t)?t:`<p>${t}</p>`).join("");
 const html={
@@ -22,7 +28,7 @@ paare:s=>`${s.bild?`<div class="mit-bild${s.paare.length>6?" hoch":""}"><img cla
 ordnen:s=>`<ul class="ordnen${s.dinge.length>5?" viele":""}">${s.dinge.map(([a],i)=>`<li><b>${a}</b><span role="group" aria-label="${a}">${s.gruppen.map((g,j)=>`<button type="button" data-g="${j}" aria-pressed="false">${g}</button>`).join("")}</span></li>`).join("")}</ul>`+pruefen,
 tabelle:s=>{let i=0;const feld=c=>String(c).replace(L,()=>`<input type="text" autocomplete="off" autocapitalize="off" aria-label="Feld ${++i}">`);return `<div class="tabelle${s.breit?" breit":""}"><table>${s.kopf?`<thead><tr>${s.kopf.map(k=>`<th scope="col">${feld(k)}</th>`).join("")}</tr></thead>`:""}<tbody>${s.zeilen.map(z=>`<tr>${z.map((c,j)=>`<${j?"td":'th scope="row"'}>${feld(c)}</${j?"td":"th"}>`).join("")}</tr>`).join("")}</tbody></table></div>`+pruefen},
 frei:s=>`${s.felder.map(([f,m],i)=>`<label class="frei"><b>${f}</b><textarea rows="${s.zeilen||2}"></textarea></label>`).join("")}${s.felder.some(f=>f[1])?`<details><summary>Beispiel-Lösung zeigen</summary><ul>${s.felder.filter(f=>f[1]).map(([f,m])=>`<li>${m}</li>`).join("")}</ul></details>`:""}<p class="quelle">Deine Texte werden nicht gespeichert. Schreib sie ab oder drucke diese Seite.</p><div class="knoepfe"><button type="button" class="hell druck">Seite drucken</button></div>`,
-finde:s=>`<div class="suche"><div class="profil${s.chat?" chatform":""}">${s.teile.map(([t],i)=>`<button type="button" aria-pressed="false">${t}</button>`).join("")}</div><div><p class="stand" role="status"></p><ul class="gruende"></ul></div></div>`,
+finde:s=>`<div class="suche${s.bild?" mitbild":""}"><div class="profil${s.chat?" chatform":""}">${s.teile.map(([t],i)=>`<button type="button" aria-pressed="false">${t}</button>`).join("")}</div><div>${s.bild?`<img src="${s.bild}" alt="${s.alt||""}">`:""}<p class="stand" role="status"></p><ul class="gruende"></ul></div></div>`,
 werkzeug:()=>'<div class="wz"></div>',
 blatt:s=>`${absatz(s.text)}${s.datei?`<p><a class="laden${s.noch?" hell":""}" href="excel/${s.datei}.xlsx" download>${s.noch?"Datei noch einmal laden":"Excel-Datei herunterladen"}</a></p>`:""}${s.kontrolle?`<form class="kontrolle"><label><b>${s.kontrolle.frage}</b><input type="text" inputmode="numeric" autocomplete="off"></label><button>Lösung öffnen</button></form><div class="antwort" role="status"></div><div class="loesung" hidden>${s.loesung}</div>`:s.loesung?`<details><summary>Lösung vergleichen</summary><div class="loesung">${s.loesung}</div></details>`:""}`,
 memo:s=>`<div class="memo">${misch(s.paare.flatMap(([a,b],i)=>[[a,i,"a"],[b,i,"b"]])).map(([t,i,k])=>`<button type="button" class="${k}" data-i="${i}" aria-pressed="false">${t}</button>`).join("")}</div><p class="stand" role="status"></p>`,
@@ -31,12 +37,13 @@ video:s=>`${absatz(s.text)}<p><a class="laden" href="${s.url}" target="_blank" r
 auftrag:s=>`<ol>${s.liste.map(m=>`<li>${m}</li>`).join("")}</ol>`,
 };
 html.excel=html.blatt;
+html.vektor=html.pixel=s=>`<div class="ws-start">${s.bild?`<img src="${s.bild}" alt="${s.alt||""}">`:""}<div>${absatz(s.text||[])}<ol class="auftraege">${s.auftraege.map(a=>`<li>${a.k||a.t}</li>`).join("")}</ol><p><button type="button" class="laden auf">${PROGRAMM[s.art]} öffnen</button></p><p class="quelle" role="status"></p></div></div>`;
 // Hilfe zu den einzelnen Arten: Texte aus dem Feld hilfe und Tipps, die direkt in der Aufgabe helfen
 const halb=(F,soll)=>{F.forEach((f,i)=>{if(f.value!=soll[i])misch([...f.options].filter(o=>o.value&&o.value!=soll[i])).slice(1).forEach(o=>o.remove())});return "In jedem offenen Feld stehen jetzt nur noch zwei Möglichkeiten."};
 const eins=(F,soll,gleich)=>{const i=F.findIndex((f,j)=>!f.value.trim()||!gleich(f.value,soll[j]));if(i<0)return "Alle Felder stimmen. Klicke auf „Prüfen“.";F[i].value=soll[i].split("~")[0];F[i].classList.remove("nein");F[i].classList.add("ja");return `Ein Feld ist ausgefüllt: ${F[i].value}`};
 const gleichText=(a,b)=>a==b;
 function tipps(s,h){
-  const T=[...(s.hilfe||[])],wahl=e=>[...e.querySelectorAll("select")],loesungen=()=>s.art=="paare"?s.paare.map(p=>p[1]):[...s.text.matchAll(L)].map(m=>m[1]);
+  const T=[...(s.hilfe||[]),...(PROGRAMM[s.art]?[`Öffne die ${PROGRAMM[s.art]}. Dort hat jeder Auftrag einen eigenen Tipp-Knopf, der dir auch das richtige Werkzeug zeigt.`]:[])],wahl=e=>[...e.querySelectorAll("select")],loesungen=()=>s.art=="paare"?s.paare.map(p=>p[1]):[...s.text.matchAll(L)].map(m=>m[1]);
   if(s.art=="luecke"||s.art=="paare")T.push(e=>halb(wahl(e),loesungen()),e=>eins(wahl(e),loesungen(),gleichText));
   if(s.art=="tabelle"){const soll=()=>[...[...(s.kopf||[]),...s.zeilen.flat()].join("|").matchAll(L)].map(m=>m[1]),f=e=>eins([...e.querySelectorAll("input")],soll(),h.stimmt);T.push(f,f)}
   if(s.art=="ordnen"){const f=e=>{const Z=[...e.querySelectorAll("li")],i=Z.findIndex((z,j)=>z.querySelector("[aria-pressed=true]")?.dataset.g!=s.dinge[j][1]);if(i<0)return "Alles ist richtig zugeordnet. Klicke auf „Prüfen“.";Z[i].className="ja";Z[i].querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.g==s.dinge[i][1]));return `„${s.dinge[i][0]}“ gehört zu „${s.gruppen[s.dinge[i][1]]}“.`};T.push(f,f)}
@@ -44,7 +51,7 @@ function tipps(s,h){
   if(s.art=="memo"){const f=e=>{const b=e.querySelector(".memo .a:not(:disabled)");return b?`Diese Karten gehören zusammen: „${s.paare[b.dataset.i][0]}“ und „${s.paare[b.dataset.i][1]}“`:"Du hast alle Paare gefunden."};T.push(f,f)}
   return T;
 }
-const NAME={video:"Schaut zusammen an",excel:"Arbeite in Excel",lies:"Lies",luecke:"Lückentext",paare:"Ordne zu",ordnen:"Entscheide",tabelle:"Fülle aus",frei:"Schreib auf",finde:"Finde die Fehler",aufgaben:"Löse",werkzeug:"Probier aus",auftrag:"Auftrag",blatt:"Arbeitsblatt",memo:"Finde die Paare",schloesser:"Knacke die Schlösser",check:"Hake ab"};
+const NAME={vektor:"Zeichne",pixel:"Bearbeite",video:"Schaut zusammen an",excel:"Arbeite in Excel",lies:"Lies",luecke:"Lückentext",paare:"Ordne zu",ordnen:"Entscheide",tabelle:"Fülle aus",frei:"Schreib auf",finde:"Finde die Fehler",aufgaben:"Löse",werkzeug:"Probier aus",auftrag:"Auftrag",blatt:"Arbeitsblatt",memo:"Finde die Paare",schloesser:"Knacke die Schlösser",check:"Hake ab"};
 // Felder vergleichen und einfärben
 function felder(el,F,soll,gleich,gut){
   const out=el.querySelector(".antwort"),wert=f=>f.value;
@@ -52,7 +59,9 @@ function felder(el,F,soll,gleich,gut){
     if(ok==F.length){out.className="antwort gut";out.textContent="Alles richtig!";gut()}else{out.className="antwort falsch";out.textContent=`${ok} von ${F.length} richtig.`+(leer?" Fülle auch die leeren Felder aus.":" Verbessere die rot markierten Felder.")}};
   el.querySelector(".lo").onclick=()=>{F.forEach((f,i)=>{f.value=soll[i].split("~")[0];f.classList.remove("nein");f.classList.add("ja")});out.className="antwort";out.textContent="So lautet die Lösung."};
 }
-function aktiv(el,s,h,gut){
+function aktiv(el,s,h,gut,ort){
+  if(PROGRAMM[s.art]){const k=el.querySelector(".auf"),m=el.querySelector(".quelle"),li=[...el.querySelectorAll(".auftraege li")],name=k.textContent;
+    k.onclick=async()=>{k.textContent="Wird geladen …";k.disabled=true;try{await werkstatt();await WERKSTATT.oeffne({schluessel:s.datei?s.art+"-"+s.datei:ort,...s,id:ort,standNeu:x=>li.forEach((l,i)=>l.classList.toggle("ok",!!x.ok[i])),gut,zu:()=>{m.textContent="Deine Zeichnung bleibt erhalten, bis du diese Seite schließt. Zum Aufheben: im Programm bei „Datei“ speichern."}})}catch(e){m.textContent="Das Programm konnte nicht geladen werden. Prüfe die Internetverbindung und versuche es noch einmal."}k.textContent=name;k.disabled=false}}
   if(s.art=="luecke")felder(el,[...el.querySelectorAll("select")],[...s.text.matchAll(L)].map(m=>m[1]),(a,b)=>a==b,gut);
   if(s.art=="paare")felder(el,[...el.querySelectorAll("select")],s.paare.map(p=>p[1]),(a,b)=>a==b,gut);
   if(s.art=="tabelle")felder(el,[...el.querySelectorAll("input")],[...[...(s.kopf||[]),...s.zeilen.flat()].join("|").matchAll(L)].map(m=>m[1]),h.stimmt,gut);
@@ -81,7 +90,7 @@ return {anzahl,start,folien(k,h){
   return k.schritte.flatMap((s,i)=>{
     const f={art:s.art,name:s.art=="video"&&s.zusatz?"Schau dir an":NAME[s.art],titel:s.titel,info:s.info,stopp:s.stopp,min:s.min,zusatz:s.zusatz,g:"s"+i,anker:String(i+1),pdf:s.blatt&&k.arbeitsblatt,zaehl:s.zusatz?"":`Schritt ${i+1} von ${pflicht}`,kurz:"Schritt "+(i+1)};
     if(s.blatt)f.name=s.art=="blatt"?"Arbeitsblatt, Aufgabe "+s.blatt:NAME[s.art]+" und Arbeitsblatt, Aufgabe "+s.blatt;
-    if(!s.aufgaben)return {...f,key:i,pruefbar:PRUEFBAR.includes(s.art),html:html[s.art](s),tipps:tipps(s,h),aktiv:(el,gut)=>aktiv(el,s,h,gut)};
+    if(!s.aufgaben)return {...f,key:i,pruefbar:PRUEFBAR.includes(s.art),html:html[s.art](s),tipps:tipps(s,h),aktiv:(el,gut)=>aktiv(el,s,h,gut,k.titel+i)};
     // Mehrere Aufgaben in einem Schritt: jede bekommt eine eigene Seite
     const n=s.aufgaben.length;
     return s.aufgaben.map((a,j)=>({...f,teil:j+1,von:n,anker:i+1+(j?"."+(j+1):""),stopp:j==n-1?s.stopp:"",key:i+"."+j,pruefbar:true,sperre:s.art=="schloesser",tipps:[...(s.hilfe||[]),...h.tipps(a)],html:h.frage(a,i+"-"+j)+(s.ende&&j==n-1?`<p class="ende" hidden>${s.ende}</p>`:""),

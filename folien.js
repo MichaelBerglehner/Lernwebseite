@@ -7,6 +7,8 @@ const haupt=document.querySelector("#inhalt"),oben=document.querySelector(".oben
 leiste.className="leiste";oben.insertBefore(leiste,oben.lastElementChild);
 const z=d=>`<svg class="zchn" viewBox="0 0 48 48" aria-hidden="true">${d}</svg>`;
 const ZEICHEN={
+vektor:'<path d="M8 38Q10 12 40 10" fill="none"/><path class="v" d="M3 33h10v10H3zM35 5h10v10H35z"/><path d="M13 9l14 9" fill="none" stroke-dasharray="4 3"/><circle cx="12" cy="8" r="4.5"/>',
+pixel:'<path d="M5 5h38v38H5z"/><path class="v" d="M5 5h13v13H5zM30 18h13v12H30zM18 30h12v13H18z"/><path d="M18 5v38M30 5v38M5 18h38M5 30h38"/>',
 video:'<rect x="4" y="7" width="40" height="30" rx="4"/><path class="v" d="M19 14l14 8-14 8z"/><path d="M14 43h20M24 37v6"/>',
 lies:'<path d="M24 12C18 7 10 7 5 9v29c5-2 13-2 19 3 6-5 14-5 19-3V9c-5-2-13-2-19 3z"/><path d="M24 12v29M11 17l7 1M11 25l7 1M37 17l-7 1M37 25l-7 1"/>',
 luecke:'<rect x="4" y="7" width="40" height="34" rx="4"/><path d="M10 17h6M38 17h-4M10 31h16"/><path class="v" d="M20 12h10v10H20zM30 26h8v10h-8z"/>',
@@ -86,6 +88,6 @@ function hilfe(e,f){
 }
 function weg(){A=null;document.body.classList.remove("folien");leiste.innerHTML=""}
 addEventListener("resize",()=>passt());document.fonts?.ready.then(()=>passt());
-addEventListener("keydown",e=>{if(!A||e.altKey||e.ctrlKey||e.metaKey||e.target.closest?.("input,select,textarea"))return;if(e.key=="ArrowRight"&&!haupt.querySelector(".vor").disabled&&!haupt.querySelector(".vor").hidden&&A.n+1<A.folien.length){e.preventDefault();geh(A.n+1)}if(e.key=="ArrowLeft"){e.preventDefault();geh(A.n-1)}});
+addEventListener("keydown",e=>{if(!A||document.body.classList.contains("ws-offen")||e.altKey||e.ctrlKey||e.metaKey||e.target.closest?.("input,select,textarea"))return;if(e.key=="ArrowRight"&&!haupt.querySelector(".vor").disabled&&!haupt.querySelector(".vor").hidden&&A.n+1<A.folien.length){e.preventDefault();geh(A.n+1)}if(e.key=="ArrowLeft"){e.preventDefault();geh(A.n-1)}});
 return {bau,weg};
 })();

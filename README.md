@@ -20,8 +20,15 @@ Kostenlose Lernwebseite für Mathematik und Informatik an der Realschule in Baye
 | `excel/` | Die Übungsdateien für Modul 1.6 zum Herunterladen. Gelbe Zellen werden grün, wenn das Ergebnis stimmt. |
 | `werkstatt/` | Programme, mit denen Claude Bilder, Stunden und Arbeitsblätter erzeugt. Für die Webseite selbst nicht nötig. |
 | `folien.js` | Zeigt den Inhalt jeder Kachel Seite für Seite: eine Aufgabe pro Bildschirm, Pfeile links und rechts, oben der Berg mit dem Fortschritt. |
-| `stunde.js` | Baut die Unterrichtsstunden in Informatik aus Schritten: Lesetext, Lückentext, Zuordnung, Tabelle, Freitext, Fehlersuche. Oben in der Datei stehen alle Arten. |
+| `stunde.js` | Baut die Unterrichtsstunden in Informatik aus Schritten: Lesetext, Lückentext, Zuordnung, Tabelle, Freitext, Fehlersuche, Zeichenprogramm. Oben in der Datei stehen alle Arten. |
 | `werkzeuge.js` | Die Werkzeuge zum Ausprobieren, zum Beispiel Morse-Übersetzer, Pixelbild, Post-Werkstatt, Selbstcheck und die Geschichten zum Entscheiden. |
+| `werkstatt.html` | Vektorwerkstatt und Pixelwerkstatt ohne Aufträge, zum freien Arbeiten |
+| `vektor.js` | Die Vektorwerkstatt (Modul 2.8.1): Zeichenprogramm für Vektorgrafiken, ähnlich wie Inkscape |
+| `pixel.js` | Die Pixelwerkstatt (Modul 2.8.1): Bildbearbeitung, ähnlich wie GIMP |
+| `werkstatt.js` und `werkstatt.css` | Rahmen und Aussehen, die beide Programme gemeinsam nutzen: Menüs, Auftragsleiste, Speichern |
+| `vorlagen.js` | Startbilder, Schablonen und Ziele für die Aufträge in beiden Programmen |
+| `pfade.js` und `schriftformen.js` | Rechnen mit Kurven und Umrisse der Schriften für die Vektorwerkstatt |
+| `bilder/werkstatt/` | Fotos und Skizzen zum Üben, mit Quellenangaben |
 | `bilder/informatik/` | Bilder der Kacheln in Informatik. Welches Modul in welcher Klasse steht, legst du unten in `informatik-inhalte.js` bei `KLASSEN` fest. |
 | `bilder/mathe/` | Bilder der Kacheln in Mathematik. Eigenes Bild: Datei hier hochladen und in `mathe-inhalte.js` bei `bild` den Namen eintragen. |
 | `bilder/` | Bilder, zurzeit die Logos von Python (Marke der Python Software Foundation) und Scratch (Marke der Scratch Foundation) |
@@ -57,6 +64,8 @@ Farben in den Kacheln: In `lernen.css` stehen bei `--ton` die Farben der linken 
 Tipps ändern: In `informatik-inhalte.js` steht bei jedem Schritt `hilfe: [ … ]`. Jede Zeile ist ein Tipp, sie erscheinen nacheinander. Zusatzaufgaben erkennst du an `zusatz: "Für Schnelle"`.
 
 Video austauschen: In `informatik-inhalte.js` nach `art: "video"` suchen und bei `url` die neue Adresse eintragen. Auch `quelle` und `fragen` anpassen.
+
+Aufträge in der Vektorwerkstatt oder Pixelwerkstatt ändern: In `informatik-inhalte.js` nach `art: "vektor"` oder `art: "pixel"` suchen. Bei `auftraege` steht je Auftrag der Text bei `t` und die Hilfe bei `tipp`. Bei `p` steht, was das Programm prüft. Lässt du `p` weg, hakt man den Auftrag selbst ab.
 
 Direkt zu einer Aufgabe verlinken: Klicke dich bis zur Aufgabe und kopiere die Adresse. `informatik.html#8-i-i14-3/5` öffnet zum Beispiel Kapitel 3, Schritt 5.
 
