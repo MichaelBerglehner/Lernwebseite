@@ -1,4 +1,4 @@
-const A=require('/home/claude/lernwebseite/antworten.js');let ok=0;const t=(e,s,r,m)=>{const x=A.passt(e,s);if(x.ok===r&&(!m||m.test(x.m||'')))ok++;else console.log('FEHLER',JSON.stringify(e),s,x)};
+const A=require(__dirname+'/../js/lernen/antworten.js');let ok=0;const t=(e,s,r,m)=>{const x=A.passt(e,s);if(x.ok===r&&(!m||m.test(x.m||'')))ok++;else console.log('FEHLER',JSON.stringify(e),s,x)};
 for(const e of ["(6|2)","6|2","6;2","6 ; 2","(6 | 2)","( 6 ; 2 )","6, 2","S(6|2)","AB = (6 | 2)","(6,0|2)"])t(e,"(6|2)",true);
 t("(2|6)","(6|2)",false,/vertauscht/);t("(6|3)","(6|2)",false,/erste/);t("6","(6|2)",false,/zwei Zahlen/);t("(-1|4)","(-1|4)",true);t("(−1 | 4)","(-1|4)",true);t("(1,27|6,2)","(≈1,27|≈6,20)",true);t("1,268;6,196","(≈1,27|≈6,20)",true);t("(1,3|6,2)","(≈1,27|≈6,20)",false);t("(0,5|-3)","(0,5|-3)",true);t("(1/2|-3)","(0,5|-3)",true);
 for(const e of ["y=log2(x+3)-1","log2(x+3)-1","y = log₂(x+3) − 1","log_2(x+3)-1","-1+log2(3+x)","y=log2(x+3) -1","log(2)(x+3)-1"])t(e,"y=log2(x+3)-1",true);

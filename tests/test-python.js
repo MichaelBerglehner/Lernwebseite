@@ -1,4 +1,4 @@
-const P=require('/home/claude/lernwebseite/python.js');const {execFileSync}=require('child_process');const fs=require('fs');let ok=0,bad=0;
+const P=require(__dirname+'/../js/pruefungen/python.js');const {execFileSync}=require('child_process');const fs=require('fs');let ok=0,bad=0;
 // Vergleich mit echtem Python
 const PROG=[
 ["x=3\ny=4\nprint(x+y, x*y, x/y, x//y, x%y, x**y)\nprint(-7//2, -7%3, 7.5//2, 2**-1, 10/5)\n"],
