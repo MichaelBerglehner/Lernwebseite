@@ -16,7 +16,7 @@ button{min-height:48px;padding:8px 22px;border:3px solid #11181b;border-radius:9
 <p>Diese Seite ist nur für die Pflege der Webseite. Sie zeigt zu jedem Eintrag aus <code>pruefung-videos.js</code> das Vorschaubild von YouTube. Gelöschte oder private Videos werden rot markiert. Beim Klick werden die Bilder von YouTube geladen.</p>
 <p><button type="button">Alle Videos prüfen</button> <span id="stand"></span></p>
 <div id="liste"></div>
-<script src="../pruefung-videos.js"></script>
+<script src="videos.js"></script>
 <script>
 document.querySelector("button").onclick=()=>{
   const liste=document.querySelector("#liste"),stand=document.querySelector("#stand");let alle=0,da=0,weg=0;liste.innerHTML="";

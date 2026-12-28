@@ -19,9 +19,9 @@ const klar=t=>{const e=document.createElement("textarea");e.innerHTML=t;return e
 const pruefen='<div class="pruefzeile"><button type="button" class="pr">Prüfen</button><button type="button" class="hell lo">Lösung zeigen</button><div class="antwort" role="status"></div></div>';
 const PRUEFBAR=["luecke","paare","ordnen","tabelle","finde","memo","vektor","pixel","web"];
 // Vektorwerkstatt, Pixelwerkstatt und Webwerkstatt werden erst geladen, wenn man sie braucht
-const VERSION=(document.currentScript?.src.match(/\?.*$/)||[""])[0],DATEIEN={zeichnen:["pfade","schriftformen","vorlagen","werkstatt","vektor","pixel"],web:["werkstatt","webcode","webvorlagen","web"]},geladen={},da=new Set;
+const VERSION=(document.currentScript?.src.match(/\?.*$/)||[""])[0],DATEIEN={zeichnen:["js/werkstatt/pfade","js/werkstatt/schriftformen","inhalte/informatik/vorlagen-2-8-1","js/werkstatt/werkstatt","js/werkstatt/vektor","js/werkstatt/pixel"],web:["js/werkstatt/werkstatt","js/werkstatt/webcode","inhalte/informatik/vorlagen-2-8-4","js/werkstatt/web"]},geladen={},da=new Set;
 const stil=f=>{if(da.has(f+".css"))return;da.add(f+".css");const l=document.createElement("link");l.rel="stylesheet";l.href=f+".css"+VERSION;document.head.append(l)};
-const werkstatt=art=>{const g=art=="web"?"web":"zeichnen";return geladen[g]=geladen[g]||(async()=>{stil("werkstatt");if(g=="web")stil("web");
+const werkstatt=art=>{const g=art=="web"?"web":"zeichnen";return geladen[g]=geladen[g]||(async()=>{stil("css/werkstatt");if(g=="web")stil("css/web");
   for(const f of DATEIEN[g]){if(da.has(f))continue;await new Promise((ja,nein)=>{const s=document.createElement("script");s.src=f+".js"+VERSION;s.onload=ja;s.onerror=()=>nein(new Error(f));document.head.append(s)});da.add(f)}})().catch(e=>{geladen[g]=null;throw e})};
 const PROGRAMM={vektor:"Vektorwerkstatt",pixel:"Pixelwerkstatt",web:"Webwerkstatt"};
 const anzahl=k=>k.schritte.reduce((n,s)=>n+(s.aufgaben?.length||+PRUEFBAR.includes(s.art)),0);
