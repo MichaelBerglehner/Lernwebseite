@@ -34,7 +34,7 @@ Die Seiten selbst liegen hier oben:
 | [`werkstatt.html`](werkstatt.html) | Vektorwerkstatt, Pixelwerkstatt und Webwerkstatt zum freien Arbeiten |
 | [`impressum.html`](impressum.html), [`datenschutz.html`](datenschutz.html) | Impressum und Datenschutzerklärung |
 
-`.nojekyll` ist leer. Die Datei sorgt dafür, dass GitHub die Seiten unverändert anzeigt. Bitte nicht löschen.
+`.nojekyll` ist leer. Die Datei sorgt dafür, dass GitHub die Seiten unverändert anzeigt. Bitte nicht löschen. In `.gitignore` steht, was nicht mit hochgeladen wird.
 
 ## Das möchte ich ändern
 
@@ -67,7 +67,7 @@ Es gibt kein Programm, das vorher laufen muss: Was in den Dateien steht, ist gen
 
 **Etwas rückgängig machen:** GitHub speichert jede Version. In der Datei oben rechts auf **History** klicken, die ältere Fassung öffnen und ihren Inhalt übernehmen.
 
-**Der Stand vor dem Aufräumen** im Dezember 2026 ist unter [`vor-dem-aufraeumen`](https://github.com/MichaelBerglehner/Lernwebseite/tree/vor-dem-aufraeumen) gespeichert.
+**Der Stand vor dem Aufräumen** am 28. Dezember 2026 ist [hier](https://github.com/MichaelBerglehner/Lernwebseite/tree/f6e7bfa) weiter vollständig zu sehen.
 
 ## Wichtig
 
