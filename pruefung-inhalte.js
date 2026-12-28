@@ -1,10 +1,11 @@
 /* Inhalte der Seite "Abschlussprüfungen" (pruefungen.html). Für jede Prüfung ein Eintrag:
    id = Teil hinter dem # in der Adresse, termine = Prüfungstage (Jahr-Monat-Tag, der nächste wird angezeigt), teile = Abschnitte des Zeitbalkens [Name, Minuten, Text],
-   ueben = Satz über den Kacheln zum Üben, punkte = das Wichtigste in Kürze (als Liste ["Jahr-Monat-Tag", "Text"] wird ein Punkt nur bis zu diesem Tag gezeigt), echte = Links zu den Prüfungen der letzten Jahre beim ISB. Neues Schuljahr: Termin und Links hier ergänzen.
+   ueben = Satz über den Kacheln zum Üben, punkte = das Wichtigste in Kürze (als Liste ["Jahr-Monat-Tag", "Text"] wird ein Punkt nur bis zu diesem Tag gezeigt),
+   echtText = Satz über den echten Prüfungen, echte = Links dazu, kuerzel = so heißt die Mathematikprüfung in den Dateinamen des ISB (mi oder mii).
+   Neues Schuljahr: Termin hier ergänzen. Neue Mathematikprüfung: Jahrgang in pruefung-videos.js ergänzen, die Links zum ISB entstehen dann von selbst.
    Termine 2027: Bekanntmachung vom 16. Dezember 2025 (BayMBl. 2026 Nr. 6). IT-Prüfung: Informationen des ISB. */
 const ISB="https://www.isb.bayern.de/",ISB_AP=ISB+"fileadmin/user_upload/Realschule/Leistungserhebungen/Abschlusspruefung/";
-const matheLinks=(name,j,k)=>[name,[["Aufgaben",`${ISB_AP}Mathematik/${j}/${j}_${k}.pdf`],["Lösungen",`${ISB_AP}Mathematik/${j}/${j}_${k}_l.pdf`]]];
-const mathePruefungen=k=>["2026","2025","2024"].flatMap(j=>[matheLinks("Prüfung "+j,j,k+"_ht"),matheLinks("Nachtermin "+j,j,k+"_nt")]);
+const MATHE_ECHT="Rechne zuerst mit der Uhr und vergleiche dann mit der Lösung. Verstehst du einen Schritt nicht, lass ihn dir im Video erklären. Aufgaben und Lösungen kommen vom ISB, das die Prüfungen in Bayern erstellt.";
 const MATHE_PUNKTE=[
   "In Teil A arbeitest du ohne Taschenrechner. Die zugelassene Formelsammlung darfst du benutzen.",
   "Nach 35 Minuten wird Teil A eingesammelt. Erst dann darfst du in Teil B den Taschenrechner benutzen.",
@@ -15,9 +16,9 @@ const MATHE_UEBEN="Jede Kachel dauert etwa 45 Minuten und übt eine Art von Aufg
 const MATHE_MEHR=["Mehr vom ISB",[["Alle Jahrgänge",ISB+"schularten/realschule/leistungserhebungen/abschlusspruefungen/mathematik/"],["Beispielaufgaben",ISB+"schularten/realschule/leistungserhebungen/abschlusspruefungen/mathematik/informationen/beispielaufgaben/"],["Formelsammlung",ISB+"schularten/realschule/faecher/mathematik/formelsammlung-realschule/"]]];
 const PRUEFUNGEN=[
 {id:"m1",titel:"Mathematik I",wer:"Für den Zweig I",termine:["2027-06-28"],zeit:"8:30 bis 11:50 Uhr",dauer:170,
-  teile:[["Teil A",35,"ohne Taschen\u00ADrechner"],["Teil B",135,"mit Taschen\u00ADrechner, vier Aufgaben"]],punkte:MATHE_PUNKTE,ueben:MATHE_UEBEN,echte:[...mathePruefungen("mi"),MATHE_MEHR]},
+  teile:[["Teil A",35,"ohne Taschen\u00ADrechner"],["Teil B",135,"mit Taschen\u00ADrechner, vier Aufgaben"]],punkte:MATHE_PUNKTE,ueben:MATHE_UEBEN,kuerzel:"mi",echtText:MATHE_ECHT,echte:[MATHE_MEHR]},
 {id:"m2",titel:"Mathematik II / III",wer:"Für die Zweige II, IIIa und IIIb. Auf dem Prüfungsblatt steht „Mathematik II“.",termine:["2027-06-28"],zeit:"8:30 bis 11:50 Uhr",dauer:170,
-  teile:[["Teil A",35,"ohne Taschen\u00ADrechner"],["Teil B",135,"mit Taschen\u00ADrechner, vier Aufgaben"]],punkte:MATHE_PUNKTE,ueben:MATHE_UEBEN,echte:[...mathePruefungen("mii"),MATHE_MEHR]},
+  teile:[["Teil A",35,"ohne Taschen\u00ADrechner"],["Teil B",135,"mit Taschen\u00ADrechner, vier Aufgaben"]],punkte:MATHE_PUNKTE,ueben:MATHE_UEBEN,kuerzel:"mii",echtText:MATHE_ECHT,echte:[MATHE_MEHR]},
 {id:"it",titel:"Informationstechnologie",wer:"Freiwillige Prüfung für alle Zweige, an Schulen, die mitmachen",termine:["2027-02-23","2028-03-14"],zeit:"Beginn zwischen 8:30 und 9:00 Uhr",dauer:140,
   teile:[["Modul 1",35,"20 Punkte"],["Modul 2",35,"20 Punkte"],["Modul 3",35,"20 Punkte"],["Modul 4",35,"20 Punkte"]],
   punkte:[
@@ -28,5 +29,6 @@ const PRUEFUNGEN=[
     ["2027-02-28","Du bist gerade in der 9. Klasse? Für die Prüfung 2028 meldest du dich bis Februar 2027 an. Frag deine IT-Lehrkraft, ob deine Schule mitmacht."],
   ],
   ueben:"Zu jedem der sechs Module gibt es eine Kachel mit Aufgaben, wie sie in der Prüfung vorkommen. Jede dauert etwa 45 Minuten.",
+  echtText:"Die Links öffnen die Seiten des ISB, das die Prüfungen in Bayern erstellt. Stell dir eine Uhr und vergleiche erst danach mit den Lösungen. Die Prüfung gibt es dort seit 2023.",
   echte:[...["2026","2025","2024","2023"].map(j=>["Prüfung "+j,[["Prüfung herunterladen (ZIP)",`${ISB_AP}Informationstechnologie/${j}_RS-IT-Abschlusspruefung.zip`]]]),["Mehr vom ISB",[["Alles zur IT-Prüfung",ISB+"schularten/realschule/leistungserhebungen/abschlusspruefungen/informationstechnologie/"]]]]},
 ];
