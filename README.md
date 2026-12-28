@@ -102,6 +102,8 @@ Neue Mathematikprüfung: In `pruefung-videos.js` bei `m1` (Mathematik I) und bei
 
 Lösungsvideo eintragen: Auf YouTube stehen in der Adresse hinter `v=` elf Zeichen, das ist die Kennung. In `pruefung-videos.js` beim Jahrgang und Prüfungsteil eintragen, zum Beispiel `B3:["o:e48P32N_ZcA 10:57"]`. Das `o` ist das Kürzel des Kanals, die Kürzel stehen oben bei `KANAELE`. Soll YouTube lieber in einem neuen Tab aufgehen statt auf der Seite, setz oben `VIDEO_AUF_DER_SEITE` auf `false`.
 
+Sind alle Videos noch da? Die Seite `werkstatt/videos-pruefen.html` öffnen und auf den Knopf klicken. Gelöschte Videos werden rot markiert. Am besten einmal im Jahr machen.
+
 Direkt zu einem Lösungsvideo verlinken: `pruefungen.html#m2/2025-h-b3` öffnet Mathematik II/III, Haupttermin 2025, Aufgabe B 3. Mit `n` statt `h` ist es der Nachtermin, `pruefungen.html#m1/2024` zeigt den ganzen Jahrgang.
 
 Aufgabe im 10-Minuten-Training ändern: In `spiele/aufgaben.js` steht jede Aufgabe in einer Zeile, zum Beispiel `rabatt` für „Rabatt und Aufschlag“. `z(2,9)` ist eine Zufallszahl von 2 bis 9. Bei `f` steht die Frage, bei `a` die Lösung, bei `h` der Tipp und bei `l` der Lösungsweg.

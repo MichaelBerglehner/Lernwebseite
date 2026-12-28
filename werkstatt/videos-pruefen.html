@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Lösungsvideos prüfen</title>
+<style>
+body{margin:0;padding:20px 24px 60px;background:#fff;color:#11181b;font:500 16px/1.5 Verdana,sans-serif}h1{margin:0 0 8px;font-size:28px}h2{margin:26px 0 8px;font-size:19px}p{max-width:75ch;margin:0 0 14px}
+button{min-height:48px;padding:8px 22px;border:3px solid #11181b;border-radius:99px;background:#ffd21f;font:700 18px Verdana,sans-serif;cursor:pointer}#stand{font-weight:700}.weg{background:#a3180f;color:#fff}
+.reihe{display:flex;flex-wrap:wrap;gap:6px}.reihe a{display:block;width:150px;color:inherit;font-size:12px;line-height:1.3;text-decoration:none;border:2px solid #cfd4d6;border-radius:6px;overflow:hidden}.reihe img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;background:#e6e9ea}.reihe span{display:block;padding:3px 6px;white-space:nowrap;overflow:hidden}.reihe .weg{border-color:#a3180f}
+</style>
+</head>
+<body>
+<h1>Lösungsvideos prüfen</h1>
+<p>Diese Seite ist nur für die Pflege der Webseite. Sie zeigt zu jedem Eintrag aus <code>pruefung-videos.js</code> das Vorschaubild von YouTube. Gelöschte oder private Videos werden rot markiert. Beim Klick werden die Bilder von YouTube geladen.</p>
+<p><button type="button">Alle Videos prüfen</button> <span id="stand"></span></p>
+<div id="liste"></div>
+<script src="../pruefung-videos.js"></script>
+<script>
+document.querySelector("button").onclick=()=>{
+  const liste=document.querySelector("#liste"),stand=document.querySelector("#stand");let alle=0,da=0,weg=0;liste.innerHTML="";
+  const melde=()=>stand.textContent=`${da+weg} von ${alle} geprüft, ${weg?weg+" fehlen":"alle da"}`;
+  for(const f in VIDEOS)for(const j of Object.keys(VIDEOS[f]).reverse())for(const t in VIDEOS[f][j]){
+    const V=VIDEOS[f][j][t],E=[];
+    for(const k in V)if(k=="einzeln"){const T=V[k].split(" ");for(let i=0;i<T.length;i+=2)E.push([T[i],/:/.test(T[i+1])?T[i+1]:"h:"+T[i+1]])}else V[k].forEach(v=>E.push([k,v]));
+    if(!E.length)continue;
+    const h=document.createElement("h2"),r=document.createElement("div");h.textContent=`${f=="m1"?"Mathematik I":"Mathematik II/III"}, ${t=="H"?"Haupttermin":"Nachtermin"} ${j}`;r.className="reihe";liste.append(h,r);
+    for(const [k,v] of E){
+      const id=v.slice(2,13),ab=(v.match(/@([\d:]+)/)||[])[1],a=document.createElement("a"),b=new Image,s=document.createElement("span");alle++;
+      a.href="https://www.youtube.com/watch?v="+id;a.target="_blank";a.rel="noopener";s.textContent=`${k} ${KANAELE[v[0]]}${ab?" ab "+ab:""}`;
+      const fertig=ok=>{ok?da++:weg++;if(!ok)a.className="weg";melde()};b.alt="";b.onload=()=>fertig(b.naturalWidth>120);b.onerror=()=>fertig(false);b.src=`https://i.ytimg.com/vi/${id}/mqdefault.jpg`;a.append(b,s);r.append(a);
+    }
+  }
+  melde();
+};
+</script>
+</body>
+</html>
