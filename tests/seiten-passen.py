@@ -18,7 +18,7 @@ with sync_playwright() as p:
                if(gross){if(document.documentElement.scrollHeight>innerHeight)m.push('Seite rollt');if(a.scrollHeight>a.clientHeight+1)m.push('Feld '+a.scrollHeight+'/'+a.clientHeight);if(s.scrollHeight>s.clientHeight+1)m.push('Leiste '+s.scrollHeight+'/'+s.clientHeight);if(z/max<.89)m.push('klein '+(z/max).toFixed(2));if(zs/max<.89)m.push('Leiste klein '+(zs/max).toFixed(2))}
                else{const y=document.documentElement.scrollHeight;if(y>innerHeight*1.02)m.push('lang '+(y/innerHeight).toFixed(2))}
                if(m.length)aus.push([location.hash+art,m.join(', ')])};
-             for(const k in KLASSEN)for(const x of KLASSEN[k]){const i=Array.isArray(x)?x[0]:x;if(fertig.has(i)||window.NUR&&i!=window.NUR)continue;fertig.add(i);
+             for(const k in KLASSEN)for(const x of KLASSEN[k]){const i=Array.isArray(x)?x[0]:x;if(fertig.has(i)||THEMEN[i].zu||window.NUR&&i!=window.NUR)continue;fertig.add(i);
               for(const c of (THEMEN[i].kapitel?.map((_,j)=>j+1)||[0])){location.hash=k+'-'+i+(c?'-'+c:'');await w();await w();
                const N=document.querySelectorAll('.folie').length;
                for(let j=0;j<N;j++){n++;await Promise.all([...document.querySelectorAll('.folie:not([hidden]) img')].map(i=>i.decode().catch(()=>0)));schau('');
