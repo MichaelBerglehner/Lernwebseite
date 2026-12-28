@@ -1,4 +1,9 @@
-/* Training für die freiwillige Prüfung in Informationstechnologie: eine Kachel für jedes Modul. Aufbau der Schritte wie in stunde.js und pruef-schritte.js beschrieben. */
+/* Prüfungstraining für die freiwillige Prüfung in Informationstechnologie: eine Kachel für jedes der sechs Module
+
+   Zuerst stehen die Tabellen für die Aufgaben: BLAETTER für Excel (Aufbau siehe js/pruefungen/formeln.js),
+   TABELLEN für die Datenbank. Danach kommen die Kacheln.
+   Die Arten von Schritten stehen oben in js/lernen/stunde.js und js/pruefungen/pruef-schritte.js. */
+
 Object.assign(BLAETTER, {
   lauf1: {"name": "Lauf", "zellen": [["km je Runde", 0.8], ["Name", "Runden", "je Runde", "Spende"], ["Anna", 12, 1.5, null], ["Ben", 8, 2.0, null], ["Cem", 15, 1.0, null], ["Dilara", 10, 2.5, null], ["Emil", 6, 1.5, null]], "kopf": [2], "format": {"C": "€", "D": "€"}},
   lauf2: {"name": "Lauf", "zellen": [["km je Runde", 0.8], ["Name", "Runden", "je Runde", "Spende"], ["Anna", 12, 1.5, 18.0], ["Ben", 8, 2.0, 16.0], ["Cem", 15, 1.0, 15.0], ["Dilara", 10, 2.5, 25.0], ["Emil", 6, 1.5, 9.0], ["Summe", null, null, null], ["Mittelwert", null]], "kopf": [2], "format": {"C": "€", "D": "€"}},
@@ -9,7 +14,8 @@ Object.assign(BLAETTER, {
   lager: {"name": "Lager", "zellen": [["Getränk", "Bestand", "Minimum", "Hinweis"], ["Wasser", 40, 60, null], ["Apfelsaft", 35, 20, null], ["Eistee", 24, 24, null], ["Spezi", 12, 30, null]], "kopf": [1]},
   gold: {"name": "Lauf", "zellen": [["km je Runde", 0.8], ["Name", "Runden", "je Runde", "Medaille"], ["Anna", 12, 1.5, null], ["Ben", 8, 2.0, null], ["Cem", 15, 1.0, null], ["Dilara", 10, 2.5, null], ["Emil", 6, 1.5, null]], "kopf": [2], "format": {"C": "€"}},
 });
-const TABELLEN={
+
+const TABELLEN = {
   // Datentypen: Text, Zahl, Datum (Jahr-Monat-Tag), Ja/Nein, Währung
   tiere: { name: "Tiere", felder: [["Nr", "Zahl"], ["Name", "Text"], ["Tierart", "Text"], ["Geboren", "Datum"], ["Gewicht", "Zahl"], ["Geimpft", "Ja/Nein"], ["Gebühr", "Währung"]], zeilen: [
     [1, "Luna", "Katze", "2022-04-12", 4.2, true, 90],
@@ -30,7 +36,9 @@ const TABELLEN={
     [16, "Mogli", "Katze", "2021-12-06", 5, false, 90],
   ] },
 };
-const PRUEFUNG_IT=[
+
+const PRUEFUNG_IT = [
+  // ---------- 1: Textverarbeitung ----------
   {
     titel: "Textverarbeitung", bild: "bilder/pruefung/k-it-1.svg", info: "Modul 2.1.1",
     material: "Einen Computer mit Microsoft Word oder LibreOffice Writer. Alles bis zum ersten Auftrag geht auch am Tablet.",
@@ -165,6 +173,8 @@ const PRUEFUNG_IT=[
       },
     ],
   },
+
+  // ---------- 2: Tabellenkalkulation ----------
   {
     titel: "Tabellenkalkulation", bild: "bilder/pruefung/k-it-2.svg", info: "Modul 2.2.1",
     material: "Einen Computer mit Excel oder LibreOffice Calc. Alles bis zum letzten Auftrag geht auch am Tablet.",
@@ -303,6 +313,8 @@ const PRUEFUNG_IT=[
       },
     ],
   },
+
+  // ---------- 3: Datenbanken ----------
   {
     titel: "Datenbanken", bild: "bilder/pruefung/k-it-3.svg", info: "Modul 2.3.1",
     material: "Einen Computer mit Microsoft Access oder LibreOffice Base. Alles bis zum letzten Auftrag geht auch am Tablet.",
@@ -487,6 +499,8 @@ const PRUEFUNG_IT=[
       },
     ],
   },
+
+  // ---------- 4: Technisches Zeichnen ----------
   {
     titel: "Technisches Zeichnen", bild: "bilder/pruefung/k-it-4.svg", info: "Module 2.4.1 und 2.4.2",
     material: "Papier, Bleistift, Geodreieck und Taschenrechner, am Ende einen Computer mit Solid Edge, FreeCAD oder MegaCAD. FreeCAD ist kostenlos.",
@@ -627,6 +641,8 @@ const PRUEFUNG_IT=[
       },
     ],
   },
+
+  // ---------- 5: Datennetze ----------
   {
     titel: "Datennetze", bild: "bilder/pruefung/k-it-5.svg", info: "Modul 2.5.1",
     material: "Einen Computer mit Filius. Das Programm ist kostenlos. Alles bis zum letzten Auftrag geht auch am Tablet.",
@@ -819,6 +835,8 @@ const PRUEFUNG_IT=[
       },
     ],
   },
+
+  // ---------- 6: Programmieren ----------
   {
     titel: "Programmieren", bild: "bilder/pruefung/k-it-6.svg", info: "Modul 2.6.1",
     material: "Einen Computer oder ein Tablet mit Tastatur. Wenn du willst, kannst du die Programme auch in IDLE schreiben.",

@@ -1,5 +1,10 @@
-/* Prüfungstraining Mathematik II/III: Kacheln mit Schritten, Aufbau wie in stunde.js. Aufgabe = [Frage, Lösung, Lösungsweg, Tipps], siehe fragen.js. */
-const PRUEFUNG_M2=[
+/* Prüfungstraining Mathematik II/III: sieben Kacheln mit etwa 45 Minuten
+
+   Eine Aufgabe steht in einer Zeile: [Frage, Lösung, Lösungsweg, Tipps]
+   Wie Lösungen aussehen dürfen, zum Beispiel "§≈5,39|cm" für eine gerundete Zahl mit Einheit, steht oben in
+   js/lernen/fragen.js. Die Arten von Schritten stehen oben in js/lernen/stunde.js. */
+const PRUEFUNG_M2 = [
+  // ---------- 1: Teil A: Geraden und Parabeln ----------
   {
     titel: "Teil A: Geraden und Parabeln", bild: "bilder/pruefung/k-m2-1.svg", info: "Ablesen, umformen, Gleichungen aufstellen",
     material: "Formelsammlung, Papier und Stift. Kein Taschenrechner!",
@@ -87,6 +92,8 @@ const PRUEFUNG_M2=[
       },
     ],
   },
+
+  // ---------- 2: Teil A: Rechnen und Schätzen ----------
   {
     titel: "Teil A: Rechnen und Schätzen", bild: "bilder/pruefung/k-m2-2.svg", info: "Terme, Schätzaufgabe, Pythagoras, Raute, Baumdiagramm",
     material: "Formelsammlung, Papier und Stift. Kein Taschenrechner!",
@@ -161,6 +168,8 @@ const PRUEFUNG_M2=[
       },
     ],
   },
+
+  // ---------- 3: Teil B: Zufall und Wachstum ----------
   {
     titel: "Teil B: Zufall und Wachstum", bild: "bilder/pruefung/k-m2-3.svg", info: "Baumdiagramm mit Prozent, Wachstum und Zerfall",
     material: "Formelsammlung, Taschenrechner, Geodreieck, Papier und Stift",
@@ -218,6 +227,8 @@ const PRUEFUNG_M2=[
       },
     ],
   },
+
+  // ---------- 4: Teil B: Drehkörper ----------
   {
     titel: "Teil B: Drehkörper", bild: "bilder/pruefung/k-m2-4.svg", info: "Zylinder, Kegel und Kugel zusammengesetzt",
     material: "Formelsammlung, Taschenrechner, Geodreieck, Papier und Stift",
@@ -276,6 +287,8 @@ const PRUEFUNG_M2=[
       },
     ],
   },
+
+  // ---------- 5: Teil B: Parabel und Gerade ----------
   {
     titel: "Teil B: Parabel und Gerade", bild: "bilder/pruefung/k-m2-5.svg", info: "Dreiecke zwischen zwei Graphen, Länge und Fläche mit x",
     material: "Formelsammlung, Taschenrechner, Geodreieck, Papier und Stift",
@@ -337,6 +350,8 @@ const PRUEFUNG_M2=[
       },
     ],
   },
+
+  // ---------- 6: Teil B: Trapez und Kreis ----------
   {
     titel: "Teil B: Trapez und Kreis", bild: "bilder/pruefung/k-m2-6.svg", info: "Sinussatz, Kosinussatz, Kreissektor",
     material: "Formelsammlung, Taschenrechner, Geodreieck, Papier und Stift",
@@ -400,6 +415,8 @@ const PRUEFUNG_M2=[
       },
     ],
   },
+
+  // ---------- 7: Teil B: Pyramide ----------
   {
     titel: "Teil B: Pyramide", bild: "bilder/pruefung/k-m2-7.svg", info: "Schrägbild, Winkel im Raum, Volumen mit x",
     material: "Formelsammlung, Taschenrechner, Geodreieck, Papier und Stift",

@@ -1,5 +1,10 @@
-/* Prüfungstraining Mathematik I. Jede Aufgabe: [Frage, Lösung, Lösungsweg, Tipps]. Wie Lösungen aussehen dürfen, steht oben in fragen.js und antworten.js. */
-const PRUEFUNG_M1=[
+/* Prüfungstraining Mathematik I: sieben Kacheln mit etwa 45 Minuten
+
+   Eine Aufgabe steht in einer Zeile: [Frage, Lösung, Lösungsweg, Tipps]
+   Wie Lösungen aussehen dürfen, zum Beispiel "§≈5,39|cm" für eine gerundete Zahl mit Einheit, steht oben in
+   js/lernen/fragen.js. Die Arten von Schritten stehen oben in js/lernen/stunde.js. */
+const PRUEFUNG_M1 = [
+  // ---------- 1: Teil A: ohne Taschenrechner ----------
   {
     titel: "Teil A: ohne Taschenrechner", bild: "bilder/pruefung/k-m1-1.svg", info: "Dreiecke, genaue Werte, Zufall, Winkel",
     material: "Formelsammlung, Papier und Stift. Kein Taschenrechner!",
@@ -78,6 +83,8 @@ const PRUEFUNG_M1=[
       },
     ],
   },
+
+  // ---------- 2: Exponential und Logarithmus ----------
   {
     titel: "Exponential und Logarithmus", bild: "bilder/pruefung/k-m1-2.svg", info: "Graphen, Gleichungen, Umkehrfunktion, Wachstum",
     material: "Formelsammlung, Taschenrechner, Geodreieck, Papier und Stift",
@@ -152,6 +159,8 @@ const PRUEFUNG_M1=[
       },
     ],
   },
+
+  // ---------- 3: Figuren zwischen Graphen ----------
   {
     titel: "Figuren zwischen Graphen", bild: "bilder/pruefung/k-m1-3.svg", info: "Längen, Flächen und Extremwerte in Abhängigkeit von x",
     material: "Formelsammlung, Taschenrechner, Geodreieck, Papier und Stift",
@@ -208,6 +217,8 @@ const PRUEFUNG_M1=[
       },
     ],
   },
+
+  // ---------- 4: Skalarprodukt ----------
   {
     titel: "Skalarprodukt", bild: "bilder/pruefung/k-m1-4.svg", info: "Winkel, kürzester Abstand, besondere Vierecke",
     material: "Formelsammlung, Taschenrechner, Geodreieck, Papier und Stift",
@@ -273,6 +284,8 @@ const PRUEFUNG_M1=[
       },
     ],
   },
+
+  // ---------- 5: Abbildungen und Trägergraphen ----------
   {
     titel: "Abbildungen und Trägergraphen", bild: "bilder/pruefung/k-m1-5.svg", info: "Drehen, spiegeln, verschieben, Parameter eliminieren",
     material: "Formelsammlung, Taschenrechner, Geodreieck, Papier und Stift",
@@ -339,6 +352,8 @@ const PRUEFUNG_M1=[
       },
     ],
   },
+
+  // ---------- 6: Dreiecke mit Winkel φ ----------
   {
     titel: "Dreiecke mit Winkel φ", bild: "bilder/pruefung/k-m1-6.svg", info: "Sinussatz, Kosinussatz, kürzeste Strecke, Gleichungen mit Winkeln",
     material: "Formelsammlung, Taschenrechner, Geodreieck, Papier und Stift",
@@ -405,6 +420,8 @@ const PRUEFUNG_M1=[
       },
     ],
   },
+
+  // ---------- 7: Körper mit Winkel φ ----------
   {
     titel: "Körper mit Winkel φ", bild: "bilder/pruefung/k-m1-7.svg", info: "Pyramiden, Rotationskörper, Volumen in Abhängigkeit von φ",
     material: "Formelsammlung, Taschenrechner, Geodreieck, Papier und Stift",

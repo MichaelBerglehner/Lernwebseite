@@ -1,0 +1,430 @@
+/* Grundlagen für alle Seiten außer der Titelseite: Schriften, Farben, Kopfzeile, Klassenauswahl, Kacheln, Fußzeile.
+
+   Die vier Dateien grundlagen.css, folien.css, werkzeuge.css und pruefungen.css gehören zusammen.
+   Jede Seite lädt sie in dieser Reihenfolge. */
+
+@font-face {
+  font-family: "Comic Relief";
+  font-weight: 700;
+  font-display: swap;
+  src: url(../schriften/comic-relief.woff) format("woff");
+}
+
+@font-face {
+  font-family: "DejaVu Mono";
+  font-weight: 700;
+  font-display: swap;
+  src: url(../schriften/dejavu-mono.woff) format("woff");
+}
+
+@font-face {
+  font-family: "DejaVu Mono";
+  font-weight: 400;
+  font-display: swap;
+  src: url(../schriften/dejavu-mono-normal.woff) format("woff");
+}
+
+@font-face {
+  font-family: Poppins;
+  font-weight: 700;
+  font-display: swap;
+  src: url(../schriften/poppins-fett.woff) format("woff");
+}
+
+@font-face {
+  font-family: Poppins;
+  font-weight: 500;
+  font-display: swap;
+  src: url(../schriften/poppins.woff) format("woff");
+}
+
+:root {
+  color-scheme: light;
+  --ink: #11181b;
+  --fach: #1a6f8e;
+  --stein: #ded7c8;
+  --ok: #1f6b0f;
+  --nein: #a3180f;
+}
+
+* {
+  box-sizing: border-box;
+  min-width: 0;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: #fff;
+  color: var(--ink);
+  font:
+    500 17px/1.55 Poppins,
+    Verdana,
+    sans-serif;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  overflow-wrap: break-word;
+}
+
+h1,
+h2,
+h3 {
+  font-weight: 700;
+  line-height: 1.15;
+  margin: 0;
+  letter-spacing: -0.02em;
+}
+
+p {
+  margin: 0;
+}
+
+a {
+  color: var(--fach);
+}
+
+button,
+input {
+  font: inherit;
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 3px;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+.b {
+  padding-inline: max(16px, calc((100vw - 1120px) / 2));
+}
+
+header {
+  background: var(--fach);
+  color: #fff;
+  padding-block: 12px 0;
+}
+
+.oben {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.oben a {
+  color: #fff;
+  font-weight: 700;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+}
+
+.oben > a svg {
+  width: 84px;
+  height: 84px;
+  display: block;
+}
+
+header h1 {
+  font-size: clamp(30px, 6vw, 50px);
+}
+
+header p {
+  margin-top: 4px;
+}
+
+header p:last-child {
+  margin-bottom: 18px;
+}
+
+.klassen {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: clamp(4px, 1vw, 12px);
+  align-items: end;
+  max-width: 760px;
+  margin-top: 14px;
+}
+
+.klassen a {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding-bottom: 8px;
+  color: #fff;
+  text-decoration: none;
+  font-weight: 700;
+  font-size: clamp(22px, 4vw, 32px);
+  line-height: 1;
+  background: #ffffff3d;
+  clip-path: polygon(50% 0, 100% 58%, 100% 100%, 0 100%, 0 58%);
+}
+
+.klassen a:hover {
+  background: #ffffff66;
+}
+
+.klassen a[aria-current] {
+  background: var(--stein);
+  color: var(--ink);
+}
+
+.klassen a:focus-visible {
+  background: #ffd21f;
+  color: var(--ink);
+}
+
+main {
+  flex: 1;
+  background: var(--stein);
+  padding-block: 26px 44px;
+}
+
+.zeile {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 24px;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 18px;
+}
+
+h2 {
+  font-size: clamp(22px, 3.4vw, 30px);
+}
+
+.zweig {
+  display: flex;
+  border: 2px solid var(--fach);
+  border-radius: 12px;
+  overflow: hidden;
+  background: #fff;
+}
+
+.zweig a {
+  padding: 9px 16px;
+  min-height: 44px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.zweig a[aria-current] {
+  background: var(--fach);
+  color: #fff;
+}
+
+.zweig a:focus-visible {
+  outline-offset: -5px;
+}
+
+/* Bildkacheln: Balken oben, Name als farbiges Band über dem Bild */
+.themen {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
+  gap: 22px;
+}
+
+.themen a,
+.themen .bald {
+  position: relative;
+  display: block;
+  aspect-ratio: 390/263;
+  border-top: 12px solid var(--fach);
+  background: #fff;
+  overflow: hidden;
+  box-shadow: 0 4px 9px #0000003d;
+  color: #fff;
+  text-decoration: none;
+  transition:
+    transform 0.16s,
+    box-shadow 0.16s;
+}
+
+.themen a:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 9px 18px #00000047;
+}
+
+.themen h3 {
+  position: absolute;
+  left: 0;
+  top: 12px;
+  right: 14px;
+  font-size: clamp(20px, 1.9vw, 25px);
+  font-weight: 500;
+  line-height: 1.75;
+  letter-spacing: 0;
+}
+
+.themen h3 span {
+  background: var(--fach);
+  padding: 0.24em 0.5em;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+.themen small {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  background: #11181b;
+  color: #fff;
+  border-radius: 99px;
+  padding: 3px 12px;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.foto {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.zeichen {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  padding: 0 12px 15%;
+  color: #11181b;
+  font-weight: 700;
+  font-size: 58px;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.zeichen.lang {
+  font-size: 36px;
+}
+
+.zeichen sub {
+  font-size: 0.55em;
+}
+
+.zeichen img {
+  height: 88px;
+  width: auto;
+  max-width: 86%;
+  object-fit: contain;
+}
+
+.zeichen svg {
+  height: 84px;
+  fill: #11181b;
+}
+
+.f0 {
+  background: #ffe14d;
+}
+
+.f1 {
+  background: #8ed6f8;
+}
+
+.f2 {
+  background: #ffc078;
+}
+
+.f3 {
+  background: #b9e38c;
+}
+
+.f4 {
+  background: #f7b0c4;
+}
+
+.f5 {
+  background: #cdbcf3;
+}
+
+.mathe .zeichen {
+  font-family: "Comic Relief", "Comic Sans MS", cursive;
+}
+
+.informatik .zeichen {
+  font-family: "DejaVu Mono", ui-monospace, Consolas, monospace;
+  font-size: 46px;
+}
+
+.informatik .zeichen.lang {
+  font-size: 28px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .themen a {
+    transition: none;
+  }
+}
+
+footer {
+  background: #11181b;
+  text-align: center;
+  font-size: 15px;
+}
+
+footer a {
+  color: #fff;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin: 0 12px;
+}
+
+.informatik {
+  --fach: #2c7a16;
+}
+
+.hinweis {
+  background: var(--stein);
+  padding-bottom: 26px;
+  font-size: 15px;
+}
+
+.hinweis::before {
+  content: "";
+  display: block;
+}
+
+.nr {
+  display: block;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--fach);
+  margin-bottom: 4px;
+}
+
+.zur {
+  font-weight: 700;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+}
+
+.quelle {
+  font-size: 0.8em;
+}
+
+.zweig span {
+  align-self: center;
+  padding: 0 4px 0 14px;
+  font-weight: 700;
+}
+
+.leer {
+  background: #fff;
+  border-radius: 14px;
+  padding: 20px;
+  font-size: 18px;
+}

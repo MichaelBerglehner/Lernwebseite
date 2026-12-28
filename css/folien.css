@@ -1,0 +1,1265 @@
+/* Der Inhalt einer Kachel: eine Aufgabe pro Bildschirm (folien.js) und alles, was in der Karte vorkommt,
+   zum Beispiel Lückentext, Zuordnen, Tabelle, Hefteintrag. */
+
+/* Kopfzeile mit dem Berg: Jeder Balken ist ein Schritt */
+.leiste {
+  display: none;
+}
+
+.folien .leiste {
+  flex: 1;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) minmax(200px, 440px);
+  align-items: center;
+  gap: 4px 26px;
+}
+
+.folien header {
+  padding: 7px max(20px, calc((100vw - 1560px) / 2));
+}
+
+.folien header > h1,
+.folien header > p,
+.folien .klassen,
+.folien .oben > a:first-child,
+.folien .hinweis {
+  display: none;
+}
+
+.folien .oben > a svg {
+  width: 62px;
+  height: 62px;
+}
+
+.leiste h1 {
+  font-size: clamp(19px, 2vw, 26px);
+}
+
+.berg {
+  display: flex;
+  align-items: stretch;
+  height: 52px;
+}
+
+.berg button {
+  position: relative;
+  flex: 1 1 0;
+  max-width: 46px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #fff;
+  cursor: pointer;
+}
+
+.berg i {
+  position: absolute;
+  inset: 4px 1px 0;
+  background: #ffffff4d;
+}
+
+.berg button:hover i {
+  background: #ffffff8c;
+}
+
+.berg .ok i {
+  background: #fff;
+}
+
+.berg .da i {
+  background: #ffe14d;
+}
+
+.berg svg {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  height: 52px;
+  width: 36px;
+  overflow: visible;
+  fill: #ffffff4d;
+  stroke: #fff;
+  stroke-width: 3;
+  stroke-linejoin: round;
+}
+
+.berg button:has(svg) {
+  flex: 0 0 30px;
+}
+
+.berg .da svg {
+  fill: #ffe14d;
+}
+
+.berg button:focus-visible {
+  outline-color: #fff;
+  outline-offset: 1px;
+}
+
+/* Karte: links farbig der Auftrag, rechts weiß der Arbeitsplatz */
+.folien main {
+  overflow-x: clip;
+}
+
+.folie {
+  --ton: #8ed6f8;
+  display: flex;
+  flex-direction: column;
+  background: #fff;
+  border: 3px solid var(--ink);
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+.f-blatt,
+.f-start,
+.f-heft {
+  --ton: #ffe14d;
+}
+
+.f-luecke,
+.f-paare,
+.f-ordnen,
+.f-tabelle,
+.f-finde,
+.f-memo {
+  --ton: #ffc078;
+}
+
+.f-aufgaben,
+.f-schloesser {
+  --ton: #b9e38c;
+}
+
+.f-werkzeug,
+.f-video {
+  --ton: #f7b0c4;
+}
+
+.f-vektor,
+.f-pixel,
+.f-web {
+  --ton: #ffb199;
+}
+
+.f-auftrag,
+.f-frei,
+.f-check,
+.f-links {
+  --ton: #cdbcf3;
+}
+
+.seite {
+  background: var(--ton);
+  border-bottom: 3px solid var(--ink);
+}
+
+.seite > div {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 18px 20px;
+  font-size: 17px;
+  line-height: 1.45;
+}
+
+.seite h2 {
+  font-size: 26px;
+  outline: 0;
+  -webkit-hyphens: auto;
+  hyphens: auto;
+}
+
+.was {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  line-height: 1.25;
+}
+
+.zchn {
+  width: 52px;
+  height: 52px;
+  flex: none;
+  fill: #fff;
+  stroke: var(--ink);
+  stroke-width: 3;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+
+.zchn .v {
+  fill: var(--ink);
+  stroke-width: 3;
+}
+
+.titelbild {
+  display: block;
+  width: 100%;
+  max-width: 340px;
+  border: 3px solid var(--ink);
+  border-radius: 12px;
+}
+
+.f-ende .seite > div {
+  padding-top: 0;
+}
+
+.gipfel {
+  display: block;
+  width: calc(100% + 40px);
+  margin: 0 -20px;
+  max-height: 300px;
+  stroke: var(--ink);
+  stroke-width: 5;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+
+.stopp {
+  background: #fff;
+  border-radius: 10px;
+  padding: 10px 14px;
+}
+
+.marke {
+  align-self: start;
+  background: var(--ink);
+  color: #fff;
+  font-weight: 700;
+  border-radius: 8px;
+  padding: 3px 12px;
+}
+
+.fuss {
+  margin-top: auto;
+  font-size: 15px;
+}
+
+.fuss a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--ink);
+  font-weight: 700;
+}
+
+.feld > .inhalt {
+  padding: 20px 18px;
+  font-size: 18px;
+}
+
+.inhalt > * {
+  margin: 0 0 16px;
+}
+
+.inhalt > :last-child {
+  margin-bottom: 0;
+}
+
+.inhalt p {
+  max-width: 62ch;
+}
+
+.gross-text {
+  font-size: 1.25em;
+  line-height: 1.5;
+}
+
+/* Hilfe */
+.hilfe {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 4px 16px 4px 8px;
+  border: 2px solid var(--ink);
+  border-radius: 99px;
+  background: #fff;
+  color: var(--ink);
+  font:
+    700 16px Poppins,
+    sans-serif;
+  cursor: pointer;
+}
+
+.hilfe::before {
+  content: "?";
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--ink);
+  color: #fff;
+}
+
+.hilfe:hover {
+  background: var(--ink);
+  color: #fff;
+}
+
+.hilfe:hover::before {
+  background: #fff;
+  color: var(--ink);
+}
+
+.tippfeld {
+  background: #fff;
+  border: 2px solid var(--ink);
+  border-radius: 12px;
+  padding: 10px 14px;
+}
+
+.tippfeld ul {
+  margin: 4px 0 0;
+  padding-left: 18px;
+}
+
+.loch {
+  display: inline-block;
+  width: 2em;
+  height: 1.05em;
+  border: 2px solid var(--ink);
+  border-radius: 4px;
+  background: #ffe98a;
+  vertical-align: -0.15em;
+}
+
+.fuss {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+/* Pfeile */
+.pfeil {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 56px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.pfeil span {
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  flex: none;
+  border: 3px solid var(--ink);
+  border-radius: 50%;
+  background: #fff;
+}
+
+.pfeil svg {
+  width: 30px;
+  height: 30px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.rueck svg {
+  transform: scaleX(-1);
+}
+
+.vor {
+  flex-direction: row-reverse;
+}
+
+.bereit span {
+  background: var(--fach);
+  color: #fff;
+}
+
+.pfeil:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.rueck:disabled {
+  visibility: hidden;
+}
+
+.pfeil:hover:not(:disabled) span {
+  box-shadow: 0 0 0 4px #fff;
+}
+
+.zaehl {
+  font-weight: 700;
+  font-size: 15px;
+  text-align: center;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .von-r {
+    animation: von-r 0.26s ease-out;
+  }
+  .von-l {
+    animation: von-l 0.26s ease-out;
+  }
+  .neu span {
+    animation: stups 0.5s ease-in-out 2;
+  }
+}
+
+@keyframes von-r {
+  from {
+    transform: translateX(48px);
+    opacity: 0.2;
+  }
+}
+
+@keyframes von-l {
+  from {
+    transform: translateX(-48px);
+    opacity: 0.2;
+  }
+}
+
+@keyframes stups {
+  50% {
+    transform: translateX(9px);
+  }
+}
+
+/* Handy und Tablet im Hochformat: Pfeile bleiben unten stehen */
+@media not all and (min-width: 900px) and (min-height: 520px) {
+  .folien .leiste {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+  .berg {
+    grid-column: 1/-1;
+    height: 38px;
+  }
+  .berg svg {
+    height: 38px;
+  }
+  .leiste h1 {
+    text-align: right;
+    font-size: 18px;
+  }
+  .folien .oben {
+    align-items: flex-start;
+  }
+  .folien main {
+    display: flex;
+    flex-direction: column;
+    padding-block: 14px 0;
+  }
+  .blaettern {
+    position: sticky;
+    bottom: 0;
+    z-index: 2;
+    margin: auto calc(50% - 50vw) 0;
+    padding: 8px max(16px, calc((100vw - 1120px) / 2));
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    align-items: center;
+    gap: 10px;
+    background: var(--stein);
+    border-top: 3px solid var(--ink);
+  }
+  .stapel {
+    margin-bottom: 16px;
+  }
+  .vor {
+    justify-self: end;
+  }
+  .pfeil span {
+    width: 52px;
+    height: 52px;
+  }
+  .titelbild {
+    max-width: 240px;
+  }
+  .fuss b,
+  .fuss b + br {
+    display: none;
+  }
+  .f-ende .gipfel {
+    max-height: 170px;
+  }
+  .fuss {
+    flex-flow: row wrap;
+    gap: 6px 20px;
+    align-items: center;
+  }
+}
+
+/* Computer und Tablet im Querformat: alles passt auf einen Bildschirm */
+@media (min-width: 900px) and (min-height: 520px) {
+  .folien {
+    height: 100vh;
+    height: 100dvh;
+    overflow: hidden;
+  }
+  .blaettern {
+    display: contents;
+  }
+  .folien main {
+    display: grid;
+    flex: 1;
+    min-height: 0;
+    grid-template-columns: 76px minmax(0, 1fr) 108px;
+    grid-template-rows: minmax(0, 1fr);
+    gap: 8px;
+    padding: 16px max(12px, calc((100vw - 1560px) / 2)) 10px;
+  }
+  .stapel {
+    grid-column: 2;
+    grid-row: 1;
+    height: 100%;
+    align-self: stretch;
+    min-height: 0;
+  }
+  .folie {
+    height: 100%;
+    flex-direction: row;
+  }
+  .zaehl {
+    display: none;
+  }
+  .rueck {
+    grid-column: 1;
+    grid-row: 1;
+  }
+  .vor {
+    grid-column: 3;
+    grid-row: 1;
+    justify-self: center;
+  }
+  .pfeil,
+  .vor {
+    flex-direction: column;
+    gap: 6px;
+    font-size: 15px;
+    justify-self: center;
+    align-self: center;
+  }
+  .vor span {
+    width: 76px;
+    height: 76px;
+  }
+  .vor svg {
+    width: 42px;
+    height: 42px;
+  }
+  .seite {
+    width: 29%;
+    min-width: 270px;
+    max-width: 430px;
+    flex: none;
+    border-bottom: 0;
+    border-right: 3px solid var(--ink);
+    overflow: auto;
+  }
+  .seite > div {
+    min-height: 100%;
+    padding: 22px 20px 14px;
+  }
+  .seite h2 {
+    font-size: clamp(25px, 2.2vw, 30px);
+  }
+  .was {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+  .zchn {
+    width: 68px;
+    height: 68px;
+  }
+  .feld {
+    flex: 1;
+    overflow: auto;
+    display: flex;
+  }
+  .feld > .inhalt {
+    margin: auto 0;
+    width: 100%;
+    padding: 22px 34px;
+    font-size: 19px;
+  }
+  .i-aufgaben,
+  .i-schloesser {
+    max-width: 860px;
+  }
+  .fuss b {
+    font-size: 1.1em;
+  }
+  .seite:has(.tippfeld:not([hidden])) .stopp {
+    display: none;
+  }
+  .folien footer {
+    background: var(--stein);
+    font-size: 13px;
+    line-height: 1;
+    padding-bottom: 6px;
+  }
+  .folien footer a {
+    color: var(--ink);
+    min-height: 24px;
+  }
+}
+
+/* ---------- Bausteine in der Karte ---------- */
+.inhalt button,
+.inhalt .laden {
+  min-height: 48px;
+  padding: 8px 20px;
+  border: 2px solid var(--fach);
+  border-radius: 10px;
+  background: var(--fach);
+  color: #fff;
+  font:
+    700 17px Poppins,
+    sans-serif;
+  cursor: pointer;
+}
+
+.inhalt .laden {
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
+}
+
+.inhalt .laden:hover {
+  text-decoration: underline;
+}
+
+.inhalt .hell {
+  background: #fff;
+  color: var(--fach);
+}
+
+.inhalt select,
+.inhalt input:not([type="range"], [type="checkbox"]),
+.inhalt textarea {
+  font:
+    500 17px Poppins,
+    sans-serif;
+  min-height: 46px;
+  padding: 6px 12px;
+  border: 2px solid #6b767b;
+  border-radius: 10px;
+  background: #fff;
+  color: var(--ink);
+  max-width: 100%;
+}
+
+.inhalt .ja {
+  border-color: var(--ok);
+  background: #e4f5da;
+}
+
+.inhalt .nein {
+  border-color: var(--nein);
+  background: #fde4e2;
+}
+
+.pruefzeile,
+.knoepfe,
+.ziele,
+.offen {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.antwort {
+  font-weight: 700;
+  flex: 1 1 200px;
+}
+
+.antwort:empty {
+  display: none;
+}
+
+.gut {
+  color: var(--ok);
+}
+
+.falsch {
+  color: var(--nein);
+}
+
+summary {
+  cursor: pointer;
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  color: var(--fach);
+  font-weight: 700;
+  text-decoration: underline;
+}
+
+.loesung,
+.q details p {
+  background: #eef6e9;
+  border-radius: 10px;
+  padding: 12px 16px;
+}
+
+.loesung ul,
+.loesung ol {
+  margin: 0;
+  padding-left: 20px;
+}
+
+.loesung p + p {
+  margin-top: 8px;
+}
+
+/* Start */
+.material {
+  display: flex;
+  gap: 24px;
+  justify-content: space-between;
+  align-items: center;
+  border-top: 3px solid var(--ink);
+  padding-top: 18px;
+}
+
+.material p {
+  margin: 0 0 10px;
+}
+
+.material figure {
+  margin: 0;
+  text-align: center;
+  font-size: 14px;
+  flex: none;
+}
+
+.material figure img {
+  display: block;
+  margin: 0 auto 4px;
+}
+
+/* Hefteintrag */
+.i-heft {
+  min-height: 100%;
+  display: flex;
+  align-items: center;
+  background-color: #fff;
+  background-image:
+    linear-gradient(#dbe6f7 1px, transparent 1px), linear-gradient(90deg, #dbe6f7 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+.heft {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr));
+  gap: 20px 28px;
+  align-items: center;
+}
+
+.heft h3 {
+  font-size: 1.25em;
+  margin-bottom: 12px;
+}
+
+.heft ul {
+  margin: 0;
+  padding-left: 20px;
+}
+
+.heft li + li {
+  margin-top: 10px;
+}
+
+.bsp {
+  background: #fff3b8;
+  border-radius: 10px;
+  padding: 16px 18px;
+}
+
+.bsp b {
+  display: block;
+  text-wrap: balance;
+}
+
+.bsp ol {
+  margin: 6px 0 0;
+  padding-left: 22px;
+}
+
+/* Einzelne Aufgabe */
+.q > p,
+.q.zwei > div > p {
+  font-size: 1.3em;
+  line-height: 1.4;
+  font-weight: 700;
+  margin-bottom: 20px;
+}
+
+.q form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.inhalt .q input {
+  flex: 1 1 180px;
+  max-width: 380px;
+  font-size: 20px;
+  min-height: 54px;
+}
+
+.q form button {
+  min-height: 54px;
+}
+
+.wahl {
+  display: grid;
+  gap: 10px;
+  max-width: 640px;
+}
+
+.inhalt .wahl button {
+  background: #fff;
+  color: var(--ink);
+  border-color: #8b969b;
+  text-align: left;
+  font-weight: 500;
+  font-size: 1em;
+  min-height: 54px;
+}
+
+.inhalt .wahl button:hover {
+  border-color: var(--fach);
+  background: #f1f7ee;
+}
+
+.inhalt .wahl .ja {
+  border-color: var(--ok);
+  background: #e4f5da;
+  font-weight: 700;
+}
+
+.inhalt .wahl .nein {
+  border-color: var(--nein);
+  background: #fff;
+  text-decoration: line-through;
+}
+
+.einheit {
+  align-self: center;
+  font-weight: 700;
+  font-size: 1.2em;
+}
+
+.inhalt .q .schreibhilfe {
+  font-size: 0.88em;
+  font-weight: 500;
+  margin: 8px 0 0;
+} /* Bruch mit Bruchstrich */
+.br {
+  display: inline-flex;
+  flex-direction: column;
+  vertical-align: middle;
+  text-align: center;
+  line-height: 1.12;
+  font-size: 0.84em;
+  margin: 0 0.1em;
+}
+
+.br i {
+  font-style: normal;
+  padding: 0 0.22em 0.06em;
+}
+
+.br i + i {
+  border-top: 0.09em solid;
+  padding: 0.06em 0.22em 0;
+}
+
+.q .antwort {
+  margin-top: 14px;
+  font-size: 1.1em;
+}
+
+.q details {
+  margin-top: 8px;
+}
+
+.ende {
+  background: var(--ok);
+  color: #fff;
+  font-weight: 700;
+  border-radius: 12px;
+  padding: 16px 20px;
+}
+
+/* Lückentext, Zuordnen, Entscheiden */
+.inhalt .luecke {
+  line-height: 2.7;
+  max-width: none;
+}
+
+.luecke select {
+  padding: 4px 8px;
+  min-height: 42px;
+}
+
+.gross-bild {
+  display: block;
+  width: 100%;
+  max-width: 520px;
+  max-height: 360px;
+  object-fit: contain;
+  object-position: left;
+}
+
+.mit-bild {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+  gap: 14px 26px;
+  align-items: center;
+}
+
+.mit-bild .gross-bild {
+  margin: 0;
+}
+
+.mit-bild > div > p + p {
+  margin-top: 12px;
+}
+
+.mit-bild.hoch {
+  display: block;
+}
+
+.hoch .gross-bild {
+  max-height: 270px;
+  margin-bottom: 8px;
+}
+
+@media (min-width: 560px) {
+  .hoch .paare {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0 26px;
+  }
+}
+
+.hoch .paare li {
+  padding: 3px 0;
+  border: 0;
+  flex-wrap: nowrap;
+}
+
+.hoch .paare select {
+  flex: 1;
+  max-width: 260px;
+}
+
+.paare,
+.ordnen,
+.gruende,
+.check {
+  list-style: none;
+  padding: 0;
+}
+
+.paare li,
+.ordnen li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px 16px;
+  padding: 8px 0;
+  border-bottom: 2px solid #dfe4e8;
+}
+
+.paare li:last-child,
+.ordnen li:last-child {
+  border-bottom: 0;
+}
+
+.riesig {
+  font-size: 40px;
+  line-height: 1.1;
+}
+
+@media (min-width: 760px) {
+  .paare:not(.kacheln, .bilder, .hoch *) li {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) fit-content(56%);
+  }
+}
+
+.ordnen span {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.inhalt .ordnen button {
+  min-height: 44px;
+  padding: 4px 14px;
+  background: #fff;
+  color: var(--fach);
+  font-size: 16px;
+}
+
+.inhalt .ordnen [aria-pressed="true"] {
+  background: var(--fach);
+  color: #fff;
+}
+
+@media (min-width: 760px) {
+  .viele {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0 26px;
+  }
+  .inhalt .viele button {
+    padding: 4px 10px;
+    font-size: 15px;
+    min-height: 42px;
+  }
+  .viele li {
+    align-content: space-between;
+    padding: 6px 0;
+    border-bottom: 2px solid #dfe4e8 !important;
+  }
+  .viele li b {
+    line-height: 1.35;
+  }
+}
+
+.ordnen {
+  margin-inline: -10px;
+}
+
+.inhalt .ordnen li {
+  padding-inline: 10px;
+}
+
+/* Tabelle */
+.tabelle {
+  overflow-x: auto;
+}
+
+.tabelle table {
+  border-collapse: collapse;
+  background: #fff;
+}
+
+.tabelle th,
+.tabelle td {
+  border: 2px solid #9aa7b0;
+  padding: 8px 12px;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.tabelle thead th {
+  background: #ffe98a;
+}
+
+.inhalt .tabelle input {
+  width: 96px;
+  min-height: 42px;
+  padding: 2px 6px;
+  text-align: center;
+}
+
+.inhalt .breit input {
+  width: 200px;
+  text-align: left;
+}
+
+.bilder {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px 24px;
+}
+
+.paare.bilder li {
+  border: 0;
+  padding: 0;
+}
+
+.bilder b {
+  flex: 1 0 100%;
+}
+
+.bilder select {
+  width: 100%;
+}
+
+/* Schreiben, Fehler finden, Abhaken, Aufträge */
+.frei b,
+.kontrolle label b {
+  display: block;
+  margin-bottom: 6px;
+}
+
+.frei {
+  display: block;
+}
+
+.inhalt textarea {
+  width: 100%;
+  padding: 10px 12px;
+  resize: vertical;
+}
+
+.suche {
+  display: grid;
+  gap: 16px 26px;
+}
+
+@media (min-width: 760px) {
+  .suche {
+    grid-template-columns: 3fr 2fr;
+  }
+}
+
+.profil {
+  display: grid;
+  gap: 7px;
+  align-content: start;
+  background: #e3ecfb;
+  padding: 14px;
+  border-radius: 14px;
+}
+
+.inhalt .profil button {
+  text-align: left;
+  padding: 9px 14px;
+  border-color: #b9c8e6;
+  background: #fff;
+  color: var(--ink);
+  font-weight: 500;
+}
+
+.inhalt .profil .ja {
+  border-color: var(--nein);
+  background: #fde4e2;
+}
+
+.stand {
+  font-weight: 700;
+}
+
+.gruende {
+  margin: 8px 0 0;
+  font-size: 0.9em;
+  line-height: 1.4;
+}
+
+.gruende li {
+  padding: 5px 0 5px 26px;
+  position: relative;
+}
+
+.gruende li::before {
+  content: "✓";
+  position: absolute;
+  left: 0;
+  color: var(--ok);
+  font-weight: 700;
+}
+
+.check label {
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+  padding: 9px 0;
+}
+
+.check input {
+  width: 26px;
+  height: 26px;
+  margin: 1px 0 0;
+  flex: none;
+  accent-color: var(--fach);
+}
+
+.i-auftrag ol,
+.i-programm ol {
+  padding-left: 26px;
+}
+
+.i-auftrag li + li,
+.i-programm li + li {
+  margin-top: 12px;
+}
+
+.i-auftrag li::marker,
+.i-programm li::marker {
+  font-weight: 700;
+}
+
+.kontrolle {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: flex-end;
+}
+
+.kontrolle label {
+  display: contents;
+}
+
+.kontrolle label b {
+  flex: 0 0 100%;
+  margin: 0;
+}
+
+.kontrolle input {
+  width: 160px;
+}
+
+.memo {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 10px;
+}
+
+.inhalt .memo button {
+  min-height: 66px;
+  padding: 8px 10px;
+  border: 3px solid transparent;
+  border-radius: 12px;
+  font-size: 17px;
+  color: var(--ink);
+}
+
+.inhalt .memo .a {
+  background: #bfe4f8;
+}
+
+.inhalt .memo .b {
+  background: #ffe98a;
+}
+
+.inhalt .memo [aria-pressed="true"] {
+  border-color: #111;
+}
+
+.memo button:disabled {
+  opacity: 0.28;
+}
+
+/* Farbe der linken Spalte bei „Arbeite in Excel“. Die anderen Farben stehen oben bei --ton. */
+.f-excel {
+  --ton: #a5dfc0;
+}
