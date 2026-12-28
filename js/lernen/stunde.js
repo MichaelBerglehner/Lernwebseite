@@ -8,13 +8,15 @@
    tabelle     kopf und zeilen, Lücken als [[Lösung]]
    frei        felder [[Frage, Beispiel-Lösung], ...] zum Schreiben
    finde       teile [[Text, Grund oder ""], ...]. chat: true zeigt sie als Chat-Nachrichten,
-               brief: true als Brief, bild zeigt ein Bild dazu.
+               brief: true als Brief, fliess: true als Fließtext Wort für Wort, bild zeigt ein Bild dazu.
    aufgaben    aufgaben [[Frage, Lösung, Lösungsweg, Tipps], ...], siehe fragen.js
    werkzeug    name und daten, siehe Ordner js/werkzeuge
    auftrag     liste, dazu text und dateien [[Name, Adresse], ...] zum Herunterladen
    blatt       Aufgabe auf dem Arbeitsblatt, mit loesung oder kontrolle
    excel       wie blatt, dazu datei: Name der Datei im Ordner excel. noch: true, wenn sie schon geladen ist.
    video       url, text, fragen, quelle. Öffnet das Video auf YouTube.
+   film        filme [[Name, YouTube-Nummer, Länge], ...], von, text. Das Video läuft auf der Seite, YouTube wird
+               erst nach dem Klick geladen.
    vektor      Aufträge in der Vektorwerkstatt: text, bild, start, ziel, datei, auftraege, siehe werkstatt.js.
                k ist die Kurzform eines Auftrags für die Liste.
    pixel       Aufträge in der Pixelwerkstatt, Angaben wie bei vektor
@@ -31,6 +33,7 @@
    zusatz      "Für Schnelle" oder "Hausaufgabe", zählt nicht zur Zeit
    name        Text neben dem Zeichen, zum Beispiel "Arbeite in Word".
                Ein Auftrag bekommt dann einen Bildschirm als Zeichen.
+   wort        dasselbe für Werkzeuge, weil name dort das Werkzeug ist
 
    Beim Kapitel: arbeitsblatt (PDF), material (was man braucht), blattname und blatttext (wenn das PDF kein
    Arbeitsblatt ist), ohne: true (Kachel ohne Nummer). */
@@ -178,7 +181,7 @@ const STUNDE = (() => {
       }<p class="quelle">Deine Texte werden nicht gespeichert. Schreib sie ab oder drucke diese Seite.</p><div class="knoepfe"><button type="button" class="hell druck">Seite drucken</button></div>`,
 
     finde: s =>
-      `<div class="suche${s.bild ? " mitbild" : ""}"><div class="profil${s.chat ? " chatform" : s.brief ? " briefform" : s.teile.every(t => /^\d$/.test(t[0])) ? " nummern" : ""}">${s.teile.map(([t], i) => `<button type="button" aria-pressed="false">${t}</button>`).join("")}</div><div>${s.bild ? `<img src="${s.bild}" alt="${s.alt || ""}">` : ""}<p class="stand" role="status"></p><ul class="gruende"></ul></div></div>`,
+      `<div class="suche${s.bild ? " mitbild" : ""}"><div class="profil${s.chat ? " chatform" : s.fliess ? " fliessform" : s.brief ? " briefform" : s.teile.every(t => /^\d+$/.test(t[0])) ? " nummern" : ""}">${s.teile.map(([t], i) => `<button type="button" aria-pressed="false">${t}</button>`).join("")}</div><div>${s.bild ? `<img src="${s.bild}" alt="${s.alt || ""}">` : ""}<p class="stand" role="status"></p><ul class="gruende"></ul></div></div>`,
     werkzeug: () => '<div class="wz"></div>',
     blatt: s =>
       `${absatz(s.text)}${s.datei ? `<p><a class="laden${s.noch ? " hell" : ""}" href="excel/${s.datei}.xlsx" download>${s.noch ? "Datei noch einmal laden" : "Excel-Datei herunterladen"}</a></p>` : ""}${s.kontrolle ? `<form class="kontrolle"><label><b>${s.kontrolle.frage}</b><input type="text" inputmode="numeric" autocomplete="off"></label><button>Lösung öffnen</button></form><div class="antwort" role="status"></div><div class="loesung" hidden>${s.loesung}</div>` : s.loesung ? `<details><summary>Lösung vergleichen</summary><div class="loesung">${s.loesung}</div></details>` : ""}`,
@@ -200,6 +203,8 @@ const STUNDE = (() => {
       `<ul class="check">${s.liste.map(m => `<li><label><input type="checkbox"><span>${m}</span></label></li>`).join("")}</ul>`,
     video: s =>
       `${absatz(s.text)}<p><a class="laden" href="${s.url}" target="_blank" rel="noopener">Video auf YouTube ansehen</a></p><p class="quelle">${s.quelle} Der Link öffnet YouTube in einem neuen Fenster.</p><p><b>${s.zusatz ? "Achte" : "Achtet"} beim Ansehen auf diese Fragen:</b></p><ul>${s.fragen.map(f => `<li>${f}</li>`).join("")}</ul>`,
+    film: s =>
+      `${absatz(s.text || [])}<div class="film${s.filme.length > 1 ? " mehrere" : ""}"><div class="film-bild"></div>${s.filme.length > 1 ? `<div class="film-wahl">${s.filme.map(([n, , l], i) => `<button type="button" aria-pressed="${!i}">${n}<small>${l}</small></button>`).join("")}</div>` : ""}</div><p class="quelle">Das Video startet nicht? <a target="_blank" rel="noopener">Direkt bei YouTube öffnen</a></p>`,
     auftrag: s =>
       `${absatz(s.text || [])}${s.dateien ? `<p class="ziele">${s.dateien.map(([n, u]) => `<a class="laden" href="${u}"${/\.pdf$/.test(u) ? ' target="_blank" rel="noopener"' : " download"}>${n}</a>`).join("")}</p>` : ""}<ol>${s.liste.map(m => `<li>${m}</li>`).join("")}</ol>`,
   };
@@ -248,6 +253,7 @@ const STUNDE = (() => {
             ]
           : []),
     ];
+    if (MEHR[s.art]?.tipps) T.push(...MEHR[s.art].tipps(s));
     const wahl = e => [...e.querySelectorAll("select")];
     const loesungen = () =>
       (s.art == "paare" ? s.paare.map(p => p[1]) : [...s.text.matchAll(L)].map(m => m[1])).map(klar);
@@ -296,7 +302,41 @@ const STUNDE = (() => {
     return T;
   }
 
+  // Video auf der Seite: YouTube wird erst geladen, wenn jemand auf "Video abspielen" klickt. Die Erlaubnis gilt,
+  // solange die Seite offen ist.
+  let filmErlaubt = false;
+  function film(el, s) {
+    const q = x => el.querySelector(x);
+    const bild = q(".film-bild");
+    let n = 0;
+    const spiele = () => {
+      bild.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${s.filme[n][1]}?autoplay=1&rel=0&playsinline=1&hl=de" title="${s.filme[n][0]}" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>`;
+    };
+    const zeig = los => {
+      q(".quelle a").href = "https://www.youtube.com/watch?v=" + s.filme[n][1];
+      el.querySelectorAll(".film-wahl button").forEach((b, i) => b.setAttribute("aria-pressed", i == n));
+      if (los && filmErlaubt) return spiele();
+      bild.innerHTML = `<div class="film-tafel"><button type="button" class="film-los"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg>Video abspielen</button><p>${s.filme[n][0]}, ${s.filme[n][2]} Minuten, von ${s.von}</p><small>Das Video kommt von YouTube. Erst wenn du es startest, bekommt YouTube (Google) Daten von dir, zum Beispiel deine IP-Adresse. <a href="datenschutz.html#videos" target="_blank">Mehr dazu</a></small></div>`;
+      q(".film-los").onclick = () => {
+        filmErlaubt = true;
+        spiele();
+      };
+    };
+    el.querySelectorAll(".film-wahl button").forEach((b, i) => {
+      b.onclick = () => {
+        n = i;
+        zeig(true);
+      };
+    });
+    // Beim Weiterblättern hört das Video auf
+    addEventListener("folie", () => {
+      if (el.isConnected && el.closest(".folie").hidden && bild.querySelector("iframe")) zeig();
+    });
+    zeig();
+  }
+
   const NAME = {
+    film: "Schaut zusammen an",
     web: "Schreib Code",
     vektor: "Zeichne",
     pixel: "Bearbeite",
@@ -317,6 +357,9 @@ const STUNDE = (() => {
     schloesser: "Knacke die Schlösser",
     check: "Hake ab",
   };
+
+  // Der Name einer Art darf auch eine Funktion sein, zum Beispiel "Level 3" beim Tippen
+  const wort = s => (typeof NAME[s.art] == "function" ? NAME[s.art](s) : NAME[s.art]);
 
   // Felder vergleichen und einfärben
   function felder(el, F, soll, gleich, gut) {
@@ -356,7 +399,8 @@ const STUNDE = (() => {
   }
 
   // Weitere Arten von Schritten, zum Beispiel aus pruef-schritte.js: STUNDE.neu("python", {name, pruefbar,
-  // html(s), aktiv(el, s, h, gut)})
+  // html(s), aktiv(el, s, h, gut), tipps(s), folie}). tipps ist nur nötig, wenn jede Aufgabe dieser Art Hilfen hat.
+  // folie: Die Seite sieht aus wie eine andere Art.
   const MEHR = {};
 
   function neu(art, o) {
@@ -463,6 +507,7 @@ const STUNDE = (() => {
         out.textContent = "So lautet die Lösung.";
       };
     }
+    if (s.art == "film") film(el, s);
     if (s.art == "frei") el.querySelector(".druck").onclick = () => print();
     if (s.art == "finde") {
       const alle = s.teile.filter(t => t[1]).length;
@@ -562,8 +607,11 @@ const STUNDE = (() => {
       const pflicht = k.schritte.filter(s => !s.zusatz).length;
       return k.schritte.flatMap((s, i) => {
         const f = {
-          art: s.art == "auftrag" && s.name ? "programm" : s.art,
-          name: s.name || (s.art == "video" && s.zusatz ? "Schau dir an" : NAME[s.art]),
+          art: s.art == "auftrag" && s.name ? "programm" : MEHR[s.art]?.folie || s.art,
+          name:
+            s.wort ||
+            (s.art != "werkzeug" && s.name) ||
+            (/video|film/.test(s.art) && s.zusatz ? "Schau dir an" : wort(s)),
           titel: s.titel,
           info: s.info,
           stopp: s.stopp,
@@ -579,7 +627,7 @@ const STUNDE = (() => {
           f.name =
             s.art == "blatt"
               ? "Arbeitsblatt, Aufgabe " + s.blatt
-              : NAME[s.art] + " und Arbeitsblatt, Aufgabe " + s.blatt;
+              : wort(s) + " und Arbeitsblatt, Aufgabe " + s.blatt;
         }
         if (!s.aufgaben) {
           return {

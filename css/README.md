@@ -7,6 +7,7 @@
 | `folien.css` | Seitenansicht einer Kachel und alles darin: Lückentext, Tabelle, Hefteintrag, Hilfe, Pfeile |
 | `werkzeuge.css` | Werkzeuge zum Ausprobieren, kleine Bildschirme, Drucken |
 | `pruefungen.css` | Abschlussprüfungen und Lösungsvideos |
+| `tippen.css` | Tippberg in Modul 1.1 und Tipptest |
 | `spiele.css` | Lernspiele |
 | `werkstatt.css` | Vektorwerkstatt und Pixelwerkstatt |
 | `web.css` | Webwerkstatt |

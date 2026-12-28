@@ -4,6 +4,7 @@
 | --- | --- |
 | `klassen.js` | Modulverteilung: welches Modul in welcher Klasse kommt |
 | `module.js` | alle Module mit Nummer, Name und Bild, dazu kurze Aufgaben für Module, die noch nicht ausgebaut sind |
+| `modul-1-1.js` | Texterfassung (Tippberg), 14 Kacheln |
 | `modul-1-4.js` | Informationsaustausch, 16 Kacheln |
 | `modul-1-6.js` | Einführung in die Tabellenkalkulation, 21 Kacheln |
 | `modul-1-9.js` | Digitale Medien, 14 Kacheln |
@@ -45,7 +46,7 @@ Die Zeiten bei `min` ergeben zusammen etwa 45 Minuten. Zusätzliches für Schnel
 | `ordnen` | Entscheiden | `gruppen: ["Inhalt", "Format"], dinge: [["Fettdruck", 1]]`, die Zählung beginnt bei 0 |
 | `tabelle` | Tabelle mit Lücken | `zeilen: [["24 Bit", "= [[3]] Byte"]]`, dazu `kopf` |
 | `aufgaben` | einzelne Aufgaben | `aufgaben: [["Frage", "Antwort", "Lösungsweg"]]` |
-| `finde` | Fehler suchen | `teile: [["=B2*C2", ""], ["B3*C3", "Das Gleichheitszeichen fehlt."]]`, leer bedeutet richtig |
+| `finde` | Fehler suchen | `teile: [["=B2*C2", ""], ["B3*C3", "Das Gleichheitszeichen fehlt."]]`, leer bedeutet richtig. Mit `fliess: true` läuft alles als Text in einer Zeile weiter. |
 | `memo` | Paare aufdecken | `paare: [["3₁₀", "11₂"]]` |
 | `schloesser` | Aufgaben, die nacheinander aufgehen | `aufgaben` wie oben, dazu `ende` |
 | `frei` | Schreibfelder | `felder: [["Frage", "Beispiel-Lösung"]]` |
@@ -53,7 +54,10 @@ Die Zeiten bei `min` ergeben zusammen etwa 45 Minuten. Zusätzliches für Schnel
 | `check` | Liste zum Abhaken | `liste: ["Die Datei ist gespeichert."]` |
 | `blatt` | Aufgabe auf dem Arbeitsblatt | `text`, dazu `loesung` |
 | `excel` | Aufgabe in Excel | `text`, `datei: "IT-1-6-01"`, `loesung`, dazu `kontrolle: {frage: "Kontrollzahl", code: "57"}` |
-| `video` | Film auf YouTube | `url`, `quelle`, `text`, `fragen` |
+| `video` | Link zu einem Film auf YouTube | `url`, `quelle`, `text`, `fragen` |
+| `film` | Film von YouTube direkt auf der Seite | `filme: [["Name", "Nummer aus dem YouTube-Link", "2:10"]]`, `von` |
+| `tippen` | Level zum Tippen | `level`, `runden`, `ziel`, siehe unten |
+| `probetest` | Übung für den Tipptest | `level`, `text`, `minuten` |
 | `werkzeug` | etwas zum Ausprobieren | `name: "morse"`, die Namen stehen in [`js/werkzeuge/`](../../js/werkzeuge) |
 | `vektor`, `pixel`, `web` | Aufträge in den drei Programmen | `start`, `ziel` und `auftraege` |
 
@@ -65,6 +69,22 @@ Bei jedem Schritt möglich:
 - `stopp`: Hinweis, etwas gemeinsam zu besprechen
 - `info`: Satz in der farbigen Spalte links
 - `zusatz`: `"Für Schnelle"` oder `"Hausaufgabe"`
+
+## Level zum Tippen ändern
+
+```js
+{ art: "tippen", level: "3-3", titel: "Wörter mit e und i", min: 5, ziel: 40,
+  text: "Dieser Satz steht vor dem Start auf dem Schild.",
+  runden: ["~die sie das als jede alle diese leise", "das seil fiel leise"],
+},
+```
+
+- `level`: Etappe und Nummer. Unter diesem Namen stehen die Sterne im Spielstand, deshalb bitte nicht ändern.
+- `runden`: die Texte zum Abtippen. Beginnt ein Text mit `~`, stehen die Wörter jedes Mal in anderer Reihenfolge.
+- `ziel`: Anschläge pro Minute für den Blitz.
+- `form`: `"regen"`, `"klettern"` oder `"takt"` macht aus dem Text ein Spiel.
+
+Es dürfen nur Tasten vorkommen, die schon dran waren. Welche das sind, steht ganz oben in `modul-1-1.js`. Alle weiteren Angaben erklärt [`js/tippen/level.js`](../../js/tippen/level.js).
 
 ## Aufträge in den Programmen ändern
 

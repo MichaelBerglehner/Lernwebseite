@@ -1,6 +1,7 @@
 /* Baut die Seiten mathe.html und informatik.html auf: Klassenauswahl, Kacheln und der Weg in eine Kachel
    hinein.
    Die Inhalte stehen in inhalte/mathe und inhalte/informatik (THEMEN und KLASSEN).
+   Ein Modul kann mit extras etwas Eigenes über den Kacheln, auf den Kacheln und am Ende zeigen (js/tippen/karte.js).
    Adressen: mathe.html#8-ii = Klasse 8 im Zweig II, informatik.html#8-i-i14-3 = Modul 1.4, Kachel 3, dahinter
    /5 = Schritt 5 */
 {
@@ -60,13 +61,22 @@
     const x = KLASSEN[p][i];
     const m = id(x);
     const t = THEMEN[m];
-    haupt.innerHTML = `<a class="zur" href="#${p}">← Übersicht Klasse ${parseInt(p)}</a><p class="nr">Modul ${t.nr}</p><div class="zeile"><h2>${titel(x)}</h2></div>
+    const e = t.extras;
+    haupt.innerHTML = `<a class="zur" href="#${p}">← Übersicht Klasse ${parseInt(p)}</a><p class="nr">Modul ${t.nr}</p><div class="zeile"><h2>${titel(x)}</h2></div>${e ? e.oben(p) : ""}
   <ul class="themen">${t.kapitel
     .map((c, j) => {
       const n = geloest[m + "." + (j + 1)]?.size;
-      return `<li><a href="#${p}-${m}-${j + 1}">${bild(c, j)}<h3><span>${c.ohne ? "" : j + 1 + ": "}${c.titel}</span></h3>${n ? `<small>${n} von ${umfang(c)} gelöst</small>` : ""}</a></li>`;
+      const schild = e ? e.kachel(j + 1) : n ? `${n} von ${umfang(c)} gelöst` : "";
+      return `<li><a href="#${p}-${m}-${j + 1}">${bild(c, j)}<h3><span>${c.ohne ? "" : j + 1 + ": "}${c.titel}</span></h3>${schild ? `<small>${schild}</small>` : ""}</a></li>`;
     })
-    .join("")}</ul>`;
+    .join("")}</ul>${e?.unten ? e.unten() : ""}`;
+    // Nach dem Laden eines Spielstands die Übersicht neu zeichnen und die Meldung zeigen
+    e?.an(haupt, text => {
+      kapitel(p, i);
+      const f = haupt.querySelector(".tk-meldung");
+      f.textContent = text;
+      f.classList.add("gut");
+    });
   }
 
   function liste(k) {
@@ -101,6 +111,7 @@
     const K = c >= 0 && THEMEN[m].kapitel;
     const t = K ? K[c] : THEMEN[m];
     const key = K ? m + "." + (c + 1) : m;
+    const extras = K && THEMEN[m].extras;
     const name = K ? t.titel : titel(x);
     const wort = K ? "Nächstes Kapitel" : mathe ? "Nächstes Thema" : "Nächstes Modul";
     const danach = K
@@ -127,7 +138,12 @@
     const n = t.aufgaben?.length;
     const F = [
       t.schritte
-        ? { ...erste, html: STUNDE.start(t) }
+        ? {
+            ...erste,
+            html: STUNDE.start(t) + (extras?.start ? extras.start(c + 1) : ""),
+            // Code auf der ersten Seite eingeben: danach die Etappe mit dem neuen Spielstand zeigen
+            aktiv: extras?.start && (el => extras.an(el, () => thema(p, i, c, "start"))),
+          }
         : mathe
           ? { ...erste, art: "heft", html: heft }
           : {
@@ -170,11 +186,13 @@
         folien: F,
         danach,
         fertig: (geloest[key] = geloest[key] || new Set()),
-        schluss:
+        schluss: () =>
           (t.arbeitsblatt && !t.blattname ? "<p>Speichere jetzt dein Arbeitsblatt auf dem Tablet.</p>" : "") +
           (t.videos?.length
             ? `<p>Videos zum Thema: ${t.videos.map(([n, u]) => `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(n)}</a>`).join(", ")}</p>`
-            : ""),
+            : "") +
+          (extras ? extras.schluss(c + 1) : ""),
+        schlussAn: extras?.an,
       },
       anker,
     );

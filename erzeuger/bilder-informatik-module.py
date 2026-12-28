@@ -17,15 +17,7 @@ def tabelle(x,y,sp,ze,bw,bh,kopf='#6bbf3a'):
     return b+''.join(txt(x+24+(i+.5)*bw,y+bh-6,'ABCDE'[i],17,'#fff') for i in range(sp))+''.join(txt(x+12,y+(i+1)*bh+bh-6,str(i),15) for i in range(1,ze+1) if 0)+''.join(txt(x+12,y+i*bh+bh-6,str(i),15) for i in range(1,ze+1))
 def zelle(x,y,bw,bh,i,z,t,f=None,c='#111',s=16):
     return (f'<rect x="{x+25+i*bw}" y="{y+z*bh+1}" width="{bw-2}" height="{bh-2}" fill="{f}"/>' if f else '')+txt(x+24+(i+.5)*bw,y+z*bh+bh-7,t,s,c)
-# 1.1 Texterfassung
-b=W('#ffe9a8')+r(18,92,354,146,'#3c4657',14,4)
-R1=['QWERTZUIOP','ASDFGHJKLÖ','YXCVBNM,.-']
-fa=['#f58fb0','#ff9a2e','#ffe14d','#8ed32b','#8ed32b','#4fc0f5','#4fc0f5','#7fdcea','#b79cf2','#f58fb0']
-for z,t in enumerate(R1):
-    for i,c in enumerate(t):
-        g=z==1 and i not in(4,5);x=30+i*33+z*6-(3 if z else 3);y=102+z*33
-        b+=r(x,y,29,28,fa[i] if g else '#fff',5,2.5)+txt(x+14.5,y+(20 if c not in ',.-' else 17),c,17)+(L(f'M{x+10} {y+24}h9',2.5) if c in 'FJ' else '')
-save('i11',b+r(110,204,170,25,'#fff',5,2.5))
+# 1.1 Texterfassung entsteht in bilder-1-1.py
 # 1.2 Programmierung mit Scratch
 def block(x,y,w,t,c):return P(f'M{x} {y}h14l5 7h14l5-7H{x+w}V{y+32}H{x+38}l-5 7h-14l-5-7H{x}Z',c,3)+txt(x+12,y+24,t,17,'#fff',anchor=0)
 b=W('#d8f0fc')+P('M30 150H196V182H60V214H196V242H30Z','#f0a020',3)+block(30,114,166,'Wenn Start','#e0b000')+txt(42,173,'wiederhole 4-mal',15,'#fff',anchor=0)+block(60,182,140,'gehe 10','#3f86f0')

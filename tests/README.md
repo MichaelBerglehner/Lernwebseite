@@ -10,6 +10,7 @@ Diese Programme bedienen die Webseite automatisch und melden, wenn etwas nicht s
 | `pruefung-it-bedienen.py` | Python, Netzwerk, Datenbank und Excel-Formeln im IT-Training |
 | `loesungsvideos.py` | alle Fenster mit Lösungsvideos, alle Knöpfe und Links |
 | `alle-spiele.py`, `spiel-training.py` | alle Lernspiele komplett durchgespielt |
+| `tippberg.py` | spielt alle Level in Modul 1.1, prüft Spielstand, Fehlerzählung und Tipptest |
 | `vektor-und-pixelwerkstatt.py` | alle Aufträge in Modul 2.8.1 |
 | `webwerkstatt.py` | alle Aufträge in Modul 2.8.4 |
 | `test-….js` | Rechenteile einzeln: Antworten, Excel-Formeln, Python, Netzwerk, Datenbankabfragen |

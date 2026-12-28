@@ -6,6 +6,7 @@
 | `informatik/` | Bilder der Kacheln und Zeichnungen in Informatik. `i14-3.svg` gehört zu Modul 1.4, Kachel 3. |
 | `pruefung/` | Titelbilder (`k-…`) und Zeichnungen im Prüfungstraining |
 | `spiele/` | Bilder der Lernspiele und das Eichhörnchen |
+| `tippen/` | Tippberg in Modul 1.1: Frieda, ihre Ausrüstung, Murmeltier Karl und die Bergkarte. Die Bilder `frieda-rennt-….svg` liegen übereinander und müssen deshalb gleich groß bleiben. |
 | [`web/`](web) | Zeichnungen für eigene Webseiten der Schülerinnen und Schüler |
 | [`werkstatt/`](werkstatt) | Fotos und Skizzen zum Üben, mit Quellenangaben |
 | `schullogo.png` | Logo der Schule an der Turnhalle auf der Titelseite |

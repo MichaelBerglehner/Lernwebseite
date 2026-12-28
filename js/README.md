@@ -5,6 +5,7 @@ Diese Dateien machen aus den Inhalten die fertigen Seiten. Oben in jeder Datei s
 | Ordner | Wofür? |
 | --- | --- |
 | `lernen/` | Kacheln, Aufgaben und Seitenansicht für Mathematik, Informatik und das Prüfungstraining |
+| `tippen/` | der Tippberg in Modul 1.1 und der Tipptest |
 | `werkzeuge/` | kleine Werkzeuge in den Kacheln, zum Beispiel Morse-Übersetzer oder Box-Modell, eine Datei je Modul |
 | `pruefungen/` | Seite „Abschlussprüfungen“ mit Lösungsvideos und besonderen Aufgaben im Training |
 | `spiele/` | die acht Lernspiele, eine Datei je Spiel |
@@ -20,6 +21,23 @@ Diese Dateien machen aus den Inhalten die fertigen Seiten. Oben in jeder Datei s
 | `fragen.js` | zeichnet und prüft einzelne Aufgaben |
 | `antworten.js` | vergleicht Antworten: Zahlen, Brüche, Punkte, Terme, Funktionsgleichungen, auch wenn sie anders geschrieben sind |
 | `codefarben.js` | färbt HTML und CSS in den Lerntexten ein |
+
+## tippen
+
+| Datei | Aufgabe |
+| --- | --- |
+| `level.js` | ein Level: Text abtippen, Sterne, Tempo, Rat bei Fehlern. Oben stehen alle Angaben für die Inhalte. |
+| `spiele.js` | Nussregen, Kletterwand, Seilbahn und Schatztruhe |
+| `tastatur.js` | Tastatur mit den Händen darüber, zeigt zu jedem Zeichen den richtigen Finger |
+| `stand.js` | Spielstand: Sterne, Passwort, Friedas Ausrüstung und der Code mit 16 Zeichen |
+| `karte.js` | Bergkarte über den Kacheln, Code eingeben, Schlussseite einer Etappe |
+| `bewerten.js` | zählt Fehler in einer Abschrift nach den Regeln für den Leistungsnachweis und schlägt eine Note vor |
+| `test.js` | Schreibfeld für den Probetest und den Tipptest |
+| `lehrkraft.js` | Seite `tipptest.html`: Test erstellen, schreiben und auswerten |
+
+**Sterne strenger oder leichter vergeben:** In `level.js` steht ganz oben `STERNE = [85, 92, 97]`. Das ist die Genauigkeit in Prozent für einen, zwei und drei Sterne.
+
+**Notenschlüssel für den Tipptest:** `SCHLUESSEL` in `bewerten.js`. Beim Auswerten lassen sich die Grenzen auch direkt auf der Seite ändern.
 
 ## pruefungen
 
@@ -56,5 +74,5 @@ Diese Dateien machen aus den Inhalten die fertigen Seiten. Oben in jeder Datei s
 ## Gut zu wissen
 
 - Die Seiten laden die Dateien in einer festen Reihenfolge, sie steht unten in jeder HTML-Datei.
-- Hinter jedem Namen steht dort eine Versionsnummer, zum Beispiel `?v=35`. Zählt man sie überall hoch, holen sich alle Browser sofort die neue Fassung. Ohne das dauert es bis zu zehn Minuten.
-- Nichts wird auf dem Gerät gespeichert oder verschickt. Videos von YouTube laden erst nach einem Klick.
+- Hinter jedem Namen steht dort eine Versionsnummer, zum Beispiel `?v=36`. Zählt man sie überall hoch, holen sich alle Browser sofort die neue Fassung. Ohne das dauert es bis zu zehn Minuten.
+- Nichts wird verschickt. Auf dem Gerät speichert nur der Tippberg etwas, und zwar den Spielstand, wenn man das Häkchen dafür setzt. Videos von YouTube laden erst nach einem Klick.

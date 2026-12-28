@@ -14,6 +14,7 @@ Jeder Ordner hat eine eigene kurze Anleitung. Sie erscheint, wenn du ihn anklick
 | [`bilder/`](bilder) | Bilder der Kacheln, Zeichnungen und Fotos |
 | [`arbeitsblaetter/`](arbeitsblaetter) | Arbeitsblätter als PDF, dazu die QR-Codes |
 | `excel/` | Excel-Dateien zum Herunterladen (Modul 1.6). Gelbe Zellen werden grün, wenn das Ergebnis stimmt. |
+| `word/` | Word-Dateien zum Herunterladen (Modul 1.1) |
 | [`uebung/`](uebung) | Probeprüfung zu Modul 2.8.4 und Dateien für das Training zur IT-Prüfung |
 | `medien/` | Ton und Film für Modul 2.8.4, beide selbst erzeugt |
 | [`css/`](css) | Aussehen: Farben, Größen, Abstände |
@@ -32,6 +33,7 @@ Die Seiten selbst liegen hier oben:
 | [`spiele.html`](spiele.html) | Lernspiele |
 | [`pruefungen.html`](pruefungen.html) | Abschlussprüfungen |
 | [`werkstatt.html`](werkstatt.html) | Vektorwerkstatt, Pixelwerkstatt und Webwerkstatt zum freien Arbeiten |
+| [`tipptest.html`](tipptest.html) | Tipptest erstellen, schreiben und auswerten. Für Lehrkräfte, der Link steht in Modul 1.1 unter den Kacheln. |
 | [`impressum.html`](impressum.html), [`datenschutz.html`](datenschutz.html) | Impressum und Datenschutzerklärung |
 
 `.nojekyll` ist leer. Die Datei sorgt dafür, dass GitHub die Seiten unverändert anzeigt. Bitte nicht löschen. In `.gitignore` steht, was nicht mit hochgeladen wird.
@@ -44,6 +46,7 @@ Die Seiten selbst liegen hier oben:
 | Neue Prüfung, neues Lösungsvideo | [`inhalte/pruefungen/videos.js`](inhalte/pruefungen/videos.js) |
 | Welches Modul kommt in welcher Klasse? | [`inhalte/informatik/klassen.js`](inhalte/informatik/klassen.js) |
 | Texte, Aufgaben und Tipps in Informatik | [`inhalte/informatik/`](inhalte/informatik), eine Datei je Modul |
+| Texte zum Abtippen im Tippberg | [`inhalte/informatik/modul-1-1.js`](inhalte/informatik/modul-1-1.js): nach `runden` suchen |
 | Hefteinträge und Aufgaben in Mathematik | [`inhalte/mathe/`](inhalte/mathe), eine Datei je Klasse |
 | Welcher Lernbereich kommt in welcher Klasse? | [`inhalte/mathe/klassen.js`](inhalte/mathe/klassen.js) |
 | Aufgaben im Prüfungstraining | [`inhalte/pruefungen/`](inhalte/pruefungen), Dateien mit `training` |
@@ -71,4 +74,4 @@ Es gibt kein Programm, das vorher laufen muss: Was in den Dateien steht, ist gen
 
 ## Wichtig
 
-Alles hier auf GitHub ist öffentlich. **Prüfungen, Lösungen und Schülerdaten nie hochladen.**
+Alles hier auf GitHub ist öffentlich. **Prüfungen, Lösungen und Schülerdaten nie hochladen.** Das gilt auch für den Text eines Tipptests und für die Abgaben dazu.

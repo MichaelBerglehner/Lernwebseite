@@ -9,6 +9,8 @@ Mit diesen Programmen hat Claude die Bilder, Arbeitsblätter, Excel-Dateien und 
 | `bau-….py` | Inhalte, QR-Codes und Arbeitsblätter eines Moduls. Die Texte stehen in `modul-….py`, die Tipps in `hilfen.py`. |
 | `training-….py` | Prüfungstraining mit Zeichnungen |
 | `bilder-….py` | Bilder der Kacheln und Zeichnungen |
+| `gipfelpass-1-1.py` | Gipfelpass als PDF |
+| `word-1-1.js` | Word-Dateien in Modul 1.1 |
 | `probepruefung-2-8-4.py` | Probeprüfung als ZIP und PDF |
 | `medien-2-8-4.py` | Countdown und Raketenstart |
 | `schriftformen.py`, danach `schriftformen-bereinigen.js` | Umrisse der Schriften für die Vektorwerkstatt |

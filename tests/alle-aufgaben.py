@@ -21,6 +21,8 @@ with sync_playwright() as p:
               if(offen())bad.push([...m,'Pfeil nicht bereit'])}
             const lo=e.querySelector('.lo');if(lo){n++;const pr=e.querySelector('.pr');if(!offen()&&!erledigt.has(i+c))bad.push([...m,'schon bereit']);pr.click();if(!/falsch/.test(out()))bad.push([...m,'leer ok']);lo.click();if(!offen()&&!erledigt.has(i+c))bad.push([...m,'Lösung zeigen zählt']);pr.click();if(!/gut/.test(out())||offen())bad.push([...m,'Lösung falsch'])}
             if(art=='finde'){n++;e.querySelectorAll('.profil button').forEach(b=>b.click());if(offen())bad.push([...m,'finde'])}
+            const tb=e.querySelector('.tb')?.tb,tt=e.querySelector('.tt-ort');if(tb||tt){n++;if(!offen()&&!erledigt.has(i+c))bad.push([...m,'Level schon bereit']);
+              if(tb)tb.gut();else{e.querySelector('.los').click();e.querySelector('textarea').value=s.text;e.querySelector('.tt-fertig').click();e.querySelector('.tt-fertig').click()}if(offen())bad.push([...m,'Level'])}
             if(art=='memo'){n++;const B=[...e.querySelectorAll('.memo button')];B[0].click();B.find(z=>z.className!=B[0].className&&z.dataset.i!=B[0].dataset.i).click();s.paare.forEach((_,q)=>B.filter(z=>z.dataset.i==q).forEach(z=>z.click()));if(offen())bad.push([...m,'memo'])}
             if(art=='rechenblatt'){n++;const rb=e.querySelector('.rb').rb,ber=b=>{const [x,y=x]=b.split(':');const r=[];for(let z=+x.slice(1);z<=+y.slice(1);z++)for(let q=x.charCodeAt(0);q<=y.charCodeAt(0);q++)r.push(String.fromCharCode(q)+z);return r};
               s.auftraege.forEach((a,q)=>{const b=a[1],p=a[2],C=ber(b),e1=C[C.length-1];if(rb.liste[q]&&!/chen|Wechsle/.test(a[0]))bad.push([...m,q,'schon erfüllt']);

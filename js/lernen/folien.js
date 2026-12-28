@@ -25,6 +25,8 @@ const FOLIEN = (() => {
 
   const ZEICHEN = {
     web: '<rect x="4" y="6" width="40" height="36" rx="4"/><path class="v" d="M4 10q0-4 4-4h32q4 0 4 4v5H4z"/><path d="M18 22l-7 6 7 6M30 22l7 6-7 6M26 20l-4 16" fill="none"/>',
+    tippen:
+      '<rect x="3" y="10" width="42" height="28" rx="5"/><path class="v" d="M9 16h5v5H9zM18 16h5v5h-5zM27 16h5v5h-5zM36 16h4v5h-4zM13 24h5v5h-5zM22 24h5v5h-5zM31 24h5v5h-5z"/><path d="M15 33.5h18"/>',
     vektor:
       '<path d="M8 38Q10 12 40 10" fill="none"/><path class="v" d="M3 33h10v10H3zM35 5h10v10H35z"/><path d="M13 9l14 9" fill="none" stroke-dasharray="4 3"/><circle cx="12" cy="8" r="4.5"/>',
     pixel:
@@ -86,7 +88,7 @@ const FOLIEN = (() => {
     );
 
   const seite =
-    f => `<div class="seite"><div>${f.bild ? `<img class="titelbild" src="${f.bild}" alt="">` : f.art == "ende" ? GIPFEL : `<p class="was">${z(ZEICHEN[f.art] || ZEICHEN.lies)}<b>${f.name}</b></p>`}
+    f => `<div class="seite"><div>${f.bild ? `<img class="titelbild" src="${f.bild}" alt="">` : f.art == "ende" ? GIPFEL : `<p class="was">${z(ZEICHEN[f.art == "film" ? "video" : f.art] || ZEICHEN.lies)}<b>${f.name}</b></p>`}
   <h2 tabindex="-1">${trenn(f.titel)}</h2>${f.zusatz ? `<p class="marke">${f.zusatz}</p>` : ""}${f.info ? `<p>${f.info}</p>` : ""}${f.stopp ? `<p class="stopp"><b>Stopp!</b> ${f.stopp}</p>` : ""}${f.tipps?.length ? '<div class="tippfeld" role="status" hidden></div>' : ""}
   <div class="fuss">${f.tipps?.length ? `<button type="button" class="hilfe">${f.art == "lies" ? "Einfach erklärt" : "Hilfe"}</button>` : ""}${f.pdf ? `<a href="arbeitsblaetter/${f.pdf}.pdf" target="_blank" rel="noopener">Arbeitsblatt öffnen</a>` : ""}<p>${[f.zaehl ? `<b>${f.zaehl}</b>` : "", f.teil ? `Aufgabe ${f.teil} von ${f.von}` : "", f.min ? `etwa ${f.min} ${f.min == 1 ? "Minute" : "Minuten"}${f.von > 1 ? " für alle " + f.von : ""}` : ""].filter(Boolean).join("<br>")}</p></div></div></div>`;
 
@@ -159,10 +161,13 @@ const FOLIEN = (() => {
     const off = [...new Map(P.filter(f => !fertig(f)).map(f => [f.g, f])).values()];
     const el = A.el[A.n];
     const extra = A.folien.slice(A.n + 1);
+    // Im Tippberg steht darunter noch der Spielstand. Dann reichen bei einer langen Liste die Nummern.
+    const kurz = A.schlussAn && off.length > 3;
     el.querySelector("h2").textContent = ok == P.length ? "Geschafft!" : "Du bist oben!";
     el.querySelector(".inhalt").innerHTML =
-      `${P.length ? `<p class="gross-text">Du hast <b>${ok} von ${P.length}</b> Aufgaben gelöst.</p>` : ""}${off.length ? `<p>Diese fehlen dir noch:</p><p class="offen">${off.map(f => `<button type="button" data-zu="${A.folien.indexOf(f)}">${f.kurz || f.zaehl}: ${f.titel}</button>`).join("")}</p>` : ""}${A.schluss || ""}
+      `${P.length ? `<p class="gross-text">Du hast <b>${ok} von ${P.length}</b> Aufgaben gelöst.</p>` : ""}${off.length ? `<p>Diese fehlen dir noch:</p><p class="offen">${off.map(f => `<button type="button" data-zu="${A.folien.indexOf(f)}"${kurz ? ` title="${f.titel.replace(/<[^>]+>|"/g, "")}"` : ""}>${f.kurz || f.zaehl}${kurz ? "" : ": " + f.titel}</button>`).join("")}</p>` : ""}${typeof A.schluss == "function" ? A.schluss() : A.schluss || ""}
   ${extra.length ? `<p>Hast du noch Zeit? Der Pfeil bringt dich zu <b>${[...new Set(extra.map(f => f.zusatz))].map(s => `„${s}“`).join(" und ")}</b>.</p>` : ""}<p class="ziele">${A.danach ? `<a class="laden" href="${A.danach[0]}">${A.danach[2]}: ${A.danach[1]}</a>` : ""}<a class="laden hell" href="${A.zur[0]}">${A.zur[1]}</a></p>`;
+    A.schlussAn?.(el.querySelector(".inhalt"));
   }
 
   function geh(n, erst) {

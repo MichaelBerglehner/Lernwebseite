@@ -2,6 +2,8 @@
 
 Zu jeder Kachel gibt es zwei Dateien mit demselben Namen: das Arbeitsblatt (`.pdf`) und den QR-Code dazu (`.svg`). `IT-1-6-03` ist Informatik, Modul 1.6, Kachel 3.
 
+Zu Modul 1.1 gibt es nur ein Blatt für alle 14 Kacheln, den Gipfelpass `IT-1-1-gipfelpass.pdf`. Dort tragen die Schülerinnen und Schüler ihre Codes und Ergebnisse ein.
+
 **Eigenes Blatt verwenden:** PDF mit demselben Namen hier hochladen. Link und QR-Code bleiben dann gleich.
 
 Bitte die Namen und diesen Ordner nicht ändern. Sonst führen ausgedruckte QR-Codes ins Leere.
