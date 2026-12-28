@@ -44,6 +44,7 @@ Diese Dateien machen aus den Inhalten die fertigen Seiten. Oben in jeder Datei s
 | Datei | Aufgabe |
 | --- | --- |
 | `pruefungen.js` | baut `pruefungen.html` auf: Countdown, Ablauf, echte Prüfungen, Fenster mit den Lösungsvideos |
+| `auswahl.js` | Üben in Mathematik: Auswahl „Aufgabe 1 bis 10“, die Fahnen und das Fenster „Das hilft dir“ |
 | `pruef-schritte.js` | Programme schreiben, Datenbankabfragen stellen, Punkte zählen |
 | `pruef-werkzeuge.js` | bewegliche Zeichnungen, zum Beispiel das Dreieck zwischen Parabel und Gerade |
 | `python.js` | ein kleines Python für den Browser, erklärt Fehler auf Deutsch |
@@ -74,5 +75,5 @@ Diese Dateien machen aus den Inhalten die fertigen Seiten. Oben in jeder Datei s
 ## Gut zu wissen
 
 - Die Seiten laden die Dateien in einer festen Reihenfolge, sie steht unten in jeder HTML-Datei.
-- Hinter jedem Namen steht dort eine Versionsnummer, zum Beispiel `?v=36`. Zählt man sie überall hoch, holen sich alle Browser sofort die neue Fassung. Ohne das dauert es bis zu zehn Minuten.
-- Nichts wird verschickt. Auf dem Gerät speichert nur der Tippberg etwas, und zwar den Spielstand, wenn man das Häkchen dafür setzt. Videos von YouTube laden erst nach einem Klick.
+- Hinter jedem Namen steht dort eine Versionsnummer, zum Beispiel `?v=37`. Zählt man sie überall hoch, holen sich alle Browser sofort die neue Fassung. Ohne das dauert es bis zu zehn Minuten.
+- Nichts wird verschickt. Auf dem Gerät speichern nur der Tippberg (Spielstand) und das Üben für die Mathematikprüfung (Fahnen) etwas, und auch das nur, wenn man das Häkchen dafür setzt. Videos von YouTube laden erst nach einem Klick.

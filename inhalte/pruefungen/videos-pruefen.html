@@ -23,7 +23,8 @@ document.querySelector("button").onclick=()=>{
   const melde=()=>stand.textContent=`${da+weg} von ${alle} geprüft, ${weg?weg+" fehlen":"alle da"}`;
   for(const f in VIDEOS)for(const j of Object.keys(VIDEOS[f]).reverse())for(const t in VIDEOS[f][j]){
     const V=VIDEOS[f][j][t],E=[];
-    for(const k in V)if(k=="einzeln"){const T=V[k].split(" ");for(let i=0;i<T.length;i+=2)E.push([T[i],/:/.test(T[i+1])?T[i+1]:"h:"+T[i+1]])}else V[k].forEach(v=>E.push([k,v]));
+    // einzeln: Text (Kanal h) oder { Kürzel des Kanals: Text }
+    for(const k in V)if(k=="einzeln")for(const [kanal,text] of Object.entries(typeof V[k]=="string"?{h:V[k]}:V[k])){const T=text.split(" ");for(let i=0;i<T.length;i+=2)E.push([T[i],/^\w:/.test(T[i+1])?T[i+1]:kanal+":"+T[i+1]])}else V[k].forEach(v=>E.push([k,v]));
     if(!E.length)continue;
     const h=document.createElement("h2"),r=document.createElement("div");h.textContent=`${f=="m1"?"Mathematik I":"Mathematik II/III"}, ${t=="H"?"Haupttermin":"Nachtermin"} ${j}`;r.className="reihe";liste.append(h,r);
     for(const [k,v] of E){

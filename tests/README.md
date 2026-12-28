@@ -6,7 +6,7 @@ Diese Programme bedienen die Webseite automatisch und melden, wenn etwas nicht s
 | --- | --- |
 | `alle-aufgaben.py` | jede Aufgabe in Mathematik und Informatik mit leerer, falscher und richtiger Antwort, dazu Pfeile und Schlösser |
 | `seiten-passen.py` | Passt jede Seite auf den Bildschirm? Sieben Größen vom Handy bis zum großen Monitor |
-| `pruefungstraining.py` | jede Aufgabe im Training für die Abschlussprüfungen |
+| `pruefungstraining.py` | Üben für die Abschlussprüfungen: jede Auswahl und jede Aufgabe mit falscher und richtiger Antwort, dazu Hilfen und Fahnen |
 | `pruefung-it-bedienen.py` | Python, Netzwerk, Datenbank und Excel-Formeln im IT-Training |
 | `loesungsvideos.py` | alle Fenster mit Lösungsvideos, alle Knöpfe und Links |
 | `alle-spiele.py`, `spiel-training.py` | alle Lernspiele komplett durchgespielt |

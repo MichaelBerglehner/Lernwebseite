@@ -37,6 +37,8 @@ Klick dich bis zur Aufgabe und kopiere die Adresse.
 | --- | --- |
 | `mathe.html#8-ii` | Mathematik, Klasse 8, Zweig II/III |
 | `informatik.html#8-i-i14-3/5` | Modul 1.4, Kachel 3, Schritt 5 |
+| `pruefungen.html#m1-3` | Üben für Mathematik I, Kachel 3: Auswahl „Aufgabe 1 bis 10“ |
+| `pruefungen.html#m1-3-7` | Kachel 3, Aufgabe 7 |
 | `pruefungen.html#m1/2024` | Mathematik I, Prüfungen von 2024 |
 | `pruefungen.html#m2/2025-h-b3` | Video zu Mathematik II/III, Haupttermin 2025, Aufgabe B 3. Mit `n` statt `h` ist es der Nachtermin. |
 | `spiele.html#training` | 10-Minuten-Training |

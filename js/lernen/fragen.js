@@ -5,6 +5,7 @@
 
    Lösung als Liste = Auswahl, zum Beispiel ["Zeile", "*Spalte", "Zelle"]. Vor der richtigen Antwort steht *.
    Sind es nur Buchstaben von A bis F, werden die Knöpfe klein und das Bild groß.
+   Potenzen schreibt man in der Auswahl als 2^x oder 2^(x − 1).
    Lösung als Text = Eingabefeld, zum Beispiel "1/2~0,5". Mehrere erlaubte Schreibweisen trennt man mit ~.
    Beginnt der Text mit §, prüft antworten.js:
    "§12,5|cm"        Zahl mit Einheit
@@ -18,6 +19,10 @@
    <div class="excel" data-b="lager" data-z="D2:D7"></div>. Daraus wird die Tabelle über dem Eingabefeld. */
 const FRAGEN = (() => {
   const esc = s => String(s).replace(/[&<>"']/g, c => "&#" + c.charCodeAt(0) + ";");
+
+  // In den Auswahlantworten: 2^x und 2^(x − 1) mit hochgestelltem Exponenten
+  const hoch = s =>
+    s.replace(/(?<=[\da-z])\^(?:\(([^()]*)\)|([\da-z]+))/g, (_, a, b) => `<sup>${a ?? b}</sup>`);
 
   const norm = s =>
     s
@@ -88,7 +93,7 @@ const FRAGEN = (() => {
       return `<div class="q excelfrage"><p id="f${n}">${f}</p><div class="blaetter">${FORMEL.bild(x[1], x[2])}</div>${feld(a, n)}<div class="antwort" role="status"></div><details><summary>Lösungsweg zeigen</summary><p>${l}</p></details></div>`;
     }
     const kurz = Array.isArray(a) && a.every(o => /^\*?[A-F]$/.test(o)) ? " kurz" : "";
-    return `<div class="q${m ? " zwei" : ""}${kurz}">${m ? `<div>${m[1]}</div><div>` : ""}<p id="f${n}">${f}</p>${Array.isArray(a) ? `<div class="wahl" role="group" aria-labelledby="f${n}">${a.map(o => `<button type="button"${/^\*?[·−]+$/.test(o) ? ' class="mo"' : ""}${o[0] == "*" ? " data-r" : ""}>${esc(o.replace(/^\*/, ""))}</button>`).join("")}</div>` : feld(a, n)}<div class="antwort" role="status"></div><details><summary>Lösungsweg zeigen</summary><p>${l}</p></details>${m ? "</div>" : ""}</div>`;
+    return `<div class="q${m ? " zwei" : ""}${kurz}">${m ? `<div>${m[1]}</div><div>` : ""}<p id="f${n}">${f}</p>${Array.isArray(a) ? `<div class="wahl" role="group" aria-labelledby="f${n}">${a.map(o => `<button type="button"${/^\*?[·−]+$/.test(o) ? ' class="mo"' : ""}${o[0] == "*" ? " data-r" : ""}>${hoch(esc(o.replace(/^\*/, "")))}</button>`).join("")}</div>` : feld(a, n)}<div class="antwort" role="status"></div><details><summary>Lösungsweg zeigen</summary><p>${l}</p></details>${m ? "</div>" : ""}</div>`;
   };
 
   // Hilfe zu einer Aufgabe: zuerst eigene Tipps. Bei Auswahlfragen eine falsche Antwort streichen, sonst den

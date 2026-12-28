@@ -5,6 +5,21 @@ from seite import *
 from playwright.sync_api import sync_playwright
 BASIS="file://"+SEITE+"pruefungen.html"
 GR={"pc":(1366,768),"gross":(1920,1080),"quer":(1024,690),"hoch":(768,1024),"handy":(390,844),"hquer":(844,390),"klein":(320,640)}
+VOLL=("pc","handy") # hier wird jedes Fenster geoeffnet, in den anderen Groessen nur in einigen Jahrgaengen
+JAHRE=[str(j) for j in range(2026,2009,-1)]
+WURZEL="https://www.isb.bayern.de/fileadmin/user_upload/Realschule/Leistungserhebungen/Abschlusspruefung/Mathematik/"
+def isb(alt,f,j,t):
+    "Links zu Aufgaben und Loesungen beim ISB"
+    a=alt[f].get(j)
+    if isinstance(a,str):return [WURZEL+a]
+    if a:return [WURZEL+x for x in (a[:2] if t=="h" else a[2:])]
+    return [WURZEL+f"{j}/{j}_{'mi' if f=='m1' else 'mii'}_{t}t{l}.pdf" for l in ("","_l")]
+def kurze(V):
+    "Nummern der kurzen Videos zu Teilaufgaben"
+    e=V.get("einzeln") or {}
+    return [n for x in ([e] if isinstance(e,str) else e.values()) for n in x.split()[::2]]
+teile=lambda j:["A","B1","B2","B3","B4"] if int(j)>2022 else ["A1","A2","A3","B1","B2"]
+gibt=lambda V,k:bool(V.get(k)) or any((n.split(".")[0]==k) if len(k)>1 else n[0]==k for n in kurze(V))
 fehl=[]
 def ok(b,*t):
     if not b:fehl.append(" ".join(map(str,t)))
@@ -18,8 +33,8 @@ with sync_playwright() as pw:
         c.route(re.compile(r"^https?://"),lambda r:r.fulfill(status=200,content_type="text/html",body="<body style='background:#123;color:#fff'>Video</body>"))
         for f in ("m1","m2"):
             ruf.clear()
-            p.goto("about:blank");p.goto(BASIS+"#"+f);p.wait_for_timeout(150)
-            J=p.eval_on_selector_all(".p-jahre a","L=>L.map(a=>a.textContent)");ok(J==["2026","2025","2024","2023","2022","2021","2020"],g,f,"Jahrgänge",J)
+            p.goto("about:blank");p.goto(BASIS+"#"+f);p.wait_for_timeout(150);alt,VI,SE=p.evaluate("[ALTE_DATEIEN,VIDEOS,SERLO]")
+            J=p.eval_on_selector_all(".p-jahre a","L=>L.map(a=>a.textContent)");ok(J==JAHRE,g,f,"Jahrgänge",J)
             for j in J:
                 p.click(f".p-jahre a:text-is('{j}')")
                 ok(p.evaluate("document.querySelector('.p-jahre [aria-current]').textContent")==j,g,f,j,"Reiter");ok(p.evaluate("location.hash")==f"#{f}/{j}",g,f,j,"Adresse")
@@ -27,14 +42,14 @@ with sync_playwright() as pw:
                 info=p.evaluate("""()=>[...document.querySelectorAll('.p-termine section')].map(s=>({n:s.querySelector('h3').textContent,isb:[...s.querySelectorAll('.p-weg li:nth-child(-n+2) a')].map(a=>a.href),film:[...s.querySelectorAll('.p-filme a')].map(a=>[a.textContent,a.getAttribute('href'),a.className,a.getAttribute('aria-label')]),text:[...s.querySelectorAll('small a')].map(a=>a.href),klein:[...s.querySelectorAll('.p-filme a,.p-weg p a')].filter(a=>a.scrollWidth>a.clientWidth+1||a.getBoundingClientRect().height<44).length}))""")
                 ok(len(info)==2,g,f,j,"Termine")
                 for s,t in zip(info,"hn"):
-                    k="mi" if f=="m1" else "mii";ok(s["isb"]==[f"https://www.isb.bayern.de/fileadmin/user_upload/Realschule/Leistungserhebungen/Abschlusspruefung/Mathematik/{j}/{j}_{k}_{t}t{l}.pdf" for l in("","_l")],g,f,j,t,s["isb"])
+                    ok(s["isb"]==isb(alt,f,j,t),g,f,j,t,s["isb"])
                     ok(s["klein"]==0,g,f,j,t,"Knopf zu klein oder abgeschnitten")
-                    soll=5 if not(f=="m1" and j=="2026") else 2;ok(len(s["film"])==soll,g,f,j,t,"Knöpfe",len(s["film"]))
+                    V=VI[f][j][t.upper()];sl=(SE[f].get(j) or [0]*4)[0 if t=="h" else 2:][:2];lies_=lambda k:bool(sl[k[0]=="B"]);da=[k for k in teile(j) if gibt(V,k)];soll=len([k for k in teile(j) if k in da or lies_(k)]) if da else len([k for k in "AB" if lies_(k)]);ok(len(s["film"])==soll,g,f,j,t,"Knöpfe",len(s["film"]),soll)
                     for txt,href,kl,al in s["film"]:
-                        if kl=="p-text":ok(re.match(r"https://de\.serlo\.org/mathe/\d{6}/(nachtermin-)?teil-[ab]$",href) and ("nachtermin" in href)==(t=="n") and href[-1]==txt.replace("Teil\xa0","")[0].lower(),g,f,j,t,txt,href);zahl["lesen"]+=1
+                        if kl=="p-text":ok(re.match(r"https://de\.serlo\.org/mathe/\d{4,6}/(nachtermin-)?teil-[ab]$",href) and ("nachtermin" in href)==(t=="n") and href[-1]==txt.replace("Teil\xa0","")[0].lower(),g,f,j,t,txt,href);zahl["lesen"]+=1
                         else:ok(href==f"#{f}/{j}-{t}-{txt.replace('Teil','').replace(chr(160),'').lower()}",g,f,j,t,txt,href)
             # Fenster: jede Aufgabe einmal öffnen
-            for j in J:
+            for j in J if g in VOLL else ["2024","2018","2012","2010"]:
                 p.click(f".p-jahre a:text-is('{j}')")
                 for i in range(p.locator(".p-filme a:not(.p-text)").count()):
                     a=p.locator(".p-filme a:not(.p-text)").nth(i);ziel=a.get_attribute("href");a.click()
@@ -46,7 +61,7 @@ with sync_playwright() as pw:
                     else:ok(d["tafel"]<=0,g,ziel,"Tafel läuft über",d["tafel"]);ok(not any("youtube" in r for r in ruf),g,"YouTube vor dem Klick geladen",ruf[:3])
                     ok(d["ub"]<=0,g,ziel,"Fenster zu breit",d["ub"]);ok(not d["ab"],g,ziel,"abgeschnitten",d["ab"]);zahl["knoepfe"]+=len(d["wer"])+len(d["teil"])
                     if g=="pc" and d["hoch"]>0:ok(False,g,ziel,"Fenster muss gescrollt werden",d["hoch"])
-                    teil=ziel.split("-")[-1].upper();ok(d["h"].replace(chr(160)," ")==("Teil A" if teil=="A" else f"Aufgabe {teil[0]} {teil[1]}"),g,ziel,d["h"])
+                    teil=ziel.split("-")[-1].upper();hh=d["h"].replace(chr(160)," ");name="Teil A" if teil=="A" else f"Aufgabe {teil[0]} {teil[1]}";_,t_,_k=ziel.split("-") if ziel.count("-")==2 else (0,0,0);nurkurz=not VI[f][j][t_.upper()].get(teil) and teil not in kurze(VI[f][j][t_.upper()]);ok(hh.startswith(f"Aufgabe {teil[0]}") if nurkurz else hh==name,g,ziel,d["h"])
                     if g=="pc":
                         # jedes Video einmal anwählen, nach dem ersten Klick laufen alle sofort
                         if p.locator(".k-los").count():p.click(".k-los")

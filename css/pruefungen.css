@@ -158,6 +158,10 @@
   margin: 36px 0 6px;
 }
 
+.zwischen + p + .themen {
+  margin-top: 16px;
+}
+
 .echte {
   list-style: none;
   margin: 16px 0 0;
@@ -254,44 +258,60 @@
   display: none;
 }
 
-/* Echte Prüfungen: Reiter für die Jahrgänge, darunter Haupttermin und Nachtermin mit drei Schritten */
+/* Echte Prüfungen: ein Knopf je Jahrgang, darunter Haupttermin und Nachtermin mit drei Schritten */
 .p-jahre {
   display: flex;
-  gap: 4px;
-  margin-top: 18px;
+  flex-wrap: wrap;
+  gap: 14px 34px;
+  margin: 18px 0 16px;
+}
+
+.p-jahre b {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 16px;
+}
+
+.p-jahre p {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(56px, 1fr));
+  gap: 6px;
+}
+
+.p-jahre div:first-child {
+  flex: 0 1 244px;
+}
+
+.p-jahre div:last-child {
+  flex: 1 1 560px;
 }
 
 .p-jahre a {
-  flex: 0 1 104px;
   display: flex;
   align-items: center;
   justify-content: center;
-  min-height: 48px;
-  padding: 6px 4px;
-  background: #cdc2dc;
+  min-height: 46px;
+  background: #fff;
   color: var(--ink);
-  border-radius: 12px 12px 0 0;
+  border-radius: 10px;
   font-weight: 700;
-  font-size: clamp(15px, 2vw, 19px);
+  font-size: 17px;
   text-decoration: none;
   font-variant-numeric: tabular-nums;
 }
 
 .p-jahre a:hover {
-  background: #e6dff0;
+  background: #e3d3f5;
 }
 
 .p-jahre a[aria-current] {
-  background: #fff;
-}
-
-.p-jahre a:focus-visible {
-  outline-offset: -5px;
+  background: var(--fach);
+  color: #fff;
 }
 
 #jahrgang {
   background: #fff;
-  border-radius: 0 14px 14px 14px;
+  border-radius: 14px;
   padding: 20px 24px 26px;
 }
 
@@ -658,7 +678,11 @@
   text-align: left;
 }
 
-.k-wer span,
+.k-wer span {
+  min-width: 0;
+  line-height: 1.25;
+}
+
 .k-wer small {
   white-space: nowrap;
 }
@@ -820,6 +844,13 @@
   font-weight: 700;
   font-size: 1.25em;
   font-variant-numeric: tabular-nums;
+}
+
+/* Zeichnungen neben der Frage dürfen fast so hoch werden wie die Karte */
+@media (min-width: 900px) {
+  .q.zwei .fragebild {
+    max-height: min(62vh, 600px);
+  }
 }
 
 @media (max-width: 560px) {

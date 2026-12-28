@@ -13,7 +13,7 @@
    kuerzel    so heißt die Mathematikprüfung in den Dateinamen des ISB (mi oder mii)
    echtText   Satz über den echten Prüfungen
    echte      Links dazu: [Überschrift, [[Name, Adresse], ...]]
-   Die Kacheln zum Üben stehen in training-mathe-1.js, training-mathe-2-3.js und training-it.js.
+   Die Kacheln zum Üben stehen in den Ordnern mathe-1 und mathe-2-3 und in training-it.js.
 
    Quelle der Termine 2027: Bekanntmachung vom 16. Dezember 2025 (BayMBl. 2026 Nr. 6).
    IT-Prüfung: Informationen des ISB. */
@@ -21,6 +21,83 @@
 // Adressen beim ISB
 const ISB = "https://www.isb.bayern.de/";
 const ISB_AP = ISB + "fileadmin/user_upload/Realschule/Leistungserhebungen/Abschlusspruefung/";
+
+/* Bis 2015 und einmal 2016 heißen die Dateien beim ISB anders. Vier Namen je Jahrgang: Haupttermin Aufgaben,
+   Haupttermin Lösungen, Nachtermin Aufgaben, Nachtermin Lösungen. 2010 steht alles in einer Datei. */
+const ALTE_DATEIEN = {
+  m1: {
+    2015: [
+      "2015/2015_mathe_i_haupttermin_angaben.pdf",
+      "2015/2015_mathe_i_haupttermin_loesung.pdf",
+      "2015/2015_mathe_i_nachtermin_angaben.pdf",
+      "2015/2015_mathe_i_nachtermin_loesung.pdf",
+    ],
+    2014: [
+      "2014/mathematik_i_angabe_ht.pdf",
+      "2014/mathematik_i_loesung_ht.pdf",
+      "2014/mathematik_i_angabe_nt.pdf",
+      "2014/mathematik_i_loesung_nt.pdf",
+    ],
+    2013: [
+      "2013/mathematik_i__haupttermin___angaben.pdf",
+      "2013/end_ht_2013_loesung.pdf",
+      "2013/mathematik_i__nachtermin___angaben.pdf",
+      "2013/end_nt_2013_loesung.pdf",
+    ],
+    2012: [
+      "2012/2012_mathe_i_haupttermin_angaben.pdf",
+      "2012/2012_mathe_i_haupttermin_loesungen.pdf",
+      "2012/2012_mathe_i_nachtermin_angaben.pdf",
+      "2012/2012_mathe_i_nachtermin_loesungen.pdf",
+    ],
+    2011: [
+      "2011/mathe_i_haupttermin_angaben.pdf",
+      "2011/mathe_i_haupttermin_loesungsmuster.pdf",
+      "2011/mathe_i_nachtermin_angaben.pdf",
+      "2011/mathe_i_nachtermin_loesungsmuster.pdf",
+    ],
+    2010: "2002-2010/2010_MI_HT-NT.pdf",
+  },
+  m2: {
+    2016: [
+      "2016/2016_mii_ht.pdf",
+      "2016/2016_mii_ht_l_1.pdf",
+      "2016/2016_mii_nt.pdf",
+      "2016/2016_mii_nt_l.pdf",
+    ],
+    2015: [
+      "2015/2015_mathe_ii_haupttermin_angaben.pdf",
+      "2015/2015_mathe_ii_haupttermin_loesungen.pdf",
+      "2015/2015_mathe_ii_nachtermin_angaben.pdf",
+      "2015/2015_mathe_ii_nachtermin_loesung.pdf",
+    ],
+    2014: [
+      "2014/mathematik_ii_angabe_ht.pdf",
+      "2014/mathematik_ii_loesung_ht.pdf",
+      "2014/mathematik_ii_angabe_nt.pdf",
+      "2014/mathematik_ii_loesung_nt.pdf",
+    ],
+    2013: [
+      "2013/mathematik_ii__haupttermin___angaben.pdf",
+      "2013/end_ii_ht_2013_loesung.pdf",
+      "2013/mathematik_ii__nachtermin___angaben.pdf",
+      "2013/end_nt_II_2013_loesung.pdf",
+    ],
+    2012: [
+      "2012/2012_mathe_ii_haupttermin_angaben.pdf",
+      "2012/2012_mathe_ii_haupttermin_loesungen.pdf",
+      "2012/2012_mathe_ii_nachtermin_angaben.pdf",
+      "2012/2012_mathe_ii_nachtermin_loesungen.pdf",
+    ],
+    2011: [
+      "2011/mathe_ii_haupttermin_angaben.pdf",
+      "2011/mathe_ii_haupttermin_loesungsmuster.pdf",
+      "2011/mathe_ii_nachtermin_angaben.pdf",
+      "2011/mathe_ii_nachtermin_loesungsmuster.pdf",
+    ],
+    2010: "2002-2010/2010_MII_HT-NT.pdf",
+  },
+};
 
 // Texte, die für Mathematik I und Mathematik II/III gleich sind
 const MATHE_ECHT =
@@ -34,7 +111,7 @@ const MATHE_PUNKTE = [
 ];
 
 const MATHE_UEBEN =
-  "Jede Kachel dauert etwa 45 Minuten und übt eine Art von Aufgaben, die in der Prüfung immer wieder vorkommt: zuerst Schritt für Schritt mit Tipps, dann allein.";
+  "Jede Kachel übt eine Art von Aufgaben, die in der Prüfung immer wieder vorkommt. Du wählst aus zehn Aufgaben: 1 bis 3 sind eher leicht, 4 bis 7 mittel, 8 bis 10 schwer. Eine Aufgabe dauert etwa zehn Minuten.";
 
 const MATHE_MEHR = [
   "Mehr vom ISB",

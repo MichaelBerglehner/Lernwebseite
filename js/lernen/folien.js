@@ -13,6 +13,10 @@
    min, pdf, stopp, zusatz   links: Zeit, Arbeitsblatt, Hinweis zum Besprechen, „Für Schnelle“
    kurz              Name in der Liste „Diese fehlen dir noch“
 
+   bau() bekommt basis (Adresse), titel, zur [Adresse, Name], folien, danach [Adresse, Titel, Knopf] und
+   fertig (Set mit den gelösten Aufgaben). Dazu wer mag: schluss und schlussAn für die letzte Seite, einheit
+   (Wort statt „Aufgaben“) und wissen (Funktion für den Knopf „Das hilft dir“).
+
    Die Balken oben bilden einen Berg: Mit jedem Schritt geht es höher bis zur Fahne, die Zusatzaufgaben liegen
    auf der anderen Seite. */
 const FOLIEN = (() => {
@@ -90,7 +94,7 @@ const FOLIEN = (() => {
   const seite =
     f => `<div class="seite"><div>${f.bild ? `<img class="titelbild" src="${f.bild}" alt="">` : f.art == "ende" ? GIPFEL : `<p class="was">${z(ZEICHEN[f.art == "film" ? "video" : f.art] || ZEICHEN.lies)}<b>${f.name}</b></p>`}
   <h2 tabindex="-1">${trenn(f.titel)}</h2>${f.zusatz ? `<p class="marke">${f.zusatz}</p>` : ""}${f.info ? `<p>${f.info}</p>` : ""}${f.stopp ? `<p class="stopp"><b>Stopp!</b> ${f.stopp}</p>` : ""}${f.tipps?.length ? '<div class="tippfeld" role="status" hidden></div>' : ""}
-  <div class="fuss">${f.tipps?.length ? `<button type="button" class="hilfe">${f.art == "lies" ? "Einfach erklärt" : "Hilfe"}</button>` : ""}${f.pdf ? `<a href="arbeitsblaetter/${f.pdf}.pdf" target="_blank" rel="noopener">Arbeitsblatt öffnen</a>` : ""}<p>${[f.zaehl ? `<b>${f.zaehl}</b>` : "", f.teil ? `Aufgabe ${f.teil} von ${f.von}` : "", f.min ? `etwa ${f.min} ${f.min == 1 ? "Minute" : "Minuten"}${f.von > 1 ? " für alle " + f.von : ""}` : ""].filter(Boolean).join("<br>")}</p></div></div></div>`;
+  <div class="fuss">${f.tipps?.length ? `<button type="button" class="hilfe">${f.art == "lies" ? "Einfach erklärt" : "Hilfe"}</button>` : ""}${A.wissen && f.art != "ende" ? '<button type="button" class="nachschlagen">Das hilft dir</button>' : ""}${f.pdf ? `<a href="arbeitsblaetter/${f.pdf}.pdf" target="_blank" rel="noopener">Arbeitsblatt öffnen</a>` : ""}<p>${[f.zaehl ? `<b>${f.zaehl}</b>` : "", f.teil ? `Aufgabe ${f.teil} von ${f.von}` : "", f.min ? `etwa ${f.min} ${f.min == 1 ? "Minute" : "Minuten"}${f.von > 1 ? " für alle " + f.von : ""}` : ""].filter(Boolean).join("<br>")}</p></div></div></div>`;
 
   // Größe anpassen, damit jede Seite ohne Scrollen auf den Bildschirm passt
   function passt(nurKleiner) {
@@ -162,10 +166,11 @@ const FOLIEN = (() => {
     const el = A.el[A.n];
     const extra = A.folien.slice(A.n + 1);
     // Im Tippberg steht darunter noch der Spielstand. Dann reichen bei einer langen Liste die Nummern.
-    const kurz = A.schlussAn && off.length > 3;
+    // Auch die Schritte einer Prüfungsaufgabe heißen alle gleich.
+    const kurz = A.einheit || (A.schlussAn && off.length > 3);
     el.querySelector("h2").textContent = ok == P.length ? "Geschafft!" : "Du bist oben!";
     el.querySelector(".inhalt").innerHTML =
-      `${P.length ? `<p class="gross-text">Du hast <b>${ok} von ${P.length}</b> Aufgaben gelöst.</p>` : ""}${off.length ? `<p>Diese fehlen dir noch:</p><p class="offen">${off.map(f => `<button type="button" data-zu="${A.folien.indexOf(f)}"${kurz ? ` title="${f.titel.replace(/<[^>]+>|"/g, "")}"` : ""}>${f.kurz || f.zaehl}${kurz ? "" : ": " + f.titel}</button>`).join("")}</p>` : ""}${typeof A.schluss == "function" ? A.schluss() : A.schluss || ""}
+      `${P.length ? `<p class="gross-text">Du hast <b>${ok} von ${P.length}</b> ${A.einheit || "Aufgaben"} gelöst.</p>` : ""}${off.length ? `<p>Diese fehlen dir noch:</p><p class="offen">${off.map(f => `<button type="button" data-zu="${A.folien.indexOf(f)}"${kurz ? ` title="${f.titel.replace(/<[^>]+>|"/g, "")}"` : ""}>${f.kurz || f.zaehl}${kurz ? "" : ": " + f.titel}</button>`).join("")}</p>` : ""}${typeof A.schluss == "function" ? A.schluss() : A.schluss || ""}
   ${extra.length ? `<p>Hast du noch Zeit? Der Pfeil bringt dich zu <b>${[...new Set(extra.map(f => f.zusatz))].map(s => `„${s}“`).join(" und ")}</b>.</p>` : ""}<p class="ziele">${A.danach ? `<a class="laden" href="${A.danach[0]}">${A.danach[2]}: ${A.danach[1]}</a>` : ""}<a class="laden hell" href="${A.zur[0]}">${A.zur[1]}</a></p>`;
     A.schlussAn?.(el.querySelector(".inhalt"));
   }
@@ -219,6 +224,7 @@ const FOLIEN = (() => {
     A.el = [...haupt.querySelectorAll(".folie")];
     if (typeof CODEFARBEN != "undefined") CODEFARBEN(haupt);
     A.folien.forEach((f, i) => hilfe(A.el[i], f));
+    haupt.querySelectorAll(".nachschlagen").forEach(b => (b.onclick = A.wissen));
     const ich = A;
     A.folien.forEach((f, i) =>
       f.aktiv?.(A.el[i].querySelector(".inhalt"), () => {

@@ -7,7 +7,8 @@ Mit diesen Programmen hat Claude die Bilder, Arbeitsblätter, Excel-Dateien und 
 | Dateien | Was entsteht? |
 | --- | --- |
 | `bau-….py` | Inhalte, QR-Codes und Arbeitsblätter eines Moduls. Die Texte stehen in `modul-….py`, die Tipps in `hilfen.py`. |
-| `training-….py` | Prüfungstraining mit Zeichnungen |
+| `training-mathe/m1-….py`, `m2-….py` | Üben für die Mathematikprüfung, eine Datei je Kachel, mit allen Zeichnungen. `gemeinsam.py` enthält die Helfer. |
+| `training-it….py` | IT-Training mit Zeichnungen |
 | `bilder-….py` | Bilder der Kacheln und Zeichnungen |
 | `gipfelpass-1-1.py` | Gipfelpass als PDF |
 | `word-1-1.js` | Word-Dateien in Modul 1.1 |
@@ -20,6 +21,7 @@ Aufruf im Ordner der Webseite, zum Beispiel:
 
 ```
 python3 erzeuger/bilder-spiele.py
+python3 erzeuger/training-mathe/m2-4.py
 ```
 
 Nötig sind Python 3 mit `opencv-python`, `numpy`, `Pillow`, `fonttools`, `openpyxl`, `python-docx`, `playwright`, dazu Google Chrome, Node und LibreOffice. Die Pfade sind für Linux eingetragen.

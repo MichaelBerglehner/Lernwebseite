@@ -12,8 +12,9 @@
    Beginnt die Aufgabe erst mitten im Video, steht die Stelle hinter dem @:
       "w:YwkXHgFFLbI@3:37 4:53"
    Gibt es mehrere Erklärungen zur gleichen Aufgabe, stehen sie mit Komma in der Liste. Die erste wird zuerst
-   gezeigt. Bei einzeln stehen kurze Videos zu Teilaufgaben: Nummer, Leerzeichen, Kennung (ohne Kürzel: Kanal
-   MAP-Hack). Fehlt ein Teil, zeigt die Seite dafür den Lösungsweg zum Lesen an (SERLO, ganz unten).
+   gezeigt. Bei einzeln stehen kurze Videos zu Teilaufgaben: Nummer, Leerzeichen, Kennung. Ohne Kürzel ist es
+   der Kanal MAP-Hack. Von einem anderen Kanal sieht es so aus:  einzeln: { n: "A1.1 JJ5rwdtJOV8 A1.2 ..." }
+   Fehlt ein Teil, zeigt die Seite dafür den Lösungsweg zum Lesen an (SERLO, ganz unten).
 
    Sind alle Videos noch da? Seite videos-pruefen.html öffnen und auf den Knopf klicken. */
 
@@ -30,6 +31,12 @@ const KANAELE = {
   p: "MaPhyMa",
   t: "MATIK",
   h: "MAP-Hack",
+  m: "machmermadde",
+  s: "Sebastian Schmidt",
+  j: "J. Hartmann",
+  f: "Stefanie Mahler",
+  n: "Tin Wing",
+  r: "Abschlussprüfung Realschule Bayern",
 };
 
 const VIDEOS = {
@@ -117,6 +124,119 @@ const VIDEOS = {
         A3: ["t:HoT3UrdnpkY 5:19"],
         B2: ["k:KtNXb8qtFiQ 29:51"],
       },
+    },
+    2019: {
+      H: {
+        A1: ["o:LLWJorRoAKI 7:57", "k:nBJHKRDB-Gw 15:19"],
+        A2: ["o:uebJsxWvf74 9:28", "k:NMS51W9ZVFw 16:48"],
+        A3: ["k:poksXm0J14U 7:13"],
+        B1: ["d:QFpwnUQTk84 20:44", "j:ILtPT76o-ws 33:11", "k:I2mvM4V--yI 38:31"],
+        B2: ["o:6vFjQxvKpU8 16:02", "d:CeUOFRNZEQM 17:45", "j:S0yPc285csU 30:32"],
+      },
+      N: {
+        A1: ["t:ggMQj-Kaxks 6:10", "w:VLuSmzQhUt0@0:15 4:58"],
+        A2: ["w:VLuSmzQhUt0@5:13 11:01", "t:AFli2HJm_NQ 13:27"],
+        A3: ["w:VLuSmzQhUt0@16:14 4:30", "t:cA98v5wHv-A 6:37"],
+        B1: ["w:0NcIDaqlnjI 17:18"],
+        B2: ["w:udBJuMN-Uac 17:20"],
+      },
+    },
+    2018: {
+      H: {
+        A1: ["j:lTvNT3Z9HdE 6:05"],
+        A2: ["t:NYG3B32CAcY 14:51"],
+        B1: ["d:gr-LWeRJjAQ 13:48", "w:5KX7jl-0uh4 28:27", "j:hklTRC1OdlE 29:46"],
+        B2: ["j:lTvNT3Z9HdE@6:05 22:05"],
+      },
+      N: {
+        A1: ["j:YXugQRpJsWs 6:38", "t:gX0WH-fFgEs 9:11"],
+        A3: ["t:DaLjtkHOGH4 11:09"],
+      },
+    },
+    2017: {
+      H: {
+        A1: ["s:m1wsI6yVHG8 5:03", "j:p4FEbGshXBA 9:28"],
+        A2: ["t:iEOMqgqDO8M 11:53", "j:OrWIUr_H6Q0 17:35"],
+        A3: ["s:J8u0NiUB8jM 5:15", "j:azOPxNS5mzw 11:00"],
+        B1: ["s:UtxJZC90Hz0 15:01", "d:zCPrDvQmRi8 18:40", "j:681gLzfNJYM 23:23"],
+        B2: ["s:C-82MvUGXS8 16:21", "w:w-J0MLM3Vrk 18:57", "j:P3hQx6NKj6U 31:09"],
+      },
+      N: {
+        A3: ["s:nuqAK9_ltI8 4:33"],
+        B1: ["d:KEUPm3Bc6Wk 15:10", "t:yER1enaAqdM 22:54"],
+        B2: ["w:8diNnJTAONs 17:17"],
+      },
+    },
+    2016: {
+      H: {
+        A1: ["w:men4a3-4mzo@0:15 4:12"],
+        A2: ["w:men4a3-4mzo@4:27 9:51", "s:4h1R6ty3WR8 11:48"],
+        A3: ["w:men4a3-4mzo@14:18 4:08", "s:eLJSXyNtzHU 5:30"],
+        B1: ["s:aQjWkTttlIM 11:54", "w:Q6Zg_bg_Xks 15:46"],
+        B2: ["w:NR91YdBocOI 15:17"],
+      },
+      N: {
+        A1: ["j:YXugQRpJsWs@6:38 5:21"],
+        B2: ["w:PlGYRRdkcps 17:11"],
+      },
+    },
+    2015: {
+      H: {
+        A1: ["s:J8MbTvRIWxw 4:00", "w:RKq0tK5mFHQ@0:15 4:55"],
+        A2: ["w:RKq0tK5mFHQ@5:10 5:44", "j:rEczWBPhsAo 14:28"],
+        A3: ["w:RKq0tK5mFHQ@10:54 2:44", "s:qcaCl3tpHW4 4:52"],
+        B1: ["s:k6DG49Sz9N0 12:32", "w:XKLcR7iPhkI 13:48", "d:cBOYXAa6V70 18:16"],
+        B2: ["w:xw-P30jdFwg 14:23", "j:7aDiZFT9rTg 23:15"],
+      },
+      N: {
+        B1: ["w:MyrYEHSx3os 23:55"],
+        B2: ["w:MyrYEHSx3os@23:55 27:01"],
+      },
+    },
+    2014: {
+      H: {
+        A1: ["s:Bvp73BQknB8 2:34"],
+        A2: ["s:svNVntKtYPI 6:37"],
+        B1: ["s:CdifevUsLwo 14:20"],
+        B2: ["d:Mz7rK78ZHTQ 19:23"],
+      },
+      N: {
+        B1: ["w:eGqcj0nPdfU 22:13"],
+        B2: ["d:-CnZ0TEbTX4 23:32"],
+      },
+    },
+    2013: {
+      H: {
+        A1: ["s:NXLydk2fcAY 5:14"],
+        B1: ["s:EeyAPQ_ZDFA 13:02", "d:oUwG-6wdCIY 18:43"],
+      },
+      N: {
+        A3: ["j:0y-I32j2G5k 28:45"],
+        B1: ["s:iweae9ibEII 13:34", "j:ESra4O6WriU 21:41"],
+      },
+    },
+    2012: {
+      H: {
+        A2: ["s:kKLu_woc4JQ 5:38"],
+      },
+      N: {
+        B1: ["j:840oZ4i049U 22:56"],
+      },
+    },
+    2011: {
+      H: {
+        A1: ["j:peb4M7TRf78 8:36"],
+        A2: ["j:HHWKXGQUaFU 16:05"],
+      },
+      N: {
+        B1: ["d:0qZDsnSImAk 17:49"],
+      },
+    },
+    2010: {
+      H: {
+        B1: ["d:MGAxVnTqMGk 16:31"],
+      },
+      N: {},
     },
   },
 
@@ -262,11 +382,211 @@ const VIDEOS = {
           "A1.1 nerZHRi_180 A1.2 p32llBm6xA4 A2.1 -lp7CLpnKC4 A2.2 oApwn6a92_o A2.3 Pkgb_gxMM5s A2.4 v9jMg8ZQyRw A3.1 PP4VAKOUUrk A3.2 Wcwv286XNK0 B1.1 ZaQTs92_6ps B1.2 P6wo_LTuMgI B1.3 khx56T73u78 B1.4 cjY03f05Ink B1.5 my-uulX0nrI B1.6 QK41k_85_EQ B2.1 0DvuLINoymg B2.2 IIiQPEALeHA B2.3 gxlal4rNI8E B2.4 6KShWchiAOc B2.5 z__9Cbav008 B2.6 VdPkDTk6q6I",
       },
     },
+    2019: {
+      H: {
+        A1: ["o:j4AUvI4Ygr8 5:48", "w:hVhDzv6mgNw@0:17 4:10", "x:D_KM8odJkXY 8:08"],
+        A2: ["o:B45Q4eQyX_0 7:24", "w:hVhDzv6mgNw@4:27 8:37", "x:4dcCxMcLdSA 14:03"],
+        A3: ["o:93Ip2Vn4mxQ 5:54", "w:hVhDzv6mgNw@13:04 6:25", "x:lUL_ERmXP_U 13:04"],
+        B1: ["o:IiNGOUGj0s0 17:03", "w:BqwfgOkj1sk 15:04", "x:lPqT1dB4Pas 35:21"],
+        B2: ["o:SR9SYeTBMlY 14:27", "d:zlsr_TJCXIc 12:15", "x:mEMfju_oekg 31:29"],
+        einzeln: {
+          n: "A1.1 JJ5rwdtJOV8 A1.2 JjRrP0S4PXs A1.3 Kv0YfYHw9QA A2.1 DH614O5X-JM A2.2 t-I6B7RDsGs A2.3 DikS3M6q_jg A2.4 38CD5d3iHBA A3.1 yLVRYSEgIvk A3.2 eKRhrOt3nms B1.1 8-fsuZBmDEk B1.2 EHN331tMrAQ B1.3 SQuMfNmwo08 B1.4 fNV_KGG8hw8 B1.5 En9tQTBXZKU B2.1 crQLxj36fyQ B2.2 z39LVApHD88 B2.3 bC6GMZun7DA B2.4 9WyFoBwV8tw B2.5 WHbnKiu_b7g B2.6 T2v0cTVziY4",
+        },
+      },
+      N: {
+        A1: ["m:196kAhYOoZA 4:18"],
+        A2: ["m:tLZdRjBK8Nk 5:33"],
+        A3: ["m:vrPkzNel8Aw 3:39"],
+        B1: ["m:6grqubrcwZ0 16:59", "s:A4vHIisQLF4 22:27"],
+        B2: ["m:_xn5V4U9WD4 11:34"],
+        einzeln: {
+          n: "A1.1 AqhpAISkxAE A1.2 _iZag1x0YnE A2.1 BMCB-L7y97w A2.2 j1Mr55uCYLg A2.3 1A6a3tBDv6c A2.4 ErlF2fWzrdk A3.1-3.2 JjCVTK3iSCI A3.3 JFqPOdTAf-U B1.1 HzKB8DhztLc B1.2 aOIKiwTkeLc B1.3 12QuFHPrWuw B1.4 NyKvEXTIehY B1.5 NgNGeRImXKI B1.6 0J3K2oss9Qk B2.1 3DVY14LMCfI B2.2 h4VX8Hcfyp8 B2.3 oSfDqc9B40E B2.4 8x6ByRe0b1A B2.5 J1a1KrGpFdo B2.6 Oe-ixlsNAes",
+        },
+      },
+    },
+    2018: {
+      H: {
+        A1: ["m:xk1GMwVx7zU 5:12", "x:_mVjVkknEUs 5:15"],
+        A2: ["m:EE0HmxLBN4o 4:35", "k:UMa2JTIApmM 9:38", "x:4slzofnTGKU 14:25"],
+        A3: ["m:mAu9m-0w1Y0 2:40", "k:2cSr-bzUHh0 11:23", "x:KT68rVuJm_o 8:32"],
+        B1: ["m:650KE5wuc2Q 11:55", "d:y_Ji3TkV8mg 13:20", "x:7FiobL99D0k 29:03"],
+        B2: ["m:kAk1WxJeZkI 10:23", "x:BITqsbtCXNQ 29:49"],
+        einzeln: {
+          n: "A1.1 TNv5wq8LIxQ A1.2 qqrXOzQS0TI A1.3 KHosmRF7Gws A2.1 axLwrniQrZI A2.2 Op5fdgVC0UQ A2.3 KNyX_GzXNrk A3.1 uQIEHZhpR0E A3.2 hzZNdt5YodY B1.1 CXf6Ckp4wtU B1.2 LAssxB5-E3k B1.3 iFqKJqzamiQ B1.4 GP1oM8omLxs B1.5 V2xoY6eece4 B1.6 9ZWLnO6APXY B2.1 _6M3Q3oeQck B2.2 f-HwFGOhk2A B2.3 qWsyQwHYlQA B2.4 d5hAHsGXlBA B2.5 P7P17DM_4Zo",
+        },
+      },
+      N: {
+        A1: ["m:Vo3xDmFNhPU 4:18", "f:AFamwPvJHeA 7:59"],
+        A2: ["m:zLzneh9iGuw 5:31"],
+        A3: ["m:YDs5Sh00YWQ 3:53"],
+        B1: ["m:Cd3CxfIFl_g 11:30"],
+        B2: ["m:T0mRUSPLyf0 16:31", "k:NJvCPr6fHQw 14:30"],
+        einzeln: {
+          n: "A2.3 Z4pkUGBrF-0 B1.1 1tkpg_rEWgo B1.2 Cd7uWSnQE5k B1.3 4Gp8Lw7TH0k B1.4 pUm_7472kZc B1.5 XJDWBj0r2h8 B1.6 -f63VunFvoc B1.7 ggR37etJisc",
+        },
+      },
+    },
+    2017: {
+      H: {
+        A1: ["m:-cvESVwAzIs 4:29", "x:U0M1VYKJzxA 6:00"],
+        A2: ["m:PlHG8uG-5yA 6:18", "k:bqDKfGgUpnk 13:06", "x:eO9I09JPTXU 15:32"],
+        A3: ["m:R63b8liFJCQ 2:53", "s:XbVlMMiFCAA 4:33", "x:Ra3DnzCiDS8 9:06"],
+        B1: ["d:UJzpb-kb8Ac 10:26", "m:Mj5jsc7a_V8 12:32", "x:FDOlzMyVyKM 26:53"],
+        B2: ["m:fPQZhw-y5-I 10:28", "d:3XzngRL4XC0 17:04", "x:Ys_Ld-qlWiY 29:39"],
+        einzeln: {
+          n: "A1.1 3O7hi-uIByU A1.2 xodcUXRH_jU A1.3 WBLOBJf0XFY A1.4 eAmRFSgOIck A2.1 Is9Xn64HFrk A2.2 gYhyjOEFUqs A2.3 JuUvEM5b8As A2.4 K30u3NCYrD4 A3.1 wOM42XpkJuo A3.2 kYeZAiuuVbs B1.1 WLAqG6cptsw B1.2 qJD6FGTpQTY B1.3 h3w-rcdXAcE B1.4 pos1DN8QQEw B1.5 z3hUDGqH0A4 B1.6 GKnICUmyWdA B2.1 vj3Zz9xmv4Y B2.2 057U0oKsNXk B2.3 NmCSsVxysBI B2.4 w-UiBjru51A B2.5 bHCt8hGs7Nc B2.6 DKw2QJUOipE",
+        },
+      },
+      N: {
+        A1: ["m:TkHTnVgFyAw 2:34"],
+        A2: ["m:mxqHkyDKGlk 7:26", "k:4RNLkM5RvsI 13:06"],
+        A3: ["m:_Yo0mWQPpw0 2:58"],
+        B1: ["m:acC_wTYWKEA 17:04", "s:gR6O-T9Noc0 19:27"],
+        B2: ["m:OpK-e81MDlc 10:50"],
+        einzeln: {
+          n: "A2.1 9A2Re4pUBQ4 A2.2 0Xk2_z0t-Iw A2.3 xr4fuaPtHVM A2.4 LWM0jvKojxs A3.1 ZwPNHRvohx0 A3.2 wUwvPChNqk0",
+        },
+      },
+    },
+    2016: {
+      H: {
+        A1: ["m:_fSOXpxqIQU 4:43", "x:02ltbXkTF-E 5:14"],
+        A2: ["m:2iS9N0mfugQ 4:52", "s:g337Giyjt7c 7:39", "x:jJ5TaMquN78 14:04"],
+        A3: ["m:LFCi8rzBfk0 3:23", "s:DSUGBcpmbQM 6:17", "x:PZjOQnFFQok 9:29"],
+        B1: ["m:Ol6s6Y7C8Xw 12:17", "s:CqzVurhtnD4 13:17", "x:zajgrafD5GM 34:59"],
+        B2: ["m:0VfMwpF0ykE 10:02", "d:Eeh7oXGCX8s 15:25", "x:1ZOJ9XWfnHI 27:32"],
+        einzeln: {
+          n: "A1.1 NuwlVgOH644 A1.2 H7S2S2XgmhI A1.3 yhTJUxGX9jg A2.1 08bvhMZVV_w A2.2 N-BdGMW4sCo A2.3 X7JG5QzOpB0 A2.4 XevWVX6OS9A A2.5 cnU4Maa2VCQ A3.1 XfqjXDZJo-I A3.2 zgHB3BfHR88 B1.1 m0KBR5G4rKU B1.2 8HqmMDUwClw B1.3 5y9OX54-ka0 B1.4 t0naHumv7ew B1.5 Y2zAim_-kCE B1.6 W4zJ5I8pAcE B2.1 RfjoAxjNfuc B2.2 rsPdpWIRNLI B2.3 NQKgEAhl1cs B2.4 K5ZiMnylPkE B2.5 JJGYl-RIHdk",
+        },
+      },
+      N: {
+        A1: ["m:rdkTQ_EdMEA 3:15"],
+        A2: ["m:OdmVbRlSyeM 4:33"],
+        A3: ["m:8NYrbirtpFs 5:22"],
+        B1: ["m:bLZq3y0bHHA 15:06"],
+        B2: ["m:thUlc034Psw 13:56", "d:DMKxRqj71qU 14:35"],
+        einzeln: {
+          n: "A2.1 Jpvs0atlsY8 A2.2 P5jUBawh8Lc A2.3 ilCiLjC5iT4 A3.1 KfZvIbTzSfo A3.2 d-EM4Fsm3zY B1.1 Tl9e7faTqvw B1.2 is22xrpeKkw B1.3 OfoSXphDGnI B1.4 WIGXUkDYon0 B1.5 VI3b6HzckcQ B1.6 9aqvLdKlJ20 B2.1 cqYAhzh7nEw B2.2 c1OFBi6qB9w B2.3 dzA9ibx62Ns B2.4 Q_6i9D5RJJ8 B2.5 rt2HcpI02co B2.6 s9KSIZB5ddA",
+        },
+      },
+    },
+    2015: {
+      H: {
+        A1: ["m:Jz68ptDIfAM 6:27", "s:J1zkYLFj68A 5:54"],
+        A2: ["m:UrMLvLWpGOc 6:59"],
+        A3: ["m:9LtAxNCBepo 4:55", "s:A3J1gwKptaA 4:41"],
+        B1: ["m:YWPp-phimKA 11:50"],
+        B2: ["m:nsKbQXVU7CU 10:14", "j:xJXpRBOMY-Y 33:35"],
+        einzeln: {
+          n: "A1.1 vR18s06xaiI A1.2 -MCjqVKNyTU A1.3 xzyTDP-3zKA A2.1 A0djeSeIoJs A2.2 d6lRJ_p2QZM A2.3 Fy9lEKlpm78 A2.4 RXkPCoGwOHQ A2.5 h4-hOIlZZfs A3.1 HLJiuT981wg A3.2 8XmxwE-UlhA B1.1 U9IS-fi3vjk B1.2 tmfMdEBAgoA B1.3 Epf80fSJkKw B1.4 wzOtOa51lro B1.5 tlAwJCIa9zM B1.6 3X7t30bXqjw B2.1 PSkcDlTIfnA B2.2 odJPY1qdiPo B2.3 VYAznvultxk B2.4 PcO0IOft7fA B2.5 wDSn9pZJLhM",
+        },
+      },
+      N: {
+        A1: ["m:vKr-hhOZv34 2:02"],
+        A2: ["m:_qLSSfmGXuo 3:40"],
+        A3: ["m:hFMJtecJo-g 4:53"],
+        B1: ["m:EHORniC5_Wc 11:53"],
+        B2: ["m:OM8jrMTeVh8 10:56", "k:stuIKixG0d4 14:11"],
+        einzeln: {
+          r: "A1.1 NbYcU8QEBYg A1.2 bpIEt5tKc-Q A2.1 KWzD1jt52Ck A2.2 p6A9RfIIo44 A2.3 oXo-hwZ_WfU A2.4 kVn4UHrtxBQ A3 8eZdz4m4WFw B1.1 LrpYuoLdR9M B1.2 K5A-AteonXY B1.3 MIN-8y9piCQ B1.4 x8Oq90j36AA B1.5 2GamVIzjclI B1.6 9c_aPbTdZFo B2.1 dyo3fzb1kUg B2.2 JOwdr_MYykk B2.3 HOFezqom1Do B2.4 ID7_2MSrcCk B2.5 ppuUbbX6B4Q B2.6 wfZt0X-Kpg0",
+        },
+      },
+    },
+    2014: {
+      H: {
+        A1: ["m:_eTLzRoq88M 3:56", "s:Lq304YSR300 6:52", "k:EBPTme-eej4 15:00"],
+        A2: ["m:v-5EeHIXKD4 5:19", "s:jjuaWSeigmI 7:03"],
+        A3: ["m:sbOHTQufFY8 2:16", "s:y7UpkSWgOFQ 4:43"],
+        B1: ["m:yc4uCXIISm8 11:37", "k:gwmk693BhBw 14:42"],
+        B2: ["k:9g2HRz0IjXQ 11:56"],
+        einzeln: {
+          n: "A1 0o9rE9qppuQ A2.1 z1-okTVVdc4 A2.2 pNkpnWG8PZc A2.3 VCcwRLhAOms A3.1 AqHjdQCYqlc A3.2 jDW4VtSrzw4 A3.3 g8Fo3wrBjZk B1.1 kdLfbLSeiwY B1.2 dlqK1UV4qDY B1.3 PhYKVINVRiw B1.4 aIz7qzJMMjA B1.5 MFhvdVhcSV0 B1.6 YFFV0TZB7ik B2.1 MANHkKfVSt8 B2.2 e26Y9rpPbJY B2.3 n75B8QuNwes B2.4 YLu_GWkZ2Xw B2.5 Hj-TPtArOz4",
+        },
+      },
+      N: {
+        A1: ["m:Guvc41C-2-o 4:13"],
+        A2: ["m:k8ZprQmdrvk 6:09"],
+        A3: ["m:KG1cl1GlBzw 6:10"],
+        B1: ["m:sKBD7YAZSc8 13:56", "d:phSdOdIheIE 15:18", "w:Hc0jM6xc7IY 19:52"],
+        einzeln: {
+          r: "A1.1 b474SrJHhAU A1.2 Og7UX6DDQoU A2.1 vs-8pDvG4-w A2.2 F9tDXEviDv4 A2.3 Ic_by5Bh-Dc B1.1 mn_etn8skCs B1.2 C0viJ0KH5pc B1.3 7Gt1c5jDVhE B1.4 zn2PjZXCCTc B1.5 WISAL2ggFNQ B1.6 lhlFp2HXLc4 B2.1 lalMZ5HiD3A B2.2 CZAYA7V49vU B2.3 H1b_fGZQ9jA B2.4 x-64-s28cpg B2.5 g0O5k6xFYjg B2.6 Hu6sGVZO1Mw",
+        },
+      },
+    },
+    2013: {
+      H: {
+        A1: ["m:W1Pm7-A8hO4 5:01", "s:7yJ9741K7ng 4:35"],
+        A3: ["s:oy3fCqSK3V8 4:14"],
+        einzeln: {
+          n: "A1.1 9quLOj105LA A1.2 tM52giEG-lU A2.1 -Sm4HfC69KU A2.2 _D1wkwM9FZo A2.3 N4JnPmxUviI A2.4 s2fTpxAhC2U A2.5 1PYRmVcKyXc A3.1 9prGR9LcBFQ A3.2 N_vA9YdBzXA B1.1 959x-8cSbTY B1.2 z_7khOc0zh0 B1.3 mUVetkPV_os B1.4 0HkTjqgIxxc B1.5 OeJB0wshOVY B1.6 L2nhLInbd-M B2.1 3nIrKvvMW8s B2.2 wQlXxLsDToY B2.3 ztEeNJIyxqg B2.4 g5fZXmOitc8 B2.5 SRXtiD9isW4 B2.6 a301cSc9GOY",
+        },
+      },
+      N: {
+        A1: ["m:3M_3SW8VPAs 5:43"],
+        B1: ["d:9PlWa30YpyA 17:39"],
+        B2: ["d:qb3wnnvibD4 16:11"],
+        einzeln: {
+          r: "A1 ieKK18HNfcs A2.1 LrgofKga820 A2.2 _pHOggS5lmE A2.3 LaujYQHMs7c A2.4 PEw-LDiPcNQ B1.1 QgSv8UH2gt8 B1.2 6OI83bk7agM B1.3 2Cf4tJiNaJg B1.4 o5pKhy6heao B1.5 i7Znf_e7s0M B1.6 MRvgRgA1eJI B2.1 dl22d0nGC7M B2.2 ZuMj6Uy-d-s B2.3 2tqJo_gNXFg B2.4 HjHosTxj6Xs B2.5 pzUNCFJChnE",
+        },
+      },
+    },
+    2012: {
+      H: {
+        A1: ["s:Gtg9i31zMQo 3:43", "j:OXIJJQc5Pvg 10:35"],
+        A2: ["s:1-CPzzsucv4 7:44", "j:TyKtqatUJjc 22:59"],
+        A3: ["s:cMps8xgY_ig 4:02", "d:28xDtEtsWk8 4:37"],
+        B1: ["d:6EIcVBMgCwc 16:23"],
+        B2: ["k:X7jAdLhZpos 12:27", "d:T7ZHlhAPdcs 16:44"],
+        einzeln: {
+          n: "A1.1 pOE3iznlMdM A2.1 hv5IIgOhs5A A2.2 DdYWElYr2ew A2.3 yelV2DO2ARo A2.4 3bDf-mqq_30 A3.1 NuYTc79cHmU A3.2 42uZzxM_Tgc A3.3 SiFUZ4srz6I A3.4 Ssi-c5M1e1Q B1.1 XJXQqeqyMg0 B1.2 DllQ2ftsCzw B1.3 KNB97JO-xUA B1.4 HpyggKAEhmQ B1.5 Skb5IoyAKPU B1.6 9RsWSaCpPvk B2.1 XcrKHgbNwFg B2.2 kuNpt4uq4jw B2.3 bMnq3YNoJq0 B2.4 tQTZssrANlE B2.5 KFNIQgHUgmM B2.6 Sa4UqnHMeu0",
+        },
+      },
+      N: {
+        B1: ["k:YwnJliZdXaI 13:46"],
+        einzeln: {
+          n: "A1 6F2-e-nvkLg A2.1 COG0-DNY0kA A2.2 P3E1Do8jvfI A2.3 eZQWbi4Fkfo A3.1 H7kTsEhF5lE A3.2 uHSkNWinCfQ A3.3 YcCrPNDgiF8 B1.1 hVdzox2DWls B1.2 1SChXHKFeBI B1.3 qqn6hzMyCAk B1.4 kwJRxlMvKgY B1.5 vBtoSGFh7gU B1.6 31GzictxyWw B2.1 E6uFfBkfBqE B2.2 pLqy2eBq-3Q B2.3 8HZxKoy6x-E B2.4 rXm1Trnqlzw B2.5 Q3CZSGfiGSI B2.6 uMsI7M5dpno",
+        },
+      },
+    },
+    2011: {
+      H: {
+        A2: ["s:n09j5GgxNSk 8:56"],
+        A3: ["s:U0b_0eFIEVQ 4:25"],
+        B1: ["s:UM1lW_H9Xt8 12:29"],
+        B2: ["s:Mdv_Kz0sGq4 14:20", "d:5CCUbsrbQS8 18:37"],
+        einzeln: {
+          n: "A1.1 CGraWyP9p7w A1.2 Sg88JPHZQkU A1.3 MusRvq7ySZI A2.1 RJBWT6mHotk A2.2 DerKyMLsBVg A2.3 08FO63J487w A3 nHvHuHSt8IY B1.1 H4zQirA5fSU B1.2 gkCXL1Txy9o B1.3 oSFxrGSN8us B1.4 AgJOYfvTYKI B1.5 FGx-LW5WUOA B1.6 6oyI9TZbGHE B2.1 3UZGRxvgWXw B2.2 YyZ8l-tnqDs B2.3 3ora0u9CS-o B2.4 fJCMk0PLHvE B2.5 4FN4v1Z8u68",
+        },
+      },
+      N: {
+        A1: ["d:RhveBINn7XA 5:56"],
+        B1: ["s:FQpQMTQVCok 7:24"],
+        einzeln: {
+          r: "A1 iJbEaVkfdzo A2.1 ny850ICp238 A2.2 OuqiZjdFGrM A2.3 UoiEPcRVuNo A2.4 wWSoo8VM_CY A3 uvby3f7LT0E B1.2 H4w8CLR58wc B1.3 Irl54ByZ0Q8 B1.4 BgckunmtBbs B1.5 fzd3KuJs1K0 B1.6 3Yu_-ZxAqRo B2.1 m19EalErtEs B2.2 yed7YZeKp5Q B2.3 FGnDJrf76qI B2.4 Iv_Ajzr6lM0 B2.5 1iZn6Jo7FY4 B2.6 aVg72SqNvZs",
+        },
+      },
+    },
+    2010: {
+      H: {
+        A3: ["s:-8a523QPhfk 4:10"],
+        einzeln: {
+          n: "A1.1 4VRVzlUGpi0 A1.2 2mpxhUhFlek A1.3 gZmICbOV_yc A2.1 U-rCz644ehI A2.2 1DSFqXnzglM A2.3 QnsMJVWBwFI A3 CUXvKSkkn1g B1.1 XcJ_v0gXRYw B1.2 2Uv0DWMseuw B1.3 wT_x32Oxo94 B1.4 SxJ9Jwyzc6s B1.5 lBpSJwwVOYQ B2.1 NpuzCxOnDJ0 B2.2 jHt93dqGTtI B2.3 UaM4uI6igew B2.4 ynYPKrVblIc B2.5 PRCTubE5WF0",
+        },
+      },
+      N: {
+        B1: ["s:OkN_7whvg3U 11:32"],
+        B2: ["s:FpvzR9bXs5w 12:44", "d:5G_kkhroJQ0 15:15"],
+        einzeln: {
+          n: "A1.1 Uy27mfBxTcA A1.2 Q7DZ-6Idq2Y A2.1 oDIAdAQVQG4 A2.2 9NJanioVzbk A2.3 aBC4l7Zlav8 A3.1 Bab-ShkQ6vo A3.2 wVmv83FD_cE B1.1 aLutwnKr_NA B1.2 n7umNj0-KN0 B1.3 dyXC8EoUXbg B1.4 duq0PUslQ3Y B1.5 NyOpnJyAB5M B1.6 LkgZsdcSuGU B2.1 I-Lrpjb2GgM B2.2 kA43Do-ll48 B2.3 4BfYW8za7yA B2.4 b2-nFwivk9I B2.5 Ng50CO4CBik",
+        },
+      },
+    },
   },
 };
 
 /* Lösungswege zum Lesen bei serlo.org. Vier Nummern je Jahrgang: Haupttermin Teil A, Teil B, Nachtermin Teil A, Teil B.
-   Die Nummer steht in der Adresse, zum Beispiel https://de.serlo.org/mathe/336335/teil-a */
+   Die Nummer steht in der Adresse, zum Beispiel https://de.serlo.org/mathe/336335/teil-a
+   Vor 2015 gibt es dort nichts. 0 heißt: Dort stehen nur die Aufgaben ohne Lösung. */
 const SERLO = {
   m1: {
     2026: [336335, 336336, 336337, 336338],
@@ -276,6 +596,11 @@ const SERLO = {
     2022: [272220, 272221, 272222, 272223],
     2021: [232931, 232932, 232933, 232934],
     2020: [180389, 180390, 180394, 180395],
+    2019: [146973, 146974, 146975, 146976],
+    2018: [146969, 146970, 146971, 146972],
+    2017: [95101, 95102, 95103, 95104],
+    2016: [75051, 75052, 75053, 75054],
+    2015: [76758, 76759, 228745, 0],
   },
 
   m2: {
@@ -286,5 +611,10 @@ const SERLO = {
     2022: [272237, 272238, 272239, 272241],
     2021: [234077, 234079, 234080, 234081],
     2020: [180422, 180423, 180424, 180425],
+    2019: [146982, 146983, 146984, 146985],
+    2018: [139218, 140408, 148102, 148103],
+    2017: [94503, 94879, 148540, 148541],
+    2016: [76754, 76755, 76756, 76757],
+    2015: [76760, 76761, 76762, 76763],
   },
 };

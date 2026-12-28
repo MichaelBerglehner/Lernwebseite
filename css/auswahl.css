@@ -1,0 +1,434 @@
+/* Üben in Mathematik (pruefungen.html): Auswahl „Aufgabe 1 bis 10“ und das Fenster „Das hilft dir“.
+   Die Aufgaben selbst sehen aus wie alle anderen Seiten, siehe folien.css. */
+
+/* Kopfzeile: zehn Balken zum Anklicken, ganz oben die Fahne */
+.auswahl .berg a,
+.auswahl .berg span {
+  position: relative;
+  flex: 1 1 0;
+  min-height: 0;
+  max-width: 46px;
+  color: #fff;
+}
+
+.auswahl .berg a:hover i {
+  background: #ffffff8c;
+}
+
+.auswahl .berg a:focus-visible {
+  outline-color: #fff;
+  outline-offset: 1px;
+}
+
+.auswahl .berg span {
+  flex: 0 0 30px;
+}
+
+.auswahl .berg .ok svg {
+  fill: #ffe14d;
+}
+
+/* Karte: links worum es geht, rechts die drei Stufen, unten die Fahnen. Alle Größen hängen an der Schriftgröße
+   der Karte, sie wächst mit dem Bildschirm. */
+.a-karte {
+  font-size: 16px;
+  display: grid;
+  grid-template: "links stufen" 1fr "links unten" auto / 21em minmax(0, 1fr);
+  background: #fff;
+  border: 3px solid var(--ink);
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+.a-links {
+  grid-area: links;
+  display: flex;
+  flex-direction: column;
+  gap: 0.7em;
+  padding: 1.1em 1.2em;
+  background: #e3d3f5;
+  border-right: 3px solid var(--ink);
+  line-height: 1.45;
+}
+
+.a-links img {
+  display: block;
+  width: 100%;
+  border: 3px solid var(--ink);
+  border-radius: 12px;
+}
+
+.a-knoepfe {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.6em;
+  margin-top: auto;
+}
+
+.a-los {
+  display: inline-flex;
+  align-items: center;
+  min-height: max(46px, 2.9em);
+  padding: 0.4em 1.2em;
+  border-radius: 10px;
+  background: var(--fach);
+  color: #fff;
+  font-weight: 700;
+  font-size: 1.05em;
+  text-decoration: none;
+}
+
+.a-los:hover {
+  text-decoration: underline;
+}
+
+.nachschlagen {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 4px 16px 4px 10px;
+  border: 2px solid var(--ink);
+  border-radius: 99px;
+  background: #fff;
+  color: var(--ink);
+  font:
+    700 16px Poppins,
+    sans-serif;
+  cursor: pointer;
+}
+
+.a-karte .nachschlagen {
+  font-size: 1em;
+}
+
+.nachschlagen::before {
+  content: "";
+  width: 26px;
+  height: 26px;
+  background: currentColor;
+  -webkit-mask: url(../bilder/pruefung/buch.svg) center / contain no-repeat;
+  mask: url(../bilder/pruefung/buch.svg) center / contain no-repeat;
+}
+
+.nachschlagen:hover {
+  background: var(--ink);
+  color: #fff;
+}
+
+/* Drei Stufen nebeneinander, jede mit ihren Aufgaben */
+.a-stufen {
+  grid-area: stufen;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0 1.4em;
+  padding: 1em 1.6em 0.5em;
+  align-content: center;
+}
+
+.a-stufen h2 {
+  display: flex;
+  align-items: flex-end;
+  gap: 0.45em;
+  font-size: 1.45em;
+  margin-bottom: 0.45em;
+}
+
+.gipfelchen {
+  width: 1.8em;
+  height: 1.55em;
+  flex: none;
+  fill: var(--ton);
+  stroke: var(--ink);
+  stroke-width: 3;
+  stroke-linejoin: round;
+}
+
+.s-leicht {
+  --ton: #b9e38c;
+}
+
+.s-mittel {
+  --ton: #ffe14d;
+}
+
+.s-schwer {
+  --ton: #ffa98f;
+}
+
+.a-stufen ol {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.6em;
+}
+
+.a-stufen li a {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.75em;
+  min-height: 4.8em;
+  padding: 0.4em 0.7em;
+  border: 2.5px solid var(--ink);
+  border-radius: 14px;
+  background: #fff;
+  color: var(--ink);
+  text-decoration: none;
+  line-height: 1.22;
+}
+
+.a-stufen li a:hover {
+  background: color-mix(in srgb, var(--ton) 30%, #fff);
+}
+
+.a-stufen li b {
+  display: grid;
+  place-items: center;
+  width: 2.2em;
+  height: 2.2em;
+  border: 2.5px solid var(--ink);
+  border-radius: 50%;
+  background: var(--ton);
+  font-size: 1.25em;
+  line-height: 1;
+}
+
+.a-stufen li strong {
+  display: block;
+  font-size: 1.04em;
+  hyphens: auto;
+  hyphenate-limit-chars: 12 5 5;
+}
+
+.a-stufen li small {
+  display: block;
+  text-wrap: balance;
+  margin-top: 0.2em;
+  font-size: 0.88em;
+}
+
+.a-stufen .ok {
+  background: color-mix(in srgb, var(--ton) 45%, #fff);
+}
+
+.a-stufen .dran {
+  box-shadow: 0 0 0 3px var(--fach);
+}
+
+.fahne {
+  width: 1.5em;
+  height: 2.2em;
+  fill: #e8483b;
+  stroke: var(--ink);
+  stroke-width: 3;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+
+.a-unten {
+  grid-area: unten;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0 24px;
+  padding: 0.2em 1.6em 0.6em;
+}
+
+.a-unten label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  cursor: pointer;
+}
+
+.a-unten input {
+  width: 20px;
+  height: 20px;
+  accent-color: var(--fach);
+}
+
+/* Letzte Seite einer Aufgabe: die Fahnen dieser Kachel */
+.a-reihe {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+}
+
+.a-reihe span {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  font-weight: 700;
+  font-size: 15px;
+  line-height: 1.3;
+}
+
+.a-reihe span:not(.ok) {
+  color: #5b6469;
+}
+
+.a-reihe span:not(.ok) .fahne {
+  fill: #fff;
+  stroke: #8b969b;
+}
+
+/* Fenster mit dem Merkwissen */
+.merkwissen {
+  width: min(980px, 100vw - 24px);
+  max-width: none;
+  max-height: calc(100vh - 24px);
+  max-height: calc(100dvh - 24px);
+  padding: 18px 24px 24px;
+  border: 3px solid var(--ink);
+  border-radius: 20px;
+  background: #fff;
+  color: var(--ink);
+  font-size: 18px;
+  line-height: 1.5;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+
+.merkwissen::backdrop {
+  background: #11181bb3;
+}
+
+.merkwissen .k-kopf {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 12px;
+}
+
+.merkwissen .k-zu {
+  flex: none;
+  width: 48px;
+  height: 48px;
+  border: 2.5px solid var(--ink);
+  border-radius: 50%;
+  background: #fff;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+}
+
+.merkwissen .k-zu:hover {
+  background: #ffd21f;
+}
+
+.merkwissen .k-zu svg {
+  width: 20px;
+  height: 20px;
+  stroke: currentColor;
+  stroke-width: 4;
+  stroke-linecap: round;
+}
+
+.merkwissen .m-bild {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  gap: 26px;
+  align-items: center;
+}
+
+.merkwissen img {
+  display: block;
+  width: 100%;
+  max-height: 60vh;
+}
+
+.merkwissen p + p {
+  margin-top: 12px;
+}
+
+.merkwissen .m-text {
+  max-width: 70ch;
+}
+
+/* Computer und Tablet im Querformat: alles auf einen Blick */
+@media (min-width: 900px) and (min-height: 520px) {
+  .auswahl main {
+    display: flex;
+    padding-inline: max(20px, calc((100vw - 1560px) / 2));
+  }
+  .a-karte {
+    flex: 1;
+    min-height: 0;
+    font-size: clamp(13.5px, min(2.45vh, 1.2vw), 22px);
+  }
+  .a-links,
+  .a-stufen {
+    overflow: auto;
+  }
+  .a-links img {
+    align-self: flex-start;
+    width: auto;
+    max-width: 100%;
+    height: 10em;
+  }
+  .a-titel {
+    display: none;
+  }
+}
+
+/* Handy und Tablet im Hochformat: alles untereinander */
+@media not all and (min-width: 900px) and (min-height: 520px) {
+  .auswahl main {
+    padding-block: 14px 24px;
+  }
+  .a-karte {
+    grid-template: "links" "stufen" "unten" / minmax(0, 1fr);
+    font-size: 17px;
+  }
+  .a-links {
+    border-right: 0;
+    border-bottom: 3px solid var(--ink);
+  }
+  .a-links img {
+    max-width: 220px;
+  }
+  .a-titel {
+    font-size: 1.5em;
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+  }
+  .a-knoepfe {
+    flex-flow: row wrap;
+    align-items: center;
+    margin-top: 0;
+  }
+  .a-stufen {
+    gap: 26px;
+    padding-block: 20px;
+  }
+}
+
+@media (max-width: 700px) {
+  .a-stufen {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .merkwissen .m-bild {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+  .merkwissen {
+    padding: 14px 16px 18px;
+    font-size: 17px;
+  }
+  .merkwissen img {
+    max-height: 34vh;
+  }
+}
+
+/* Überschriften der Aufgaben nur in der Mitte langer Wörter trennen */
+.pruefungen .seite h2 {
+  hyphenate-limit-chars: 12 5 5;
+}

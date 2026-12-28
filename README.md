@@ -49,7 +49,7 @@ Die Seiten selbst liegen hier oben:
 | Texte zum Abtippen im Tippberg | [`inhalte/informatik/modul-1-1.js`](inhalte/informatik/modul-1-1.js): nach `runden` suchen |
 | Hefteinträge und Aufgaben in Mathematik | [`inhalte/mathe/`](inhalte/mathe), eine Datei je Klasse |
 | Welcher Lernbereich kommt in welcher Klasse? | [`inhalte/mathe/klassen.js`](inhalte/mathe/klassen.js) |
-| Aufgaben im Prüfungstraining | [`inhalte/pruefungen/`](inhalte/pruefungen), Dateien mit `training` |
+| Übungsaufgaben für die Abschlussprüfungen | [`inhalte/pruefungen/`](inhalte/pruefungen): Ordner `mathe-1` und `mathe-2-3`, für IT `training-it.js` |
 | Aufgaben im 10-Minuten-Training | [`js/spiele/aufgaben.js`](js/spiele/aufgaben.js) |
 | Ein Spiel ausblenden | [`spiele.html`](spiele.html): die Zeile mit seinem Namen löschen |
 | Arbeitsblatt austauschen | [`arbeitsblaetter/`](arbeitsblaetter): PDF mit demselben Namen hochladen |
