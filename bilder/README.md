@@ -7,6 +7,7 @@
 | `pruefung/` | Titelbilder (`k-…`) und Zeichnungen im Prüfungstraining |
 | `spiele/` | Bilder der Lernspiele und das Eichhörnchen |
 | `tippen/` | Tippberg in Modul 1.1: Frieda, ihre Ausrüstung, Murmeltier Karl und die Bergkarte. Die Bilder `frieda-rennt-….svg` liegen übereinander und müssen deshalb gleich groß bleiben. |
+| `muenchen/` | Modul 1.7: Straßenbahnlinie (`linie.svg`), Bilder zum Einfügen in PowerPoint (`.png`) und fertige Folien als Beispiel (`ziel-….jpg`). Alle Bilder sind selbst gezeichnet. |
 | [`web/`](web) | Zeichnungen für eigene Webseiten der Schülerinnen und Schüler |
 | [`werkstatt/`](werkstatt) | Fotos und Skizzen zum Üben, mit Quellenangaben |
 | `schullogo.png` | Logo der Schule an der Turnhalle auf der Titelseite |

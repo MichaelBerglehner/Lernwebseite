@@ -12,6 +12,9 @@ Mit diesen Programmen hat Claude die Bilder, Arbeitsblätter, Excel-Dateien und 
 | `bilder-….py` | Bilder der Kacheln und Zeichnungen |
 | `gipfelpass-1-1.py` | Gipfelpass als PDF |
 | `word-1-1.js` | Word-Dateien in Modul 1.1 |
+| `bilder-1-7.py`, `muenchen.py` | Zeichnungen von München, Linie 1.7 und Bilder zum Einfügen in PowerPoint |
+| `powerpoint-1-7.py` | PowerPoint-Dateien in Modul 1.7 und die Bilder „So kann deine Folie aussehen“ |
+| `reiseheft-1-7.py` | Reiseheft als PDF |
 | `probepruefung-2-8-4.py` | Probeprüfung als ZIP und PDF |
 | `medien-2-8-4.py` | Countdown und Raketenstart |
 | `schriftformen.py`, danach `schriftformen-bereinigen.js` | Umrisse der Schriften für die Vektorwerkstatt |
@@ -24,4 +27,4 @@ python3 erzeuger/bilder-spiele.py
 python3 erzeuger/training-mathe/m2-4.py
 ```
 
-Nötig sind Python 3 mit `opencv-python`, `numpy`, `Pillow`, `fonttools`, `openpyxl`, `python-docx`, `playwright`, dazu Google Chrome, Node und LibreOffice. Die Pfade sind für Linux eingetragen.
+Nötig sind Python 3 mit `opencv-python`, `numpy`, `Pillow`, `fonttools`, `openpyxl`, `python-docx`, `python-pptx`, `playwright`, dazu Google Chrome, Node und LibreOffice. Die Pfade sind für Linux eingetragen.

@@ -4,6 +4,8 @@ Zu jeder Kachel gibt es zwei Dateien mit demselben Namen: das Arbeitsblatt (`.pd
 
 Zu Modul 1.1 gibt es nur ein Blatt für alle 14 Kacheln, den Gipfelpass `IT-1-1-gipfelpass.pdf`. Dort tragen die Schülerinnen und Schüler ihre Codes und Ergebnisse ein.
 
+Zu Modul 1.7 gibt es das Reiseheft `IT-1-7-reiseheft.pdf` mit fünf Seiten: Fahrschein, Thema und Quellen, Mindmap und Fakten, Vortrag und Feedback, Stichwortkarten. Seite 5 wird ausgeschnitten und deshalb am besten einseitig gedruckt.
+
 **Eigenes Blatt verwenden:** PDF mit demselben Namen hier hochladen. Link und QR-Code bleiben dann gleich.
 
 Bitte die Namen und diesen Ordner nicht ändern. Sonst führen ausgedruckte QR-Codes ins Leere.

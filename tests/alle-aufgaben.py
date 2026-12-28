@@ -5,7 +5,7 @@ U=('file://'+SEITE)
 with sync_playwright() as p:
     b=p.chromium.launch(executable_path='/usr/bin/google-chrome',args=['--no-sandbox','--allow-file-access-from-files','--autoplay-policy=no-user-gesture-required'])
     for f in('mathe','informatik'):
-        g=b.new_page(viewport={'width':1366,'height':650});g.route('https://**',lambda r:r.abort());er=[];g.on('pageerror',lambda e:er.append(str(e)));g.goto(U+f+'.html');g.wait_for_timeout(200)
+        g=b.new_page(viewport={'width':1366,'height':650});g.route('https://**',lambda r:r.abort());er=[];g.on('pageerror',lambda e:er.append(str(e)));g.goto(U+f+'.html');g.wait_for_timeout(200);g.evaluate('void (window.LOESE17='+open(SEITE+'tests/loese-1-7.js',encoding='utf-8').read().split('\n',1)[1]+')')
         r=g.evaluate('''async()=>{const w=()=>new Promise(r=>setTimeout(r,2)),bad=[],erledigt=new Set;let n=0,seiten=0,kacheln=0;const da=()=>document.querySelector('.folie:not([hidden])'),vor=()=>document.querySelector('.vor');
         const L=/\\[\\[(.*?)\\]\\]/g;
         for(const k in KLASSEN)for(const x of KLASSEN[k]){const i=Array.isArray(x)?x[0]:x;if(THEMEN[i].zu)continue;for(const c of (THEMEN[i].kapitel?.map((_,j)=>j+1)||[0])){
@@ -35,7 +35,9 @@ with sync_playwright() as p:
             if(s?.kontrolle){const I=e.querySelector('.kontrolle input'),B=e.querySelector('.kontrolle button');I.value='1';B.click();if(!e.querySelector('.loesung').hidden)bad.push([...m,'Kontrolle zu früh']);I.value=s.kontrolle.code;B.click();if(e.querySelector('.loesung').hidden)bad.push([...m,'Kontrolle'])}
             if(art=='vektor'||art=='pixel'||art=='web'){n++;if(!offen()&&!erledigt.has(i+c))bad.push([...m,'Werkstatt schon bereit']);if(typeof WERKSTATT=='undefined'||!WERKSTATT.probe){e.querySelector('.auf').click();for(let q=0;q<200&&!document.querySelector('.ws');q++)await new Promise(r=>setTimeout(r,20));if(!document.querySelector('.ws')){bad.push([...m,'Werkstatt öffnet nicht'])}WERKSTATT.schliesse(true);history.replaceState(null,'',location.href);for(let q=0;q<100&&e.querySelector('.auf').disabled;q++)await new Promise(r=>setTimeout(r,20));WERKSTATT.probe=true;WERKSTATT.oeffne=async p=>{p.standNeu({ok:p.auftraege.map(()=>true)});p.gut();p.zu?.()}}
               e.querySelector('.auf').click();for(let q=0;q<100&&offen();q++)await new Promise(r=>setTimeout(r,25));if(offen())bad.push([...m,'Werkstatt gelöst, Pfeil nicht bereit']);if(e.querySelectorAll('.auftraege li:not(.ok)').length)bad.push([...m,'Haken fehlen'])}
-            if(art=='werkzeug')e.querySelectorAll('.wz button').forEach(b=>{if(!b.disabled)b.click()});
+            if(s?.art=='spiel'){n++;if(!offen()&&!erledigt.has(i+c))bad.push([...m,'Werkzeug schon bereit']);await LOESE17([s.name,s.daten]);if(offen())bad.push([...m,'Werkzeug gelöst, Pfeil nicht bereit'])}
+            if(s?.art=='powerpoint'){n++;if(!offen()&&!erledigt.has(i+c))bad.push([...m,'Folien-Check schon bereit']);const O=[...e.querySelectorAll('.pp-ok')];O[0].click();if(!offen()&&!erledigt.has(i+c))bad.push([...m,'Haken ohne Prüfung']);e.querySelector('.pp-hand').click();O.forEach(b=>b.click());if(offen())bad.push([...m,'Alles abgehakt, Pfeil nicht bereit'])}
+            if(art=='werkzeug'&&s?.art!='spiel')e.querySelectorAll('.wz button').forEach(b=>{if(!b.disabled)b.click()});
             if(art=='ende'){const t=e.querySelector('.inhalt').textContent,z=t.match(/(\\d+) von (\\d+)/);if((z?z[1]!=z[2]:!/noch Zeit/.test(t))||e.querySelector('h2').textContent!='Geschafft!')bad.push([...m,t.slice(0,60)])}
             if(j<F-1){vor().click();await w();if(da()==e)bad.push([...m,'Pfeil geht nicht'])}}erledigt.add(i+c)
         }}

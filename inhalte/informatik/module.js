@@ -1,6 +1,7 @@
 /* Informatik: alle Module mit Nummer, Titel und Bild.
 
-   Fünf Module haben eine eigene Datei mit allen Kacheln: modul-1-4.js, modul-1-6.js, modul-1-9.js, modul-2-8-1.js und modul-2-8-4.js.
+   Sieben Module haben eine eigene Datei mit allen Kacheln: 1.1, 1.4, 1.6, 1.7, 1.9, 2.8.1 und 2.8.4. Sie heißt
+   zum Beispiel modul-1-4.js.
    Die anderen Module haben hier drei kurze Aufgaben, bis sie ausgebaut werden.
    In welcher Klasse ein Modul drankommt, steht in klassen.js.
 
@@ -18,18 +19,7 @@
 const THEMEN = {
 i11: {
   nr: "1.1", titel: "Texterfassung", bild: "bilder/informatik/i11.svg", info: "Zehnfingersystem und Arbeitsplatz", zeichen: "A S D F",
-  merke: [
-    "Grundstellung links: A S D F, rechts: J K L Ö.",
-    "Die Zeigefinger finden F und J durch kleine Erhebungen.",
-    "Rücken gerade, Füße am Boden, oberer Bildschirmrand höchstens auf Augenhöhe.",
-  ],
-  beispiel: ["So startest du", "Zeigefinger auf F und J legen", "Restliche Finger daneben, Daumen auf die Leertaste"],
-  aufgaben: [
-    ["Welche zwei Tasten haben eine fühlbare Markierung?", ["A und Ö", "*F und J", "G und H"], "Auf F und J liegen die Zeigefinger."],
-    ["Welcher Finger drückt die Leertaste?", ["Zeigefinger", "kleiner Finger", "*Daumen"], "Der Daumen liegt schon über der Leertaste."],
-    ["Welcher Buchstabe folgt in der Grundstellung links auf A, S, D?", "F", "A S D F."],
-  ],
-  videos: [],
+  // Die Kacheln stehen in modul-1-1.js.
 },
 i12: {
   nr: "1.2", titel: "Einführung in die Programmierung", bild: "bilder/informatik/i12.svg", info: "Anweisung, Wiederholung, Bedingung", zeichen: "<img src=\"bilder/scratch-logo.png\" alt=\"\">",
@@ -87,18 +77,7 @@ i16: {
 },
 i17: {
   nr: "1.7", titel: "Informationsbeschaffung und -präsentation", bild: "bilder/informatik/i17.svg", info: "Suchen, Quellen prüfen, Folien gestalten", zeichen: "www",
-  merke: [
-    "Prüfe jede Quelle: Wer schreibt? Wann? Mit welcher Absicht?",
-    "Gib Quellen immer an.",
-    "Folien: wenige Stichpunkte, große Schrift, guter Kontrast.",
-  ],
-  beispiel: ["Quelle angeben", "Name der Seite und genauer Link", "Datum, an dem du sie aufgerufen hast"],
-  aufgaben: [
-    ["Was macht eine gute Folie aus?", ["viele ganze Sätze", "*wenige Stichpunkte", "möglichst viele Animationen"], "Das Publikum soll zuhören und nicht lange lesen."],
-    ["Welche Angabe hilft dir am meisten, eine Webseite zu beurteilen?", ["die Farbe der Seite", "die Anzahl der Bilder", "*Autor und Impressum"], "So erkennst du, wer für den Inhalt verantwortlich ist."],
-    ["Du suchst eine genaue Wortfolge. Was setzt du um die Wörter?", ["Klammern", "*Anführungszeichen", "Sternchen"], "Mit Anführungszeichen suchen viele Suchmaschinen nach der exakten Wortfolge."],
-  ],
-  videos: [],
+  // Die Kacheln stehen in modul-1-7.js.
 },
 i18: {
   nr: "1.8", titel: "Grundlagen elektronischer Datenverarbeitung", bild: "bilder/informatik/i18.svg", info: "EVA-Prinzip, Aufbau des Computers, Dateien", zeichen: "EVA",

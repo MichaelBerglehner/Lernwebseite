@@ -15,6 +15,7 @@ Jeder Ordner hat eine eigene kurze Anleitung. Sie erscheint, wenn du ihn anklick
 | [`arbeitsblaetter/`](arbeitsblaetter) | Arbeitsblätter als PDF, dazu die QR-Codes |
 | `excel/` | Excel-Dateien zum Herunterladen (Modul 1.6). Gelbe Zellen werden grün, wenn das Ergebnis stimmt. |
 | `word/` | Word-Dateien zum Herunterladen (Modul 1.1) |
+| [`powerpoint/`](powerpoint) | PowerPoint-Dateien zum Herunterladen (Modul 1.7) |
 | [`uebung/`](uebung) | Probeprüfung zu Modul 2.8.4 und Dateien für das Training zur IT-Prüfung |
 | `medien/` | Ton und Film für Modul 2.8.4, beide selbst erzeugt |
 | [`css/`](css) | Aussehen: Farben, Größen, Abstände |
@@ -46,6 +47,7 @@ Die Seiten selbst liegen hier oben:
 | Neue Prüfung, neues Lösungsvideo | [`inhalte/pruefungen/videos.js`](inhalte/pruefungen/videos.js) |
 | Welches Modul kommt in welcher Klasse? | [`inhalte/informatik/klassen.js`](inhalte/informatik/klassen.js) |
 | Texte, Aufgaben und Tipps in Informatik | [`inhalte/informatik/`](inhalte/informatik), eine Datei je Modul |
+| Aufträge in PowerPoint und was der Folien-Check prüft | [`inhalte/informatik/modul-1-7.js`](inhalte/informatik/modul-1-7.js): nach `auftraege` suchen |
 | Texte zum Abtippen im Tippberg | [`inhalte/informatik/modul-1-1.js`](inhalte/informatik/modul-1-1.js): nach `runden` suchen |
 | Hefteinträge und Aufgaben in Mathematik | [`inhalte/mathe/`](inhalte/mathe), eine Datei je Klasse |
 | Welcher Lernbereich kommt in welcher Klasse? | [`inhalte/mathe/klassen.js`](inhalte/mathe/klassen.js) |

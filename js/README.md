@@ -6,6 +6,7 @@ Diese Dateien machen aus den Inhalten die fertigen Seiten. Oben in jeder Datei s
 | --- | --- |
 | `lernen/` | Kacheln, Aufgaben und Seitenansicht für Mathematik, Informatik und das Prüfungstraining |
 | `tippen/` | der Tippberg in Modul 1.1 und der Tipptest |
+| `praesentation/` | Modul 1.7: Aufträge in PowerPoint mit Folien-Check, Straßenbahnlinie über den Kacheln |
 | `werkzeuge/` | kleine Werkzeuge in den Kacheln, zum Beispiel Morse-Übersetzer oder Box-Modell, eine Datei je Modul |
 | `pruefungen/` | Seite „Abschlussprüfungen“ mit Lösungsvideos und besonderen Aufgaben im Training |
 | `spiele/` | die acht Lernspiele, eine Datei je Spiel |
@@ -38,6 +39,16 @@ Diese Dateien machen aus den Inhalten die fertigen Seiten. Oben in jeder Datei s
 **Sterne strenger oder leichter vergeben:** In `level.js` steht ganz oben `STERNE = [85, 92, 97]`. Das ist die Genauigkeit in Prozent für einen, zwei und drei Sterne.
 
 **Notenschlüssel für den Tipptest:** `SCHLUESSEL` in `bewerten.js`. Beim Auswerten lassen sich die Grenzen auch direkt auf der Seite ändern.
+
+## praesentation
+
+| Datei | Aufgabe |
+| --- | --- |
+| `pptx.js` | liest eine PowerPoint-Datei im Browser: Folien, Texte, Bilder, Übergänge, Animationen, Links, Notizen |
+| `pruefen.js` | zeigt Aufträge in PowerPoint und prüft die Datei. Oben in der Datei steht der Aufbau, bei `REGELN` steht jede Regel mit einem Beispiel. |
+| `linie.js` | Linie 1.7: Haltestellen, Stempel, Fahrschein, Lösungswort und Urkunde |
+
+**Stempel leichter oder schwerer:** In `linie.js` steht `GENUG = 0.7`. So viel muss man in einer Stunde lösen, 0.7 bedeutet 70 Prozent.
 
 ## pruefungen
 
@@ -75,5 +86,5 @@ Diese Dateien machen aus den Inhalten die fertigen Seiten. Oben in jeder Datei s
 ## Gut zu wissen
 
 - Die Seiten laden die Dateien in einer festen Reihenfolge, sie steht unten in jeder HTML-Datei.
-- Hinter jedem Namen steht dort eine Versionsnummer, zum Beispiel `?v=37`. Zählt man sie überall hoch, holen sich alle Browser sofort die neue Fassung. Ohne das dauert es bis zu zehn Minuten.
-- Nichts wird verschickt. Auf dem Gerät speichern nur der Tippberg (Spielstand) und das Üben für die Mathematikprüfung (Fahnen) etwas, und auch das nur, wenn man das Häkchen dafür setzt. Videos von YouTube laden erst nach einem Klick.
+- Hinter jedem Namen steht dort eine Versionsnummer, zum Beispiel `?v=38`. Zählt man sie überall hoch, holen sich alle Browser sofort die neue Fassung. Ohne das dauert es bis zu zehn Minuten.
+- Nichts wird verschickt. Auf dem Gerät speichern nur der Tippberg (Spielstand), die Linie 1.7 (Stempel) und das Üben für die Mathematikprüfung (Fahnen) etwas, und auch das nur, wenn man das Häkchen dafür setzt. Videos von YouTube laden erst nach einem Klick.

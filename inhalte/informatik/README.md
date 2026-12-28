@@ -7,6 +7,7 @@
 | `modul-1-1.js` | Texterfassung (Tippberg), 14 Kacheln |
 | `modul-1-4.js` | Informationsaustausch, 16 Kacheln |
 | `modul-1-6.js` | Einführung in die Tabellenkalkulation, 21 Kacheln |
+| `modul-1-7.js` | Informationsbeschaffung und -präsentation (Linie 1.7), 14 Kacheln |
 | `modul-1-9.js` | Digitale Medien, 14 Kacheln |
 | `modul-2-8-1.js` | Computergrafik, 14 Kacheln |
 | `modul-2-8-4.js` | Webdesign, 14 Kacheln und die Probeprüfung |
@@ -58,6 +59,8 @@ Die Zeiten bei `min` ergeben zusammen etwa 45 Minuten. Zusätzliches für Schnel
 | `film` | Film von YouTube direkt auf der Seite | `filme: [["Name", "Nummer aus dem YouTube-Link", "2:10"]]`, `von` |
 | `tippen` | Level zum Tippen | `level`, `runden`, `ziel`, siehe unten |
 | `probetest` | Übung für den Tipptest | `level`, `text`, `minuten` |
+| `powerpoint` | Aufträge in PowerPoint mit Folien-Check | `auftraege`, dazu `bild`, `dateien` und `infotext`, siehe unten |
+| `spiel` | Werkzeug, das als Aufgabe zählt | `name: "reihe"`, `daten: {dinge: ["Titelfolie", "Quellen"]}`, dazu `wort` für die Überschrift |
 | `werkzeug` | etwas zum Ausprobieren | `name: "morse"`, die Namen stehen in [`js/werkzeuge/`](../../js/werkzeuge) |
 | `vektor`, `pixel`, `web` | Aufträge in den drei Programmen | `start`, `ziel` und `auftraege` |
 
@@ -85,6 +88,23 @@ Bei jedem Schritt möglich:
 - `form`: `"regen"`, `"klettern"` oder `"takt"` macht aus dem Text ein Spiel.
 
 Es dürfen nur Tasten vorkommen, die schon dran waren. Welche das sind, steht ganz oben in `modul-1-1.js`. Alle weiteren Angaben erklärt [`js/tippen/level.js`](../../js/tippen/level.js).
+
+## Aufträge in PowerPoint ändern
+
+```js
+auftraege: [
+  { t: "Schreib <b>drei Stichpunkte</b> über den Marienplatz.",
+    tipp: "Nach jedem Stichpunkt drückst du <b>Enter</b>.",
+    p: { punkte: ["Marienplatz", 3, 5, 7] } },
+],
+```
+
+- `t`: der Auftrag
+- `tipp`: Hilfe hinter dem Fragezeichen
+- `p`: was der Folien-Check prüft, hier 3 bis 5 Stichpunkte mit höchstens 7 Wörtern auf der Folie „Marienplatz“. Lässt du `p` weg, hakt man den Auftrag selbst ab. Alle Regeln stehen mit Beispiel in [`js/praesentation/pruefen.js`](../../js/praesentation/pruefen.js).
+- `{Einfügen > Bilder}` wird im Text zu kleinen Knöpfen. Das geht überall in Modul 1.7.
+
+Der Folien-Check findet eine Folie über ein Wort im Titel. Änderst du im Auftrag den Titel, ändere ihn auch bei `p`.
 
 ## Aufträge in den Programmen ändern
 

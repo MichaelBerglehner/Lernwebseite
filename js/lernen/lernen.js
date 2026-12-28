@@ -1,7 +1,8 @@
 /* Baut die Seiten mathe.html und informatik.html auf: Klassenauswahl, Kacheln und der Weg in eine Kachel
    hinein.
    Die Inhalte stehen in inhalte/mathe und inhalte/informatik (THEMEN und KLASSEN).
-   Ein Modul kann mit extras etwas Eigenes über den Kacheln, auf den Kacheln und am Ende zeigen (js/tippen/karte.js).
+   Ein Modul kann mit extras etwas Eigenes über den Kacheln, auf den Kacheln und am Ende zeigen (js/tippen/karte.js,
+   js/praesentation/linie.js).
    Adressen: mathe.html#8-ii = Klasse 8 im Zweig II, informatik.html#8-i-i14-3 = Modul 1.4, Kachel 3, dahinter
    /5 = Schritt 5 */
 {
@@ -73,7 +74,7 @@
     // Nach dem Laden eines Spielstands die Übersicht neu zeichnen und die Meldung zeigen
     e?.an(haupt, text => {
       kapitel(p, i);
-      const f = haupt.querySelector(".tk-meldung");
+      const f = haupt.querySelector(".tk-meldung,.li-meldung");
       f.textContent = text;
       f.classList.add("gut");
     });
@@ -171,6 +172,11 @@
         })),
       );
     }
+    // Wie viele Aufgaben der Stunde sind gelöst? Das braucht die Linie 1.7 für den Stempel.
+    const zaehle = () => {
+      const A = F.filter(f => f.pruefbar && !f.zusatz);
+      return { geloest: A.filter(f => geloest[key].has(f.key)).length, von: A.length };
+    };
     const e = { art: "ende", g: "ende", anker: "ende", titel: "Geschafft!" };
     const z = F.findIndex(f => f.zusatz);
     if (z < 0) {
@@ -191,7 +197,7 @@
           (t.videos?.length
             ? `<p>Videos zum Thema: ${t.videos.map(([n, u]) => `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(n)}</a>`).join(", ")}</p>`
             : "") +
-          (extras ? extras.schluss(c + 1) : ""),
+          (extras ? extras.schluss(c + 1, zaehle()) : ""),
         schlussAn: extras?.an,
       },
       anker,
