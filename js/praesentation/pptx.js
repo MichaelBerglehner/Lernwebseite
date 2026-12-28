@@ -206,7 +206,7 @@ const PPTX = (() => {
 
     const P = await xml("ppt/presentation.xml");
     const PR = await bezuege("ppt/presentation.xml");
-    const LISTE = alle(P, "sldId").map(s => ({ id: s.getAttribute("id"), datei: PR[rid(s)]?.ziel }));
+    const LISTE = alle(kind(P.documentElement, "sldIdLst"), "sldId").map(s => ({ id: s.getAttribute("id"), datei: PR[rid(s)]?.ziel }));
     const nummer = d => LISTE.findIndex(l => l.datei == d) + 1;
     const nummerVonId = id => LISTE.findIndex(l => l.id == id) + 1;
     const vorgabe = eins(P, "defaultTextStyle");
