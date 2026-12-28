@@ -647,7 +647,7 @@ THEMEN.i17.kapitel = [
         hilfe: ["Mit <b>Alt + F5</b> startet die Referentenansicht. Dort siehst du deine Notizen und die nächste Folie.", "Zu lang? Lasst einen Stichpunkt weg. Zu kurz? Erzählt zu jedem Bild einen Satz mehr."],
       },
       { art: "auftrag", titel: "Übt eine Panne", min: 5, zusatz: "Für Schnelle", info: "Profis erkennt man daran, dass sie ruhig bleiben.",
-        liste: ["Geht auf der Probebühne eine Seite zurück und zieht eine <b>Pannenkarte</b>.", "Spielt die Panne vor. Was sagt ihr zum Publikum?", "Vergleicht mit dem Rat auf der Karte."],
+        liste: ["Geht zurück zur <b>Probebühne</b> (Schritt 5) und zieht eine <b>Pannenkarte</b>.", "Spielt die Panne vor. Was sagt ihr zum Publikum?", "Vergleicht mit dem Rat auf der Karte."],
       },
       { art: "auftrag", titel: "Dein Publikum zu Hause", zusatz: "Hausaufgabe",
         liste: ["Halte deinen Teil zweimal laut vor dem Spiegel oder vor deiner Familie.", "Stopp die Zeit.", "Pack Reiseheft und Stichwortkarten für die nächste Stunde ein."],

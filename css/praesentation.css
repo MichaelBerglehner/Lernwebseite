@@ -647,7 +647,7 @@
 
 .su-treffer {
   display: grid;
-  gap: 8px;
+  gap: 7px;
 }
 
 .su-treffer:empty {
@@ -659,23 +659,29 @@
 }
 
 .su-treffer > div {
-  padding: 5px 14px 7px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: 14px;
+  padding: 4px 14px 5px;
   border-left: 6px solid #8ed6f8;
   background: #f6f8f9;
-  font-size: 16px;
-  line-height: 1.4;
+  font-size: 17px;
+  line-height: 1.35;
 }
 
 .su-treffer small {
-  display: block;
   color: #4b565b;
   font-size: 14px;
 }
 
 .su-treffer b {
-  display: block;
   color: #174f9c;
   font-size: 18px;
+}
+
+.su-treffer span {
+  flex: 0 0 100%;
 }
 
 .su-treffer mark {
@@ -810,6 +816,23 @@
   border-radius: 8px;
 }
 
+.inhalt .dt-fragen.fertig li {
+  padding: 2px 8px;
+}
+
+.inhalt .dt-fragen.fertig li button {
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ok);
+  opacity: 1;
+}
+
+.inhalt .dt-fragen.fertig li [aria-pressed="false"] {
+  display: none;
+}
+
 .dt-urteil {
   display: flex;
   flex-wrap: wrap;
@@ -824,6 +847,22 @@
 .inhalt .dt-urteil button {
   border-color: var(--ink);
   color: var(--ink);
+}
+
+.dt-urteil.fertig button:not([aria-pressed="true"]) {
+  display: none;
+}
+
+.dt-fragen > .satz,
+.inhalt .dt-fragen > .knoepfe {
+  margin-top: 14px;
+}
+
+.inhalt .dt-fragen .weiter {
+  min-height: 48px;
+  padding: 8px 20px;
+  background: var(--fach);
+  color: #fff;
 }
 
 .inhalt .dt-urteil [data-u="0"] {

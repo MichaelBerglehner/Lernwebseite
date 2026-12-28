@@ -2,7 +2,9 @@
 async ([name, daten]) => {
   const w = t => new Promise(r => setTimeout(r, t)), F = document.querySelector('.folie:not([hidden])'), q = s => F.querySelector(s), A = s => [...F.querySelectorAll(s)], T = window.TEST17;
   const tipp = (e, t) => { e.value = t; e.dispatchEvent(new Event('input', {bubbles: true})); };
-  const M = [], satz = () => M.push(q('.satz').textContent);
+  const M = [], feld = q('.feld');
+  window.ZU_LANG = [];
+  const satz = () => { M.push(q('.satz').textContent); if (innerWidth > 900 && feld.scrollHeight - feld.clientHeight > 1) ZU_LANG.push(q('.satz').textContent); };
   if (name == 'ppfenster') {
     A('.pf-teil').forEach(e => e.dispatchEvent(new MouseEvent('click', {bubbles: true}))); satz(); q('.quiz').click();
     q('[data-k=notizen]').dispatchEvent(new MouseEvent('click', {bubbles: true})); satz();
@@ -22,7 +24,7 @@ async ([name, daten]) => {
   }
   if (name == 'suchlabor') {
     const such = t => { tipp(q('.su-feld input'), t); q('.su-feld').requestSubmit(); satz(); };
-    such('Tore'); such('Tor'); q('.weiter').click(); such('Tor München'); such('Stadttor München'); q('.weiter').click(); such('Tor - Fußball'); such('Tor -Fußball'); q('.weiter').click();
+    such('Tor München'); such('Quatschwort'); such('Tor'); q('.weiter').click(); such('Tor München'); such('Stadttore'); such('Stadttore München'); q('.weiter').click(); such('Tor - Fußball'); such('Tor -Fußball'); q('.weiter').click();
     such('Georg Büchner'); such('"Georg Büchner"'); q('.weiter').click(); such('Hellabrunn eröffnet'); const f = z => { tipp(q('.su-antwort input'), z); q('.su-antwort').requestSubmit(); satz(); }; f('1907'); f('1911');
   }
   if (name == 'detektiv') for (const f of T.FAELLE) {

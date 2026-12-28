@@ -110,6 +110,32 @@
   // [Titel, Adresse, Text]. Die Tatsachen über München stimmen, die Seiten gibt es nicht.
   const SEITEN = [
     [
+      "Tor des Monats",
+      "fussballwelt.example/tor",
+      "Stimmt ab: Welches Tor war das schönste? Alle Videos aus dem Fußball.",
+    ],
+    ["Tor selbst bauen", "heimwerker.example/tor", "Baue ein Tor für den Garten aus Holz. Mit Bauplan."],
+    [
+      "Tor in letzter Minute",
+      "fussballwelt.example/letzte-minute",
+      "Was für ein Spiel in München! Das Tor fiel erst in der 90. Minute. Fußball kann so spannend sein.",
+    ],
+    [
+      "Wie groß ist ein Tor?",
+      "fussballwelt.example/regeln",
+      "Ein Tor ist im Fußball 7,32 Meter breit und 2,44 Meter hoch.",
+    ],
+    [
+      "Garagentor klemmt",
+      "heimwerker.example/garagentor",
+      "Dein Tor zur Garage klemmt? So findest du den Fehler.",
+    ],
+    [
+      "Mini-Tore im Angebot",
+      "sportshop.example/mini-tore",
+      "Anzeige: Jetzt kaufen! Tor für den Garten nur 29 Euro. Fußball geschenkt.",
+    ],
+    [
       "Isartor",
       "stadttore.example/isartor",
       "Das Isartor ist ein altes Stadttor in München. Es wurde 1337 gebaut. An einer Uhr laufen die Zeiger rückwärts.",
@@ -128,32 +154,6 @@
       "Siegestor",
       "denkmal.example/siegestor",
       "Das Siegestor in München ist 21 Meter hoch. Oben steht ein Wagen mit vier Löwen.",
-    ],
-    [
-      "Tor des Monats",
-      "fussballwelt.example/tor",
-      "Stimmt ab: Welches Tor war das schönste? Alle Videos aus dem Fußball.",
-    ],
-    [
-      "Tor in letzter Minute",
-      "fussballwelt.example/letzte-minute",
-      "Was für ein Spiel in München! Das Tor fiel erst in der 90. Minute. Fußball kann so spannend sein.",
-    ],
-    [
-      "Wie groß ist ein Tor?",
-      "fussballwelt.example/regeln",
-      "Ein Tor ist im Fußball 7,32 Meter breit und 2,44 Meter hoch.",
-    ],
-    ["Tor selbst bauen", "heimwerker.example/tor", "Baue ein Tor für den Garten aus Holz. Mit Bauplan."],
-    [
-      "Garagentor klemmt",
-      "heimwerker.example/garagentor",
-      "Dein Tor zur Garage klemmt? So findest du den Fehler.",
-    ],
-    [
-      "Mini-Tore im Angebot",
-      "sportshop.example/mini-tore",
-      "Anzeige: Jetzt kaufen! Tor für den Garten nur 29 Euro. Fußball geschenkt.",
     ],
     [
       "Tierpark Hellabrunn: Geschichte",
@@ -191,14 +191,14 @@
       "Die Georg Büchner Realschule in München ist nach dem Schriftsteller Georg Büchner benannt.",
     ],
     [
-      "Bücher von Georg",
-      "lesefreunde.example/georg",
-      "Georg stellt seine liebsten Bücher vor. Büchner ist auch dabei.",
-    ],
-    [
       "Büchner, Malerbetrieb",
       "maler.example/buechner",
       "Familie Büchner streicht Ihre Wohnung. Rufen Sie Herrn Georg Huber an.",
+    ],
+    [
+      "Bücher von Georg",
+      "lesefreunde.example/georg",
+      "Georg stellt seine liebsten Bücher vor. Büchner ist auch dabei.",
     ],
     [
       "Oktoberfest: Geschichte",
@@ -263,41 +263,73 @@
     ],
   ];
 
+  // Kleine Wörter, die eine Suchmaschine überliest
+  const FUELL = new Set(
+    "der die das den dem des ein eine einen einem einer und oder in im ins am an auf aus bei von vom zu zum zur für mit nach ist sind war wurde wird hat es ich man wann wie was wer wo wem wen welche welcher welches welchem viel viele".split(
+      " ",
+    ),
+  );
+  // Ohne Endung: „Stadttore“ findet auch „Stadttor“ und „alte“ auch „altes“
+  const stamm = w => (w.length > 3 ? w.replace(/(ung|en|er|es|e|n|s)$/, "") : w);
+  const worte = t => t.toLowerCase().split(/[^a-zäöüß0-9]+/);
+
   // Suche wie bei einer echten Suchmaschine: alle Wörter, "genau so", -ohne, site:adresse
   function finde(frage) {
     const klein = t => t.toLowerCase();
-    const T = [...frage.matchAll(/(-?)(?:"([^"]+)"|„([^“"]+)[“"]|site:(\S+)|(\S+))/gi)].map(m => ({
-      ohne: m[1] == "-",
-      genau: klein(m[2] || m[3] || ""),
-      ort: klein(m[4] || ""),
-      wort: klein(m[5] || "").replace(/^["„“]|["“”?!.,]+$/g, ""),
-    }));
+    const T = [...frage.matchAll(/(-?)(?:["„“”]([^"„“”]+)["“”]|site:(\S+)|(\S+))/gi)].map(m => {
+      const wort = klein(m[4] || "").replace(/^[^a-zäöüß0-9]+|[^a-zäöüß0-9]+$/g, "");
+      return {
+        ohne: m[1] == "-",
+        genau: klein(m[2] || "").trim(),
+        ort: klein(m[3] || ""),
+        wort,
+        stamm: stamm(wort),
+      };
+    });
+    const passt = (t, w) =>
+      stamm(w) == t.stamm ||
+      (t.stamm.length > 4 && w.startsWith(t.stamm)) ||
+      (t.stamm == "tor" && w.endsWith("tor"));
     const da = (s, t) => {
-      const text = klein(s[0] + " " + s[2]);
+      const text = s[0] + " " + s[2];
       if (t.ort) return klein(s[1]).includes(t.ort);
-      if (t.genau) return text.replace(/-/g, " ").includes(t.genau.replace(/-/g, " "));
-      if (!t.wort) return true;
-      return text
-        .split(/[^a-zäöüß0-9]+/)
-        .some(
-          w =>
-            w == t.wort ||
-            (t.wort.length > 4 && w.startsWith(t.wort)) ||
-            (t.wort.length > 2 && /^(tor)$/.test(t.wort) && w.endsWith("tor")),
-        );
+      if (t.genau) return klein(text).replace(/-/g, " ").includes(t.genau.replace(/-/g, " "));
+      return worte(text).some(w => passt(t, w));
     };
-    const W = T.filter(t => t.genau || t.ort || t.wort);
+    const W = T.filter(t => t.genau || t.ort || (t.wort && (t.ohne || !FUELL.has(t.wort))));
     if (!W.some(t => !t.ohne)) return { W, L: [] };
+    // Zuerst kommen Seiten, bei denen das Wort allein im Titel steht, dann „Isartor“ für „Tor“
     const punkte = s =>
-      W.reduce((n, t) => n + (!t.ohne && klein(s[0]).includes(t.genau || t.wort || "\u0000") ? 2 : 0), 0);
+      W.reduce((n, t) => {
+        if (t.ohne || t.ort) return n;
+        if (t.genau) return n + (klein(s[0]).includes(t.genau) ? 2 : 0);
+        const titel = worte(s[0]);
+        return n + (titel.some(w => stamm(w) == t.stamm) ? 3 : titel.some(w => passt(t, w)) ? 2 : 0);
+      }, 0);
     const L = SEITEN.filter(s => W.every(t => da(s, t) != t.ohne)).sort((a, b) => punkte(b) - punkte(a));
     return { W, L };
   }
 
+  // Die gesuchten Wörter im Treffer gelb markieren
+  function markiere(text, W) {
+    return W.filter(w => !w.ohne && !w.ort).reduce((s, w) => {
+      const roh = (w.genau || w.stamm).replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+      const rest = "[a-zäöüß]{0,2}(?![a-zäöüß])";
+      const muster = w.genau
+        ? `()(${roh})`
+        : w.stamm == "tor"
+          ? `()(tore?)(?![a-zäöüß])`
+          : `(^|[^a-zäöüß])(${roh}${w.stamm.length > 4 ? `(?:${rest})?` : rest})`;
+      return s.replace(new RegExp(muster + "(?![^<]*>)", "gi"), "$1<mark>$2</mark>");
+    }, esc(text));
+  }
+
+  const KEINER =
+    "Auf keiner der 32 Seiten stehen alle deine Wörter. Nimm weniger Wörter oder prüfe, ob du dich vertippt hast.";
   const SUCHEN = [
     {
       t: "Karl sucht die alten Stadttore von München. Er tippt nur <b>Tor</b> ein. Probier es aus.",
-      gut: (f, { W, L }) => W.length == 1 && W[0].wort == "tor" && L.length > 5,
+      gut: (f, { W, L }) => W.length == 1 && W[0].stamm == "tor" && L.length > 5,
       ja: ({ L }) => `${L.length} Treffer, viele über Fußball und Gartentore. Ein Wort ist oft zu wenig.`,
       nein: "Tippe nur das eine Wort Tor.",
       tipp: "Klicke in das Suchfeld, tippe <b>Tor</b> und drücke die Enter-Taste.",
@@ -310,7 +342,10 @@
         L.every(s => /stadttor|siegestor/i.test(s[0] + s[2])),
       ja: ({ L }) =>
         `Nur noch ${L.length} Treffer, und alle passen. Jedes Wort mehr macht die Suche genauer.`,
-      nein: "Es sind noch andere Seiten dabei, oder es gibt keinen Treffer. Welches Wort steht nur auf den richtigen Seiten?",
+      nein: ({ W, L }) =>
+        W.length == 1 && L.every(s => /stadttor/i.test(s[2]))
+          ? "Ein sehr gutes Wort! Nimm jetzt noch ein zweites dazu, zum Beispiel den Namen der Stadt."
+          : "Es sind noch andere Seiten dabei. Welches Wort steht nur auf den richtigen Seiten?",
       tipp: "Auf den richtigen Seiten steht das Wort <b>Stadttor</b>. Schreib noch <b>München</b> dazu.",
     },
     {
@@ -331,7 +366,7 @@
     {
       t: "Letzte Frage: In welchem <b>Jahr</b> wurde der Tierpark Hellabrunn eröffnet? Such danach und tippe die Zahl unten ein.",
       antwort: "1911",
-      ja: () => "Richtig, 1911. Du hast nur die wichtigen Wörter gebraucht, keinen ganzen Satz.",
+      ja: () => "1911 stimmt. Dafür brauchst du keinen ganzen Satz. Zwei wichtige Wörter genügen.",
       nein: "Das ist nicht die richtige Zahl. Steht auf der Seite wirklich Hellabrunn?",
       tipp: "Such nach <b>Hellabrunn eröffnet</b>. Die Zahl steht im Text des Treffers.",
     },
@@ -772,13 +807,11 @@
         const q = s => el.querySelector(s);
         const weiter = q(".weiter");
         const geschafft = t => {
+          const letzte = n + 1 == SUCHEN.length;
+          weiter.hidden = letzte;
+          if (letzte) q(".su-antwort").hidden = true;
           melde(el, "<b>Genau.</b> " + t, "gut");
-          if (n + 1 < SUCHEN.length) {
-            weiter.hidden = false;
-          } else {
-            q(".su-antwort").hidden = true;
-            gut?.();
-          }
+          if (letzte) gut?.();
         };
         const stelle = () => {
           const a = SUCHEN[n];
@@ -794,26 +827,23 @@
           const f = q(".su-feld input").value.trim();
           if (!f) return;
           const r = finde(f);
-          const fett = t =>
-            r.W.filter(w => !w.ohne && (w.genau || w.wort)).reduce((s, w) => {
-              const m = (w.genau || w.wort).replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-              return s.replace(new RegExp(`(${m})(?![^<]*>)`, "gi"), "<mark>$1</mark>");
-            }, esc(t));
+          const fett = t => markiere(t, r.W);
           q(".su-treffer").innerHTML =
-            `<p class="su-zahl">${r.L.length ? `${r.L.length} Treffer` : "Kein Treffer. Hast du dich vertippt?"}${r.L.length > 4 ? ", hier siehst du die ersten vier" : ""}</p>${r.L.slice(
+            `<p class="su-zahl">${r.L.length ? `${r.L.length} Treffer` : "Kein Treffer"}${r.L.length > 3 ? ", hier siehst du die ersten drei" : ""}</p>${r.L.slice(
               0,
-              4,
+              3,
             )
               .map(
-                s => `<div><small>${esc(s[1])}</small><b>${fett(s[0])}</b><span>${fett(s[2])}</span></div>`,
+                s => `<div><b>${fett(s[0])}</b><small>${esc(s[1])}</small><span>${fett(s[2])}</span></div>`,
               )
               .join("")}`;
           const a = SUCHEN[n];
+          if (!r.L.length) return melde(el, KEINER, "falsch");
           if (a.antwort) return melde(el, "");
           if (a.gut(f, r)) {
             geschafft(a.ja(r));
           } else {
-            melde(el, a.nein, "falsch");
+            melde(el, typeof a.nein == "function" ? a.nein(r) : a.nein, "falsch");
           }
         };
         q(".su-antwort").onsubmit = e => {
@@ -880,6 +910,9 @@
                   );
                   if (falsch.some(Boolean))
                     return melde(el, "Schau bei den roten Fragen noch einmal genau auf die Seite.", "falsch");
+                  // Alles richtig: Die Antworten schrumpfen, damit das Urteil Platz hat
+                  q(".dt-fragen").classList.add("fertig");
+                  el.querySelectorAll(".dt-fragen li button").forEach(x => (x.disabled = true));
                   q(".dt-urteil").hidden = false;
                   melde(el, "Gut beobachtet. Wie sehr kannst du dieser Seite vertrauen?");
                 }),
@@ -892,12 +925,14 @@
                   return melde(el, "Überleg noch einmal: Was hast du gerade herausgefunden?", "falsch");
                 b.setAttribute("aria-pressed", true);
                 el.querySelectorAll(".dt-urteil button").forEach(x => (x.disabled = true));
+                // Die Begründung steht neben der Seite, an der Stelle der Fragen
+                const letzter = n + 1 == FAELLE.length;
+                q(".dt-fragen ul").hidden = true;
+                q(".dt-urteil").classList.add("fertig");
+                q(".dt-fragen").append(q(".satz"), q(".knoepfe"));
+                q(".weiter").hidden = letzter;
                 melde(el, f.grund, "gut");
-                if (n + 1 < FAELLE.length) {
-                  q(".weiter").hidden = false;
-                } else {
-                  gut?.();
-                }
+                if (letzter) gut?.();
               }),
           );
           q(".weiter").onclick = () => {

@@ -228,8 +228,32 @@ with sync_playwright() as p:
             m = g.evaluate(LOESE, [s["name"], s["daten"]])
             g.wait_for_timeout(1300)
             pruef(f"{s['titel']} ({s['name']}) gelöst", geloest())
+            pruef(f"{s['titel']}: passt immer auf die Seite", g.evaluate("ZU_LANG"), [])
             for t in m:
                 print("           ", t)
+
+    # ---------- Suchlabor ----------
+    treffer = lambda q: g.evaluate("q => TEST17.finde(q).L.map(s => s[0])", q)
+    STADTTORE = ["Isartor", "Karlstor am Stachus", "Sendlinger Tor"]
+    pruef("Suche nach Tor: zuerst Fußball und Garten", treffer("Tor")[:3], ["Tor des Monats", "Tor selbst bauen", "Tor in letzter Minute"])
+    for q, soll in {
+        "Stadttor München": STADTTORE,
+        "Stadttore München": STADTTORE,
+        "stadttore in münchen": STADTTORE,
+        "alte Stadttore von München": ["Isartor", "Sendlinger Tor"],
+        '"Georg Büchner"': ["Georg Büchner", "Georg-Büchner-Realschule"],
+        "„Georg Büchner“": ["Georg Büchner", "Georg-Büchner-Realschule"],
+        "“Georg Büchner”": ["Georg Büchner", "Georg-Büchner-Realschule"],
+        "Wann wurde der Tierpark Hellabrunn eröffnet?": ["Tierpark Hellabrunn: Geschichte"],
+        "Hellabrunn Eröffnung": ["Tierpark Hellabrunn: Geschichte"],
+        "site:stadttore.example": STADTTORE,
+        "xyz": [],
+        "wann wurde": [],
+        "-Fußball": [],
+    }.items():
+        pruef(f"Suche nach {q}", treffer(q), soll)
+    pruef("Minus ohne Leerzeichen schließt aus", any("Tor des" in x or "Mini" in x for x in treffer("Tor -Fußball")), False)
+    pruef("Minus mit Leerzeichen schließt nicht aus", any("Tor des" in x for x in treffer("Tor - Fußball")), True)
 
     # ---------- Uhr ----------
     g.clock.install()
