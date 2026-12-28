@@ -1,0 +1,85 @@
+# Inhalte für Informatik
+
+| Datei | Inhalt |
+| --- | --- |
+| `klassen.js` | Modulverteilung: welches Modul in welcher Klasse kommt |
+| `module.js` | alle Module mit Nummer, Name und Bild, dazu kurze Aufgaben für Module, die noch nicht ausgebaut sind |
+| `modul-1-4.js` | Informationsaustausch, 16 Kacheln |
+| `modul-1-6.js` | Einführung in die Tabellenkalkulation, 21 Kacheln |
+| `modul-1-9.js` | Digitale Medien, 14 Kacheln |
+| `modul-2-8-1.js` | Computergrafik, 14 Kacheln |
+| `modul-2-8-4.js` | Webdesign, 14 Kacheln und die Probeprüfung |
+| `vorlagen-2-8-1.js` | Startbilder und Ziele für Vektorwerkstatt und Pixelwerkstatt |
+| `vorlagen-2-8-4.js` | Startseiten und Ziele für die Webwerkstatt, ganz unten die Bildersammlung |
+
+## So ist eine Kachel aufgebaut
+
+```js
+{
+  titel: "Bit und Byte", bild: "bilder/informatik/i14-7.svg", info: "Speichergrößen vergleichen",
+  arbeitsblatt: "IT-1-4-11", material: "Computer und Tablet mit Stift",
+  start: "Ein Satz, der neugierig macht.",
+  schritte: [
+    { art: "lies", titel: "Das Bit", min: 4,
+      text: ["Erster Absatz.", "Zweiter Absatz."],
+      hilfe: ["Einfach erklärt: …"],
+    },
+    { art: "aufgaben", titel: "Rechne um", min: 8,
+      aufgaben: [
+        ["Wie viele Bit hat ein Byte?", "8", "1 Byte = 8 Bit"],
+      ],
+    },
+  ],
+},
+```
+
+Die Zeiten bei `min` ergeben zusammen etwa 45 Minuten. Zusätzliches für Schnelle steht am Ende und bekommt `zusatz: "Für Schnelle"`, dann zählt es nicht mit.
+
+## Arten von Schritten
+
+| `art` | Was sieht man? | Das gehört dazu |
+| --- | --- | --- |
+| `lies` | Text, auf Wunsch mit Bild | `text: ["Absatz", "Absatz"]`, dazu `bild` und `alt` |
+| `luecke` | Lückentext | `text: "Spalten haben [[Buchstaben]], Zeilen [[Nummern]]."` |
+| `paare` | Zuordnen | `paare: [["mal", "*"], ["geteilt durch", "/"]]` |
+| `ordnen` | Entscheiden | `gruppen: ["Inhalt", "Format"], dinge: [["Fettdruck", 1]]`, die Zählung beginnt bei 0 |
+| `tabelle` | Tabelle mit Lücken | `zeilen: [["24 Bit", "= [[3]] Byte"]]`, dazu `kopf` |
+| `aufgaben` | einzelne Aufgaben | `aufgaben: [["Frage", "Antwort", "Lösungsweg"]]` |
+| `finde` | Fehler suchen | `teile: [["=B2*C2", ""], ["B3*C3", "Das Gleichheitszeichen fehlt."]]`, leer bedeutet richtig |
+| `memo` | Paare aufdecken | `paare: [["3₁₀", "11₂"]]` |
+| `schloesser` | Aufgaben, die nacheinander aufgehen | `aufgaben` wie oben, dazu `ende` |
+| `frei` | Schreibfelder | `felder: [["Frage", "Beispiel-Lösung"]]` |
+| `auftrag` | Liste mit Aufträgen | `liste: ["Erstens", "Zweitens"]` |
+| `check` | Liste zum Abhaken | `liste: ["Die Datei ist gespeichert."]` |
+| `blatt` | Aufgabe auf dem Arbeitsblatt | `text`, dazu `loesung` |
+| `excel` | Aufgabe in Excel | `text`, `datei: "IT-1-6-01"`, `loesung`, dazu `kontrolle: {frage: "Kontrollzahl", code: "57"}` |
+| `video` | Film auf YouTube | `url`, `quelle`, `text`, `fragen` |
+| `werkzeug` | etwas zum Ausprobieren | `name: "morse"`, die Namen stehen in [`js/werkzeuge/`](../../js/werkzeuge) |
+| `vektor`, `pixel`, `web` | Aufträge in den drei Programmen | `start`, `ziel` und `auftraege` |
+
+Bei jedem Schritt möglich:
+
+- `min`: Zeit in Minuten
+- `hilfe`: Liste mit Tipps, sie erscheinen nacheinander
+- `blatt`: Nummer der Aufgabe auf dem Arbeitsblatt
+- `stopp`: Hinweis, etwas gemeinsam zu besprechen
+- `info`: Satz in der farbigen Spalte links
+- `zusatz`: `"Für Schnelle"` oder `"Hausaufgabe"`
+
+## Aufträge in den Programmen ändern
+
+Bei `auftraege` steht je Auftrag der Text bei `t`, die Hilfe bei `tipp` und bei `p`, was das Programm prüft. Lässt du `p` weg, hakt man den Auftrag selbst ab. Welche Prüfungen in der Webwerkstatt möglich sind, steht oben in [`js/werkstatt/web.js`](../../js/werkstatt/web.js).
+
+`start` und `ziel` sind Namen aus den Dateien mit `vorlagen`.
+
+## Modulverteilung ändern
+
+In `klassen.js` hat jede Klasse eine Zeile, ab Klasse 8 jeder Zweig. `"i241"` ist Modul 2.4.1. Die Reihenfolge ist die Reihenfolge der Kacheln:
+
+```js
+"8-i": ["i14", "i16", "i19", "i241", "i242", "i285"],
+```
+
+## Ein weiteres Modul ausbauen
+
+Neue Datei nach dem Muster von `modul-1-4.js` anlegen, oben `THEMEN.i241.kapitel = [` schreiben und die Datei in `informatik.html` bei den anderen Inhalten eintragen.

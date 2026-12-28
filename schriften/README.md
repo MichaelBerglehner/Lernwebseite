@@ -8,7 +8,7 @@ Die Schriften liegen auf der eigenen Seite. Es werden keine Daten an Google oder
 
 ## Schriften in der Vektorwerkstatt und der Pixelwerkstatt
 
-Die Datei `schriftformen.js` enthält die Umrisse dieser Schriften, damit Text überall gleich aussieht und sich in Pfade umwandeln lässt. Alle stehen unter der SIL Open Font License 1.1, siehe `LIZENZ-OFL.txt`.
+Die Datei `js/werkstatt/schriftformen.js` enthält die Umrisse dieser Schriften, damit Text überall gleich aussieht und sich in Pfade umwandeln lässt. Alle stehen unter der SIL Open Font License 1.1, siehe `LIZENZ-OFL.txt`.
 
 - **Poppins**, Copyright 2020 The Poppins Project Authors (https://github.com/itfoundry/Poppins)
 - **Montserrat**, Copyright 2011 The Montserrat Project Authors (https://github.com/JulietaUla/Montserrat)

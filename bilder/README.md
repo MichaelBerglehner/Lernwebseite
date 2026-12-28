@@ -1,0 +1,19 @@
+# Bilder
+
+| Ordner oder Datei | Inhalt |
+| --- | --- |
+| `mathe/` | Bilder der Kacheln in Mathematik |
+| `informatik/` | Bilder der Kacheln und Zeichnungen in Informatik. `i14-3.svg` gehört zu Modul 1.4, Kachel 3. |
+| `pruefung/` | Titelbilder (`k-…`) und Zeichnungen im Prüfungstraining |
+| `spiele/` | Bilder der Lernspiele und das Eichhörnchen |
+| [`web/`](web) | Zeichnungen für eigene Webseiten der Schülerinnen und Schüler |
+| [`werkstatt/`](werkstatt) | Fotos und Skizzen zum Üben, mit Quellenangaben |
+| `schullogo.png` | Logo der Schule an der Turnhalle auf der Titelseite |
+| `python-logo.png`, `scratch-logo.png` | Python ist eine Marke der Python Software Foundation, Scratch eine Marke der Scratch Foundation. |
+
+## Bild einer Kachel austauschen
+
+1. Eigenes Bild in den passenden Ordner hochladen, am besten im Querformat (.svg, .jpg oder .png). Der Name darf keine Umlaute und keine Leerzeichen haben.
+2. In den [Inhalten](../inhalte) bei der Kachel hinter `bild:` den neuen Namen eintragen.
+
+Bitte keine Fotos hochladen, auf denen Schülerinnen oder Schüler zu erkennen sind.

@@ -1,0 +1,25 @@
+# Aussehen
+
+| Datei | Wofür? |
+| --- | --- |
+| `titelseite.css` | Titelseite. Ganz oben stehen die Farben der vier Kacheln. |
+| `grundlagen.css` | Schriften, Farben, Kopfzeile, Klassenauswahl, Kacheln, Fußzeile |
+| `folien.css` | Seitenansicht einer Kachel und alles darin: Lückentext, Tabelle, Hefteintrag, Hilfe, Pfeile |
+| `werkzeuge.css` | Werkzeuge zum Ausprobieren, kleine Bildschirme, Drucken |
+| `pruefungen.css` | Abschlussprüfungen und Lösungsvideos |
+| `spiele.css` | Lernspiele |
+| `werkstatt.css` | Vektorwerkstatt und Pixelwerkstatt |
+| `web.css` | Webwerkstatt |
+| `rechtliches.css` | Impressum und Datenschutzerklärung |
+
+`grundlagen.css`, `folien.css`, `werkzeuge.css` und `pruefungen.css` gehören zusammen. Die Reihenfolge ist wichtig, weil spätere Regeln frühere überschreiben.
+
+## Farben ändern
+
+| Was? | Wo? |
+| --- | --- |
+| Kacheln der Titelseite | `titelseite.css`, ganz oben: `--mathe`, `--informatik`, `--spiele`, `--pruefungen` |
+| Mathematik (Blau) | `grundlagen.css`: `--fach` bei `:root` |
+| Informatik (Grün) | `grundlagen.css`: `--fach` bei `.informatik` |
+| Abschlussprüfungen (Lila) | `pruefungen.css`: `--fach` bei `.pruefungen` |
+| linke Spalte bei den Aufgaben, zum Beispiel Gelb für das Arbeitsblatt | `folien.css`: `--ton` |

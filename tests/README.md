@@ -1,0 +1,32 @@
+# Tests
+
+Diese Programme bedienen die Webseite automatisch und melden, wenn etwas nicht stimmt. Die Webseite selbst braucht sie nicht.
+
+| Datei | Was wird geprüft? |
+| --- | --- |
+| `alle-aufgaben.py` | jede Aufgabe in Mathematik und Informatik mit leerer, falscher und richtiger Antwort, dazu Pfeile und Schlösser |
+| `seiten-passen.py` | Passt jede Seite auf den Bildschirm? Sieben Größen vom Handy bis zum großen Monitor |
+| `pruefungstraining.py` | jede Aufgabe im Training für die Abschlussprüfungen |
+| `pruefung-it-bedienen.py` | Python, Netzwerk, Datenbank und Excel-Formeln im IT-Training |
+| `loesungsvideos.py` | alle Fenster mit Lösungsvideos, alle Knöpfe und Links |
+| `alle-spiele.py`, `spiel-training.py` | alle Lernspiele komplett durchgespielt |
+| `vektor-und-pixelwerkstatt.py` | alle Aufträge in Modul 2.8.1 |
+| `webwerkstatt.py` | alle Aufträge in Modul 2.8.4 |
+| `test-….js` | Rechenteile einzeln: Antworten, Excel-Formeln, Python, Netzwerk, Datenbankabfragen |
+| `vorher-nachher.py` | vergleicht jede Seite mit einer früheren Fassung und meldet jeden Unterschied |
+
+Aufruf im Ordner der Webseite, zum Beispiel:
+
+```
+python3 tests/alle-aufgaben.py
+node tests/test-antworten.js
+```
+
+Vergleich mit einer früheren Fassung:
+
+```
+git worktree add /tmp/frueher vor-dem-aufraeumen
+python3 tests/vorher-nachher.py /tmp/frueher .
+```
+
+Nötig sind Python 3 mit `playwright` und `Pillow`, Google Chrome und Node.

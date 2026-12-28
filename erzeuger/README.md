@@ -1,0 +1,23 @@
+# Erzeuger
+
+Mit diesen Programmen hat Claude die Bilder, Arbeitsblätter, Excel-Dateien und einen Teil der Inhalte erzeugt. Die Webseite braucht sie nicht. Du kannst diesen Ordner einfach ignorieren.
+
+**Achtung:** Ein Erzeuger schreibt seine Dateien komplett neu. Hast du zum Beispiel in `inhalte/informatik/modul-1-6.js` etwas von Hand geändert, geht das verloren, wenn `bau-1-6.py` noch einmal läuft. Deshalb Änderungen vorher auch hier eintragen oder nur noch in `inhalte/` arbeiten.
+
+| Dateien | Was entsteht? |
+| --- | --- |
+| `bau-….py` | Inhalte, QR-Codes und Arbeitsblätter eines Moduls. Die Texte stehen in `modul-….py`, die Tipps in `hilfen.py`. |
+| `training-….py` | Prüfungstraining mit Zeichnungen |
+| `bilder-….py` | Bilder der Kacheln und Zeichnungen |
+| `probepruefung-2-8-4.py` | Probeprüfung als ZIP und PDF |
+| `medien-2-8-4.py` | Countdown und Raketenstart |
+| `schriftformen.py`, danach `schriftformen-bereinigen.js` | Umrisse der Schriften für die Vektorwerkstatt |
+| `zeichnen_….py`, `schreiben.py`, `ort.py`, `rechenblatt.js` | Helfer für die anderen Programme |
+
+Aufruf im Ordner der Webseite, zum Beispiel:
+
+```
+python3 erzeuger/bilder-spiele.py
+```
+
+Nötig sind Python 3 mit `opencv-python`, `numpy`, `Pillow`, `fonttools`, `openpyxl`, `python-docx`, `playwright`, dazu Google Chrome, Node und LibreOffice. Die Pfade sind für Linux eingetragen.
