@@ -22,19 +22,8 @@ i11: {
   // Die Kacheln stehen in modul-1-1.js.
 },
 i12: {
-  nr: "1.2", titel: "Einführung in die Programmierung", bild: "bilder/informatik/i12.svg", info: "Anweisung, Wiederholung, Bedingung", zeichen: "<img src=\"bilder/scratch-logo.png\" alt=\"\">",
-  merke: [
-    "Ein Algorithmus ist eine eindeutige Schritt-für-Schritt-Anleitung.",
-    "Sequenz: Anweisungen nacheinander.",
-    "Wiederholung: etwas mehrmals tun. Bedingte Anweisung: nur, wenn etwas stimmt.",
-  ],
-  beispiel: ["Ein Quadrat zeichnen", "Wiederhole 4-mal:", "gehe 100 Schritte, drehe dich um 90°"],
-  aufgaben: [
-    ["„Wiederhole 4-mal: gehe 10 Schritte.“ Wie viele Schritte sind es insgesamt?", "40", "4 · 10 = 40."],
-    ["„Wenn Leertaste gedrückt, dann springe.“ Was ist das?", ["Wiederholung", "*bedingte Anweisung", "Variable"], "„Wenn … dann …“ ist eine bedingte Anweisung."],
-    ["Um wie viel Grad muss sich die Figur an jeder Ecke drehen, damit ein gleichseitiges Dreieck entsteht?", "120", "Eine volle Drehung geteilt durch 3 Ecken: 360° : 3 = 120°."],
-  ],
-  videos: [],
+  nr: "1.2", titel: "Einführung in die Programmierung", bild: "bilder/informatik/i12.svg", info: "Bausteine, Python und der Ardubot", zeichen: "<img src=\"bilder/scratch-logo.png\" alt=\"\">",
+  // Die Kacheln stehen in modul-1-2.js.
 },
 i13: {
   nr: "1.3", titel: "Einführung in die Textverarbeitung", bild: "bilder/informatik/i13.svg", info: "Zeichen, Absätze, Seiten formatieren", zeichen: "Abc",

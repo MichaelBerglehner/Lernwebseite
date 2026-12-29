@@ -5,6 +5,7 @@
 | `klassen.js` | Modulverteilung: welches Modul in welcher Klasse kommt |
 | `module.js` | alle Module mit Nummer, Name und Bild, dazu kurze Aufgaben für Module, die noch nicht ausgebaut sind |
 | `modul-1-1.js` | Texterfassung (Tippberg), 14 Kacheln |
+| `modul-1-2.js` | Einführung in die Programmierung (Ardubot-Führerschein), 14 Kacheln |
 | `modul-1-4.js` | Informationsaustausch, 16 Kacheln |
 | `modul-1-6.js` | Einführung in die Tabellenkalkulation, 21 Kacheln |
 | `modul-1-7.js` | Informationsbeschaffung und -präsentation (Linie 1.7), 14 Kacheln |
@@ -57,6 +58,7 @@ Die Zeiten bei `min` ergeben zusammen etwa 45 Minuten. Zusätzliches für Schnel
 | `excel` | Aufgabe in Excel | `text`, `datei: "IT-1-6-01"`, `loesung`, dazu `kontrolle: {frage: "Kontrollzahl", code: "57"}` |
 | `video` | Link zu einem Film auf YouTube | `url`, `quelle`, `text`, `fragen` |
 | `film` | Film von YouTube direkt auf der Seite | `filme: [["Name", "Nummer aus dem YouTube-Link", "2:10"]]`, `von` |
+| `bloecke` | Aufgabe in der Blockwerkstatt | `welt`, `bloecke` und `stufen`, siehe unten |
 | `tippen` | Level zum Tippen | `level`, `runden`, `ziel`, siehe unten |
 | `probetest` | Übung für den Tipptest | `level`, `text`, `minuten` |
 | `powerpoint` | Aufträge in PowerPoint mit Folien-Check | `auftraege`, dazu `bild`, `dateien` und `infotext`, siehe unten |
@@ -72,6 +74,32 @@ Bei jedem Schritt möglich:
 - `stopp`: Hinweis, etwas gemeinsam zu besprechen
 - `info`: Satz in der farbigen Spalte links
 - `zusatz`: `"Für Schnelle"` oder `"Hausaufgabe"`
+- `zeichen`: anderes Bild neben dem Namen, zum Beispiel `"ardubot"`
+
+## Aufgaben in der Blockwerkstatt ändern
+
+```js
+{ art: "bloecke", titel: "Auf zum Napf!", min: 6,
+  welt: { art: "raster", thema: "park" }, bloecke: ["vor", "links", "rechts", ["mal", 4]],
+  text: "Bring Wastl zu seinem Napf.",
+  hilfe: ["Erster Tipp", "Zweiter Tipp"],
+  stufen: [
+    { karte: ["#..#.",
+              ">...F",
+              ".#..."],
+      loesung: "vorwaerts()\nvorwaerts()\nvorwaerts()\nvorwaerts()" },
+  ],
+},
+```
+
+- `karte`: ein kleines Textbild. `#` ist ein Hindernis, `.` ein freies Feld, `>` das Tier mit Blick nach rechts (auch `<`, `^`, `v`), `*` etwas zum Aufsammeln, `F` das Ziel. Mit `karten` gibt es mehrere, dann muss dasselbe Programm auf allen klappen.
+- `bloecke`: diese Bausteine liegen in der Palette. `["mal", 4]` ist „wiederhole 4 mal“. Alle Kürzel stehen in [`js/bloecke/sprache.js`](../../js/bloecke/sprache.js).
+- `stufen`: bis zu drei, von leicht (★) bis schwer (★★★). Jede Stufe darf `text`, `bloecke` und `hilfe` selbst angeben.
+- `loesung`: die Musterlösung in Python, `\n` ist eine neue Zeile. Sie erscheint im letzten Tipp. Änderst du eine Karte, musst du sie anpassen.
+- `max`: höchstens so viele Bausteine.
+- `thema`: `garten`, `park`, `hoehle`, `strasse`, `stadt`, `strand`, `wald` oder `tierpark`.
+
+`node tests/bloecke.js` rechnet alle Musterlösungen nach. Alle weiteren Angaben erklären [`aufgabe.js`](../../js/bloecke/aufgabe.js) und die vier Dateien `welt-….js` daneben.
 
 ## Level zum Tippen ändern
 

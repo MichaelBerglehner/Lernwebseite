@@ -2,7 +2,7 @@
    hinein.
    Die Inhalte stehen in inhalte/mathe und inhalte/informatik (THEMEN und KLASSEN).
    Ein Modul kann mit extras etwas Eigenes über den Kacheln, auf den Kacheln und am Ende zeigen (js/tippen/karte.js,
-   js/praesentation/linie.js).
+   js/praesentation/linie.js, js/bloecke/fuehrerschein.js).
    Adressen: mathe.html#8-ii = Klasse 8 im Zweig II, informatik.html#8-i-i14-3 = Modul 1.4, Kachel 3, dahinter
    /5 = Schritt 5 */
 {
@@ -74,7 +74,7 @@
     // Nach dem Laden eines Spielstands die Übersicht neu zeichnen und die Meldung zeigen
     e?.an(haupt, text => {
       kapitel(p, i);
-      const f = haupt.querySelector(".tk-meldung,.li-meldung");
+      const f = haupt.querySelector(".tk-meldung,.li-meldung,.fs-meldung");
       f.textContent = text;
       f.classList.add("gut");
     });
@@ -84,7 +84,9 @@
     const p = KLASSEN[k + "-i"] ? k + "-" + zweig : String(k);
     haupt.innerHTML = `<div class="zeile"><h2>${mathe ? "Lernbereiche" : "Module"} in Klasse ${k}</h2>${
       KLASSEN[k + "-i"]
-        ? `<nav class="zweig" aria-label="Wahlpflichtfächergruppe">${mathe ? "" : "<span>Zweig</span>"}${gruppen(k)
+        ? `<nav class="zweig" aria-label="Wahlpflichtfächergruppe">${mathe ? "" : "<span>Zweig</span>"}${gruppen(
+            k,
+          )
             .map(
               g =>
                 `<a href="#${k}-${g[0]}"${g.includes(zweig) ? ' aria-current="true"' : ""}${mathe ? "" : ` aria-label="Zweig ${g.map(z => ZWEIGE[z]).join(" und ")}"`}>${g.map(z => ZWEIGE[z]).join(" / ")}</a>`,
@@ -100,7 +102,9 @@
       const innen = `${bild(t, i)}<h3><span>${vor(p, i, x)}${titel(x)}</span></h3>${n ? `<small>${n} von ${g} gelöst</small>` : da ? "" : "<small>Kommt bald</small>"}`;
       return `<li>${da ? `<a href="${t.zu || `#${p}-${id(x)}`}">${innen}</a>` : `<div class="bald">${innen}</div>`}</li>`;
     })
-    .join("")}</ul>${KLASSEN[p].length ? "" : `<p class="leer">Im Zweig ${ZWEIGE[zweig]} gibt es in Klasse ${k} keine Module.</p>`}`;
+    .join(
+      "",
+    )}</ul>${KLASSEN[p].length ? "" : `<p class="leer">Im Zweig ${ZWEIGE[zweig]} gibt es in Klasse ${k} keine Module.</p>`}`;
   }
 
   // Inhalt einer Kachel: Die Seiten zusammenstellen, gezeigt werden sie von folien.js. "anker" ist die Seite

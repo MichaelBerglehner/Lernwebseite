@@ -2,6 +2,7 @@
 
    Eine Aufgabe ist [Frage, Lösung, Lösungsweg, Tipps]. Die Tipps (Liste) dürfen fehlen.
    Beginnt die Frage mit einem Bild oder einem Stück Code, steht es links und die Frage rechts daneben.
+   <div class="bl-code" data-welt="raster">vorwaerts()</div> zeigt Python als Bausteine (js/bloecke/aufgabe.js).
 
    Lösung als Liste = Auswahl, zum Beispiel ["Zeile", "*Spalte", "Zelle"]. Vor der richtigen Antwort steht *.
    Sind es nur Buchstaben von A bis F, werden die Knöpfe klein und das Bild groß.
@@ -86,7 +87,8 @@ const FRAGEN = (() => {
   };
 
   const frage = ([F, a, l], n) => {
-    const m = /^(<pre[\s\S]*?<\/pre>|<img[^>]*>|<div class="excel"[^>]*><\/div>)([\s\S]*)$/.exec(F);
+    const m =
+      /^(<pre[\s\S]*?<\/pre>|<img[^>]*>|<div class="(?:excel|bl-code)"[^>]*>[^<]*<\/div>)([\s\S]*)$/.exec(F);
     const f = m ? m[2] : F;
     const x = m && /^<div class="excel" data-b="(.*?)" data-z="(.*?)"/.exec(m[1]);
     if (x) {

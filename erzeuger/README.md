@@ -12,6 +12,9 @@ Mit diesen Programmen hat Claude die Bilder, Arbeitsblätter, Excel-Dateien und 
 | `bilder-….py` | Bilder der Kacheln und Zeichnungen |
 | `gipfelpass-1-1.py` | Gipfelpass als PDF |
 | `word-1-1.js` | Word-Dateien in Modul 1.1 |
+| `bilder-1-2.py` | Tiere, Dinge und Titelbilder in Modul 1.2 |
+| `bild-blockwerkstatt.py` | Bildschirmfoto der Blockwerkstatt für „Entdecke“ in Modul 1.2, Stunde 2. Nötig, wenn sich ihr Aussehen ändert. |
+| `strecke-1-2.py` | Strecke für den Ardubot als PDF |
 | `bilder-1-7.py`, `muenchen.py` | Zeichnungen von München, Linie 1.7 und Bilder zum Einfügen in PowerPoint |
 | `powerpoint-1-7.py` | PowerPoint-Dateien in Modul 1.7 und die Bilder „So kann deine Folie aussehen“ |
 | `reiseheft-1-7.py` | Reiseheft als PDF |

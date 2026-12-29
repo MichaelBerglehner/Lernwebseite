@@ -34,6 +34,7 @@
    name        Text neben dem Zeichen, zum Beispiel "Arbeite in Word".
                Ein Auftrag bekommt dann einen Bildschirm als Zeichen.
    wort        dasselbe für Werkzeuge, weil name dort das Werkzeug ist
+   zeichen     anderes Bild neben dem Namen, zum Beispiel "ardubot", siehe ZEICHEN in folien.js
 
    Beim Kapitel: arbeitsblatt (PDF), material (was man braucht), blattname und blatttext (wenn das PDF kein
    Arbeitsblatt ist), ohne: true (Kachel ohne Nummer). */
@@ -242,7 +243,7 @@ const STUNDE = (() => {
 
   function tipps(s, h) {
     const T = [
-      ...(s.hilfe || []),
+      ...(MEHR[s.art]?.eigeneHilfe ? [] : s.hilfe || []),
       ...(s.art == "web"
         ? [
             "Öffne die Webwerkstatt. „Was fehlt?“ zeigt dir, was noch nicht stimmt. „Tipp“ hilft dir Schritt für Schritt weiter, der letzte Tipp zeigt meistens den fertigen Code.",
@@ -283,7 +284,9 @@ const STUNDE = (() => {
     }
     if (s.art == "finde") {
       const f = e => {
-        const i = [...e.querySelectorAll(".profil button")].findIndex((b, j) => s.teile[j][1] && !b.classList.contains("ja"));
+        const i = [...e.querySelectorAll(".profil button")].findIndex(
+          (b, j) => s.teile[j][1] && !b.classList.contains("ja"),
+        );
         return i < 0
           ? "Du hast schon alles gefunden."
           : `Schau dir diese Stelle genau an: „${s.teile[i][0]}“`;
@@ -401,6 +404,7 @@ const STUNDE = (() => {
   // Weitere Arten von Schritten, zum Beispiel aus pruef-schritte.js: STUNDE.neu("python", {name, pruefbar,
   // html(s), aktiv(el, s, h, gut), tipps(s), folie}). tipps ist nur nötig, wenn jede Aufgabe dieser Art Hilfen hat.
   // folie: Die Seite sieht aus wie eine andere Art.
+  // eigeneHilfe: true, wenn tipps die Texte aus hilfe schon enthält.
   const MEHR = {};
 
   function neu(art, o) {
@@ -612,6 +616,7 @@ const STUNDE = (() => {
             s.wort ||
             (s.art != "werkzeug" && s.name) ||
             (/video|film/.test(s.art) && s.zusatz ? "Schau dir an" : wort(s)),
+          zeichen: s.zeichen,
           titel: s.titel,
           info: s.info,
           stopp: s.stopp,

@@ -6,6 +6,7 @@
 | `informatik/` | Bilder der Kacheln und Zeichnungen in Informatik. `i14-3.svg` gehört zu Modul 1.4, Kachel 3. |
 | `pruefung/` | Titelbilder (`k-…`) und Zeichnungen im Prüfungstraining |
 | `spiele/` | Bilder der Lernspiele und das Eichhörnchen |
+| `bloecke/` | Modul 1.2: Tiere und Dinge in der Blockwerkstatt. Jede Zeichnung ist ein Feld von 100 mal 100. Figuren von oben schauen nach rechts. |
 | `tippen/` | Tippberg in Modul 1.1: Frieda, ihre Ausrüstung, Murmeltier Karl und die Bergkarte. Die Bilder `frieda-rennt-….svg` liegen übereinander und müssen deshalb gleich groß bleiben. |
 | `muenchen/` | Modul 1.7: Straßenbahnlinie (`linie.svg`), Bilder zum Einfügen in PowerPoint (`.png`) und fertige Folien als Beispiel (`ziel-….jpg`). Alle Bilder sind selbst gezeichnet. |
 | [`web/`](web) | Zeichnungen für eigene Webseiten der Schülerinnen und Schüler |

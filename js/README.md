@@ -6,6 +6,7 @@ Diese Dateien machen aus den Inhalten die fertigen Seiten. Oben in jeder Datei s
 | --- | --- |
 | `lernen/` | Kacheln, Aufgaben und Seitenansicht für Mathematik, Informatik und das Prüfungstraining |
 | `tippen/` | der Tippberg in Modul 1.1 und der Tipptest |
+| `bloecke/` | Modul 1.2: Blockwerkstatt mit Python-Ansicht, virtueller und echter Ardubot, Ardubot-Führerschein |
 | `praesentation/` | Modul 1.7: Aufträge in PowerPoint mit Folien-Check, Straßenbahnlinie über den Kacheln |
 | `werkzeuge/` | kleine Werkzeuge in den Kacheln, zum Beispiel Morse-Übersetzer oder Box-Modell, eine Datei je Modul |
 | `pruefungen/` | Seite „Abschlussprüfungen“ mit Lösungsvideos und besonderen Aufgaben im Training |
@@ -39,6 +40,30 @@ Diese Dateien machen aus den Inhalten die fertigen Seiten. Oben in jeder Datei s
 **Sterne strenger oder leichter vergeben:** In `level.js` steht ganz oben `STERNE = [85, 92, 97]`. Das ist die Genauigkeit in Prozent für einen, zwei und drei Sterne.
 
 **Notenschlüssel für den Tipptest:** `SCHLUESSEL` in `bewerten.js`. Beim Auswerten lassen sich die Grenzen auch direkt auf der Seite ändern.
+
+## bloecke
+
+| Datei | Aufgabe |
+| --- | --- |
+| `aufgabe.js` | eine Aufgabe in einer Kachel. Oben stehen alle Angaben für die Inhalte. |
+| `blockwerkstatt.js` | Rahmen: links Aufgabe, Welt und Startknopf, rechts Palette, Programm und Python |
+| `editor.js` | Bausteine ziehen, antippen, ausfüllen, löschen, rückgängig machen |
+| `sprache.js` | alle Bausteine mit Text, Farbe und Python-Befehl, dazu die Übersetzung in beide Richtungen |
+| `lauf.js` | führt Programme aus: Schritt für Schritt oder mehrere gleichzeitig |
+| `welt-raster.js` | Tiere, die Feld für Feld laufen: Wastl, Fiona, Rosi, Fritz und die anderen |
+| `welt-spur.js` | Schnecke Susi, die zeichnet |
+| `welt-buehne.js` | Unterwasser-Disco und Beachvolleyball |
+| `welt-arena.js` | der virtuelle Ardubot mit Motoren, LEDs, Summer und Sensoren |
+| `ardubot.js` | schickt ein Programm per USB-Kabel auf den echten Ardubot und liest Messwerte |
+| `einrichten.js` | Seite `ardubot.html` |
+| `frei.js` | Seite `blockwerkstatt.html` |
+| `fuehrerschein.js` | Führerschein über den Kacheln, Code mit 7 Zeichen, Ohren und Farbe, Ausdruck |
+| `aussehen.js` | zeichnet den Ardubot |
+| `klang.js` | Geräusche |
+
+**Felder leichter oder schwerer:** In `fuehrerschein.js` steht `GENUG = 0.7`. So viele Aufgaben einer Stunde muss man lösen, 0.7 bedeutet 70 Prozent. `GOLD = 0.8` gilt für die Sterne, `DRUCK = 10` ist die Zahl der Felder, ab der man den Führerschein drucken kann.
+
+**Text eines Bausteins ändern:** In `sprache.js` nach dem Text suchen, zum Beispiel `gehe vorwärts`. Das Kürzel davor bitte nicht ändern, es steht in den Inhalten.
 
 ## praesentation
 
@@ -86,5 +111,5 @@ Diese Dateien machen aus den Inhalten die fertigen Seiten. Oben in jeder Datei s
 ## Gut zu wissen
 
 - Die Seiten laden die Dateien in einer festen Reihenfolge, sie steht unten in jeder HTML-Datei.
-- Hinter jedem Namen steht dort eine Versionsnummer, zum Beispiel `?v=39`. Zählt man sie überall hoch, holen sich alle Browser sofort die neue Fassung. Ohne das dauert es bis zu zehn Minuten.
-- Nichts wird verschickt. Auf dem Gerät speichern nur der Tippberg (Spielstand), die Linie 1.7 (Stempel) und das Üben für die Mathematikprüfung (Fahnen) etwas, und auch das nur, wenn man das Häkchen dafür setzt. Videos von YouTube laden erst nach einem Klick.
+- Hinter jedem Namen steht dort eine Versionsnummer, zum Beispiel `?v=40`. Zählt man sie überall hoch, holen sich alle Browser sofort die neue Fassung. Ohne das dauert es bis zu zehn Minuten.
+- Nichts wird verschickt. Auf dem Gerät speichern nur der Tippberg (Spielstand), die Linie 1.7 (Stempel), der Ardubot-Führerschein (Felder, Sterne, Programme) und das Üben für die Mathematikprüfung (Fahnen) etwas, und auch das nur, wenn man das Häkchen dafür setzt. Videos von YouTube laden erst nach einem Klick.

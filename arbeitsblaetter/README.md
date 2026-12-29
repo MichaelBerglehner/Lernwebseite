@@ -4,6 +4,8 @@ Zu jeder Kachel gibt es zwei Dateien mit demselben Namen: das Arbeitsblatt (`.pd
 
 Zu Modul 1.1 gibt es nur ein Blatt für alle 14 Kacheln, den Gipfelpass `IT-1-1-gipfelpass.pdf`. Dort tragen die Schülerinnen und Schüler ihre Codes und Ergebnisse ein.
 
+Zu Modul 1.2 gibt es die Strecke für den Ardubot `IT-1-2-strecke.pdf`: acht Blätter ergeben eine Runde, Blatt 9 ist eine Haltelinie. Beim Drucken „Tatsächliche Größe“ einstellen.
+
 Zu Modul 1.7 gibt es das Reiseheft `IT-1-7-reiseheft.pdf` mit fünf Seiten: Fahrschein, Thema und Quellen, Mindmap und Fakten, Vortrag und Feedback, Stichwortkarten. Seite 5 wird ausgeschnitten und deshalb am besten einseitig gedruckt.
 
 **Eigenes Blatt verwenden:** PDF mit demselben Namen hier hochladen. Link und QR-Code bleiben dann gleich.

@@ -11,6 +11,9 @@ Diese Programme bedienen die Webseite automatisch und melden, wenn etwas nicht s
 | `loesungsvideos.py` | alle Fenster mit Lösungsvideos, alle Knöpfe und Links |
 | `alle-spiele.py`, `spiel-training.py` | alle Lernspiele komplett durchgespielt |
 | `tippberg.py` | spielt alle Level in Modul 1.1, prüft Spielstand, Fehlerzählung und Tipptest |
+| `bloecke.js` | rechnet alle Musterlösungen in Modul 1.2 nach, dazu Minuten, Tipps und Bilder. Schnell, ohne Browser. |
+| `blockwerkstatt.py` | spielt alle Aufgaben der Blockwerkstatt im Browser durch, auch das eigene Spiel. Mit Zahlen dahinter nur diese Stunden, zum Beispiel `3 10`. |
+| `ardubot.py` | übersetzt das Grundprogramm für einen nachgebauten Ardubot (`ardubot/`), vergleicht ihn mit der Arena und prüft Verbinden, Übertragen und Einstellen. Ersetzt keinen Versuch mit einem echten Roboter. |
 | `modul-1-7.py` | Folien-Check in Modul 1.7 mit fertigen und unfertigen PowerPoint-Dateien, alle Werkzeuge, Uhr, Stempel und Urkunde (die Lösungen stehen in `loese-1-7.js`) |
 | `vektor-und-pixelwerkstatt.py` | alle Aufträge in Modul 2.8.1 |
 | `webwerkstatt.py` | alle Aufträge in Modul 2.8.4 |
@@ -31,4 +34,4 @@ git worktree add /tmp/frueher f6e7bfa
 python3 tests/vorher-nachher.py /tmp/frueher .
 ```
 
-Nötig sind Python 3 mit `playwright`, `Pillow` und `python-pptx`, Google Chrome und Node.
+Nötig sind Python 3 mit `playwright`, `Pillow` und `python-pptx`, Google Chrome und Node, für `ardubot.py` auch `g++`.

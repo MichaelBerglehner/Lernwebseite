@@ -18,6 +18,7 @@ Jeder Ordner hat eine eigene kurze Anleitung. Sie erscheint, wenn du ihn anklick
 | [`powerpoint/`](powerpoint) | PowerPoint-Dateien zum Herunterladen (Modul 1.7) |
 | [`uebung/`](uebung) | Probeprüfung zu Modul 2.8.4 und Dateien für das Training zur IT-Prüfung |
 | `medien/` | Ton und Film für Modul 2.8.4, beide selbst erzeugt |
+| [`arduino/`](arduino) | Grundprogramm für den Ardubot (Modul 1.2) |
 | [`css/`](css) | Aussehen: Farben, Größen, Abstände |
 | [`js/`](js) | Programme, die aus den Inhalten die Seiten machen |
 | [`schriften/`](schriften) | Schriftarten mit Lizenzen |
@@ -33,7 +34,9 @@ Die Seiten selbst liegen hier oben:
 | [`informatik.html`](informatik.html) | Informatik |
 | [`spiele.html`](spiele.html) | Lernspiele |
 | [`pruefungen.html`](pruefungen.html) | Abschlussprüfungen |
-| [`werkstatt.html`](werkstatt.html) | Vektorwerkstatt, Pixelwerkstatt und Webwerkstatt zum freien Arbeiten |
+| [`werkstatt.html`](werkstatt.html) | Blockwerkstatt, Vektorwerkstatt, Pixelwerkstatt und Webwerkstatt zum freien Arbeiten |
+| [`blockwerkstatt.html`](blockwerkstatt.html) | Blockwerkstatt ohne Aufgabe: Ardubot, Strand, Disco und Schnecke |
+| [`ardubot.html`](ardubot.html) | Ardubots vorbereiten, testen und einstellen. Für Lehrkräfte, der Link steht in Modul 1.2 unter den Kacheln. |
 | [`tipptest.html`](tipptest.html) | Tipptest erstellen, schreiben und auswerten. Für Lehrkräfte, der Link steht in Modul 1.1 unter den Kacheln. |
 | [`impressum.html`](impressum.html), [`datenschutz.html`](datenschutz.html) | Impressum und Datenschutzerklärung |
 
@@ -48,6 +51,7 @@ Die Seiten selbst liegen hier oben:
 | Welches Modul kommt in welcher Klasse? | [`inhalte/informatik/klassen.js`](inhalte/informatik/klassen.js) |
 | Texte, Aufgaben und Tipps in Informatik | [`inhalte/informatik/`](inhalte/informatik), eine Datei je Modul |
 | Aufträge in PowerPoint und was der Folien-Check prüft | [`inhalte/informatik/modul-1-7.js`](inhalte/informatik/modul-1-7.js): nach `auftraege` suchen |
+| Aufgaben in der Blockwerkstatt | [`inhalte/informatik/modul-1-2.js`](inhalte/informatik/modul-1-2.js): nach `karte` suchen |
 | Texte zum Abtippen im Tippberg | [`inhalte/informatik/modul-1-1.js`](inhalte/informatik/modul-1-1.js): nach `runden` suchen |
 | Hefteinträge und Aufgaben in Mathematik | [`inhalte/mathe/`](inhalte/mathe), eine Datei je Klasse |
 | Welcher Lernbereich kommt in welcher Klasse? | [`inhalte/mathe/klassen.js`](inhalte/mathe/klassen.js) |

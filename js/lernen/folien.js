@@ -66,6 +66,10 @@ const FOLIEN = (() => {
     heft: '<rect x="9" y="4" width="33" height="40" rx="3"/><path class="v" d="M9 7q0-3 3-3h6v40h-6q-3 0-3-3z"/><path d="M4 13h9M4 24h9M4 35h9M24 15h12M24 23h12"/>',
     python:
       '<rect x="4" y="6" width="40" height="36" rx="4"/><path class="v" d="M4 10q0-4 4-4h32q4 0 4 4v5H4z"/><path d="M11 23l6 5-6 5M22 34h12" fill="none"/>',
+    bloecke:
+      '<path d="M6 6h9l4 5h9l4-5h10v14H32l-4 5h-9l-4-5H6z"/><path class="v" d="M6 24h9l4 5h9l4-5h10v14H32l-4 5h-9l-4-5H6z"/>',
+    ardubot:
+      '<path d="M7 44V27C7 12 14 4 24 4s17 8 17 23v17l-8-6H15z"/><circle class="v" cx="17" cy="22" r="4.5"/><circle class="v" cx="31" cy="22" r="4.5"/><path d="M17 31q7 5 14 0" fill="none"/>',
     netz: '<path d="M24 14v10M12 34v-8h24v8"/><rect class="v" x="15" y="4" width="18" height="12" rx="3"/><rect class="v" x="3" y="32" width="18" height="12" rx="3"/><rect class="v" x="27" y="32" width="18" height="12" rx="3"/>',
     programm:
       '<rect x="4" y="5" width="40" height="29" rx="4"/><path d="M16 43h16M24 34v9"/><path class="v" d="M20 12l13 7-6 1.6 3.6 6-3 1.8-3.6-6-4 4.4z"/>',
@@ -92,7 +96,7 @@ const FOLIEN = (() => {
     );
 
   const seite =
-    f => `<div class="seite"><div>${f.bild ? `<img class="titelbild" src="${f.bild}" alt="">` : f.art == "ende" ? GIPFEL : `<p class="was">${z(ZEICHEN[f.art == "film" ? "video" : f.art] || ZEICHEN.lies)}<b>${f.name}</b></p>`}
+    f => `<div class="seite"><div>${f.bild ? `<img class="titelbild" src="${f.bild}" alt="">` : f.art == "ende" ? GIPFEL : `<p class="was">${z(ZEICHEN[f.zeichen || (f.art == "film" ? "video" : f.art)] || ZEICHEN.lies)}<b>${f.name}</b></p>`}
   <h2 tabindex="-1">${trenn(f.titel)}</h2>${f.zusatz ? `<p class="marke">${f.zusatz}</p>` : ""}${f.info ? `<p>${f.info}</p>` : ""}${f.stopp ? `<p class="stopp"><b>Stopp!</b> ${f.stopp}</p>` : ""}${f.tipps?.length ? '<div class="tippfeld" role="status" hidden></div>' : ""}
   <div class="fuss">${f.tipps?.length ? `<button type="button" class="hilfe">${f.art == "lies" ? "Einfach erklärt" : "Hilfe"}</button>` : ""}${A.wissen && f.art != "ende" ? '<button type="button" class="nachschlagen">Das hilft dir</button>' : ""}${f.pdf ? `<a href="arbeitsblaetter/${f.pdf}.pdf" target="_blank" rel="noopener">Arbeitsblatt öffnen</a>` : ""}<p>${[f.zaehl ? `<b>${f.zaehl}</b>` : "", f.teil ? `Aufgabe ${f.teil} von ${f.von}` : "", f.min ? `etwa ${f.min} ${f.min == 1 ? "Minute" : "Minuten"}${f.von > 1 ? " für alle " + f.von : ""}` : ""].filter(Boolean).join("<br>")}</p></div></div></div>`;
 
@@ -232,6 +236,15 @@ const FOLIEN = (() => {
         ich.fertig.add(f.key);
         if (ich != A) return;
         lage();
+        // Gemerkte Sterne zählen erst kurz nach dem Aufbau. Steht man schon am Gipfel, wird er neu gezeichnet.
+        if (A.folien[A.n].art == "ende") {
+          clearTimeout(ich.warte);
+          ich.warte = setTimeout(() => {
+            if (ich != A || A.folien[A.n].art != "ende") return;
+            ende();
+            passt();
+          });
+        }
         const v = haupt.querySelector(".vor");
         if (!v.disabled && A.n == i) {
           v.classList.add("neu");
@@ -273,11 +286,15 @@ const FOLIEN = (() => {
     const n = f.tipps?.length;
     let i = 0;
     if (!k) return;
+    // Wieder beim ersten Tipp anfangen, zum Beispiel wenn man in der Blockwerkstatt die Stufe wechselt
+    k.zurueck = () => {
+      i = 0;
+      feld.hidden = true;
+      k.textContent = name;
+    };
     k.onclick = () => {
       if (i == n) {
-        i = 0;
-        feld.hidden = true;
-        k.textContent = name;
+        k.zurueck();
         return passt();
       }
       const t = f.tipps[i++];

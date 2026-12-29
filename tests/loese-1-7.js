@@ -1,4 +1,4 @@
-// Löst die Werkzeuge aus Modul 1.7 auf der gerade sichtbaren Seite (für modul-1-7.py und alle-aufgaben.py)
+// Löst die Werkzeuge aus Modul 1.7 und 1.2 auf der gerade sichtbaren Seite (für modul-1-7.py und alle-aufgaben.py)
 async ([name, daten]) => {
   const w = t => new Promise(r => setTimeout(r, t)), F = document.querySelector('.folie:not([hidden])'), q = s => F.querySelector(s), A = s => [...F.querySelectorAll(s)], T = window.TEST17;
   const tipp = (e, t) => { e.value = t; e.dispatchEvent(new Event('input', {bubbles: true})); };
@@ -9,6 +9,12 @@ async ([name, daten]) => {
     A('.pf-teil').forEach(e => e.dispatchEvent(new MouseEvent('click', {bubbles: true}))); satz(); q('.quiz').click();
     q('[data-k=notizen]').dispatchEvent(new MouseEvent('click', {bubbles: true})); satz();
     for (const [, k] of T.FRAGEN_PP) { q(`[data-k=${k}]`).dispatchEvent(new MouseEvent('click', {bubbles: true})); await w(1200); }
+  }
+  if (name == 'entdecke') {
+    const klick = i => { A('.ed-teil')[i].dispatchEvent(new MouseEvent('click', {bubbles: true})); satz(); };
+    daten.teile.forEach((_, i) => klick(i)); q('.quiz').click();
+    klick((daten.fragen[0][1] + 1) % daten.teile.length);
+    for (const [, i] of daten.fragen) { klick(i); await w(1200); }
   }
   if (name == 'reihe') {
     const leg = L => L.forEach(t => A('.re-vorrat button').find(b => !b.hidden && b.innerHTML == t).click());
