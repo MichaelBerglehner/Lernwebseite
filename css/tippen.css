@@ -608,7 +608,8 @@
 }
 
 /* Vier neue Tasten: zwei Spalten */
-.tb-neu.vier {
+.tb-neu.drei.vier {
+  flex: 0 1 auto;
   grid-template-columns: auto auto;
   max-width: none;
   gap: 0.7em 1.4em;
@@ -1374,7 +1375,27 @@
   .f-tippen .marke {
     align-self: center;
   }
+  .f-tippen .was,
+  .f-tippen .marke {
+    flex: none;
+    white-space: nowrap;
+  }
+  /* Wenig Platz: Das Zeichen reicht, die Überschrift braucht die Breite */
+  @media (max-width: 1060px) {
+    .f-tippen .seite > div {
+      gap: 14px;
+    }
+    .f-tippen .was b {
+      position: absolute;
+      clip-path: inset(50%);
+    }
+    .f-tippen .seite h2 {
+      font-size: 20px;
+      line-height: 1.2;
+    }
+  }
   .f-tippen .fuss {
+    flex: none;
     flex-direction: row-reverse;
     align-items: center;
     gap: 20px;
@@ -1538,6 +1559,10 @@
   .tb-bilanz {
     flex: 1 1 min(100%, 260px);
     max-width: none;
+  }
+  .tb-neu.drei.vier {
+    flex-basis: 100%;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
   }
   .tb-schild .tb-start {
     width: 100%;

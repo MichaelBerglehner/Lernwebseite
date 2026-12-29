@@ -171,7 +171,7 @@ THEMEN.i13.kapitel = [
     material: "Computer mit Word, Auftragsmappe",
     start: "Die 5b will für den Bazar basteln und braucht Material von zu Hause. Der Brief an die Eltern ist getippt, aber ohne einen einzigen Absatz. Das will kein Mensch lesen.",
     schritte: [
-      { art: "tippen", level: "3-1", titel: "Neue Tasten: Anführungszeichen und Klammern", min: 4, form: "neu", neu: "\"()", ziel: 40,
+      { art: "tippen", level: "3-1", titel: "Neue Tasten: \" ( )", min: 4, form: "neu", neu: "\"()", ziel: 40,
         text: "Anführungszeichen liegen über der 2, die Klammern über 8 und 9. Zur Klammer auf geht der Mittelfinger, zur Klammer zu der Ringfinger.",
         runden: ["s\"s \"ja\" \"da\" \"so\" \"was\"", "k(k l)l (ja) (so) (da)", "(rot) \"rot\" (weiß) \"weiß\"", "\"Ja\" (leise) \"Nein\" (laut)"],
       },

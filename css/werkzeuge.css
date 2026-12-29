@@ -1416,6 +1416,36 @@ pre.code .k {
     sans-serif;
 }
 
+.ordnerbaum li b {
+  white-space: nowrap;
+}
+
+@media (min-width: 900px) and (max-width: 1149px) {
+  .zweibild.pfad {
+    grid-template-columns: max-content minmax(0, 1fr);
+    gap: 14px 20px;
+  }
+
+  .ordnerbaum {
+    padding: 10px;
+    font-size: 13px;
+  }
+
+  .ordnerbaum .e1 {
+    margin-left: 14px;
+  }
+
+  .ordnerbaum .e2 {
+    margin-left: 32px;
+  }
+}
+
+@media (min-width: 900px) and (max-width: 1060px) and (min-height: 760px) {
+  .zweibild.pfad {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
 .wz .pfadzeile {
   font-family: "DejaVu Mono", monospace;
   font-size: clamp(17px, 1.6vw, 22px);
@@ -1481,6 +1511,10 @@ pre.code .k {
   grid-template-columns: 200px 1fr;
 }
 
+.box .schieber output {
+  white-space: nowrap;
+}
+
 .box .schieber small {
   display: block;
   margin-left: 26px;
@@ -1490,6 +1524,19 @@ pre.code .k {
 
 .box .schieber label + label {
   margin-top: 6px;
+}
+
+/* Tablet quer: Der Regler steht unter seinem Namen */
+@media (min-width: 900px) and (max-width: 1149px) {
+  .box .schieber label {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+
+  .box .schieber small {
+    display: inline;
+    margin-left: 6px;
+  }
 }
 
 .boxbild {

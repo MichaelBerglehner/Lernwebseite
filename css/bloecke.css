@@ -1767,6 +1767,29 @@
   }
 }
 
+/* Tablet quer: kleinere Bausteine, damit sie nicht über die Antworten ragen */
+@media (min-width: 900px) and (max-width: 1149px) {
+  .q.zwei:has(.bl-code) {
+    grid-template-columns: max-content minmax(0, 1fr);
+    gap: 14px 20px;
+  }
+
+  .q.zwei .bl-code {
+    font-size: 13px;
+  }
+}
+
+/* Schmales, hohes Fenster: Programm oben, Antworten darunter */
+@media (min-width: 900px) and (max-width: 1060px) and (min-height: 760px) {
+  .q.zwei:has(.bl-code) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .q.zwei .bl-code {
+    font-size: 15px;
+  }
+}
+
 .bl-code:not(.da) {
   color: transparent;
 }

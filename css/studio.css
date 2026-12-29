@@ -248,6 +248,25 @@
   }
 }
 
+/* Browser und Word nebeneinander */
+@media (min-width: 900px) and (max-width: 1060px) {
+  .studio .breit table {
+    width: 100%;
+  }
+
+  .studio .breit th,
+  .studio .breit td {
+    padding: 6px;
+    font-size: 14px;
+  }
+
+  .studio .inhalt .breit input {
+    width: 100%;
+    min-width: 110px;
+    font-size: 15px;
+  }
+}
+
 .studio .inhalt .memo .a {
   background: #dcecf4;
 }
@@ -1041,6 +1060,23 @@
   color: var(--nein);
 }
 
+/* Tablet quer: Der Name des Festes steht über den Druckstücken, sonst überlappen die Beschriftungen */
+@media (max-width: 1180px) {
+  .st-kasten section {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .st ol {
+    gap: 8px;
+  }
+
+  .st li a {
+    font-size: 12px;
+    hyphens: auto;
+  }
+}
+
 @media (max-width: 1000px) {
   .st {
     grid-template-columns: 1fr;
@@ -1052,14 +1088,16 @@
     padding: 18px 14px;
   }
 
-  .st-kasten section {
-    grid-template-columns: 1fr;
-  }
-
   .st li b,
   .st li img {
     width: 48px;
     height: 68px;
+  }
+
+  .st .quer img {
+    width: 50px;
+    height: 36px;
+    margin: 16px 0;
   }
 
   .st ol {
@@ -1068,7 +1106,6 @@
 
   .st li a {
     font-size: 11px;
-    hyphens: auto;
   }
 }
 
