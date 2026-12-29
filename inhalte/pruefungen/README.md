@@ -14,7 +14,7 @@
 1. **Termin:** In `termine.js` bei `termine` das Datum ergänzen, zum Beispiel `"2028-06-26"`. Angezeigt wird immer der nächste Termin, der Countdown rechnet sich selbst aus.
 2. **Mathematikprüfung:** In `videos.js` bei `m1` (Mathematik I) und bei `m2` (Mathematik II/III) oben eine Zeile einfügen, zum Beispiel `2027: { H: {}, N: {} },`. Der Knopf für den Jahrgang und die Links zum ISB erscheinen dann von selbst. Ist erst der Haupttermin veröffentlicht, lass `N: {}` weg.
 3. **IT-Prüfung:** In `termine.js` ganz unten bei `echte` die Jahreszahl ergänzen.
-4. **Videos prüfen:** Die Seite [videos-pruefen.html](https://michaelberglehner.github.io/Lernwebseite/inhalte/pruefungen/videos-pruefen.html) öffnen und auf den Knopf klicken. Gelöschte Videos werden rot markiert.
+4. **Videos prüfen:** Die Seite [videos-pruefen.html](https://www.herrberglehner.de/inhalte/pruefungen/videos-pruefen.html) öffnen und auf den Knopf klicken. Gelöschte Videos werden rot markiert.
 
 Bis 2015 hatten die Dateien beim ISB andere Namen. Sie stehen in `termine.js` bei `ALTE_DATEIEN`.
 

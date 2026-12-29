@@ -2,7 +2,7 @@
 
 [`ardubot/ardubot.ino`](ardubot/ardubot.ino) ist das Grundprogramm für den Arduino Nano im Ardubot. Es kommt **einmal** auf jeden Roboter. Danach schicken die Schülerinnen und Schüler ihre Programme aus der Blockwerkstatt per USB-Kabel. Sie bleiben gespeichert, auch wenn der Roboter aus ist.
 
-**Aufspielen, testen, einstellen:** Die Anleitung steht auf der Seite [Ardubots vorbereiten](https://michaelberglehner.github.io/Lernwebseite/ardubot.html). Dort gibt es auch Knöpfe zum Testen der Motoren und Sensoren.
+**Aufspielen, testen, einstellen:** Die Anleitung steht auf der Seite [Ardubots vorbereiten](https://www.herrberglehner.de/ardubot.html). Dort gibt es auch Knöpfe zum Testen der Motoren und Sensoren.
 
 ## Etwas ändern
 

@@ -230,7 +230,7 @@ def angabe():
     q=lambda i:f'<tr><td>{i+1}</td><td><b>{AUFGABEN[i][0]}</b><br>{md(AUFGABEN[i][3])}</td><td>/ {AUFGABEN[i][1]}</td></tr>';p=lambda a,e:sum(x[1] for x in AUFGABEN[a:e]);teil=lambda t,a,e,k='':f'<h2 class="{k}">{t} <i>{p(a,e)} Punkte</i></h2><table class="auf">{"".join(q(i) for i in range(a,e))}</table>'
     return kopf+f'''<div class="titel"><h1>Probeprüfung Webdesign</h1><span class="erg">Punkte: &emsp;&emsp;/ {PUNKTE}</span></div>
 <div class="regeln"><p><b>Arbeitszeit: {ZEIT} Minuten.</b> Du baust die Seite, die du am Ende der Angabe siehst. Der Text ist schon da.</p>
-<ol><li>Lade die Datei <code>probepruefung.zip</code> herunter. Du findest sie in der Kachel <b>Probeprüfung</b>.</li><li>Öffne die Webwerkstatt: <b>michaelberglehner.github.io/Lernwebseite/werkstatt.html</b>. Wähle dort <b>Datei</b>, <b>Öffnen</b> und nimm die ZIP-Datei.</li><li>Speichere alle 10 Minuten mit <b>Strg + S</b>.</li><li>Klicke am Ende bei der letzten Aufgabe auf <b>Auswerten</b>.</li></ol>
+<ol><li>Lade die Datei <code>probepruefung.zip</code> herunter. Du findest sie in der Kachel <b>Probeprüfung</b>.</li><li>Öffne die Webwerkstatt: <b>www.herrberglehner.de/werkstatt.html</b>. Wähle dort <b>Datei</b>, <b>Öffnen</b> und nimm die ZIP-Datei.</li><li>Speichere alle 10 Minuten mit <b>Strg + S</b>.</li><li>Klicke am Ende bei der letzten Aufgabe auf <b>Auswerten</b>.</li></ol>
 <p>{md(ERLAUBT)} Die Aufgaben stehen auch unten in der Webwerkstatt. Kommst du bei einer nicht weiter, nimm die nächste.</p></div>
 {teil("Teil 1: HTML",0,6)}{teil("Teil 2: CSS",6,10,"neu")}{teil("Teil 3: Verbessern",10,11)}
 <h2>So soll die Seite am Ende aussehen</h2><div class="ziel"><img src="file://{T}zielbild.png"></div>'''
@@ -252,7 +252,7 @@ def main():
         d=packe(START,bild);open(W+'uebung/probepruefung.zip','wb').write(d);open(T+'musterloesung.zip','wb').write(packe(LOESUNG,bild,name='Musterlösung',nr=1));print('ZIP',len(d)//1000,'kB')
         g=b.new_page()
         for f,h,t in((W+'arbeitsblaetter/IT-2-8-4-15.pdf',angabe(),'Probeprüfung Webdesign, Angabe'),(W+'uebung/probepruefung-loesung.pdf',loesung(),'Probeprüfung Webdesign, Lösung und Punkte')):
-            open('/tmp/w/pp.html','w').write(f'<!doctype html><html lang="de"><meta charset="utf-8"><title>{t}</title><style>{CSS}</style><script src="file://{W}codefarben.js"></script>{h}<script>CODEFARBEN(document)</script>');g.goto('file:///tmp/w/pp.html');g.wait_for_timeout(200)
+            open('/tmp/w/pp.html','w').write(f'<!doctype html><html lang="de"><meta charset="utf-8"><title>{t}</title><style>{CSS}</style><script src="file://{W}js/lernen/codefarben.js"></script>{h}<script>CODEFARBEN(document)</script>');g.goto('file:///tmp/w/pp.html');g.wait_for_timeout(200)
             g.pdf(path=f,prefer_css_page_size=True,print_background=True,display_header_footer=True,header_template='<span></span>',footer_template=f'<div style="font:8px sans-serif;width:100%;padding:0 16mm;color:#444;display:flex;justify-content:space-between"><span>{t}</span><span>Seite <span class="pageNumber"></span> von <span class="totalPages"></span></span></div>');print(f.split('/')[-1],len(PdfReader(f).pages),'Seiten',os.path.getsize(f)//1000,'kB')
         b.close()
 if __name__=='__main__':main()

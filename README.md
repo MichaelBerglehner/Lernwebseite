@@ -2,7 +2,9 @@
 
 Kostenlose Lernwebseite für Mathematik und Informatik an der Realschule in Bayern.
 
-**Online:** https://michaelberglehner.github.io/Lernwebseite/
+**Online:** https://www.herrberglehner.de
+
+Die frühere Adresse https://michaelberglehner.github.io/Lernwebseite/ leitet automatisch dorthin weiter, auch bei Unterseiten und QR-Codes.
 
 ## Was liegt wo?
 
@@ -14,7 +16,7 @@ Jeder Ordner hat eine eigene kurze Anleitung. Sie erscheint, wenn du ihn anklick
 | [`bilder/`](bilder) | Bilder der Kacheln, Zeichnungen und Fotos |
 | [`arbeitsblaetter/`](arbeitsblaetter) | Arbeitsblätter als PDF, dazu die QR-Codes |
 | `excel/` | Excel-Dateien zum Herunterladen (Modul 1.6). Gelbe Zellen werden grün, wenn das Ergebnis stimmt. |
-| `word/` | Word-Dateien zum Herunterladen (Modul 1.1) |
+| [`word/`](word) | Word-Dateien zum Herunterladen (Module 1.1 und 1.3) |
 | [`powerpoint/`](powerpoint) | PowerPoint-Dateien zum Herunterladen (Modul 1.7) |
 | [`uebung/`](uebung) | Probeprüfung zu Modul 2.8.4 und Dateien für das Training zur IT-Prüfung |
 | `medien/` | Ton und Film für Modul 2.8.4, beide selbst erzeugt |
@@ -40,7 +42,7 @@ Die Seiten selbst liegen hier oben:
 | [`tipptest.html`](tipptest.html) | Tipptest erstellen, schreiben und auswerten. Für Lehrkräfte, der Link steht in Modul 1.1 unter den Kacheln. |
 | [`impressum.html`](impressum.html), [`datenschutz.html`](datenschutz.html) | Impressum und Datenschutzerklärung |
 
-`.nojekyll` ist leer. Die Datei sorgt dafür, dass GitHub die Seiten unverändert anzeigt. Bitte nicht löschen. In `.gitignore` steht, was nicht mit hochgeladen wird.
+`.nojekyll` ist leer. Die Datei sorgt dafür, dass GitHub die Seiten unverändert anzeigt. Bitte nicht löschen. In `CNAME` steht die Adresse www.herrberglehner.de. Auch diese Datei bitte nicht löschen, sonst ist die Webseite dort nicht mehr erreichbar. In `.gitignore` steht, was nicht mit hochgeladen wird.
 
 ## Das möchte ich ändern
 
@@ -51,6 +53,7 @@ Die Seiten selbst liegen hier oben:
 | Welches Modul kommt in welcher Klasse? | [`inhalte/informatik/klassen.js`](inhalte/informatik/klassen.js) |
 | Texte, Aufgaben und Tipps in Informatik | [`inhalte/informatik/`](inhalte/informatik), eine Datei je Modul |
 | Aufträge in PowerPoint und was der Folien-Check prüft | [`inhalte/informatik/modul-1-7.js`](inhalte/informatik/modul-1-7.js): nach `auftraege` suchen |
+| Aufträge in Word und was der Word-Check prüft | [`inhalte/informatik/modul-1-3.js`](inhalte/informatik/modul-1-3.js): nach `auftraege` suchen |
 | Aufgaben in der Blockwerkstatt | [`inhalte/informatik/modul-1-2.js`](inhalte/informatik/modul-1-2.js): nach `karte` suchen |
 | Texte zum Abtippen im Tippberg | [`inhalte/informatik/modul-1-1.js`](inhalte/informatik/modul-1-1.js): nach `runden` suchen |
 | Hefteinträge und Aufgaben in Mathematik | [`inhalte/mathe/`](inhalte/mathe), eine Datei je Klasse |
@@ -62,6 +65,7 @@ Die Seiten selbst liegen hier oben:
 | Überschrift der Titelseite | [`index.html`](index.html): nach `<h1>` suchen |
 | Farben und Größen der Titelseite | [`css/titelseite.css`](css/titelseite.css): ganz oben stehen die Farben |
 | Farben der Aufgabenseiten | [`css/folien.css`](css/folien.css): nach `--ton` suchen |
+| Schulfarben und erwachsenere Gestaltung in Modul 1.3 | [`css/studio.css`](css/studio.css): ganz oben |
 
 ## Selbst etwas ändern
 
