@@ -1,6 +1,6 @@
 /* Informatik: alle Module mit Nummer, Titel und Bild.
 
-   Neun Module haben eine eigene Datei mit allen Kacheln: 1.1, 1.2, 1.3, 1.4, 1.6, 1.7, 1.9, 2.8.1 und 2.8.4.
+   Zehn Module haben eine eigene Datei mit allen Kacheln: 1.1 bis 1.7, 1.9, 2.8.1 und 2.8.4.
    Sie heißt zum Beispiel modul-1-4.js.
    Die anderen Module haben hier drei kurze Aufgaben, bis sie ausgebaut werden.
    In welcher Klasse ein Modul drankommt, steht in klassen.js.
@@ -34,20 +34,8 @@ i14: {
   // Die Kacheln stehen in modul-1-4.js.
 },
 i15: {
-  nr: "1.5", titel: "Einführung in die Bildbearbeitung", bild: "bilder/informatik/i15.svg", info: "Pixel, Auflösung, Bildrechte", zeichen: "PNG",
-  merke: [
-    "Rasterbilder bestehen aus Pixeln.",
-    "Beim Vergrößern werden Rasterbilder unscharf, Vektorgrafiken nicht.",
-    "JPG eignet sich für Fotos, PNG kann Transparenz speichern.",
-    "Für fremde Bilder brauchst du eine Erlaubnis oder passende Lizenz.",
-  ],
-  beispiel: ["Wie viele Pixel hat ein Bild mit 200 × 100?", "200 · 100", "20 000 Pixel"],
-  aufgaben: [
-    ["Ein Bild ist 40 Pixel breit und 30 Pixel hoch. Wie viele Pixel hat es?", "1200", "40 · 30 = 1200."],
-    ["Welches Format kann einen durchsichtigen Hintergrund speichern?", ["JPG", "*PNG"], "PNG unterstützt Transparenz, JPG nicht."],
-    ["Ein Logo soll beliebig groß gedruckt werden. Was passt am besten?", ["Rasterbild", "*Vektorgrafik"], "Vektorgrafiken lassen sich ohne Qualitätsverlust vergrößern."],
-  ],
-  videos: [],
+  nr: "1.5", titel: "Einführung in die Bildbearbeitung", bild: "bilder/informatik/i15.svg", info: "Die Pixakothek: Wer fälscht hier Bilder?", zeichen: "PNG",
+  // Die Kacheln stehen in modul-1-5.js.
 },
 i16: {
   nr: "1.6", titel: "Einführung in die Tabellenkalkulation", bild: "bilder/informatik/i16.svg", info: "Zellen, Formeln, Diagramme", zeichen: "=SUMME(A1:A5)",

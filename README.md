@@ -55,6 +55,8 @@ Die Seiten selbst liegen hier oben:
 | Aufträge in PowerPoint und was der Folien-Check prüft | [`inhalte/informatik/modul-1-7.js`](inhalte/informatik/modul-1-7.js): nach `auftraege` suchen |
 | Aufträge in Word und was der Word-Check prüft | [`inhalte/informatik/modul-1-3.js`](inhalte/informatik/modul-1-3.js): nach `auftraege` suchen |
 | Aufgaben in der Blockwerkstatt | [`inhalte/informatik/modul-1-2.js`](inhalte/informatik/modul-1-2.js): nach `karte` suchen |
+| Aufträge in Vektorwerkstatt und Pixelwerkstatt | [`inhalte/informatik/modul-1-5.js`](inhalte/informatik/modul-1-5.js) und [`modul-2-8-1.js`](inhalte/informatik/modul-2-8-1.js): nach `auftraege` suchen |
+| Verdächtige und Spuren in Modul 1.5 | [`js/bilder/pixakothek.js`](js/bilder/pixakothek.js): ganz oben `LEUTE` und `SPUREN` |
 | Texte zum Abtippen im Tippberg | [`inhalte/informatik/modul-1-1.js`](inhalte/informatik/modul-1-1.js): nach `runden` suchen |
 | Hefteinträge und Aufgaben in Mathematik | [`inhalte/mathe/`](inhalte/mathe), eine Datei je Klasse |
 | Welcher Lernbereich kommt in welcher Klasse? | [`inhalte/mathe/klassen.js`](inhalte/mathe/klassen.js) |

@@ -1,0 +1,1426 @@
+/* Werkzeuge in Modul 1.5 (js/werkzeuge/werkzeuge-1-5.js) */
+
+.w15 {
+  --bh: min(58vh, 470px); /* so hoch darf ein Bild höchstens werden */
+  --rand: 3px solid var(--ink);
+}
+
+.w15 .satz {
+  max-width: none;
+  min-height: 1.6em;
+  margin: 0;
+  font-weight: 700;
+}
+
+.w15 .satz .gut {
+  color: var(--ok);
+}
+
+.w15 figure {
+  margin: 0;
+}
+
+.w15 figcaption {
+  margin-bottom: 6px;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+/* ---------- Fußzeile mit Fortschritt, Meldung und Knopf ---------- */
+.w15-fuss {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 16px;
+  margin-top: 12px;
+}
+
+.w15-fuss .satz {
+  flex: 1 1 300px;
+}
+
+.w15-stand {
+  display: inline-flex;
+  flex: none;
+  gap: 5px;
+}
+
+.w15-stand i {
+  width: 16px;
+  height: 16px;
+  border: 2.5px solid var(--ink);
+  border-radius: 50%;
+  background: #fff;
+}
+
+.inhalt .w15-stand .ja {
+  border-color: var(--ink);
+  background: #6bbf3a;
+}
+
+/* ---------- Knöpfe zur Auswahl ---------- */
+.w15-wahl,
+.w15-bit,
+.w15-farben {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.w15-wahl:not(:empty) {
+  margin-top: 12px;
+}
+
+.inhalt .w15-wahl button,
+.inhalt .w15-bit button,
+.inhalt .w15-farben button {
+  min-height: 42px;
+  padding: 5px 15px;
+  border: 2.5px solid var(--ink);
+  border-radius: 11px;
+  background: #fff;
+  color: var(--ink);
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.3;
+  text-align: left;
+}
+
+.inhalt .w15-wahl button:hover,
+.inhalt .w15-bit button:hover,
+.inhalt .w15-farben button:hover {
+  background: #ffe98a;
+}
+
+.inhalt .w15-wahl button:disabled {
+  border-color: #a9b1b5;
+  background: #eceff0;
+  color: #69757a;
+  text-decoration: line-through;
+}
+
+.inhalt .w15-wahl .weiter {
+  border-color: var(--fach);
+  background: var(--fach);
+  color: #fff;
+  font-weight: 700;
+}
+
+.w15-wahl.liste {
+  flex-direction: column;
+  align-items: stretch;
+}
+
+.inhalt .w15-wahl.gross button {
+  flex: 1 1 130px;
+  min-height: 58px;
+  font-size: 19px;
+  font-weight: 700;
+  text-align: center;
+}
+
+.inhalt .w15-bit [aria-pressed="true"],
+.inhalt .w15-farben [aria-pressed="true"] {
+  background: var(--fach);
+  color: #fff;
+  font-weight: 700;
+}
+
+/* ---------- Schieberegler ---------- */
+.w15 input[type="range"] {
+  flex: 1;
+  width: 100%;
+  min-width: 90px;
+  height: 30px;
+  margin: 0;
+  accent-color: var(--fach);
+  cursor: pointer;
+}
+
+.w15 .w15-regler {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-weight: 700;
+}
+
+.w15-regler output {
+  min-width: 74px;
+  text-align: right;
+}
+
+.w15-rechnung {
+  margin: 0;
+}
+
+/* ---------- Stellen finden, Pixellupe, Dunkelkammer: Bild zum Anklicken ---------- */
+.w15-bild {
+  position: relative;
+  width: min(100%, var(--bh) * 1.5);
+  margin: 0 auto;
+  overflow: hidden;
+  border: var(--rand);
+  border-radius: 10px;
+  cursor: crosshair;
+  touch-action: manipulation;
+  user-select: none;
+}
+
+.w15-bild img {
+  display: block;
+  width: 100%;
+  -webkit-user-drag: none;
+}
+
+.w15-ringe span {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  border: 4px solid #e8483b;
+  border-radius: 50%;
+  box-shadow:
+    0 0 0 2.5px #fff,
+    inset 0 0 0 2.5px #fff;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+.w15-ringe span::first-line {
+  font-size: 0;
+}
+
+/* Regler zwischen vorher und heute */
+.w15-bild .vorher {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  clip-path: inset(0 calc(100% - var(--x)) 0 0);
+}
+
+.w15-griff {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: var(--x);
+  width: 4px;
+  background: #fff;
+  box-shadow: 0 0 0 2px var(--ink);
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+.w15-bild > b {
+  position: absolute;
+  top: 8px;
+  padding: 1px 11px;
+  border: 2px solid var(--ink);
+  border-radius: 8px;
+  background: #ffe98a;
+  font-size: 14px;
+  pointer-events: none;
+}
+
+.w15-bild > .li {
+  left: 8px;
+}
+
+.w15-bild > .re {
+  right: 8px;
+}
+
+.w15-schieb {
+  display: block;
+  max-width: calc(var(--bh) * 1.5);
+  margin: 6px auto 0 !important;
+}
+
+.w15-st .w15-fuss {
+  max-width: max(var(--bh) * 1.5, 620px);
+  margin: 8px auto 0;
+}
+
+.w15-st .pk-zettel {
+  margin-inline: auto;
+}
+
+.w15-st:has(.w15-schieb) {
+  --bh: min(53vh, 430px);
+}
+
+/* Platz für den Zettel */
+.w15-st:has(.pk-zettel) {
+  --bh: min(43vh, 360px);
+}
+
+/* ---------- Ausschnitt wählen ---------- */
+.w15-gross {
+  position: relative;
+  max-width: min(100%, 40vh * 8 / 3);
+  margin: 0 auto;
+  overflow: hidden;
+  border: var(--rand);
+  border-radius: 10px;
+  cursor: grab;
+  touch-action: none;
+}
+
+.w15-gross img {
+  display: block;
+  width: 100%;
+}
+
+.w15-rahmen {
+  position: absolute;
+  border: 4px solid #fff;
+  outline: 2.5px solid var(--ink);
+  box-shadow: 0 0 0 2000px rgb(17 24 27 / 48%);
+}
+
+.w15-blatt {
+  display: grid;
+  grid-template-columns: 216px 1fr;
+  align-items: center;
+  gap: 24px;
+  max-width: min(100%, 40vh * 8 / 3);
+  margin: 12px auto 0;
+}
+
+.w15-zeitung {
+  padding: 5px 12px 11px;
+  border: var(--rand);
+  border-radius: 3px;
+  background: #fffdf2;
+  box-shadow: 5px 5px 0 #11181b2e;
+  text-align: center;
+  transform: rotate(-1deg);
+}
+
+.w15-zeitung small {
+  display: block;
+  border-bottom: 3px double var(--ink);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.w15-zeitung h4 {
+  margin: 4px 0 5px;
+  font-size: 15px;
+  line-height: 1.22;
+}
+
+.w15-druck {
+  border: 2px solid var(--ink);
+  background-repeat: no-repeat;
+  filter: saturate(0.75);
+}
+
+/* ---------- Pixellupe ---------- */
+.w15-pl {
+  display: grid;
+  grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 4px 26px;
+}
+
+.w15-pl .w15-bild img {
+  image-rendering: pixelated;
+}
+
+.w15-pl .w15-fuss {
+  grid-column: 1 / -1;
+}
+
+.w15-punkt {
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  border: 3px solid #fff;
+  border-radius: 50%;
+  outline: 2px solid var(--ink);
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+.w15-lupe canvas {
+  display: block;
+  width: 100%;
+  max-width: 270px;
+  margin: 0 auto;
+  border: 9px solid #59656b;
+  border-radius: 50%;
+  outline: 3px solid var(--ink);
+}
+
+.w15-werte {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 12px;
+  font-size: 15px;
+  line-height: 1.4;
+}
+
+.w15-werte i {
+  flex: none;
+  width: 46px;
+  height: 46px;
+  border: var(--rand);
+  border-radius: 8px;
+}
+
+/* ---------- Ausmalen nach Code ---------- */
+.w15-pc {
+  --k: min(36px, 50vh / var(--h));
+  display: grid;
+  grid-template-columns: auto minmax(200px, 1fr);
+  align-items: center;
+  gap: 18px 30px;
+}
+
+.w15-raster {
+  display: grid;
+  grid-template-columns: auto auto 26px;
+  align-items: center;
+  column-gap: 14px;
+  touch-action: none;
+  user-select: none;
+}
+
+.w15-raster code {
+  display: flex;
+  height: var(--k);
+  align-items: center;
+  padding: 0 8px;
+  background: #22303b;
+  color: #fff;
+  font:
+    700 calc(var(--k) * 0.56) "DejaVu Mono",
+    ui-monospace,
+    Consolas,
+    monospace;
+}
+
+.w15-raster code i {
+  width: 1.05em;
+  color: #9fb0ba;
+  font-style: normal;
+  text-align: center;
+}
+
+.w15-raster code i:not([data-f="0"], [data-f="w"]) {
+  color: #ffe08a;
+}
+
+.inhalt .w15-raster .ja {
+  background: none;
+}
+
+.inhalt .w15-raster code.ja {
+  background: #22303b;
+}
+
+.w15-raster code.ja i {
+  color: #9be37f;
+}
+
+.w15-raster code:first-child {
+  border-radius: 8px 8px 0 0;
+}
+
+.w15-raster code:nth-last-child(3) {
+  border-radius: 0 0 8px 8px;
+}
+
+.w15-zeile {
+  display: flex;
+}
+
+.inhalt .w15-zeile button {
+  width: var(--k);
+  height: var(--k);
+  min-height: 0;
+  margin: 0 -1px -1px 0;
+  padding: 0;
+  border: 1.5px solid #7d8a90;
+  border-radius: 0;
+  background: #fff;
+}
+
+.inhalt .w15-zeile button:hover {
+  box-shadow: inset 0 0 0 3px #ffcf1a;
+}
+
+.inhalt .fertig .w15-zeile button {
+  border-color: transparent;
+  margin: 0;
+  box-shadow: none;
+}
+
+.w15-raster .ok.ja::before {
+  content: "✓";
+  color: var(--ok);
+  font-size: 20px;
+}
+
+.w15-farben i {
+  width: 24px;
+  height: 24px;
+  margin-right: 8px;
+  border: 2px solid var(--ink);
+  border-radius: 6px;
+}
+
+.inhalt .w15-farben button {
+  display: inline-flex;
+  align-items: center;
+}
+
+/* ---------- Bauplan ---------- */
+.w15-bp {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  gap: 12px 24px;
+}
+
+.w15-plan {
+  display: grid;
+  align-content: start;
+  gap: 5px;
+}
+
+.inhalt .w15-plan p {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 3px 9px;
+  max-width: none;
+  margin: 0;
+  padding: 5px 10px;
+  border: 2.5px solid var(--ink);
+  border-radius: 10px;
+  background: #22303b;
+  color: #fff;
+  font:
+    700 14.5px "DejaVu Mono",
+    ui-monospace,
+    Consolas,
+    monospace;
+}
+
+.inhalt .w15-plan .an {
+  background: #15536b;
+  box-shadow: 0 0 0 3px #ffe14d;
+}
+
+.w15-plan b {
+  min-width: 52px;
+  color: #ffe08a;
+}
+
+.w15-plan span {
+  min-width: 74px;
+  color: #b9cbd5;
+  font-weight: 400;
+}
+
+.inhalt .w15-plan input,
+.inhalt .w15-plan select {
+  width: 62px;
+  min-height: 32px;
+  padding: 1px 4px;
+  border: 2px solid var(--ink);
+  border-radius: 6px;
+  background: #fff;
+  color: var(--ink);
+  font:
+    700 14.5px "DejaVu Mono",
+    ui-monospace,
+    Consolas,
+    monospace;
+}
+
+.inhalt .w15-plan select {
+  width: 96px;
+}
+
+.w15-bp svg {
+  display: block;
+  align-self: start;
+  width: 100%;
+  border: var(--rand);
+  border-radius: 10px;
+}
+
+.w15-bp .gitter path {
+  stroke: #11181b24;
+  stroke-width: 1;
+}
+
+.w15-bp .gitter text {
+  fill: #4b565b;
+  font:
+    700 11px Poppins,
+    sans-serif;
+  text-anchor: middle;
+}
+
+.w15-bp .gitter .l {
+  text-anchor: start;
+}
+
+.w15-bp [data-id] {
+  stroke: var(--ink);
+  stroke-width: 3;
+  stroke-linejoin: round;
+}
+
+.w15-bp .an[data-id] {
+  stroke: #d6246e;
+  stroke-width: 5;
+}
+
+.w15-bp .w15-fuss {
+  grid-column: 1 / -1;
+  margin-top: 4px;
+}
+
+/* ---------- Vergrößerungslabor ---------- */
+.w15-paar {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  max-width: 720px;
+  margin: 0 auto 14px;
+  text-align: center;
+}
+
+.w15-fenster {
+  aspect-ratio: 1.16;
+  max-height: 44vh;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  border: var(--rand);
+  border-radius: 14px;
+  background: #fff;
+}
+
+.w15-fenster img {
+  width: 40px;
+  height: 40px;
+  transition: transform 0.12s;
+}
+
+.w15-fenster.px img {
+  image-rendering: pixelated;
+}
+
+/* ---------- Beratung ---------- */
+.w15-kunde {
+  display: grid;
+  grid-template-columns: 150px 1fr;
+  align-items: center;
+  gap: 30px;
+}
+
+.w15-kunde figure {
+  text-align: center;
+}
+
+.w15-kunde img {
+  display: block;
+  width: 130px;
+  height: 130px;
+  margin: 0 auto;
+  object-fit: contain;
+}
+
+.w15-kunde figcaption {
+  margin: 4px 0 0;
+}
+
+.w15-kunde blockquote {
+  position: relative;
+  margin: 0;
+  padding: 14px 20px;
+  border: var(--rand);
+  border-radius: 18px;
+  background: #fff;
+  font-size: 1.08em;
+  line-height: 1.45;
+}
+
+.w15-kunde blockquote::before {
+  content: "";
+  position: absolute;
+  top: calc(50% - 12px);
+  left: -14px;
+  width: 22px;
+  height: 22px;
+  border: solid var(--ink);
+  border-width: 0 0 3px 3px;
+  background: #fff;
+  transform: rotate(45deg);
+}
+
+.w15-be .w15-wahl {
+  min-height: 60px;
+}
+
+/* ---------- Bilder raten, Farbtiefe ---------- */
+.w15-ra,
+.w15-ft {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 8px 28px;
+}
+
+.w15-schirm canvas {
+  display: block;
+  width: 100%;
+  max-height: var(--bh);
+  border: var(--rand);
+  border-radius: 10px;
+  background: #fff;
+  object-fit: contain;
+}
+
+.w15-schirm p {
+  margin: 6px 0 0;
+  text-align: center;
+}
+
+.w15-ra .knoepfe {
+  margin: 12px 0 0;
+}
+
+.w15-ft .w15-fuss {
+  grid-column: 1 / -1;
+}
+
+.w15-anzahl {
+  margin: 14px 0 6px;
+}
+
+.w15-anzahl b {
+  font-size: 1.5em;
+}
+
+.w15-palette {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  min-height: 66px;
+  align-content: start;
+}
+
+.w15-palette i {
+  width: 31px;
+  height: 31px;
+  border: 2px solid var(--ink);
+  border-radius: 6px;
+}
+
+.w15-byte {
+  margin: 6px 0 0;
+}
+
+/* ---------- Pixel pro Zoll ---------- */
+.w15-zo {
+  display: grid;
+  grid-template-columns: 250px 1fr;
+  gap: 8px 30px;
+}
+
+.w15-zo canvas {
+  display: block;
+  width: 250px;
+  border: var(--rand);
+  border-radius: 10px;
+}
+
+/* DIN A3 quer: 42 cm auf 29,7 cm */
+.w15-a3 {
+  display: grid;
+  place-items: center;
+  max-width: 400px;
+  aspect-ratio: 42 / 29.7;
+  overflow: hidden;
+  border: var(--rand);
+  background: #fff;
+  box-shadow: 6px 6px 0 #11181b2e;
+}
+
+.w15-a3 img {
+  display: block;
+  outline: 2px solid var(--ink);
+}
+
+.w15-a3.voll::after {
+  content: "größer als das Blatt";
+  position: absolute;
+  padding: 1px 12px;
+  border: 2px solid var(--ink);
+  border-radius: 8px;
+  background: #ffe98a;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.w15-zo > .w15-regler,
+.w15-zo > .w15-rechnung,
+.w15-zo > .w15-fuss {
+  grid-column: 1 / -1;
+}
+
+.w15-zo > .w15-regler {
+  margin-top: 6px;
+}
+
+.w15-zo > .w15-fuss {
+  margin-top: 2px;
+}
+
+/* ---------- Farben mischen ---------- */
+.w15-mi {
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  align-items: center;
+  gap: 10px 32px;
+}
+
+.w15-kreise {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  height: 262px;
+  border: var(--rand);
+  border-radius: 14px;
+  background: #fff;
+}
+
+.licht .w15-kreise {
+  background: #000;
+}
+
+.w15-kreise i {
+  position: absolute;
+  width: 148px;
+  height: 148px;
+  border-radius: 50%;
+}
+
+.licht .w15-kreise i {
+  mix-blend-mode: screen;
+}
+
+.druck .w15-kreise i {
+  mix-blend-mode: multiply;
+}
+
+.w15-kreise i:nth-child(1) {
+  top: 14px;
+  left: 63px;
+}
+
+.w15-kreise i:nth-child(2) {
+  top: 96px;
+  left: 18px;
+}
+
+.w15-kreise i:nth-child(3) {
+  top: 96px;
+  left: 108px;
+}
+
+.w15-kreise span {
+  display: none;
+}
+
+.w15-schieber {
+  display: grid;
+  gap: 8px;
+}
+
+.w15-schieber label {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.w15-schieber label b {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 34px;
+  height: 34px;
+  border: 2.5px solid var(--ink);
+  border-radius: 9px;
+  background: var(--f);
+  color: var(--ink);
+}
+
+.licht .w15-schieber label:nth-child(odd) b,
+.druck .w15-schieber label:nth-child(4) b {
+  color: #fff;
+}
+
+.w15-schieber label > span {
+  flex: none;
+  width: 92px;
+  font-weight: 700;
+}
+
+.w15-schieber output {
+  width: 40px;
+  font-weight: 700;
+  text-align: right;
+}
+
+.w15-mi input[type="range"] {
+  accent-color: var(--ink);
+}
+
+.w15-ergebnis {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 6px 0 0;
+  font-weight: 700;
+  white-space: pre;
+}
+
+.w15-ergebnis i {
+  width: 128px;
+  height: 58px;
+  border: var(--rand);
+  border-radius: 12px;
+}
+
+.inhalt .w15-farbziele {
+  display: flex;
+  flex-wrap: wrap;
+  grid-column: 1 / -1;
+  gap: 8px;
+  margin: 4px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.inhalt .w15-farbziele li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 14px 4px 5px;
+  border: 2.5px solid var(--ink);
+  border-radius: 10px;
+  background: #fff;
+  font-weight: 700;
+}
+
+.w15-farbziele i {
+  width: 34px;
+  height: 30px;
+  border: 2px solid var(--ink);
+  border-radius: 6px;
+}
+
+.inhalt .w15-farbziele .ja {
+  background: #dff1d5;
+  color: var(--ink);
+}
+
+.w15-farbziele .ja::after {
+  content: "✓";
+  color: var(--ok);
+}
+
+.w15-mi .w15-fuss {
+  grid-column: 1 / -1;
+  margin-top: 2px;
+}
+
+/* ---------- Durchsichtig oder nicht ---------- */
+.w15-du {
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 8px 28px;
+}
+
+.w15-du .w15-bild {
+  cursor: default;
+}
+
+.w15-du .w15-bild canvas {
+  position: absolute;
+  cursor: move;
+  touch-action: none;
+}
+
+.inhalt .w15-du .w15-bit button {
+  flex: 1;
+  min-height: 48px;
+  font-size: 18px;
+  font-weight: 700;
+  text-align: center;
+}
+
+/* ---------- Dateien vergleichen ---------- */
+.w15-fo {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+  align-items: start;
+  gap: 12px 28px;
+}
+
+.w15-fo > .w15-bit,
+.w15-fo > .w15-fuss {
+  grid-column: 1 / -1;
+}
+
+.w15-fo > .w15-fuss {
+  margin-top: 0;
+}
+
+.w15-balken {
+  display: grid;
+  gap: 7px;
+}
+
+.inhalt .w15-balken button {
+  display: grid;
+  grid-template-columns: 158px 1fr 82px;
+  align-items: center;
+  gap: 10px;
+  min-height: 46px;
+  padding: 4px 12px;
+  border: 2.5px solid var(--ink);
+  border-radius: 11px;
+  background: #fff;
+  color: var(--ink);
+  font-size: 15px;
+  text-align: left;
+}
+
+.inhalt .w15-balken button:hover {
+  background: #fff3c4;
+}
+
+.inhalt .w15-balken [aria-pressed="true"] {
+  background: #ffe98a;
+  box-shadow: 0 0 0 3px var(--fach);
+}
+
+.w15-balken i {
+  height: 20px;
+  overflow: hidden;
+  border: 2px solid var(--ink);
+  border-radius: 6px;
+  background: #fff;
+}
+
+.w15-balken i b {
+  display: block;
+  width: 0;
+  height: 100%;
+  background: #f58a2c;
+  transition: width 0.3s;
+}
+
+.w15-balken output {
+  font-weight: 700;
+  text-align: right;
+  white-space: nowrap;
+}
+
+/* ---------- Brief in Spiegelschrift ---------- */
+.w15-tisch {
+  display: grid;
+  place-items: center;
+  height: min(52vh, 372px);
+  overflow: hidden;
+  border: var(--rand);
+  border-radius: 12px;
+  background: repeating-linear-gradient(178deg, #c98a4b 0 46px, #b9773f 46px 49px);
+}
+
+.w15-brief {
+  width: 320px;
+  min-height: 300px;
+  padding: 24px 26px 16px;
+  border: 2.5px solid var(--ink);
+  background: repeating-linear-gradient(#fffdf2 0 31px, #c9dbe4 31px 32.5px);
+  box-shadow: 6px 6px 0 #11181b40;
+  color: #4a2a78;
+  font:
+    700 20px/32.5px "Comic Neue",
+    "Comic Sans MS",
+    "Bradley Hand",
+    cursive;
+  transition: transform 0.5s;
+}
+
+.inhalt .w15-brief p {
+  margin: 0;
+}
+
+.w15-brief i {
+  display: block;
+  font-size: 40px;
+  font-style: normal;
+  line-height: 48px;
+  text-align: right;
+}
+
+.w15-sb .knoepfe {
+  justify-content: center;
+  margin: 12px 0 0;
+}
+
+/* Gelöst: Statt der Knöpfe erscheint der Zettel */
+.w15-sb:has(.pk-zettel) .knoepfe {
+  display: none;
+}
+
+/* ---------- Dunkelkammer ---------- */
+.w15-dk {
+  --bh: min(48vh, 400px);
+}
+
+.w15-dk .w15-schieber {
+  grid-template-columns: 1fr 1fr;
+  gap: 28px;
+  max-width: 760px;
+  margin: 12px auto 0;
+}
+
+.w15-dk .w15-schieber label > span {
+  width: auto;
+}
+
+.w15-dk .w15-fuss {
+  max-width: 760px;
+  margin: 8px auto 0;
+}
+
+/* ---------- Diagramm-Labor ---------- */
+.w15-ac {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 26px;
+}
+
+.w15-ac svg {
+  display: block;
+  width: 100%;
+  border: var(--rand);
+  border-radius: 12px;
+  background: #fff;
+}
+
+.w15-ac text {
+  fill: var(--ink);
+  font:
+    700 15px Poppins,
+    sans-serif;
+}
+
+.w15-ac .netz {
+  stroke: #c9d6dd;
+  stroke-width: 2;
+}
+
+.w15-ac .achse {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 5;
+  stroke-linecap: round;
+}
+
+.w15-ac rect {
+  fill: #8ed6f8;
+  stroke: var(--ink);
+  stroke-width: 4;
+}
+
+.w15-ac .s2 {
+  fill: #e8483b;
+}
+
+.w15 .w15-ac .w15-regler,
+.w15-ac .w15-regler.w15-regler {
+  flex-wrap: wrap;
+  gap: 2px 14px;
+  margin: 12px 0;
+}
+
+.w15-ac .w15-regler span {
+  flex: 1;
+}
+
+.w15-ac .w15-regler input {
+  flex: 1 1 100%;
+  order: 3;
+}
+
+.w15-schlag {
+  margin: 0;
+  font-size: 1.12em;
+}
+
+/* ---------- Spur sichern ---------- */
+.w15-sp {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr);
+  align-items: center;
+  gap: 28px;
+}
+
+.w15-sp.breit {
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+}
+
+.w15-sp:has(.w15-code) {
+  grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr);
+}
+
+.w15-sp.ohne {
+  grid-template-columns: 1fr;
+}
+
+.w15-beweis img {
+  display: block;
+  width: 100%;
+  max-height: var(--bh);
+  border: var(--rand);
+  border-radius: 10px;
+  background: #fff;
+  object-fit: contain;
+}
+
+.w15-code {
+  margin: 0;
+  padding: 12px 16px;
+  overflow-x: auto;
+  border: var(--rand);
+  border-radius: 10px;
+  background: #22303b;
+  color: #ffe08a;
+  font:
+    700 13.5px/1.6 "DejaVu Mono",
+    ui-monospace,
+    Consolas,
+    monospace;
+  white-space: pre-wrap;
+}
+
+.w15-beweis img + .w15-code {
+  margin-top: 10px;
+}
+
+.w15-beweis:has(.w15-code) img {
+  max-height: min(34vh, 270px);
+}
+
+.w15-frage .w15-fuss {
+  display: block;
+  margin-top: 0;
+}
+
+.w15-frage .satz {
+  margin-top: 8px;
+  font-size: 1.06em;
+  line-height: 1.4;
+}
+
+.w15-antwort form {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.w15-antwort form input {
+  width: 110px;
+}
+
+.w15-karten {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 9px;
+  margin-top: 12px;
+}
+
+.inhalt .w15-karten button {
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  gap: 1px;
+  padding: 7px 5px 6px;
+  border: 2.5px solid var(--ink);
+  border-radius: 11px;
+  background: #fff;
+  color: var(--ink);
+  font-size: 15px;
+  line-height: 1.25;
+  text-align: center;
+}
+
+.inhalt .w15-karten button:hover {
+  background: #ffe98a;
+}
+
+.w15-karten img {
+  width: 62px;
+  height: 62px;
+  object-fit: contain;
+}
+
+.w15-karten small {
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.inhalt .w15-karten .weg {
+  background: #e3dfd3;
+  color: #5f5e57;
+}
+
+.w15-karten .weg img {
+  filter: grayscale(1);
+  opacity: 0.45;
+}
+
+.inhalt .w15-karten .nein {
+  border-color: #c0392b;
+  background: #ffdcd6;
+  color: var(--ink);
+}
+
+.inhalt .w15-karten .ja {
+  border-color: #2f7d18;
+  background: #dff1d5;
+  color: var(--ink);
+}
+
+/* Am Ende: wer es war */
+.w15-susi {
+  display: block;
+  width: 250px;
+  margin-top: 6px;
+}
+
+/* Karten mit ganzem Satz */
+.inhalt .ohne .w15-karten button {
+  padding: 8px 10px;
+}
+
+.ohne .w15-karten small {
+  line-height: 1.32;
+}
+
+.ohne .w15-karten img {
+  width: 50px;
+  height: 50px;
+}
+
+.w15-frage .knoepfe {
+  margin: 14px 0 0;
+}
+
+/* ---------- Schmale Bildschirme ---------- */
+@media (max-width: 1100px) {
+  .w15-mi {
+    grid-template-columns: 224px 1fr;
+    gap: 10px 22px;
+  }
+
+  .w15-kreise {
+    zoom: 0.8;
+  }
+
+  .w15-ergebnis i {
+    width: 84px;
+  }
+}
+
+@media (max-width: 760px) {
+  .w15-pl,
+  .w15-pc,
+  .w15-bp,
+  .w15-ra,
+  .w15-ft,
+  .w15-zo,
+  .w15-mi,
+  .w15-du,
+  .w15-fo,
+  .w15-ac,
+  .w15-sp,
+  .w15-sp.breit,
+  .w15-blatt {
+    grid-template-columns: 1fr;
+  }
+
+  .w15-pc {
+    --k: min(27px, 5.4vw);
+    justify-items: start;
+  }
+
+  .w15-raster {
+    grid-template-columns: auto auto 18px;
+    column-gap: 6px;
+  }
+
+  .w15-raster code {
+    padding: 0 4px;
+  }
+
+  .w15-raster code i {
+    width: 0.86em;
+  }
+
+  .w15-kunde {
+    grid-template-columns: 84px 1fr;
+    gap: 22px;
+  }
+
+  .w15-kunde img {
+    width: 84px;
+    height: 84px;
+  }
+
+  .inhalt .w15-balken button {
+    grid-template-columns: 1fr 82px;
+  }
+
+  .w15-balken i {
+    grid-row: 2;
+    grid-column: 1 / -1;
+  }
+
+  .w15-dk .w15-schieber {
+    grid-template-columns: 1fr;
+    gap: 6px;
+  }
+
+  .w15-zeitung {
+    max-width: 252px;
+  }
+
+  .w15-brief {
+    zoom: 0.86;
+  }
+
+  .w15-karten {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .ohne .w15-karten {
+    grid-template-columns: 1fr;
+  }
+}

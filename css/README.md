@@ -14,6 +14,8 @@
 | `praesentation.css` | Modul 1.7: Aufträge in PowerPoint, Linie 1.7, Werkzeuge |
 | `studio.css` | Modul 1.3: Schaukasten, Tempokurve, Kasse, Urkunde und Ziffern auf der Tastatur |
 | `studio-werkzeuge.css` | Werkzeuge in Modul 1.3 |
+| `pixakothek.css` | Modul 1.5: Museumssaal, Ermittlungsakte, Spurenzettel und Urkunde |
+| `pixakothek-werkzeuge.css` | Spiele und Labore in Modul 1.5 |
 | `spiele.css` | Lernspiele |
 | `werkstatt.css` | Vektorwerkstatt und Pixelwerkstatt |
 | `web.css` | Webwerkstatt |

@@ -1584,6 +1584,10 @@
     border: 0;
   }
 
+  .li-dialog::backdrop {
+    display: none;
+  }
+
   .li-dialog .ziele {
     display: none;
   }

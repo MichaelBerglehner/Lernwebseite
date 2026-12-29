@@ -78,6 +78,7 @@ const STUNDE = (() => {
       "js/werkstatt/pfade",
       "js/werkstatt/schriftformen",
       "inhalte/informatik/vorlagen-2-8-1",
+      "inhalte/informatik/vorlagen-1-5",
       "js/werkstatt/werkstatt",
       "js/werkstatt/vektor",
       "js/werkstatt/pixel",

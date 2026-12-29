@@ -551,7 +551,7 @@ const VEKTOR = (() => {
   };
 
   /* ---------- Auf den Bildschirm zeichnen: ein SVG-Element je Objekt, nur Geändertes wird erneuert ----------
-     */
+   */
   let svg, welt, blatt, gitter, lagen, ober;
   const EL = new Map();
 
@@ -1486,7 +1486,7 @@ const VEKTOR = (() => {
                   h: 1,
                   text: "Text",
                   schrift: "poppins",
-                  gr: Math.max(12, Math.round(D.h / 10)),
+                  gr: WERKSTATT.p()?.textgroesse || Math.max(12, Math.round(D.h / 10)),
                   lauf: 0,
                   bogen: 0,
                   fuell: f,
@@ -2670,6 +2670,7 @@ const VEKTOR = (() => {
   }
 
   function werkzeug(w) {
+    if (W.nur && werk && !W.nur.has(w)) return;
     if (linie && w != "kurve") kurveFertig(false, true);
     const alt = werk;
     werk = w;
@@ -3801,7 +3802,11 @@ const VEKTOR = (() => {
           }
           continue;
         }
-        if (!o || (o.T && !(o.T = o.T.filter(q => q.k.length > 1)).length) || (!o.T && !(o.b > 0 && o.h > 0))) {
+        if (
+          !o ||
+          (o.T && !(o.T = o.T.filter(q => q.k.length > 1)).length) ||
+          (!o.T && !(o.b > 0 && o.h > 0))
+        ) {
           continue;
         }
         o = fertig(o, s, N);
@@ -4304,12 +4309,12 @@ const VEKTOR = (() => {
         e: s ? DATEI.exportieren : null,
         "+": BEFEHL.plus,
         "-": BEFEHL.minus,
-        "_": BEFEHL.minus,
+        _: BEFEHL.minus,
         "*": BEFEHL.schnitt,
         "/": BEFEHL.teilen,
         "^": BEFEHL.xor,
-        "ö": BEFEHL.drehl,
-        "ä": BEFEHL.drehr,
+        ö: BEFEHL.drehl,
+        ä: BEFEHL.drehr,
         "[": BEFEHL.drehl,
         "]": BEFEHL.drehr,
       };
@@ -4389,12 +4394,12 @@ const VEKTOR = (() => {
       End: BEFEHL.unten,
       "+": () => zoome(1.25),
       "-": () => zoome(0.8),
-      "1": () => zoome(1 / S.z),
-      "4": () => {
+      1: () => zoome(1 / S.z),
+      4: () => {
         const L = alle();
         if (L.length) einpassen(vereint(L.map(o => mitRand(o, 10))));
       },
-      "5": () => einpassen(),
+      5: () => einpassen(),
       h: BEFEHL.spiegelh,
       v: BEFEHL.spiegelv,
       s: () => werkzeug("auswahl"),
@@ -4703,6 +4708,7 @@ const VEKTOR = (() => {
         c.getContext("2d").drawImage(q, 0, 0);
       });
     },
+    vorschau: () => leinwand(D, 480, (480 * D.h) / D.b, { weiss: true }),
     // für Tests und zum Erzeugen der Bilder
     innen: () => ({ D, A, S, KN, F, werk, stil }),
     leinwand: (k, b, o) => {

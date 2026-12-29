@@ -8,6 +8,8 @@ Zu Modul 1.2 gibt es die Strecke f체r den Ardubot `IT-1-2-strecke.pdf`: acht Bl�
 
 Zu Modul 1.3 gibt es die Auftragsmappe `IT-1-3-auftragsmappe.pdf`. Seite 1 ist zum Abhaken, f체r die Codes und f체r die Tempokurve, Seite 2 ist ein Spickzettel mit Tastenkombinationen und Schreibregeln. Am besten beidseitig drucken.
 
+Zu Modul 1.5 gibt es die Ermittlungsakte `IT-1-5-ermittlungsakte.pdf`. Seite 1 ist f체r Verd채chtige, Spuren und Codes, Seite 2 ist ein Spickzettel mit Dateiformaten, Formeln, Tasten und der Pr체fliste f체r F채lschungen. Am besten beidseitig drucken.
+
 Zu Modul 1.7 gibt es das Reiseheft `IT-1-7-reiseheft.pdf` mit f체nf Seiten: Fahrschein, Thema und Quellen, Mindmap und Fakten, Vortrag und Feedback, Stichwortkarten. Seite 5 wird ausgeschnitten und deshalb am besten einseitig gedruckt.
 
 **Eigenes Blatt verwenden:** PDF mit demselben Namen hier hochladen. Link und QR-Code bleiben dann gleich.

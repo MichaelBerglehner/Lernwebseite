@@ -1,0 +1,766 @@
+/* Modul 1.5 (Die Pixakothek): Übersicht mit Museumssaal und Ermittlungsakte, Spurenzettel, letzte Seite, Urkunde.
+   Dazu kleine Bausteine, die in den Texten der Kacheln vorkommen. Die Werkzeuge stehen in pixakothek-werkzeuge.css. */
+
+/* ---------- Übersicht ---------- */
+.pk {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 340px;
+  gap: 22px 28px;
+  margin-bottom: 26px;
+  padding: 22px 24px;
+  border: 3px solid var(--ink);
+  border-radius: 18px;
+  background: #fff;
+}
+
+.pk h3 {
+  margin-bottom: 8px;
+  font-size: 25px;
+  line-height: 1.2;
+}
+
+.pk-saal {
+  display: flex;
+  flex-direction: column;
+}
+
+/* Frau Dr. Dachs schaut über den Rand der Wand */
+.pk-oben {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 104px;
+  gap: 0 22px;
+  padding-right: 26px;
+}
+
+.pk-oben > div {
+  padding-bottom: 14px;
+}
+
+.pk-oben img {
+  align-self: end;
+  width: 104px;
+  margin-bottom: -3px;
+}
+
+/* Wand mit Leiste und Holzboden */
+.pk-wand {
+  position: relative;
+  flex: 1;
+  padding: 36px 24px 112px;
+  border: 3px solid var(--ink);
+  border-radius: 12px;
+  background: linear-gradient(
+    to top,
+    #b98f63 52px,
+    var(--ink) 52px 55px,
+    #f6efe0 55px 65px,
+    var(--ink) 65px 68px,
+    #a9cfc5 68px
+  );
+}
+
+.pk-wand > img {
+  position: absolute;
+  right: 26px;
+  bottom: 9px;
+  width: 128px;
+}
+
+.pk-wand ol,
+.pk-einzeln {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pk-wand ol {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 36px 20px;
+}
+
+/* Goldrahmen, er hängt an einer Schnur */
+.pk-wand li,
+.pk-einzeln li {
+  position: relative;
+}
+
+.pk-wand li::before {
+  content: "";
+  position: absolute;
+  top: -11px;
+  left: 50%;
+  width: 26px;
+  height: 26px;
+  border: solid var(--ink);
+  border-width: 2px 0 0 2px;
+  transform: translateX(-50%) rotate(45deg) skew(12deg, 12deg);
+}
+
+.pk-wand li::after {
+  content: "";
+  position: absolute;
+  top: -17px;
+  left: 50%;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--ink);
+  transform: translateX(-50%);
+}
+
+.pk-wand li a,
+.pk-einzeln li span {
+  position: relative;
+  z-index: 1;
+  display: block;
+  padding: 6px;
+  border: 3px solid var(--ink);
+  border-radius: 5px;
+  background: #e0a63a;
+  box-shadow: inset 0 0 0 2.5px #f7cf6b;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.pk-wand li img,
+.pk-einzeln li img,
+.pk-wand li b {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  border: 2.5px solid var(--ink);
+  background: #fff;
+  object-fit: cover;
+}
+
+/* Kleine Pixelbilder bleiben kantig */
+.pk-wand li img.px,
+.pk-einzeln li img.px {
+  background: #bfe7f9;
+  object-fit: contain;
+  image-rendering: pixelated;
+}
+
+.pk-wand li b {
+  border-style: dashed;
+  background: #fff6dc;
+  font-size: 22px;
+}
+
+.pk-wand li a:hover {
+  background: #ffd873;
+}
+
+.pk-wand li a:hover b {
+  border-style: solid;
+  background: #ffe98a;
+}
+
+/* Akte als Mappe */
+.pk-buero {
+  position: relative;
+  align-self: start;
+  margin-top: 26px;
+  padding: 20px 18px 18px;
+  border: 3px solid var(--ink);
+  border-radius: 4px 14px 14px 14px;
+  background: #ffe9a8;
+}
+
+.pk-buero::before {
+  content: "";
+  position: absolute;
+  top: -24px;
+  left: -3px;
+  width: 128px;
+  height: 24px;
+  border: 3px solid var(--ink);
+  border-bottom: 0;
+  border-radius: 10px 10px 0 0;
+  background: #ffe9a8;
+}
+
+.pk-koepfe {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  margin: 0 0 12px;
+  padding: 0;
+  list-style: none;
+}
+
+.pk-koepfe li {
+  position: relative;
+  aspect-ratio: 1;
+  padding: 4px;
+  border: 2.5px solid var(--ink);
+  border-radius: 10px;
+  background: #fff;
+}
+
+.pk-koepfe img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.pk-koepfe .weg {
+  background: #e3dfd3;
+}
+
+.pk-koepfe .weg img {
+  filter: grayscale(1);
+  opacity: 0.45;
+}
+
+/* Ausgeschieden: durchgestrichen */
+.pk-koepfe .weg::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top right,
+    transparent calc(50% - 2.5px),
+    #c0392b calc(50% - 2px) calc(50% + 2px),
+    transparent calc(50% + 2.5px)
+  );
+}
+
+.pk-code {
+  margin-top: 16px;
+}
+
+.pk-code b {
+  white-space: nowrap;
+}
+
+.pk-code div {
+  display: flex;
+  gap: 8px;
+  margin-top: 5px;
+}
+
+.pk-code input {
+  flex: 1;
+  min-height: 46px;
+  padding: 4px 12px;
+  border: 2.5px solid var(--ink);
+  border-radius: 10px;
+  background: #fff;
+  font:
+    700 16px Poppins,
+    sans-serif;
+  text-transform: uppercase;
+}
+
+.pk-code input::placeholder {
+  color: #7b868b;
+  font-weight: 400;
+}
+
+.pk button,
+.pk .laden,
+.pk-ende .laden {
+  display: inline-flex;
+  align-items: center;
+  min-height: 46px;
+  padding: 6px 18px;
+  border: 2px solid var(--fach);
+  border-radius: 10px;
+  background: var(--fach);
+  color: #fff;
+  font:
+    700 16px Poppins,
+    sans-serif;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.pk .laden.hell,
+.pk-ende .laden.hell {
+  background: #fff;
+  color: var(--fach);
+}
+
+.pk .laden:hover,
+.pk-ende .laden:hover {
+  text-decoration: underline;
+}
+
+.pk .ziele {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.pk-merk {
+  margin-top: 8px;
+  font-size: 15px;
+}
+
+.pk-meldung {
+  font-weight: 700;
+}
+
+.pk-meldung.gut {
+  color: var(--ok);
+}
+
+.pk-meldung.nein {
+  color: var(--nein);
+}
+
+@media (max-width: 1180px) {
+  .pk {
+    grid-template-columns: minmax(0, 1fr) 300px;
+  }
+
+  .pk-wand ol {
+    gap: 34px 14px;
+  }
+}
+
+@media (max-width: 1000px) {
+  .pk {
+    grid-template-columns: 1fr;
+  }
+
+  .pk-koepfe {
+    grid-template-columns: repeat(8, 1fr);
+    max-width: 640px;
+  }
+}
+
+@media (max-width: 620px) {
+  .pk {
+    padding: 18px 12px;
+  }
+
+  .pk h3 {
+    font-size: 21px;
+  }
+
+  .pk-oben {
+    grid-template-columns: minmax(0, 1fr) 76px;
+    gap: 0 10px;
+    padding-right: 8px;
+  }
+
+  .pk-oben img {
+    width: 76px;
+  }
+
+  .pk-wand {
+    padding: 30px 10px 96px;
+  }
+
+  .pk-wand ol {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 30px 8px;
+  }
+
+  .pk-wand li a {
+    padding: 3px;
+    border-width: 2.5px;
+  }
+
+  .pk-wand li b {
+    font-size: 17px;
+  }
+
+  .pk-koepfe {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+/* ---------- Akte ---------- */
+.li-dialog.pk-akte {
+  width: min(96vw, 1080px);
+  max-height: 94vh;
+  padding: 18px 22px;
+  background: #fff8e1;
+}
+
+.pk-akte h2 {
+  margin: 0 0 10px;
+  font-size: 28px;
+}
+
+.pk-akte h3 {
+  margin: 0 0 8px;
+  font-size: 19px;
+}
+
+.pk-aktenteile {
+  display: grid;
+  grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr);
+  gap: 24px;
+}
+
+.pk-tafel {
+  overflow-x: auto;
+}
+
+.pk-tafel table {
+  width: 100%;
+  border: 2.5px solid var(--ink);
+  border-collapse: collapse;
+  background: #fff;
+  font-size: 14px;
+  line-height: 1.3;
+}
+
+.pk-tafel th,
+.pk-tafel td {
+  padding: 4px 9px;
+  border: 1.5px solid #c9c0a8;
+  text-align: left;
+}
+
+.pk-tafel thead th {
+  border-bottom: 2.5px solid var(--ink);
+  background: #ffe9a8;
+}
+
+.pk-tafel tbody th,
+.pk-tafel td {
+  white-space: nowrap;
+}
+
+.pk-tafel img {
+  width: 36px;
+  height: 36px;
+  margin-right: 8px;
+  object-fit: contain;
+  vertical-align: middle;
+}
+
+.pk-tafel .weg {
+  background: #ebe7dc;
+  color: #6b6a63;
+  text-decoration: line-through;
+}
+
+.pk-tafel .weg img {
+  filter: grayscale(1);
+  opacity: 0.5;
+}
+
+.pk-spuren {
+  margin: 0;
+  padding-left: 28px;
+  font-size: 14.5px;
+  line-height: 1.38;
+}
+
+.pk-spuren li + li {
+  margin-top: 5px;
+}
+
+@media (max-width: 900px) {
+  .pk-aktenteile {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ---------- Zettel, wenn eine Spur gesichert ist ---------- */
+.pk-zettel {
+  position: relative;
+  max-width: 620px;
+  margin-top: 14px;
+  padding: 12px 18px;
+  border: 3px solid var(--ink);
+  border-radius: 3px;
+  background: #ffe98a;
+  line-height: 1.4;
+  transform: rotate(-0.6deg);
+}
+
+.pk-zettel::before {
+  content: "";
+  position: absolute;
+  top: -13px;
+  right: 26px;
+  width: 84px;
+  height: 22px;
+  border: 2px solid #11181b40;
+  background: #ffffffb3;
+  transform: rotate(-3deg);
+}
+
+.inhalt .pk-zettel p {
+  margin: 2px 0 0;
+}
+
+.pk-zettel .raus {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 700;
+}
+
+.pk-zettel .raus img {
+  width: 44px;
+  height: 44px;
+  object-fit: contain;
+}
+
+/* ---------- Letzte Seite einer Kachel ---------- */
+.pk-ende {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+}
+
+.pk-einzeln {
+  flex: none;
+  width: 270px;
+}
+
+.pk-einzeln li span {
+  padding: 11px;
+  border-width: 4px;
+  box-shadow: inset 0 0 0 4px #f7cf6b;
+}
+
+.pk-einzeln li img {
+  border-width: 3px;
+}
+
+.pk-ende p + p {
+  margin-top: 10px;
+}
+
+.pk-zeichen {
+  font-size: 1.15em;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+}
+
+@media (max-width: 620px) {
+  .pk-ende {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 14px;
+  }
+
+  .pk-einzeln {
+    width: 210px;
+  }
+}
+
+/* ---------- Urkunde ---------- */
+.pk-dialog.li-dialog {
+  width: min(94vw, 740px);
+  padding: 16px;
+}
+
+.pk-dialog .ziele {
+  justify-content: center;
+}
+
+.pk-urkunde {
+  padding: 22px 40px 18px;
+  border: 4px solid var(--ink);
+  border-radius: 6px;
+  background: #fffdf5;
+  box-shadow:
+    inset 0 0 0 11px #e0a63a,
+    inset 0 0 0 14px var(--ink);
+  text-align: center;
+  line-height: 1.45;
+}
+
+.pk-urkunde h2 {
+  margin: 2px 0 8px;
+  font-size: 50px;
+  line-height: 1.1;
+}
+
+.pk-urkunde > p:first-child {
+  margin-top: 8px;
+  font-weight: 700;
+}
+
+.pk-name input {
+  width: min(100%, 460px);
+  padding: 2px 10px;
+  border: 0;
+  border-bottom: 3px solid var(--ink);
+  background: none;
+  font:
+    700 28px Poppins,
+    sans-serif;
+  text-align: center;
+}
+
+.pk-name input:focus-visible {
+  outline: 0;
+  border-bottom-color: var(--fach);
+}
+
+.pk-name + p {
+  max-width: 34em;
+  margin: 12px auto;
+}
+
+.pk-urkunde ul {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px 26px;
+  margin: 0;
+  padding: 12px 18px 12px 36px;
+  border: 3px solid var(--ink);
+  border-radius: 10px;
+  background: #dff0ea;
+  text-align: left;
+  font-size: 15px;
+}
+
+.pk-bildchen {
+  display: block;
+  width: min(100%, 380px);
+  margin: 10px auto -2px;
+}
+
+.pk-datum {
+  display: flex;
+  gap: 40px;
+  margin: 30px 0 6px;
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+.pk-datum span {
+  flex: 1;
+  padding-top: 4px;
+  border-top: 2px solid var(--ink);
+}
+
+@media (max-width: 620px) {
+  .pk-urkunde {
+    padding: 22px 26px 16px;
+  }
+
+  .pk-urkunde h2 {
+    font-size: 38px;
+  }
+
+  .pk-urkunde ul {
+    grid-template-columns: 1fr;
+  }
+
+  .pk-datum {
+    gap: 14px;
+    font-size: 11px;
+  }
+}
+
+/* Drucken: ein Blatt A4, nur die Urkunde */
+@media print {
+  .pk-dialog.li-dialog {
+    width: 100%;
+    max-width: none;
+    padding: 0;
+  }
+
+  .pk-urkunde {
+    zoom: 1.2;
+    padding-bottom: 24px;
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+
+  .pk-urkunde h2 {
+    margin: 14px 0 20px;
+    font-size: 58px;
+  }
+
+  .pk-name + p {
+    margin: 22px auto;
+  }
+
+  .pk-urkunde ul {
+    gap: 9px 26px;
+    padding-block: 16px;
+  }
+
+  .pk-bildchen {
+    width: 430px;
+    margin-top: 22px;
+  }
+
+  .pk-datum {
+    margin-top: 56px;
+  }
+
+  .pk-name input,
+  .pk-name input:focus-visible {
+    border-bottom-color: var(--ink);
+  }
+
+  .pk-name input::placeholder {
+    color: transparent;
+  }
+}
+
+/* ---------- Kleine Bausteine in den Texten ---------- */
+/* Farbfeld bei „Welche Zahlen gehören dazu?“ */
+.w15-fleck {
+  display: inline-block;
+  width: 64px;
+  height: 38px;
+  border: 2.5px solid var(--ink);
+  border-radius: 8px;
+  vertical-align: middle;
+}
+
+/* Zeile aus dem Bauplan einer Vektorgrafik */
+.w15-bauplan {
+  display: inline-block;
+  padding: 3px 10px;
+  border: 2px solid var(--ink);
+  border-radius: 7px;
+  background: #22303b;
+  color: #ffe08a;
+  font:
+    700 15px/1.45 "DejaVu Mono",
+    ui-monospace,
+    Consolas,
+    monospace;
+}
+
+.formel15 {
+  width: fit-content;
+  max-width: 100%;
+  margin: 10px 0;
+  padding: 8px 20px;
+  border: 3px solid var(--ink);
+  border-radius: 12px;
+  background: #fff3c4;
+  font-size: 1.12em;
+  font-weight: 700;
+}
+
+.formel15 .w15-fleck {
+  height: 30px;
+}
+
+/* Gedrehte und gespiegelte Bilder zum Zuordnen */
+.w15-dreh {
+  display: block;
+  width: 76px;
+  height: 56px;
+  object-fit: contain;
+}
+
+/* Bilder ohne eigenen Rahmen */
+.f-lies img[src$="/fall.svg"],
+.f-lies img[src$="/finale.jpg"] {
+  border: 3px solid var(--ink);
+  border-radius: 12px;
+}

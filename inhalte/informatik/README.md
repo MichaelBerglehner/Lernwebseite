@@ -8,11 +8,13 @@
 | `modul-1-2.js` | Einführung in die Programmierung (Ardubot-Führerschein), 14 Kacheln |
 | `modul-1-3.js` | Einführung in die Textverarbeitung (Studio GBR), 14 Kacheln |
 | `modul-1-4.js` | Informationsaustausch, 16 Kacheln |
+| `modul-1-5.js` | Einführung in die Bildbearbeitung (Die Pixakothek), 14 Kacheln |
 | `modul-1-6.js` | Einführung in die Tabellenkalkulation, 21 Kacheln |
 | `modul-1-7.js` | Informationsbeschaffung und -präsentation (Linie 1.7), 14 Kacheln |
 | `modul-1-9.js` | Digitale Medien, 14 Kacheln |
 | `modul-2-8-1.js` | Computergrafik, 14 Kacheln |
 | `modul-2-8-4.js` | Webdesign, 14 Kacheln und die Probeprüfung |
+| `vorlagen-1-5.js` | Startbilder und Ziele für Modul 1.5 |
 | `vorlagen-2-8-1.js` | Startbilder und Ziele für Vektorwerkstatt und Pixelwerkstatt |
 | `vorlagen-2-8-4.js` | Startseiten und Ziele für die Webwerkstatt, ganz unten die Bildersammlung |
 
@@ -155,7 +157,29 @@ auftraege: [
 
 Bei `auftraege` steht je Auftrag der Text bei `t`, die Hilfe bei `tipp` und bei `p`, was das Programm prüft. Lässt du `p` weg, hakt man den Auftrag selbst ab. Welche Prüfungen in der Webwerkstatt möglich sind, steht oben in [`js/werkstatt/web.js`](../../js/werkstatt/web.js).
 
-`start` und `ziel` sind Namen aus den Dateien mit `vorlagen`.
+`start` und `ziel` sind Namen aus den Dateien mit `vorlagen`. In der Pixelwerkstatt darf bei `start` auch direkt eine Bilddatei stehen.
+
+In Modul 1.5 sind Vektorwerkstatt und Pixelwerkstatt vereinfacht:
+
+```js
+{ art: "pixel", titel: "Rette das Gemälde", min: 12, rahmen: true,
+  start: "bilder/pixakothek/garten-schief.jpg",
+  nur: ["form", "zuschneiden", "hand", "b-links", "b-rechts"], frisch: ["zuschneiden"],
+  auftraege: [
+    { k: "Aufstellen", t: "Wähle <b>Nach links drehen</b>.", p: [{ groesse: [1200, 900] }],
+      tipp: ["Der Himmel gehört nach oben."], zeig: ["m-bild"] },
+  ],
+},
+```
+
+- `nur`: Nur diese Werkzeuge, Menüpunkte und Knöpfe sind zu sehen. Ohne `nur` ist alles da, wie in Modul 2.8.1.
+- `frisch`: Diese Werkzeuge bekommen ein Schild „neu“.
+- `zeig`: Diese Knöpfe leuchten auf, wenn man auf „Zeig mir“ oder nach dem letzten Tipp klickt.
+- `sammlung`: Bilder zum Einfügen in der Pixelwerkstatt. Ein Beispiel steht oben in `modul-1-5.js`.
+- `rahmen`: Das fertige Bild hängt danach in der Pixakothek.
+- `mal`: Einstellungen am Anfang, zum Beispiel `gr` (Größe des Pinsels) und `vorn` (Farbe).
+
+Die Kürzel für Werkzeuge und Menüs stehen in [`js/werkstatt/pixel.js`](../../js/werkstatt/pixel.js) und [`vektor.js`](../../js/werkstatt/vektor.js), die Prüfungen dort bei `function pruefe`. Zahlen bei `bereich` sind Pixel im Bild: links, oben, Breite, Höhe.
 
 ## Modulverteilung ändern
 

@@ -19,6 +19,8 @@ Mit diesen Programmen hat Claude die Bilder, Arbeitsblätter, Excel-Dateien und 
 | `bilder-1-3.py` | Modul 1.3: Titelbilder, Erklärbilder und Bilder zum Einfügen in Word (Bühne, Torwand, Schule und andere) |
 | `druckstuecke-1-3.py` | „So kann es aussehen“ und Bilder für den Schaukasten in Modul 1.3. Vorher muss `word-1-3.py` laufen. |
 | `auftragsmappe-1-3.py` | Auftragsmappe mit Spickzettel als PDF |
+| `bilder-1-5.py` | Modul 1.5: Gemälde, Beweisstücke, Figuren zum Einfügen und Titelbilder. Braucht `bilder-1-3.py` und `muenchen.py` als Baukasten. |
+| `ermittlungsakte-1-5.py` | Ermittlungsakte mit Spickzettel als PDF |
 | `bilder-1-7.py`, `muenchen.py` | Zeichnungen von München, Linie 1.7 und Bilder zum Einfügen in PowerPoint |
 | `powerpoint-1-7.py` | PowerPoint-Dateien in Modul 1.7 und die Bilder „So kann deine Folie aussehen“ |
 | `reiseheft-1-7.py` | Reiseheft als PDF |

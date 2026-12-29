@@ -4,6 +4,9 @@
    Vorlage, auftraege: [...], ziel: Vorlage, zurueck: Text, gut: Funktion}).
    Ein Auftrag: {t: Text, tipp: [Texte], zeig: [Knöpfe, die blinken], p: [Bedingungen, die das Programm
    prüft], ziel: Vorlage}. Ohne p meldet man den Auftrag selbst als fertig.
+   Einfacher Modus für Anfänger: nur: ["pinsel", "m-farben", "b-groesse", "r-ebenen", "eneu"] zeigt nur diese
+   Werkzeuge, Menüs, Menüeinträge, Reiter und Knöpfe. frisch: ["pinsel"] klebt ein Schild „neu“ daran.
+   bildFertig: Funktion, sie bekommt beim Schließen das fertige Bild (für den Rahmen in Modul 1.5).
    Die Zeichnungen bleiben nur im Arbeitsspeicher, bis die Seite geschlossen wird. Es wird nichts auf dem
    Gerät oder im Internet gespeichert. */
 const WERKSTATT = (() => {
@@ -509,6 +512,16 @@ const WERKSTATT = (() => {
       );
       const b = m.firstElementChild;
       const l = m.lastElementChild;
+      // Im einfachen Modus fehlen die Einträge, die noch nicht dran waren
+      m.eintraege = () => {
+        const E = typeof L == "function" ? L() : L;
+        if (!W.nur || W.nur.has(b.dataset.k)) return E;
+        const R = E.filter(i => i == "-" || W.nur.has(i[3]) || IMMER.has(i[3]));
+        const da = i => i != "-";
+        return R.filter(
+          (i, j) => da(i) || (R.slice(0, j).some(da) && R.slice(j + 1).some(da) && da(R[j + 1])),
+        );
+      };
       const auf = x => {
         W.menue.querySelectorAll(".menue").forEach(o => {
           o.lastElementChild.hidden = true;
@@ -518,7 +531,7 @@ const WERKSTATT = (() => {
         b.setAttribute("aria-expanded", x);
         if (x) {
           l.replaceChildren(
-            ...(typeof L == "function" ? L() : L).map(i => {
+            ...m.eintraege().map(i => {
               if (i == "-") return document.createElement("hr");
               const p = mach(
                 `<button type="button" data-k="${i[3] || ""}"><span>${i[0]}</span>${i[1] ? `<kbd>${i[1]}</kbd>` : ""}</button>`,
@@ -676,6 +689,41 @@ const WERKSTATT = (() => {
       if (x.target.closest(".ws-buehne")) x.preventDefault();
     });
     return W;
+  }
+
+  /* ---------- Einfacher Modus ---------- */
+  const IMMER = new Set(["d-export", "d-start"]); // diese Menüeinträge gibt es immer
+  const FREI = ["r-farbe", "r-code"]; // in diesen Reitern bleibt alles stehen
+  function vereinfache(W, p) {
+    const nur = (W.nur = p.nur ? new Set(p.nur) : null);
+    const weg = k => !!nur && !nur.has(k);
+    const war = W.e.classList.contains("einfach");
+    W.e.classList.toggle("einfach", !!nur);
+    if (!nur && !war) return;
+    [...W.werkzeuge.children].forEach(b => {
+      b.hidden = weg(b.dataset.k);
+      b.classList.toggle("frisch", !!p.frisch?.includes(b.dataset.k));
+    });
+    W.menue.querySelectorAll(".menue").forEach(m => {
+      m.hidden = !!nur && !m.eintraege().length;
+      m.firstElementChild.classList.toggle("frisch", !!p.frisch?.includes(m.firstElementChild.dataset.k));
+    });
+    [...W.reiter.children].forEach((r, i) => {
+      r.hidden = weg(r.dataset.k);
+      const d = W.tafel.children[i];
+      if (FREI.includes(r.dataset.k)) return;
+      d.querySelectorAll("[data-k]").forEach(b => {
+        if (!b.closest(".ebenen")) b.hidden = weg(b.dataset.k);
+      });
+      d.querySelectorAll(".block").forEach(
+        x => (x.hidden = !!nur && [...x.querySelectorAll("[data-k]")].every(b => b.hidden)),
+      );
+    });
+    // Ohne sichtbare Reiter braucht es keine Leiste
+    W.reiter.classList.toggle(
+      "allein",
+      [...W.reiter.children].every(r => r.hidden),
+    );
   }
 
   // Elemente blinken lassen; liegt eines in einem Reiter oder Menü, wird zuerst dieser Reiter geöffnet
@@ -883,6 +931,7 @@ const WERKSTATT = (() => {
       if (offen?.p != p) return;
     }
     if (!history.state?.ws) history.pushState({ ws: 1 }, "", location.href);
+    vereinfache(W, p);
     await prog.oeffne(d.inhalt, p, d);
     if (offen?.p != p) return;
     auftragsleiste();
@@ -893,6 +942,7 @@ const WERKSTATT = (() => {
     if (!offen) return;
     const { prog, p } = offen;
     prog.schliesse?.();
+    if (p.bildFertig && stand(p).ok.some(Boolean)) p.bildFertig(prog.vorschau());
     prog.W.menuesZu();
     prog.W.e.remove();
     document.body.classList.remove("ws-offen");

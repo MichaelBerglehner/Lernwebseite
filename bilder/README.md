@@ -10,6 +10,7 @@
 | `tippen/` | Tippberg in Modul 1.1: Frieda, ihre Ausrüstung, Murmeltier Karl und die Bergkarte. Die Bilder `frieda-rennt-….svg` liegen übereinander und müssen deshalb gleich groß bleiben. |
 | `muenchen/` | Modul 1.7: Straßenbahnlinie (`linie.svg`), Bilder zum Einfügen in PowerPoint (`.png`) und fertige Folien als Beispiel (`ziel-….jpg`). Alle Bilder sind selbst gezeichnet. |
 | `studio/` | Modul 1.3: fertige Beispiele (`ziel-….jpg`), kleine Bilder für den Schaukasten (`s-….jpg`), Bilder zum Einfügen in Word und Zeichnungen zu den Erklärungen (`.svg`). Alles ist selbst gezeichnet. |
+| `pixakothek/` | Modul 1.5: Gemälde zum Bearbeiten (`.jpg`), Figuren zum Einfügen (`s-….png`), Beispiele für den Museumssaal (`r-….jpg`), Beweisstücke und Zeichnungen (`.svg`). Alles ist selbst gezeichnet. Einige Aufträge prüfen bestimmte Stellen in den Bildern, deshalb bitte Größe und Inhalt nicht ändern. |
 | [`web/`](web) | Zeichnungen für eigene Webseiten der Schülerinnen und Schüler |
 | [`werkstatt/`](werkstatt) | Fotos und Skizzen zum Üben, mit Quellenangaben |
 | `schullogo.png` | Logo der Schule an der Turnhalle auf der Titelseite |

@@ -225,6 +225,12 @@ const PIXEL = (() => {
     }
   }
 
+  // Knopf und Taste 5: Danach den Auftrag noch einmal prüfen, manche fragen nach der Vergrößerung
+  const ganz = () => {
+    einpassen();
+    WERKSTATT.tat("");
+  };
+
   function einpassen() {
     const b = W.buehne.clientWidth;
     const h = W.buehne.clientHeight;
@@ -298,9 +304,11 @@ const PIXEL = (() => {
     const b = F.v[F.n + n];
     if (!b) return;
     F.n += n;
+    const anders = P.b != b.b || P.h != b.h;
     P = F.P = { b: b.b, h: b.h, akt: b.akt, ebenen: b.ebenen.map(l => ({ ...l })) };
     auswahlSetzen(b.aus);
     schnitt = null;
+    if (anders) einpassen(); // nach dem Zuschneiden oder Drehen wieder das ganze Bild zeigen
     zeige(true);
     zeig();
     zeigOptionen();
@@ -2835,6 +2843,41 @@ const PIXEL = (() => {
       dateiwahl("image/png,image/jpeg,image/gif,image/webp", f => alsEbene(f, f.name.replace(/\.\w+$/, "")));
     },
 
+    // Bilder zum Einfügen, in den Inhalten bei sammlung: [["Hintergründe", [["bild.jpg", "Marienplatz"]], true], …].
+    // true: Das Bild kommt ganz nach hinten und füllt die Fläche.
+    sammlung() {
+      const S = p0.sammlung || [];
+      const nimm = async (datei, name, hinten) => {
+        d.close();
+        if (!hinten) return alsEbene(datei, name);
+        const b = await ladeBild(datei);
+        const m = Math.max(P.b / b.naturalWidth, P.h / b.naturalHeight);
+        const [w, h] = [b.naturalWidth * m, b.naturalHeight * m];
+        const c = leinwand(P.b, P.h);
+        const g = g2(c);
+        g.imageSmoothingQuality = "high";
+        g.drawImage(b, (P.b - w) / 2, (P.h - h) / 2, w, h);
+        const e = ebene(name.slice(0, 20), c);
+        P.ebenen = [e, ...P.ebenen.slice(1)];
+        P.akt = e.id;
+        tat("ebene:hintergrund");
+      };
+      const d = W.dialog({
+        titel: "Sammlung",
+        inhalt: S.map(([t, B, hinten]) => {
+          const x = mach(`<section class="sammlung"><h3>${t}</h3><div></div></section>`);
+          for (const [datei, name] of B) {
+            const k = mach(`<button type="button"><img src="${datei}" alt=""><span>${name}</span></button>`);
+            k.onclick = () => nimm(datei, name, hinten);
+            x.lastElementChild.append(k);
+          }
+          return x;
+        }),
+        knoepfe: [["Schließen"]],
+      });
+      d.classList.add("breit");
+    },
+
     projekt() {
       const n = namensfeld();
       W.dialog({
@@ -3103,6 +3146,7 @@ const PIXEL = (() => {
 
   /* ---------- Leiste zum Werkzeug und Seitenleiste ---------- */
   function werkzeug(w) {
+    if (W.nur && werk && !W.nur.has(w)) return;
     const alt = werk;
     werk = w;
     quelleSetzen = false;
@@ -3495,6 +3539,8 @@ const PIXEL = (() => {
     };
     const K = mach('<div class="gitter s2"></div>');
     K.style.marginTop = "10px";
+    ET.sammlung = knopf({ k: "sammlung", s: "bild", name: "Sammlung", text: "Bild aus der Sammlung" });
+    ET.sammlung.onclick = () => DATEI.sammlung();
     for (const [k, s, t] of [
       ["eneu", "plus", "Neue Ebene"],
       ["edoppelt", "doppelt", "Duplizieren"],
@@ -3507,7 +3553,7 @@ const PIXEL = (() => {
       b.onclick = BEFEHL[k];
       K.append(b);
     }
-    return [ET.liste, ET.deck, ET.modus, K];
+    return [ET.sammlung, ET.liste, ET.deck, ET.modus, K];
   }
 
   function daumen(c, l, maske) {
@@ -3659,6 +3705,62 @@ const PIXEL = (() => {
       return (ix * iy) / (w * h + k[2] * k[3] - ix * iy) >= (b.min || 0.6);
     }
     const c = gesamt();
+    // Kleine Pixelbilder: Wie viele Pixel sind bemalt, wie viele Farben kommen vor?
+    if (b.bemalt || b.farben) {
+      const d = g2(c).getImageData(0, 0, P.b, P.h).data;
+      const F1 = new Map();
+      let n = 0;
+      for (let i = 0; i < d.length; i += 4) {
+        if (d[i + 3] < 20 || d[i] + d[i + 1] + d[i + 2] > 750) continue;
+        n++;
+        const k = (d[i] >> 4) * 256 + (d[i + 1] >> 4) * 16 + (d[i + 2] >> 4);
+        F1.set(k, (F1.get(k) || 0) + 1);
+      }
+      if (b.bemalt && !nahe(n, b.bemalt)) return false;
+      return !b.farben || [...F1.values()].filter(v => v >= (b.je || 1)).length >= b.farben;
+    }
+    // Farbstich: warm heißt mehr Rot als Blau, kalt umgekehrt, bunt und grau messen die Sättigung
+    if (b.stich) {
+      const m = mitte(c, b.bereich);
+      const u = { warm: m[0] - m[2], kalt: m[2] - m[0], gruen: m[1] - (m[0] + m[2]) / 2 }[b.stich];
+      return u >= (b.min ?? 15);
+    }
+    // Wie viel von einer Farbe gibt es, verglichen mit dem Anfang? menge: ["#ffd21f", 40], mal: [2.6, 9]
+    if (b.menge) {
+      const start = typeof p0.start == "string" ? p0.start : null;
+      const q = start && zielB[start]?.c;
+      if (start && !q) {
+        zielBild(start);
+        return false;
+      }
+      const z = rgb(b.menge[0]);
+      const zaehl = x => {
+        const d = g2(x).getImageData(...(b.bereich || [0, 0, x.width, x.height])).data;
+        let n = 0;
+        for (let i = 0; i < d.length; i += 4) {
+          if (d[i + 3] > 128 && z.every((v, j) => Math.abs(v - d[i + j]) <= b.menge[1])) n++;
+        }
+        return n;
+      };
+      return nahe(zaehl(c) / Math.max(1, zaehl(q)), b.mal);
+    }
+    // Nach dem Zuschneiden: Ganz außen darf nichts mehr von diesen Farben und nichts Durchsichtiges zu sehen sein
+    if (b.randfrei) {
+      const Z = b.randfrei.map(rgb);
+      const d = g2(c).getImageData(0, 0, P.b, P.h).data;
+      let n = 0;
+      let schlecht = 0;
+      for (let y = 0; y < P.h; y++) {
+        const innen = y > 2 && y < P.h - 3;
+        for (let x = 0; x < P.b; x += innen && x == 2 ? P.b - 5 : 1) {
+          const i = (y * P.b + x) * 4;
+          n++;
+          if (d[i + 3] < 200 || Z.some(z => z.every((v, j) => Math.abs(v - d[i + j]) <= (b.tol || 24))))
+            schlecht++;
+        }
+      }
+      return schlecht / n <= (b.max ?? 0.03);
+    }
     if (b.hell) return nahe(grauW(...mitte(c, b.bereich).slice(0, 3)), b.hell, 4);
     if (b.farbe) {
       const m = mitte(c, b.bereich);
@@ -3888,8 +3990,8 @@ const PIXEL = (() => {
             M.hinten = "#ffffff";
             zeigFarbe();
           },
-          "1": () => zoome(1 / S.z),
-          "5": einpassen,
+          1: () => zoome(1 / S.z),
+          5: ganz,
           "#": g(1),
           "-": () => zoome(0.8),
           "+": () => zoome(1.25),
@@ -3912,6 +4014,7 @@ const PIXEL = (() => {
       ["Neu …", "", DATEI.neu, "d-neu"],
       ["Öffnen …", "Strg+O", DATEI.oeffnen, "d-oeffnen"],
       ["Bild als Ebene einfügen …", "", DATEI.einfuegen, "d-bild"],
+      ...(WERKSTATT.p()?.sammlung ? [["Bild aus der Sammlung …", "", DATEI.sammlung, "d-sammlung"]] : []),
       "-",
       ["Projekt speichern …", "Strg+S", DATEI.projekt, "d-speichern"],
       ["Exportieren (PNG, JPG) …", "Strg+Umschalt+E", DATEI.exportieren, "d-export"],
@@ -3973,7 +4076,7 @@ const PIXEL = (() => {
     W.zoomText = mach('<output class="zoomt">100 %</output>');
     W.rechts.append(W.zoomText);
     zb("groesser", "plus", "Vergrößern", "+", () => zoome(1.25));
-    zb("ganz", "blatt", "Ganzes Bild zeigen", "5", einpassen);
+    zb("ganz", "blatt", "Ganzes Bild zeigen", "5", ganz);
     W.optInhalt = mach('<div class="optinhalt"></div>');
     W.opt.append(W.optInhalt);
     for (const [k, x] of Object.entries(WERK)) {
@@ -4146,6 +4249,9 @@ const PIXEL = (() => {
       for (const z of JSON.stringify(p.auftraege || []).matchAll(/"(?:gleich|pixel)":"([^"]+)"/g)) {
         await zielBild(z[1]);
       }
+      ET.sammlung.hidden = !p.sammlung;
+      if (typeof p.start == "string" && /"menge":/.test(JSON.stringify(p.auftraege || [])))
+        await zielBild(p.start);
       werk = "";
       werkzeug(p.werkzeug || "verschieben");
       W.zeigReiter(p.reiter || "ebenen");
@@ -4188,6 +4294,7 @@ const PIXEL = (() => {
     },
     innen: () => ({ P, AUS, S, M, F, werk, quelle }),
     gesamt,
+    vorschau: gesamt,
     BEFEHL,
     FILTER,
     filterStart,

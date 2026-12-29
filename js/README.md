@@ -9,6 +9,7 @@ Diese Dateien machen aus den Inhalten die fertigen Seiten. Oben in jeder Datei s
 | `bloecke/` | Modul 1.2: Blockwerkstatt mit Python-Ansicht, virtueller und echter Ardubot, Ardubot-Führerschein |
 | `praesentation/` | Modul 1.7: Aufträge in PowerPoint mit Folien-Check, Straßenbahnlinie über den Kacheln |
 | `textverarbeitung/` | Modul 1.3: Aufträge in Word mit Word-Check, Schaukasten und Tempokurve über den Kacheln |
+| `bilder/` | Modul 1.5: die Pixakothek mit Museumssaal und Ermittlungsakte über den Kacheln |
 | `werkzeuge/` | kleine Werkzeuge in den Kacheln, zum Beispiel Morse-Übersetzer oder Box-Modell, eine Datei je Modul |
 | `pruefungen/` | Seite „Abschlussprüfungen“ mit Lösungsvideos und besonderen Aufgaben im Training |
 | `spiele/` | die acht Lernspiele, eine Datei je Spiel |
@@ -89,6 +90,16 @@ Diese Dateien machen aus den Inhalten die fertigen Seiten. Oben in jeder Datei s
 
 **Aufträge leichter oder schwerer:** In `studio.js` steht `GENUG = 0.7`. So viel muss man in einer Stunde lösen, damit das Druckstück im Schaukasten hängt. `ZIEL = 80` ist das Ziel der Tempokurve in Anschlägen pro Minute, `URKUNDE = 12` die Zahl der Aufträge, ab der es die Urkunde gibt.
 
+## bilder
+
+| Datei | Aufgabe |
+| --- | --- |
+| `pixakothek.js` | Pixakothek: Museumssaal mit den geretteten Bildern, Verdächtige, Spuren, Code mit 7 Zeichen und Urkunde |
+
+**Bilder leichter oder schwerer retten:** In `pixakothek.js` steht `GENUG = 0.7`. So viel muss man in einer Stunde lösen, damit das Bild im Saal hängt. `URKUNDE = 12` ist die Zahl der Bilder, ab der es die Urkunde gibt.
+
+**Verdächtige und Spuren ändern:** Oben stehen `LEUTE` und `SPUREN`. `raus` ist das Tier, das durch diese Spur ausscheidet. Ändert man ein Merkmal, muss die Frage dazu in `modul-1-5.js` noch passen, und die Akte zum Drucken gehört neu erzeugt (`erzeuger/ermittlungsakte-1-5.py`).
+
 ## pruefungen
 
 | Datei | Aufgabe |
@@ -120,10 +131,12 @@ Diese Dateien machen aus den Inhalten die fertigen Seiten. Oben in jeder Datei s
 | `pixel.js` | Pixelwerkstatt, ähnlich wie GIMP |
 | `web.js`, `webcode.js` | Webwerkstatt: HTML und CSS schreiben, Fehler finden, als ZIP speichern |
 
+**Nur ein paar Werkzeuge zeigen:** Mit `nur` bei einem Schritt sind Vektorwerkstatt und Pixelwerkstatt auf das Nötige verkleinert. Beispiele stehen in `modul-1-5.js`, erklärt ist es in der [Anleitung für die Inhalte](../inhalte/informatik).
+
 **Leistungsnachweis in der Webwerkstatt:** Öffnet man eine ZIP-Datei, in der `pruefung.json` steckt, zeigt die Webwerkstatt die Aufgaben daraus und blendet alle Hilfen aus. Der Aufbau steht oben in `web.js`.
 
 ## Gut zu wissen
 
 - Die Seiten laden die Dateien in einer festen Reihenfolge, sie steht unten in jeder HTML-Datei.
-- Hinter jedem Namen steht dort eine Versionsnummer, zum Beispiel `?v=47`. Zählt man sie überall hoch, holen sich alle Browser sofort die neue Fassung. Ohne das dauert es bis zu zehn Minuten.
-- Nichts wird verschickt. Auf dem Gerät speichern nur der Tippberg (Spielstand), die Linie 1.7 (Stempel), der Ardubot-Führerschein (Felder, Sterne, Programme), das Studio GBR (Aufträge, Tempo, Sterne) und das Üben für die Mathematikprüfung (Fahnen) etwas, und auch das nur, wenn man das Häkchen dafür setzt. Videos von YouTube laden erst nach einem Klick.
+- Hinter jedem Namen steht dort eine Versionsnummer, zum Beispiel `?v=48`. Zählt man sie überall hoch, holen sich alle Browser sofort die neue Fassung. Ohne das dauert es bis zu zehn Minuten.
+- Nichts wird verschickt. Auf dem Gerät speichern nur der Tippberg (Spielstand), die Linie 1.7 (Stempel), der Ardubot-Führerschein (Felder, Sterne, Programme), das Studio GBR (Aufträge, Tempo, Sterne), die Pixakothek (Bilder, Spuren) und das Üben für die Mathematikprüfung (Fahnen) etwas, und auch das nur, wenn man das Häkchen dafür setzt. Videos von YouTube laden erst nach einem Klick.
