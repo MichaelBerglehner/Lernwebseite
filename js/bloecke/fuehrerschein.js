@@ -196,6 +196,7 @@ const FUEHRERSCHEIN = (() => {
     )}</div><div role="group" aria-label="Farbe">${FARBEN.map((f, i) => `<button type="button" class="farbe" data-farbe="${i}" style="background:${f}" aria-pressed="${i == S.farbe}" aria-label="Farbe ${i + 1}"></button>`).join("")}</div></div>`;
 
   function oben(p) {
+    BLOCKSTAND.hole("prefetch");
     const n = geschafft();
     return `<section class="fs">${karte(p)}<div class="fs-tafel"><h3>Mach den Ardubot-Führerschein!</h3>
   <p>${n ? `Du hast <b>${n} von ${N}</b> Feldern${gold() ? `, davon ${gold()} in Gold` : ""}.` : "Der Ardubot ist fertig gebaut. Ihm fehlt nur jemand, der ihn programmiert: du! In zehn Theoriestunden mit Tieren lernst du, wie das geht. Danach folgen vier Fahrstunden."} Jede geschaffte Stunde füllt ein Feld, viele Sterne machen es golden.</p>

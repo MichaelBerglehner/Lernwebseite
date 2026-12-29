@@ -59,6 +59,18 @@ const BLOCKSTAND = {
     "js/bloecke/editor",
     "js/bloecke/blockwerkstatt",
   ];
+  // Alle Dateien gleichzeitig holen. Ausgeführt werden sie erst in lade(), der Reihe nach. Die Übersicht holt sie
+  // schon einmal mit "prefetch", dann ist die Werkstatt nach dem Klick auf eine Kachel sofort da.
+  const geholt = new Set();
+  BLOCKSTAND.hole = (art = "preload") => {
+    if (geholt.has(art)) return;
+    geholt.add(art);
+    DATEIEN.forEach(f =>
+      document.head.append(
+        Object.assign(document.createElement("link"), { rel: art, as: "script", href: f + ".js" + VERSION }),
+      ),
+    );
+  };
   let geladen = null;
   const da = new Set();
   // Auch die freie Werkstatt auf der Seite "Programme" lädt so
@@ -66,6 +78,7 @@ const BLOCKSTAND = {
     (geladen =
       geladen ||
       (async () => {
+        BLOCKSTAND.hole();
         for (const f of DATEIEN) {
           if (da.has(f)) continue;
           await new Promise((ja, nein) => {
