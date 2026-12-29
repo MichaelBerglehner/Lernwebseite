@@ -57,6 +57,7 @@ Diese Dateien machen aus den Inhalten die fertigen Seiten. Oben in jeder Datei s
 | `ardubot.js` | schickt ein Programm per USB-Kabel auf den echten Ardubot und liest Messwerte |
 | `einrichten.js` | Seite `ardubot.html` |
 | `frei.js` | Seite `blockwerkstatt.html` |
+| `pruefung.js` | Prüfungsmodus: Öffnet man in der Blockwerkstatt eine Prüfungsdatei, erscheinen Aufgaben, Uhr und „Abgeben“. Die Aufgaben selbst stehen nicht auf der Webseite. Oben in der Datei steht der Aufbau. |
 | `fuehrerschein.js` | Führerschein über den Kacheln, Code mit 7 Zeichen, Ohren und Farbe, Ausdruck |
 | `aussehen.js` | zeichnet den Ardubot |
 | `klang.js` | Geräusche |
@@ -111,5 +112,5 @@ Diese Dateien machen aus den Inhalten die fertigen Seiten. Oben in jeder Datei s
 ## Gut zu wissen
 
 - Die Seiten laden die Dateien in einer festen Reihenfolge, sie steht unten in jeder HTML-Datei.
-- Hinter jedem Namen steht dort eine Versionsnummer, zum Beispiel `?v=42`. Zählt man sie überall hoch, holen sich alle Browser sofort die neue Fassung. Ohne das dauert es bis zu zehn Minuten.
+- Hinter jedem Namen steht dort eine Versionsnummer, zum Beispiel `?v=43`. Zählt man sie überall hoch, holen sich alle Browser sofort die neue Fassung. Ohne das dauert es bis zu zehn Minuten.
 - Nichts wird verschickt. Auf dem Gerät speichern nur der Tippberg (Spielstand), die Linie 1.7 (Stempel), der Ardubot-Führerschein (Felder, Sterne, Programme) und das Üben für die Mathematikprüfung (Fahnen) etwas, und auch das nur, wenn man das Häkchen dafür setzt. Videos von YouTube laden erst nach einem Klick.

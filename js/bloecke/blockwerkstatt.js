@@ -1,6 +1,7 @@
 /* Rahmen der Blockwerkstatt: links Aufgabe, Welt und Startknopf, rechts Palette, Programm und Python.
    BLOCKWERKSTATT.bau(Element, Schritt, { gut, ort, folie }) baut eine Aufgabe auf. Die Angaben zu einem Schritt stehen
-   in aufgabe.js. Mit frei: true gibt es keine Aufgabe, nur Bausteine und eine Welt (blockwerkstatt.html). */
+   in aufgabe.js. Mit frei: true gibt es keine Aufgabe, nur Bausteine und eine Welt (blockwerkstatt.html).
+   Mit pruefung: { geaendert } sagt die Werkstatt nicht, ob etwas richtig ist (siehe pruefung.js). */
 const BLOCKWERKSTATT = (() => {
   const { ausPython, python, pythonText, inWelt, jeder, B } = SPRACHE;
   const esc = t => String(t).replace(/&/g, "&amp;").replace(/</g, "&lt;");
@@ -61,7 +62,8 @@ const BLOCKWERKSTATT = (() => {
       .replace(/… … …/, "…")
       .trim();
 
-  function bau(el, s, { gut, ort, folie, frei }) {
+  function bau(el, s, { gut, ort, folie, frei, pruefung }) {
+    frei = frei || !!pruefung;
     const vorhersage = s.modus == "vorhersage";
     const N = s.stufen.length;
     const welt = s.welt.art;
@@ -74,6 +76,7 @@ const BLOCKWERKSTATT = (() => {
     let E = null;
     let nr = 0; // Karte
     let kartenOk = [];
+    let getestet = []; // im Prüfungsmodus: Auf dieser Karte lief das Programm seit der letzten Änderung
     let gewaehlt = null; // Feld beim Vorhersagen
     let drehung = 0;
     let tippen = false; // Python selbst tippen
@@ -89,8 +92,8 @@ const BLOCKWERKSTATT = (() => {
     });
 
     el.className = `bw w-${welt}${vorhersage ? " vorhersage" : ""}${s.nurPython ? " nur-python" : ""}`;
-    el.innerHTML = `<div class="bw-links"><div class="bw-text"></div><div class="bw-tafel"><div class="bw-welt"></div><div class="bw-meldung" role="status" hidden></div></div><div class="bw-anzeigen"><div class="bw-karten" hidden></div><div class="bw-fuehler" hidden></div><div class="bw-speicher" hidden></div></div><ul class="bw-ziele" hidden></ul><div class="bw-knoepfe"><button type="button" class="bw-start"></button><button type="button" class="bw-schritt">${ZEICHEN.schritt}<span>Schritt</span></button><button type="button" class="bw-neu" aria-label="Zurück an den Anfang" title="Zurück an den Anfang">${ZEICHEN.neu}</button><label class="bw-tempo" title="Tempo">${ZEICHEN.schnecke}<input type="range" min="0" max="4" step="1" aria-label="Tempo">${ZEICHEN.hase}</label>${welt == "arena" && !vorhersage ? `<button type="button" class="bw-echt">${ZEICHEN.robo}<span>Echter Ardubot</span></button>` : ""}</div></div>
-<div class="bw-rechts"><div class="bw-kopf">${F && F.length > 1 ? `<div class="bw-figuren" role="group" aria-label="Figur">${F.map((f, i) => `<button type="button" data-f="${f}" aria-pressed="${!i}"><img src="bilder/bloecke/${s.welt.figuren[f].bild || f}.svg" alt="">${s.welt.figuren[f].name}</button>`).join("")}</div>` : ""}<p class="bw-anzahl" role="status"></p><div class="bw-werk">${s.datei ? `<button type="button" class="bw-speichern" aria-label="Als Datei speichern" title="Als Datei speichern">${ZEICHEN.speichern}</button><button type="button" class="bw-oeffnen" aria-label="Datei öffnen" title="Datei öffnen">${ZEICHEN.oeffnen}</button>` : ""}<button type="button" class="bw-ton" hidden></button><button type="button" class="bw-zurueck" aria-label="Rückgängig" title="Rückgängig">${ZEICHEN.zurueck}</button><button type="button" class="bw-vor" aria-label="Wiederholen" title="Wiederholen">${ZEICHEN.vor}</button><button type="button" class="bw-leeren" aria-label="Alles löschen" title="Alles löschen">${ZEICHEN.leeren}</button><button type="button" class="bw-py" aria-pressed="false">Python</button></div></div>
+    el.innerHTML = `<div class="bw-links"><div class="bw-text"></div><div class="bw-tafel"><div class="bw-welt"></div><div class="bw-meldung" role="status" hidden></div></div><div class="bw-anzeigen"><div class="bw-karten" hidden></div><div class="bw-fuehler" hidden></div><div class="bw-speicher" hidden></div></div><ul class="bw-ziele" hidden></ul><div class="bw-knoepfe"><button type="button" class="bw-start"></button><button type="button" class="bw-schritt">${ZEICHEN.schritt}<span>Schritt</span></button><button type="button" class="bw-neu" aria-label="Zurück an den Anfang" title="Zurück an den Anfang">${ZEICHEN.neu}</button><label class="bw-tempo" title="Tempo">${ZEICHEN.schnecke}<input type="range" min="0" max="4" step="1" aria-label="Tempo">${ZEICHEN.hase}</label>${welt == "arena" && !vorhersage && !pruefung ? `<button type="button" class="bw-echt">${ZEICHEN.robo}<span>Echter Ardubot</span></button>` : ""}</div></div>
+<div class="bw-rechts"><div class="bw-kopf">${F && F.length > 1 ? `<div class="bw-figuren" role="group" aria-label="Figur">${F.map((f, i) => `<button type="button" data-f="${f}" aria-pressed="${!i}"><img src="${BLOCKSTAND.bild(s.welt.figuren[f].bild || f)}" alt="">${s.welt.figuren[f].name}</button>`).join("")}</div>` : ""}<p class="bw-anzahl" role="status"></p><div class="bw-werk">${s.datei ? `<button type="button" class="bw-speichern" aria-label="Als Datei speichern" title="Als Datei speichern">${ZEICHEN.speichern}</button><button type="button" class="bw-oeffnen" aria-label="Datei öffnen" title="Datei öffnen">${ZEICHEN.oeffnen}</button>` : ""}<button type="button" class="bw-ton" hidden></button><button type="button" class="bw-zurueck" aria-label="Rückgängig" title="Rückgängig">${ZEICHEN.zurueck}</button><button type="button" class="bw-vor" aria-label="Wiederholen" title="Wiederholen">${ZEICHEN.vor}</button><button type="button" class="bw-leeren" aria-label="Alles löschen" title="Alles löschen">${ZEICHEN.leeren}</button><button type="button" class="bw-py" aria-pressed="false">Python</button></div></div>
 <div class="bw-mitte"><div class="bw-palette" role="group" aria-label="Bausteine"></div><div class="bw-feld" aria-label="Dein Programm"></div><div class="bw-python" hidden><div class="bw-code" aria-label="Dein Programm in Python"></div><textarea hidden spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Python tippen"></textarea><p class="bw-pyfehler" role="status" hidden></p><button type="button" class="bw-tippen">Selbst tippen</button></div></div><div class="bw-tipp"></div><p class="nur-vorlesen" aria-live="polite"></p></div>`;
     const q = x => el.querySelector(x);
 
@@ -276,8 +279,12 @@ const BLOCKWERKSTATT = (() => {
         beiAenderung: X => {
           if (!E) return;
           // Gemerkt wird nur, was jemand selbst geändert hat, nicht das Programm vom Anfang
-          if (!laedt) BLOCKSTAND.prog[platz()] = gezeigt = JSON.stringify({ p: X.prog, v: variablen });
+          if (!laedt) {
+            BLOCKSTAND.prog[platz()] = gezeigt = JSON.stringify({ p: X.prog, v: variablen });
+            pruefung?.geaendert?.();
+          }
           kartenOk = [];
+          getestet = [];
           malKarten();
           zurueckgesetzt();
           malZahl();
@@ -429,7 +436,7 @@ const BLOCKWERKSTATT = (() => {
       const n = karten();
       k.hidden = n < 2;
       if (n < 2) return;
-      k.innerHTML = `<span>Karte</span>${Array.from({ length: n }, (_, i) => `<button type="button" data-n="${i}" aria-pressed="${i == nr}" class="${kartenOk[i] ? "ok" : ""}">${i + 1}</button>`).join("")}`;
+      k.innerHTML = `<span>Karte</span>${Array.from({ length: n }, (_, i) => `<button type="button" data-n="${i}" aria-pressed="${i == nr}" class="${kartenOk[i] ? "ok" : getestet[i] ? "war" : ""}"${getestet[i] ? ` title="Karte ${i + 1}, schon getestet"` : ""}>${i + 1}</button>`).join("")}`;
       k.querySelectorAll("button").forEach(
         b =>
           (b.onclick = () => {
@@ -501,10 +508,13 @@ const BLOCKWERKSTATT = (() => {
     q(".bw-oeffnen")?.addEventListener("click", () => {
       const e = document.createElement("input");
       e.type = "file";
-      e.accept = ".json,application/json";
+      e.accept = frei ? ".json,.html" : ".json,application/json";
       e.onchange = async () => {
         try {
-          const d = JSON.parse(await e.files[0].text());
+          const text = await e.files[0].text();
+          if (frei && !pruefung && /"art":\s*"Blockprüfung"/.test(text))
+            return await BLOCKSTAND.pruefung(text);
+          const d = JSON.parse(text);
           if (d.art != "Blockwerkstatt") throw 0;
           if (d.welt != welt) return meldung("Diese Datei gehört zu einer anderen Aufgabe.", "falsch");
           (d.variablen || []).forEach(v => variablen.includes(v) || variablen.push(String(v)));
@@ -537,6 +547,7 @@ const BLOCKWERKSTATT = (() => {
     function zurueckgesetzt() {
       if (L?.laeuft) halt();
       if (!frisch) {
+        cancelAnimationFrame(bildAn); // Die letzten Bewegungen laufen vielleicht noch aus
         W.neu();
         frisch = true;
         L = null;
@@ -666,6 +677,12 @@ const BLOCKWERKSTATT = (() => {
         E.sauber();
         pyZeile(null);
         if (e.id) E.fehler(e.id);
+        if (pruefung && !e.id) {
+          if (!E.anzahl()) return meldung("Dein Programm ist noch leer.");
+          getestet[nr] = true;
+          malKarten();
+          return meldung("Das Programm ist zu Ende.");
+        }
         return meldung(e.id ? e.m : "", "falsch");
       }
       const spaet = f => setTimeout(f, W.stetig ? 60 : Math.min(500, TEMPO[BLOCKSTAND.tempo]));

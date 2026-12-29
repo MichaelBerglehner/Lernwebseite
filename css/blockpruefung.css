@@ -1,0 +1,714 @@
+/* Prüfungsmodus der Blockwerkstatt (js/bloecke/pruefung.js): Startseite, Kopfzeile, Fragen und Abgabe.
+   Die Werkstatt selbst steht in bloecke.css. Alles hier beginnt mit bp-. */
+.in-pruefung > :not(.bp):not(dialog) {
+  display: none !important;
+}
+
+.bp {
+  display: grid;
+  grid-template: auto minmax(0, 1fr) / minmax(0, 1fr);
+  min-height: 100dvh;
+  background: var(--stein);
+}
+
+.bp button {
+  font-family: Poppins, sans-serif;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.bp-k {
+  min-height: 46px;
+  padding: 6px 20px;
+  border: 2.5px solid var(--ink);
+  border-radius: 12px;
+  background: #fff;
+  color: var(--ink);
+  font-size: 17px;
+}
+
+.bp-k:hover {
+  background: #ffe14d;
+}
+
+.bp-k.haupt {
+  background: var(--ink);
+  color: #fff;
+}
+
+.bp-k.haupt:hover {
+  background: #2f3b40;
+}
+
+/* ---------- Startseite ---------- */
+.bp-start {
+  grid-row: 1/-1;
+  display: grid;
+  place-items: center;
+  padding: 18px;
+}
+
+.bp-start form {
+  position: relative;
+  display: grid;
+  gap: 10px;
+  width: min(700px, 100%);
+  padding: 26px 32px 28px;
+  border: 3px solid var(--ink);
+  border-radius: 20px;
+  background: #fff;
+}
+
+.bp-start h1 {
+  padding-right: 120px;
+  font-size: clamp(26px, 3.4vw, 36px);
+}
+
+.bp-start img {
+  position: absolute;
+  top: 14px;
+  right: 22px;
+  width: 104px;
+  height: 104px;
+}
+
+.bp-gross {
+  padding-right: 120px;
+  font-size: 19px;
+  font-weight: 700;
+}
+
+.bp-start label {
+  margin-top: 8px;
+  font-weight: 700;
+}
+
+.bp-start input {
+  min-height: 52px;
+  padding: 4px 14px;
+  border: 2.5px solid var(--ink);
+  border-radius: 12px;
+  font-size: 20px;
+}
+
+.bp-start .falsch {
+  color: var(--nein);
+  font-weight: 700;
+}
+
+.bp-start .falsch:empty {
+  display: none;
+}
+
+.bp-start ul {
+  margin: 6px 0 8px;
+  padding-left: 22px;
+}
+
+.bp-start li + li {
+  margin-top: 4px;
+}
+
+.bp-knoepfe {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+/* ---------- Kopfzeile mit den Nummern der Aufgaben ---------- */
+.bp > header {
+  display: flex;
+  align-items: center;
+  gap: 8px 22px;
+  padding: 9px max(16px, calc((100vw - 1640px) / 2));
+}
+
+.bp-wer {
+  display: grid;
+  margin: 0;
+  line-height: 1.25;
+}
+
+.bp-wer b {
+  max-width: 250px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.bp-wer span {
+  font-size: 15px;
+}
+
+.bp nav {
+  display: flex;
+  flex: 1;
+  justify-content: center;
+  gap: 8px;
+}
+
+.bp nav button {
+  position: relative;
+  width: 46px;
+  height: 46px;
+  padding: 0;
+  border: 2.5px solid #fff;
+  border-radius: 12px;
+  background: none;
+  color: #fff;
+  font-size: 19px;
+}
+
+.bp nav .teil {
+  background: linear-gradient(to top, #ffffff66 50%, #0000 50%);
+}
+
+.bp nav .voll {
+  background: #fff;
+  color: var(--ink);
+}
+
+.bp nav [aria-current] {
+  border-color: var(--ink);
+  background: #ffe14d;
+  color: var(--ink);
+  box-shadow: 0 0 0 2.5px #ffe14d;
+}
+
+.bp-zeit {
+  margin: 0;
+  min-width: 116px;
+  text-align: right;
+  white-space: nowrap;
+}
+
+.bp-zeit.knapp {
+  padding: 5px 12px;
+  border-radius: 10px;
+  background: #ffe14d;
+  color: var(--ink);
+  font-weight: 700;
+}
+
+.bp > header .bp-ab {
+  min-height: 44px;
+}
+
+/* ---------- Aufgabe mit Pfeilen links und rechts ---------- */
+.bp > main:not(.bp-start) {
+  display: grid;
+  grid-template-columns: 74px minmax(0, 1fr) 92px;
+  align-items: center;
+  gap: 8px;
+  min-height: 0;
+  padding: 14px max(8px, calc((100vw - 1640px) / 2));
+}
+
+.bp-pfeil {
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  font-size: 15px;
+}
+
+.bp-pfeil b {
+  font: inherit;
+}
+
+.bp-pfeil span {
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  border: 3px solid var(--ink);
+  border-radius: 50%;
+  background: #fff;
+}
+
+.bp-pfeil.vor span {
+  width: 76px;
+  height: 76px;
+}
+
+.bp-pfeil svg {
+  width: 30px;
+  height: 30px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.bp-pfeil.vor svg {
+  width: 40px;
+  height: 40px;
+}
+
+.bp-pfeil.rueck svg {
+  transform: scaleX(-1);
+}
+
+.bp-pfeil:hover span {
+  background: #ffe14d;
+}
+
+.bp-pfeil:disabled {
+  visibility: hidden;
+}
+
+.bp-pfeil.vor[hidden] {
+  display: grid !important;
+  visibility: hidden;
+}
+
+.bp-karte {
+  display: grid;
+  grid-template: auto minmax(0, 1fr) / minmax(0, 1fr);
+  align-self: stretch;
+  min-height: 0;
+  border: 3px solid var(--ink);
+  border-radius: 18px;
+  background: #fff;
+  overflow: hidden;
+}
+
+.bp-titel {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 9px 18px;
+  border-bottom: 3px solid var(--ink);
+  background: #8fe0cf;
+}
+
+.bp-titel h2 {
+  font-size: 23px;
+}
+
+.bp-titel h2:focus {
+  outline: 0;
+}
+
+.bp-titel p {
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.bp-stapel,
+.bp-blatt {
+  min-height: 0;
+}
+
+.bp-blatt button {
+  border-radius: 10px;
+}
+
+.bp .inhalt .bw-werk .bw-ton {
+  display: none;
+}
+
+.inhalt .bw-karten .war::after {
+  content: "";
+  position: absolute;
+  bottom: 2px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.bp-hinweis {
+  position: fixed;
+  z-index: 9;
+  top: 76px;
+  left: 50%;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: max-content;
+  max-width: 92vw;
+  padding: 10px 10px 10px 20px;
+  border: 3px solid var(--ink);
+  border-radius: 14px;
+  background: #ffe14d;
+  font-weight: 700;
+  transform: translateX(-50%);
+}
+
+.bp-hinweis button {
+  width: 36px;
+  height: 36px;
+  border: 0;
+  background: none;
+  font-size: 24px;
+  line-height: 1;
+}
+
+/* ---------- Programme zum Ansehen ---------- */
+.bp-programm {
+  overflow: auto;
+  font-size: 16px;
+}
+
+.bp-programm .bw-bild {
+  font-size: inherit;
+}
+
+.bp-feld .bp-programm {
+  flex: 1;
+  padding: 14px 18px;
+  background: #fbfaf5 radial-gradient(#cfcabb 1px, #0000 1.5px) 0 0/22px 22px;
+  font-size: 17px;
+}
+
+/* ---------- Fragen ---------- */
+.bp-fragen {
+  display: grid;
+  align-content: start;
+  gap: 14px 18px;
+  height: 100%;
+  padding: 16px 20px 18px;
+  overflow: auto;
+}
+
+.bp-fragen > :not(.mit) {
+  grid-column: 1/-1;
+}
+
+.bp-text {
+  font-size: 17.5px;
+}
+
+.bp-fragen section.mit {
+  display: grid;
+  gap: 12px;
+  align-content: start;
+  padding: 10px 14px 14px;
+  border: 2.5px solid var(--ink);
+  border-radius: 14px;
+  background: #fbfaf5;
+}
+
+.bp-antworten {
+  display: grid;
+  gap: 14px;
+  align-content: start;
+}
+
+.bp-fragen fieldset {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.bp-fragen legend {
+  margin-bottom: 6px;
+  padding: 0;
+  font-weight: 700;
+}
+
+.bp-fragen fieldset div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.bp-fragen fieldset label {
+  position: relative;
+  cursor: pointer;
+}
+
+.bp-fragen fieldset input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+}
+
+.bp-fragen fieldset span {
+  display: block;
+  padding: 7px 15px;
+  border: 2.5px solid var(--ink);
+  border-radius: 11px;
+  background: #fff;
+}
+
+.bp-fragen fieldset label:hover span {
+  background: #fff3b0;
+}
+
+.bp-fragen fieldset :checked + span {
+  background: var(--ink);
+  color: #fff;
+}
+
+.bp-fragen fieldset :focus-visible + span {
+  outline: 3px solid var(--ink);
+  outline-offset: 3px;
+}
+
+.bp-fragen select,
+.bp-zahl input {
+  min-height: 46px;
+  padding: 4px 12px;
+  border: 2.5px solid var(--ink);
+  border-radius: 11px;
+  background: #fff;
+  color: inherit;
+  font: inherit;
+  font-weight: 700;
+}
+
+.bp-liste,
+.bp-zahl {
+  display: grid;
+  gap: 6px;
+  font-weight: 700;
+}
+
+.bp-liste select {
+  width: 100%;
+}
+
+.bp-zahl input {
+  width: 130px;
+  font-size: 21px;
+}
+
+.bp-satz {
+  font-size: 17.5px;
+}
+
+.bp-satz select {
+  margin: 0 4px;
+}
+
+.bp-fragen .ohne .bp-antworten {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 34px;
+}
+
+/* ---------- Abgabe ---------- */
+.bp-ende {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 22px;
+  height: 100%;
+  padding: 16px 20px;
+  overflow: auto;
+}
+
+.bp-ende ol {
+  display: grid;
+  align-content: start;
+  gap: 5px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.bp-ende li button {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 40px;
+  padding: 2px 12px 2px 4px;
+  border: 2px solid #0000;
+  background: #f3efe6;
+  color: var(--ink);
+  font-size: 16px;
+  text-align: left;
+}
+
+.bp-ende li button:hover {
+  border-color: var(--ink);
+}
+
+.bp-ende li b {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border: 2.5px solid var(--ink);
+  border-radius: 9px;
+  background: #fff;
+}
+
+.bp-ende li span {
+  flex: 1;
+}
+
+.bp-ende li i {
+  color: var(--nein);
+  font-style: normal;
+  white-space: nowrap;
+}
+
+.bp-ende .teil i {
+  color: #7a4b00;
+}
+
+.bp-ende .voll i {
+  color: var(--ok);
+}
+
+.bp-rechts {
+  display: grid;
+  align-content: start;
+  justify-items: start;
+  gap: 12px;
+  font-size: 18px;
+}
+
+.bp-rechts h3 {
+  font-size: 25px;
+}
+
+/* ---------- Computer und Tablet quer: alles passt auf einen Bildschirm ---------- */
+@media (min-width: 900px) and (min-height: 520px) {
+  .bp {
+    height: 100dvh;
+  }
+  .bp-blatt {
+    height: 100%;
+  }
+  .bp-stapel {
+    height: 100%;
+  }
+  .bp-fragen.g1,
+  .bp-fragen.g2,
+  .bp-fragen.g4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .bp-fragen.g3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .bp-fragen.g1 section.mit {
+    grid-column: 1/-1;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 28px;
+    padding: 20px 24px;
+  }
+  .bp-fragen.g1 .bp-programm,
+  .bp-feld .bp-programm {
+    font-size: 19px;
+  }
+  .bp-fragen.g4 section.mit {
+    grid-template-columns: minmax(0, 1fr) minmax(200px, 44%);
+    align-content: center;
+    align-items: center;
+    padding: 4px 14px 4px 8px;
+  }
+}
+
+@media (min-width: 900px) and (min-height: 520px) and (max-height: 700px) {
+  .bp > main:not(.bp-start) {
+    padding-block: 9px;
+  }
+  .bp-titel {
+    padding-block: 6px;
+  }
+  .bp-fragen {
+    gap: 9px 14px;
+    padding-block: 11px;
+  }
+  .bp-antworten {
+    gap: 11px;
+  }
+  .bp-fragen fieldset span {
+    padding: 5px 13px;
+  }
+  .bp-programm {
+    font-size: 14.5px;
+  }
+  .bp-fragen.g1 .bp-programm,
+  .bp-feld .bp-programm {
+    font-size: 17px;
+  }
+  .bp-start form {
+    gap: 7px;
+    padding-block: 18px;
+  }
+}
+
+/* ---------- Handy und Tablet hochkant ---------- */
+@media not all and (min-width: 900px) and (min-height: 520px) {
+  .bp > header {
+    flex-wrap: wrap;
+    padding-inline: 12px;
+  }
+  .bp nav {
+    order: 3;
+    flex: 1 0 100%;
+    gap: 5px;
+  }
+  .bp nav button {
+    flex: 1;
+    height: 42px;
+    max-width: 60px;
+  }
+  .bp-zeit {
+    margin-left: auto;
+  }
+  .bp > main:not(.bp-start) {
+    grid-template: auto auto / 1fr 1fr;
+    align-items: start;
+    align-content: start;
+  }
+  .bp-karte {
+    grid-column: 1/-1;
+    grid-row: 1;
+  }
+  .bp-pfeil.rueck {
+    justify-self: start;
+  }
+  .bp-pfeil.vor {
+    justify-self: end;
+  }
+  .bp-ende {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .bp-start h1,
+  .bp-gross {
+    padding-right: 84px;
+  }
+  .bp-start img {
+    width: 78px;
+    height: 78px;
+  }
+}
+
+/* ---------- Große Bildschirme: Fragen und Startseite größer ---------- */
+@media (min-width: 1600px) and (min-height: 850px) {
+  .bp-fragen,
+  .bp-ende {
+    padding: 26px 32px;
+    font-size: 21px;
+  }
+  .bp-text,
+  .bp-satz {
+    font-size: 22px;
+  }
+  .bp-programm,
+  .bp-fragen.g1 .bp-programm,
+  .bp-feld .bp-programm {
+    font-size: 21px;
+  }
+  .bp-fragen section.mit {
+    padding: 18px 24px;
+  }
+  .bp-ende li button,
+  .bp-start form {
+    font-size: 19px;
+  }
+  .bp-start form {
+    width: 820px;
+  }
+}

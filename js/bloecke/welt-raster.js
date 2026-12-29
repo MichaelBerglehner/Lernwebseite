@@ -13,11 +13,12 @@
               Ohne Angabe: alles aufsammeln und zum Ziel kommen, wenn es das auf der Karte gibt.
      sammeln: false, fuettern: false    diese Dinge müssen am Ende nicht erledigt sein
      schildStart: [3, 5, 1]             beim Tier steht ein Schild, eine Zahl je Karte. Darüber braucht es eine Reihe _
-   Die Themen mit Figur, Bildern und Texten stehen bei THEMA. */
+     texte: { figur: "hamster", … }     ändert einzelne Angaben des Themas, zum Beispiel für ein neues Tier
+   Die Themen mit Figur, Bildern und Texten stehen bei THEMA. loch ist ein Bild für die Plätze o, plaetze ihr Name,
+   kein: "kein" steht dort, wo es „Hier liegt kein …“ heißen muss und nicht „keine …“. */
 const WELTEN = {};
 {
   const { Halt } = LAUF;
-  const VERSION = (document.currentScript?.src.match(/\?.*$/) || [""])[0];
   const C = 60; // Größe eines Feldes
   const R = [
     [0, -1],
@@ -45,6 +46,7 @@ const WELTEN = {};
       ziel: "napf",
       ding: "knochen",
       dinge: ["Knochen", "Knochen"],
+      kein: "kein",
       boden: "#cdeaa6",
       raster: "#b4d98a",
       stoss: "Autsch! Da kommt Wastl nicht durch.",
@@ -96,6 +98,7 @@ const WELTEN = {};
       ziel: "tasche",
       ding: "ball",
       dinge: ["Ball", "Bälle"],
+      kein: "kein",
       boden: "#fbe3a6",
       raster: "#edd08a",
       stoss: "Autsch! Da kommt Rosi nicht durch.",
@@ -120,6 +123,7 @@ const WELTEN = {};
       ziel: "stall",
       ding: "futtersack",
       dinge: ["Futtersack", "Futtersäcke"],
+      kein: "kein",
       boden: "#e7d6ae",
       raster: "#d8c490",
       stoss: "Halt! Da kommt der Futterwagen nicht durch.",
@@ -140,7 +144,7 @@ const WELTEN = {};
   const TIERE = ["loewe", "elefant", "robbe", "giraffe"];
 
   const bild = (n, x, y, g = C, extra = "") =>
-    `<image href="bilder/bloecke/${n}.svg${VERSION}" x="${x - g / 2}" y="${y - g / 2}" width="${g}" height="${g}" ${extra}/>`;
+    `<image href="${BLOCKSTAND.bild(n)}" x="${x - g / 2}" y="${y - g / 2}" width="${g}" height="${g}" ${extra}/>`;
 
   WELTEN.raster = (def, stufe, nr = 0) => {
     const o = { ...def, ...stufe };
@@ -244,7 +248,7 @@ const WELTEN = {};
           throw new Halt(
             pilz
               ? "Pfui! Das ist ein Fliegenpilz. Der ist giftig."
-              : `Hier liegt ${{ Knochen: "kein", Ball: "kein", Futtersack: "kein" }[th.dinge?.[0]] || "keine"} ${th.dinge?.[0] || "Ding"}.`,
+              : `Hier liegt ${th.kein || "keine"} ${th.dinge?.[0] || "Ding"}.`,
           );
         }
         D.splice(i, 1);
@@ -332,7 +336,8 @@ const WELTEN = {};
       if (Z.ablegen) {
         let n = 0;
         K.forEach((z, y) => z.forEach((c, x) => (n += c == "o" && !an(x, y).some(e => e.gelegt))));
-        if (n) return nein(n == 1 ? "Ein Platz ist noch leer." : `${n} Plätze sind noch leer.`);
+        const [einer, viele] = th.plaetze || ["Ein Platz", "Plätze"];
+        if (n) return nein(n == 1 ? `${einer} ist noch leer.` : `${n} ${viele} sind noch leer.`);
       }
       if (K.some(z => z.includes("F")) && zeichen(Z.x, Z.y) != "F") return nein(th.fehlt);
       if (ziel.meldung !== undefined) {
@@ -417,6 +422,7 @@ const WELTEN = {};
         if (c == "#" && th.reihum) return bild(th.wand[nummer++ % th.wand.length], a, b, C * 1.06);
         if (c == "#") return bild(th.wand[zufall(x, y, th.wand.length)], a, b, C * 1.06);
         if (c == "F") return bild(th.ziel, a, b, C * 1.02);
+        if (c == "o" && th.loch) return bild(th.loch, a, b, C);
         if (c == "o")
           return `<circle cx="${a}" cy="${b}" r="20" fill="#ffffff80" stroke="#111" stroke-width="2.6" stroke-dasharray="6 6"/>`;
         return "";

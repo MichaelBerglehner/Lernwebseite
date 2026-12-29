@@ -14,7 +14,10 @@
      speicher: "spiel"      alle Schritte einer Stunde mit demselben Namen arbeiten am selben Programm weiter
      datei: "Mein Spiel"    Knöpfe zum Speichern und Öffnen
 
-   Wer eine schwere Stufe löst, bekommt die leichteren dazu. Gelöst ist der Schritt ab der ersten Stufe. */
+   Wer eine schwere Stufe löst, bekommt die leichteren dazu. Gelöst ist der Schritt ab der ersten Stufe.
+
+   BLOCKSTAND.bild("nuss") ist die Adresse eines Bildes. Stecken Bilder in einer Datei, zum Beispiel in einer
+   Prüfungsdatei, stehen sie in BLOCKSTAND.bilder. BLOCKSTAND.pruefung(Text) startet den Prüfungsmodus. */
 const BLOCKSTAND = {
   // Dinge und Futter, die in den Aufgaben vorkommen, für die Auswahlfelder
   liste: {
@@ -41,6 +44,7 @@ const BLOCKSTAND = {
   },
   sterne: {}, // "Titel der Stunde" + Nummer des Schritts: beste Stufe
   prog: {}, // zuletzt gebautes Programm je Stufe
+  bilder: {}, // eigene Bilder: Name -> "data:image/svg+xml;base64,…"
   python: false,
   tempo: 2,
 };
@@ -71,6 +75,7 @@ const BLOCKSTAND = {
       ),
     );
   };
+  BLOCKSTAND.bild = n => BLOCKSTAND.bilder[n] || `bilder/bloecke/${n}.svg${VERSION}`;
   let geladen = null;
   const da = new Set();
   // Auch die freie Werkstatt auf der Seite "Programme" lädt so
@@ -78,6 +83,7 @@ const BLOCKSTAND = {
     (geladen =
       geladen ||
       (async () => {
+        if (typeof BLOCKWERKSTATT != "undefined") return; // schon da, zum Beispiel in einer Prüfungsdatei
         BLOCKSTAND.hole();
         for (const f of DATEIEN) {
           if (da.has(f)) continue;
@@ -94,6 +100,26 @@ const BLOCKSTAND = {
         geladen = null;
         throw e;
       }));
+
+  // Prüfungsmodus: Die Aufgaben stehen in einer Datei, die man in der Blockwerkstatt öffnet
+  BLOCKSTAND.pruefung = async text => {
+    if (typeof BLOCKPRUEFUNG == "undefined") {
+      const dazu = (art, x) =>
+        new Promise((ja, nein) =>
+          document.head.append(
+            Object.assign(document.createElement(art), x, {
+              onload: ja,
+              onerror: () => nein(new Error(art)),
+            }),
+          ),
+        );
+      await Promise.all([
+        dazu("link", { rel: "stylesheet", href: "css/blockpruefung.css" + VERSION }),
+        dazu("script", { src: "js/bloecke/pruefung.js" + VERSION }),
+      ]);
+    }
+    return BLOCKPRUEFUNG.oeffne(text);
+  };
 
   /* Kleine Programme in Fragen und Texten: <div class="bl-code" data-welt="raster">vorwaerts()</div> wird zu
      Bausteinen. Mit data-py steht dasselbe in Python daneben, data-worte sind eigene Texte wie in den Aufgaben. */

@@ -177,14 +177,14 @@
       ).join("");
       const grund =
         o.hintergrund == "strand"
-          ? `<rect width="${BR}" height="${HO}" fill="${HINTERGRUND.strand}"/><image href="bilder/bloecke/strand.svg" width="${BR}" height="${HO}"/>`
+          ? `<rect width="${BR}" height="${HO}" fill="${HINTERGRUND.strand}"/><image href="${BLOCKSTAND.bild("strand")}" width="${BR}" height="${HO}"/>`
           : o.hintergrund == "meer"
-            ? `<rect width="${BR}" height="${HO}" fill="${HINTERGRUND.meer}"/>${sterne}<image href="bilder/bloecke/meer.svg" width="${BR}" height="${HO}"/>`
+            ? `<rect width="${BR}" height="${HO}" fill="${HINTERGRUND.meer}"/>${sterne}<image href="${BLOCKSTAND.bild("meer")}" width="${BR}" height="${HO}"/>`
             : `<rect width="${BR}" height="${HO}" fill="${HINTERGRUND[o.hintergrund] || "#fff"}"/>`;
       el.innerHTML = `<svg class="bw-karte bw-buehne" viewBox="-3 -3 ${BR + 6} ${HO + 6}" role="group" aria-label="Bühne"><defs><clipPath id="bw-rund${W.id}"><rect width="${BR}" height="${HO}" rx="14"/></clipPath></defs><g clip-path="url(#bw-rund${W.id})">${grund}<g class="bw-licht" hidden></g>${N.map(
         n => {
           const f = o.figuren[n];
-          return `<g class="bw-spieler" data-n="${n}"${f.klickbar === false ? "" : ` tabindex="0" role="button" aria-label="${f.name} anklicken"`}><image href="bilder/bloecke/${f.bild || n}.svg" x="${-(f.g || 90) / 2}" y="${-(f.g || 90) / 2}" width="${f.g || 90}" height="${f.g || 90}"/></g>`;
+          return `<g class="bw-spieler" data-n="${n}"${f.klickbar === false ? "" : ` tabindex="0" role="button" aria-label="${f.name} anklicken"`}><image href="${BLOCKSTAND.bild(f.bild || n)}" x="${-(f.g || 90) / 2}" y="${-(f.g || 90) / 2}" width="${f.g || 90}" height="${f.g || 90}"/></g>`;
         },
       ).join(
         "",
