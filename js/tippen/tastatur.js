@@ -5,8 +5,9 @@
    ruhe()                 alle Finger auf die Grundstellung
    druck(zeichen, gut)    Taste kurz grün oder rot aufleuchten lassen
    art({haende, farben, buchstaben, bekannt})   was zu sehen ist
-   TASTATUR.ort(zeichen)  liefert {taste, finger, gross}. Finger: 0 = linker kleiner Finger bis 3 = linker
-                          Zeigefinger, 4 = Daumen, 6 = rechter Zeigefinger bis 9 = rechter kleiner Finger */
+   TASTATUR.ort(zeichen)  liefert {taste, finger, gross, dritt}. Finger: 0 = linker kleiner Finger bis 3 = linker
+                          Zeigefinger, 4 = Daumen, 6 = rechter Zeigefinger bis 9 = rechter kleiner Finger
+                          gross: mit Umschalttaste, dritt: mit AltGr */
 const TASTATUR = (() => {
   const U = 48; // Abstand von Taste zu Taste
   // Jede Taste: Zeichen, Zeichen mit Umschalttaste, Finger
@@ -16,6 +17,8 @@ const TASTATUR = (() => {
     [1.75, "aA0 sS1 dD2 fF3 gG3 hH6 jJ6 kK7 lL8 öÖ9 äÄ9 #'9"],
     [1.25, "<>0 yY0 xX1 cC2 vV3 bB3 nN6 mM6 ,;7 .:8 -_9"],
   ];
+  // Dritte Belegung: Diese Zeichen gibt es mit AltGr. Auf der Tastatur stehen sie nur in Modul 1.3 (css/studio.css).
+  const DRITT = { "@": "q", "€": "e", "{": "7", "[": "8", "]": "9", "}": "0", "\\": "ß", "~": "+", "|": "<" };
   // Tasten ohne Schriftzeichen: Name, Reihe, Anfang, Breite, Beschriftung, Finger
   const SONDER = [
     ["zurueck", 0, 13, 2, "⟵", 9],
@@ -57,6 +60,9 @@ const TASTATUR = (() => {
     }),
   );
   SONDER.forEach(([n, r, x, b]) => (MITTE[n] = [x * U + (b * U - 4) / 2, r * U + 22]));
+  Object.entries(DRITT).forEach(
+    ([c, t]) => (ORT[c] = { taste: t, finger: ORT[t].finger, gross: false, dritt: true }),
+  );
   MITTE.enter = [14.35 * U, 1.9 * U + 22];
   ORT[" "] = { taste: "leer", finger: 4, gross: false };
   ORT["\n"] = { taste: "enter", finger: 9, gross: false };
@@ -101,10 +107,12 @@ const TASTATUR = (() => {
           const text = buchst
             ? `<text x="${f1(x * U + 9)}" y="${r * U + 21}">${t[1]}</text>`
             : `<text x="${f1(x * U + 9)}" y="${r * U + 19}" class="k">${oben}</text><text x="${f1(x * U + 9)}" y="${r * U + 37}" class="k">${unten}</text>`;
+          const d = Object.keys(DRITT).find(c => DRITT[c] == t[0]);
+          const drei = d ? `<text x="${f1(x * U + 25)}" y="${r * U + 37}" class="k d">${d}</text>` : "";
           const fuehl = "fj".includes(t[0])
             ? `<path d="M${f1(x * U + 14)} ${r * U + 36}h16" class="fuehl"/>`
             : "";
-          return taste(t[0], x, r, 1, text + fuehl, t[2], buchst ? "b" : "z");
+          return taste(t[0], x, r, 1, text + drei + fuehl, t[2], buchst ? "b" : "z");
         })
         .join(""),
     ).join("");
@@ -226,6 +234,10 @@ const TASTATUR = (() => {
         const u = o.finger < 5 ? "rechts" : "links";
         tasten[u].classList.add("an");
         greif(u == "links" ? 0 : 9, u);
+      }
+      if (o.dritt) {
+        tasten.altgr.classList.add("an");
+        greif(4, "altgr");
       }
       return o;
     }

@@ -14,6 +14,7 @@
    p      was der Folien-Check prüft, siehe REGELN. Ohne p hakt man den Auftrag selbst ab.
 
    Der Folien-Check liest die gespeicherte .pptx-Datei im Browser (pptx.js). Sie wird nicht hochgeladen.
+   Liste, Tipps und das Feld für die Datei baut js/lernen/dateicheck.js, wie bei Word in Modul 1.3.
    Eine Folie gibt man mit einem Wort aus ihrem Titel an, zum Beispiel "Marienplatz". */
 {
   const glatt = t =>
@@ -318,240 +319,19 @@
     },
   };
 
-  /* ---------- Klickwege: aus {Einfügen > Bilder} werden kleine Knöpfe ---------- */
-  const weg = t =>
-    String(t).replace(
-      /\{([^{}<]+)\}/g,
-      (_, w) =>
-        `<span class="weg">${w
-          .split(">")
-          .map(k => `<b>${k.trim()}</b>`)
-          .join('<i aria-hidden="true"></i>')}</span>`,
-    );
-  // In allen Texten des Moduls ersetzen
-  const ueberall = x => {
-    if (typeof x == "string") return /\{[^{}<]+\}/.test(x) ? weg(x) : x;
-    if (Array.isArray(x)) return x.map(ueberall);
-    if (x && typeof x == "object" && Object.getPrototypeOf(x) == Object.prototype) {
-      return Object.fromEntries(
-        Object.entries(x).map(([k, v]) => [k, k == "p" || k == "daten" ? v : ueberall(v)]),
-      );
-    }
-    return x;
-  };
-  if (THEMEN.i17?.kapitel) THEMEN.i17.kapitel = THEMEN.i17.kapitel.map(ueberall);
+  if (THEMEN.i17?.kapitel) THEMEN.i17.kapitel = THEMEN.i17.kapitel.map(DATEICHECK.ueberall);
 
-  /* Alle Aufträge prüfen: Liste mit true (erfüllt), einem Hinweis oder null (nicht prüfbar) */
-  const pruefe = (d, A) =>
-    A.map(a => {
-      if (!a.p) return null;
-      for (const [r, w] of Object.entries(a.p)) {
-        const e = REGELN[r](d, w);
-        if (e !== true) return e || "Hier fehlt noch etwas.";
-      }
-      return true;
-    });
-
-  const HAKEN = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13l5 5L20 6"/></svg>';
-  const kann = window.showOpenFilePicker && window.isSecureContext;
-
-  STUNDE.neu("powerpoint", {
+  DATEICHECK.art("powerpoint", {
     name: "Arbeite in PowerPoint",
-    pruefbar: true,
-    folie: "programm",
-    tipps: s =>
-      [
-        ...(s.dateien?.length
-          ? ["Erscheint in PowerPoint oben ein gelber Balken, klicke auf {Bearbeitung aktivieren}."]
-          : []),
-        "Speichere zuerst mit <b>Strg + S</b>. Zieh die Datei dann aus deinem Ordner auf das Feld „Folien-Check“. Meldet der Computer, dass die Datei gerade benutzt wird, schließ sie kurz in PowerPoint.",
-      ].map(weg),
-    html: s => {
-      const dateien =
-        s.dateien || s.infotext
-          ? `<p class="pp-dateien">${s.infotext ? '<button type="button" class="hell pp-lies">Info-Text lesen</button>' : ""}${(s.dateien || []).map(([n, u]) => `<a href="${u}" download>${n}</a>`).join("")}</p>`
-          : "";
-      const ziel = s.bild
-        ? `<div class="pp-links"><figure class="pp-ziel"><img src="${s.bild}" alt="${s.alt || ""}"><figcaption>${s.unter || "So kann deine Folie aussehen."}</figcaption></figure>${dateien}</div>`
-        : "";
-      const liste = s.auftraege
-        .map(
-          (a, i) =>
-            `<li><button type="button" class="pp-ok" aria-pressed="false" aria-label="Auftrag ${i + 1} abhaken"><span>${i + 1}</span>${HAKEN}</button><div><p>${a.t}</p><p class="pp-rat" hidden></p></div>${a.tipp ? `<button type="button" class="pp-frage" aria-expanded="false" aria-label="Tipp zu Auftrag ${i + 1}">?</button>` : ""}</li>`,
-        )
-        .join("");
-      return `${s.text ? s.text.map(t => `<p>${t}</p>`).join("") : ""}<div class="pp${ziel ? "" : " ohne"}">${ziel}<ol class="pp-liste">${liste}</ol></div>${ziel ? "" : dateien}${
-        s.infotext
-          ? `<dialog class="pp-dialog" aria-label="Info-Text">${s.infotext.map(t => `<p>${t}</p>`).join("")}<p class="knoepfe"><button type="button">Schließen</button></p></dialog>`
-          : ""
-      }
-  <div class="pp-check"><div><p><b>Folien-Check:</b> <span class="pp-hin">Zieh deine gespeicherte Datei hierher.</span></p><p class="pp-klein"><span class="pp-lokal">Sie bleibt auf diesem Computer.</span><span class="antwort" role="status"></span> <button type="button" class="pp-hand">Ohne Datei abhaken</button></p></div><button type="button" class="laden pp-wahl">Datei auswählen</button><input type="file" accept=".pptx" hidden></div>`;
-    },
-
-    aktiv(el, s, h, gut) {
-      const q = x => el.querySelector(x);
-      const Z = [...el.querySelectorAll(".pp-liste li")];
-      const out = q(".antwort");
-      const feld = q(".pp-check");
-      const input = q("input");
-      const ok = s.auftraege.map(() => false);
-      let griff = null;
-      let hand = false;
-      const passt = () => setTimeout(() => dispatchEvent(new Event("resize")));
-
-      const dialog = q(".pp-dialog");
-      if (dialog) {
-        q(".pp-lies").onclick = () => dialog.showModal();
-        dialog.querySelector("button").onclick = () => dialog.close();
-        // Klick neben den Text schließt das Fenster. Die Pfeiltasten blättern so lange nicht weiter.
-        dialog.onclick = e => e.target == dialog && dialog.close();
-        dialog.onkeydown = e => e.stopPropagation();
-      }
-
-      const setze = (i, an) => {
-        ok[i] = an;
-        Z[i].classList.toggle("ok", an);
-        Z[i].querySelector(".pp-ok").setAttribute("aria-pressed", an);
-      };
-      const rat = (i, t, art) => {
-        const r = Z[i].querySelector(".pp-rat");
-        r.hidden = !t;
-        r.innerHTML = t ? weg(t) : "";
-        r.className = "pp-rat " + (art || "");
-      };
-      const stand = () => {
-        const n = ok.filter(Boolean).length;
-        if (n == ok.length) {
-          out.className = "antwort gut";
-          out.textContent = "Alles erfüllt!";
-          gut();
-        } else {
-          out.className = "antwort" + (n ? "" : " falsch");
-          out.textContent = `${n} von ${ok.length} erfüllt.`;
-        }
-        passt();
-      };
-
-      async function checke(datei) {
-        out.className = "antwort";
-        out.textContent = "Ich schaue in deine Datei …";
-        let d;
-        try {
-          if (!/\.pptx$/i.test(datei.name)) throw new Error("name");
-          d = await PPTX.lies(datei);
-        } catch (e) {
-          out.className = "antwort falsch";
-          out.innerHTML = weg(
-            e.message == "name"
-              ? /\.(pptm|ppt|odp|ppsx)$/i.test(datei.name)
-                ? "Speichere die Datei zuerst als PowerPoint-Präsentation (.pptx): {Datei > Speichern unter}"
-                : "Das ist keine PowerPoint-Datei. Ihr Name endet auf .pptx."
-              : e.name == "NotReadableError"
-                ? "Die Datei hat sich geändert oder ist gesperrt. Speichere sie, schließ sie in PowerPoint und wähle sie noch einmal aus."
-                : "Diese Datei lässt sich nicht öffnen. Speichere sie in PowerPoint noch einmal.",
-          );
-          return passt();
-        }
-        const offen = [];
-        // Höchstens drei Hinweise auf einmal, und keinen doppelt
-        const hinweise = new Set();
-        pruefe(d, s.auftraege).forEach((e, i) => {
-          if (e === null) {
-            if (!ok[i]) offen.push(i);
-            return;
-          }
-          setze(i, e === true);
-          const neu = e !== true && hinweise.size < 3 && !hinweise.has(e);
-          if (neu) hinweise.add(e);
-          rat(i, neu ? e : "", "fehlt");
-        });
-        if (offen.length) {
-          hand = true;
-          el.classList.add("pp-selbst");
-        }
-        q(".pp-hin").textContent = `${datei.name} geprüft.`;
-        q(".pp-wahl").textContent = "Noch einmal prüfen";
-        stand();
-        if (hinweise.size) out.textContent += " Schau dir die Hinweise an.";
-        if (offen.length && ok.filter(Boolean).length == ok.length - offen.length) {
-          out.textContent += ` Hake Auftrag ${offen.map(i => i + 1).join(" und ")} selbst ab.`;
-        }
-      }
-
-      input.onchange = () => {
-        if (input.files[0]) checke(input.files[0]);
-        input.value = "";
-      };
-      q(".pp-wahl").onclick = async () => {
-        // Dieselbe Datei noch einmal: Der Browser darf sie direkt neu lesen
-        if (griff) {
-          try {
-            return await checke(await griff.getFile());
-          } catch (e) {
-            griff = null;
-          }
-        }
-        if (!kann) return input.click();
-        try {
-          [griff] = await showOpenFilePicker({
-            types: [
-              {
-                description: "PowerPoint",
-                accept: {
-                  "application/vnd.openxmlformats-officedocument.presentationml.presentation": [".pptx"],
-                },
-              },
-            ],
-          });
-        } catch (e) {
-          if (e.name != "AbortError") input.click();
-          return;
-        }
-        checke(await griff.getFile());
-      };
-      feld.ondragover = e => {
-        e.preventDefault();
-        feld.classList.add("drauf");
-      };
-      feld.ondragleave = () => feld.classList.remove("drauf");
-      feld.ondrop = async e => {
-        e.preventDefault();
-        feld.classList.remove("drauf");
-        const datei = e.dataTransfer.files[0];
-        const g = e.dataTransfer.items?.[0]?.getAsFileSystemHandle?.();
-        if (datei) checke(datei);
-        griff = await Promise.resolve(g).catch(() => null);
-        if (griff?.kind != "file") griff = null;
-      };
-
-      q(".pp-hand").onclick = () => {
-        hand = true;
-        el.classList.add("pp-selbst");
-        out.className = "antwort";
-        out.textContent = "Klicke auf die Nummern, wenn du einen Auftrag erledigt hast.";
-        passt();
-      };
-      Z.forEach((z, i) => {
-        z.querySelector(".pp-ok").onclick = () => {
-          if (!hand) {
-            out.className = "antwort";
-            out.textContent = "Der Folien-Check hakt die Aufträge für dich ab.";
-            return passt();
-          }
-          setze(i, !ok[i]);
-          rat(i, "");
-          stand();
-        };
-        const f = z.querySelector(".pp-frage");
-        if (f) {
-          f.onclick = () => {
-            const auf = f.getAttribute("aria-expanded") == "true";
-            f.setAttribute("aria-expanded", !auf);
-            rat(i, auf ? "" : s.auftraege[i].tipp, "tipp");
-          };
-        }
-      });
-    },
+    check: "Folien-Check",
+    programm: "PowerPoint",
+    endung: "pptx",
+    mime: "application/vnd.openxmlformats-officedocument.presentationml.presentation",
+    alt: /\.(pptm|ppt|odp|ppsx)$/i,
+    altText: "Speichere die Datei zuerst als PowerPoint-Präsentation (.pptx): {Datei > Speichern unter}",
+    unter: "So kann deine Folie aussehen.",
+    lies: PPTX.lies,
+    regeln: REGELN,
   });
 
   // Werkzeug, das als Aufgabe zählt: { art: "spiel", name: "reihe", daten: {...} }
@@ -560,10 +340,10 @@
     pruefbar: true,
     folie: "werkzeug",
     tipps: s => WERKZEUGE[s.name].tipps?.(s.daten) || [],
-    html: () => '<div class="wz w17"></div>',
+    html: s => `<div class="wz ${WERKZEUGE[s.name].klasse || "w17"}"></div>`,
     aktiv: (el, s, h, gut) => WERKZEUGE[s.name].bau(el.querySelector(".wz"), s.daten, gut),
   });
 
   // Für die Tests
-  window.FOLIENCHECK = { REGELN, pruefe };
+  window.FOLIENCHECK = { REGELN, pruefe: (d, A) => DATEICHECK.pruefe(d, A, REGELN) };
 }

@@ -512,5 +512,5 @@ const PPTX = (() => {
     return { design: erster ? (await master(erster)).design : "", folien: folien.filter(f => !f.versteckt) };
   }
 
-  return { lies, entpacke, zip };
+  return { lies, entpacke, zip, masse };
 })();

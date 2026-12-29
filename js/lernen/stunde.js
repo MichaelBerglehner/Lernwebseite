@@ -5,7 +5,8 @@
    luecke      text mit Lücken als [[Lösung]], mit code: true als Programmcode
    paare       paare [[links, rechts], ...] zum Zuordnen
    ordnen      gruppen und dinge [[Name, Nummer der Gruppe], ...], gezählt ab 0
-   tabelle     kopf und zeilen, Lücken als [[Lösung]]
+   tabelle     kopf und zeilen, Lücken als [[Lösung]]. breit: true macht die Felder größer, genau: true
+               vergleicht Zeichen für Zeichen (für Schreibregeln).
    frei        felder [[Frage, Beispiel-Lösung], ...] zum Schreiben
    finde       teile [[Text, Grund oder ""], ...]. chat: true zeigt sie als Chat-Nachrichten,
                brief: true als Brief, fliess: true als Fließtext Wort für Wort, bild zeigt ein Bild dazu.
@@ -364,16 +365,22 @@ const STUNDE = (() => {
   // Der Name einer Art darf auch eine Funktion sein, zum Beispiel "Level 3" beim Tippen
   const wort = s => (typeof NAME[s.art] == "function" ? NAME[s.art](s) : NAME[s.art]);
 
+  // Zeichen für Zeichen vergleichen. Nur das geschützte Leerzeichen zählt wie ein normales.
+  const genau = (w, a) => a.split("~").some(x => x == w.replace(/[\u00a0\u202f]/g, " "));
+
   // Felder vergleichen und einfärben
-  function felder(el, F, soll, gleich, gut) {
+  // fast: Vergleich, der kleine Unterschiede übersieht. Damit gibt es einen Hinweis auf Punkt und Leerzeichen.
+  function felder(el, F, soll, gleich, gut, fast) {
     const out = el.querySelector(".antwort");
     const wert = f => f.value;
     el.querySelector(".pr").onclick = () => {
       let ok = 0;
       let leer = 0;
+      let knapp = 0;
       F.forEach((f, i) => {
         const w = wert(f).trim();
         const r = w && gleich(w, soll[i]);
+        if (fast && w && !r && fast(w, soll[i])) knapp++;
         f.classList.toggle("ja", !!r);
         f.classList.toggle("nein", !!w && !r);
         ok += !!r;
@@ -387,7 +394,11 @@ const STUNDE = (() => {
         out.className = "antwort falsch";
         out.textContent =
           `${ok} von ${F.length} richtig.` +
-          (leer ? " Fülle auch die leeren Felder aus." : " Verbessere die rot markierten Felder.");
+          (knapp
+            ? " Fast! Achte auf jeden Punkt und jedes Leerzeichen."
+            : leer
+              ? " Fülle auch die leeren Felder aus."
+              : " Verbessere die rot markierten Felder.");
       }
     };
     el.querySelector(".lo").onclick = () => {
@@ -467,8 +478,9 @@ const STUNDE = (() => {
         el,
         [...el.querySelectorAll("input")],
         [...[...(s.kopf || []), ...s.zeilen.flat()].join("|").matchAll(L)].map(m => m[1]),
-        h.stimmt,
+        s.genau ? genau : h.stimmt,
         gut,
+        s.genau && ((w, a) => h.stimmt(w, a)),
       );
     }
     if (s.art == "ordnen") {

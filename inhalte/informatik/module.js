@@ -1,7 +1,7 @@
 /* Informatik: alle Module mit Nummer, Titel und Bild.
 
-   Sieben Module haben eine eigene Datei mit allen Kacheln: 1.1, 1.4, 1.6, 1.7, 1.9, 2.8.1 und 2.8.4. Sie heißt
-   zum Beispiel modul-1-4.js.
+   Neun Module haben eine eigene Datei mit allen Kacheln: 1.1, 1.2, 1.3, 1.4, 1.6, 1.7, 1.9, 2.8.1 und 2.8.4.
+   Sie heißt zum Beispiel modul-1-4.js.
    Die anderen Module haben hier drei kurze Aufgaben, bis sie ausgebaut werden.
    In welcher Klasse ein Modul drankommt, steht in klassen.js.
 
@@ -14,6 +14,7 @@
               Antwort als Text = Eingabefeld, mehrere richtige Antworten mit ~ trennen: "1/2~0,5"
               Antwort als Liste = Auswahl, vor der richtigen Antwort steht ein *: ["A", "*B", "C"]
    videos     [Titel, Link]
+   stil       "studio" für die erwachsenere Gestaltung (zurzeit nur Modul 1.3)
    merke, beispiel   werden in Informatik zurzeit nicht angezeigt (keine Hefteinträge)
    Ein Modul ohne merke und ohne eigene Datei erscheint als „Kommt bald“. */
 const THEMEN = {
@@ -26,19 +27,9 @@ i12: {
   // Die Kacheln stehen in modul-1-2.js.
 },
 i13: {
-  nr: "1.3", titel: "Einführung in die Textverarbeitung", bild: "bilder/informatik/i13.svg", info: "Zeichen, Absätze, Seiten formatieren", zeichen: "Abc",
-  merke: [
-    "Objekte im Text: Zeichen, Absatz, Seite. Jedes hat eigene Attribute.",
-    "Zeichen: Schriftart, Größe, Farbe. Absatz: Ausrichtung, Abstand, Einzug.",
-    "Enter erzeugt einen neuen Absatz. Abstände nie mit vielen Leerzeichen machen.",
-  ],
-  beispiel: ["Überschrift zentrieren", "Cursor in den Absatz setzen", "Absatz-Ausrichtung „zentriert“ wählen"],
-  aufgaben: [
-    ["Zu welchem Objekt gehört die Schriftgröße?", ["*Zeichen", "Absatz", "Seite"], "Die Schriftgröße ist ein Attribut des Zeichens."],
-    ["Zu welchem Objekt gehört „zentriert“?", ["Zeichen", "*Absatz", "Seite"], "Die Ausrichtung gilt für den ganzen Absatz."],
-    ["Welche Tastenkombination macht die letzte Aktion rückgängig?", ["Strg + C", "Strg + S", "*Strg + Z"], "Strg + Z macht rückgängig, Strg + C kopiert, Strg + S speichert."],
-  ],
-  videos: [],
+  nr: "1.3", titel: "Einführung in die Textverarbeitung", bild: "bilder/studio/k-0.jpg", info: "Studio GBR: Texte in Word gestalten", zeichen: "Abc",
+  stil: "studio", // erwachsenere Gestaltung, siehe css/studio.css
+  // Die Kacheln stehen in modul-1-3.js.
 },
 i14: {
   nr: "1.4", titel: "Informationsaustausch", bild: "bilder/informatik/i14.svg", info: "Codieren, Dualsystem, Datenschutz", zeichen: "01101",

@@ -607,6 +607,27 @@
   font-size: 1.2em;
 }
 
+/* Vier neue Tasten: zwei Spalten */
+.tb-neu.vier {
+  grid-template-columns: auto auto;
+  max-width: none;
+  gap: 0.7em 1.4em;
+}
+
+.tb-neu.drei.vier b {
+  display: block;
+  margin: 0;
+}
+
+/* Dann ist kein Platz für einen Text daneben */
+.vier + .tb-text0 {
+  flex: 0 1 auto;
+}
+
+.vier + .tb-text0 p:not(.tb-touch, .tb-messlatte) {
+  display: none;
+}
+
 .tb-neu.drei b {
   display: inline;
   margin-right: 0.5em;

@@ -2,7 +2,8 @@
    hinein.
    Die Inhalte stehen in inhalte/mathe und inhalte/informatik (THEMEN und KLASSEN).
    Ein Modul kann mit extras etwas Eigenes über den Kacheln, auf den Kacheln und am Ende zeigen (js/tippen/karte.js,
-   js/praesentation/linie.js, js/bloecke/fuehrerschein.js).
+   js/praesentation/linie.js, js/bloecke/fuehrerschein.js, js/textverarbeitung/studio.js).
+   Mit stil: "studio" sieht ein Modul erwachsener aus (css/studio.css). Die Kachel bestimmt dann mit farbe den Ton.
    Adressen: mathe.html#8-ii = Klasse 8 im Zweig II, informatik.html#8-i-i14-3 = Modul 1.4, Kachel 3, dahinter
    /5 = Schritt 5 */
 {
@@ -74,7 +75,7 @@
     // Nach dem Laden eines Spielstands die Übersicht neu zeichnen und die Meldung zeigen
     e?.an(haupt, text => {
       kapitel(p, i);
-      const f = haupt.querySelector(".tk-meldung,.li-meldung,.fs-meldung");
+      const f = haupt.querySelector(".tk-meldung,.li-meldung,.fs-meldung,.st-meldung");
       f.textContent = text;
       f.classList.add("gut");
     });
@@ -182,6 +183,8 @@
       return { geloest: A.filter(f => geloest[key].has(f.key)).length, von: A.length };
     };
     const e = { art: "ende", g: "ende", anker: "ende", titel: "Geschafft!" };
+    // Statt des Berges steht im Studio das Titelbild der Kachel
+    if (THEMEN[m].stil) Object.assign(e, { bild: t.bild, sonst: "Fast geschafft!" });
     const z = F.findIndex(f => f.zusatz);
     if (z < 0) {
       F.push(e);
@@ -223,6 +226,10 @@
     const c = h[1] - 1;
     const T = i >= 0 && THEMEN[h[0]];
     if (T?.zu) return location.replace(T.zu);
+    document.body.classList.toggle("studio", T?.stil == "studio");
+    const farbe = T?.stil && T.kapitel?.[c]?.farbe;
+    if (farbe) document.body.dataset.farbe = farbe;
+    else delete document.body.dataset.farbe;
     FOLIEN.weg();
     if (T?.kapitel) {
       if (T.kapitel[c]) {

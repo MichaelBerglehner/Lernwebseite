@@ -6,6 +6,7 @@
 | `module.js` | alle Module mit Nummer, Name und Bild, dazu kurze Aufgaben für Module, die noch nicht ausgebaut sind |
 | `modul-1-1.js` | Texterfassung (Tippberg), 14 Kacheln |
 | `modul-1-2.js` | Einführung in die Programmierung (Ardubot-Führerschein), 14 Kacheln |
+| `modul-1-3.js` | Einführung in die Textverarbeitung (Studio GBR), 14 Kacheln |
 | `modul-1-4.js` | Informationsaustausch, 16 Kacheln |
 | `modul-1-6.js` | Einführung in die Tabellenkalkulation, 21 Kacheln |
 | `modul-1-7.js` | Informationsbeschaffung und -präsentation (Linie 1.7), 14 Kacheln |
@@ -46,7 +47,7 @@ Die Zeiten bei `min` ergeben zusammen etwa 45 Minuten. Zusätzliches für Schnel
 | `luecke` | Lückentext | `text: "Spalten haben [[Buchstaben]], Zeilen [[Nummern]]."` |
 | `paare` | Zuordnen | `paare: [["mal", "*"], ["geteilt durch", "/"]]` |
 | `ordnen` | Entscheiden | `gruppen: ["Inhalt", "Format"], dinge: [["Fettdruck", 1]]`, die Zählung beginnt bei 0 |
-| `tabelle` | Tabelle mit Lücken | `zeilen: [["24 Bit", "= [[3]] Byte"]]`, dazu `kopf` |
+| `tabelle` | Tabelle mit Lücken | `zeilen: [["24 Bit", "= [[3]] Byte"]]`, dazu `kopf`. Mit `genau: true` zählt jeder Punkt und jedes Leerzeichen. |
 | `aufgaben` | einzelne Aufgaben | `aufgaben: [["Frage", "Antwort", "Lösungsweg"]]` |
 | `finde` | Fehler suchen | `teile: [["=B2*C2", ""], ["B3*C3", "Das Gleichheitszeichen fehlt."]]`, leer bedeutet richtig. Mit `fliess: true` läuft alles als Text in einer Zeile weiter. |
 | `memo` | Paare aufdecken | `paare: [["3₁₀", "11₂"]]` |
@@ -62,6 +63,7 @@ Die Zeiten bei `min` ergeben zusammen etwa 45 Minuten. Zusätzliches für Schnel
 | `tippen` | Level zum Tippen | `level`, `runden`, `ziel`, siehe unten |
 | `probetest` | Übung für den Tipptest | `level`, `text`, `minuten` |
 | `powerpoint` | Aufträge in PowerPoint mit Folien-Check | `auftraege`, dazu `bild`, `dateien` und `infotext`, siehe unten |
+| `word` | Aufträge in Word mit Word-Check | genauso wie `powerpoint` |
 | `spiel` | Werkzeug, das als Aufgabe zählt | `name: "reihe"`, `daten: {dinge: ["Titelfolie", "Quellen"]}`, dazu `wort` für die Überschrift |
 | `werkzeug` | etwas zum Ausprobieren | `name: "morse"`, die Namen stehen in [`js/werkzeuge/`](../../js/werkzeuge) |
 | `vektor`, `pixel`, `web` | Aufträge in den drei Programmen | `start`, `ziel` und `auftraege` |
@@ -113,9 +115,10 @@ Bei jedem Schritt möglich:
 - `level`: Etappe und Nummer. Unter diesem Namen stehen die Sterne im Spielstand, deshalb bitte nicht ändern.
 - `runden`: die Texte zum Abtippen. Beginnt ein Text mit `~`, stehen die Wörter jedes Mal in anderer Reihenfolge.
 - `ziel`: Anschläge pro Minute für den Blitz.
-- `form`: `"regen"`, `"klettern"` oder `"takt"` macht aus dem Text ein Spiel.
+- `form`: `"regen"`, `"klettern"` oder `"takt"` macht aus dem Text ein Spiel. Bei `"kasse"` stehen Bestellung und Betrag in `runden`: `"Waffel mit Kirschen|2,50"`.
+- `check`: Nummer des Tempo-Checks in Modul 1.3. Das Ergebnis erscheint in der Tempokurve.
 
-Es dürfen nur Tasten vorkommen, die schon dran waren. Welche das sind, steht ganz oben in `modul-1-1.js`. Alle weiteren Angaben erklärt [`js/tippen/level.js`](../../js/tippen/level.js).
+Es dürfen nur Tasten vorkommen, die schon dran waren. Welche das sind, steht ganz oben in `modul-1-1.js`. In Modul 1.3 kommen Ziffern und Sonderzeichen dazu, sie stehen dort bei `neu`. Alle weiteren Angaben erklärt [`js/tippen/level.js`](../../js/tippen/level.js).
 
 ## Aufträge in PowerPoint ändern
 
@@ -133,6 +136,24 @@ auftraege: [
 - `{Einfügen > Bilder}` wird im Text zu kleinen Knöpfen. Das geht überall in Modul 1.7.
 
 Der Folien-Check findet eine Folie über ein Wort im Titel. Änderst du im Auftrag den Titel, ändere ihn auch bei `p`.
+
+## Aufträge in Word ändern
+
+```js
+auftraege: [
+  { t: "Datum und Uhrzeit müssen ins Auge springen: <b>20 Punkt</b> und fett.",
+    tipp: "Markiere beide Zeilen. Fett geht mit <b>Strg + Umschalt + F</b>.",
+    p: { zeichen: [["Freitag", { groesse: [20, 20], fett: true }]] } },
+],
+```
+
+`t`, `tipp` und `p` bedeuten dasselbe wie bei PowerPoint. `"Freitag"` ist der Anfang des Absatzes, um den es geht. Hier muss er genau 20 Punkt groß und fett sein, `[20, 40]` würde 20 bis 40 Punkt erlauben. Alle Regeln stehen mit Beispiel in [`js/textverarbeitung/pruefen.js`](../../js/textverarbeitung/pruefen.js).
+
+Änderst du einen Text in einer Startdatei im Ordner [`word/`](../../word), ändere ihn auch bei `p`. Sonst findet der Word-Check den Absatz nicht.
+
+## Erwachsenere Gestaltung
+
+In `module.js` steht bei Modul 1.3 `stil: "studio"`. Damit sieht das Modul ruhiger aus: feine Linien, große Flächen, keine Comicfiguren. Jede Kachel gibt mit `farbe` den Ton an: `"rot"`, `"gruen"` oder `"blau"`, die drei Farben aus dem Schullogo. Dasselbe geht bei jedem anderen Modul mit Kacheln.
 
 ## Aufträge in den Programmen ändern
 

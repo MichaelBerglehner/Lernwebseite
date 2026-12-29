@@ -1,0 +1,1209 @@
+/* Werkzeuge in Modul 1.3 (js/werkzeuge/werkzeuge-1-3.js). Die Grundfarben stehen in studio.css. */
+
+.w13 .satz {
+  max-width: none;
+  min-height: 1.6em;
+  margin: 0;
+  font-weight: 700;
+}
+
+.w13-stand {
+  display: inline-flex;
+  gap: 5px;
+  vertical-align: middle;
+}
+
+.w13-stand i {
+  width: 13px;
+  height: 13px;
+  border: 1.5px solid #8a96a0;
+  border-radius: 50%;
+}
+
+.w13-stand .ja,
+.inhalt .w13-stand .ja {
+  border-color: var(--ok);
+  background: var(--ok);
+}
+
+.w13 figure {
+  margin: 0;
+}
+
+.w13 figcaption {
+  margin-bottom: 6px;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+/* Auswahlknöpfe in einer Reihe */
+.w13 [role="group"] {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.inhalt .w13 [role="group"] button {
+  min-height: 38px;
+  padding: 4px 13px;
+  border-color: #aab4bc;
+  background: #fff;
+  color: var(--ink);
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.inhalt .w13 [role="group"] button:hover {
+  background: var(--tint);
+}
+
+.inhalt .w13 [role="group"] [aria-pressed="true"] {
+  border-color: var(--fest);
+  background: var(--fest);
+  color: #fff;
+}
+
+/* ---------- Tastenkombinationen ---------- */
+.kz {
+  display: grid;
+  justify-items: center;
+  gap: 16px;
+  text-align: center;
+}
+
+.kz-was {
+  font-size: 34px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.kz-tasten {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  min-height: 84px;
+}
+
+.kz-tasten kbd {
+  display: grid;
+  place-items: center;
+  min-width: 80px;
+  height: 76px;
+  padding: 0 20px;
+  border: 1px solid #7a868f;
+  border-bottom-width: 6px;
+  border-radius: 10px;
+  background: #fff;
+  box-shadow: 0 4px 12px rgb(23 33 43 / 14%);
+  font:
+    700 27px Poppins,
+    sans-serif;
+}
+
+.kz-tasten i {
+  color: #5d6973;
+  font-size: 24px;
+  font-style: normal;
+}
+
+.kz-tasten.ja kbd {
+  border-color: var(--ok);
+  background: #e4f5da;
+}
+
+.inhalt .kz-tasten.ja,
+.inhalt .kz-tasten.nein {
+  background: none;
+}
+
+.kz-tasten.nein kbd {
+  border-color: var(--nein);
+  background: #fdeae6;
+}
+
+.kz-wahl {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}
+
+.inhalt .kz-wahl button {
+  min-height: 38px;
+  padding: 3px 14px;
+  border-color: #aab4bc;
+  color: #3d4a55;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+/* ---------- Markieren ---------- */
+.mk {
+  display: grid;
+  gap: 16px;
+}
+
+.mk-auftrag {
+  font-size: 1.2em;
+}
+
+.mk-auftrag .w13-stand {
+  margin-right: 10px;
+}
+
+.mk-text {
+  padding: 26px 32px;
+  border: 1px solid var(--linie);
+  border-radius: 4px;
+  box-shadow: 0 6px 18px rgb(23 33 43 / 9%);
+  font:
+    400 23px/1.55 Calibri,
+    Carlito,
+    Arial,
+    sans-serif;
+  outline: 0;
+}
+
+.mk-text p {
+  max-width: none;
+  margin: 0 0 12px;
+}
+
+.mk-text p:last-child {
+  margin: 0;
+}
+
+.mk-text ::selection {
+  background: #1d7ca1;
+  color: #fff;
+}
+
+/* ---------- Zeichenlabor ---------- */
+.s-calibri {
+  font-family: Calibri, Carlito, Arial, sans-serif;
+}
+
+.s-georgia {
+  font-family: Georgia, Gelasio, "Times New Roman", serif;
+}
+
+.zl {
+  display: grid;
+  grid-template-columns: minmax(230px, 34%) 1fr;
+  gap: 16px 30px;
+  align-items: start;
+}
+
+.zl-karte {
+  grid-row: span 2;
+  padding: 16px 18px;
+  border: 1.5px solid var(--fest);
+  border-radius: 14px;
+}
+
+.zl-karte h4 {
+  margin: 0 0 10px;
+  padding-bottom: 10px;
+  border-bottom: 1.5px solid var(--fest);
+  font-size: 18px;
+  text-align: center;
+}
+
+.zl-karte dl {
+  margin: 0 0 12px;
+}
+
+.zl-karte dl div {
+  display: grid;
+  grid-template-columns: 1fr;
+  padding: 5px 0 5px 24px;
+  position: relative;
+}
+
+.zl-karte dl div::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 11px;
+  width: 11px;
+  height: 11px;
+  border: 1.5px solid #8a96a0;
+  border-radius: 50%;
+}
+
+.inhalt .zl-karte .ja {
+  background: none;
+}
+
+.zl-karte .ja::before {
+  border-color: var(--ok);
+  background: var(--ok);
+}
+
+.zl-karte dt {
+  color: #5d6973;
+  font-size: 14px;
+  line-height: 1.3;
+}
+
+.zl-karte dd {
+  margin: 0;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.zl-blatt {
+  display: grid;
+  place-items: center;
+  height: 118px;
+  border: 1px solid var(--linie);
+  border-radius: 4px;
+  box-shadow: 0 6px 18px rgb(23 33 43 / 9%);
+  overflow: hidden;
+}
+
+.zl-blatt span {
+  line-height: 1.1;
+}
+
+.zl-werte {
+  display: grid;
+  gap: 4px 0;
+  font-size: 15px;
+}
+
+.zl-werte > b:not(:first-child) {
+  margin-top: 5px;
+}
+
+.zl-werte i {
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  margin-right: 7px;
+  border: 1px solid #fff;
+  border-radius: 3px;
+  vertical-align: -2px;
+}
+
+.zl > .satz {
+  grid-column: 1 / -1;
+}
+
+/* ---------- Absatzlabor ---------- */
+.al {
+  display: grid;
+  grid-template-columns: 1fr 1fr minmax(210px, 28%);
+  gap: 14px 24px;
+}
+
+.al-seite {
+  height: 310px;
+  padding: 20px 20px;
+  border: 1px solid var(--linie);
+  border-radius: 3px;
+  box-shadow: 0 6px 18px rgb(23 33 43 / 9%);
+  overflow: hidden;
+  font:
+    400 15px/1.2 Calibri,
+    Carlito,
+    Arial,
+    sans-serif;
+}
+
+.al-seite p {
+  margin: 0;
+}
+
+.al-seite .ich {
+  background: color-mix(in srgb, var(--fest) 9%, #fff);
+}
+
+.al-werte {
+  display: grid;
+  align-content: start;
+  gap: 4px;
+  font-size: 15px;
+}
+
+.al-werte > b:not(:first-child) {
+  margin-top: 6px;
+}
+
+.inhalt .al-werte [role="group"] button {
+  padding: 3px 10px;
+  font-size: 14px;
+}
+
+.al-stand {
+  margin-top: 10px;
+}
+
+.al > .satz {
+  grid-column: 1 / -1;
+}
+
+/* ---------- Geschütztes Leerzeichen ---------- */
+.gs {
+  display: grid;
+  gap: 18px;
+}
+
+.gs-blatt {
+  min-height: 250px;
+  padding: 24px 28px;
+  border: 1px solid var(--linie);
+  border-radius: 3px;
+  box-shadow: 0 6px 18px rgb(23 33 43 / 9%);
+  font:
+    400 26px/1.5 Calibri,
+    Carlito,
+    Arial,
+    sans-serif;
+}
+
+.inhalt .gs-blatt p {
+  max-width: none;
+  margin: 0;
+}
+
+.inhalt .gs-blatt button {
+  display: inline;
+  min-width: 0;
+  min-height: 0;
+  padding: 0 4px;
+  border: 0;
+  border-radius: 3px;
+  background: #e6e9ec;
+  color: inherit;
+  font: inherit;
+  white-space: pre-wrap;
+}
+
+.inhalt .gs-blatt [aria-pressed="true"] {
+  background: #bfe3b2;
+  box-shadow: inset 0 -3px var(--ok);
+}
+
+.inhalt .gs-blatt .riss {
+  background: #f0a39c;
+  box-shadow: 0 0 0 2px var(--nein);
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+.gs-breite {
+  display: grid;
+  gap: 4px;
+  font-weight: 700;
+}
+
+.gs-breite input {
+  width: 100%;
+  height: 30px;
+  accent-color: var(--fest);
+}
+
+/* ---------- Tabelle ---------- */
+.tl-auftrag {
+  margin-bottom: 14px;
+  font-size: 1.15em;
+}
+
+.tl-auftrag .w13-stand {
+  margin-right: 10px;
+}
+
+.tl-gitter {
+  width: fit-content;
+  margin-bottom: 14px;
+  padding: 10px 14px 14px;
+  border: 1px solid var(--linie);
+  border-radius: 6px;
+  box-shadow: 0 6px 18px rgb(23 33 43 / 12%);
+}
+
+.tl-gitter p {
+  margin-bottom: 8px;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.w13 .tl-gitter [role="group"] {
+  display: grid;
+  grid-template-columns: repeat(8, 34px);
+  gap: 5px;
+}
+
+.inhalt .w13 .tl-gitter button {
+  width: 34px;
+  min-height: 34px;
+  padding: 0;
+  border: 1.5px solid #9aa5ae;
+  border-radius: 2px;
+}
+
+.inhalt .w13 .tl-gitter .an {
+  border-color: var(--fest);
+  background: color-mix(in srgb, var(--fest) 26%, #fff);
+}
+
+.tl-tabelle {
+  width: 100%;
+  max-width: 720px;
+  margin-bottom: 14px;
+  border-collapse: collapse;
+}
+
+.tl-tabelle td {
+  padding: 0;
+  border: 1px solid #7a868f;
+}
+
+.inhalt .tl-tabelle button {
+  width: 100%;
+  min-height: 46px;
+  padding: 4px 12px;
+  border: 0;
+  border-radius: 0;
+  background: #fff;
+  color: var(--ink);
+  font-weight: 500;
+  text-align: left;
+}
+
+.inhalt .tl-tabelle .kopf {
+  font-weight: 700;
+}
+
+.inhalt .tl-tabelle .ueber {
+  background: var(--tint);
+}
+
+.inhalt .tl-tabelle .wahl {
+  background: color-mix(in srgb, var(--fest) 28%, #fff);
+}
+
+/* ---------- Zellen verbinden ---------- */
+.zv {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px 34px;
+}
+
+.zv-tab {
+  display: grid;
+  gap: 2px;
+  height: 230px;
+  padding: 2px;
+  background: #7a868f;
+}
+
+.zv-tab i,
+.inhalt .zv-tab button {
+  min-width: 0;
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: #fff;
+}
+
+.zv-tab .eins,
+.inhalt .zv-tab .eins {
+  background: color-mix(in srgb, var(--fest) 20%, #fff);
+}
+
+.inhalt .zv-tab button:hover {
+  background: #eef1f3;
+}
+
+.inhalt .zv-tab .an {
+  background: #ffd45c;
+}
+
+.zv-knoepfe {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 14px;
+}
+
+.inhalt .zv-knoepfe button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.zv > .satz {
+  grid-column: 1 / -1;
+}
+
+/* ---------- Textumbruch ---------- */
+.tu {
+  display: grid;
+  grid-template-columns: 1fr minmax(240px, 36%);
+  gap: 16px 30px;
+  align-items: start;
+}
+
+.tu-seite {
+  position: relative;
+  height: 372px;
+  padding: 24px 26px;
+  border: 1px solid var(--linie);
+  border-radius: 3px;
+  box-shadow: 0 6px 18px rgb(23 33 43 / 9%);
+  overflow: hidden;
+  font:
+    400 17px/1.45 Calibri,
+    Carlito,
+    Arial,
+    sans-serif;
+}
+
+.inhalt .tu-seite p {
+  max-width: none;
+  margin: 0;
+}
+
+.tu-seite img {
+  width: 48%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+}
+
+.tu-seite.u-quadrat img {
+  position: relative;
+  float: left;
+  width: 42%;
+  margin: 46px 14px 8px 0;
+  shape-outside: inset(46px 0 0 0);
+}
+
+.tu-seite.u-obenunten img {
+  display: block;
+  width: 58%;
+  margin: 10px auto;
+}
+
+.tu-seite.u-hinter img,
+.tu-seite.u-vor img {
+  position: absolute;
+  left: 24%;
+  top: 92px;
+  width: 54%;
+}
+
+.tu-seite.u-hinter {
+  z-index: 0;
+}
+
+.tu-seite.u-hinter img {
+  z-index: -1;
+  opacity: 0.3;
+}
+
+.tu-wahl {
+  display: grid;
+  gap: 14px;
+}
+
+.inhalt .tu-wahl p {
+  margin: 0;
+}
+
+.w13 .tu-wahl [role="group"] {
+  display: grid;
+}
+
+.inhalt .w13 .tu-wahl [role="group"] button {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 44px;
+  text-align: left;
+}
+
+/* Kleine Zeichen: Linien sind Text, das Viereck ist das Bild */
+.tu-wahl button i {
+  position: relative;
+  flex: none;
+  width: 34px;
+  height: 26px;
+  background: repeating-linear-gradient(currentcolor 0 2px, transparent 2px 6px);
+  opacity: 0.85;
+}
+
+.tu-wahl button i::after {
+  content: "";
+  position: absolute;
+  left: 10px;
+  top: 5px;
+  width: 14px;
+  height: 13px;
+  background: #ffc21f;
+  box-shadow: 0 0 0 2px #fff;
+}
+
+.tu-wahl [aria-pressed="true"] i::after {
+  box-shadow: 0 0 0 2px var(--fest);
+}
+
+.tu-wahl button .u-zeile::after {
+  left: 0;
+  top: 0;
+}
+
+.tu-wahl button .u-obenunten::after {
+  left: 0;
+  width: 34px;
+}
+
+.tu-wahl button .u-hinter::after {
+  opacity: 0.45;
+  box-shadow: none;
+}
+
+.tu-wahl button .u-vor::after {
+  box-shadow: none;
+}
+
+/* ---------- Ebenen ---------- */
+.eb {
+  display: grid;
+  grid-template-columns: 1fr 1fr 168px;
+  gap: 14px 24px;
+}
+
+.eb svg {
+  display: block;
+  width: 100%;
+  border-radius: 4px;
+}
+
+.eb-stapel {
+  text-align: center;
+  font-size: 14px;
+}
+
+.eb-stapel ol {
+  display: grid;
+  gap: 5px;
+  margin: 5px 0;
+  padding: 0;
+  list-style: none;
+}
+
+.inhalt .eb-stapel button {
+  width: 100%;
+  min-height: 40px;
+  padding: 3px 10px;
+  border-color: #aab4bc;
+  background: #fff;
+  color: var(--ink);
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.inhalt .eb-stapel [aria-pressed="true"] {
+  border-color: var(--fest);
+  background: var(--fest);
+  color: #fff;
+}
+
+.eb-knoepfe {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 10px;
+}
+
+.inhalt .eb-knoepfe button {
+  min-height: 42px;
+  padding: 4px 14px;
+  font-size: 15px;
+}
+
+.eb > .satz {
+  grid-column: 1 / -1;
+}
+
+/* ---------- Kopf- und Fußzeile ---------- */
+.kf {
+  display: grid;
+  gap: 16px;
+}
+
+.kf-seiten {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.kf-seite {
+  display: flex;
+  flex-direction: column;
+  aspect-ratio: 21 / 27;
+  max-height: 270px;
+  padding: 9px 12px;
+  border: 1px solid var(--linie);
+  border-radius: 2px;
+  box-shadow: 0 5px 14px rgb(23 33 43 / 12%);
+  font-size: 13px;
+}
+
+.inhalt .kf-seite p {
+  min-height: 1.6em;
+  margin: 0;
+  color: var(--fest);
+  font-weight: 700;
+  overflow: hidden;
+  text-align: right;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.kf-seite div {
+  flex: 1;
+  display: grid;
+  align-content: start;
+  gap: 8px;
+  padding-top: 10px;
+}
+
+.kf-seite .titel {
+  align-content: center;
+  justify-items: center;
+  font-size: 1.25em;
+}
+
+.kf-seite i {
+  height: 6px;
+  border-radius: 2px;
+  background: #dde2e6;
+}
+
+.kf-seite i:last-of-type {
+  width: 60%;
+}
+
+.kf-seite em {
+  width: 74%;
+  height: 48px;
+  border-radius: 3px;
+  background: linear-gradient(90deg, #3aa01e 33%, #1d7ca1 33% 66%, #860a05 66%);
+}
+
+.kf-werte {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 24px;
+}
+
+.kf-werte label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 40px;
+}
+
+.kf-werte [type="checkbox"] {
+  width: 21px;
+  height: 21px;
+  accent-color: var(--fest);
+}
+
+.inhalt .kf-liste {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 26px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 16px;
+}
+
+.kf-liste li {
+  position: relative;
+  padding-left: 24px;
+}
+
+.kf-liste li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.4em;
+  width: 13px;
+  height: 13px;
+  border: 1.5px solid #8a96a0;
+  border-radius: 50%;
+}
+
+.kf-liste .ok::before {
+  border-color: var(--ok);
+  background: var(--ok);
+}
+
+/* ---------- Drei-Sekunden-Test ---------- */
+.bt {
+  display: grid;
+  justify-items: center;
+  gap: 18px;
+  min-height: 330px;
+  align-content: center;
+  text-align: center;
+  font-size: 1.1em;
+}
+
+.bt-plakat {
+  position: relative;
+}
+
+.bt-plakat img,
+.bt-beide img {
+  display: block;
+  max-height: min(60vh, 470px);
+  box-shadow:
+    0 0 0 1px rgb(23 33 43 / 12%),
+    0 8px 22px rgb(23 33 43 / 20%);
+}
+
+.bt-plakat i {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -14px;
+  height: 6px;
+  border-radius: 3px;
+  background: var(--fest);
+  transform-origin: left;
+  animation: bt-weg 3s linear forwards;
+}
+
+@keyframes bt-weg {
+  to {
+    transform: scaleX(0);
+  }
+}
+
+.bt-wahl {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.bt-beide {
+  display: flex;
+  gap: 40px;
+}
+
+.bt-beide img {
+  max-height: min(46vh, 340px);
+}
+
+.bt-beide figcaption {
+  margin: 10px 0 0;
+}
+
+.inhalt .bt-beide .ja,
+.inhalt .bt-beide .nein {
+  background: none;
+}
+
+.bt-beide .ja {
+  color: var(--ok);
+}
+
+.bt-beide .nein {
+  color: var(--nein);
+}
+
+/* ---------- Layoutlabor ---------- */
+.ll {
+  display: grid;
+  grid-template-columns: minmax(230px, 300px) 1fr;
+  gap: 14px 40px;
+  justify-content: start;
+}
+
+.ll-plakat {
+  display: flex;
+  flex-direction: column;
+  aspect-ratio: 21 / 28;
+  padding: 24px 22px;
+  border-radius: 2px;
+  background: #fff;
+  box-shadow:
+    0 0 0 1px rgb(23 33 43 / 12%),
+    0 8px 22px rgb(23 33 43 / 20%);
+  font-size: 17px;
+  line-height: 1.25;
+}
+
+.inhalt .ll-plakat p {
+  max-width: none;
+  margin: 0;
+}
+
+.ll-plakat.schrift p {
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+.ll-plakat.schrift .l1,
+.ll-plakat.schrift .l2 {
+  font-family: Georgia, Gelasio, serif;
+}
+
+.ohne-schrift .l1 {
+  font-family: "Comic Sans MS", "Comic Relief", cursive;
+}
+
+.ohne-schrift .l2 {
+  font-family: "Courier New", monospace;
+}
+
+.ohne-schrift .l3 {
+  font-family: "Times New Roman", serif;
+  font-style: italic;
+}
+
+.ohne-schrift .l4 {
+  font-family: Impact, "Arial Narrow", sans-serif;
+}
+
+.ohne-schrift .l6 {
+  font-family: "Brush Script MT", cursive;
+}
+
+.ll-plakat.rang .l1 {
+  font-size: 36px;
+  font-weight: 700;
+}
+
+.ll-plakat.rang .l2 {
+  font-size: 21px;
+}
+
+.ll-plakat.rang :is(.l3, .l4, .l5) {
+  font-size: 22px;
+  font-weight: 700;
+}
+
+.ll-plakat.rang .l6 {
+  font-size: 15px;
+}
+
+.ohne-farbe .l1 {
+  color: #f0c400;
+}
+
+.ohne-farbe .l2 {
+  color: #ff2fa0;
+}
+
+.ohne-farbe .l3 {
+  color: #9aa5ae;
+}
+
+.ohne-farbe .l4 {
+  color: #2fd12f;
+}
+
+.ohne-farbe .l5 {
+  color: #ff7a1a;
+}
+
+.ohne-farbe .l6 {
+  color: #a04bff;
+}
+
+.ll-plakat.farbe {
+  border-top: 12px solid #1d7ca1;
+}
+
+.ll-plakat.farbe :is(.l1, .l2) {
+  color: #1d7ca1;
+}
+
+.ohne-platz {
+  justify-content: space-between;
+}
+
+.ll-plakat.platz .l2 {
+  margin-bottom: auto;
+}
+
+.ll-plakat.platz .l5 {
+  margin-bottom: 18px;
+}
+
+.ohne-linie .l2,
+.ohne-linie .l5 {
+  text-align: right;
+}
+
+.ohne-linie .l3,
+.ohne-linie .l6 {
+  text-align: center;
+}
+
+.ll-wahl {
+  display: grid;
+  align-content: center;
+  gap: 5px;
+  font-size: 16px;
+}
+
+.ll-wahl > b:not(:first-child) {
+  margin-top: 9px;
+}
+
+.ll > .satz {
+  grid-column: 1 / -1;
+}
+
+/* ---------- Abschrift ---------- */
+.ab {
+  display: grid;
+  gap: 12px;
+}
+
+.ab-leiste {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 14px;
+}
+
+.ab-uhr {
+  min-width: 3.4em;
+  font-size: 32px;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.ab-uhr.knapp {
+  color: var(--nein);
+}
+
+.ab-leiste .satz {
+  flex: 1 1 240px;
+  font-size: 16px;
+}
+
+.ab-text {
+  padding: 18px 26px;
+  border: 1px solid var(--linie);
+  border-radius: 3px;
+  font:
+    400 19px/1.5 Calibri,
+    Carlito,
+    Arial,
+    sans-serif;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.ab-text h4 {
+  margin: 0 0 8px;
+  font-size: 1.05em;
+}
+
+.inhalt .ab-text p {
+  max-width: none;
+  margin: 0 0 10px;
+}
+
+.inhalt .ab-text p:last-child {
+  margin: 0;
+}
+
+/* ---------- Tablet im Querformat ---------- */
+@media (min-width: 900px) and (max-width: 1149px) {
+  .ll {
+    grid-template-columns: 230px 1fr;
+    gap: 10px 26px;
+  }
+
+  .ll-plakat {
+    padding: 18px 16px;
+    font-size: 14px;
+  }
+
+  .ll-plakat.rang .l1 {
+    font-size: 28px;
+  }
+
+  .ll-plakat.rang :is(.l2, .l3, .l4, .l5) {
+    font-size: 17px;
+  }
+
+  .ll-wahl {
+    gap: 3px;
+    font-size: 15px;
+  }
+
+  .inhalt .ll-wahl [role="group"] button {
+    min-height: 32px;
+    padding: 2px 10px;
+    font-size: 14px;
+  }
+
+  .ll-wahl > b:not(:first-child) {
+    margin-top: 5px;
+  }
+}
+
+/* ---------- Schmale Bildschirme ---------- */
+@media (max-width: 899px) {
+  .zl,
+  .al,
+  .tu,
+  .ll,
+  .zv,
+  .eb {
+    grid-template-columns: 1fr;
+  }
+
+  .al {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .al-werte {
+    grid-column: 1 / -1;
+  }
+
+  .al-seite {
+    height: 250px;
+    padding: 12px;
+    font-size: 12px;
+  }
+
+  .kf-seiten {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .gs-blatt {
+    padding: 14px 16px;
+    font-size: 20px;
+  }
+
+  .kz-tasten kbd {
+    min-width: 60px;
+    height: 58px;
+    padding: 0 12px;
+    font-size: 20px;
+  }
+
+  .bt-beide {
+    gap: 16px;
+  }
+
+  .bt-wahl {
+    grid-template-columns: 1fr;
+  }
+}

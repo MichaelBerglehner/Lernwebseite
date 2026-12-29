@@ -1,0 +1,1295 @@
+/* Erwachsenere Gestaltung für Module mit stil: "studio" (zurzeit Modul 1.3 in Klasse 7).
+
+   Statt dicker schwarzer Umrisse: Flächen, feine Linien und die drei Farben aus dem Schullogo der
+   Georg-Büchner-Realschule. Jede Kachel gibt mit farbe den Ton an: rot, gruen oder blau.
+   js/lernen/lernen.js setzt dafür body.studio und body[data-farbe]. */
+
+.studio {
+  --ink: #17212b;
+  --linie: #cbd2d8;
+  --rot: #860a05;
+  --gruen: #3aa01e;
+  --blau: #1d7ca1;
+  --fest: #17212b;
+  --tint: #eef1f3;
+  --ok: #216d12;
+  --stein: #e6e9ec;
+  --rund: 6px;
+}
+
+.studio[data-farbe="rot"] {
+  --fest: #7d0a05;
+  --tint: #f8eeec;
+}
+
+.studio[data-farbe="gruen"] {
+  --fest: #256f13;
+  --tint: #ecf5e8;
+}
+
+.studio[data-farbe="blau"] {
+  --fest: #17698a;
+  --tint: #e8f2f6;
+}
+
+.studio[data-farbe] {
+  --fach: var(--fest);
+}
+
+/* Kopfzeile dunkel mit einem Streifen in Grün, Blau und Rot */
+.studio header {
+  position: relative;
+  background: #17212b;
+}
+
+.studio header::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 4px;
+  background: linear-gradient(90deg, var(--gruen) 0 33.3%, var(--blau) 33.3% 66.6%, var(--rot) 66.6%);
+}
+
+.studio .berg i {
+  inset: 4px 2px 0;
+  background: #ffffff3d;
+}
+
+.studio .berg .ok i {
+  background: #ffffffc2;
+}
+
+.studio .berg .da i {
+  background: #ffc21f;
+}
+
+.studio .berg .da svg {
+  fill: #ffc21f;
+}
+
+/* ---------- Karte ---------- */
+.studio .folie {
+  --ton: var(--fest);
+  border: 0;
+  border-radius: 10px;
+  box-shadow:
+    0 1px 2px rgb(23 33 43 / 18%),
+    0 14px 34px rgb(23 33 43 / 12%);
+}
+
+.studio .seite {
+  border: 0;
+  color: #fff;
+}
+
+.studio .seite .zchn {
+  width: 50px;
+  height: 50px;
+  fill: none;
+  stroke: #fff;
+  stroke-width: 2.4;
+}
+
+.studio .seite .zchn .v {
+  fill: #ffffff45;
+  stroke-width: 2.4;
+}
+
+.studio .titelbild {
+  border: 0;
+  border-radius: var(--rund);
+}
+
+.studio .gipfel {
+  display: none;
+}
+
+.studio .f-ende .seite > div {
+  padding-top: 22px;
+}
+
+.studio .marke {
+  border-radius: 4px;
+  background: #fff;
+  color: var(--fest);
+}
+
+.studio .stopp,
+.studio .tippfeld {
+  border: 0;
+  border-radius: var(--rund);
+  color: var(--ink);
+}
+
+.studio .fuss a {
+  color: #fff;
+}
+
+.studio .hilfe {
+  padding: 4px 18px;
+  border: 1.5px solid #ffffffa8;
+  border-radius: 99px;
+  background: none;
+  color: #fff;
+}
+
+.studio .hilfe::before {
+  display: none;
+}
+
+.studio .hilfe:hover {
+  background: #fff;
+  color: var(--fest);
+}
+
+.studio .seite :focus-visible {
+  outline-color: #fff;
+}
+
+.studio .pfeil span {
+  border: 0;
+  box-shadow: 0 2px 8px rgb(23 33 43 / 22%);
+}
+
+.studio .pfeil svg {
+  stroke-width: 4;
+}
+
+.studio .pfeil:hover:not(:disabled) span {
+  box-shadow: 0 4px 14px rgb(23 33 43 / 34%);
+}
+
+.studio .material {
+  border-top: 1px solid var(--linie);
+}
+
+/* ---------- Knöpfe, Felder, Listen ---------- */
+.studio .inhalt button,
+.studio .inhalt .laden,
+.studio .st .laden,
+.studio .st button {
+  border-width: 1.5px;
+  border-radius: var(--rund);
+}
+
+.studio .inhalt select,
+.studio .inhalt input:not([type="range"], [type="checkbox"]),
+.studio .inhalt textarea {
+  border: 1.5px solid #8a96a0;
+  border-radius: var(--rund);
+}
+
+.studio .inhalt .ja {
+  border-color: var(--ok);
+}
+
+.studio .inhalt .wahl button {
+  border-color: #aab4bc;
+}
+
+.studio .inhalt .wahl button:hover {
+  background: var(--tint);
+}
+
+.studio .paare li,
+.studio .ordnen li,
+.studio .inhalt .pp-liste li {
+  border-bottom: 1px solid var(--linie);
+}
+
+.studio .ende,
+.studio .loesung,
+.studio .q details p {
+  border-radius: var(--rund);
+}
+
+.studio .inhalt .profil button {
+  border-color: transparent;
+}
+
+.studio .inhalt .profil button:hover {
+  background: var(--tint);
+}
+
+.studio .suche .profil {
+  border: 1px solid var(--linie);
+  border-radius: var(--rund);
+  box-shadow: 0 6px 18px rgb(23 33 43 / 8%);
+}
+
+.studio .suche .profil:not(.briefform, .fliessform, .chatform) {
+  gap: 0;
+  padding: 6px 0;
+  background: #fff;
+}
+
+.studio .inhalt .suche .profil button {
+  border-radius: 0;
+}
+
+.studio .tabelle th,
+.studio .tabelle td {
+  border: 1px solid #aab4bc;
+  text-align: left;
+  white-space: normal;
+}
+
+.studio .tabelle thead th {
+  background: var(--tint);
+}
+
+@media (max-width: 759px) {
+  .studio .inhalt .breit input {
+    width: 100%;
+    min-width: 96px;
+    font-size: 15px;
+  }
+}
+
+.studio .inhalt .memo .a {
+  background: #dcecf4;
+}
+
+.studio .inhalt .memo .b {
+  background: #fff3cf;
+}
+
+.studio .weg b {
+  border: 1px solid #9aa5ae;
+  border-radius: 4px;
+}
+
+.studio kbd {
+  border: 1px solid #7a868f;
+  border-bottom-width: 3px;
+  border-radius: 5px;
+}
+
+/* Schulfarben im Text und als Farbfelder */
+.st-rot {
+  color: #860a05;
+}
+
+.st-gruen {
+  color: #256f13;
+}
+
+.st-blau {
+  color: #17698a;
+}
+
+.st-farben {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 12px;
+  max-width: 720px;
+}
+
+.st-f {
+  display: grid;
+  padding: 16px 18px;
+  border-radius: var(--rund);
+  color: #fff;
+  font-size: 1.1em;
+  line-height: 1.35;
+}
+
+.st-f.rot {
+  background: #860a05;
+}
+
+.st-f.gruen {
+  background: #2f8a17;
+  background: linear-gradient(#3aa01e, #3aa01e);
+}
+
+.st-f.blau {
+  background: #1d7ca1;
+}
+
+.st-schriften {
+  display: flex;
+  gap: 46px;
+  margin-bottom: 14px;
+  font-size: 2.6em;
+  font-weight: 400;
+  line-height: 1.1;
+}
+
+/* ---------- Auftrag in Word ---------- */
+.studio .inhalt .pp-ok {
+  width: 32px;
+  height: 32px;
+  border: 1.5px solid #7a868f;
+  font-size: 15px;
+}
+
+.studio .inhalt .pp-liste li {
+  grid-template-columns: 32px 1fr 30px;
+}
+
+.studio .inhalt .ok .pp-ok {
+  border-color: var(--ok);
+}
+
+.studio .inhalt .pp-frage {
+  width: 30px;
+  height: 30px;
+  border: 1.5px solid #7a868f;
+  font-size: 16px;
+}
+
+.studio .inhalt .pp-rat {
+  border-radius: var(--rund);
+  background: #fff5d6;
+}
+
+.studio .inhalt .pp-rat.fehlt {
+  background: #fdeae6;
+}
+
+.studio .pp-ziel img {
+  width: auto;
+  max-width: 100%;
+  max-height: min(52vh, 460px);
+  margin: 0 auto;
+  border: 0;
+  border-radius: 2px;
+  box-shadow:
+    0 0 0 1px rgb(23 33 43 / 12%),
+    0 8px 22px rgb(23 33 43 / 20%);
+}
+
+.studio .pp-check {
+  border: 1.5px dashed #7a868f;
+  border-radius: var(--rund);
+  background: var(--tint);
+}
+
+.studio .pp-check.drauf {
+  border-style: solid;
+  border-color: var(--fest);
+}
+
+.studio .pp-dialog,
+.studio .li-dialog {
+  border: 0;
+  border-radius: 10px;
+  box-shadow: 0 24px 70px rgb(0 0 0 / 40%);
+}
+
+@media (min-width: 1150px) {
+  .studio .pp:not(.ohne) {
+    grid-template-columns: minmax(170px, 26%) 1fr;
+    gap: 4px 26px;
+  }
+}
+
+/* Auf dem Computer sollen auch sieben Aufträge ohne Rollen auf die Seite passen */
+@media (min-width: 900px) and (min-height: 520px) {
+  .studio .f-programm .seite {
+    width: 24%;
+    min-width: 232px;
+  }
+
+  .studio .f-programm .feld > .inhalt {
+    padding: 14px 26px;
+    font-size: 17.5px;
+  }
+
+  .studio .inhalt .pp-liste li {
+    padding: 3px 0 5px;
+  }
+
+  .studio .inhalt .pp-liste p {
+    margin-top: 3px;
+    line-height: 1.34;
+  }
+
+  .studio .pp-check {
+    margin-top: 6px;
+    padding: 6px 12px;
+  }
+
+  .studio .inhalt .pp-check .pp-wahl {
+    min-height: 42px;
+    padding: 5px 16px;
+  }
+}
+
+/* Ist ein Tipp offen, braucht er den Platz links */
+@media (min-width: 900px) and (min-height: 520px) {
+  .studio .seite:has(.tippfeld:not([hidden])) .zchn {
+    display: none;
+  }
+
+  .studio .f-programm .seite .tippfeld {
+    padding: 8px 12px;
+    font-size: 15.5px;
+    line-height: 1.38;
+  }
+}
+
+/* Schmaler Bildschirm: Bild klein über der Liste */
+@media (min-width: 900px) and (max-width: 1149px) {
+  .studio .pp-links {
+    margin-bottom: 4px;
+  }
+
+  .studio .pp-ziel {
+    width: 104px;
+  }
+
+  .studio .pp-ziel img {
+    max-height: 78px;
+  }
+
+  .studio .inhalt .pp-links .pp-dateien {
+    display: flex;
+    align-items: center;
+    margin: 0;
+  }
+}
+
+/* ---------- Tippen: ohne Berg und Eichhörnchen ---------- */
+.studio .tb {
+  background: var(--stein);
+}
+
+.schlicht .tb-spur {
+  margin: 0 10px;
+}
+
+.schlicht .tb-seil {
+  left: 0;
+  right: 0;
+  bottom: 22px;
+  height: 6px;
+  border: 0;
+  border-radius: 3px;
+  background: #c3cbd2;
+}
+
+.schlicht .tb-marke {
+  position: absolute;
+  bottom: 13px;
+  width: 24px;
+  height: 24px;
+  border: 6px solid #fff;
+  border-radius: 50%;
+  background: var(--fest);
+  box-shadow: 0 1px 6px rgb(23 33 43 / 40%);
+  transform: translateX(-50%);
+  transition: left 0.18s linear;
+  z-index: 1;
+}
+
+.schlicht .tb-nuss {
+  bottom: 17px;
+  width: 4px;
+  height: 16px;
+  border-radius: 2px;
+  background: #8a96a0;
+}
+
+.schlicht .tb-nuss.weg {
+  background: var(--fest);
+  opacity: 1;
+  transform: translateX(-50%);
+}
+
+.studio .tb-blatt,
+.studio .tb-schild {
+  border: 0;
+  border-radius: 8px;
+  box-shadow: 0 2px 10px rgb(23 33 43 / 12%);
+}
+
+.studio .tb-ruf {
+  border: 0;
+  background: #17212b;
+  color: #fff;
+}
+
+.studio .tb-ruf.rat {
+  background: var(--nein);
+  color: #fff;
+}
+
+.studio .tb-rolle .da,
+.studio .form-neu .tb-rolle .da {
+  background: #ffd45c;
+  box-shadow: none;
+}
+
+.studio .form-neu .tb-rolle span {
+  border-color: #cbd2d8;
+}
+
+.studio .tb-reihe svg,
+.studio .tb-messlatte svg {
+  stroke: #8a96a0;
+  stroke-width: 2;
+}
+
+.studio .tb-reihe .voll svg,
+.studio .tb-messlatte svg {
+  fill: #ffc21f;
+  stroke: #d79a00;
+}
+
+.studio .tb kbd {
+  border: 1px solid #5d6973;
+  border-bottom-width: 3px;
+  border-radius: 6px;
+}
+
+.studio .tastatur2 {
+  --f0: #d8c9ec;
+  --f1: #bdd8ef;
+  --f2: #c5e3b6;
+  --f3: #fbe3a1;
+  --f4: #fbd0b0;
+}
+
+.studio .tastatur2 .gehaeuse {
+  fill: #2b3742;
+}
+
+.studio .tastatur2 .schatten {
+  fill: #1a242d;
+}
+
+/* Ziffern und Zeichen bekommen hier auch Fingerfarben, etwas heller als die Buchstaben */
+.studio .tastatur2:not(.ohne-farben) .z[data-f="0"] .kappe,
+.studio .tastatur2:not(.ohne-farben) .z[data-f="9"] .kappe {
+  fill: #ece4f6;
+}
+
+.studio .tastatur2:not(.ohne-farben) .z[data-f="1"] .kappe,
+.studio .tastatur2:not(.ohne-farben) .z[data-f="8"] .kappe {
+  fill: #deebf7;
+}
+
+.studio .tastatur2:not(.ohne-farben) .z[data-f="2"] .kappe,
+.studio .tastatur2:not(.ohne-farben) .z[data-f="7"] .kappe {
+  fill: #e2f1da;
+}
+
+.studio .tastatur2:not(.ohne-farben) .z[data-f="3"] .kappe,
+.studio .tastatur2:not(.ohne-farben) .z[data-f="6"] .kappe {
+  fill: #fdf1d0;
+}
+
+.studio .tastatur2.tastatur2 .t.t.an .kappe {
+  fill: var(--fest);
+}
+
+.studio .hand .haut {
+  fill: #b9c4cd;
+  stroke: #b9c4cd;
+  opacity: 0.3;
+}
+
+.studio .hand .rand {
+  fill: #5d6973;
+}
+
+.studio .hand .farbe.an {
+  stroke: var(--fest);
+}
+
+.studio .hand .weiss {
+  --r: 5px;
+}
+
+/* Zeichen mit AltGr stehen nur hier auf der Tastatur */
+.tastatur2 .d {
+  display: none;
+}
+
+.studio .tastatur2 .d {
+  display: block;
+  fill: #3d4a55;
+}
+
+/* Zwei neue Ziffern: Der Weg dorthin braucht mehr Wörter */
+@media (min-width: 900px) and (max-width: 1250px) {
+  .studio .tb-neu:not(.drei) {
+    max-width: 19em;
+    gap: 4px;
+    font-size: 0.84em;
+    line-height: 1.3;
+  }
+
+  .studio .tb-neu:not(.drei) + .tb-text0 {
+    font-size: 0.92em;
+    line-height: 1.32;
+  }
+}
+
+/* Tempokurve */
+.st-kurve {
+  display: block;
+  width: 100%;
+  max-width: 460px;
+}
+
+.st-kurve text {
+  fill: #5d6973;
+  font:
+    500 12px Poppins,
+    sans-serif;
+}
+
+.st-kurve .netz {
+  stroke: #dde2e6;
+  stroke-width: 1;
+}
+
+.st-kurve .ziel {
+  stroke: #3aa01e;
+  stroke-width: 2;
+  stroke-dasharray: 6 5;
+}
+
+.st-kurve .zieltext {
+  fill: #256f13;
+  font-weight: 700;
+}
+
+.st-kurve polyline {
+  fill: none;
+  stroke: #1d7ca1;
+  stroke-width: 3;
+  stroke-linejoin: round;
+}
+
+.st-kurve circle {
+  fill: #1d7ca1;
+  stroke: #fff;
+  stroke-width: 2.5;
+}
+
+.st-kurve .wert {
+  fill: #17212b;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.tb-schild .st-kurve {
+  flex: 0 1 380px;
+  width: auto;
+  min-width: 240px;
+  max-height: 100%;
+}
+
+.tb-riesig {
+  line-height: 1;
+}
+
+/* Kasse */
+.ka {
+  flex: 1;
+  display: grid;
+  grid-template-columns: minmax(170px, 25%) 1fr minmax(120px, 20%);
+  gap: 18px;
+  min-height: 0;
+}
+
+.ka > div {
+  min-height: 0;
+  overflow: hidden;
+}
+
+.ka-bon {
+  display: flex;
+  flex-direction: column;
+  padding: 10px 14px 0;
+  background: #fff;
+  border-radius: 4px 4px 0 0;
+  box-shadow: 0 2px 10px rgb(23 33 43 / 12%);
+  font-size: 14px;
+  line-height: 1.35;
+}
+
+.ka-bon > p:first-child {
+  padding-bottom: 6px;
+  border-bottom: 1px dashed #8a96a0;
+  font-weight: 700;
+}
+
+.ka-bon ol {
+  flex: 1;
+  margin: 6px 0;
+  padding: 0;
+  overflow: hidden;
+  list-style: none;
+}
+
+.ka-bon li {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 2px 0;
+}
+
+.ka-bon li span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ka-summe {
+  display: flex;
+  justify-content: space-between;
+  padding: 6px 0 8px;
+  border-top: 1px dashed #8a96a0;
+}
+
+.ka-feld {
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  border-radius: 8px;
+  background: #17212b;
+  color: #fff;
+  text-align: center;
+}
+
+.ka-was {
+  font-size: 21px;
+  font-weight: 700;
+}
+
+.ka-text {
+  display: flex;
+  gap: 4px;
+  font:
+    700 clamp(34px, 7.2vh, 62px) / 1.2 "DejaVu Mono",
+    ui-monospace,
+    Consolas,
+    monospace;
+}
+
+.ka-text.lang {
+  font-size: clamp(28px, 5.6vh, 46px);
+}
+
+.ka-text i {
+  padding: 0 0.08em;
+  border-radius: 0.12em;
+  color: #9fb0bd;
+  font-style: normal;
+}
+
+.ka-text .ok {
+  color: #8fdc72;
+}
+
+.ka-text .da {
+  background: #ffd45c;
+  color: #17212b;
+}
+
+.ka-text .ka-enter {
+  font-size: 0.72em;
+  align-self: center;
+}
+
+.ka-text.nein .da {
+  background: #ff8f82;
+}
+
+.ka-reihe {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 6px;
+  font-size: 14px;
+}
+
+.ka-reihe div {
+  display: flex;
+  flex-wrap: wrap-reverse;
+  align-content: flex-start;
+  gap: 6px 5px;
+}
+
+.ka-reihe svg {
+  width: 21px;
+  height: 35px;
+  fill: #5d6973;
+}
+
+.ka-reihe svg:first-child {
+  fill: var(--fest);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .ka-text.nein {
+    animation: tb-ruettel 0.24s;
+  }
+}
+
+@media (max-width: 899px) {
+  .ka {
+    grid-template-columns: 1fr;
+  }
+
+  .ka-bon,
+  .ka-reihe {
+    display: none;
+  }
+}
+
+/* ---------- Übersicht: Schaukasten, Kurve und Kacheln ---------- */
+.st {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 340px;
+  gap: 20px 34px;
+  margin-bottom: 26px;
+  padding: 24px 26px;
+  border-radius: 10px;
+  background: #fff;
+  box-shadow:
+    0 1px 2px rgb(23 33 43 / 18%),
+    0 14px 34px rgb(23 33 43 / 10%);
+}
+
+.st h3 {
+  margin-bottom: 8px;
+  font-size: 21px;
+}
+
+.st-kasten {
+  display: grid;
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.st-kasten section {
+  --f: var(--rot);
+  display: grid;
+  grid-template-columns: 164px 1fr;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 14px;
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--f) 9%, #fff);
+  color: var(--ink);
+}
+
+.st-kasten .gruen,
+.st-einzeln.gruen {
+  --f: var(--gruen);
+}
+
+.st-kasten .blau,
+.st-einzeln.blau {
+  --f: var(--blau);
+}
+
+.st-kasten h4 {
+  margin: 0;
+  padding-left: 12px;
+  border-left: 5px solid var(--f);
+  font-size: 15px;
+  line-height: 1.3;
+}
+
+.st ol,
+.st-ende ol {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.st li a,
+.st-ende li > span {
+  display: grid;
+  justify-items: center;
+  gap: 5px;
+  color: var(--ink);
+  font-size: 12.5px;
+  font-weight: 500;
+  line-height: 1.2;
+  text-align: center;
+  text-decoration: none;
+}
+
+.st li b,
+.st li img,
+.st-ende li img,
+.st-ende li b {
+  display: grid;
+  place-items: center;
+  width: 62px;
+  height: 87px;
+  border-radius: 2px;
+}
+
+.st li b {
+  border: 1.5px dashed color-mix(in srgb, var(--f, #8a96a0) 55%, #fff);
+  color: color-mix(in srgb, var(--f, #5d6973) 80%, #000);
+  font-size: 22px;
+}
+
+.st li img,
+.st-ende li img {
+  object-fit: cover;
+  object-position: top;
+  background: #fff;
+  box-shadow: 0 3px 9px rgb(23 33 43 / 32%);
+}
+
+.st .quer img {
+  width: 87px;
+  height: 62px;
+  margin: 12px 0 13px;
+}
+
+.st li a:hover b {
+  background: #fff;
+  border-style: solid;
+}
+
+.st li a:hover img {
+  transform: translateY(-3px);
+}
+
+.st-rechts > p {
+  margin-top: 6px;
+  font-size: 15px;
+}
+
+.st-code {
+  margin-top: 14px;
+  font-size: 15px;
+}
+
+.st-code div {
+  display: flex;
+  gap: 8px;
+  margin-top: 5px;
+}
+
+.st-code input {
+  flex: 1;
+  min-height: 44px;
+  padding: 4px 12px;
+  border: 1.5px solid #8a96a0;
+  border-radius: 6px;
+  font:
+    700 15px "DejaVu Mono",
+    ui-monospace,
+    monospace;
+  text-transform: uppercase;
+}
+
+.st-code input::placeholder {
+  color: #aab4bc;
+  font-weight: 400;
+}
+
+.st button,
+.st .laden {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 6px 16px;
+  border: 1.5px solid #17212b;
+  background: #17212b;
+  color: #fff;
+  font:
+    700 15px Poppins,
+    sans-serif;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.st .laden.hell {
+  background: #fff;
+  color: #17212b;
+}
+
+.st .ziele {
+  margin-top: 14px;
+}
+
+.st-merk {
+  margin-top: 8px;
+  font-size: 14px;
+}
+
+.st-meldung {
+  font-weight: 700;
+}
+
+.st-meldung.gut {
+  color: var(--ok);
+}
+
+.st-meldung.nein {
+  color: var(--nein);
+}
+
+@media (max-width: 1000px) {
+  .st {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 620px) {
+  .st {
+    padding: 18px 14px;
+  }
+
+  .st-kasten section {
+    grid-template-columns: 1fr;
+  }
+
+  .st li b,
+  .st li img {
+    width: 48px;
+    height: 68px;
+  }
+
+  .st ol {
+    gap: 6px;
+  }
+
+  .st li a {
+    font-size: 11px;
+    hyphens: auto;
+  }
+}
+
+.studio .themen a {
+  border-top: 0;
+  border-radius: 8px;
+  box-shadow: 0 2px 10px rgb(23 33 43 / 16%);
+}
+
+.studio .themen h3 {
+  top: auto;
+  right: 0;
+  bottom: 0;
+  padding: 44px 16px 12px;
+  background: linear-gradient(transparent, rgb(12 19 26 / 82%) 62%);
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.studio .themen h3 span {
+  padding: 0;
+  background: none;
+}
+
+.studio .themen small {
+  top: 12px;
+  right: 12px;
+  bottom: auto;
+  border-radius: 4px;
+  background: #fff;
+  color: #17212b;
+}
+
+/* Letzte Seite einer Kachel */
+.st-ende {
+  display: flex;
+  align-items: center;
+  gap: 26px;
+}
+
+.st-ende ol {
+  display: block;
+  flex: none;
+}
+
+.st-ende li img {
+  width: 128px;
+  height: 181px;
+}
+
+.st-ende .quer img {
+  height: 90px;
+}
+
+.st-ende p + p {
+  margin-top: 10px;
+}
+
+.st-zeichen {
+  font-family: "DejaVu Mono", ui-monospace, monospace;
+  font-size: 1.15em;
+  letter-spacing: 0.04em;
+}
+
+/* Urkunde */
+.st-dialog.li-dialog {
+  width: min(94vw, 720px);
+  padding: 0 0 18px;
+}
+
+.st-dialog .ziele {
+  justify-content: center;
+}
+
+.st-urkunde {
+  padding: 0 44px 20px;
+  text-align: center;
+  line-height: 1.45;
+}
+
+.st-streifen {
+  display: flex;
+  justify-content: center;
+  gap: 9px;
+  margin-bottom: 14px;
+}
+
+.st-streifen i {
+  width: 26px;
+  height: 58px;
+  background: #3aa01e;
+}
+
+.st-streifen i:nth-child(2) {
+  height: 74px;
+  background: #1d7ca1;
+}
+
+.st-streifen i:nth-child(3) {
+  background: #860a05;
+}
+
+.st-urkunde h2 {
+  margin: 4px 0 10px;
+  font:
+    700 52px/1.15 Georgia,
+    Gelasio,
+    serif;
+}
+
+.st-name input {
+  width: min(100%, 460px);
+  padding: 2px 10px;
+  border: 0;
+  border-bottom: 1.5px solid #17212b;
+  background: none;
+  font:
+    700 28px Poppins,
+    sans-serif;
+  text-align: center;
+}
+
+.st-name input:focus-visible {
+  outline: 0;
+  border-bottom-color: #1d7ca1;
+  box-shadow: 0 2px #1d7ca1;
+}
+
+.st-name + p {
+  max-width: 34em;
+  margin: 14px auto 12px;
+}
+
+.st-urkunde ul {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px 26px;
+  margin: 0;
+  padding: 14px 0 0 18px;
+  border-top: 1px solid var(--linie, #cbd2d8);
+  text-align: left;
+  font-size: 15.5px;
+}
+
+.st-datum {
+  display: flex;
+  justify-content: space-between;
+  gap: 30px;
+  margin-top: 46px;
+  font-size: 14px;
+}
+
+.st-datum span {
+  flex: 1;
+  padding-top: 4px;
+  border-top: 1px solid #17212b;
+}
+
+@media (max-width: 620px) {
+  .st-urkunde {
+    padding: 0 18px 14px;
+  }
+
+  .st-urkunde ul {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Drucken: ein Blatt A4, nur die Urkunde */
+@media print {
+  .st-dialog.li-dialog {
+    width: 100%;
+    max-width: none;
+    padding: 0;
+    box-shadow: none;
+  }
+
+  .st-urkunde {
+    zoom: 1.22;
+    padding: 0 6mm;
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+
+  .st-streifen {
+    margin-bottom: 40px;
+  }
+
+  .st-streifen i {
+    height: 110px;
+  }
+
+  .st-streifen i:nth-child(2) {
+    height: 140px;
+  }
+
+  .st-urkunde h2 {
+    margin: 16px 0 34px;
+  }
+
+  .st-name + p {
+    margin: 30px auto;
+  }
+
+  .st-urkunde ul {
+    padding-top: 28px;
+    gap: 12px 26px;
+  }
+
+  .st-datum {
+    margin-top: 120px;
+  }
+
+  .st-name input,
+  .st-name input:focus-visible {
+    border-bottom-color: #17212b;
+    box-shadow: none;
+  }
+
+  .st-name input::placeholder {
+    color: transparent;
+  }
+}

@@ -6,6 +6,8 @@ Zu Modul 1.1 gibt es nur ein Blatt für alle 14 Kacheln, den Gipfelpass `IT-1-1-
 
 Zu Modul 1.2 gibt es die Strecke für den Ardubot `IT-1-2-strecke.pdf`: acht Blätter ergeben eine Runde, Blatt 9 ist eine Haltelinie. Beim Drucken „Tatsächliche Größe“ einstellen.
 
+Zu Modul 1.3 gibt es die Auftragsmappe `IT-1-3-auftragsmappe.pdf`. Seite 1 ist zum Abhaken, für die Codes und für die Tempokurve, Seite 2 ist ein Spickzettel mit Tastenkombinationen und Schreibregeln. Am besten beidseitig drucken.
+
 Zu Modul 1.7 gibt es das Reiseheft `IT-1-7-reiseheft.pdf` mit fünf Seiten: Fahrschein, Thema und Quellen, Mindmap und Fakten, Vortrag und Feedback, Stichwortkarten. Seite 5 wird ausgeschnitten und deshalb am besten einseitig gedruckt.
 
 **Eigenes Blatt verwenden:** PDF mit demselben Namen hier hochladen. Link und QR-Code bleiben dann gleich.

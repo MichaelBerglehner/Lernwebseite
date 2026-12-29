@@ -8,6 +8,7 @@ Diese Dateien machen aus den Inhalten die fertigen Seiten. Oben in jeder Datei s
 | `tippen/` | der Tippberg in Modul 1.1 und der Tipptest |
 | `bloecke/` | Modul 1.2: Blockwerkstatt mit Python-Ansicht, virtueller und echter Ardubot, Ardubot-Führerschein |
 | `praesentation/` | Modul 1.7: Aufträge in PowerPoint mit Folien-Check, Straßenbahnlinie über den Kacheln |
+| `textverarbeitung/` | Modul 1.3: Aufträge in Word mit Word-Check, Schaukasten und Tempokurve über den Kacheln |
 | `werkzeuge/` | kleine Werkzeuge in den Kacheln, zum Beispiel Morse-Übersetzer oder Box-Modell, eine Datei je Modul |
 | `pruefungen/` | Seite „Abschlussprüfungen“ mit Lösungsvideos und besonderen Aufgaben im Training |
 | `spiele/` | die acht Lernspiele, eine Datei je Spiel |
@@ -21,6 +22,7 @@ Diese Dateien machen aus den Inhalten die fertigen Seiten. Oben in jeder Datei s
 | `folien.js` | zeigt eine Kachel Seite für Seite: Pfeile, Hilfe-Knopf, oben der Berg mit dem Fortschritt |
 | `stunde.js` | macht aus den Schritten einer Stunde Seiten, zum Beispiel Lückentext, Tabelle, Fehlersuche |
 | `fragen.js` | zeichnet und prüft einzelne Aufgaben |
+| `dateicheck.js` | Aufträge in PowerPoint und Word: Liste zum Abhaken, Tipps, Feld für die gespeicherte Datei |
 | `antworten.js` | vergleicht Antworten: Zahlen, Brüche, Punkte, Terme, Funktionsgleichungen, auch wenn sie anders geschrieben sind |
 | `codefarben.js` | färbt HTML und CSS in den Lerntexten ein |
 
@@ -30,6 +32,7 @@ Diese Dateien machen aus den Inhalten die fertigen Seiten. Oben in jeder Datei s
 | --- | --- |
 | `level.js` | ein Level: Text abtippen, Sterne, Tempo, Rat bei Fehlern. Oben stehen alle Angaben für die Inhalte. |
 | `spiele.js` | Nussregen, Kletterwand, Seilbahn und Schatztruhe |
+| `kasse.js` | Kasse, Eingang und Lager in Modul 1.3: Beträge und Nummern eintippen |
 | `tastatur.js` | Tastatur mit den Händen darüber, zeigt zu jedem Zeichen den richtigen Finger |
 | `stand.js` | Spielstand: Sterne, Passwort, Friedas Ausrüstung und der Code mit 16 Zeichen |
 | `karte.js` | Bergkarte über den Kacheln, Code eingeben, Schlussseite einer Etappe |
@@ -71,10 +74,20 @@ Diese Dateien machen aus den Inhalten die fertigen Seiten. Oben in jeder Datei s
 | Datei | Aufgabe |
 | --- | --- |
 | `pptx.js` | liest eine PowerPoint-Datei im Browser: Folien, Texte, Bilder, Übergänge, Animationen, Links, Notizen |
-| `pruefen.js` | zeigt Aufträge in PowerPoint und prüft die Datei. Oben in der Datei steht der Aufbau, bei `REGELN` steht jede Regel mit einem Beispiel. |
+| `pruefen.js` | Folien-Check: Bei `REGELN` steht jede Regel mit einem Beispiel. |
 | `linie.js` | Linie 1.7: Haltestellen, Stempel, Fahrschein, Lösungswort und Urkunde |
 
 **Stempel leichter oder schwerer:** In `linie.js` steht `GENUG = 0.7`. So viel muss man in einer Stunde lösen, 0.7 bedeutet 70 Prozent.
+
+## textverarbeitung
+
+| Datei | Aufgabe |
+| --- | --- |
+| `docx.js` | liest eine Word-Datei im Browser: Absätze, Zeichen, Tabellen, Bilder, Formen, Kopf- und Fußzeile |
+| `pruefen.js` | Word-Check: Bei `REGELN` steht jede Regel mit einem Beispiel. |
+| `studio.js` | Studio GBR: Schaukasten, Tempokurve, Code mit 12 Zeichen und Urkunde |
+
+**Aufträge leichter oder schwerer:** In `studio.js` steht `GENUG = 0.7`. So viel muss man in einer Stunde lösen, damit das Druckstück im Schaukasten hängt. `ZIEL = 80` ist das Ziel der Tempokurve in Anschlägen pro Minute, `URKUNDE = 12` die Zahl der Aufträge, ab der es die Urkunde gibt.
 
 ## pruefungen
 
@@ -112,5 +125,5 @@ Diese Dateien machen aus den Inhalten die fertigen Seiten. Oben in jeder Datei s
 ## Gut zu wissen
 
 - Die Seiten laden die Dateien in einer festen Reihenfolge, sie steht unten in jeder HTML-Datei.
-- Hinter jedem Namen steht dort eine Versionsnummer, zum Beispiel `?v=43`. Zählt man sie überall hoch, holen sich alle Browser sofort die neue Fassung. Ohne das dauert es bis zu zehn Minuten.
-- Nichts wird verschickt. Auf dem Gerät speichern nur der Tippberg (Spielstand), die Linie 1.7 (Stempel), der Ardubot-Führerschein (Felder, Sterne, Programme) und das Üben für die Mathematikprüfung (Fahnen) etwas, und auch das nur, wenn man das Häkchen dafür setzt. Videos von YouTube laden erst nach einem Klick.
+- Hinter jedem Namen steht dort eine Versionsnummer, zum Beispiel `?v=44`. Zählt man sie überall hoch, holen sich alle Browser sofort die neue Fassung. Ohne das dauert es bis zu zehn Minuten.
+- Nichts wird verschickt. Auf dem Gerät speichern nur der Tippberg (Spielstand), die Linie 1.7 (Stempel), der Ardubot-Führerschein (Felder, Sterne, Programme), das Studio GBR (Aufträge, Tempo, Sterne) und das Üben für die Mathematikprüfung (Fahnen) etwas, und auch das nur, wenn man das Häkchen dafür setzt. Videos von YouTube laden erst nach einem Klick.

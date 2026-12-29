@@ -12,6 +12,8 @@
 | `bloecke.css` | Modul 1.2: Blockwerkstatt, Ardubot-Führerschein, Seite „Ardubots vorbereiten“ |
 | `blockpruefung.css` | Prüfungsmodus der Blockwerkstatt |
 | `praesentation.css` | Modul 1.7: Aufträge in PowerPoint, Linie 1.7, Werkzeuge |
+| `studio.css` | erwachsenere Gestaltung für Module mit `stil: "studio"`, zurzeit Modul 1.3 |
+| `studio-werkzeuge.css` | Werkzeuge in Modul 1.3 |
 | `spiele.css` | Lernspiele |
 | `werkstatt.css` | Vektorwerkstatt und Pixelwerkstatt |
 | `web.css` | Webwerkstatt |
@@ -28,3 +30,4 @@
 | Informatik (Grün) | `grundlagen.css`: `--fach` bei `.informatik` |
 | Abschlussprüfungen (Lila) | `pruefungen.css`: `--fach` bei `.pruefungen` |
 | linke Spalte bei den Aufgaben, zum Beispiel Gelb für das Arbeitsblatt | `folien.css`: `--ton` |
+| Rot, Grün und Blau in Modul 1.3 | `studio.css`, ganz oben: `--rot`, `--gruen`, `--blau` sind die Schulfarben, `--fest` ist der dunklere Ton für große Flächen |

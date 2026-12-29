@@ -15,6 +15,10 @@ Mit diesen Programmen hat Claude die Bilder, Arbeitsblätter, Excel-Dateien und 
 | `bilder-1-2.py` | Tiere, Dinge und Titelbilder in Modul 1.2 |
 | `bild-blockwerkstatt.py` | Bildschirmfoto der Blockwerkstatt für „Entdecke“ in Modul 1.2, Stunde 2. Nötig, wenn sich ihr Aussehen ändert. |
 | `strecke-1-2.py` | Strecke für den Ardubot als PDF |
+| `word-1-3.py`, `docx_bau.py` | Startdateien in Modul 1.3 und die fertigen Beispiele, aus denen Bilder werden |
+| `bilder-1-3.py` | Bilder zum Einfügen in Word: Bühne, Torwand, Schule und andere |
+| `druckstuecke-1-3.py` | Titelbilder, „So kann es aussehen“, Schaukasten und Erklärbilder in Modul 1.3. Vorher muss `word-1-3.py` laufen. |
+| `auftragsmappe-1-3.py` | Auftragsmappe mit Spickzettel als PDF |
 | `bilder-1-7.py`, `muenchen.py` | Zeichnungen von München, Linie 1.7 und Bilder zum Einfügen in PowerPoint |
 | `powerpoint-1-7.py` | PowerPoint-Dateien in Modul 1.7 und die Bilder „So kann deine Folie aussehen“ |
 | `reiseheft-1-7.py` | Reiseheft als PDF |

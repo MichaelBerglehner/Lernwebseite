@@ -17,6 +17,10 @@
    vergleich   true: am Ende wird mit dem Starttest verglichen
    gegner      Wettlauf mit Karl: sein Tempo in Anschlägen pro Minute oder "ich" für das eigene beste Tempo
    nacht       true: dunkle Bühne, nur der Schein der Lampe
+   check       Tempo-Check in Modul 1.3, 1 bis 7: ohne Sterne, das Tempo wird ein Punkt der Kurve
+
+   In Modul 1.3 (Studio GBR) gibt es kein Eichhörnchen. js/textverarbeitung/studio.js setzt dort studio: true, dann
+   ist der Rahmen schlicht und der Spielstand liegt bei STUDIO statt bei TIPPSTAND.
 
    Weitere Formen: TIPPEN.form("name", {bau(L), los(L), taste(L, zeichen, ereignis), halt(L)}) */
 const TIPPEN = (() => {
@@ -29,6 +33,8 @@ const TIPPEN = (() => {
   let schalter = ""; // zuletzt gedrückte Umschalttaste
 
   const klar = c => c.replace("&", "&amp;").replace("<", "&lt;");
+  // Wo liegt der Spielstand?
+  const stand = s => (s.studio ? STUDIO.tippen : TIPPSTAND);
   const STERN =
     '<svg viewBox="0 0 48 46" aria-hidden="true"><path d="M24 3l6.4 13.4 14.6 2-10.6 10.2 2.6 14.6L24 36.2 11 43.2l2.6-14.6L3 18.4l14.6-2z"/></svg>';
   const BLITZ = '<svg viewBox="0 0 34 46" aria-hidden="true"><path d="M20 3L4 27h11l-3 16 18-25H18z"/></svg>';
@@ -39,8 +45,8 @@ const TIPPEN = (() => {
   const frieda = (klasse = "", sachen = TIPPSTAND.sachen()) =>
     `<span class="frieda ${klasse}">${["", ...sachen.map(x => "-" + x)].map(x => `<img src="bilder/tippen/frieda-rennt${x}.svg" alt="">`).join("")}</span>`;
 
-  // Anschläge zählen: Zeichen mit Umschalttaste sind zwei
-  const wert = c => (TASTATUR.ort(c)?.gross ? 2 : 1);
+  // Anschläge zählen: Zeichen mit Umschalttaste oder AltGr sind zwei
+  const wert = c => (TASTATUR.ort(c)?.gross || TASTATUR.ort(c)?.dritt ? 2 : 1);
   const anschlaege = t => [...t].reduce((n, c) => n + wert(c), 0);
 
   // Wie kommt der Finger von der Grundstellung zur Taste?
@@ -89,14 +95,14 @@ const TIPPEN = (() => {
 
   /* ---------- Rahmen: Weg mit Frieda, Werte, Tastatur ---------- */
   const html = s =>
-    `<div class="tb form-${s.form || "text"}${s.nacht ? " nacht" : ""}" data-lage="start"><div class="tb-weg"></div><div class="tb-buehne"></div><div class="tb-unten"><div class="tb-werte"></div><div class="tb-tasten"></div><div class="tb-griff"></div></div></div>`;
+    `<div class="tb form-${s.form || "text"}${s.nacht ? " nacht" : ""}${s.studio ? " schlicht" : ""}" data-lage="start"><div class="tb-weg"></div><div class="tb-buehne"></div><div class="tb-unten"><div class="tb-werte"></div><div class="tb-tasten"></div><div class="tb-griff"></div></div></div>`;
 
   function zeichne(L) {
     const { el, s } = L;
     L.da = true;
     L.tast = TASTATUR.neu(el.querySelector(".tb-tasten"));
     el.querySelector(".tb-weg").innerHTML =
-      `<div class="tb-spur"><i class="tb-seil"></i>${frieda("tb-tier")}</div><div class="tb-ziel"></div>`;
+      `<div class="tb-spur"><i class="tb-seil"></i>${s.studio ? '<i class="tb-tier tb-marke"></i>' : frieda("tb-tier")}</div><div class="tb-ziel"></div>`;
     el.querySelector(".tb-werte").innerHTML =
       `<p><b data-w="genau">–</b><span>Genauigkeit</span></p><p><b data-w="tempo">–</b><span>Anschläge pro Minute</span></p><p><b data-w="serie">–</b><span>am Stück ohne Fehler</span></p>`;
     L.w = n => el.querySelector(`[data-w=${n}]`);
@@ -125,21 +131,26 @@ const TIPPEN = (() => {
     ziele(L);
     // Die Messlatte für die Sterne steht neben der Tastatur. In den Spielen ist dort kein Platz.
     const griff = el.querySelector(".tb-griff");
-    const latte = s.start
-      ? ""
-      : `<p class="tb-messlatte">${STERNE.map((g, i) => `<span>${STERN.repeat(i + 1)} ab ${g} %</span>`).join("")}<span class="blitz">${BLITZ} ab ${s.ziel} pro Minute</span></p>`;
+    const latte =
+      s.start || s.check
+        ? ""
+        : `<p class="tb-messlatte">${STERNE.map((g, i) => `<span>${STERN.repeat(i + 1)} ab ${g} %</span>`).join("")}<span class="blitz">${BLITZ} ab ${s.ziel} pro Minute</span></p>`;
     griff.innerHTML = griff.offsetParent ? latte : "";
     ["genau", "tempo"].forEach(w => (L.w(w).textContent = "–"));
     L.w("serie").textContent = "–";
     el.querySelector(".tb-buehne").innerHTML = `<div class="tb-schild">${
       neu.length
-        ? `<ul class="tb-neu${neu.length > 2 ? " drei" : ""}">${neu
+        ? `<ul class="tb-neu${neu.length > 3 ? " drei vier" : neu.length > 2 ? " drei" : ""}">${neu
             .map(c => {
               const o = TASTATUR.ort(c);
-              return `<li><kbd class="f${o.finger < 5 ? o.finger : 9 - o.finger}${c == " " ? " lz" : ""}">${c == " " ? "" : klar(c == "ß" ? c : c.toUpperCase())}</kbd><span><b>${c == " " ? "Leertaste" : TASTATUR.FINGER[o.finger]}</b>${o.gross ? `der kleine Finger ${o.finger < 5 ? "rechts" : "links"} hält Umschalt` : weg(c)}</span></li>`;
+              return `<li><kbd class="f${o.finger < 5 ? o.finger : 9 - o.finger}${c == " " ? " lz" : ""}">${c == " " ? "" : klar(c == "ß" ? c : c.toUpperCase())}</kbd><span><b>${c == " " ? "Leertaste" : TASTATUR.FINGER[o.finger]}</b>${o.dritt ? "der rechte Daumen hält AltGr" : o.gross ? `der kleine Finger ${o.finger < 5 ? "rechts" : "links"} hält Umschalt` : weg(c)}</span></li>`;
             })
             .join("")}</ul>`
-        : frieda("tb-figur")
+        : s.studio
+          ? s.check
+            ? STUDIO.kurve()
+            : ""
+          : frieda("tb-figur")
     }<div class="tb-text0">${s.text ? `<p>${s.text}</p>` : ""}${griff.offsetParent ? "" : latte}<p class="tb-touch">Zum Tippen brauchst du eine richtige Tastatur, am besten einen Computer.</p></div><button type="button" class="tb-start">Leertaste drücken und los</button></div>`;
     el.querySelector(".tb-start").onclick = () => start(L);
     vorspiel(L);
@@ -180,7 +191,9 @@ const TIPPEN = (() => {
     stellen.forEach(a =>
       sp.insertAdjacentHTML(
         "beforeend",
-        `<img class="tb-nuss" data-a="${a.toFixed(3)}" style="left:${(a * 100).toFixed(1)}%" src="bilder/tippen/nuss.svg" alt="">`,
+        L.s.studio
+          ? `<i class="tb-nuss" data-a="${a.toFixed(3)}" style="left:${(a * 100).toFixed(1)}%"></i>`
+          : `<img class="tb-nuss" data-a="${a.toFixed(3)}" style="left:${(a * 100).toFixed(1)}%" src="bilder/tippen/nuss.svg" alt="">`,
       ),
     );
   }
@@ -193,7 +206,7 @@ const TIPPEN = (() => {
   function ziele(L) {
     const z = L.el.querySelector(".tb-ziel");
     if (L.s.zeit) return L.lage == "start" && (z.innerHTML = `<b class="tb-uhr">${L.s.zeit} s</b>`);
-    const alt = L.lage == "start" && TIPPSTAND.level(L.s.level);
+    const alt = L.lage == "start" && stand(L.s).level(L.s.level);
     z.innerHTML = alt?.sterne
       ? `<small>Dein Bestes</small>${reihe(alt.sterne, alt.blitz)}`
       : reihe(L.umfang ? moeglich(L) : 3, false);
@@ -328,7 +341,7 @@ const TIPPEN = (() => {
     if (!o) return (g.innerHTML = "");
     const f = o.finger < 5 ? o.finger : 9 - o.finger;
     const name = c == " " ? "Leertaste" : c == "\n" ? "Enter" : c;
-    g.innerHTML = `<kbd class="f${f}${name.length > 1 ? " wort" : ""}">${klar(name)}</kbd><p>${TASTATUR.FINGER[o.finger]}${o.gross ? `<br><small>und Umschalttaste ${o.finger < 5 ? "rechts" : "links"}</small>` : ""}</p>`;
+    g.innerHTML = `<kbd class="f${f}${name.length > 1 ? " wort" : ""}">${klar(name)}</kbd><p>${TASTATUR.FINGER[o.finger]}${o.gross ? `<br><small>und Umschalttaste ${o.finger < 5 ? "rechts" : "links"}</small>` : o.dritt ? "<br><small>und AltGr mit dem Daumen</small>" : ""}</p>`;
   }
 
   /* ---------- Ergebnis ---------- */
@@ -338,17 +351,18 @@ const TIPPEN = (() => {
     clearInterval(L.wecker);
     const s = L.s;
     if (s.start) return startEnde(L);
+    if (s.check) return checkEnde(L);
     const g = e.genau ?? genau(L);
     const t = e.tempo ?? tempo(L);
     const n = e.sterne ?? STERNE.filter(x => g >= x).length;
     const blitz = t >= s.ziel && g >= STERNE[1];
-    const alt = TIPPSTAND.level(s.level);
+    const alt = stand(s).level(s.level);
     const rekord = alt && t > alt.tempo && g >= STERNE[0];
     L.lage = L.el.dataset.lage = "ende";
     L.sperre = performance.now();
     L.tast.ruhe();
-    TIPPSTAND.fehler(L.tasten);
-    if (n) TIPPSTAND.setze(s.level, { sterne: n, tempo: t, genau: g, blitz, spiel: !!e.spiel });
+    stand(s).fehler(L.tasten);
+    if (n) stand(s).setze(s.level, { sterne: n, tempo: t, genau: g, blitz, spiel: !!e.spiel });
     const T = Object.entries(L.tasten)
       .filter(([k]) => k.trim())
       .sort((a, b) => b[1] - a[1])
@@ -415,6 +429,31 @@ const TIPPEN = (() => {
       `<div class="tb-schild fertig" role="status"><div class="tb-preis"><p class="tb-riesig">${t}</p><h3>Anschläge pro Minute</h3></div><div class="tb-bilanz"><p>Das ist dein Startwert. Schreib ihn in deinen <b>Gipfelpass</b>.</p><p>Auf dem Gipfel tippst du denselben Text noch einmal, dann mit zehn Fingern.</p></div></div>`;
     nochmal(L);
     warten(L, L.gut);
+  }
+
+  // Tempo-Check in Modul 1.3: eine Zahl und die Kurve dazu. Mit zu vielen Fehlern zählt das Tempo nicht.
+  function checkEnde(L) {
+    const t = tempo(L);
+    const g = genau(L);
+    const ok = g >= STERNE[0] && L.treffer >= 40;
+    L.lage = L.el.dataset.lage = "ende";
+    L.sperre = performance.now();
+    L.tast.ruhe();
+    if (ok) STUDIO.tempo(L.s.check, t);
+    spur(L, 1);
+    L.el.querySelector(".tb-ziel").innerHTML = "";
+    L.el.querySelector(".tb-griff").innerHTML = "";
+    L.w("genau").textContent = g + " %";
+    L.w("tempo").textContent = t || "–";
+    L.w("serie").textContent = L.rekord;
+    L.el.querySelector(".tb-buehne").innerHTML =
+      `<div class="tb-schild fertig" role="status"><div class="tb-preis"><p class="tb-riesig">${t}</p><h3>Anschläge pro Minute</h3></div>${STUDIO.kurve()}<div class="tb-bilanz"><p>${
+        ok
+          ? STUDIO.lob(L.s.check, t)
+          : `Nur ${g} % richtig. Ab ${STERNE[0]} % zählt dein Tempo. Tippe langsamer und noch einmal.`
+      }</p></div></div>`;
+    nochmal(L);
+    warten(L, ok ? L.gut : null);
   }
 
   // Erst wenn die Finger ruhig sind, darf die Leertaste weiterblättern
@@ -606,7 +645,7 @@ const TIPPEN = (() => {
     for (; L.auf < Math.floor(a * L.kacheln); L.auf++) L.decke[L.auf].classList.add("weg");
     if (L.runden.includes(L.pos) && L.pos < L.umfang) {
       const r = L.runden.indexOf(L.pos) + 1;
-      if (L.runden.length > 1) ruf(L, `Nuss ${r} von ${L.runden.length}`);
+      if (L.runden.length > 1) ruf(L, `${L.s.studio ? "Teil" : "Nuss"} ${r} von ${L.runden.length}`);
     }
     if (L.pos >= L.umfang) return textEnde(L);
     hier(L);
@@ -776,14 +815,22 @@ const TIPPEN = (() => {
   /* ---------- Anmelden als Art eines Schritts ---------- */
   STUNDE.neu("tippen", {
     name: s =>
-      !s.level ? "Tippe" : s.level.includes("x") ? "Bonus-Level" : "Level " + s.level.split("-")[1],
+      s.studio
+        ? s.check
+          ? "Tempo-Check"
+          : "Tippe"
+        : !s.level
+          ? "Tippe"
+          : s.level.includes("x")
+            ? "Bonus-Level"
+            : "Level " + s.level.split("-")[1],
     pruefbar: true,
     html,
     aktiv(el, s, h, gut) {
       const L = { el: el.querySelector(".tb"), s, gut, f: FORMEN[s.form || "text"], lage: "start" };
       s.ziel = s.ziel || 30;
       L.el.tb = L;
-      if (s.level && TIPPSTAND.level(s.level)?.sterne) gut();
+      if (s.check ? STUDIO.tempo(s.check) : s.level && stand(s).level(s.level)?.sterne) gut();
     },
     tipps: s => [
       e => {
