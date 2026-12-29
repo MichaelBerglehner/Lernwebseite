@@ -89,16 +89,18 @@ const FOLIEN = (() => {
   const gross = matchMedia("(min-width:900px) and (min-height:520px)");
   let A = null; // was gerade gezeigt wird
 
-  // Trennstellen für lange Wörter in der schmalen Spalte links
-  const trenn = t =>
-    t.replace(
-      /(Kommunikations|Informations|Stellenwert|Exponential|Logarithmus|Tabellen|Objekt|Computer|Software|Parallel|Achsen|Potenz|Proportio|Abschluss|Daten|Grundvor|Stichwort|Privat|Recht|Produkt|veröffent)(?=[a-zäöüß]{4})/g,
-      "$1\u00AD",
-    );
+  // Trennstellen für lange Wörter in der schmalen Spalte links. Nicht jeder Browser kann deutsche Wörter selbst trennen.
+  const VORNE =
+    "Abschluss|Achsen|Ausfüll|Bastel|Bearbeitungs|Computer|Daten|Diagramm|Exponential|Fehler|Fest(?=programm)|" +
+    "Finger|Forscher|Gleichheits|Grundvor|Handlungs|Informations|Kommunikations|Kurven|Logarithmus|Medien|Objekt|" +
+    "Parallel|Pausen|Potenz|Privat|Produkt|Programm(?=fenster|heft)|Proportio|Recht|Software|Stellenwert|Stichwort|" +
+    "Tabellen|Tasten|Technik(?=team)|Temperatur|Textverarbeitungs|Torwand|Weihnachts|Wiederholungs|veröffent";
+  const LANG = new RegExp(`<[^>]*>|(${VORNE})(?=[a-zäöüß]{4})`, "g");
+  const trenn = t => t.replace(LANG, (alles, vorne) => (vorne ? vorne + "\u00AD" : alles));
 
   const seite =
     f => `<div class="seite"><div>${f.bild ? `<img class="titelbild" src="${f.bild}" alt="">` : f.art == "ende" ? GIPFEL : `<p class="was">${z(ZEICHEN[f.zeichen || (f.art == "film" ? "video" : f.art)] || ZEICHEN.lies)}<b>${f.name}</b></p>`}
-  <h2 tabindex="-1">${trenn(f.titel)}</h2>${f.zusatz ? `<p class="marke">${f.zusatz}</p>` : ""}${f.info ? `<p>${f.info}</p>` : ""}${f.stopp ? `<p class="stopp"><b>Stopp!</b> ${f.stopp}</p>` : ""}${f.tipps?.length ? '<div class="tippfeld" role="status" hidden></div>' : ""}
+  <h2 tabindex="-1">${trenn(f.titel)}</h2>${f.zusatz ? `<p class="marke">${f.zusatz}</p>` : ""}${f.info ? `<p>${trenn(f.info)}</p>` : ""}${f.stopp ? `<p class="stopp"><b>Stopp!</b> ${f.stopp}</p>` : ""}${f.tipps?.length ? '<div class="tippfeld" role="status" hidden></div>' : ""}
   <div class="fuss">${f.tipps?.length ? `<button type="button" class="hilfe">${f.art == "lies" ? "Einfach erklärt" : "Hilfe"}</button>` : ""}${A.wissen && f.art != "ende" ? '<button type="button" class="nachschlagen">Das hilft dir</button>' : ""}${f.pdf ? `<a href="arbeitsblaetter/${f.pdf}.pdf" target="_blank" rel="noopener">Arbeitsblatt öffnen</a>` : ""}<p>${[f.zaehl ? `<b>${f.zaehl}</b>` : "", f.teil ? `Aufgabe ${f.teil} von ${f.von}` : "", f.min ? `etwa ${f.min} ${f.min == 1 ? "Minute" : "Minuten"}${f.von > 1 ? " für alle " + f.von : ""}` : ""].filter(Boolean).join("<br>")}</p></div></div></div>`;
 
   // Größe anpassen, damit jede Seite ohne Scrollen auf den Bildschirm passt
