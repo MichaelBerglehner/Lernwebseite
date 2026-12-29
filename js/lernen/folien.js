@@ -12,7 +12,6 @@
    tipps             Liste für den Hilfe-Knopf
    min, pdf, stopp, zusatz   links: Zeit, Arbeitsblatt, Hinweis zum Besprechen, „Für Schnelle“
    kurz              Name in der Liste „Diese fehlen dir noch“
-   sonst             nur letzte Seite: Überschrift, solange noch Aufgaben fehlen
 
    bau() bekommt basis (Adresse), titel, zur [Adresse, Name], folien, danach [Adresse, Titel, Knopf] und
    fertig (Set mit den gelösten Aufgaben). Dazu wer mag: schluss und schlussAn für die letzte Seite, einheit
@@ -175,8 +174,7 @@ const FOLIEN = (() => {
     // Im Tippberg steht darunter noch der Spielstand. Dann reichen bei einer langen Liste die Nummern.
     // Auch die Schritte einer Prüfungsaufgabe heißen alle gleich.
     const kurz = A.einheit || (A.schlussAn && off.length > 3);
-    el.querySelector("h2").textContent =
-      ok == P.length ? "Geschafft!" : A.folien[A.n].sonst || "Du bist oben!";
+    el.querySelector("h2").textContent = ok == P.length ? "Geschafft!" : "Du bist oben!";
     el.querySelector(".inhalt").innerHTML =
       `${P.length ? `<p class="gross-text">Du hast <b>${ok} von ${P.length}</b> ${A.einheit || "Aufgaben"} gelöst.</p>` : ""}${off.length ? `<p>Diese fehlen dir noch:</p><p class="offen">${off.map(f => `<button type="button" data-zu="${A.folien.indexOf(f)}"${kurz ? ` title="${f.titel.replace(/<[^>]+>|"/g, "")}"` : ""}>${f.kurz || f.zaehl}${kurz ? "" : ": " + f.titel}</button>`).join("")}</p>` : ""}${typeof A.schluss == "function" ? A.schluss() : A.schluss || ""}
   ${extra.length ? `<p>Hast du noch Zeit? Der Pfeil bringt dich zu <b>${[...new Set(extra.map(f => f.zusatz))].map(s => `„${s}“`).join(" und ")}</b>.</p>` : ""}<p class="ziele">${A.danach ? `<a class="laden" href="${A.danach[0]}">${A.danach[2]}: ${A.danach[1]}</a>` : ""}<a class="laden hell" href="${A.zur[0]}">${A.zur[1]}</a></p>`;

@@ -1,4 +1,4 @@
-/* Studio GBR: die Übersicht von Modul 1.3 mit Schaukasten, Tempokurve und Code.
+/* Studio GBR: die Übersicht von Modul 1.3 mit Schaukasten, Tempokurve und Code. Aussehen: css/studio.css
 
    Jede Kachel ist ein Auftrag. Wer 70 Prozent der Aufgaben löst, dessen Druckstück hängt danach im Schaukasten.
    Es gibt drei Schaukästen, einen für jedes Fest: Weihnachtsbazar (Rot), Sommerfest (Grün), Abschlussfest (Blau).
@@ -45,7 +45,7 @@ const STUDIO = (() => {
   const zahl = (x, max) => Math.min(max, Math.max(0, Math.round(+x) || 0));
   const K = () => THEMEN.i13.kapitel;
 
-  // Alle Level dieses Moduls benutzen den schlichten Rahmen
+  // Bei allen Leveln dieses Moduls liegt der Spielstand hier (js/tippen/level.js)
   K().forEach(k => {
     k.schritte.forEach(s => {
       if (s.art == "tippen") s.studio = true;
@@ -147,9 +147,9 @@ const STUDIO = (() => {
       )
       .join(
         "",
-      )}<text class="zieltext" x="${B - 8}" y="${(y(ZIEL) - 6).toFixed(1)}" text-anchor="end">Ziel</text>${S.tempo.map((_, i) => `<text x="${x(i).toFixed(1)}" y="${H - 7}" text-anchor="middle">${i + 1}</text>`).join("")}${P.length > 1 ? `<polyline points="${P.map(p => p[0].toFixed(1) + "," + p[1].toFixed(1)).join(" ")}"/>` : ""}${P.map(
+      )}<text class="zieltext" x="${B - 8}" y="${(y(ZIEL) - 6).toFixed(1)}" text-anchor="end">Ziel</text>${S.tempo.map((_, i) => `<text x="${x(i).toFixed(1)}" y="${H - 7}" text-anchor="middle">${i + 1}</text>`).join("")}${P.length > 1 ? ["", "innen"].map(k => `<polyline class="${k}" points="${P.map(p => p[0].toFixed(1) + "," + p[1].toFixed(1)).join(" ")}"/>`).join("") : ""}${P.map(
       p =>
-        `<circle cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="6"/><text class="wert" x="${p[0].toFixed(1)}" y="${(p[1] - 11).toFixed(1)}" text-anchor="middle">${p[2]}</text>`,
+        `<circle cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="7"/><text class="wert" x="${p[0].toFixed(1)}" y="${(p[1] - 12).toFixed(1)}" text-anchor="middle">${p[2]}</text>`,
     ).join("")}</svg>`;
   }
 
@@ -211,10 +211,12 @@ const STUDIO = (() => {
       : `<b>${n}</b><span>${STUECKE[n - 1]}</span>`;
     return `<li class="${da ? "da" : ""}${[9, 10].includes(n) ? " quer" : ""}">${p ? `<a href="#${p}-i13-${n}" aria-label="${t}, ${da ? "fertig" : "noch offen"}">${innen}</a>` : `<span>${innen}</span>`}</li>`;
   };
+  const DACH =
+    '<svg class="st-dach" viewBox="0 0 100 26" preserveAspectRatio="none" aria-hidden="true"><path vector-effect="non-scaling-stroke" d="M.3 24.5L4 1.5h92l3.7 23z"/></svg>';
   const kasten = p =>
-    `<div class="st-kasten">${FESTE.map(
+    `${DACH}<div class="st-kasten">${FESTE.map(
       f =>
-        `<section class="${f.farbe}"><h4>${f.name}</h4><ol>${Array.from({ length: f.bis - f.von + 1 }, (_, i) => stueck(f.von + i, p)).join("")}</ol></section>`,
+        `<section class="${f.farbe}"><h4>${f.name}</h4><ol>${Array.from({ length: f.bis - f.von + 1 }, (_, i) => stueck(f.von + i, p)).join("")}</ol>${f.farbe == "blau" ? '<img src="bilder/studio/karl.svg" alt="">' : ""}</section>`,
     ).join("")}</div>`;
 
   const eingabe = () =>
@@ -222,7 +224,7 @@ const STUDIO = (() => {
 
   function oben(p) {
     const n = zaehl();
-    return `<section class="st"><div class="st-links"><h3>Der Schaukasten vor dem Sekretariat</h3><p>${n ? `<b>${n} von ${N}</b> Aufträgen sind fertig.` : "Noch ist er leer. Das Studio GBR gestaltet alles, was unsere Schule für ihre drei Feste druckt. Jeder fertige Auftrag kommt hier hinein."}</p>${kasten(p)}</div>
+    return `<section class="st"><div class="st-links"><div class="st-oben"><div><h3>Der Schaukasten vor dem Sekretariat</h3><p>${n ? `<b>${n} von ${N}</b> Aufträgen sind fertig.` : "Noch ist er leer. Das Studio GBR gestaltet alles, was unsere Schule für ihre drei Feste druckt. Jeder fertige Auftrag kommt hier hinein."}</p></div><img src="bilder/studio/frieda.svg" alt=""></div>${kasten(p)}</div>
   <div class="st-rechts"><h3>Deine Tempokurve</h3>${kurve()}${S.tempo.some(Boolean) ? "" : "<p>In sieben Stunden gibt es einen Tempo-Check. Ziel sind 80 Anschläge pro Minute.</p>"}${eingabe()}<p class="ziele"><a class="laden hell" href="arbeitsblaetter/IT-1-3-auftragsmappe.pdf" target="_blank" rel="noopener">Auftragsmappe (PDF)</a>${n >= URKUNDE ? '<button type="button" class="laden st-druck">Urkunde drucken</button>' : ""}</p></div></section>`;
   }
 
@@ -253,7 +255,7 @@ const STUDIO = (() => {
     }
     const best = Math.max(...S.tempo);
     const heute = new Date().toLocaleDateString("de-DE", { day: "numeric", month: "long", year: "numeric" });
-    d.innerHTML = `<div class="st-urkunde"><p class="st-streifen"><i></i><i></i><i></i></p><p>Studio GBR an der Georg-Büchner-Realschule München</p><h2>Urkunde</h2><p class="st-name"><input type="text" placeholder="Dein Name" aria-label="Dein Name" maxlength="40" autocomplete="off"></p><p>hat <b>${zaehl()} von ${N} Aufträgen</b> für den Weihnachtsbazar, das Sommerfest und das Abschlussfest gestaltet.</p><ul><li>Zeichen und Absätze formatieren</li><li>Tabellen anlegen und gestalten</li><li>Bilder und Formen einfügen</li><li>Kopf- und Fußzeilen einsetzen</li><li>Schreibregeln der DIN 5008 anwenden</li><li>${best ? `mit zehn Fingern <b>${best} Anschläge</b> pro Minute tippen` : "mit zehn Fingern tippen"}</li></ul><p class="st-datum"><span>München, ${heute}</span><span>Unterschrift der Lehrkraft</span></p></div><p class="ziele"><button type="button" class="laden druck">Drucken</button><button type="button" class="laden hell zu">Schließen</button></p>`;
+    d.innerHTML = `<div class="st-urkunde"><img class="st-wimpel" src="bilder/studio/wimpel.png" alt=""><p>Studio GBR an der Georg-Büchner-Realschule München</p><h2>Urkunde</h2><p class="st-name"><input type="text" placeholder="Dein Name" aria-label="Dein Name" maxlength="40" autocomplete="off"></p><p>hat <b>${zaehl()} von ${N} Aufträgen</b> für den Weihnachtsbazar, das Sommerfest und das Abschlussfest gestaltet.</p><ul><li>Zeichen und Absätze formatieren</li><li>Tabellen anlegen und gestalten</li><li>Bilder und Formen einfügen</li><li>Kopf- und Fußzeilen einsetzen</li><li>Schreibregeln der DIN 5008 anwenden</li><li>${best ? `mit zehn Fingern <b>${best} Anschläge</b> pro Minute tippen` : "mit zehn Fingern tippen"}</li></ul><p class="st-datum"><span>München, ${heute}</span><img src="bilder/studio/fertig.svg" alt=""><span>Unterschrift der Lehrkraft</span></p></div><p class="ziele"><button type="button" class="laden druck">Drucken</button><button type="button" class="laden hell zu">Schließen</button></p>`;
     d.querySelector(".druck").onclick = () => print();
     d.querySelector(".zu").onclick = () => d.close();
     d.showModal();

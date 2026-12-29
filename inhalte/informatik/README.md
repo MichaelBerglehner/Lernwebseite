@@ -151,10 +151,6 @@ auftraege: [
 
 Änderst du einen Text in einer Startdatei im Ordner [`word/`](../../word), ändere ihn auch bei `p`. Sonst findet der Word-Check den Absatz nicht.
 
-## Erwachsenere Gestaltung
-
-In `module.js` steht bei Modul 1.3 `stil: "studio"`. Damit sieht das Modul ruhiger aus: feine Linien, große Flächen, keine Comicfiguren. Jede Kachel gibt mit `farbe` den Ton an: `"rot"`, `"gruen"` oder `"blau"`, die drei Farben aus dem Schullogo. Dasselbe geht bei jedem anderen Modul mit Kacheln.
-
 ## Aufträge in den Programmen ändern
 
 Bei `auftraege` steht je Auftrag der Text bei `t`, die Hilfe bei `tipp` und bei `p`, was das Programm prüft. Lässt du `p` weg, hakt man den Auftrag selbst ab. Welche Prüfungen in der Webwerkstatt möglich sind, steht oben in [`js/werkstatt/web.js`](../../js/werkstatt/web.js).

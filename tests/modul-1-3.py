@@ -355,10 +355,16 @@ with sync_playwright() as p:
     U = server() + "informatik.html"
     g.goto(U + "#7-i13")
     K = g.evaluate(
-        "THEMEN.i13.kapitel.map(k => ({titel: k.titel, farbe: k.farbe, S: k.schritte.map(s => ({art: s.art, form: s.form, titel: s.titel, name: s.name, wort: s.wort, zusatz: s.zusatz, min: s.min, daten: s.daten, dateien: s.dateien, bild: s.bild, neu: s.neu, runden: s.runden, check: s.check, level: s.level, p: s.auftraege?.map(a => a.p || null)}))}))"
+        "THEMEN.i13.kapitel.map(k => ({titel: k.titel, S: k.schritte.map(s => ({art: s.art, form: s.form, titel: s.titel, name: s.name, wort: s.wort, zusatz: s.zusatz, min: s.min, daten: s.daten, dateien: s.dateien, bild: s.bild, neu: s.neu, runden: s.runden, check: s.check, level: s.level, p: s.auftraege?.map(a => a.p || null)}))}))"
     )
     pruef("14 Stunden", len(K), 14)
-    pruef("Farben der drei Feste", [k["farbe"] for k in K], ["rot"] * 5 + ["gruen"] * 5 + ["blau"] * 4)
+    pruef(
+        "Schaukasten mit drei Festen",
+        g.evaluate(
+            "[...document.querySelectorAll('.st-kasten section')].map(s => [s.className, s.querySelectorAll('li').length])"
+        ),
+        [["rot", 5], ["gruen", 5], ["blau", 4]],
+    )
 
     def zu(n, i):
         g.goto("about:blank")

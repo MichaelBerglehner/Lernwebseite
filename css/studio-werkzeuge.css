@@ -1,4 +1,10 @@
-/* Werkzeuge in Modul 1.3 (js/werkzeuge/werkzeuge-1-3.js). Die Grundfarben stehen in studio.css. */
+/* Werkzeuge in Modul 1.3 (js/werkzeuge/werkzeuge-1-3.js) */
+
+.w13 {
+  --fest: var(--fach);
+  --hell: #fff3c4;
+  --rand: 3px solid var(--ink);
+}
 
 .w13 .satz {
   max-width: none;
@@ -14,16 +20,16 @@
 }
 
 .w13-stand i {
-  width: 13px;
-  height: 13px;
-  border: 1.5px solid #8a96a0;
+  width: 16px;
+  height: 16px;
+  border: 2.5px solid var(--ink);
   border-radius: 50%;
+  background: #fff;
 }
 
-.w13-stand .ja,
 .inhalt .w13-stand .ja {
-  border-color: var(--ok);
-  background: var(--ok);
+  border-color: var(--ink);
+  background: #6bbf3a;
 }
 
 .w13 figure {
@@ -44,9 +50,9 @@
 }
 
 .inhalt .w13 [role="group"] button {
-  min-height: 38px;
+  min-height: 40px;
   padding: 4px 13px;
-  border-color: #aab4bc;
+  border-color: var(--ink);
   background: #fff;
   color: var(--ink);
   font-size: 15px;
@@ -54,13 +60,13 @@
 }
 
 .inhalt .w13 [role="group"] button:hover {
-  background: var(--tint);
+  background: var(--hell);
 }
 
 .inhalt .w13 [role="group"] [aria-pressed="true"] {
-  border-color: var(--fest);
   background: var(--fest);
   color: #fff;
+  font-weight: 700;
 }
 
 /* ---------- Tastenkombinationen ---------- */
@@ -91,25 +97,27 @@
   min-width: 80px;
   height: 76px;
   padding: 0 20px;
-  border: 1px solid #7a868f;
-  border-bottom-width: 6px;
-  border-radius: 10px;
-  background: #fff;
-  box-shadow: 0 4px 12px rgb(23 33 43 / 14%);
+  border: var(--rand);
+  border-bottom-width: 9px;
+  border-radius: 14px;
+  background: #ffe08a;
   font:
     700 27px Poppins,
     sans-serif;
 }
 
+.kz-tasten kbd:last-child {
+  background: #cdbcf3;
+}
+
 .kz-tasten i {
-  color: #5d6973;
+  color: var(--ink);
   font-size: 24px;
   font-style: normal;
 }
 
 .kz-tasten.ja kbd {
-  border-color: var(--ok);
-  background: #e4f5da;
+  background: #b9e38c;
 }
 
 .inhalt .kz-tasten.ja,
@@ -118,8 +126,7 @@
 }
 
 .kz-tasten.nein kbd {
-  border-color: var(--nein);
-  background: #fdeae6;
+  background: #ffc4bc;
 }
 
 .kz-wahl {
@@ -130,11 +137,11 @@
 }
 
 .inhalt .kz-wahl button {
-  min-height: 38px;
+  min-height: 40px;
   padding: 3px 14px;
-  border-color: #aab4bc;
-  color: #3d4a55;
-  font-size: 14px;
+  border-color: var(--ink);
+  color: var(--ink);
+  font-size: 15px;
   font-weight: 500;
 }
 
@@ -153,10 +160,9 @@
 }
 
 .mk-text {
-  padding: 26px 32px;
-  border: 1px solid var(--linie);
-  border-radius: 4px;
-  box-shadow: 0 6px 18px rgb(23 33 43 / 9%);
+  padding: 24px 30px;
+  border: var(--rand);
+  border-radius: 10px;
   font:
     400 23px/1.55 Calibri,
     Carlito,
@@ -175,7 +181,7 @@
 }
 
 .mk-text ::selection {
-  background: #1d7ca1;
+  background: #1a6fb8;
   color: #fff;
 }
 
@@ -197,21 +203,27 @@
 
 .zl-karte {
   grid-row: span 2;
-  padding: 16px 18px;
-  border: 1.5px solid var(--fest);
-  border-radius: 14px;
+  border: var(--rand);
+  border-radius: 20px;
+  overflow: hidden;
 }
 
 .zl-karte h4 {
-  margin: 0 0 10px;
-  padding-bottom: 10px;
-  border-bottom: 1.5px solid var(--fest);
+  margin: 0;
+  padding: 9px 16px;
+  border-bottom: var(--rand);
+  background: #ffe14d;
   font-size: 18px;
   text-align: center;
 }
 
 .zl-karte dl {
-  margin: 0 0 12px;
+  margin: 0;
+  padding: 8px 18px 4px;
+}
+
+.zl-karte > .w13-stand {
+  margin: 0 18px 14px;
 }
 
 .zl-karte dl div {
@@ -226,19 +238,18 @@
   position: absolute;
   left: 0;
   top: 11px;
-  width: 11px;
-  height: 11px;
-  border: 1.5px solid #8a96a0;
+  width: 14px;
+  height: 14px;
+  border: 2.5px solid var(--ink);
   border-radius: 50%;
 }
 
-.inhalt .zl-karte .ja {
+.inhalt .zl-karte dl .ja {
   background: none;
 }
 
 .zl-karte .ja::before {
-  border-color: var(--ok);
-  background: var(--ok);
+  background: #6bbf3a;
 }
 
 .zl-karte dt {
@@ -257,9 +268,8 @@
   display: grid;
   place-items: center;
   height: 118px;
-  border: 1px solid var(--linie);
-  border-radius: 4px;
-  box-shadow: 0 6px 18px rgb(23 33 43 / 9%);
+  border: var(--rand);
+  border-radius: 12px;
   overflow: hidden;
 }
 
@@ -282,8 +292,8 @@
   width: 14px;
   height: 14px;
   margin-right: 7px;
-  border: 1px solid #fff;
-  border-radius: 3px;
+  border: 2px solid var(--ink);
+  border-radius: 4px;
   vertical-align: -2px;
 }
 
@@ -300,10 +310,9 @@
 
 .al-seite {
   height: 310px;
-  padding: 20px 20px;
-  border: 1px solid var(--linie);
-  border-radius: 3px;
-  box-shadow: 0 6px 18px rgb(23 33 43 / 9%);
+  padding: 18px;
+  border: var(--rand);
+  border-radius: 10px;
   overflow: hidden;
   font:
     400 15px/1.2 Calibri,
@@ -317,7 +326,7 @@
 }
 
 .al-seite .ich {
-  background: color-mix(in srgb, var(--fest) 9%, #fff);
+  background: #fff0a8;
 }
 
 .al-werte {
@@ -352,10 +361,9 @@
 
 .gs-blatt {
   min-height: 250px;
-  padding: 24px 28px;
-  border: 1px solid var(--linie);
-  border-radius: 3px;
-  box-shadow: 0 6px 18px rgb(23 33 43 / 9%);
+  padding: 22px 26px;
+  border: var(--rand);
+  border-radius: 10px;
   font:
     400 26px/1.5 Calibri,
     Carlito,
@@ -374,16 +382,16 @@
   min-height: 0;
   padding: 0 4px;
   border: 0;
-  border-radius: 3px;
-  background: #e6e9ec;
+  border-radius: 5px;
+  background: #dfe5e8;
   color: inherit;
   font: inherit;
   white-space: pre-wrap;
 }
 
 .inhalt .gs-blatt [aria-pressed="true"] {
-  background: #bfe3b2;
-  box-shadow: inset 0 -3px var(--ok);
+  background: #b9e38c;
+  box-shadow: inset 0 -4px var(--ok);
 }
 
 .inhalt .gs-blatt .riss {
@@ -419,9 +427,9 @@
   width: fit-content;
   margin-bottom: 14px;
   padding: 10px 14px 14px;
-  border: 1px solid var(--linie);
-  border-radius: 6px;
-  box-shadow: 0 6px 18px rgb(23 33 43 / 12%);
+  border: var(--rand);
+  border-radius: 14px;
+  background: #f1f9fd;
 }
 
 .tl-gitter p {
@@ -440,13 +448,12 @@
   width: 34px;
   min-height: 34px;
   padding: 0;
-  border: 1.5px solid #9aa5ae;
-  border-radius: 2px;
+  border: 2px solid var(--ink);
+  border-radius: 4px;
 }
 
 .inhalt .w13 .tl-gitter .an {
-  border-color: var(--fest);
-  background: color-mix(in srgb, var(--fest) 26%, #fff);
+  background: #ffc078;
 }
 
 .tl-tabelle {
@@ -458,7 +465,7 @@
 
 .tl-tabelle td {
   padding: 0;
-  border: 1px solid #7a868f;
+  border: 2.5px solid var(--ink);
 }
 
 .inhalt .tl-tabelle button {
@@ -474,15 +481,16 @@
 }
 
 .inhalt .tl-tabelle .kopf {
+  background: #cdebb8;
   font-weight: 700;
 }
 
 .inhalt .tl-tabelle .ueber {
-  background: var(--tint);
+  background: var(--hell);
 }
 
 .inhalt .tl-tabelle .wahl {
-  background: color-mix(in srgb, var(--fest) 28%, #fff);
+  background: #ffd21f;
 }
 
 /* ---------- Zellen verbinden ---------- */
@@ -494,10 +502,10 @@
 
 .zv-tab {
   display: grid;
-  gap: 2px;
+  gap: 3px;
   height: 230px;
-  padding: 2px;
-  background: #7a868f;
+  padding: 3px;
+  background: var(--ink);
 }
 
 .zv-tab i,
@@ -512,15 +520,15 @@
 
 .zv-tab .eins,
 .inhalt .zv-tab .eins {
-  background: color-mix(in srgb, var(--fest) 20%, #fff);
+  background: #b9e38c;
 }
 
 .inhalt .zv-tab button:hover {
-  background: #eef1f3;
+  background: var(--hell);
 }
 
 .inhalt .zv-tab .an {
-  background: #ffd45c;
+  background: #ffd21f;
 }
 
 .zv-knoepfe {
@@ -551,10 +559,9 @@
 .tu-seite {
   position: relative;
   height: 372px;
-  padding: 24px 26px;
-  border: 1px solid var(--linie);
-  border-radius: 3px;
-  box-shadow: 0 6px 18px rgb(23 33 43 / 9%);
+  padding: 22px 24px;
+  border: var(--rand);
+  border-radius: 10px;
   overflow: hidden;
   font:
     400 17px/1.45 Calibri,
@@ -571,6 +578,7 @@
 .tu-seite img {
   width: 48%;
   aspect-ratio: 16 / 10;
+  border: 2.5px solid var(--ink);
   object-fit: cover;
 }
 
@@ -643,12 +651,16 @@
   top: 5px;
   width: 14px;
   height: 13px;
-  background: #ffc21f;
-  box-shadow: 0 0 0 2px #fff;
+  background: #ffd21f;
+  box-shadow:
+    0 0 0 2px var(--ink),
+    0 0 0 4px #fff;
 }
 
 .tu-wahl [aria-pressed="true"] i::after {
-  box-shadow: 0 0 0 2px var(--fest);
+  box-shadow:
+    0 0 0 2px var(--ink),
+    0 0 0 4px var(--fest);
 }
 
 .tu-wahl button .u-zeile::after {
@@ -680,7 +692,8 @@
 .eb svg {
   display: block;
   width: 100%;
-  border-radius: 4px;
+  border: var(--rand);
+  border-radius: 12px;
 }
 
 .eb-stapel {
@@ -700,17 +713,14 @@
   width: 100%;
   min-height: 40px;
   padding: 3px 10px;
-  border-color: #aab4bc;
+  border-color: var(--ink);
   background: #fff;
   color: var(--ink);
   font-size: 15px;
-  font-weight: 500;
 }
 
 .inhalt .eb-stapel [aria-pressed="true"] {
-  border-color: var(--fest);
-  background: var(--fest);
-  color: #fff;
+  background: #ffd21f;
 }
 
 .eb-knoepfe {
@@ -748,10 +758,9 @@
   flex-direction: column;
   aspect-ratio: 21 / 27;
   max-height: 270px;
-  padding: 9px 12px;
-  border: 1px solid var(--linie);
-  border-radius: 2px;
-  box-shadow: 0 5px 14px rgb(23 33 43 / 12%);
+  padding: 7px 10px;
+  border: var(--rand);
+  border-radius: 8px;
   font-size: 13px;
 }
 
@@ -782,8 +791,8 @@
 
 .kf-seite i {
   height: 6px;
-  border-radius: 2px;
-  background: #dde2e6;
+  border-radius: 3px;
+  background: #b9c2c7;
 }
 
 .kf-seite i:last-of-type {
@@ -793,8 +802,9 @@
 .kf-seite em {
   width: 74%;
   height: 48px;
-  border-radius: 3px;
-  background: linear-gradient(90deg, #3aa01e 33%, #1d7ca1 33% 66%, #860a05 66%);
+  border: 2.5px solid var(--ink);
+  border-radius: 6px;
+  background: linear-gradient(90deg, #3aa01e 33%, #1d7ca1 33% 66%, #a5140d 66%);
 }
 
 .kf-werte {
@@ -837,15 +847,14 @@
   position: absolute;
   left: 0;
   top: 0.4em;
-  width: 13px;
-  height: 13px;
-  border: 1.5px solid #8a96a0;
+  width: 15px;
+  height: 15px;
+  border: 2.5px solid var(--ink);
   border-radius: 50%;
 }
 
 .kf-liste .ok::before {
-  border-color: var(--ok);
-  background: var(--ok);
+  background: #6bbf3a;
 }
 
 /* ---------- Drei-Sekunden-Test ---------- */
@@ -867,19 +876,19 @@
 .bt-beide img {
   display: block;
   max-height: min(60vh, 470px);
-  box-shadow:
-    0 0 0 1px rgb(23 33 43 / 12%),
-    0 8px 22px rgb(23 33 43 / 20%);
+  border: var(--rand);
+  border-radius: 8px;
 }
 
 .bt-plakat i {
   position: absolute;
   left: 0;
   right: 0;
-  bottom: -14px;
-  height: 6px;
-  border-radius: 3px;
-  background: var(--fest);
+  bottom: -18px;
+  height: 11px;
+  border: 2.5px solid var(--ink);
+  border-radius: 6px;
+  background: #ffd21f;
   transform-origin: left;
   animation: bt-weg 3s linear forwards;
 }
@@ -934,12 +943,10 @@
   display: flex;
   flex-direction: column;
   aspect-ratio: 21 / 28;
-  padding: 24px 22px;
-  border-radius: 2px;
+  padding: 22px 20px;
+  border: var(--rand);
+  border-radius: 8px;
   background: #fff;
-  box-shadow:
-    0 0 0 1px rgb(23 33 43 / 12%),
-    0 8px 22px rgb(23 33 43 / 20%);
   font-size: 17px;
   line-height: 1.25;
 }
@@ -1022,7 +1029,7 @@
 }
 
 .ll-plakat.farbe {
-  border-top: 12px solid #1d7ca1;
+  box-shadow: inset 0 14px #1d7ca1;
 }
 
 .ll-plakat.farbe :is(.l1, .l2) {
@@ -1096,9 +1103,9 @@
 }
 
 .ab-text {
-  padding: 18px 26px;
-  border: 1px solid var(--linie);
-  border-radius: 3px;
+  padding: 16px 24px;
+  border: var(--rand);
+  border-radius: 10px;
   font:
     400 19px/1.5 Calibri,
     Carlito,
@@ -1125,12 +1132,25 @@
 /* ---------- Tablet im Querformat ---------- */
 @media (min-width: 900px) and (max-width: 1149px) {
   .zl {
-    grid-template-columns: 180px minmax(0, 1fr);
+    grid-template-columns: 178px minmax(0, 1fr);
     gap: 14px 18px;
   }
 
-  .zl-karte {
-    padding: 12px 14px;
+  .zl-karte h4 {
+    padding: 7px 8px;
+    font-size: 16px;
+  }
+
+  .zl-karte dl {
+    padding: 6px 8px 2px 12px;
+  }
+
+  .zl-karte dt {
+    font-size: 13px;
+  }
+
+  .zl-karte > .w13-stand {
+    margin: 0 12px 12px;
   }
 
   /* Absatzlabor: Die Werte stehen unter den beiden Seiten */
@@ -1337,5 +1357,15 @@
 
   .kf-seiten {
     grid-template-columns: 1fr 1fr;
+  }
+
+  .w13 .tl-gitter [role="group"] {
+    grid-template-columns: repeat(8, 30px);
+    gap: 4px;
+  }
+
+  .inhalt .w13 .tl-gitter button {
+    width: 30px;
+    min-height: 30px;
   }
 }

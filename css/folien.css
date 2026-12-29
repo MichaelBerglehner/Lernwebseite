@@ -169,6 +169,7 @@
   outline: 0;
   -webkit-hyphens: auto;
   hyphens: auto;
+  hyphenate-limit-chars: 9 4 4; /* kurze Wörter wie „Eltern“ bleiben ganz */
 }
 
 .was {
@@ -601,6 +602,12 @@
   }
   .seite:has(.tippfeld:not([hidden])) .stopp {
     display: none;
+  }
+  /* Niedriger Bildschirm: Ist ein Tipp offen, braucht er auch den Platz des Zeichens */
+  @media (max-height: 700px) {
+    .seite:has(.tippfeld:not([hidden])) .zchn {
+      display: none;
+    }
   }
   .folien footer {
     background: var(--stein);

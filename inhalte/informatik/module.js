@@ -14,7 +14,6 @@
               Antwort als Text = Eingabefeld, mehrere richtige Antworten mit ~ trennen: "1/2~0,5"
               Antwort als Liste = Auswahl, vor der richtigen Antwort steht ein *: ["A", "*B", "C"]
    videos     [Titel, Link]
-   stil       "studio" für die erwachsenere Gestaltung (zurzeit nur Modul 1.3)
    merke, beispiel   werden in Informatik zurzeit nicht angezeigt (keine Hefteinträge)
    Ein Modul ohne merke und ohne eigene Datei erscheint als „Kommt bald“. */
 const THEMEN = {
@@ -27,8 +26,7 @@ i12: {
   // Die Kacheln stehen in modul-1-2.js.
 },
 i13: {
-  nr: "1.3", titel: "Einführung in die Textverarbeitung", bild: "bilder/studio/k-0.jpg", info: "Studio GBR: Texte in Word gestalten", zeichen: "Abc",
-  stil: "studio", // erwachsenere Gestaltung, siehe css/studio.css
+  nr: "1.3", titel: "Einführung in die Textverarbeitung", bild: "bilder/informatik/i13.svg", info: "Studio GBR: Texte in Word gestalten", zeichen: "Abc",
   // Die Kacheln stehen in modul-1-3.js.
 },
 i14: {

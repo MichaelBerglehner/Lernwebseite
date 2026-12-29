@@ -95,7 +95,7 @@ const DATEICHECK = (() => {
               `<li><button type="button" class="pp-ok" aria-pressed="false" aria-label="Auftrag ${i + 1} abhaken"><span>${i + 1}</span>${HAKEN}</button><div><p>${a.t}</p><p class="pp-rat" hidden></p></div>${a.tipp ? `<button type="button" class="pp-frage" aria-expanded="false" aria-label="Tipp zu Auftrag ${i + 1}">?</button>` : ""}</li>`,
           )
           .join("");
-        return `${s.text ? s.text.map(t => `<p>${t}</p>`).join("") : ""}<div class="pp${ziel ? "" : " ohne"}">${ziel}<ol class="pp-liste">${liste}</ol></div>${ziel ? "" : dateien}${
+        return `${s.text ? s.text.map(t => `<p>${t}</p>`).join("") : ""}<div class="pp pp-${kuerzel}${ziel ? "" : " ohne"}">${ziel}<ol class="pp-liste">${liste}</ol></div>${ziel ? "" : dateien}${
           s.infotext
             ? `<dialog class="pp-dialog pp-info" aria-label="Info-Text">${s.infotext.map(t => `<p>${t}</p>`).join("")}<p class="knoepfe"><button type="button">Schließen</button></p></dialog>`
             : ""

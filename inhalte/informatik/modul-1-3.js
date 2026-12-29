@@ -7,7 +7,6 @@
    Jede Kachel dauert etwa 45 Minuten und besteht aus Schritten. Ein Schritt ist eine Bildschirmseite.
    Bei art steht, was für ein Schritt es ist, bei min die Zeit in Minuten, bei hilfe stehen die Tipps.
    zusatz: "Für Schnelle" zählt nicht zur Zeit. Alle Arten erklärt README.md in diesem Ordner.
-   farbe     rot, gruen oder blau: so sieht die Kachel aus
    {Start > Schriftart} wird als Klickweg gezeigt. Was der Word-Check prüft, steht bei p und ist oben in
    js/textverarbeitung/pruefen.js erklärt. Die Startdateien liegen im Ordner word.
    Level zum Tippen: siehe js/tippen/level.js. check: 1 bis 7 sind die Tempo-Checks mit der Kurve. */
@@ -23,11 +22,11 @@ THEMEN.i13.vorlagen = {
 THEMEN.i13.kapitel = [
   // ---------- 1: Tasten statt Maus ----------
   {
-    titel: "Tasten statt Maus", bild: "bilder/studio/k-1.jpg", info: "Tastenkombinationen, Text umstellen", farbe: "rot",
+    titel: "Tasten statt Maus", bild: "bilder/informatik/i13-1.svg", info: "Tastenkombinationen, Text umstellen",
     material: "Computer mit Word, Auftragsmappe",
     start: "Drei Feste feiert unsere Schule im Jahr. Alles, was dafür gedruckt wird, kommt ab heute aus dem Studio GBR, also von dir. Erster Auftrag: Die SMV sucht Helfer für den Weihnachtsbazar. Der Text ist da, aber völlig durcheinander.",
     schritte: [
-      { art: "lies", titel: "Willkommen im Studio GBR", min: 3, bild: "bilder/studio/schule.jpg", alt: "Unsere Schule am Abend", neben: true,
+      { art: "lies", titel: "Willkommen im Studio GBR", min: 3, bild: "bilder/studio/schule.jpg", alt: "Unsere Schule mit dem roten Ahorn", neben: true,
         text: [
           "Im Studio gestaltest du mit <b>Word</b>: Einladungen, Speisekarten, Plakate und am Ende ein ganzes Festprogramm.",
           "Jedes Fest hat eine Farbe aus unserem Schullogo: <b class=\"st-rot\">Weihnachtsbazar</b>, <b class=\"st-gruen\">Sommerfest</b> und <b class=\"st-blau\">Abschlussfest</b>.",
@@ -88,7 +87,7 @@ THEMEN.i13.kapitel = [
 
   // ---------- 2: Zeichen formatieren ----------
   {
-    titel: "Zeichen formatieren", bild: "bilder/studio/k-2.jpg", info: "Schriftart, Größe, Farbe, Schnitt", farbe: "rot",
+    titel: "Zeichen formatieren", bild: "bilder/informatik/i13-2.svg", info: "Schriftart, Größe, Farbe, Schnitt",
     material: "Computer mit Word, Auftragsmappe",
     start: "Der Text für die Einladung steht. Aber so grau würde ihn niemand lesen. Heute bekommt jedes Zeichen das Aussehen, das zu ihm passt.",
     schritte: [
@@ -167,7 +166,7 @@ THEMEN.i13.kapitel = [
 
   // ---------- 3: Absätze formatieren ----------
   {
-    titel: "Absätze formatieren", bild: "bilder/studio/k-3.jpg", info: "Absatzmarke, Ausrichtung, Abstände", farbe: "rot",
+    titel: "Absätze formatieren", bild: "bilder/informatik/i13-3.svg", info: "Absatzmarke, Ausrichtung, Abstände",
     material: "Computer mit Word, Auftragsmappe",
     start: "Die 5b will für den Bazar basteln und braucht Material von zu Hause. Der Brief an die Eltern ist getippt, aber ohne einen einzigen Absatz. Das will kein Mensch lesen.",
     schritte: [
@@ -237,7 +236,7 @@ THEMEN.i13.kapitel = [
 
   // ---------- 4: Regeln für Satzzeichen ----------
   {
-    titel: "Schreibregeln: Satzzeichen", bild: "bilder/studio/k-4.jpg", info: "DIN 5008, Bindestrich, geschütztes Leerzeichen", farbe: "rot",
+    titel: "Schreibregeln: Satzzeichen", bild: "bilder/informatik/i13-4.svg", info: "DIN 5008, Bindestrich, geschütztes Leerzeichen",
     material: "Computer mit Word, Auftragsmappe",
     start: "Die 5a verkauft zu ihren Papiersternen auch die Bastelanleitung. Der Text wurde in der Pause schnell getippt. Entsprechend sieht er aus.",
     schritte: [
@@ -306,7 +305,7 @@ THEMEN.i13.kapitel = [
 
   // ---------- 5: Regeln für Zahlen, Datum und Uhrzeit ----------
   {
-    titel: "Schreibregeln: Zahlen und Zeiten", bild: "bilder/studio/k-5.jpg", info: "Datum, Uhrzeit, Geld, Einheiten", farbe: "rot",
+    titel: "Schreibregeln: Zahlen und Zeiten", bild: "bilder/informatik/i13-5.svg", info: "Datum, Uhrzeit, Geld, Einheiten",
     material: "Computer mit Word, Auftragsmappe",
     start: "Morgen ist Weihnachtsbazar, und die SMV hat noch keine Speisekarte. Die Preise kommen als Sprachnachricht. Du bringst sie in die richtige Form.",
     schritte: [
@@ -383,7 +382,7 @@ THEMEN.i13.kapitel = [
 
   // ---------- 6: Tabellen anlegen ----------
   {
-    titel: "Tabellen anlegen", bild: "bilder/studio/k-6.jpg", info: "Zeilen, Spalten, Zellen", farbe: "gruen",
+    titel: "Tabellen anlegen", bild: "bilder/informatik/i13-6.svg", info: "Zeilen, Spalten, Zellen",
     material: "Computer mit Word, Auftragsmappe",
     start: "Sommer! Beim Sommerfest bauen fast alle Klassen einen Stand auf. Nur die 10. Klassen haben frei, sie sind mit ihrem Abschluss beschäftigt. Wer steht wo? Das muss auf einen Blick zu sehen sein.",
     schritte: [
@@ -458,7 +457,7 @@ THEMEN.i13.kapitel = [
 
   // ---------- 7: Tabellen gestalten ----------
   {
-    titel: "Tabellen gestalten", bild: "bilder/studio/k-7.jpg", info: "Zellen verbinden, Schattierung, Rahmen", farbe: "gruen",
+    titel: "Tabellen gestalten", bild: "bilder/informatik/i13-7.svg", info: "Zellen verbinden, Schattierung, Rahmen",
     material: "Computer mit Word, Auftragsmappe",
     start: "Die 7c betreibt beim Sommerfest die Torwand. Wer ist wann dran? Der Schichtplan ist fertig getippt, sieht aber langweilig aus. Heute lernst du, wie Tabellen übersichtlich werden.",
     schritte: [
@@ -509,7 +508,7 @@ THEMEN.i13.kapitel = [
 
   // ---------- 8: Bilder einfügen ----------
   {
-    titel: "Bilder einfügen", bild: "bilder/studio/k-8.jpg", info: "Größe, Zuschneiden, Textumbruch", farbe: "gruen",
+    titel: "Bilder einfügen", bild: "bilder/informatik/i13-8.svg", info: "Größe, Zuschneiden, Textumbruch",
     material: "Computer mit Word, Auftragsmappe",
     start: "Vor der Torwand soll eine Schlange stehen und keine Leere herrschen. Dafür braucht der Stand der 7c ein Plakat, das man schon von Weitem sieht. Ohne Bild geht das nicht.",
     schritte: [
@@ -561,7 +560,7 @@ THEMEN.i13.kapitel = [
 
   // ---------- 9: Formen und Ebenen ----------
   {
-    titel: "Formen und Ebenen", bild: "bilder/studio/k-9.jpg", info: "Lageplan zeichnen, Textfelder", farbe: "gruen",
+    titel: "Formen und Ebenen", bild: "bilder/informatik/i13-9.svg", info: "Lageplan zeichnen, Textfelder",
     material: "Computer mit Word, Auftragsmappe",
     start: "Das Technikteam mit Herrn Berglehner baut die Bühne auf und muss wissen, wo alles hinkommt. Eine Zeichnung sagt hier mehr als tausend Worte. Word kann auch das.",
     schritte: [
@@ -620,7 +619,7 @@ THEMEN.i13.kapitel = [
 
   // ---------- 10: Kopfzeile, Fußzeile, Seiten ----------
   {
-    titel: "Kopfzeile, Fußzeile, Seiten", bild: "bilder/studio/k-10.jpg", info: "Mehrseitige Dokumente", farbe: "gruen",
+    titel: "Kopfzeile, Fußzeile, Seiten", bild: "bilder/informatik/i13-10.svg", info: "Mehrseitige Dokumente",
     material: "Computer mit Word, Auftragsmappe",
     start: "Das Programmheft für das Sommerfest hat vier Seiten. Auf jeder soll stehen, wozu sie gehört und welche Seite es ist. Tippst du das viermal? Nein, einmal reicht.",
     schritte: [
@@ -671,7 +670,7 @@ THEMEN.i13.kapitel = [
 
   // ---------- 11: Layout und Wirkung ----------
   {
-    titel: "Layout und Wirkung", bild: "bilder/studio/k-11.jpg", info: "Ein schlechtes Plakat retten", farbe: "blau",
+    titel: "Layout und Wirkung", bild: "bilder/informatik/i13-11.svg", info: "Ein schlechtes Plakat retten",
     material: "Computer mit Word, Auftragsmappe",
     start: "Die 10. Klassen haben selbst ein Plakat für ihr Abschlussfest gemacht. Sie sind stolz darauf. Leider weiß danach niemand, wann das Fest ist. Rette es!",
     schritte: [
@@ -728,7 +727,7 @@ THEMEN.i13.kapitel = [
 
   // ---------- 12: Abschreiben und korrigieren ----------
   {
-    titel: "Abschreiben und korrigieren", bild: "bilder/studio/k-12.jpg", info: "10-Minuten-Abschrift, Rechtschreibhilfen", farbe: "blau",
+    titel: "Abschreiben und korrigieren", bild: "bilder/informatik/i13-12.svg", info: "10-Minuten-Abschrift, Rechtschreibhilfen",
     material: "Computer mit Word, Auftragsmappe",
     start: "Zum Abschlussfest erscheint eine Festschrift. Ein Text darin erzählt von dem Mann, nach dem unsere Schule heißt. Du tippst ihn ab. Danach bringst du einen fehlerhaften Artikel in Ordnung.",
     schritte: [
@@ -791,7 +790,7 @@ THEMEN.i13.kapitel = [
 
   // ---------- 13: Meisterstück, Teil 1 ----------
   {
-    titel: "Meisterstück: Text und Tabelle", bild: "bilder/studio/k-13.jpg", info: "Das Festprogramm, Teil 1", farbe: "blau",
+    titel: "Meisterstück: Text und Tabelle", bild: "bilder/informatik/i13-13.svg", info: "Das Festprogramm, Teil 1",
     material: "Computer mit Word, Auftragsmappe",
     start: "Der größte Auftrag zum Schluss: das Programm für das Abschlussfest. Es liegt an diesem Abend auf jedem Platz. Du hast zwei Stunden Zeit und kannst alles, was du dafür brauchst.",
     schritte: [
@@ -845,7 +844,7 @@ THEMEN.i13.kapitel = [
 
   // ---------- 14: Meisterstück, Teil 2 ----------
   {
-    titel: "Meisterstück: Bild, Form und Feinschliff", bild: "bilder/studio/k-14.jpg", info: "Das Festprogramm, Teil 2", farbe: "blau",
+    titel: "Meisterstück: Bild, Form und Feinschliff", bild: "bilder/informatik/i13-14.svg", info: "Das Festprogramm, Teil 2",
     material: "Computer mit Word, deine Datei „Festprogramm“, Auftragsmappe",
     start: "Heute geht dein Festprogramm in Druck. Es fehlen noch das Bild, eine Kopfzeile und der letzte Schliff. Danach zeigst du, was du in diesem Modul gelernt hast.",
     schritte: [

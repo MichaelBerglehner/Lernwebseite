@@ -1,685 +1,1291 @@
-"""Bilder für Modul 1.3 (Studio GBR): Motive für die Dokumente der Schüler, flächig und ohne schwarze Umrisse.
+"""Bilder für Modul 1.3 (Studio GBR) im Comicstil: Titelbilder, Bilder zum Einfügen in Word, Erklärbilder, Schaukasten.
 
-Aufruf im Ordner der Webseite: python3 erzeuger/bilder-1-3.py          alle Motive
-                               python3 erzeuger/bilder-1-3.py buehne   nur dieses
-Die Farben kommen vom Schullogo der Georg-Büchner-Realschule: Grün, Blau und Rot.
+Aufruf im Ordner der Webseite: python3 erzeuger/bilder-1-3.py                alles
+                               python3 erzeuger/bilder-1-3.py i13-4 torwand  nur diese Bilder
+
+Ergebnis:
+  bilder/informatik/i13.svg, i13-1.svg …   Titelbilder der Kacheln
+  bilder/studio/*.jpg, *.png               Bilder, die die Schüler in Word einfügen
+  bilder/studio/*.svg                      Bilder zu den Erklärungen und Figuren für den Schaukasten
+
+Frieda, Karl und die anderen Bausteine kommen aus muenchen.py und bilder-1-1.py. Kurze Namen von dort:
+P Pfad, L Linie, ci Kreis, r Rechteck, txt Text, Gr Gruppe, W Hintergrund, an(x, y, k, …) an eine Stelle setzen.
+Die Farben Grün, Blau und Rot sind die Farben aus dem Schullogo der Georg-Büchner-Realschule.
 """
 
 import math
 import random
+import subprocess
 import sys
 from pathlib import Path
 
-from PIL import Image, ImageDraw, ImageFont
-from playwright.sync_api import sync_playwright
+from fontTools.pens.transformPen import TransformPen
 
-ZIEL = Path(__file__).resolve().parent.parent / "bilder" / "studio"
-GRUEN, BLAU, ROT = "#3aa01e", "#1d7ca1", "#860a05"
-TINTE = "#101b28"  # fast schwarzes Blau statt Schwarz
-CREME = "#f6eedf"
-GOLD = "#e3a83c"
+_argumente = sys.argv[1:]
+sys.argv = ["x"]
+from muenchen import *  # noqa: E402,F403
 
+sys.argv = ["x"] + _argumente
+nur = _argumente
 
-def f(x):
-    return f"{x:.1f}".rstrip("0").rstrip(".")
-
-
-def punkte(P):
-    return " ".join(f"{f(x)},{f(y)}" for x, y in P)
+SCHULROT, SCHULGRUEN, SCHULBLAU = "#a5140d", "#3aa01e", "#1d7ca1"
+SCHULE = (SCHULROT, SCHULGRUEN, SCHULBLAU)
+HIMMEL, WIESE = "#cfeefc", "#a9d977"
+GRAU = "#9aa7b0"
+STUDIO = Path("bilder/studio")
 
 
-def verlauf(name, *stufen, x1=0, y1=0, x2=0, y2=1):
-    """stufen: (Stelle in Prozent, Farbe, Deckkraft)"""
-    s = "".join(f'<stop offset="{a}%" stop-color="{c}" stop-opacity="{o}"/>' for a, c, o in stufen)
-    return f'<linearGradient id="{name}" x1="{x1}" y1="{y1}" x2="{x2}" y2="{y2}">{s}</linearGradient>'
-
-
-def schein(name, farbe, *stufen):
-    s = "".join(f'<stop offset="{a}%" stop-color="{farbe}" stop-opacity="{o}"/>' for a, o in stufen)
-    return f'<radialGradient id="{name}">{s}</radialGradient>'
-
-
-def mische(a, b, t):
-    A, B = ([int(c[i : i + 2], 16) for i in (1, 3, 5)] for c in (a, b))
-    return "#" + "".join(f"{round(p + (q - p) * t):02x}" for p, q in zip(A, B))
-
-
-WEICH = "".join(
-    f'<filter id="w{n}" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="{n}"/></filter>'
-    for n in (2, 5, 9, 16, 30, 60)
-)
-# Feines Korn wie bei einem Siebdruck
-KORN = (
-    '<filter id="korn" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".9" '
-    'numOctaves="2" seed="4"/><feColorMatrix values="0 0 0 0 .5  0 0 0 0 .5  0 0 0 0 .5  .9 0 0 0 -.28"/></filter>'
-)
-
-
-def bild(b, h, defs, inhalt, korn=True, grund=None):
-    k = (
-        f'<rect width="{b}" height="{h}" filter="url(#korn)" style="mix-blend-mode:overlay" opacity=".55"/>'
-        if korn
-        else ""
-    )
-    g = f'<rect width="{b}" height="{h}" fill="{grund}"/>' if grund else ""
-    return (
-        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {b} {h}" width="{b}" height="{h}">'
-        f"<defs>{WEICH}{KORN}{defs}</defs>{g}{inhalt}{k}</svg>"
-    )
-
-
-# ---------- Bühne ----------
-def buehne():
-    B, H = 1600, 1000
-    r = random.Random(5)
-    d = (
-        verlauf("nacht", (0, "#0b1420", 1), (55, "#14283c", 1), (100, "#1d3d55", 1))
-        + verlauf("boden", (0, "#28465c", 1), (100, "#0d1a27", 1))
-        + verlauf("kasten", (0, "#26323e", 1), (100, "#0c131b", 1), x2=1, y2=0)
-        + "".join(
-            verlauf(f"s{i}", (0, c, 0.85), (35, c, 0.42), (100, c, 0))
-            for i, c in enumerate(("#6fdc4c", "#5cc9f2", "#ff6a55", "#ffe2a6"))
-        )
-        + verlauf("saal", (0, "#050a10", 0), (45, "#050a10", 0.85), (100, "#050a10", 1))
-        + schein("licht", "#ffffff", (0, 1), (30, 0.7), (100, 0))
-        + schein("warm", "#ffd890", (0, 0.75), (50, 0.25), (100, 0))
-    )
-    t = '<rect width="1600" height="1000" fill="url(#nacht)"/>'
-    # Rückwand mit drei großen Bannern in den Schulfarben
-    t += (
-        '<g opacity=".5">'
-        + "".join(
-            f'<path d="M{x} 210h210v390h-210z" fill="{c}" opacity=".55"/>'
-            for x, c in ((420, GRUEN), (695, BLAU), (970, "#a3150d"))
-        )
-        + "</g>"
-    )
-    t += '<ellipse cx="800" cy="600" rx="620" ry="260" fill="url(#warm)" opacity=".6"/>'
-    # Boden der Bühne
-    t += '<path d="M170 700L330 590H1270L1430 700Z" fill="url(#boden)"/><path d="M170 700H1430V770H170Z" fill="#0a141e"/>'
-    t += "".join(f'<path d="M{170 + i * 105} 700v70" stroke="#1a2c3c" stroke-width="3"/>' for i in range(1, 12))
-    t += "".join(
-        f'<path d="M{330 + i * 94} 590L{170 + i * 126} 700" stroke="#fff" stroke-opacity=".07" stroke-width="2"/>'
-        for i in range(11)
-    )
-    # Lichtkegel
-    L = [(300, 470, 0), (480, 640, 1), (650, 330, 2), (800, 800, 3), (950, 1270, 0), (1120, 960, 1), (1300, 1130, 2)]
-    t += (
-        '<g style="mix-blend-mode:screen" filter="url(#w5)">'
-        + "".join(
-            f'<path d="M{x - 11} 150L{z - 125} 700H{z + 125}L{x + 11} 150Z" fill="url(#s{i})" opacity="{0.62 if i != 3 else 0.8}"/>'
-            for x, z, i in L
-        )
-        + "</g>"
-    )
-    # Traverse
-    t += (
-        '<g stroke="#3b4f61" stroke-width="7" fill="none"><path d="M90 92H1510M90 138H1510"/><path d="M'
-        + "L".join(f"{90 + i * 40.6:.0f} {138 if i % 2 else 92}" for i in range(36))
-        + '" stroke-width="4"/></g>'
-    )
-    for x in (110, 1490):
-        t += (
-            f'<g stroke="#33475a" stroke-width="7" fill="none"><path d="M{x - 20} 92V770M{x + 20} 92V770"/><path d="M'
-            + "L".join(f"{x + (20 if i % 2 else -20)} {92 + i * 34}" for i in range(21))
-            + '" stroke-width="4"/></g>'
-        )
-    # Scheinwerfer
-    farben = ("#8df06a", "#8adcff", "#ff9081", "#fff0cf")
-    for x, z, i in L:
-        w = math.degrees(math.atan2(z - x, 550)) * 0.8
-        t += (
-            f'<g transform="translate({x} 146) rotate({-w:.0f})"><path d="M-15-8h30l8 40h-46z" fill="#0a121a"/>'
-            f'<ellipse cy="32" rx="23" ry="7" fill="{farben[i]}"/></g><circle cx="{x}" cy="176" r="62" fill="url(#licht)" opacity=".38"/>'
-        )
-    # Lautsprecher links und rechts, oben gekrümmt aufgehängt
-    for s in (1, -1):
-        t += f'<g transform="translate({800 - s * 545} 0) scale({s} 1)">'
-        for i in range(5):
-            y = 235 + i * 54
-            x = -46 + i * i * 2.2
-            t += f'<g transform="translate({x:.0f} {y}) rotate({i * 2.4:.0f})"><path d="M0 0h92l-7 50H7z" fill="url(#kasten)"/><path d="M12 8h68M13 17h66M14 26h64M15 35h62" stroke="#4a5b6a" stroke-width="2.5"/></g>'
-        t += '<path d="M-52 610h108v90h-108z" fill="url(#kasten)"/><circle cx="2" cy="655" r="33" fill="#1b2733"/><circle cx="2" cy="655" r="14" fill="#0b1118"/></g>'
-    # Mikrofon, Monitorboxen und Keyboard
-    t += (
-        '<g stroke="#070d14" stroke-width="8" stroke-linecap="round" fill="none"><path d="M800 432V680M752 690h96"/></g>'
-        '<rect x="786" y="386" width="28" height="52" rx="14" fill="#dfe8ee"/><path d="M786 412h28" stroke="#8fa0ad" stroke-width="4"/>'
-        '<path d="M560 692l26-44h92l26 44z" fill="#0a121a"/><path d="M896 692l26-44h92l26 44z" fill="#0a121a"/>'
-        '<path d="M985 545h230v24H985z" fill="#0a121a"/><path d="M990 545h220v9H990z" fill="#dfe8ee"/>'
-        '<path d="M1010 572l170 108M1180 572l-170 108" stroke="#0a121a" stroke-width="9"/>'
-        '<g transform="translate(456 690) rotate(-7) scale(.72) translate(-450 -692)"><path d="M436 500l-2-190h26l-2 190z" fill="#2a1a12"/>'
-        '<path d="M430 268h34v46h-34z" fill="#160d08"/><path d="M405 560q-8-70 40-72 44-2 40 60 0 42 26 60 24 20 6 52-20 30-66 28-50-2-66-32-14-30 6-52 18-18 14-44z" fill="#8d2417"/>'
-        '<circle cx="449" cy="585" r="18" fill="#1a100b"/><path d="M428 640h42v9h-42z" fill="#1a100b"/><path d="M441 290v352M448 290v352M455 290v352" stroke="#d9c7a4" stroke-width="1.6" opacity=".7"/></g>'
-        '<path d="M418 694l28-50M492 694l-24-50" stroke="#070d14" stroke-width="6"/>'
-    )
-    # Publikum
-    t += '<path d="M0 1000V780H1600V1000Z" fill="url(#saal)"/>'
-    for reihe, (y, g, c) in enumerate(((868, 34, "#0d1a27"), (912, 42, "#08111a"), (968, 52, "#04080d"))):
-        x = -20 + reihe * 22
-        while x < 1640:
-            k = g * r.uniform(0.86, 1.1)
-            yy = y + r.uniform(-14, 14)
-            t += f'<circle cx="{f(x)}" cy="{f(yy)}" r="{f(k * 0.62)}" fill="{c}"/><path d="M{f(x - k * 1.15)} {f(yy + k * 2.3)}q0-{f(k * 1.55)} {f(k * 1.15)}-{f(k * 1.55)}t{f(k * 1.15)} {f(k * 1.55)}z" fill="{c}"/>'
-            if r.random() < 0.26:
-                s = r.choice((-1, 1))
-                t += f'<path d="M{f(x + s * k * 0.9)} {f(yy + k * 1.5)}q{f(s * k * 0.5)}-{f(k * 1.6)} {f(s * k * 0.15)}-{f(k * 3)}" stroke="{c}" stroke-width="{f(k * 0.42)}" stroke-linecap="round" fill="none"/>'
-            x += g * r.uniform(1.75, 2.3)
-    return bild(B, H, d, t)
-
-
-# ---------- Stand auf dem Weihnachtsbazar ----------
-def stern(x, y, r, farbe, zacken=5, innen=0.42, dreh=0):
-    P = []
-    for i in range(zacken * 2):
-        w = math.radians(dreh - 90 + i * 180 / zacken)
-        k = r if i % 2 == 0 else r * innen
-        P.append((x + k * math.cos(w), y + k * math.sin(w)))
-    return f'<polygon points="{punkte(P)}" fill="{farbe}"/>'
-
-
-def tanne(x, y, h, farbe):
-    P = [(x, y - h)]
-    b = h * 0.3
-    for i in range(1, 5):
-        yy = y - h + h * i / 4.2
-        P += [(x + b * i / 4, yy), (x + b * i / 4 * 0.62, yy)]
-    P += [(x, y - h + h * 4 / 4.2)]
-    links = [(2 * x - a, c) for a, c in reversed(P[1:-1])]
-    return f'<polygon points="{punkte(P + links)}" fill="{farbe}"/><path d="M{x - h * 0.02} {y - h * 0.06}h{h * 0.04}v{h * 0.06}h-{h * 0.04}z" fill="{farbe}"/>'
-
-
-def stand():
-    B, H = 1600, 1000
-    r = random.Random(11)
-    d = (
-        verlauf("nacht", (0, "#0f1a29", 1), (70, "#24384e", 1), (100, "#36506a", 1))
-        + verlauf("holz", (0, "#9a6538", 1), (100, "#5d381d", 1))
-        + verlauf("innen", (0, "#7a3a12", 1), (100, "#f0a84a", 1))
-        + verlauf("schnee", (0, "#eef4f8", 1), (100, "#a9bfcf", 1))
-        + verlauf("rot", (0, "#a81a12", 1), (100, "#6d0803", 1))
-        + verlauf("hell", (0, "#fff6e4", 1), (100, "#dfcdb0", 1))
-        + schein("warm", "#ffce78", (0, 0.95), (45, 0.4), (100, 0))
-        + schein("punkt", "#ffe9b8", (0, 1), (25, 0.85), (100, 0))
-    )
-    t = '<rect width="1600" height="1000" fill="url(#nacht)"/>'
-    for x, h, c in ((90, 520, "#16283a"), (230, 380, "#1b3044"), (1390, 420, "#1b3044"), (1530, 560, "#16283a")):
-        t += tanne(x, 800, h, c)
-    # Unscharfe Lichter im Hintergrund
-    for _ in range(26):
-        x, y, k = r.uniform(0, 1600), r.uniform(400, 720), r.uniform(9, 30)
-        t += f'<circle cx="{f(x)}" cy="{f(y)}" r="{f(k)}" fill="{r.choice(("#ffcf7a", "#ffcf7a", "#ff9d5c", "#9fd8ee"))}" opacity="{r.uniform(0.1, 0.34):.2f}"/>'
-    t += '<path d="M0 800q400-46 800-30t800 20v210H0z" fill="url(#schnee)"/>'
-    t += '<ellipse cx="800" cy="860" rx="640" ry="120" fill="url(#warm)" opacity=".75"/>'
-    t += '<ellipse cx="800" cy="884" rx="520" ry="34" fill="#27404f" opacity=".35" filter="url(#w16)"/>'
-    # Hütte: Rückwand, Innenlicht, Pfosten
-    t += '<path d="M340 330H1260V640H340Z" fill="url(#innen)"/><ellipse cx="800" cy="470" rx="470" ry="220" fill="url(#warm)"/>'
-    t += "".join(
-        f'<path d="M{340 + i * 92} 330V640" stroke="#6b3512" stroke-opacity=".35" stroke-width="3"/>'
-        for i in range(1, 10)
-    )
-    # Regal mit Gläsern
-    t += '<path d="M420 505H1180V518H420Z" fill="#6e4322"/>'
-    for i, x in enumerate(range(452, 1160, 76)):
-        c = (GRUEN, BLAU, "#b3231a", GOLD)[i % 4]
-        t += (
-            f'<g><path d="M{x} 446h44v52q0 7-7 7h-30q-7 0-7-7z" fill="#fff6dd" opacity=".62"/><path d="M{x + 4} 470h36v26q0 6-6 6h-24q-6 0-6-6z" fill="{c}" opacity=".9"/>'
-            f'<path d="M{x - 2} 436h48v12h-48z" fill="{mische(c, "#ffffff", 0.35)}"/></g>'
-        )
-    # Sterne am Vordach
-    for x, l, k in ((440, 92, 26), (560, 58, 19), (690, 104, 30), (910, 104, 30), (1040, 58, 19), (1160, 92, 26)):
-        t += (
-            f'<path d="M{x} 340v{l - k}" stroke="#fff3d6" stroke-width="2" opacity=".7"/>'
-            + stern(x, 340 + l, k, "#fff3d6")
-            + stern(x, 340 + l, k * 0.6, "#f4cf86")
-        )
-    # Theke
-    t += '<path d="M290 640H1310V664H290Z" fill="#b77b48"/><path d="M290 664H1310V676H290Z" fill="#4c2c15"/>'
-    t += '<path d="M320 676H1280V880H320Z" fill="url(#holz)"/>'
-    t += "".join(
-        f'<path d="M320 {y}H1280" stroke="#472a14" stroke-opacity=".6" stroke-width="4"/>' for y in (727, 778, 829)
-    )
-    t += '<path d="M300 300h34v580h-34zM1266 300h34v580h-34z" fill="#6a4223"/><path d="M300 300h12v580h-12zM1266 300h12v580h-12z" fill="#8f5d34"/>'
-    # Schild an der Theke in den drei Schulfarben
-    t += (
-        '<g transform="translate(800 778)"><path d="M-190-54h380v108h-380z" fill="#fff8ea"/>'
-        + "".join(f'<path d="M{-150 + i * 34}-30h24v60h-24z" fill="{c}"/>' for i, c in enumerate((GRUEN, BLAU, ROT)))
-        + '<path d="M-28-22h180v12h-180zM-28 2h140v9h-140zM-28 20h104v9h-104z" fill="#4d5a66"/></g>'
-    )
-    # Waren auf der Theke
-    t += "<g>"
-    for x, b, h, c, s in ((392, 96, 62, "#b3231a", CREME), (470, 74, 44, BLAU, GOLD), (404, 60, 36, GRUEN, CREME)):
-        y = 640 if x != 404 else 578
-        t += f'<path d="M{x} {y - h}h{b}v{h}h-{b}z" fill="{c}"/><path d="M{x + b / 2 - 6} {y - h}h12v{h}h-12z" fill="{s}"/><path d="M{x} {y - h}h{b}v8h-{b}z" fill="#fff" opacity=".18"/>'
-        t += f'<path d="M{x + b / 2} {y - h}q-26-26-30-4 0 10 30 4 26-26 30-4 0 10-30 4z" fill="{s}"/>'
-    for i, (x, h) in enumerate(((610, 78), (660, 110), (708, 62))):
-        t += f'<path d="M{x} {640 - h}h34v{h}h-34z" fill="{(CREME, "#d7382b", CREME)[i]}"/><path d="M{x + 17} {632 - h}q-12-16 0-36 12 20 0 36z" fill="#ffd166"/><circle cx="{x + 17}" cy="{618 - h}" r="58" fill="url(#punkt)" opacity=".55"/>'
-    for i, x in enumerate((812, 872, 932)):
-        t += f'<path d="M{x} 594h46v34q0 12-12 12h-22q-12 0-12-12z" fill="{("#fdf4e2", "#a81a12", "#fdf4e2")[i]}"/><path d="M{x + 46} 602q18 0 18 14t-18 14" stroke="{("#fdf4e2", "#a81a12", "#fdf4e2")[i]}" stroke-width="6" fill="none"/><path d="M{x + 14} 584q-9-14 0-26t0-26M{x + 32} 584q-9-14 0-26t0-26" stroke="#fff" stroke-opacity=".42" stroke-width="5" fill="none" stroke-linecap="round" filter="url(#w2)"/>'
-    t += (
-        '<path d="M1034 640l14-46h150l14 46z" fill="#c08a4e"/>'
-        + "".join(
-            f'<circle cx="{x}" cy="{y}" r="24" fill="#a5622b"/><circle cx="{x}" cy="{y}" r="15" fill="none" stroke="#fff4dc" stroke-width="4" stroke-dasharray="5 5"/>'
-            for x, y in ((1072, 582), (1122, 576), (1172, 582), (1096, 546), (1148, 544))
-        )
-        + "</g>"
-    )
-    # Dach mit gestreifter Markise und Schnee
-    t += '<path d="M250 330L330 170H1270L1350 330Z" fill="url(#rot)"/>'
-    n = 11
-    for i in range(n):
-        if i % 2 == 0:
-            continue
-        a, b = 330 + 940 * i / n, 330 + 940 * (i + 1) / n
-        c, e = 250 + 1100 * i / n, 250 + 1100 * (i + 1) / n
-        t += f'<path d="M{f(a)} 170H{f(b)}L{f(e)} 330H{f(c)}Z" fill="url(#hell)"/>'
-    for i in range(n):
-        c, w = 250 + 1100 * i / n, 1100 / n
-        t += f'<path d="M{f(c)} 328h{f(w)}v18q0 {f(w / 2)}-{f(w / 2)} {f(w / 2)}t-{f(w / 2)}-{f(w / 2)}z" fill="{"#8f120b" if i % 2 == 0 else "#efe0c4"}"/>'
-    t += '<path d="M318 194q-22-10-4-34 10-22 60-18 110-22 220-10 130-20 260-4 120-14 230 2 90-10 156 10 50 4 44 32 0 26-30 20-26 18-60 0-40 24-90 2-60 22-130 0-70 26-150 2-80 22-160 0-80 26-150 2-70 20-110-2-50 18-86-2z" fill="url(#schnee)"/>'
-    # Lichterkette in drei Bögen
-    bogen = 1100 / 3
-    t += (
-        '<path d="M250 372'
-        + "".join(f"q{f(bogen / 2)} 88 {f(bogen)} 0" for _ in range(3))
-        + '" stroke="#0c1520" stroke-width="4" fill="none"/>'
-    )
-    for i in range(27):
-        a = (i + 0.5) / 9
-        x, k = 250 + bogen * a, a % 1
-        y = 372 + 176 * k * (1 - k) + 9
-        t += f'<circle cx="{f(x)}" cy="{f(y)}" r="36" fill="url(#punkt)" opacity=".7"/><circle cx="{f(x)}" cy="{f(y)}" r="7.5" fill="#fffbe8"/>'
-    # Schneeflocken
-    for _ in range(120):
-        k = r.uniform(1.6, 5)
-        t += f'<circle cx="{f(r.uniform(0, 1600))}" cy="{f(r.uniform(0, 960))}" r="{f(k)}" fill="#fff" opacity="{r.uniform(0.35, 0.9):.2f}"/>'
-    return bild(B, H, d, t)
-
-
-# ---------- Tasse Punsch ----------
-def punsch():
-    B, H = 1600, 1000
-    r = random.Random(3)
-    d = (
-        verlauf("wand", (0, "#5a0703", 1), (60, "#8b130b", 1), (100, "#a4261b", 1))
-        + verlauf("tisch", (0, "#7d4a28", 1), (100, "#3e2211", 1))
-        + verlauf("tasse", (0, "#fffaf0", 1), (55, "#f3e7d2", 1), (100, "#c9b596", 1), x2=1, y2=0)
-        + verlauf("rand", (0, "#ffffff", 1), (100, "#d9c8ab", 1), x2=1, y2=0)
-        + verlauf("trunk", (0, "#7a120a", 1), (100, "#b5321f", 1))
-        + verlauf("orange", (0, "#ffb347", 1), (100, "#ee7f1a", 1))
-        + verlauf("zimt", (0, "#a4622f", 1), (50, "#7c4218", 1), (100, "#4f270c", 1), x2=0, y2=1)
-        + schein("warm", "#ffb866", (0, 0.75), (50, 0.28), (100, 0))
-        + schein("punkt", "#ffdc9a", (0, 0.9), (60, 0.5), (100, 0))
-        + "".join(
-            f'<linearGradient id="b{i}"><stop offset="0" stop-color="{mische(c, "#ffffff", 0.12)}"/><stop offset=".55" stop-color="{c}"/><stop offset="1" stop-color="{mische(c, "#000000", 0.35)}"/></linearGradient>'
-            for i, c in enumerate((GRUEN, BLAU, ROT))
-        )
-    )
-    t = '<rect width="1600" height="1000" fill="url(#wand)"/>'
-    for _ in range(22):
-        x, y, k = r.uniform(0, 1600), r.uniform(40, 560), r.uniform(16, 62)
-        t += f'<circle cx="{f(x)}" cy="{f(y)}" r="{f(k)}" fill="url(#punkt)" opacity="{r.uniform(0.18, 0.5):.2f}"/>'
-    t += '<ellipse cx="800" cy="560" rx="720" ry="420" fill="url(#warm)"/>'
-    t += '<path d="M0 760H1600V1000H0Z" fill="url(#tisch)"/><path d="M0 760H1600V770H0Z" fill="#b77b48" opacity=".7"/>'
-    t += "".join(f'<path d="M0 {y}H1600" stroke="#2b1609" stroke-opacity=".5" stroke-width="3"/>' for y in (822, 896))
-    t += '<ellipse cx="810" cy="884" rx="330" ry="40" fill="#1d0d05" opacity=".55" filter="url(#w16)"/>'
-    # Dampf
-    t += '<g fill="none" stroke="#fff" stroke-linecap="round" filter="url(#w16)" opacity=".5">'
-    for x, w in ((690, 26), (800, 34), (905, 24)):
-        t += f'<path d="M{x} 330q-70-70 0-140t0-140" stroke-width="{w}"/>'
-    t += "</g>"
-    # Henkel, Tasse, Streifen
-    t += '<path d="M1040 470q190-20 190 130T1020 760" fill="none" stroke="#c9b596" stroke-width="54"/><path d="M1040 470q190-20 190 130T1020 760" fill="none" stroke="#efe2cb" stroke-width="30"/>'
-    t += '<path d="M520 380H1080V760q0 120-120 120H640q-120 0-120-120z" fill="url(#tasse)"/>'
-    for i, y in enumerate((560, 624, 688)):
-        t += f'<path d="M520 {y}q280 34 560 0v44q-280 34-560 0z" fill="url(#b{i})"/>'
-    t += '<ellipse cx="800" cy="380" rx="280" ry="62" fill="url(#rand)"/><ellipse cx="800" cy="386" rx="252" ry="50" fill="url(#trunk)"/><ellipse cx="730" cy="374" rx="120" ry="16" fill="#fff" opacity=".14"/>'
-    # Orangenscheibe und Zimtstangen in der Tasse
-    t += '<g transform="translate(948 326) rotate(16)"><circle r="104" fill="url(#orange)"/><circle r="90" fill="#fff1d6"/>'
-    for i in range(9):
-        w = i * 40
-        t += f'<path d="M0-10L-24-76Q0-92 24-76Z" fill="#ffa638" transform="rotate({w})"/>'
-    t += "</g>"
-    t += '<path d="M520 380a280 62 0 0 0 560 0v26a280 62 0 0 1-560 0z" fill="#fffaf0" opacity=".9"/>'
-    t += '<path d="M572 350a280 62 0 0 0 0 60" fill="none"/>'
-    # Zimt und Anis auf dem Tisch
-    for x, y, w in ((250, 850, -14), (290, 884, 7), (1290, 878, -9)):
-        t += f'<g transform="translate({x} {y}) rotate({w})"><rect width="230" height="34" rx="16" fill="url(#zimt)"/><path d="M14 17h200" stroke="#3a1c08" stroke-width="4"/><ellipse cx="226" cy="17" rx="8" ry="16" fill="#3a1c08"/></g>'
-    for x, y, k in ((1240, 812, 1), (180, 800, 0.8), (1440, 842, 0.72)):
-        t += (
-            f'<g transform="translate({x} {y}) scale({k} {k * 0.62})">'
-            + "".join(
-                f'<path d="M0 0L-13-40Q0-74 13-40Z" fill="{"#6e3b17" if i % 2 else "#85491e"}" transform="rotate({i * 45})"/><ellipse cy="-42" rx="5" ry="10" fill="#d59a5c" transform="rotate({i * 45})"/>'
-                for i in range(8)
-            )
-            + "</g>"
-        )
-    return bild(B, H, d, t)
-
-
-# ---------- Papierstern aus Butterbrottüten, durchsichtig freigestellt ----------
-def papierstern(farben=("#b3231a", "#8f120b"), hell="#ffd9a0", n=9):
-    B = H = 1200
-    d = (
-        f'<linearGradient id="l" gradientUnits="userSpaceOnUse" x1="0" y1="-560" x2="0" y2="0"><stop offset="0" stop-color="{farben[0]}"/><stop offset=".6" stop-color="{mische(farben[0], hell, 0.35)}"/><stop offset="1" stop-color="{hell}"/></linearGradient>'
-        f'<linearGradient id="r" gradientUnits="userSpaceOnUse" x1="0" y1="-560" x2="0" y2="0"><stop offset="0" stop-color="{farben[1]}"/><stop offset=".6" stop-color="{mische(farben[1], hell, 0.25)}"/><stop offset="1" stop-color="{mische(hell, farben[0], 0.12)}"/></linearGradient>'
-        + schein("mitte", "#fff3cf", (0, 1), (40, 0.6), (100, 0))
-    )
-    halb = 180 / n
-    x = 560 * math.tan(math.radians(halb)) * 0.62
-    t = '<g transform="translate(600 600)">'
-    for i in range(n):
-        w = i * 360 / n
-        t += f'<g transform="rotate({f(w)})"><path d="M0-570L{f(-x)}-330 0 0z" fill="url(#l)"/><path d="M0-570L{f(x)}-330 0 0z" fill="url(#r)"/></g>'
-    for i in range(n):
-        w = (i + 0.5) * 360 / n
-        t += f'<g transform="rotate({f(w)})" opacity=".62"><path d="M0-385L{f(-x * 0.66)}-215 0 0z" fill="{mische(farben[0], hell, 0.55)}"/><path d="M0-385L{f(x * 0.66)}-215 0 0z" fill="{mische(farben[1], hell, 0.4)}"/></g>'
-    t += "".join(
-        f'<path d="M0-570V0" stroke="#fff" stroke-opacity=".28" stroke-width="2" transform="rotate({f(i * 360 / n)})"/>'
-        for i in range(n)
-    )
-    t += '<circle r="210" fill="url(#mitte)"/></g>'
-    return bild(B, H, d, t, korn=False)
-
-
-# ---------- Torwand ----------
-def fussball(x, y, k, dreh=0):
-    """Ein Ball ohne Vorbild: weiß mit fünf dunklen Feldern"""
-    t = f'<g transform="translate({x} {y}) rotate({dreh}) scale({k})"><circle r="100" fill="url(#ball)"/>'
-    funf = punkte([(38 * math.sin(math.radians(i * 72)), -38 * math.cos(math.radians(i * 72))) for i in range(5)])
-    t += f'<polygon points="{funf}" fill="#1c2833"/>'
-    for i in range(5):
-        t += f'<g transform="rotate({i * 72})"><path d="M0-38V-68" stroke="#1c2833" stroke-width="5"/><path d="M-22-74L0-66 22-74 15-98.5Q0-101-15-98.5Z" fill="#1c2833"/></g>'
-        t += f'<path d="M0-68L36-50" stroke="#1c2833" stroke-width="5" transform="rotate({i * 72})"/><path d="M0-68L-36-50" stroke="#1c2833" stroke-width="5" transform="rotate({i * 72})"/>'
-    return t + '<circle r="100" fill="url(#ballschatten)"/></g>'
-
-
-def torwand():
-    B, H = 1600, 1000
-    r = random.Random(8)
-    d = (
-        verlauf("himmel", (0, "#6db7d3", 1), (70, "#d5ecf0", 1), (100, "#fdf3d8", 1))
-        + verlauf("rasen", (0, "#4f9e35", 1), (100, "#2c6c1c", 1))
-        + verlauf("wand", (0, "#fdfcf7", 1), (100, "#d9e1e4", 1))
-        + verlauf("loch", (0, "#274a1c", 1), (100, "#437f2f", 1))
-        + '<radialGradient id="ball" cx=".36" cy=".3" r=".8"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#dfe6ea"/></radialGradient>'
-        + '<radialGradient id="ballschatten" cx=".34" cy=".28" r=".85"><stop offset=".55" stop-color="#0b1826" stop-opacity="0"/><stop offset="1" stop-color="#0b1826" stop-opacity=".45"/></radialGradient>'
-        + schein("sonne", "#fff6d2", (0, 0.95), (35, 0.45), (100, 0))
-    )
-    t = '<rect width="1600" height="1000" fill="url(#himmel)"/><circle cx="1330" cy="180" r="330" fill="url(#sonne)"/><circle cx="1330" cy="180" r="62" fill="#fff8df"/>'
-    # Bäume als Flächen
-    for x, k, c in (
-        (60, 250, "#5b9a5f"),
-        (300, 190, "#74ad72"),
-        (520, 150, "#8abb82"),
-        (1120, 160, "#8abb82"),
-        (1330, 210, "#74ad72"),
-        (1560, 270, "#5b9a5f"),
-    ):
-        t += f'<path d="M{x - 7} 640h14v-{k}h-14z" fill="#5a4632"/><ellipse cx="{x}" cy="{640 - k * 1.05:.0f}" rx="{k * 0.62:.0f}" ry="{k * 0.8:.0f}" fill="{c}"/><path d="M{x} {640 - k * 1.85:.0f}a{k * 0.62:.0f} {k * 0.8:.0f} 0 0 1 0 {k * 1.6:.0f}z" fill="#1f4a2a" opacity=".14"/>'
-    t += '<path d="M0 620q800-26 1600 0v400H0z" fill="url(#rasen)"/>'
-    for i in range(8):
-        if i % 2:
-            t += f'<path d="M{i * 200} 612L{-900 + i * 425} 1000h425L{(i + 1) * 200} 612z" fill="#fff" opacity=".055"/>'
-    # Torwand mit zwei Löchern: unten links und oben rechts
-    t += '<ellipse cx="800" cy="782" rx="560" ry="40" fill="#0c2a10" opacity=".45" filter="url(#w9)"/>'
-    t += '<path d="M330 190h22v600h-22zM1248 190h22v600h-22z" fill="#54636e"/>'
-    loecher = "M560 588a92 92 0 1 0 184 0a92 92 0 1 0-184 0zM870 356a92 92 0 1 0 184 0a92 92 0 1 0-184 0z"
-    t += '<path d="M568 594a92 92 0 1 0 184 0a92 92 0 1 0-184 0zM878 362a92 92 0 1 0 184 0a92 92 0 1 0-184 0z" fill="url(#loch)"/>'
-    t += f'<path fill-rule="evenodd" d="M352 200H1248V770H352Z{loecher}" fill="url(#wand)"/>'
-    t += f'<path d="M352 200H1248V236H352Z" fill="{GRUEN}"/><path d="M352 236H1248V272H352Z" fill="{BLAU}"/><path d="M352 734H1248V770H352Z" fill="{ROT}"/>'
-    for x, y in ((652, 588), (962, 356)):
-        t += f'<circle cx="{x}" cy="{y}" r="97" fill="none" stroke="{ROT}" stroke-width="11"/><path d="M{x - 90} {y - 18}a92 92 0 0 1 150-52" fill="none" stroke="#0c2a10" stroke-opacity=".35" stroke-width="9"/>'
-    # Ball fliegt auf das obere Loch zu
-    t += '<g fill="none" stroke="#fff" stroke-linecap="round" opacity=".75"><path d="M596 980Q690 760 812 640" stroke-width="9" stroke-dasharray="2 26"/></g>'
-    t += fussball(868, 576, 0.74, 18)
-    # Gras im Vordergrund
-    for _ in range(150):
-        x, h = r.uniform(-10, 1610), r.uniform(24, 74)
-        t += f'<path d="M{f(x)} 1004q{f(r.uniform(-9, 9))}-{f(h * 0.6)} {f(r.uniform(-20, 20))}-{f(h)}" stroke="{r.choice(("#1f5414", "#2b6d1b", "#3b8a28"))}" stroke-width="{f(r.uniform(4, 8))}" stroke-linecap="round" fill="none"/>'
-    return bild(B, H, d, t)
-
-
-# ---------- Dosenwerfen ----------
-def dosen():
-    B, H = 1600, 1000
-    d = (
-        verlauf("wand", (0, "#1f6a86", 1), (100, "#123f52", 1))
-        + verlauf("brett", (0, "#b98552", 1), (100, "#7b4d28", 1))
-        + verlauf("blech", (0, "#8f9ca5", 1), (22, "#f4f7f8", 1), (55, "#c3ccd1", 1), (100, "#6c7a84", 1), x2=1, y2=0)
-        + "".join(
-            f'<linearGradient id="b{i}"><stop offset="0" stop-color="{mische(c, "#000000", 0.25)}"/><stop offset=".25" stop-color="{mische(c, "#ffffff", 0.22)}"/><stop offset=".6" stop-color="{c}"/><stop offset="1" stop-color="{mische(c, "#000000", 0.42)}"/></linearGradient>'
-            for i, c in enumerate((GRUEN, "#2b93bd", "#b3231a"))
-        )
-        + schein("licht", "#ffe9b8", (0, 0.55), (60, 0.18), (100, 0))
-        + '<radialGradient id="ball" cx=".36" cy=".3" r=".8"><stop offset="0" stop-color="#ffd98a"/><stop offset="1" stop-color="#c77f17"/></radialGradient>'
-    )
-    t = '<rect width="1600" height="1000" fill="url(#wand)"/>' + "".join(
-        f'<path d="M{i * 160} 0V760" stroke="#0c2f3e" stroke-opacity=".5" stroke-width="4"/>' for i in range(1, 10)
-    )
-    t += '<ellipse cx="800" cy="420" rx="760" ry="460" fill="url(#licht)"/>'
-    t += '<path d="M0 760H1600V1000H0Z" fill="url(#brett)"/><path d="M0 760H1600V776H0Z" fill="#dcae7c"/><path d="M0 850H1600M0 930H1600" stroke="#4f2e14" stroke-opacity=".4" stroke-width="4"/>'
-    t += '<ellipse cx="800" cy="780" rx="400" ry="26" fill="#2a1607" opacity=".6" filter="url(#w9)"/>'
-
-    def dose(x, y, i, dreh=0):
-        return (
-            f'<g transform="translate({x} {y}) rotate({dreh})"><path d="M-88-196V0a88 18 0 0 0 176 0V-196z" fill="url(#blech)"/>'
-            f'<path d="M-88-158a88 18 0 0 0 176 0V-36a88 18 0 0 1-176 0z" fill="url(#b{i})"/><path d="M-88-110a88 18 0 0 0 176 0v26a88 18 0 0 1-176 0z" fill="#fff" opacity=".85"/>'
-            f'<ellipse cy="-196" rx="88" ry="18" fill="#dfe6ea"/><ellipse cy="-196" rx="76" ry="13" fill="#a9b5bd"/></g>'
-        )
-
-    for x, y, i in ((612, 766, 0), (800, 766, 1), (988, 766, 2), (706, 560, 2), (894, 560, 0)):
-        t += dose(x, y, i)
-    t += dose(842, 338, 1, 24)
-    t += '<g stroke="#fff" stroke-linecap="round" opacity=".6"><path d="M420 330L640 246" stroke-width="9"/><path d="M380 270L560 206" stroke-width="6"/><path d="M470 380L650 306" stroke-width="6"/></g>'
-    t += '<circle cx="716" cy="214" r="54" fill="url(#ball)"/><path d="M670 190q46 34 92 14M672 238q40-26 86-12" fill="none" stroke="#8a4f0c" stroke-width="4"/>'
-    return bild(B, H, d, t)
-
-
-# ---------- Wimpelkette, freigestellt ----------
-def wimpel():
-    B, H = 2400, 460
-    farben = (GRUEN, CREME, BLAU, CREME, "#a3150d", CREME)
-    d = "".join(
-        f'<linearGradient id="v{i}" x2="0" y2="1"><stop offset="0" stop-color="{mische(c, "#000000", 0.16)}"/><stop offset=".3" stop-color="{c}"/><stop offset="1" stop-color="{mische(c, "#ffffff", 0.12)}"/></linearGradient>'
-        for i, c in enumerate(farben)
-    )
-    n, t = 17, ""
-
-    def seil(a):
-        k = (a * 2) % 1
-        return a * 2400, 40 + 4 * 150 * k * (1 - k)
-
-    P = [seil(i / 200 * 0.99999) for i in range(201)]
-    for i in range(n):
-        (x1, y1), (x2, y2) = seil((i + 0.14) / n), seil((i + 0.86) / n)
-        mx, my = (x1 + x2) / 2, (y1 + y2) / 2
-        w = math.atan2(y2 - y1, x2 - x1)
-        sx, sy = mx - math.sin(w) * 170, my + math.cos(w) * 170
-        c = i % 6
-        t += f'<path d="M{f(x1)} {f(y1)}L{f(x2)} {f(y2)}Q{f((x2 + sx) / 2 + 6)} {f((y2 + sy) / 2)} {f(sx)} {f(sy)}Q{f((x1 + sx) / 2 - 6)} {f((y1 + sy) / 2)} {f(x1)} {f(y1)}Z" fill="url(#v{c})"/>'
-        t += f'<path d="M{f(mx)} {f(my)}L{f(x2)} {f(y2)}L{f(sx)} {f(sy)}Z" fill="#0c1a28" opacity=".08"/>'
-    t += f'<polyline points="{punkte(P)}" fill="none" stroke="#33424f" stroke-width="9" stroke-linecap="round"/>'
-    return bild(B, H, d, t, korn=False)
-
-
-# ---------- Anstoßen beim Abschlussfest ----------
-def glaeser():
-    B, H = 1600, 1000
-    r = random.Random(21)
-    d = (
-        verlauf("wand", (0, "#0f3a4d", 1), (55, "#1d7ca1", 1), (100, "#0f4459", 1), x2=0.6)
-        + verlauf("wein", (0, "#ffe7a0", 1), (100, "#e4a62f", 1))
-        + verlauf(
-            "glas",
-            (0, "#ffffff", 0.75),
-            (18, "#ffffff", 0.12),
-            (80, "#ffffff", 0.1),
-            (100, "#ffffff", 0.55),
-            x2=1,
-            y2=0,
-        )
-        + schein("warm", "#ffe3a1", (0, 0.8), (40, 0.32), (100, 0))
-        + schein("punkt", "#dff4ff", (0, 0.8), (65, 0.4), (100, 0))
-    )
-    t = '<rect width="1600" height="1000" fill="url(#wand)"/>'
-    for _ in range(30):
-        t += f'<circle cx="{f(r.uniform(0, 1600))}" cy="{f(r.uniform(0, 1000))}" r="{f(r.uniform(18, 80))}" fill="url(#punkt)" opacity="{r.uniform(0.08, 0.32):.2f}"/>'
-    t += '<ellipse cx="800" cy="330" rx="620" ry="420" fill="url(#warm)"/>'
-
-    def glas(x, dreh, spiegel):
-        g = f'<g transform="translate({x} 520) rotate({dreh}) scale({spiegel} 1)">'
-        g += '<path d="M-74-330C-96-90-74 40-9 92V330H-96q-10 0-10 10t10 10H96q10 0 10-10t-10-10H9V92C74 40 96-90 74-330Z" fill="#fff" opacity=".2"/>'
-        g += '<path d="M-84-196C-86-60-62 30 0 78 62 30 86-60 84-196Q40-180 0-196T-84-196Z" fill="url(#wein)"/>'
-        for _ in range(26):
-            y = r.uniform(-180, 50)
-            b = 70 * (1 - max(0, (y + 60) / 150))
-            g += f'<circle cx="{f(r.uniform(-b, b))}" cy="{f(y)}" r="{f(r.uniform(2.5, 7))}" fill="#fff" opacity="{r.uniform(0.35, 0.85):.2f}"/>'
-        g += '<path d="M-74-330C-96-90-74 40-9 92V330H9V92C74 40 96-90 74-330Z" fill="url(#glas)"/><ellipse cy="-330" rx="74" ry="13" fill="none" stroke="#fff" stroke-opacity=".8" stroke-width="5"/><ellipse cy="342" rx="106" ry="14" fill="#fff" opacity=".5"/>'
-        return g + "</g>"
-
-    t += glas(622, 17, 1) + glas(978, -17, 1)
-    # Funkeln, wo sich die Gläser berühren
-    t += (
-        '<g transform="translate(800 236)">'
-        + "".join(
-            f'<path d="M0-26L7-{l} 0-{l + 26}-7-{l}Z" fill="#fff6d8" transform="rotate({w})"/>'
-            for w, l in ((0, 84), (45, 58), (-45, 58), (90, 66), (-90, 66))
-        )
-        + "</g>"
-    )
-    # Konfetti
-    for _ in range(90):
-        x, y, k = r.uniform(0, 1600), r.uniform(0, 1000), r.uniform(9, 22)
-        t += f'<rect x="{f(x)}" y="{f(y)}" width="{f(k)}" height="{f(k * 0.46)}" fill="{r.choice(("#5cc23c", "#ffffff", "#d5382b", "#ffd166"))}" opacity="{r.uniform(0.6, 1):.2f}" transform="rotate({r.randint(0, 179)} {f(x)} {f(y)})"/>'
-    return bild(B, H, d, t)
-
-
-# ---------- Die Schule am Abend ----------
-def schule():
-    B, H = 1600, 1000
-    r = random.Random(2)
-    d = (
-        verlauf("himmel", (0, "#12304a", 1), (45, "#2f6d8c", 1), (75, "#f0b684", 1), (100, "#fbe0b4", 1))
-        + verlauf("putz", (0, "#e9e2d3", 1), (100, "#c9bda8", 1))
-        + verlauf("fenster", (0, "#ffe9b0", 1), (100, "#f6b65b", 1))
-        + verlauf("dunkel", (0, "#33566b", 1), (100, "#1d3a4d", 1))
-        + verlauf("halle", (0, "#d6cebd", 1), (100, "#a89d89", 1), x2=1, y2=0)
-        + verlauf("platz", (0, "#8c8374", 1), (100, "#4b4a4c", 1))
-        + verlauf("laub", (0, "#c4301f", 1), (100, "#760d07", 1))
-        + schein("warm", "#ffdc96", (0, 0.8), (45, 0.3), (100, 0))
-    )
-    t = '<rect width="1600" height="1000" fill="url(#himmel)"/>'
-    for x, y, b, o in ((180, 190, 420, 0.16), (860, 130, 560, 0.13), (1190, 250, 360, 0.18)):
-        t += f'<path d="M{x} {y}h{b}q26 0 26 16t-26 16h-{b * 0.7:.0f}q-20 0-20 12t-20 12h-{b * 0.24:.0f}q-26 0-26-28t26-28z" fill="#fff" opacity="{o}"/>'
-    # Bäume dahinter
-    for x, k, c in ((1310, 210, "#3f6b4a"), (1420, 250, "#35603f"), (1530, 230, "#2d5537"), (1610, 270, "#264a30")):
-        t += f'<ellipse cx="{x}" cy="{720 - k * 0.8:.0f}" rx="{k * 0.5:.0f}" ry="{k * 0.78:.0f}" fill="{c}"/><path d="M{x - 6} 760v-{k * 0.6:.0f}h12v{k * 0.6:.0f}z" fill="#3b2c20"/>'
-    # Turnhalle links
-    t += '<path d="M0 300L330 372V760H0Z" fill="url(#halle)"/><path d="M0 272L336 350V378L0 304Z" fill="#5a5348"/>'
-    t += '<path d="M0 520L330 548V716L0 720Z" fill="url(#dunkel)"/>' + "".join(
-        f'<path d="M{x} {520 + x * 0.085:.0f}V720" stroke="#a89d89" stroke-width="7"/>'
-        for x in (70, 138, 200, 256, 306)
-    )
-    t += '<path d="M20 720L70 524 100 526 50 720ZM150 720L190 536 206 538 168 720Z" fill="#fff" opacity=".12"/>'
-    # Hauptgebäude: drei Stockwerke
-    t += '<path d="M330 300H1220V760H330Z" fill="url(#putz)"/><path d="M1220 300L1330 344V760H1220Z" fill="#8f846f"/>'
-    t += '<path d="M318 272H1226L1340 318V346L1220 302H318Z" fill="#4a443b"/>'
-    an = {(0, 2), (0, 5), (1, 0), (1, 3), (1, 4), (1, 8), (2, 1), (0, 8), (1, 6)}
-    for j, y in enumerate((326, 470)):
-        t += f'<path d="M330 {y + 118}H1220v16H330Z" fill="#aba08b"/>'
-        for i in range(9):
-            x = 350 + i * 98
-            if j == 0 and 6 <= i <= 7:
-                continue
-            hell = (j, i) in an
-            t += f'<path d="M{x} {y}h74v100h-74z" fill="url(#{"fenster" if hell else "dunkel"})"/><path d="M{x + 34} {y}h6v100h-6z" fill="#efe8da"/>'
-            if not hell:
-                t += f'<path d="M{x + 6} {y + 100}l22-100h14l-22 100z" fill="#fff" opacity=".1"/>'
-    # Schild mit den drei Schulfarben
-    t += '<path d="M936 322h176v116H936Z" fill="#fff"/>' + "".join(
-        f'<path d="M{964 + i * 44} 344h32v72h-32z" fill="{c}"/>' for i, c in enumerate((GRUEN, BLAU, ROT))
-    )
-    # Eingang
-    t += '<path d="M330 616H1220V760H330Z" fill="#40515c"/>' + "".join(
-        f'<path d="M{x} 616h10v144h-10z" fill="#efe8da"/>' for x in range(330, 1221, 89)
-    )
-    t += '<path d="M690 640H1000V760H690Z" fill="url(#fenster)"/>' + "".join(
-        f'<path d="M{x} 640h7v120h-7z" fill="#5a4a34"/>' for x in range(690, 1001, 44)
-    )
-    t += (
-        '<path d="M664 604H1026V638H664Z" fill="#fff"/>'
-        + "".join(f'<path d="M{676 + i * 15} 611h11v20h-11z" fill="{c}"/>' for i, c in enumerate((GRUEN, BLAU, ROT)))
-        + '<path d="M736 616h274v10H736z" fill="#22303b"/>'
-    )
-    # Vorplatz mit Lichtschein
-    t += '<path d="M0 756H1600V1000H0Z" fill="url(#platz)"/>'
-    t += "".join(
-        f'<path d="M{845 + (i - 6) * 60} 760L{845 + (i - 6) * 260} 1000" stroke="#fff" stroke-opacity=".07" stroke-width="3"/>'
-        for i in range(13)
-    )
-    t += '<path d="M690 762H1000L1190 1000H500Z" fill="#ffd994" opacity=".28" filter="url(#w16)"/><ellipse cx="845" cy="700" rx="330" ry="150" fill="url(#warm)" opacity=".7"/>'
-    # Roter Baum
-    t += '<ellipse cx="470" cy="862" rx="150" ry="20" fill="#0f1a24" opacity=".35" filter="url(#w9)"/>'
-    t += '<path d="M446 860q14-150 2-250l-92-96 14-12 90 72 4-130h20l0 124 84-88 14 12-88 116q-12 110 6 252z" fill="#3a2419"/>'
-    for x, y, k in ((330, 430, 98), (430, 340, 120), (545, 360, 112), (625, 450, 88), (470, 440, 128)):
-        t += f'<circle cx="{x}" cy="{y}" r="{k}" fill="url(#laub)"/>'
-    for x, y, k in ((400, 300, 66), (520, 320, 60), (318, 400, 48), (600, 418, 42)):
-        t += f'<circle cx="{x}" cy="{y}" r="{k}" fill="#e2563f" opacity=".5"/>'
-    for _ in range(16):
-        x, y = r.uniform(260, 900), r.uniform(800, 970)
-        t += f'<ellipse cx="{f(x)}" cy="{f(y)}" rx="9" ry="5" fill="#b3271a" transform="rotate({r.randint(-40, 40)} {f(x)} {f(y)})"/>'
-    # Laternen
-    for x in (1120, 1420):
-        t += f'<circle cx="{x}" cy="560" r="120" fill="url(#warm)"/><path d="M{x - 4} 560h8v280h-8z" fill="#18242e"/><circle cx="{x}" cy="556" r="20" fill="#fff6dc"/>'
-    return bild(B, H, d, t)
-
-
-MOTIVE = {
-    "buehne": (buehne, 1600, 1000, "jpg"),
-    "stand": (stand, 1600, 1000, "jpg"),
-    "punsch": (punsch, 1600, 1000, "jpg"),
-    "papierstern": (papierstern, 800, 800, "png"),
-    "torwand": (torwand, 1600, 1000, "jpg"),
-    "dosen": (dosen, 1600, 1000, "jpg"),
-    "wimpel": (wimpel, 2400, 460, "png"),
-    "glaeser": (glaeser, 1600, 1000, "jpg"),
-    "schule": (schule, 1600, 1000, "jpg"),
+# ================= Schrift =================
+SCHRIFTEN = {
+    "comic": "Comic Relief:bold",
+    "serif": "Gelasio:bold",
+    "serifkursiv": "Gelasio:bold:italic",
+    "sans": "Carlito:bold",
+    "normal": "Carlito",
 }
+_geladen = {}
 
 
-def abgeleitet():
-    """Zwei Bilder zum Üben: torwand-mit-rand (zum Zuschneiden) und glaeser-pixel (zu wenige Bildpunkte)"""
-    t = Image.open(ZIEL / "torwand.jpg").convert("RGB").resize((1200, 750), Image.LANCZOS)
-    r = Image.new("RGB", (1440, 1020), "#6b7278")
-    r.paste(t, (120, 135))
-    schrift = ImageFont.truetype("/usr/share/fonts/truetype/liberation/LiberationMono-Bold.ttf", 40)
-    ImageDraw.Draw(r).text((1155, 950), "BILD 0817", "#f0a53c", schrift)
-    r.save(ZIEL / "torwand-mit-rand.jpg", quality=86)
-    g = Image.open(ZIEL / "glaeser.jpg").convert("RGB").resize((100, 62), Image.LANCZOS)
-    g.resize((640, 400), Image.NEAREST).save(ZIEL / "glaeser-pixel.jpg", quality=80)
+def _schrift(name):
+    if name not in _geladen:
+        pfad = subprocess.run(["fc-match", "-f", "%{file}", SCHRIFTEN[name]], capture_output=True, text=True).stdout
+        t = TTFont(pfad)
+        if "fvar" in t:
+            from fontTools.varLib.instancer import instantiateVariableFont
+
+            t = instantiateVariableFont(
+                t, {a.axisTag: (700 if a.axisTag == "wght" else a.defaultValue) for a in t["fvar"].axes}
+            )
+        _geladen[name] = t.getGlyphSet(), t.getBestCmap(), t["head"].unitsPerEm
+    return _geladen[name]
+
+
+def breite(text, g, name="sans"):
+    gs, cm, u = _schrift(name)
+    return sum(gs[cm[ord(z)]].width for z in text) * g / u
+
+
+def wort(x, y, text, g, name="sans", farbe="#111", anker=0, rand=0, randfarbe="#111"):
+    """Text als Umriss in einer echten Schrift. anker: 0 links, .5 Mitte, 1 rechts. rand: Breite des Umrisses"""
+    gs, cm, u = _schrift(name)
+    k = g / u
+    x -= breite(text, g, name) * anker
+    d = ""
+    for z in text:
+        stift = SVGPathPen(gs, ntos=lambda v: f"{v:.1f}".rstrip("0").rstrip("."))
+        gs[cm[ord(z)]].draw(TransformPen(stift, (k, 0, 0, -k, x, y)))
+        d += stift.getCommands()
+        x += gs[cm[ord(z)]].width * k
+    s = f' stroke="{randfarbe}" stroke-width="{rand}" paint-order="stroke"' if rand else ' stroke="none"'
+    return f'<path fill="{farbe}"{s} d="{d}"/>'
+
+
+# ================= Bausteine =================
+def blatt(x, y, b, h, innen="", dreh=0, farbe="#fff", w=4):
+    """Blatt Papier, (x, y) ist die linke obere Ecke. innen wird von dort aus gezeichnet."""
+    return Gr(f"translate({x} {y}) rotate({dreh} {b / 2} {h / 2})", r(0, 0, b, h, farbe, 3, w) + innen)
+
+
+def zeile(x, y, b, farbe=GRAU, d=5):
+    return L(f"M{x} {y}h{b}", d, farbe)
+
+
+def text(x, y, b, n, abstand=12, farbe=GRAU, d=5):
+    """n graue Zeilen, die letzte ist kürzer"""
+    return "".join(
+        zeile(x, y + i * abstand, b * (0.62 if i == n - 1 else (1, 0.9, 0.96)[i % 3]), farbe, d) for i in range(n)
+    )
+
+
+def wimpelkette(x1, y1, x2, y2, n=8, tief=18, g=20, farben=SCHULE, w=3.2):
+    """Wimpel an einer Schnur, die in der Mitte um tief durchhängt"""
+    o = L(f"M{x1} {y1}Q{(x1 + x2) / 2} {(y1 + y2) / 2 + 2 * tief} {x2} {y2}", w + 0.6)
+    pkt = lambda t: (
+        (1 - t) ** 2 * x1 + 2 * t * (1 - t) * (x1 + x2) / 2 + t * t * x2,
+        (1 - t) ** 2 * y1 + 2 * t * (1 - t) * ((y1 + y2) / 2 + 2 * tief) + t * t * y2,
+    )
+    for i in range(n):
+        a, b = pkt((i + 0.1) / n), pkt((i + 0.9) / n)
+        m = ((a[0] + b[0]) / 2 - (b[1] - a[1]) / (b[0] - a[0]) * g, (a[1] + b[1]) / 2 + g)
+        o += P(f"M{a[0]:.1f} {a[1]:.1f}L{b[0]:.1f} {b[1]:.1f}L{m[0]:.1f} {m[1]:.1f}Z", farben[i % len(farben)], w)
+    return o
+
+
+def kappe(x, y, t, b=48, h=48, g=26, farbe="#fff", dreh=0):
+    """Taste mit beliebigem Text, (x, y) ist die Mitte"""
+    return Gr(
+        f"translate({x} {y}) rotate({dreh})",
+        r(-b / 2, -h / 2 + 5, b, h, "#11181b", 9, 4) + r(-b / 2, -h / 2, b, h, farbe, 9, 4) + txt(0, g * 0.36, t, g),
+    )
+
+
+def zeiger(x, y, k=1):
+    """Mauszeiger, die Spitze ist (x, y)"""
+    return an(x, y, k, P("M0 0L0 40 10 31 18 47 27 43 19 28 32 27Z", "#fff", 4))
+
+
+def schlafende_maus(x, y, k=1):
+    """Computermaus mit Schlafmütze auf einem Kissen"""
+    b = P("M-66 6Q-72-14-52-12Q0-22 52-12Q72-14 66 6Q74 26 52 24Q0 32-52 24Q-74 26-66 6Z", "#8ed6f8", 4)
+    b += L("M44-12C78-20 60-56 92-58", 9) + L("M44-12C78-20 60-56 92-58", 3.6, "#c3ccd1")
+    b += P("M-50 6C-54-34-24-50 6-48C40-46 54-22 50 6Q0 16-50 6Z", "#e9edef", 4.4)
+    b += L("M12-48Q22-30 20-8", 3.4) + P("M10-34h12v12h-12Z", "#9aa7b0", 3)
+    b += L("M-38-14q6 6 12 0M-16-14q6 6 12 0", 3.6) + P("M-22-4q4 4 8 0", "none", 3)
+    b += P("M-50-24C-46-50-26-60-6-52C-14-70-46-80-70-58C-60-56-52-44-50-24Z", SCHULROT, 4)
+    b += P("M-54-20C-46-40-26-50-2-46L-2-56C-28-62-52-48-60-26Z", "#fff", 3.6) + ci(-74, -56, 9, "#fff", 3.4)
+    return an(x, y, k, b)
+
+
+def tanne_schnee(x, y, k=1):
+    b = tanne(0, 0, 1, "#3f8a4a")
+    b += "".join(
+        P(
+            f"M{-a} {u}L{-a + 9} {u - 9}Q{-a + 14} {u - 2} {-a + 20} {u - 8}Q0 {u - 2} {a - 20} {u - 8}Q{a - 14} {u - 2} {a - 9} {u - 9}L{a} {u}Z",
+            "#fff",
+            0,
+        )
+        for a, u in ((32, -6), (26, -30), (19, -52))
+    )
+    return an(x, y, k, b)
+
+
+def flocken(punkte, q=3.4):
+    return "".join(ci(x, y, q, "#fff", 0) for x, y in punkte)
+
+
+def stern_papier(x, y, q=34, farbe=SCHULROT, hell="#e2574c", n=9, faden=0):
+    """Gefalteter Stern aus Butterbrottüten"""
+    o = L(f"M{x} {y - q}V{y - q - faden}", 3) if faden else ""
+    z = lambda w, s: (x + s * math.sin(w), y - s * math.cos(w))
+    d = 2 * math.pi / n
+    for i in range(n):
+        w = i * d
+        a, b, c, m = z(w, q), z(w + d / 2, q * 0.58), z(w - d / 2, q * 0.58), (x, y)
+        o += P(f"M{m[0]:.1f} {m[1]:.1f}L{c[0]:.1f} {c[1]:.1f}L{a[0]:.1f} {a[1]:.1f}Z", farbe, 2.6)
+        o += P(f"M{m[0]:.1f} {m[1]:.1f}L{b[0]:.1f} {b[1]:.1f}L{a[0]:.1f} {a[1]:.1f}Z", hell, 2.6)
+    return o
+
+
+def ball(x, y, q=16):
+    """Fußball"""
+    o = ci(x, y, q, "#fff", max(3, q * 0.2))
+    z = lambda w, s: f"{x + q * s * math.sin(math.radians(w)):.1f} {y - q * s * math.cos(math.radians(w)):.1f}"
+    o += P("M" + "L".join(z(72 * i, 0.4) for i in range(5)) + "Z", "#111", 0)
+    for i in range(5):
+        o += L(f"M{z(72 * i, 0.4)}L{z(72 * i, 0.72)}", max(1.8, q * 0.12))
+        o += P(f"M{z(72 * i, 0.72)}L{z(72 * i + 17, 0.93)}L{z(72 * i - 17, 0.93)}Z", "#111", 0)
+    return o
+
+
+def torwand_(x, y, k=1):
+    """Torwand auf der Wiese, (x, y) ist die Mitte unten"""
+    b = "".join(P(f"M{a - 6} -14H{a + 6}L{a + 9} 2H{a - 9}Z", HOLZ, 3.6) for a in (-70, 70))
+    b += r(-96, -134, 192, 122, "#fff", 5, 5)
+    b += "".join(
+        P(f"M{-93.5 + i * 53.4:.1f} -131.500h26.800v117h-26.800Z", c, 0)
+        for i, c in enumerate((SCHULGRUEN, SCHULBLAU, SCHULROT, SCHULGRUEN))
+    )
+    b += r(-96, -134, 192, 122, "none", 5, 5)
+    b += "".join(ci(a, c, 25, "#fff", 5) + ci(a, c, 18.500, "#22303b", 3.4) for a, c in ((-54, -98), (54, -48)))
+    return an(x, y, k, b)
+
+
+def dosen_(x, y, k=1, n=3):
+    """Pyramide aus Dosen, (x, y) ist die Mitte unten"""
+    o, F = "", (SCHULROT, SCHULGRUEN, SCHULBLAU, GOLD, SCHULBLAU, SCHULROT)
+    i = 0
+    for reihe in range(n):
+        for s in range(n - reihe):
+            a, u = (s - (n - reihe - 1) / 2) * 34, -reihe * 40
+            o += r(a - 15, u - 38, 30, 38, "#dfe5e8", 3, 3.4) + r(a - 15, u - 29, 30, 20, F[i % 6], 0, 3)
+            o += f'<ellipse cx="{a}" cy="{u - 38}" rx="15" ry="4.5" fill="#f4f7f8" stroke="#111" stroke-width="3"/>'
+            i += 1
+    return an(x, y, k, o)
+
+
+def tasse(x, y, k=1, farbe=SCHULROT, dampf=True):
+    """Becher mit Punsch, (x, y) ist die Mitte unten"""
+    b = L("M-8-58q-8-9 0-18t0-18M10-58q-8-9 0-18t0-18", 4.4, "#b9c6cd") if dampf else ""
+    b += L("M20-36Q42-38 38-20T18-10", 11) + L("M20-36Q42-38 38-20T18-10", 4.6, farbe)
+    b += (
+        P("M-24-46H24L20 0H-20Z", farbe, 4)
+        + '<ellipse cx="0" cy="-46" rx="24" ry="6" fill="#7a1420" stroke="#111" stroke-width="4"/>'
+    )
+    return an(x, y, k, b + stern_(0, -20, 9, GOLD, 2.6))
+
+
+def waffel(x, y, k=1):
+    """Herzwaffel auf einem Teller"""
+    b = '<ellipse cx="0" cy="0" rx="46" ry="11" fill="#fff" stroke="#111" stroke-width="4"/>'
+    herz = "M0-4C-46-22-44-62-18-62Q-4-62 0-48Q4-62 18-62C44-62 46-22 0-4Z"
+    b += P(herz, "#e8a94e", 4)
+    b += (
+        f'<clipPath id="wa{int(x)}{int(y)}"><path d="{herz}"/></clipPath><g clip-path="url(#wa{int(x)}{int(y)})">'
+        + L("M-34-70V0M-17-70V0M0-70V0M17-70V0M34-70V0M-50-50H50M-50-34H50M-50-18H50", 3, "#a8641c")
+        + "</g>"
+    )
+    return an(x, y, k, b + P(herz, "none", 4))
+
+
+def uhr(x, y, q, stunde, minute, zahlen=True):
+    """Wanduhr"""
+    o = ci(x, y, q, "#fff", 5)
+    z = lambda w, s: f"{x + q * s * math.sin(math.radians(w)):.1f} {y - q * s * math.cos(math.radians(w)):.1f}"
+    o += "".join(L(f"M{z(g, 0.78)}L{z(g, 0.88)}", 3.4 if g % 90 else 5) for g in range(0, 360, 30))
+    o += L(f"M{x} {y}L{z(30 * stunde + minute / 2, 0.46)}", 6) + L(f"M{x} {y}L{z(6 * minute, 0.7)}", 4, SCHULROT)
+    return o + ci(x, y, 4, "#111", 0)
+
+
+def sprechblase(x, y, b, h, inhalt="", spitze=(20, 18), farbe="#fff"):
+    """Blase, (x, y) links oben. spitze: Stelle und Länge des Zipfels unten"""
+    s, t = spitze
+    return (
+        P(
+            f"M{x + 10} {y}H{x + b - 10}Q{x + b} {y} {x + b} {y + 10}V{y + h - 10}Q{x + b} {y + h} {x + b - 10} {y + h}"
+            f"H{x + s + 16}L{x + s - 4} {y + h + t}L{x + s} {y + h}H{x + 10}Q{x} {y + h} {x} {y + h - 10}V{y + 10}Q{x} {y} {x + 10} {y}Z",
+            farbe,
+            4,
+        )
+        + inhalt
+    )
+
+
+def schule_(x, y, k=1):
+    """Unsere Schule, vereinfacht: drei Stockwerke, flaches Dach, Eingang. (x, y) ist die Mitte unten"""
+    b = P("M-150 0V-128H150V0Z", "#e6dfcf", 4) + r(-156, -138, 312, 12, "#7d776c", 1, 4)
+    for s, o in enumerate((-114, -76)):
+        for i in range(9):
+            a = -140 + i * 32
+            if s == 0 and i in (5, 6):
+                continue
+            b += r(a, o, 25, 24, "#4d7f9c", 1, 3) + L(f"M{a + 7} {o + 19}l8-14", 2.4, "#a9d3e6")
+    b += r(-140, -38, 280, 38, "#34505f", 1, 3.4) + "".join(
+        L(f"M{a} -38V0", 3, "#e6dfcf") for a in range(-112, 141, 28)
+    )
+    b += r(-44, -34, 88, 34, "#bfe3f2", 0, 3.4) + "".join(L(f"M{a} -34V0", 3, SCHULBLAU) for a in range(-22, 44, 22))
+    b += (
+        r(-62, -52, 124, 16, "#fff", 1, 3.4)
+        + "".join(r(-57 + i * 6, -49, 4, 10, c, 0, 0) for i, c in enumerate((SCHULGRUEN, SCHULBLAU, SCHULROT)))
+        + zeile(-34, -44, 86, "#111", 4)
+    )
+    b += r(18, -122, 62, 44, "#fff", 2, 3.6) + "".join(
+        txt(30 + i * 19, -91, z, 25, c)
+        for i, (z, c) in enumerate((("G", SCHULGRUEN), ("B", SCHULBLAU), ("R", SCHULROT)))
+    )
+    return an(x, y, k, b)
+
+
+def doktorhut(x, y, k=1, w=0):
+    """Hut der Absolventen, (x, y) ist die Mitte unten"""
+    b = P("M-20-4V-20H20V-4Q0 8-20-4Z", "#22303b", 3.6) + P("M-38-22L0-38 38-22 0-7Z", "#2f404d", 3.8)
+    b += L("M0-22Q24-22 28-4", 3, GOLD) + P("M24-6h9l2 14h-13Z", GOLD, 2.6)
+    return Gr(f"translate({x} {y}) rotate({w}) scale({k})", b)
+
+
+def sektglas(x, y, k=1, w=0, farbe="#ffd873"):
+    """Hohes Glas, (x, y) ist der Fuß"""
+    b = (
+        '<ellipse cx="0" cy="0" rx="20" ry="5" fill="#eaf6fc" stroke="#111" stroke-width="3.6"/>'
+        + L("M0-2V-44", 6)
+        + L("M0-2V-44", 2.4, "#eaf6fc")
+    )
+    b += P("M-15-112C-18-76-14-50 0-44C14-50 18-76 15-112Z", "#eaf6fc", 4) + P(
+        "M-15.500-92C-16.500-70-12-52 0-47C12-52 16.500-70 15.500-92Z", farbe, 0
+    )
+    b += "".join(ci(a, c, q, "#fff", 0) for a, c, q in ((-5, -64, 2.4), (4, -74, 2), (-2, -83, 2.4), (6, -58, 1.8)))
+    return Gr(
+        f"translate({x} {y}) rotate({w}) scale({k})", b + P("M-15-112C-18-76-14-50 0-44C14-50 18-76 15-112Z", "none", 4)
+    )
+
+
+def konfetti(n, x1, y1, x2, y2, saat=1, farben=(SCHULROT, SCHULGRUEN, SCHULBLAU, GOLD, "#fff"), g=7):
+    z = random.Random(saat)
+    o = ""
+    for i in range(n):
+        x, y, w = z.uniform(x1, x2), z.uniform(y1, y2), z.randint(0, 90)
+        o += f'<rect x="{x:.0f}" y="{y:.0f}" width="{g}" height="{g * 0.62:.1f}" transform="rotate({w} {x:.0f} {y:.0f})" fill="{farben[i % len(farben)]}"/>'
+    return o
+
+
+def lautsprecher_(x, y, k=1):
+    """Box auf der Bühne, (x, y) ist die Mitte unten"""
+    b = (
+        r(-24, -92, 48, 92, "#2b353b", 4, 4)
+        + ci(0, -30, 17, "#5a666c", 4)
+        + ci(0, -30, 6, "#c3ccd1", 3)
+        + ci(0, -68, 11, "#5a666c", 4)
+        + ci(0, -68, 4, "#c3ccd1", 2.6)
+    )
+    return an(x, y, k, b)
+
+
+def scheinwerfer(x, y, w, farbe, lang=0, weit=26):
+    """Scheinwerfer mit Lichtkegel, w ist die Drehung"""
+    b = P(f"M-7 8L{-weit} {lang}H{weit}L7 8Z", farbe, 0).replace("fill=", 'opacity=".42" fill=') if lang else ""
+    b += (
+        L("M0-14V-4", 4)
+        + P("M-9-6H9L11 10H-11Z", "#2b353b", 3.4)
+        + f'<ellipse cx="0" cy="10" rx="11" ry="3.6" fill="{farbe}" stroke="#111" stroke-width="2.6"/>'
+    )
+    return Gr(f"translate({x} {y}) rotate({w})", b)
+
+
+def rotstift(x, y, k=1, w=0):
+    """Roter Buntstift, (x, y) ist die Spitze"""
+    b = (
+        P("M0 0L-9-22H9Z", "#f4c39a", 3.6)
+        + P("M0 0L-3.500-8.500H3.500Z", SCHULROT, 2)
+        + P("M-9-22H9V-104H-9Z", "#d8342a", 3.8)
+        + L("M-2.500-24V-102", 3, "#f38a80")
+        + P("M-9-104H9V-112H-9Z", "#c3ccd1", 3.4)
+        + P("M-9-112V-120Q0-128 9-120V-112Z", "#f7a8b8", 3.4)
+    )
+    return Gr(f"translate({x} {y}) rotate({w}) scale({k})", b)
+
+
+def pinsel(x, y, k=1, w=0, farbe=SCHULROT):
+    """Pinsel, (x, y) ist die Spitze"""
+    b = (
+        P("M0 0C-9-8-11-18-8-28H8C11-18 9-8 0 0Z", farbe, 3.6)
+        + P("M-9-28H9V-42H-9Z", "#c3ccd1", 3.6)
+        + P("M-7-42H7L4-108Q0-114-4-108Z", HOLZ, 3.6)
+    )
+    return Gr(f"translate({x} {y}) rotate({w}) scale({k})", b)
+
+
+def farbeimer(x, y, k=1, farbe=SCHULROT):
+    b = (
+        L("M-26-44Q0-78 26-44", 3.4)
+        + P("M-27-46H27L23 0H-23Z", "#dfe5e8", 4)
+        + f'<ellipse cx="0" cy="-46" rx="27" ry="8" fill="{farbe}" stroke="#111" stroke-width="4"/>'
+    )
+    b += P("M-20-44Q-20-20-14-20T-9-42ZM-2-39Q-2-26 3-26T8-40Z", farbe, 3)
+    return an(x, y, k, b)
+
+
+def farbrolle(x, y, k=1, w=0, farbe=SCHULGRUEN):
+    """Farbroller, (x, y) ist die Mitte der Rolle"""
+    b = (
+        L("M30 0H40V26H0V44", 8)
+        + L("M30 0H40V26H0V44", 3.4, "#c3ccd1")
+        + r(-7, 42, 14, 40, "#d8342a", 5, 3.6)
+        + r(-30, -12, 60, 24, farbe, 7, 4)
+        + L("M-20-4H18", 3.4, "#ffffffaa")
+    )
+    return Gr(f"translate({x} {y}) rotate({w}) scale({k})", b)
+
+
+def klemmbrett(x, y, b, h, innen="", dreh=0):
+    """Klemmbrett, (x, y) links oben"""
+    k = (
+        r(-8, -10, b + 16, h + 18, HOLZ, 7, 4.500)
+        + r(0, 0, b, h, "#fff", 2, 3.4)
+        + innen
+        + r(b / 2 - 24, -18, 48, 16, "#c3ccd1", 5, 4)
+        + ci(b / 2, -10, 3, "#111", 0)
+    )
+    return Gr(f"translate({x} {y}) rotate({dreh} {b / 2} {h / 2})", k)
+
+
+def helm(x, y, k=1):
+    """Bauhelm, (x, y) ist die Mitte unten"""
+    b = (
+        P("M-34 0C-34-30-18-42 0-42S34-30 34 0Z", GOLD, 4)
+        + P("M-7-41Q0-46 7-41L8-2H-8Z", "#ffe680", 3.4)
+        + r(-42, -4, 84, 9, GOLD, 4, 4)
+    )
+    return an(x, y, k, b)
+
+
+def tabelle_(x, y, spalten, zeilen, hoch, kopf=SCHULGRUEN, w=3.4, streifen=None):
+    """Tabelle, (x, y) links oben. spalten: Breiten. streifen: {Zeile: Farbe}"""
+    b, h = sum(spalten), zeilen * hoch
+    o = r(x, y, b, h, "#fff", 0, w) + r(x, y, b, hoch, kopf, 0, w)
+    for z, c in (streifen or {}).items():
+        o += r(x, y + z * hoch, b, hoch, c, 0, w)
+    o += "".join(L(f"M{x} {y + i * hoch}h{b}", w) for i in range(1, zeilen))
+    s = x
+    for c in spalten[:-1]:
+        s += c
+        o += L(f"M{s} {y}v{h}", w)
+    return o
+
+
+# ================= Titelbilder =================
+# Auf der Kachel steht links oben der Titel. Er verdeckt den Streifen bis y = 62, bei zwei Zeilen bis y = 110.
+KACHELN = {}
+
+
+def kachel(name):
+    def merke(f):
+        KACHELN[name] = f
+        return f
+
+    return merke
+
+
+def tischplatte(y=206, farbe="#c98a4b"):
+    return P(f"M-5 {y}H395V256H-5Z", farbe, 4.5)
+
+
+def boden_schnee(y=206):
+    return P(f"M-6 {y}Q90 {y - 14} 200 {y - 2}T396 {y - 6}V258H-6Z", "#fff", 4.5)
+
+
+def boden_wiese(y=206):
+    return P(f"M-6 {y}Q100 {y - 12} 210 {y - 2}T396 {y - 6}V258H-6Z", WIESE, 4.5)
+
+
+def lauf(x, y):
+    """Striche hinter jemandem, der schnell ist"""
+    return "".join(L(f"M{x + a} {y + c}h{b}", 4) for a, b, c in ((0, 26, 0), (8, 20, 14), (-2, 22, 28)))
+
+
+def figur_zeichen(x, y, z, g, farbe, hoch=0, bein=20):
+    """Satzzeichen mit Beinen, (x, y) ist der Boden. hoch: So weit liegt die Schriftlinie über den Beinen"""
+    o = L(f"M{x - 7} {y - bein - 6}V{y - 1}h-8M{x + 7} {y - bein - 6}V{y - 1}h-8", 4.5)
+    return o + wort(x, y - bein - hoch, z, g, "comic", farbe, 0.5, 9)
+
+
+def augen(x, y, q=6.5, d=15, blick=2):
+    return "".join(
+        ci(x + s * d / 2, y, q, "#fff", 2.8) + ci(x + s * d / 2 + blick, y + 0.5, q * 0.42, "#111", 0) for s in (-1, 1)
+    )
+
+
+@kachel("i13-1")
+def _():
+    b = W("#fbdcd6") + tischplatte(216) + schlafende_maus(88, 210, 0.98)
+    b += txt(122, 144, "Z", 30) + txt(144, 129, "Z", 23) + txt(161, 117, "z", 18)
+    b += kappe(228, 144, "Strg", 76, 46, 25, "#ffe08a") + kappe(302, 144, "C", 48, 46, 28, "#b5dfa0")
+    b += kappe(262, 200, "Strg", 76, 46, 25, "#ffe08a") + kappe(336, 200, "V", 48, 46, 28, "#a9cdf5")
+    return b + frieda(278, 122, 0.44, False, ("tuch",)) + lauf(188, 86)
+
+
+@kachel("i13-2")
+def _():
+    b = W("#fff1d6") + tischplatte(214, "#e2b77f")
+    b += wort(76, 206, "A", 168, "serif", SCHULROT, 0.5, 9)
+    b += wort(160, 206, "b", 140, "serifkursiv", SCHULGRUEN, 0.5, 9)
+    c = lambda f: wort(226, 206, "c", 150, "sans", f, 0.5, 9)
+    b += (
+        c("#fff")
+        + '<clipPath id="halb"><path d="M180 100H236Q226 130 238 152T230 215H180Z"/></clipPath><g clip-path="url(#halb)">'
+        + c(SCHULBLAU)
+        + "</g>"
+    )
+    b += sitzt(310, 222, 0.62, True, ("tuch",)) + pinsel(246, 164, 0.66, 104, SCHULBLAU)
+    return b + farbeimer(360, 246, 0.8, SCHULBLAU)
+
+
+@kachel("i13-3")
+def _():
+    b = W("#fbdcd6") + blatt(150, 74, 250, 210, zeile(76, 26, 98, SCHULROT, 9) + text(24, 48, 200, 1, 15))
+    b += P("M-5 212H395V256H-5Z", GOLD, 4.5)
+    b += "".join(L(f"M{12 + i * 12} 212v{18 if i % 5 == 0 else 10}", 3) for i in range(32))
+    b += "".join(txt(12 + i * 60, 249, str(i), 17) for i in range(7))
+    karte = (
+        r(0, 0, 164, 74, "#dff1fb", 5, 4.5)
+        + text(16, 20, 118, 3, 17, "#5a666c", 6)
+        + wort(98, 62, "¶", 30, "sans", SCHULBLAU)
+    )
+    b += Gr("translate(196 136)", karte)
+    return b + frieda(134, 212, 0.54, False, ("tuch",)) + lauf(18, 156)
+
+
+@kachel("i13-4")
+def _():
+    b = (
+        W("#d9ecf6")
+        + stern_papier(294, 42, 23, faden=30, n=7)
+        + stern_papier(214, 92, 17, SCHULGRUEN, "#7cc95f", faden=80, n=7)
+    )
+    b += P("M-5 188H395V256H-5Z", "#7f8b92", 4.5) + "".join(
+        P(f"M{a} 200H{a + 30}L{a + 22} 246H{a - 12}Z", "#fff", 0) for a in range(20, 250, 52)
+    )
+    b += karl_steht(294, 234, 0.84, "zeigt")
+    b += Gr(
+        "translate(228 5)",
+        P("M34 100Q32 84 66 84T98 100L94 110H38Z", "#fff", 4)
+        + P("M36 108Q66 100 98 108Q96 118 66 114T36 108Z", "#22303b", 3.4)
+        + stern_(66, 96, 7, GOLD, 2),
+    )
+    b += (
+        L("M353 138L356 100", 8)
+        + L("M353 138L356 100", 3.4, HOLZ)
+        + ci(356, 78, 29, "#fff", 4.5)
+        + ci(356, 78, 23, "#fff", 4.5, "#d8342a")
+    )
+    b += txt(356, 77, "DIN", 14) + txt(356, 90, "5008", 12.5)
+    for x, z, g, f, hoch in (
+        (40, "!", 100, SCHULROT, 4),
+        (96, "?", 100, SCHULGRUEN, 4),
+        (152, ",", 146, SCHULBLAU, 22),
+        (206, "“", 124, GOLD, -52),
+    ):
+        b += figur_zeichen(x, 238, z, g, f, hoch)
+    return b + augen(40, 157, 7, 15) + augen(98, 156, 7, 15) + augen(153, 187, 7, 15) + augen(206, 179, 7, 16)
+
+
+@kachel("i13-5")
+def _():
+    b = W("#bcd8ec") + flocken(
+        ((150, 84), (20, 120), (384, 60), (376, 140), (158, 130), (14, 172), (340, 58), (360, 160))
+    )
+    b += tanne_schnee(372, 218, 1.1) + boden_schnee(214)
+    # Stand der SMV
+    b += P("M172 236V122H324V236Z", "#e8c48f", 4.5) + P("M184 196V126H312V196Z", "#5b3a2c", 4)
+    b += (
+        '<clipPath id="bude"><path d="M186 70H310V195H186Z"/></clipPath><g clip-path="url(#bude)">'
+        + sitzt(252, 228, 0.55, True, ("tuch",))
+        + "</g>"
+    )
+    b += P("M164 194H332V208H164Z", HOLZ, 4.5) + L("M178 223H318", 3, "#b9834a")
+    b += "".join(
+        P(f"M{162 + i * 28.667:.1f} 104h28.667V115q-14.300 15-28.667 0Z", SCHULROT if i % 2 == 0 else "#fff", 3.6)
+        for i in range(6)
+    )
+    b += P("M162 104L176 80H320L334 104Z", SCHULROT, 4.5) + "".join(
+        P(f"M{190.67 + i * 57.33:.1f} 104L{200 + i * 48} 80h24L{219.33 + i * 57.33:.1f} 104Z", "#fff", 3.4)
+        for i in range(3)
+    )
+    b += waffel(202, 194, 0.42) + tasse(296, 195, 0.52)
+    # Tafel und Uhr
+    b += L("M34 220V240M130 220V240", 7) + L("M34 220V240M130 220V240", 3, HOLZ)
+    b += (
+        r(18, 126, 128, 94, HOLZ, 5, 4.5)
+        + r(26, 134, 112, 78, "#2f4a3f", 2, 3)
+        + txt(82, 165, "2,50 €", 26, "#fff")
+        + txt(82, 199, "16:00 Uhr", 20.5, GOLD)
+    )
+    return b + uhr(361, 98, 24, 4, 0)
+
+
+@kachel("i13-6")
+def _():
+    b = W(HIMMEL) + wimpelkette(302, 44, 400, 30, 4, 9, 20) + boden_wiese(214)
+    b += tabelle_(22, 88, (42, 52, 134), 4, 35, SCHULGRUEN, 4, {2: "#e6f4de"})
+    for i, (a, k, s) in enumerate(
+        (("Nr", "Kl.", "Stand"), ("1", "5a", "Dosen"), ("2", "6b", "Säcke"), ("3", "7c", "Torwand"))
+    ):
+        y, f = 112 + i * 35, "#fff" if i == 0 else "#111"
+        b += txt(43, y, a, 19, f) + txt(90, y, k, 19, f) + txt(126 if i else 183, y, s, 19, f, anchor=0 if i else 0.5)
+    b += dosen_(226, 155, 0.3) + ball(230, 211, 11)
+    b += P("M218 190Q214 172 220 166H238Q244 172 240 190Z", "#d9b382", 3) + L("M219 169h20", 3)
+    return b + karl_steht(322, 234, 0.92, "karte")
+
+
+@kachel("i13-7")
+def _():
+    b = W(HIMMEL) + boden_wiese(216)
+    b += tabelle_(20, 92, (70, 70, 88), 4, 34, SCHULGRUEN, 4, {2: "#ffe98a"}) + P(
+        "M92.500 162.500H245.500V191.500H92.500Z", "#ffe98a", 0
+    )
+    b += P("M232 94H246V124H226Q234 116 228 109T232 94Z", "#fff", 0) + r(20, 92, 228, 136, "none", 0, 4)
+    for x, t_ in ((55, "Uhr"), (125, "Tor"), (194, "Kasse")):
+        b += txt(x, 116, t_, 19, "#fff")
+    for y, t_ in ((150, "14:00"), (184, "15:00"), (218, "16:00")):
+        b += txt(55, y, t_, 17)
+    b += txt(168, 185, "Pause", 20) + "".join(zeile(x, y, 42) for x in (104, 180) for y in (143, 211))
+    b += karl_steht(330, 234, 0.9, "zeigt", True)
+    b += (
+        farbrolle(238, 107, 0.72, -62)
+        + P("M348 222V196H388V222Z", "#dfe5e8", 4)
+        + f'<ellipse cx="368" cy="196" rx="20" ry="6" fill="{SCHULGRUEN}" stroke="#111" stroke-width="4"/>'
+    )
+    return b
+
+
+def griffe(b, h, farbe="#fff"):
+    """Rahmen mit den acht Anfassern wie bei einem angeklickten Bild"""
+    return r(0, 0, b, h, "none", 0, 3) + "".join(
+        ci(x, y, 6, farbe, 3) for x in (0, b / 2, b) for y in (0, h / 2, h) if not (x == b / 2 and y == h / 2)
+    )
+
+
+def schere(x, y, k=1, w=0):
+    """Schere, (x, y) ist die Schraube"""
+    b = P("M-3 3L-20-52Q-22-60-14-56L4-2Z", "#dfe5e8", 3.4) + P("M3 3L20-52Q22-60 14-56L-4-2Z", "#dfe5e8", 3.4)
+    b += "".join(
+        f'<ellipse cx="{s * 15}" cy="24" rx="10" ry="15" fill="none" stroke="#111" stroke-width="11" transform="rotate({-s * 18} {s * 15} 24)"/><ellipse cx="{s * 15}" cy="24" rx="10" ry="15" fill="none" stroke="#d8342a" stroke-width="4.6" transform="rotate({-s * 18} {s * 15} 24)"/>'
+        for s in (-1, 1)
+    )
+    return Gr(f"translate({x} {y}) rotate({w}) scale({k})", b + ci(0, 2, 3.4, "#111", 0))
+
+
+@kachel("i13-8")
+def _():
+    b = W("#e2f3d8") + tischplatte(222, "#e2b77f")
+    plakat = txt(82, 38, "Torwand", 29, SCHULGRUEN) + text(16, 56, 54, 7, 15, "#5a666c")
+    b += blatt(20, 74, 164, 176, plakat, -4)
+    szene = (
+        f'<clipPath id="i138"><path d="M0 0H158V102H0Z"/></clipPath><g clip-path="url(#i138)">'
+        + r(-5, -5, 170, 60, HIMMEL, 0, 0)
+        + P("M-5 66Q80 54 165 66V110H-5Z", WIESE, 3.6)
+        + torwand_(100, 88, 0.5)
+        + ball(28, 62, 11)
+        + L("M4 72L14 68M8 82L17 75", 3)
+        + "</g>"
+    )
+    b += Gr("translate(98 126) rotate(5 79 51)", szene + griffe(158, 102)) + zeiger(250, 224, 0.62)
+    return b + sitzt(324, 232, 0.62, True, ("tuch",)) + schere(284, 180, 0.6, -68)
+
+
+@kachel("i13-9")
+def _():
+    b = W(HIMMEL) + boden_wiese(226)
+    lage = lambda y, f, innen: Gr(f"matrix(1 -.16 .62 .5 {30} {y})", r(0, 0, 176, 116, f, 4, 4.500) + innen)
+    b += lage(
+        196, "#a9d977", "".join(r(18 + (i % 3) * 52, 16 + (i // 3) * 50, 34, 34, SCHULGRUEN, 2, 4) for i in range(6))
+    )
+    b += lage(158, "#ffffffcc", r(24, 24, 128, 68, SCHULBLAU, 2, 4.500))
+    b += lage(120, "#ffffffaa", P(sternp(88, 58, 44, 20), GOLD, 4.500))
+    b += karl_steht(332, 238, 0.88, "zeigt", True) + helm(332, 109, 0.78)
+    return b
+
+
+@kachel("i13-10")
+def _():
+    b = W("#e2f3d8") + tischplatte(224, "#e2b77f")
+    for i, (x, w) in enumerate(((14, -6), (104, -2), (194, 2), (284, 6))):
+        if i == 0:
+            innen = txt(49, 32, "Fest!", 25, SCHULGRUEN) + ci(49, 74, 17, GOLD, 3.6)
+            innen += "".join(
+                L(
+                    f"M{49 + 23 * math.cos(a):.0f} {74 + 23 * math.sin(a):.0f}L{49 + 30 * math.cos(a):.0f} {74 + 30 * math.sin(a):.0f}",
+                    3.4,
+                )
+                for a in [j * math.pi / 4 for j in range(8)]
+            )
+        else:
+            innen = (
+                P("M0 0H98V24H0Z", SCHULGRUEN, 3.4)
+                + txt(49, 17, "Sommerfest", 13.5, "#fff")
+                + text(14, 40, 70, 4, 14, "#5a666c")
+            )
+            innen += P("M0 100H98V122H0Z", "#dff0d6", 3.4) + txt(49, 117, str(i + 1), 17)
+        b += blatt(x, (120, 115, 115, 120)[i], 98, 122, innen, w)
+    return b + frieda(196, 116, 0.42, False, ("tuch",))
+
+
+@kachel("i13-11")
+def _():
+    b = W("#d3e6f0") + "".join(
+        L(f"M-5 {y}H395", 2.4, "#aac6d6")
+        + "".join(L(f"M{x + (22 if i % 2 else 0)} {y}v24", 2.4, "#aac6d6") for x in range(0, 395, 44))
+        for i, y in enumerate(range(12, 222, 24))
+    )
+    b += P("M-5 222H395V256H-5Z", "#b9c2c7", 4.5)
+    wirr = "".join(
+        wort(x, y, z, g, n, f, 0.5, 5)
+        for x, y, z, g, n, f in (
+            (22, 42, "F", 40, "serif", "#e2447a"),
+            (48, 34, "E", 34, "comic", "#8ed32b"),
+            (74, 46, "S", 44, "sans", "#ff9a2e"),
+            (98, 36, "T", 36, "serifkursiv", "#4fa8ef"),
+        )
+    )
+    wirr += txt(60, 72, "!!!!!!", 26, "#d8342a", rot=-6) + "".join(
+        L(f"M{x} {y}h{l}", 4.5, c)
+        for x, y, l, c in (
+            (12, 86, 50, "#e2447a"),
+            (50, 98, 60, "#ffb000"),
+            (22, 110, 40, "#8ed32b"),
+            (60, 120, 46, "#b45be0"),
+            (14, 130, 70, "#4fa8ef"),
+        )
+    )
+    klar = (
+        r(0, 0, 120, 58, SCHULBLAU, 3, 4)
+        + sektglas(48, 50, 0.4, 14)
+        + sektglas(72, 50, 0.4, -14)
+        + wort(60, 88, "Fest", 32, "serif", "#111", 0.5)
+        + zeile(26, 104, 68, SCHULBLAU, 7)
+        + zeile(36, 120, 48)
+    )
+    b += blatt(18, 82, 120, 142, wirr, -7, "#fff59a", 4.5) + blatt(252, 74, 120, 142, klar, 0, "#fff", 4.5)
+    b += "".join(P(f"M{x} {y}l16-4 3 12-16 4Z", "#ffe98a", 2.6) for x, y in ((14, 84), (118, 72))) + ci(
+        312, 76, 5, "#d8342a", 3
+    )
+    b += karl_steht(196, 238, 0.86, "")
+    b += txt(152, 104, "?", 34, "#d8342a", "#fff") + haken(370, 214, 1.7)
+    return b
+
+
+@kachel("i13-12")
+def _():
+    b = W("#dcecf4") + tischplatte(216, "#b9773f")
+    # Scherenschnitt im ovalen Rahmen, wie man ihn 1830 an der Wand hatte
+    b += Gr(
+        "translate(12 -2)",
+        '<ellipse cx="326" cy="112" rx="45" ry="56" fill="#e0a526" stroke="#111" stroke-width="4.5"/><ellipse cx="326" cy="112" rx="35" ry="46" fill="#fff8e6" stroke="#111" stroke-width="3.4"/>'
+        + P(
+            "M306 154Q304 140 316 136Q322 134 321 128Q314 128 311 124L312 119 308 117 311 112 305 107Q310 100 310 94Q304 78 322 76Q346 72 350 92Q352 106 344 118Q340 126 342 132Q352 136 352 150Q340 158 326 158T306 154Z",
+            "#22303b",
+            0,
+        )
+        + r(288, 174, 76, 21, "#e0a526", 3, 3.4)
+        + txt(326, 190, "Büchner", 15.500),
+    )
+    seite = (
+        txt(16, 36, "Er schrieb auch", 21, anchor=0)
+        + txt(16, 68, "ein Lußtspiel.", 21, anchor=0)
+        + L("M48 77q5-7 10 0t10 0 10 0 10 0 10 0 10 0 10 0 10 0 10 0", 4, "#e02418")
+    )
+    b += blatt(16, 122, 190, 116, seite + text(16, 94, 130, 1, 14), -4)
+    return b + sitzt(240, 230, 0.56, True, ("tuch",)) + rotstift(154, 194, 0.72, 74)
+
+
+@kachel("i13-13")
+def _():
+    b = W("#d3e6f0") + tischplatte(218, "#e2b77f")
+    seite = (
+        txt(68, 30, "Unser Fest", 21, SCHULBLAU) + zeile(34, 42, 68) + tabelle_(14, 54, (36, 72), 4, 18, SCHULBLAU, 3)
+    )
+    seite += "".join(
+        zeile(58, 81 + i * 18, 44 - (i % 2) * 12) + zeile(21, 81 + i * 18, 20, "#5a666c") for i in range(3)
+    )
+    b += blatt(186, 74, 136, 130, seite, 0, "#fff", 4.5)
+    b += (
+        P("M148 174H360Q372 174 372 186V238H136V186Q136 174 148 174Z", "#7f93a0", 5)
+        + P("M172 174H336V185H172Z", "#22303b", 4)
+        + r(152, 196, 204, 30, "#a9bac4", 5, 4)
+    )
+    b += (
+        ci(172, 211, 8, SCHULGRUEN, 3.4)
+        + ci(196, 211, 8, GOLD, 3.4)
+        + ci(220, 211, 8, SCHULROT, 3.4)
+        + r(242, 203, 100, 16, "#cfeefc", 3, 3.2)
+        + zeile(250, 211, 52, SCHULBLAU, 4)
+    )
+    b += L("M160 164q-12-10-4-24M350 160q14-8 8-26", 4) + funkel(350, 100, 12) + funkel(166, 118, 8)
+    return b + sitzt(68, 240, 0.58, False, ("tuch",))
+
+
+@kachel("i13-14")
+def _():
+    b = W("#24406b") + "".join(
+        ci(x, y, 2, "#fff", 0)
+        for x, y in (
+            (20, 126),
+            (232, 84),
+            (120, 122),
+            (196, 116),
+            (300, 20),
+            (372, 150),
+            (384, 70),
+            (10, 170),
+            (222, 160),
+        )
+    )
+    for x, y, q, c in ((156, 140, 24, GOLD), (368, 104, 20, "#8fd96f"), (22, 146, 15, "#7fc9e6")):
+        b += "".join(
+            L(
+                f"M{x + q * 0.35 * math.cos(a):.0f} {y + q * 0.35 * math.sin(a):.0f}L{x + q * math.cos(a):.0f} {y + q * math.sin(a):.0f}",
+                4,
+                c,
+            )
+            for a in [j * math.pi / 5 for j in range(10)]
+        )
+    b += konfetti(26, 0, 112, 390, 205, 3)
+    b += (
+        r(12, 218, 366, 50, "#8a5a35", 3, 5)
+        + "".join(P(f"M{16 + i * 40} 218v26h20v-26Z", SCHULE[i % 3], 0) for i in range(9))
+        + r(12, 212, 366, 12, "#c98a4b", 2, 4.5)
+    )
+    seite = (
+        txt(50, 28, "Fest", 24, SCHULBLAU)
+        + '<svg x="10" y="36" width="80" height="34" viewBox="-156 -140 312 142" preserveAspectRatio="xMidYMax slice">'
+        + r(-160, -145, 320, 150, HIMMEL, 0, 0)
+        + schule_(0, 0)
+        + "</svg>"
+        + r(10, 36, 80, 34, "none", 0, 3)
+        + tabelle_(12, 78, (22, 54), 3, 13, SCHULBLAU, 2.6)
+    )
+    b += Gr("translate(248 86)", r(-10, -10, 120, 142, "#e0a526", 5, 5) + r(0, 0, 100, 122, "#fff", 1, 3.4) + seite)
+    b += P(sternp(352, 210, 25, 11.5), GOLD, 4.500)
+    b += karl_steht(80, 216, 0.5, "zeigt") + doktorhut(80, 136, 0.6)
+    return b + sitzt(190, 216, 0.42, False, ("tuch",)) + doktorhut(196, 151, 0.5, -4)
+
+
+@kachel("i13")
+def _():
+    b = W("#ffe3c2") + tischplatte(218, "#e2b77f")
+    seite = (
+        txt(74, 36, "Einladung", 25, SCHULROT)
+        + text(16, 58, 116, 3, 13)
+        + r(16, 96, 48, 40, HIMMEL, 2, 3)
+        + P("M17 132L32 110 42 122 50 114 63 132Z", SCHULGRUEN, 2.4)
+        + ci(54, 105, 4, GOLD, 2)
+        + "".join(zeile(74, 102 + i * 14, 58 - (i == 2) * 20) for i in range(3))
+    )
+    b += blatt(212, 72, 148, 178, seite, 4, "#fff", 4.500)
+    for i, (t_, c) in enumerate((("F", "#ffe14d"), ("K", "#ff9a2e"), ("U", "#8ed32b"))):
+        x = 24 + i * 58
+        b += (
+            r(x, 104, 48, 48, c, 9, 4)
+            + (Gr(f"translate({x + 24} 139) skewX(-14)", txt(0, 0, t_, 32)) if t_ == "K" else txt(x + 24, 139, t_, 32))
+            + (L(f"M{x + 13} 144h22", 3.4) if t_ == "U" else "")
+        )
+    return b + frieda(110, 222, 0.47, False, ("tuch",))
+
+
+# ================= Bilder zum Einfügen in Word =================
+FOTOS = {}
+
+
+def foto(name, b, h, faktor=2, art="jpg"):
+    """Zeichnung mit b mal h Punkten, gespeichert wird sie faktor-mal so groß"""
+
+    def merke(f):
+        FOTOS[name] = f, b, h, faktor, art
+        return f
+
+    return merke
+
+
+def wolken(*K):
+    return "".join(wolke(x, y, k) for x, y, k in K)
+
+
+def traverse(x, y, b):
+    """Gestell für die Scheinwerfer"""
+    o = L(f"M{x} {y}h{b}M{x} {y + 24}h{b}", 8) + L(
+        "".join(f"M{x + i * 24} {y + 24}l12-24 12 24" for i in range(int(b / 24))), 5
+    )
+    return (
+        o
+        + L(f"M{x} {y}h{b}M{x} {y + 24}h{b}", 3, "#c3ccd1")
+        + L("".join(f"M{x + i * 24} {y + 24}l12-24 12 24" for i in range(int(b / 24))), 1.8, "#c3ccd1")
+    )
+
+
+def schlagzeug(x, y, k=1):
+    """Schlagzeug von vorne, (x, y) ist die Mitte unten"""
+    b = L("M-92 0L-74-104M92 0L74-104M-60 0L-72-34M60 0L72-34", 6) + L("M-92 0L-74-104M92 0L74-104", 2.4, "#c3ccd1")
+    b += "".join(
+        f'<ellipse cx="{s * 78}" cy="-106" rx="36" ry="8" fill="{GOLD}" stroke="#111" stroke-width="4.5" transform="rotate({s * -9} {s * 78} -106)"/>'
+        for s in (-1, 1)
+    )
+    b += "".join(
+        P(f"M{s * 34 - 26} -112H{s * 34 + 26}V-82H{s * 34 - 26}Z", SCHULROT, 4.5)
+        + f'<ellipse cx="{s * 34}" cy="-112" rx="26" ry="7" fill="#fff" stroke="#111" stroke-width="4.5"/>'
+        for s in (-1, 1)
+    )
+    b += (
+        P("M-96-60H-46V-28H-96Z", SCHULROT, 4.5)
+        + '<ellipse cx="-71" cy="-60" rx="25" ry="7" fill="#fff" stroke="#111" stroke-width="4.5"/>'
+    )
+    b += ci(6, -44, 44, SCHULROT, 5) + ci(6, -44, 34, "#fff", 4)
+    b += "".join(
+        txt(-12 + i * 18, -35, z, 25, c)
+        for i, (z, c) in enumerate((("G", SCHULGRUEN), ("B", SCHULBLAU), ("R", SCHULROT)))
+    )
+    return an(x, y, k, b)
+
+
+@foto("buehne", 800, 500)
+def _():
+    b = r(-5, -5, 810, 510, "#2b3a67", 0, 0) + P("M40 60H760V400H40Z", "#38508c", 0)
+    b += "".join(
+        P(f"M{a} 60Q{a + 18} 230 {a} 400H{a + 40}Q{a + 58} 230 {a + 40} 60Z", "#324780", 0) for a in range(44, 760, 80)
+    )
+    b += traverse(20, 34, 760)
+    F = ("#7be05a", "#59c4f5", "#ff7b6b", "#ffd84a", "#59c4f5", "#7be05a")
+    for i, (a, w) in enumerate(((110, -22), (226, -12), (342, -4), (458, 4), (574, 12), (690, 22))):
+        b += scheinwerfer(a, 78, w, F[i], 330, 74)
+    b += (
+        P("M-5 398H805V452H-5Z", "#c98a4b", 6) + L("M-5 424H805", 3, "#a86a2c") + P("M-5 450H805V505H-5Z", "#5b3a2c", 6)
+    )
+    b += lautsprecher_(78, 404, 2.3) + lautsprecher_(722, 404, 2.3)
+    b += sitzt(512, 350, 0.96, True, ("tuch",)) + schlagzeug(470, 410, 1.22)
+    b += L("M462 236L424 276M560 244L586 276", 7.5) + L("M462 236L424 276M560 244L586 276", 3, "#e8c48f")
+    b += karl_steht(248, 420, 1.42, "mikro")
+    b += "".join(note(x, y, g / 40, "#fff") for x, y, g in ((330, 190, 44), (372, 150, 34), (150, 176, 38)))
+    haut = (KF, "#f4c39a", FELL, "#8a5a3c", "#e0ac7a", "#f4c39a", "#c98a5a")
+    b += "".join(ci(14 + i * 52, 496 + (i * 7) % 11, 25, haut[(i * 3) % 7], 5) for i in range(16))
+    return b
+
+
+def note(x, y, k=1, farbe="#111"):
+    """Note"""
+    return an(
+        x,
+        y,
+        k,
+        f'<ellipse cx="-6" cy="0" rx="8" ry="6" fill="{farbe}" transform="rotate(-18 -6 0)"/><ellipse cx="22" cy="-5" rx="8" ry="6" fill="{farbe}" transform="rotate(-18 22 -5)"/>'
+        + L("M1-1V-32L29-37V-6", 4, farbe)
+        + L("M1-30L29-35", 8, farbe),
+    )
+
+
+@foto("torwand", 800, 500)
+def _():
+    b = r(-5, -5, 810, 510, HIMMEL, 0, 0) + wolken((420, 130, 0.9), (700, 96, 0.7))
+    b += (
+        schule_(168, 300, 1.02)
+        + baum(356, 306, 1.6)
+        + baum(764, 304, 2.1, "#4f9e45", "#69b455")
+        + baum(6, 306, 1.8, "#4f9e45", "#69b455")
+    )
+    b += wimpelkette(-10, 24, 410, 20, 9, 26, 34, w=4.5) + wimpelkette(400, 20, 815, 30, 9, 26, 34, w=4.5)
+    b += P("M-10 300Q200 280 420 296T810 288V510H-10Z", WIESE, 6) + P(
+        "M-10 420Q240 390 480 410T810 400V510H-10Z", "#98cc62", 0
+    )
+    b += torwand_(536, 440, 2.05) + sitzt(610, 168, 0.5, True, ("tuch",))
+    b += ball(238, 334, 40) + L("M84 398L170 362M64 356L164 332M106 432L186 392", 8)
+    b += "".join(
+        L(f"M{x} {y}l6-14M{x + 9} {y}l-1-13", 4, "#4f8a3a")
+        for x, y in ((60, 470), (190, 482), (330, 462), (720, 474), (400, 488))
+    )
+    return b
+
+
+@foto("dosen", 800, 500)
+def _():
+    b = r(-5, -5, 810, 510, "#fff1d6", 0, 0) + "".join(
+        P(f"M{a} -5h40v340h-40Z", "#ffe3b3", 0) for a in range(20, 800, 80)
+    )
+    b += sitzt(640, 350, 0.95, True, ("tuch",))
+    b += (
+        P("M70 330H730V505H70Z", "#d8342a", 6)
+        + "".join(P(f"M{a} 336h40v170h-40Z", "#fff", 0) for a in range(110, 720, 80))
+        + P("M70 330H730V505H70Z", "none", 6)
+        + r(50, 314, 700, 32, HOLZ, 6, 6)
+    )
+    b += dosen_(400, 316, 1.3, 4) + ball(150, 176, 30) + L("M20 252L96 210M6 214L86 184M44 280L112 232", 8)
+    b += "".join(
+        P(
+            f"M{-10 + i * 82} 40H{72 + i * 82}V66Q{31 + i * 82} 100 {-10 + i * 82} 66Z",
+            SCHULROT if i % 2 == 0 else "#fff",
+            5,
+        )
+        for i in range(10)
+    ) + P("M-10 -5H810V42H-10Z", SCHULROT, 6)
+    b += "".join(P(f"M{72 + i * 164} -5h82v45h-82Z", "#fff", 5) for i in range(5))
+    b += funkel(520, 168, 20) + funkel(290, 190, 15) + funkel(478, 126, 13)
+    return b
+
+
+@foto("glaeser", 800, 500)
+def _():
+    S = "".join(
+        P(
+            f"M400 210L{400 + 900 * math.cos(a):.0f} {210 + 900 * math.sin(a):.0f}L{400 + 900 * math.cos(a + 0.13):.0f} {210 + 900 * math.sin(a + 0.13):.0f}Z",
+            "#2f93bb",
+            0,
+        )
+        for a in [i * math.pi / 12 for i in range(24)]
+    )
+    b = (
+        r(-5, -5, 810, 510, SCHULBLAU, 0, 0)
+        + S
+        + konfetti(60, 10, 10, 790, 480, 7, ("#ff7b6b", "#7be05a", GOLD, "#fff", "#8ed6f8"), 15)
+    )
+    b += sektglas(286, 474, 3.4, 15) + sektglas(514, 474, 3.4, -15)
+    b += "".join(
+        L(
+            f"M{400 + 34 * math.cos(a):.0f} {86 + 30 * math.sin(a):.0f}L{400 + 66 * math.cos(a):.0f} {86 + 58 * math.sin(a):.0f}",
+            9,
+            GOLD,
+        )
+        for a in [-math.pi / 2 + j * 0.62 for j in range(-2, 3)]
+    )
+    b += "".join(ci(x, y, q, "#ffd873", 4) for x, y, q in ((356, 60, 9), (446, 52, 11), (380, 30, 7), (424, 24, 6)))
+    b += doktorhut(116, 452, 2.1, -8) + doktorhut(690, 452, 2.1, 8)
+    return b
+
+
+@foto("wimpel", 1200, 230, 2, "png")
+def _():
+    o, n = L("M4 16Q600 96 1196 16", 9) + L("M4 16Q600 96 1196 16", 3.6, "#e8c48f"), 11
+    pkt = lambda t: (
+        (1 - t) ** 2 * 4 + 2 * t * (1 - t) * 600 + t * t * 1196,
+        (1 - t) ** 2 * 16 + 2 * t * (1 - t) * 96 + t * t * 16,
+    )
+    for i in range(n):
+        (x1, y1), (x2, y2) = pkt((i + 0.09) / n), pkt((i + 0.91) / n)
+        w = math.atan2(y2 - y1, x2 - x1)
+        mx, my = (x1 + x2) / 2 - 128 * math.sin(w), (y1 + y2) / 2 + 128 * math.cos(w)
+        d = f"M{x1:.1f} {y1:.1f}L{x2:.1f} {y2:.1f}L{mx:.1f} {my:.1f}Z"
+        c = (SCHULGRUEN, SCHULBLAU, SCHULROT)[i % 3]
+        o += P(d, c, 7) + f'<clipPath id="wk{i}"><path d="{d}"/></clipPath><g clip-path="url(#wk{i})">'
+        if i % 3 == 0:
+            o += "".join(
+                ci(x1 + 12 + a * 25 + (j % 2) * 12, y1 + 22 + j * 27, 7, "#fff", 0) for a in range(4) for j in range(5)
+            )
+        elif i % 3 == 1:
+            o += "".join(L(f"M{x1 - 20} {y1 + 26 + j * 30}L{x2 + 20} {y2 + 26 + j * 30}", 9, "#fff") for j in range(5))
+        else:
+            o += P(
+                sternp(
+                    (x1 + x2) / 2 + (mx - (x1 + x2) / 2) * 0.32, (y1 + y2) / 2 + (my - (y1 + y2) / 2) * 0.32, 25, 11
+                ),
+                "#fff",
+                0,
+            )
+        o += "</g>" + P(d, "none", 7)
+    return o
+
+
+@foto("schule", 714, 446, 1600 / 714)
+def _():
+    """Ausschnitt aus der Zeichnung auf der Titelseite"""
+    s = open("index.html", encoding="utf-8").read()
+    a = s.index(">", s.index('<svg class="schule"')) + 1
+    innen = s[a : s.index("</svg>", a)].replace('href="bilder/', f'href="file://{SEITE}bilder/')
+    return f'<rect width="714" height="446" fill="#fff"/><g transform="translate(-319 0)">{innen}</g>'
+
+
+def fotos(namen):
+    """Zeichnungen als JPG oder PNG speichern, dazu zwei Bilder zum Üben"""
+    import os
+
+    from PIL import Image, ImageDraw, ImageFont
+    from playwright.sync_api import sync_playwright
+
+    if not namen:
+        return
+    with sync_playwright() as p:
+        br = p.chromium.launch(
+            executable_path="/usr/bin/google-chrome", args=["--no-sandbox", "--allow-file-access-from-files"]
+        )
+        for n in namen:
+            f, b, h, faktor, art = FOTOS[n]
+            s = br.new_page(viewport={"width": b, "height": h}, device_scale_factor=faktor)
+            html = Path("/tmp/bild-1-3.html")
+            html.write_text(
+                f"<!doctype html><meta charset=utf-8><style>@font-face{{font-family:Poppins;font-weight:700;src:url(file://{SEITE}schriften/poppins-fett.woff)}}*{{margin:0}}svg{{display:block}}</style>"
+                f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {b} {h}" width="{b}" height="{h}"><g stroke-linecap="round" stroke-linejoin="round">{f()}</g></svg>',
+                "utf-8",
+            )
+            s.goto(f"file://{html}")
+            s.wait_for_timeout(300)
+            roh = "/tmp/bild-1-3.png"
+            s.screenshot(path=roh, omit_background=art == "png")
+            s.close()
+            bild = Image.open(roh)
+            if art == "png":
+                bild.quantize(128, method=Image.Quantize.FASTOCTREE, dither=Image.Dither.NONE).save(
+                    STUDIO / f"{n}.png", optimize=True
+                )
+            else:
+                bild.convert("RGB").resize((1600, 1000), Image.LANCZOS).save(
+                    STUDIO / f"{n}.jpg", quality=88, subsampling=0, optimize=True, progressive=True
+                )
+            print(n, bild.size, os.path.getsize(STUDIO / f"{n}.{art}") // 1024, "kB")
+        br.close()
+    if "torwand" in namen:  # zum Zuschneiden: grauer Rand
+        t = Image.open(STUDIO / "torwand.jpg").convert("RGB").resize((1200, 750), Image.LANCZOS)
+        g = Image.new("RGB", (1440, 1020), "#6b7278")
+        g.paste(t, (120, 135))
+        schrift = ImageFont.truetype("/usr/share/fonts/truetype/liberation/LiberationMono-Bold.ttf", 40)
+        ImageDraw.Draw(g).text((1155, 950), "BILD 0817", "#f0a53c", schrift)
+        g.save(STUDIO / "torwand-mit-rand.jpg", quality=88, subsampling=0, optimize=True, progressive=True)
+    if "glaeser" in namen:  # zum Austauschen: viel zu wenige Bildpunkte
+        g = Image.open(STUDIO / "glaeser.jpg").convert("RGB").resize((100, 62), Image.LANCZOS)
+        g.resize((640, 400), Image.NEAREST).save(STUDIO / "glaeser-pixel.jpg", quality=80)
+
+
+# ================= Bilder zu den Erklärungen =================
+ZEICHNUNGEN = {}
+
+
+def zeichnung(name, b, h):
+    def merke(f):
+        ZEICHNUNGEN[name] = f, b, h
+        return f
+
+    return merke
+
+
+GELB, HELLBLAU, HELLGRUEN, HELLROT = "#ffe14d", "#bfe4f8", "#cdebb8", "#fbd0ca"
+
+
+def schild(x, y, text, farbe=GELB, g=21, anker=0.5, w=4):
+    """Kleines Schild mit Rand, (x, y) ist die Mitte"""
+    b = sum(G[C[ord(z)]].width for z in text) * g / U + 24
+    x0 = x - b * anker
+    return r(round(x0, 1), y - 18, round(b, 1), 36, farbe, 9, w) + txt(round(x0 + b / 2, 1), y + g * 0.35, text, g)
+
+
+@zeichnung("objektkarte", 768, 430)
+def _():
+    b = "".join(L(f"M14 {y}H318", 3, GRAU, 'stroke-dasharray="9 9"') for y in (106, 330))
+    b += wort(166, 330, "E", 332, "serif", SCHULROT, 0.5, 12)
+    b += pfeil(312, 216, 366, 160, GOLD, 7, 14)
+    b += P("M374 112V60Q374 34 400 34H728Q754 34 754 60V112Z", GELB, 5) + P(
+        "M374 112H754V356Q754 382 728 382H400Q374 382 374 356Z", "#fff", 5
+    )
+    b += txt(564, 84, "Zeichen „E“", 31)
+    for i, (a, w) in enumerate(
+        (("Schriftart", "Georgia"), ("Schriftgröße", "48 Punkt"), ("Schriftfarbe", "Rot"), ("Schriftschnitt", "fett"))
+    ):
+        y = 158 + i * 60
+        b += txt(394, y, a, 24, anchor=0) + txt(577, y, "=", 24) + txt(598, y, w, 24, SCHULROT, anchor=0)
+    return b + schild(468, 408, "Attribut", HELLBLAU) + schild(652, 408, "Wert", HELLROT)
+
+
+def getippt(x, y, text, name="normal", g=26, farbe="#111", ende=True, mitte=False, marke=SCHULBLAU):
+    """Zeile wie in Word, wenn alle Zeichen eingeblendet sind: Punkte für Leerzeichen, ¶ am Ende"""
+    if mitte:
+        x -= (breite(text, g, name) + 16) / 2
+    o = ""
+    for i, w in enumerate(text.split(" ")):
+        if i:
+            o += ci(round(x + 3.4, 1), y - 7, 2.6, marke, 0)
+            x += breite(" ", g, name)
+        o += wort(x, y, w, g, name, farbe)
+        x += breite(w, g, name)
+    return o + (wort(x + 6, y, "¶", g, "sans", marke) if ende else "")
+
+
+@zeichnung("absatzmarken", 720, 440)
+def _():
+    b = r(3, 3, 714, 434, "#fff", 10, 5) + getippt(
+        360, 66, "Basteltag für den Weihnachtsbazar", "sans", 31, SCHULROT, mitte=True
+    )
+    b += r(34, 154, 664, 116, "#fff6cf", 8, 0)
+    b += getippt(48, 128, "Liebe Eltern,") + getippt(
+        48, 184, "am Dienstag, 30. November, basteln alle 5. Klassen für den", ende=False
+    )
+    b += getippt(48, 220, "Weihnachtsbazar. Damit viele schöne Geschenke", ende=False) + getippt(
+        48, 256, "entstehen, brauchen wir Material von zu Hause."
+    )
+    b += getippt(48, 322, "Viele Grüße") + getippt(48, 376, "Ihre Klasse 5b")
+    b += r(440, 292, 258, 126, "#fff", 10, 4)
+    for i, t_ in enumerate(("Absatzmarke", "Leerzeichen", "ein Absatz")):
+        b += txt(500, 325 + i * 37, t_, 22, anchor=0)
+    return (
+        b
+        + wort(462, 326, "¶", 28, "sans", SCHULBLAU)
+        + ci(471, 354, 4.4, SCHULBLAU, 0)
+        + r(456, 379, 32, 24, "#fff0a8", 4, 3)
+    )
+
+
+@zeichnung("tabelle", 730, 430)
+def _():
+    x0, y0, h, sp = 146, 88, 64, (90, 110, 200, 164)
+    Z = [
+        ("Stand", "Klasse", "Angebot", "Ort"),
+        ("1", "5a", "Dosenwerfen", "Pausenhof"),
+        ("2", "6b", "Sackhüpfen", "Wiese"),
+        ("3", "7c", "Torwand", "Wiese"),
+    ]
+    b = (
+        r(x0, y0, 564, h * 4, "#fff", 0, 0)
+        + r(x0 + 200, y0, 200, h * 4, HELLBLAU, 0, 0)
+        + r(x0, y0 + 2 * h, 564, h, HELLGRUEN, 0, 0)
+        + r(x0 + 200, y0 + 2 * h, 200, h, GELB, 0, 0)
+    )
+    b += (
+        "".join(L(f"M{x0} {y0 + i * h}h564", 4) for i in range(1, 4))
+        + "".join(L(f"M{x0 + a} {y0}v{h * 4}", 4) for a in (90, 200, 400))
+        + r(x0, y0, 564, h * 4, "none", 0, 6)
+    )
+    for i, zeile_ in enumerate(Z):
+        x = x0
+        for j, w in enumerate(zeile_):
+            b += wort(x + 14, y0 + i * h + 41, w, 27, "sans" if i == 0 else "normal")
+            x += sp[j]
+    b += schild(62, y0 + 2.5 * h, "Zeile", HELLGRUEN, 24) + pfeil(112, y0 + 2.5 * h, 138, y0 + 2.5 * h, SCHULGRUEN, 7)
+    b += schild(x0 + 300, 26, "Spalte", HELLBLAU, 24) + pfeil(x0 + 300, 48, x0 + 300, 78, SCHULBLAU, 7)
+    return b + schild(x0 + 300, 402, "Zelle", GELB, 24) + pfeil(x0 + 366, 396, x0 + 382, y0 + 3 * h - 14, GOLD, 7, 20)
+
+
+@zeichnung("formen", 720, 420)
+def _():
+    F = (
+        ("Rechteck", r(-76, -43, 152, 86, SCHULBLAU, 0, 6)),
+        ("Quadrat", Gr("translate(-47 -47)", r(0, 0, 94, 94, SCHULGRUEN, 0, 6) + griffe(94, 94))),
+        ("Kreis", ci(0, 0, 52, "#d8342a", 6)),
+        ("Stern", P(sternp(0, 4, 60, 27), GOLD, 6)),
+        ("Kreuz", P("M-17-52H17V-17H52V17H17V52H-17V17H-52V-17H-17Z", "#d8342a", 6)),
+        ("Pfeil", P("M0-56L46-8H21V52H-21V-8H-46Z", "#ff9a2e", 6)),
+    )
+    return "".join(
+        an(120 + (i % 3) * 240, 82 + (i // 3) * 214, 1, f) + txt(120 + (i % 3) * 240, 174 + (i // 3) * 214, n, 26)
+        for i, (n, f) in enumerate(F)
+    )
+
+
+def welle(x, y, b, farbe="#e02418"):
+    n = round(b / 10)
+    return P(f"M{x:.1f} {y}" + "".join(f"q2.5 {-4 if i % 2 else 4} 5 0" for i in range(n * 2)), "none", 3.4, farbe)
+
+
+@zeichnung("korrektur", 720, 440)
+def _():
+    b, g = r(3, 3, 714, 434, "#fff", 10, 5), 28
+
+    def satz(x, y, teile):
+        o = ""
+        for w, art in teile:
+            n = breite(w, g, "normal")
+            o += wort(x, y, w, g, "normal")
+            if art == "rot":
+                o += welle(x, y + 8, n)
+            if art == "blau":
+                o += L(f"M{x:.1f} {y + 7}h{n:.1f}M{x:.1f} {y + 13}h{n:.1f}", 3, "#1d6fd1")
+            x += n
+        return o
+
+    b += satz(40, 62, (("Zum Sommerfest bauten fast alle ", ""), ("Klasen", "rot"), (" einen Stand auf.", "")))
+    b += satz(40, 336, (("Am Torwandstand ", ""), ("bildeten sich", "blau"), (" eine lange Schlange.", "")))
+    x, y = 392, 88
+    b += (
+        r(x, y, 296, 196, "#fff", 8, 5)
+        + P(
+            f"M{x + 2} {y + 50}V{y + 10}Q{x + 2} {y + 2} {x + 10} {y + 2}H{x + 286}Q{x + 294} {y + 2} {x + 294} {y + 10}V{y + 50}Z",
+            GELB,
+            0,
+        )
+        + L(f"M{x} {y + 51}h296M{x} {y + 103}h296", 3)
+    )
+    for i, (t_, a) in enumerate(
+        (("Klassen", 35), ("Kassen", 86), ("Alle ignorieren", 137), ("Zum Wörterbuch hinzufügen", 178))
+    ):
+        b += wort(x + 20, y + a, t_, 26 if i < 2 else 22, "sans" if i < 2 else "normal")
+    b += zeiger(x + 200, y + 26, 0.95)
+    b += welle(42, 402, 40) + txt(94, 402, "Wort unbekannt", 22, anchor=0)
+    return b + L("M384 393h40M384 399h40", 3, "#1d6fd1") + txt(436, 402, "Grammatik prüfen", 22, anchor=0)
+
+
+# ================= Figuren für den Schaukasten =================
+@zeichnung("karl", 150, 190)
+def _():
+    return karl_steht(62, 184, 1, "zeigt")
+
+
+@zeichnung("frieda", 176, 206)
+def _():
+    return sitzt(88, 200, 0.9, True, ("tuch",))
+
+
+@zeichnung("fertig", 260, 170)
+def _():
+    """Für die Urkunde"""
+    b = konfetti(22, 6, 4, 254, 70, 11) + karl_steht(74, 164, 0.72, "zeigt") + doktorhut(74, 48, 0.86)
+    return b + sitzt(196, 164, 0.6, True, ("tuch",)) + doktorhut(188, 72, 0.7, 4) + P(sternp(134, 60, 25, 11), GOLD, 4)
 
 
 def main():
-    ZIEL.mkdir(parents=True, exist_ok=True)
-    namen = sys.argv[1:] or list(MOTIVE)
-    with sync_playwright() as p:
-        br = p.chromium.launch(executable_path="/usr/bin/google-chrome", args=["--no-sandbox"])
-        for n in namen:
-            bau, b, h, art = MOTIVE[n]
-            s = br.new_page(viewport={"width": b, "height": h})
-            s.set_content(
-                f"<style>*{{margin:0}}body{{background:transparent}}svg{{display:block;width:{b}px;height:{h}px}}</style>{bau()}"
+    import os
+
+    os.chdir(SEITE)
+    for name, f in KACHELN.items():
+        if not nur or name in nur:
+            save(name, rund(f()))
+    for name, (f, b, h) in ZEICHNUNGEN.items():
+        if not nur or name in nur:
+            (STUDIO / f"{name}.svg").write_text(
+                rund(
+                    f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {b} {h}"><g stroke-linecap="round" stroke-linejoin="round">{f()}</g></svg>\n'
+                ),
+                "utf-8",
             )
-            wohin = str(ZIEL / f"{n}.{art}")
-            if art == "png":
-                s.screenshot(path=wohin, omit_background=True)
-            else:
-                s.screenshot(path=wohin, type="jpeg", quality=86)
-            s.close()
-            print(n, Path(wohin).stat().st_size // 1024, "kB")
-        br.close()
-    if {"torwand", "glaeser"} & set(namen):
-        abgeleitet()
+    fotos([n for n in FOTOS if not nur or n in nur])
 
 
 if __name__ == "__main__":

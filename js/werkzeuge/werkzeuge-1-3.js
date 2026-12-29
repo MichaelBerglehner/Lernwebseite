@@ -670,19 +670,19 @@
 
   /* ---------- Ebenen ---------- */
   const FORM = {
-    wiese: ["Wiese", '<path d="M10 150Q160 96 310 150V215H10Z" fill="#7dbf66"/>'],
+    wiese: ["Wiese", '<path d="M10 150Q160 96 310 150V213H10Z" fill="#a9d977"/>'],
     buehne: [
       "Bühne",
-      '<path d="M50 90H270V190H50Z" fill="#1d7ca1"/><path d="M50 172H270V190H50Z" fill="#145a76"/>',
+      '<path d="M50 90H270V190H50Z" fill="#c98a4b"/><path d="M50 170H270V190H50Z" fill="#8a5a35"/>',
     ],
     vorhang: [
       "Vorhang",
-      '<path d="M62 74H258V112Q242 128 226 112T193 112T160 112T127 112T94 112T62 112Z" fill="#860a05"/><path d="M62 74H258V84H62Z" fill="#5e0603"/>',
+      '<path d="M62 76H258V114Q242 130 226 114T193 114T160 114T127 114T94 114T62 114Z" fill="#d8342a"/><path d="M94 90V112M127 90V112M160 90V112M193 90V112M226 90V112" stroke-width="3"/><path d="M62 74H258V86H62Z" fill="#a5140d"/>',
     ],
-    stern: ["Stern", '<path d="M160 88l13 27 30 4-22 21 5 29-26-14-26 14 5-29-22-21 30-4z" fill="#ffc21f"/>'],
+    stern: ["Stern", '<path d="M160 88l13 27 30 4-22 21 5 29-26-14-26 14 5-29-22-21 30-4z" fill="#ffd21f"/>'],
     mikro: [
       "Mikrofon",
-      '<path d="M157 120h6v66h-6zM142 184h36v6h-36z" fill="#17212b"/><rect x="149" y="92" width="22" height="34" rx="11" fill="#dfe6ea"/><path d="M149 110h22" stroke="#7a868c" stroke-width="3"/>',
+      '<path d="M157 122h6v62h-6zM140 184h40v8h-40z" fill="#5a666c"/><rect x="147" y="90" width="26" height="38" rx="13" fill="#e9edef"/><path d="M147 110h26"/>',
     ],
   };
   neu("ebenen", {
@@ -693,7 +693,7 @@
       let wahl;
       let warte = false;
       const bild = F =>
-        `<svg viewBox="0 0 320 225" aria-hidden="true"><rect width="320" height="225" rx="4" fill="#eef4f7"/>${F.map(f => FORM[f][1]).join("")}</svg>`;
+        `<svg viewBox="0 0 320 225" aria-hidden="true"><rect width="320" height="225" fill="#cfeefc"/><g stroke="#11181b" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round">${F.map(f => FORM[f][1]).join("")}</g></svg>`;
       el.innerHTML = `<div class="eb"><figure><figcaption>Vorlage</figcaption><div class="eb-soll"></div></figure><figure><figcaption>Deine Zeichnung</figcaption><div class="eb-ist"></div></figure><div class="eb-stapel"><p>Vorne</p><ol></ol><p>Hinten</p></div><div class="eb-knoepfe"><button type="button" data-t="1">Ebene nach vorne</button><button type="button" data-t="-1">Ebene nach hinten</button><button type="button" class="hell" data-t="9">In den Vordergrund</button><button type="button" class="hell" data-t="-9">In den Hintergrund</button><span></span></div><p class="satz" role="status"></p></div>`;
       const q = s => el.querySelector(s);
       const start = () => {

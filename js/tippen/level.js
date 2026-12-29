@@ -19,8 +19,8 @@
    nacht       true: dunkle Bühne, nur der Schein der Lampe
    check       Tempo-Check in Modul 1.3, 1 bis 7: ohne Sterne, das Tempo wird ein Punkt der Kurve
 
-   In Modul 1.3 (Studio GBR) gibt es kein Eichhörnchen. js/textverarbeitung/studio.js setzt dort studio: true, dann
-   ist der Rahmen schlicht und der Spielstand liegt bei STUDIO statt bei TIPPSTAND.
+   In Modul 1.3 (Studio GBR) setzt js/textverarbeitung/studio.js bei jedem Level studio: true. Dann liegt der
+   Spielstand bei STUDIO statt bei TIPPSTAND, und auch die Ziffern haben Fingerfarben (css/studio.css).
 
    Weitere Formen: TIPPEN.form("name", {bau(L), los(L), taste(L, zeichen, ereignis), halt(L)}) */
 const TIPPEN = (() => {
@@ -42,6 +42,7 @@ const TIPPEN = (() => {
     `<span class="tb-reihe" role="img" aria-label="${n} von 3 Sternen${blitz ? " und der Blitz für das Tempo" : ""}">${[1, 2, 3].map(i => `<i class="${i <= n ? "voll" : ""}">${STERN}</i>`).join("")}<i class="blitz${blitz ? " voll" : ""}">${BLITZ}</i></span>`;
 
   // Frieda mit allem, was sie schon bekommen hat: Bilder mit gleicher Größe übereinander
+  // In Modul 1.3 trägt sie nur ihr Halstuch.
   const frieda = (klasse = "", sachen = TIPPSTAND.sachen()) =>
     `<span class="frieda ${klasse}">${["", ...sachen.map(x => "-" + x)].map(x => `<img src="bilder/tippen/frieda-rennt${x}.svg" alt="">`).join("")}</span>`;
 
@@ -93,16 +94,18 @@ const TIPPEN = (() => {
     nachbar: ["Taste daneben getroffen", "Nach jedem Griff wandert der Finger zurück in die Grundstellung."],
   };
 
+  const sachen = s => (s.studio ? ["tuch"] : undefined);
+
   /* ---------- Rahmen: Weg mit Frieda, Werte, Tastatur ---------- */
   const html = s =>
-    `<div class="tb form-${s.form || "text"}${s.nacht ? " nacht" : ""}${s.studio ? " schlicht" : ""}" data-lage="start"><div class="tb-weg"></div><div class="tb-buehne"></div><div class="tb-unten"><div class="tb-werte"></div><div class="tb-tasten"></div><div class="tb-griff"></div></div></div>`;
+    `<div class="tb form-${s.form || "text"}${s.nacht ? " nacht" : ""}${s.studio ? " mit-ziffern" : ""}" data-lage="start"><div class="tb-weg"></div><div class="tb-buehne"></div><div class="tb-unten"><div class="tb-werte"></div><div class="tb-tasten"></div><div class="tb-griff"></div></div></div>`;
 
   function zeichne(L) {
     const { el, s } = L;
     L.da = true;
     L.tast = TASTATUR.neu(el.querySelector(".tb-tasten"));
     el.querySelector(".tb-weg").innerHTML =
-      `<div class="tb-spur"><i class="tb-seil"></i>${s.studio ? '<i class="tb-tier tb-marke"></i>' : frieda("tb-tier")}</div><div class="tb-ziel"></div>`;
+      `<div class="tb-spur"><i class="tb-seil"></i>${frieda("tb-tier", sachen(s))}</div><div class="tb-ziel"></div>`;
     el.querySelector(".tb-werte").innerHTML =
       `<p><b data-w="genau">–</b><span>Genauigkeit</span></p><p><b data-w="tempo">–</b><span>Anschläge pro Minute</span></p><p><b data-w="serie">–</b><span>am Stück ohne Fehler</span></p>`;
     L.w = n => el.querySelector(`[data-w=${n}]`);
@@ -146,11 +149,9 @@ const TIPPEN = (() => {
               return `<li><kbd class="f${o.finger < 5 ? o.finger : 9 - o.finger}${c == " " ? " lz" : ""}">${c == " " ? "" : klar(c == "ß" ? c : c.toUpperCase())}</kbd><span><b>${c == " " ? "Leertaste" : TASTATUR.FINGER[o.finger]}</b>${o.dritt ? "der rechte Daumen hält AltGr" : o.gross ? `der kleine Finger ${o.finger < 5 ? "rechts" : "links"} hält Umschalt` : weg(c)}</span></li>`;
             })
             .join("")}</ul>`
-        : s.studio
-          ? s.check
-            ? STUDIO.kurve()
-            : ""
-          : frieda("tb-figur")
+        : s.check
+          ? STUDIO.kurve()
+          : frieda("tb-figur", sachen(s))
     }<div class="tb-text0">${s.text ? `<p>${s.text}</p>` : ""}${griff.offsetParent ? "" : latte}<p class="tb-touch">Zum Tippen brauchst du eine richtige Tastatur, am besten einen Computer.</p></div><button type="button" class="tb-start">Leertaste drücken und los</button></div>`;
     el.querySelector(".tb-start").onclick = () => start(L);
     vorspiel(L);
@@ -191,9 +192,7 @@ const TIPPEN = (() => {
     stellen.forEach(a =>
       sp.insertAdjacentHTML(
         "beforeend",
-        L.s.studio
-          ? `<i class="tb-nuss" data-a="${a.toFixed(3)}" style="left:${(a * 100).toFixed(1)}%"></i>`
-          : `<img class="tb-nuss" data-a="${a.toFixed(3)}" style="left:${(a * 100).toFixed(1)}%" src="bilder/tippen/nuss.svg" alt="">`,
+        `<img class="tb-nuss" data-a="${a.toFixed(3)}" style="left:${(a * 100).toFixed(1)}%" src="bilder/tippen/nuss.svg" alt="">`,
       ),
     );
   }
@@ -645,7 +644,7 @@ const TIPPEN = (() => {
     for (; L.auf < Math.floor(a * L.kacheln); L.auf++) L.decke[L.auf].classList.add("weg");
     if (L.runden.includes(L.pos) && L.pos < L.umfang) {
       const r = L.runden.indexOf(L.pos) + 1;
-      if (L.runden.length > 1) ruf(L, `${L.s.studio ? "Teil" : "Nuss"} ${r} von ${L.runden.length}`);
+      if (L.runden.length > 1) ruf(L, `Nuss ${r} von ${L.runden.length}`);
     }
     if (L.pos >= L.umfang) return textEnde(L);
     hier(L);

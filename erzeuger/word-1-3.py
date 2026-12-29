@@ -3,8 +3,9 @@
 python3 erzeuger/word-1-3.py            Startdateien nach word/, Muster nach /tmp/studio-gbr, Bilder „So kann es aussehen“
 python3 erzeuger/word-1-3.py 6 7        nur diese Stunden
 
-Die Muster kommen nicht auf die Webseite. Aus ihnen entstehen die Bilder bilder/studio/ziel-N.jpg und die Titelbilder
-der Kacheln (bilder-1-3-kacheln.py). Der Test tests/modul-1-3.py prüft mit ihnen den Word-Check.
+Die Bilder in den Dokumenten zeichnet bilder-1-3.py. Die Muster kommen nicht auf die Webseite. Aus ihnen macht
+druckstuecke-1-3.py die Bilder „So kann es aussehen“ und die kleinen Bilder für den Schaukasten.
+Der Test tests/modul-1-3.py prüft mit ihnen den Word-Check.
 Termine, Preise und Namen sind ausgedacht.
 """
 
@@ -623,7 +624,12 @@ def programm(ganz):
     d.absatz(f"Freitag, 23.{NB}Juli, ab 16:30{NB}Uhr", groesse=18, ausrichtung="mitte", nach=14)
     if ganz:
         d.bild(
-            B + "schule.jpg", 12.5, ausrichtung="mitte", nach=14, schnitt=(0, 12, 0, 8), alt="Unsere Schule am Abend"
+            B + "schule.jpg",
+            12.5,
+            ausrichtung="mitte",
+            nach=14,
+            schnitt=(0, 12, 0, 8),
+            alt="Unsere Schule mit dem roten Ahorn",
         )
     d.absatz(
         "Sechs Jahre sind geschafft! Wir feiern unsere Absolventinnen und Absolventen und laden alle Familien herzlich ein.",
