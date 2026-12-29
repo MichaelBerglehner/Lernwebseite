@@ -119,13 +119,24 @@ unsigned long pulseIn(int pin, int, unsigned long hoechstens) {
   return us;
 }
 
+// Wie beim echten Nano: Ein Zeichen braucht 87 Mikrosekunden, und nur 63 passen in den Puffer.
+// Was ankommt, während er zu lange mit etwas anderem beschäftigt ist, geht verloren.
 void SerielleSchnittstelle::hol() {
-  char b[256];
+  static std::deque<char> leitung;
+  static double bis = 0; // bis hierhin ist die Leitung abgearbeitet
+  char b[2048];
   pollfd p{0, POLLIN, 0};
-  if (poll(&p, 1, 0) <= 0) return;
-  int n = ::read(0, b, sizeof b);
-  if (n == 0 && echtzeit) exit(0);
-  for (int i = 0; i < n; i++) ein.push_back(b[i]);
+  if (poll(&p, 1, 0) > 0) {
+    int n = ::read(0, b, sizeof b);
+    if (n == 0 && echtzeit) exit(0);
+    for (int i = 0; i < n; i++) leitung.push_back(b[i]);
+  }
+  for (; !leitung.empty() && uhr - bis >= 87; bis += 87) {
+    if (ein.size() < 63) ein.push_back(leitung.front());
+    else fprintf(stderr, "Zeichen verloren\n");
+    leitung.pop_front();
+  }
+  if (leitung.empty()) bis = uhr;
 }
 
 #include "../../arduino/ardubot/ardubot.ino"

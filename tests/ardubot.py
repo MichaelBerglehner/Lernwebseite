@@ -3,14 +3,14 @@
 arduino/ardubot/ardubot.ino wird für diesen Computer übersetzt und fährt mit nachgebauten Motoren und Sensoren
 (tests/ardubot/nano.cpp). Geprüft wird:
   1. Kommt der nachgebaute Ardubot mit demselben Programm an dieselbe Stelle wie der virtuelle in der Arena?
-  2. Fenster „Echter Ardubot“: verbinden, übertragen, mit Kabel testen, Kabel abziehen, allein losfahren
-  3. Seite ardubot.html: Testknöpfe, Schwarz und Weiß, Tempo, Speichern
+  2. Lassen sich die Dateien aus „Als Arduino-Datei speichern“ übersetzen?
+  3. Fenster „Echter Ardubot“: verbinden, übertragen, mit Kabel testen, Kabel abziehen, allein losfahren
+  4. Seite ardubot.html: Testknöpfe, Schwarz und Weiß, Tempo, Speichern
 
 Aufruf: python3 tests/ardubot.py     Nötig ist zusätzlich das Programm g++.
 Einen echten Roboter ersetzt das nicht: Reibung, Akku und Kabel gibt es hier nicht.
 """
 
-import json
 import math
 import os
 import queue
@@ -197,21 +197,72 @@ with sync_playwright() as p:
             name, weit < 5 and winkel < 12 and led == a["led"], f"{n} Byte, {weit:.1f} cm und {winkel:.0f}° Unterschied"
         )
 
+    print("Als Arduino-Datei")
+    LOESUNGEN = g.evaluate(
+        "THEMEN.i12.kapitel.flatMap(k => k.schritte.filter(s => s.art == 'bloecke' && s.welt.art == 'arena').flatMap(s => s.stufen.map(t => t.loesung)))"
+    )
+    # Namen, die in C++ nicht gehen, müssen ersetzt werden
+    LOESUNGEN += [
+        "zähler = 0\nwhile zähler < 3:\n    zähler = zähler + 1\n    sage(zähler)",
+        "long = zufall(1, 6)\nwarte(long / 2)",
+    ]
+    schlecht = []
+    for py in LOESUNGEN:
+        with open(ORT + "kind.ino", "w") as f:
+            f.write(g.evaluate("([py]) => ARDUBOT.ino(SPRACHE.ausPython(py, 'arena'), 'Test')", [py]))
+        r = subprocess.run(
+            [
+                "g++",
+                "-std=gnu++11",
+                "-fsyntax-only",
+                "-I",
+                SEITE + "tests/ardubot",
+                "-include",
+                "Arduino.h",
+                "-x",
+                "c++",
+                ORT + "kind.ino",
+            ],
+            capture_output=True,
+            text=True,
+            check=False,
+        )
+        if r.returncode:
+            schlecht.append(py + "\n" + r.stderr[:300])
+    pruefe(f"{len(LOESUNGEN)} Dateien lassen sich übersetzen", not schlecht, "\n".join(schlecht))
+
     print("Fenster „Echter Ardubot“")
     os.remove(SPEICHER)
-    welt_schreiben([[100, 25, 8, 50]])
-    LOESUNG = "while abstand() > 15:\n    vorwaerts()\nstopp()\nled('rot', True)\nhupe(0.5)"
-    g.evaluate(
-        f"(() => {{ const b = document.querySelector('{VORN}.bw').stand(); b.E.lade({{ ich: SPRACHE.ausPython({json.dumps(LOESUNG)}, 'arena') }}); }})()"
+    lade = lambda py: g.evaluate(
+        "([py]) => document.querySelector('.folie:not([hidden]) .bw').stand().E.lade({ ich: SPRACHE.ausPython(py, 'arena') })",
+        [py],
     )
     status = lambda: g.inner_text(".ab-status")
+    # Nichts in Sicht: Dann ist der Ultraschallsensor am längsten beschäftigt. Geht bei einem langen Programm etwas verloren?
+    welt_schreiben()
+    lade("vorwaerts(0.15)\nlinks(0.25)\nled('rot', True)\n" * 20)
+    g.click(VORN + ".bw-echt")
+    g.click(".ab-verb")
+    g.wait_for_timeout(1800)
+    gut = []
+    for _ in range(12):
+        g.click(".ab-los")
+        g.wait_for_function("!/Wird/.test(document.querySelector('.ab-status').textContent)")
+        gut.append("gespeichert" in status())
+    pruefe("zwölfmal übertragen, freie Sicht", all(gut), f"{sum(gut)} von 12 geklappt")
+    g.evaluate("ARDUBOT.trenne()")
+    g.click(".ab-zu")
+    bot.aus()
+
+    welt_schreiben([[100, 25, 8, 50]])
+    lade("while abstand() > 15:\n    vorwaerts()\nstopp()\nled('rot', True)\nhupe(0.5)")
     g.click(VORN + ".bw-echt")
     g.click(".ab-verb")
     g.wait_for_timeout(1800)
     pruefe("verbinden und messen", "75 cm" in g.inner_text(".ab-werte"), status())
     g.click(".ab-los")
     g.wait_for_timeout(1500)
-    pruefe("übertragen", any(x.startswith("P") for x in bot.log) and os.path.exists(SPEICHER), status())
+    pruefe("übertragen", "gespeichert" in status() and os.path.exists(SPEICHER), status())
     g.click(".ab-test")
     g.wait_for_timeout(1200)
     leuchtet = g.evaluate(f"[...document.querySelectorAll('{VORN}.bl.laeuft')].map(e => e.dataset.b)")
@@ -256,6 +307,11 @@ with sync_playwright() as p:
     g.click("#speichern")
     g.wait_for_timeout(600)
     pruefe("Speichern", any(x.startswith("K") and x != "K?" for x in bot.log), g.inner_text("#gespeichert"))
+    g.click('[data-test^="vorwaerts"]')
+    g.wait_for_timeout(1500)
+    pruefe(
+        "Testfahrt übertragen", sum(x.startswith("P") or x == "P" for x in bot.log) > 0, g.inner_text("#gespeichert")
+    )
     werte = lambda: g.evaluate("[...document.querySelectorAll('[data-n]')].map(e => e.value)")
     vorher = werte()
     bot.aus()

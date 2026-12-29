@@ -245,9 +245,11 @@ const EDITOR = (() => {
               ? "Ein Name darf nicht mit einer Ziffer anfangen."
               : !SPRACHE.gueltig(n)
                 ? "Nimm nur Buchstaben, Ziffern und den Unterstrich."
-                : o.variablen.includes(n)
-                  ? "Diese Variable gibt es schon."
-                  : "";
+                : SPRACHE.vergeben(n)
+                  ? "Dieses Wort hat in Python schon eine Bedeutung. Nimm einen anderen Namen."
+                  : o.variablen.includes(n)
+                    ? "Diese Variable gibt es schon."
+                    : "";
         if (s) {
           e.preventDefault();
           m.textContent = s;

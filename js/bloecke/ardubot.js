@@ -128,6 +128,16 @@ const ARDUBOT = (() => {
   }
 
   /* ---------- Als Datei für die Arduino IDE ---------- */
+  // Namen, die in der Datei schon vergeben sind. Umlaute kennt C++ nicht.
+  const BELEGT =
+    /^(auto|bool|boolean|break|byte|case|char|class|const|continue|default|delete|do|double|else|enum|extern|false|float|for|goto|if|int|long|new|operator|private|public|return|short|signed|static|struct|switch|this|true|typedef|union|unsigned|using|void|while|word|setup|loop|random|min|max|abs|round|delay|tone|programm|motor|motorL|motorR|fahre|warte|stopp|vorwaerts|rueckwaerts|links|rechts|linkskurve|rechtskurve|led|hupe|abstand|linie|hindernis|ROT|GRUEN|HIGH|LOW|A\d|i\d+)$/;
+  const cName = n => {
+    const t = n.replace(
+      /[äöüÄÖÜß]/g,
+      c => ({ ä: "ae", ö: "oe", ü: "ue", Ä: "Ae", Ö: "Oe", Ü: "Ue", ß: "ss" })[c],
+    );
+    return BELEGT.test(t) ? t + "_" : t;
+  };
   function ino(skripte, name = "mein-programm") {
     const Z = [];
     const V = new Set();
@@ -140,7 +150,7 @@ const ARDUBOT = (() => {
       const { b, w: x } = v;
       let s;
       let r = 9;
-      if (b == "wert") s = x[0];
+      if (b == "wert") s = cName(x[0]);
       else if (b == "rechne") {
         r = "+-".includes(x[1]) ? 5 : 6;
         s = `${w(x[0], r)} ${x[1]} ${w(x[2], r + 1)}`;
@@ -178,8 +188,8 @@ const ARDUBOT = (() => {
             folge(k[1], e + 1);
           }
           Z.push(p + "}");
-        } else if (b == "setze") Z.push(`${p}${a[0]} = ${w(a[1])};`);
-        else if (b == "aendere") Z.push(`${p}${a[0]} = ${a[0]} + ${w(a[1], 5)};`);
+        } else if (b == "setze") Z.push(`${p}${cName(a[0])} = ${w(a[1])};`);
+        else if (b == "aendere") Z.push(`${p}${cName(a[0])} = ${cName(a[0])} + ${w(a[1], 5)};`);
         else if (b == "led")
           Z.push(`${p}led(${a[0] == "gruen" ? "GRUEN" : "ROT"}, ${a[1] == "an" ? "true" : "false"});`);
         else if (b == "sage")
@@ -197,7 +207,7 @@ const ARDUBOT = (() => {
 
 Servo motorL, motorR;
 const int ROT = 6, GRUEN = 7;
-${[...V].map(v => `float ${v} = 0;`).join("\n")}${V.size ? "\n" : ""}
+${[...V].map(v => `float ${cName(v)} = 0;`).join("\n")}${V.size ? "\n" : ""}
 // ---------- Befehle des Ardubot ----------
 void motor(Servo &m, int pin, int us) {
   if (us == 1500) { m.detach(); return; }
@@ -347,30 +357,41 @@ void loop() {}
     }
     melde("GETRENNT");
   }
-  async function schicke(skripte) {
-    const { bytes, wo } = uebersetze(skripte);
-    let s = 0;
-    bytes.forEach(b => (s = (s + b) & 255));
-    const hex = [...bytes].map(b => b.toString(16).padStart(2, "0")).join("");
-    const a = warteAuf(/^(OK \d+|FEHLER)/, 9000);
-    a.catch(() => {});
-    // In kleinen Stücken, damit der Nano mitkommt
-    const t = `P${hex}*${s.toString(16).padStart(2, "0")}`;
+  const pause = ms => new Promise(r => setTimeout(r, ms));
+  // Eine Zeile P<hex>*<Prüfsumme> schicken. Ergebnis: "OK 23" oder "FEHLER"
+  async function sende(zeile) {
     const w = port?.writable?.getWriter();
     if (!w) throw new Error("Der Ardubot ist nicht verbunden.");
+    const E = new TextEncoder();
     try {
-      const E = new TextEncoder();
-      for (let i = 0; i < t.length; i += 32) {
-        await w.write(E.encode(t.slice(i, i + 32)));
-        await new Promise(r => setTimeout(r, 6));
+      // Zuerst nur das P: Danach misst der Nano nicht mehr und hört zu. Die leere Zeile davor beendet einen Rest.
+      await w.write(E.encode("\nP"));
+      await pause(60);
+      const a = warteAuf(/^(OK \d+|FEHLER)/, 6000);
+      a.catch(() => {});
+      // In kleinen Stücken, damit der Nano mitkommt
+      for (let i = 0; i < zeile.length; i += 32) {
+        await w.write(E.encode(zeile.slice(i, i + 32)));
+        await pause(6);
       }
       await w.write(E.encode("\n"));
+      return (await a)[1];
     } finally {
       w.releaseLock();
     }
-    const [, r] = await a;
-    if (r == "FEHLER")
-      throw new Error("Bei der Übertragung ist etwas verloren gegangen. Versuche es noch einmal.");
+  }
+  async function schicke(skripte) {
+    const { bytes, wo } = uebersetze(skripte);
+    const hex = b => b.toString(16).padStart(2, "0");
+    const summe = bytes.reduce((s, b) => (s + b) & 255, 0);
+    for (
+      let versuch = 1;
+      (await sende([...bytes].map(hex).join("") + "*" + hex(summe))) == "FEHLER";
+      versuch++
+    ) {
+      if (versuch == 3)
+        throw new Error("Bei der Übertragung ist etwas verloren gegangen. Versuche es noch einmal.");
+    }
     S.wo = wo;
     return bytes.length;
   }

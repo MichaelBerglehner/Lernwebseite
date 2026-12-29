@@ -49,6 +49,7 @@ struct SerielleSchnittstelle {
   void print(char c) { putchar(c); fflush(stdout); }
   void print(long n) { printf("%ld", n); fflush(stdout); }
   void print(int n) { print((long)n); }
+  void print(double x) { printf("%.2f", x); fflush(stdout); }
   void println() { print('\n'); }
   template <class T> void println(T x) { print(x); println(); }
 };

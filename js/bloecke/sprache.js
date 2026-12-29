@@ -274,6 +274,13 @@ const SPRACHE = (() => {
       .join(", ")})`;
 
   const TEXT_JA = /^[a-zA-ZäöüÄÖÜß_][\wäöüÄÖÜß]*$/;
+  // Wörter, die in Python schon etwas bedeuten. i, j und k zählen die Runden in Wiederholungen.
+  const VERGEBEN = new Set(
+    (
+      "False None True and as assert async await break class continue def del elif else except finally for from " +
+      "global if import in is lambda nonlocal not or pass raise return try while with yield i j k"
+    ).split(" "),
+  );
 
   // Ergebnis: Zeilen { t: Text, id: Baustein, e: Einrückung }
   function python(skripte, liste) {
@@ -556,5 +563,6 @@ const SPRACHE = (() => {
     komma,
     Fehler,
     gueltig: n => TEXT_JA.test(n),
+    vergeben: n => VERGEBEN.has(n),
   };
 })();

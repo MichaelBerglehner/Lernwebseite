@@ -139,7 +139,7 @@ bool hindernis() { return digitalRead(HINDERNIS) == LOW; }
 // ---------- Programm ausführen ----------
 void rein(long v) { if (hoehe < 16) stapel[hoehe++] = v; }
 long raus() { return hoehe ? stapel[--hoehe] : 0; }
-int zahl16() { int z = prog[pc] | (prog[pc + 1] << 8); pc += 2; return z; }
+int zahl16() { int16_t z = prog[pc] | (prog[pc + 1] << 8); pc += 2; return z; }
 
 void starte() {
   if (!laenge) return;
@@ -157,6 +157,15 @@ void halte() {
 void warte(long hundertstel) {  // Sekunden mal 100
   warteBis = millis() + (hundertstel > 0 ? hundertstel * 10 : 0);
   wartet = true;
+}
+
+void melde(long x) {  // -1,5 kommt als -150 und geht als W,-1.50 an den Computer
+  if (!verbunden) return;
+  Serial.print(F("W,"));
+  if (x < 0) { Serial.print('-'); x = -x; }
+  Serial.print(x / 100);
+  if (x % 100) { Serial.print('.'); Serial.print(x % 100 / 10); Serial.print(x % 10); }
+  Serial.println();
 }
 
 void schritt() {
@@ -225,7 +234,7 @@ void schritt() {
     case 0x32: warte(raus()); break;
     case 0x33: led(prog[pc], prog[pc + 1]); pc += 2; break;
     case 0x34: hupe(true); warte(raus()); break;
-    case 0x35: x = raus(); if (verbunden) { Serial.print(F("W,")); Serial.print(x / 100); if (x % 100) { Serial.print('.'); Serial.print(abs(x % 100) / 10); Serial.print(abs(x % 10)); } Serial.println(); } break;
+    case 0x35: melde(raus()); break;
     default: halte(); break;
   }
 }
@@ -375,7 +384,8 @@ void loop() {
   hoere();
   if (laeuft) schritt();
   if (testEnde && !laeuft && millis() > testEnde) { motoren(0, 0); testEnde = 0; }
-  if (messen && !laeuft && millis() - letzteMessung > 150) {
+  // Nicht messen, solange eine Zeile unterwegs ist: Der Puffer fasst nur 63 Zeichen, das Echo dauert bis zu 23 Millisekunden
+  if (messen && !laeuft && !kopf && millis() - letzteMessung > 150) {
     letzteMessung = millis();
     Serial.print(F("M,"));
     Serial.print(abstandCm());
