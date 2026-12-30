@@ -42,7 +42,7 @@ def ueberschriften(text):
 def js_text(wert, einzug=""):
     """Python-Werte als gut lesbarer JavaScript-Text: Kurzes bleibt in einer Zeile, Langes wird untereinander geschrieben"""
     if isinstance(wert, dict):
-        teile = [(k if re.fullmatch(r"[A-Za-z_]\w*", k) else json.dumps(k)) + ": " for k in wert]
+        teile = [(str(k) if re.fullmatch(r"[A-Za-z_]\w*|\d+", str(k)) else json.dumps(k)) + ": " for k in wert]
         zeile = "{ " + ", ".join(a + js_text(w) for a, w in zip(teile, wert.values())) + " }"
         if len(zeile) + len(einzug) <= 150 and "\n" not in zeile:
             return zeile

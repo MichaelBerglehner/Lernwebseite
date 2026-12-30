@@ -680,7 +680,7 @@ pre.code .k {
 }
 
 .werkstatt label {
-  margin-bottom: 8px;
+  margin-bottom: 4px;
   font-size: 15px;
 }
 
@@ -692,7 +692,7 @@ pre.code .k {
   min-height: 40px !important;
   font-size: 16px !important;
   padding: 4px 10px !important;
-  margin: 2px 0 6px;
+  margin: 1px 0 4px;
 }
 
 .werkstatt .quelle {

@@ -20,8 +20,9 @@
 | `kabelsalat.css` | Modul 1.8: Werkbank mit dem eigenen PC, Einschalten und Gesellenbrief |
 | `kabelsalat-werkzeuge.css` | Spiele in Modul 1.8 |
 | `kabelsalat-rechner.css` | Modellrechner, Dateimanager und Eingabeaufforderung in Modul 1.8 |
-| `geschichten.css` | Übersicht, Code und Urkunde in Modul 1.4 |
+| `geschichten.css` | Übersicht, Code und Urkunde in den Modulen 1.4 und 1.9 |
 | `vogelpost.css` | Spiele in Modul 1.4 |
+| `dschungel.css` | Spiele in Modul 1.9 |
 | `spielkasten.css` | was alle Spiele aus dem Spielkasten gemeinsam haben: Meldung, Punkte, Sterne |
 | `spiele.css` | Lernspiele |
 | `werkstatt.css` | Vektorwerkstatt und Pixelwerkstatt |

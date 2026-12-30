@@ -17,6 +17,7 @@ def tabelle(x,y,sp,ze,bw,bh,kopf='#6bbf3a'):
     return b+''.join(txt(x+24+(i+.5)*bw,y+bh-6,'ABCDE'[i],17,'#fff') for i in range(sp))+''.join(txt(x+12,y+(i+1)*bh+bh-6,str(i),15) for i in range(1,ze+1) if 0)+''.join(txt(x+12,y+i*bh+bh-6,str(i),15) for i in range(1,ze+1))
 def zelle(x,y,bw,bh,i,z,t,f=None,c='#111',s=16):
     return (f'<rect x="{x+25+i*bw}" y="{y+z*bh+1}" width="{bw-2}" height="{bh-2}" fill="{f}"/>' if f else '')+txt(x+24+(i+.5)*bw,y+z*bh+bh-7,t,s,c)
+kopf=lambda x,y,haar,c:P(f'M{x-34} 251Q{x-34} {y+34} {x} {y+30}Q{x+34} {y+34} {x+34} 251Z',c,3.5)+ci(x,y,27,'#ffe0c2',3.5)+haar+ci(x-9,y+1,3,'#111',0)+ci(x+9,y+1,3,'#111',0)+L(f'M{x-9} {y+11}Q{x} {y+19} {x+9} {y+11}',3)  # für bilder-1-6.py und bilder-2-8-4.py
 # 1.1 Texterfassung entsteht in bilder-1-1.py
 # 1.2 Programmierung mit Scratch entsteht in bilder-1-2.py
 # 1.3 Textverarbeitung entsteht in bilder-1-3.py
@@ -34,11 +35,7 @@ for a,e,c in((-90,-10,'#4fc0f5'),(-10,110,'#ff9a2e'),(110,270,'#e2453a')):
 save('i16',b)
 # 1.7 Informationen beschaffen entsteht in bilder-1-7.py
 # 1.8 EVA entsteht in bilder-1-8.py
-# 1.9 Digitale Medien
-b=W('#d7f3f0')+Gr('rotate(-8 110 160)',r(64,74,92,170,'#2b3340',14,4)+r(72,90,76,132,'#fff',4,2.5)+ci(110,232,5,'#8a98a3',0)+r(80,100,44,20,'#8ed6f8',8,2)+r(98,128,44,20,'#c9f0a8',8,2)+r(80,156,44,20,'#8ed6f8',8,2)+P('M122 202Q104 188 113 181Q120 178 122 186Q124 178 131 181Q140 188 122 202Z','#e2453a',2.5))
-b+=P('M232 150Q206 148 212 124Q218 106 238 110Q248 80 282 86Q308 90 312 112Q346 108 350 132Q350 150 326 150Z','#fff',4)+L('M280 158V182M240 158 226 182M322 158 336 182',4,'#4f8fe0',dash)
-b+=L('M264 200V188Q264 172 281 172Q298 172 298 188V200',7)+r(252,198,58,44,'#ffc021',7,4)+ci(281,215,6,'#111',0)+L('M281 216V230',5)
-save('i19',b)
+# 1.9 Digitale Medien entsteht in bilder-1-9.py
 # 2.1.1 Brief
 b=W('#ffe5d6')+Gr('rotate(4 270 160)',r(190,66,164,220,'#fff',3)+txt(204,90,'Anna Muster',14,anchor=0)+L('M206 106H270M206 118H258',3.5,'#8a98a3')+txt(340,136,'27.12.',13,anchor=1)+txt(204,160,'Bewerbung',19,'#1766b0',anchor=0)+''.join(L(f'M206 {y}H{e}',3.5,'#8a98a3') for y,e in((178,336),(192,340),(206,328),(220,300)))+L('M206 238q8-16 12 0t12-4 12 2 16-4',3,'#1b44c4'))
 b+=r(22,132,146,96,'#fff6d6',5,4)+L('M24 136 95 188 166 136',4)+r(130,196,0,0,'none',0,0)+Gr('translate(150 96) rotate(38)',P('M-7-34H7V34L0 50-7 34Z','#1e88e5')+P('M-7 34H7L0 50Z','#ffe0c2',2.5))

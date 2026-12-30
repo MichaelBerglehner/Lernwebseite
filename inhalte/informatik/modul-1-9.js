@@ -1,26 +1,46 @@
-/* Informatik, Modul 1.9: Digitale Medien. 14 Kacheln.
+/* Informatik, Modul 1.9: Digitale Medien (Der digitale Dschungel). 14 Kacheln.
 
    Jede Kachel dauert etwa 45 Minuten und besteht aus Schritten. Ein Schritt ist eine Bildschirmseite (oder mehrere, wenn er mehrere Aufgaben hat).
    Bei art steht, was für ein Schritt es ist, bei min die Zeit in Minuten, bei hilfe stehen die Tipps. zusatz: "Für Schnelle" zählt nicht zur Zeit.
-   Alle Arten von Schritten sind in der Anleitung erklärt: README.md in diesem Ordner. */
+   Alle Arten von Schritten sind in der Anleitung erklärt: README.md in diesem Ordner.
+
+   art "spiel" und "werkzeug": Welche es gibt und welche daten sie brauchen, steht oben in js/werkzeuge/werkzeuge-1-9.js.
+   Übersicht mit den Augen im Dunkeln, Nachrichten auf Flos Handy und Urkunde: js/geschichten/dschungel.js */
 THEMEN.i19.kapitel = [
   // ---------- 1: Medien im Alltag ----------
   {
     titel: "Medien im Alltag", bild: "bilder/informatik/i19-1.svg", info: "Was nutzt du und wofür?",
     arbeitsblatt: "IT-1-9-01", material: "Computer und Tablet mit Stift",
-    start: "Der Wecker klingelt, du liest Nachrichten, hörst im Bus Musik und schaust in der App auf den Vertretungsplan. Bevor die erste Stunde beginnt, hast du schon eine Menge Medien benutzt. Heute schaust du genau hin.",
+    start: "Seit es im Dschungel WLAN gibt, hängt Faultier Flo nicht mehr am Ast, sondern am Handy. 47 neue Nachrichten, null neue Blätter. Jetzt will er zum höchsten Baum am anderen Ende, denn dort hat er fünf Balken. Du kommst mit. Aber zuerst klärt ihr, was er den ganzen Tag eigentlich macht. Und was du machst.",
     schritte: [
-      { art: "ordnen", titel: "Digital oder nicht?", min: 4, gruppen: ["digital", "nicht digital"],
-        dinge: [
-          ["Nachrichten-App", 0],
-          ["Gedruckte Zeitung", 1],
-          ["Podcast", 0],
-          ["Brief aus dem Briefkasten", 1],
-          ["E-Book", 0],
-          ["Zettel am Schwarzen Brett", 1],
-          ["Online-Spiel", 0],
-          ["Videostream", 0],
+      { art: "lies", titel: "Willkommen im digitalen Dschungel", min: 2, bild: "bilder/dschungel/aufbruch.svg", alt: "Faultier Flo hängt an einer Liane und schaut aufs Handy. Am Baum daneben hängt ein WLAN-Router, ein Schild zeigt zum höchsten Baum", neben: true,
+        text: [
+          "Faultiere haben es nie eilig. Im Notfall schafft Flo vier Meter in der Minute. Ungefähr einmal pro Woche klettert er vom Baum, um aufs Klo zu gehen. Seit es WLAN gibt, nimmt er dafür sein Handy mit.",
+          "Bis zum höchsten Baum sind es <b>14 Stationen</b>. An jeder wartet ein Tier, das mit digitalen Medien zu tun hat. Manche meinen es gut mit Flo, andere nicht.",
+          "Im Dunkeln siehst du zuerst nur Augen. Hast du eine Station geschafft, weißt du, wem sie gehören.",
         ],
+        hilfe: [
+          "Auf der Übersicht von Modul 1.9 siehst du, wo Flo gerade hängt.",
+          "Am Ende der Stunde bekommst du einen Code. Schreib ihn oben auf dein Arbeitsblatt, dann kannst du an jedem Computer weitermachen.",
+        ],
+      },
+      { art: "spiel", titel: "Flos Sachen", min: 4, info: "Flo räumt auf. Was davon ist ein digitales Medium?", wort: "Sortiere", name: "fliessband",
+        daten: {
+          frage: "Digital oder nicht?",
+          kisten: ["digital", "nicht digital"],
+          farben: ["#3aa01e", "#1d7ca1"],
+          dinge: [
+            ["Nachrichten-App", 0, "", "Die Texte kommen als Daten auf das Gerät."],
+            ["Gedruckte Zeitung", 1, "", "Papier und Farbe. Zum Lesen brauchst du kein Gerät."],
+            ["Podcast", 0, "", "Eine Tondatei, die du herunterlädst oder streamst."],
+            ["Brief aus dem Briefkasten", 1, "", "Auf Papier geschrieben, von Hand gebracht."],
+            ["E-Book", 0, "", "Der Text ist eine Datei."],
+            ["Zettel am Baumstamm", 1, "", "Darauf steht: „Suche ruhigen Ast ohne Jaguar.“"],
+            ["Online-Spiel", 0, "", "Ohne Computer und Internet läuft nichts."],
+            ["Videostream", 0, "", "Die Bilder kommen Stück für Stück als Daten an."],
+          ],
+          ende: "Flos halber Tag ist digital. Die andere Hälfte schläft er.",
+        },
         hilfe: [
           "Frag dich: Brauche ich dafür ein Gerät mit Strom?",
         ],
@@ -35,7 +55,7 @@ THEMEN.i19.kapitel = [
           "Medien bringen Informationen von einem zum anderen. Digital heißt: Ein Computer steckt dahinter. Bei digitalen Medien kannst du mitmachen, alles geht sehr schnell, und Löschen ist schwer.",
         ],
       },
-      { art: "luecke", titel: "Halte das Wichtigste fest", min: 5, info: "Setze hier die Wörter ein. Wenn alles stimmt, überträgst du sie auf dein Arbeitsblatt.", text: "Digitale Medien speichern ihre Inhalte als [[Zahlen]]. Um sie zu nutzen, brauchst du immer ein [[Gerät]]. Anders als bei einem Buch kannst du selbst [[mitmachen]], zum Beispiel mit einem Kommentar. Inhalte verbreiten sich in [[Sekunden]] und lassen sich nur schwer wieder [[löschen]].", blatt: 1 },
+      { art: "luecke", titel: "Halte das Wichtigste fest", min: 4, info: "Setze hier die Wörter ein. Wenn alles stimmt, überträgst du sie auf dein Arbeitsblatt.", text: "Digitale Medien speichern ihre Inhalte als [[Zahlen]]. Um sie zu nutzen, brauchst du immer ein [[Gerät]]. Anders als bei einem Buch kannst du selbst [[mitmachen]], zum Beispiel mit einem Kommentar. Inhalte verbreiten sich in [[Sekunden]] und lassen sich nur schwer wieder [[löschen]].", blatt: 1 },
       { art: "blatt", titel: "Welche Medien nutzt du?", min: 6, stopp: "Sammelt zuerst gemeinsam. Die Liste braucht ihr für die nächste Aufgabe.", blatt: 2,
         text: [
           "Schreib auf dein Arbeitsblatt, welche digitalen Medien du an einem normalen Tag nutzt, auf welchem Gerät und wie oft.",
@@ -66,20 +86,20 @@ THEMEN.i19.kapitel = [
           "Fast alle Jugendlichen haben ein Smartphone. Sie schauen im Schnitt vier Stunden am Tag auf den Bildschirm. Mehr als die Hälfte nutzt regelmäßig KI.",
         ],
       },
-      { art: "aufgaben", titel: "Rechne nach", min: 5, info: "Nimm an, jemand hat jeden Tag vier Stunden Bildschirmzeit.",
+      { art: "aufgaben", titel: "Rechne nach", min: 5, info: "Flo hat jeden Tag vier Stunden Bildschirmzeit, genau wie viele Jugendliche.",
         aufgaben: [
           ["Wie viele Stunden sind das in einer Woche?", "28", "4 · 7 = 28 Stunden."],
           ["Welcher Anteil des ganzen Tages ist das?", ["ein Viertel", "*ein Sechstel", "ein Zehntel"], "4 von 24 Stunden, gekürzt ein Sechstel."],
           ["Wie viele volle Tage mit 24 Stunden kommen in einem Jahr zusammen?", ["etwa 15 Tage", "etwa 30 Tage", "*etwa 60 Tage"], "4 · 365 = 1460 Stunden, geteilt durch 24 sind das knapp 61 Tage."],
         ],
       },
-      { art: "paare", titel: "Fünf Funktionen", min: 3, info: "Digitale Medien erfüllen verschiedene Zwecke. Welche Funktion passt?",
+      { art: "paare", titel: "Fünf Funktionen", min: 3, info: "Digitale Medien erfüllen verschiedene Zwecke. Wofür braucht Flo sein Handy gerade?",
         paare: [
-          ["Du schaust nach, ob der Bus Verspätung hat", "Information"],
-          ["Du schickst deiner Oma eine Sprachnachricht", "Kommunikation"],
-          ["Du schaust abends eine Serie", "Unterhaltung"],
-          ["Du übst Vokabeln in einer App", "Lernen und Arbeiten"],
-          ["Du schneidest ein Video vom Wandertag", "Mitmachen und Gestalten"],
+          ["Flo schaut nach, ob es im Regenwald regnet", "Information"],
+          ["Flo schickt seiner Oma eine Sprachnachricht, 40 Minuten lang", "Kommunikation"],
+          ["Flo schaut abends eine Serie über Geparden", "Unterhaltung"],
+          ["Flo übt mit einer App Vokabeln", "Lernen und Arbeiten"],
+          ["Flo schneidet ein Video vom Wandertag", "Mitmachen und Gestalten"],
         ],
         hilfe: [
           "Such zuerst das Wichtigste im Satz: Erfährst du etwas? Redest du mit jemandem? Hast du Spaß? Übst du? Machst du selbst etwas?",
@@ -109,13 +129,13 @@ THEMEN.i19.kapitel = [
   {
     titel: "Das passende Medium", bild: "bilder/informatik/i19-2.svg", info: "Funktionen und passende Wege",
     arbeitsblatt: "IT-1-9-02", material: "Computer und Tablet mit Stift, Arbeitsblatt aus Kapitel 1",
-    start: "Eine traurige Nachricht nur mit einem Emoji? Eine Entschuldigung an die Schulleitung als Sprachnachricht? Nicht jeder Weg passt zu jeder Situation. Heute wirst du zum Profi für die richtige Wahl.",
+    start: "Brüllaffe Balduin kennt nur eine Lautstärke: volle. Er brüllt seine Einkaufsliste, er brüllt „Gute Nacht“, und er brüllt auch „Herzliches Beileid“. Man hört ihn mehrere Kilometer weit, verstanden fühlt sich niemand. Nicht jeder Weg passt zu jeder Nachricht. Heute wirst du zum Profi für die richtige Wahl.",
     schritte: [
       { art: "memo", titel: "Was gehörte zusammen?", min: 3,
         paare: [
-          ["Information", "Wetterbericht für morgen ansehen"],
+          ["Information", "Nachsehen, wann der nächste Regen kommt"],
           ["Kommunikation", "Mit dem Cousin per Video telefonieren"],
-          ["Unterhaltung", "Mit Freunden ein Online-Quiz spielen"],
+          ["Unterhaltung", "Mit der Affenbande ein Online-Quiz spielen"],
           ["Lernen und Arbeiten", "Ein Referat am Tablet vorbereiten"],
           ["Mitmachen und Gestalten", "Einen eigenen Song hochladen"],
         ],
@@ -132,24 +152,73 @@ THEMEN.i19.kapitel = [
       },
       { art: "lies", titel: "Welcher Weg passt?", min: 3,
         text: [
-          "Im Gespräch siehst du das Gesicht deines Gegenübers und hörst seine Stimme. In einer kurzen Textnachricht fehlt beides. Deshalb gibt es dort so oft Missverständnisse.",
+          "Balduins Problem: Wer nur brüllt, wird gehört, aber nicht verstanden. Im Gespräch siehst du das Gesicht deines Gegenübers und hörst seine Stimme. In einer kurzen Textnachricht fehlt beides. Deshalb gibt es dort so oft Missverständnisse.",
           "<ul><li><b>Gefühle und Streit:</b> persönlich reden oder anrufen</li><li><b>Kurze Absprachen:</b> Messenger</li><li><b>Wichtiges und Offizielles:</b> E-Mail, denn man kann sie in Ruhe lesen und aufheben</li><li><b>Private Dinge anderer:</b> gar nicht weitergeben</li></ul>",
         ],
         hilfe: [
           "Bei Gefühlen: reden. Bei schnellen Fragen: Messenger. Bei wichtigen Sachen: E-Mail. Private Dinge von anderen erzählst du nicht weiter.",
         ],
       },
-      { art: "ordnen", titel: "Ruf an, schreib oder mail?", min: 4, gruppen: ["Gespräch", "Messenger", "E-Mail"],
-        dinge: [
-          ["Du willst dich nach einem Streit entschuldigen", 0],
-          ["Du fragst Luis, ob er seinen Ball mitbringt", 1],
-          ["Du bewirbst dich um einen Platz im Praktikum", 2],
-          ["Dein Opa ist traurig und braucht Trost", 0],
-          ["Du kommst fünf Minuten später zum Treffen", 1],
-          ["Du schickst dem Sportverein ein Formular", 2],
-        ],
+      { art: "spiel", titel: "Fünf Nachrichten im Dschungel", min: 6, info: "Alle wollen etwas loswerden. Such für jeden den besten Weg aus.", wort: "Berate", name: "beratung",
+        daten: {
+          frage: "Welcher Weg passt am besten?",
+          wahl: ["Reden oder anrufen", "Messenger", "E-Mail", "Gar nichts schicken"],
+          kunden: [
+            {
+              bild: "bilder/dschungel/flo.svg",
+              name: "Flo",
+              t: "„Ich habe mich mit meiner Schwester gestritten. Es tut mir leid.“",
+              richtig: 0,
+              nein: "Hier geht es um Gefühle. In einer kurzen Nachricht hört sie seine Stimme nicht.",
+              gruende: ["Dann hört sie an der Stimme, dass er es ernst meint.", "Anrufen ist immer billiger.", "Einen Anruf kann niemand ablehnen."],
+              grund: 0,
+              warum: "Bei Gefühlen und Streit hilft Reden. Flo braucht dafür eine Stunde. Er spricht auch langsam.",
+            },
+            {
+              bild: "bilder/dschungel/ameisen.svg",
+              name: "Die Ameisen",
+              t: "„Wir kommen fünf Minuten später zum Treffen. Alle drei Millionen.“",
+              richtig: 1,
+              nein: "Es ist kurz und eilig, und niemand muss es aufheben.",
+              gruende: ["Im Messenger bleibt alles für immer geheim.", "Eine kurze Absprache ist dort am schnellsten.", "Im Messenger darf man unhöflich sein."],
+              grund: 1,
+              warum: "Kurz, schnell, erledigt. Dafür ist der Messenger da.",
+            },
+            {
+              bild: "bilder/dschungel/ella.svg",
+              name: "Ella",
+              t: "„Ich bewerbe mich um ein Praktikum im Tierpark Hellabrunn.“",
+              richtig: 2,
+              nein: "Das ist eine offizielle Sache. Dort will jemand die Bewerbung in Ruhe lesen und aufheben.",
+              gruende: ["E-Mails liest jeder sofort.", "In E-Mails braucht man keine Anrede.", "Man kann sie in Ruhe lesen, aufheben und Anlagen mitschicken."],
+              grund: 2,
+              warum: "Für alles Offizielle: E-Mail mit Betreff, Anrede und Anhang.",
+            },
+            {
+              bild: "bilder/dschungel/balduin.svg",
+              name: "Balduin",
+              t: "„GINO LIEGT KRANK IM BETT UND SCHLÄFT VIEL. ICH WILL IHM GUTE BESSERUNG WÜNSCHEN!“",
+              richtig: 1,
+              nein: "Gino schläft gerade. Wie kommt der Gruß an, ohne ihn zu wecken?",
+              gruende: ["Gino liest die Nachricht, wenn er wach ist.", "Kranke dürfen nicht telefonieren.", "Dort klingt Balduin noch lauter."],
+              grund: 0,
+              warum: "Und bitte nicht alles in Großbuchstaben, Balduin. Auch das ist Brüllen.",
+            },
+            {
+              bild: "bilder/dschungel/arabella.svg",
+              name: "Arabella",
+              t: "„Cleo hat mir gesagt, dass sich ihre Eltern trennen. Das muss ich allen erzählen!“",
+              richtig: 3,
+              nein: "Stopp! Wem gehört diese Geschichte?",
+              gruende: ["Der Klassenchat ist dafür zu klein.", "Das ist Cleos Sache. Nur sie entscheidet, wer davon erfährt.", "Das weiß bestimmt schon jeder."],
+              grund: 1,
+              warum: "Private Dinge von anderen gibst du nicht weiter, auf keinem Weg.",
+            },
+          ],
+        },
         hilfe: [
-          "Geht es um Gefühle? Dann Gespräch. Ist es kurz und schnell? Dann Messenger. Ist es offiziell? Dann E-Mail.",
+          "Geht es um Gefühle? Dann reden. Ist es kurz und schnell? Dann Messenger. Ist es offiziell? Dann E-Mail.",
+          "Einmal ist die beste Lösung, gar nichts zu verschicken.",
         ],
       },
       { art: "blatt", titel: "Vier Fälle, vier Entscheidungen", min: 10, info: "Arbeitet zu zweit.", loesung: "<ul><li>Fall 1: Hingehen oder anrufen. Du hörst an der Stimme, wie es Can geht.</li><li>Fall 2: Persönlich vorbeigehen, weil es eilt. Danach eine kurze E-Mail mit Beschreibung des Tablets.</li><li>Fall 3: Messenger oder E-Mail mit Bildern. Die Tante schaut sie an, wenn sie wach ist.</li><li>Fall 4: Nichts schreiben. Das ist privat. Wenn du dir Sorgen machst, sprich mit ihr selbst oder mit einer Vertrauensperson.</li></ul>", stopp: "Besprecht die vier Fälle in der Klasse.", blatt: 1,
@@ -166,7 +235,7 @@ THEMEN.i19.kapitel = [
       { art: "lies", titel: "Dein Medientagebuch", min: 3,
         text: [
           "In den nächsten Tagen beobachtest du dich selbst. Schreib jeden Tag auf, <b>was</b> du genutzt hast, <b>wie lange</b> und <b>wofür</b>. Dazu kommt ein Satz: Was ist dir aufgefallen?",
-          "<b>So kann ein Tag aussehen:</b> Messenger, 40 min, Kommunikation. Spiel, 50 min, Unterhaltung. Lernplattform, 20 min, Lernen. Mir ist aufgefallen, dass ich beim Hausaufgabenmachen fünfmal aufs Handy geschaut habe.",
+          "<b>So sah Flos Montag aus:</b> Messenger, 40 min, Kommunikation. Spiel, 50 min, Unterhaltung. Lernplattform, 20 min, Lernen. Mir ist aufgefallen, dass ich beim Essen fünfmal aufs Handy geschaut habe. Das Blatt ist dabei kalt geworden.",
           "Es geht nicht um gut oder schlecht. Du musst dein Tagebuch auch niemandem zeigen.",
         ],
         hilfe: [
@@ -222,7 +291,7 @@ THEMEN.i19.kapitel = [
   {
     titel: "Chancen und Risiken", bild: "bilder/informatik/i19-3.svg", info: "Was hilft dir, was schadet dir?",
     arbeitsblatt: "IT-1-9-03", material: "Computer und Tablet mit Stift, dein Medientagebuch",
-    start: "Mit dem Handy findest du den Weg nach Hause. Mit demselben Handy läufst du beim Tippen gegen einen Laternenpfahl. Digitale Medien haben fast immer zwei Seiten. Heute sammelt ihr beide.",
+    start: "Chamäleon Cleo kann mit jedem Auge in eine andere Richtung schauen. Das linke sucht nach Chancen, das rechte nach Risiken. Praktisch, denn digitale Medien haben fast immer zwei Seiten: Mit dem Handy findest du den Weg nach Hause. Mit demselben Handy läufst du beim Tippen gegen einen Laternenpfahl.",
     schritte: [
       { art: "werkzeug", titel: "Werte dein Tagebuch aus", min: 5, info: "Nimm einen Tag aus deinem Tagebuch. Hast du keins, dann schätze den gestrigen Tag. Deine Zahlen siehst nur du.", name: "tagebuch",
         hilfe: [
@@ -243,28 +312,53 @@ THEMEN.i19.kapitel = [
       { art: "lies", titel: "Zwei Seiten", min: 2,
         text: [
           "Eine <b>Chance</b> ist eine gute Möglichkeit, die du nutzen kannst. Ein <b>Risiko</b> ist eine Gefahr, die eintreten kann, aber nicht muss.",
-          "Oft gehört beides zusammen: Im Netz findest du zu jeder Frage eine Antwort. Genau deshalb findest du auch viele falsche Antworten.",
+          "Oft gehört beides zusammen: Im Netz findest du zu jeder Frage eine Antwort. Genau deshalb findest du auch viele falsche Antworten. Wie Cleo musst du beides gleichzeitig im Blick haben.",
         ],
         hilfe: [
           "Chance = etwas Gutes, das möglich ist. Risiko = etwas Schlechtes, das passieren kann. Oft hat eine Sache beides.",
         ],
       },
-      { art: "ordnen", titel: "Chance oder Risiko?", min: 4, gruppen: ["Chance", "Risiko"],
-        dinge: [
-          ["Du lernst mit Erklärfilmen in deinem Tempo", 0],
-          ["Fremde können dein Profil sehen", 1],
-          ["Du findest Leute mit demselben Hobby", 0],
-          ["Du vergisst beim Scrollen die Zeit", 1],
-          ["Falsche Nachrichten verbreiten sich schnell", 1],
-          ["Eine App liest blinden Menschen Texte vor", 0],
-          ["Jemand stiehlt dein Passwort", 1],
-          ["Deine Musik erreicht Zuhörer weltweit", 0],
-        ],
+      { art: "spiel", titel: "Cleo schaut in zwei Richtungen", min: 5, info: "Zu jedem Thema gibt es eine Chance und ein Risiko. Die anderen beiden Sätze sind weder gut noch schlecht.", wort: "Schau genau", name: "cleo",
+        daten: {
+          runden: [
+            {
+              t: "Karten-App",
+              chance: "Flo findet auch im Nebel nach Hause.",
+              risiko: "Die App speichert, wo Flo wohnt.",
+              sonst: ["Flüsse sind auf der Karte blau.", "Die Karte lässt sich drehen."],
+            },
+            {
+              t: "Videoplattform",
+              chance: "Ein Erklärfilm zeigt dir Schritt für Schritt, wie Brüche gehen.",
+              risiko: "Das nächste Video startet von selbst, und eine Stunde ist weg.",
+              sonst: ["Unter jedem Video steht ein Titel.", "Manche Videos sind lang, manche kurz."],
+            },
+            {
+              t: "Klassenchat",
+              chance: "Alle erfahren sofort, dass Sport ausfällt.",
+              risiko: "Ein peinliches Foto ist in Sekunden bei 28 Leuten.",
+              sonst: ["Der Chat hat ein Gruppenbild.", "Man kann Nachrichten auch mit Punkt beenden."],
+            },
+            {
+              t: "Online-Spiel",
+              chance: "Du spielst mit deinem Cousin, der in Hamburg wohnt.",
+              risiko: "Ein Fremder im Spiel fragt nach deiner Adresse.",
+              sonst: ["Deine Figur trägt einen Hut.", "Das Spiel hat 40 Level."],
+            },
+            {
+              t: "KI-Chatbot",
+              chance: "Er erklärt dir eine Aufgabe so oft, bis du sie verstehst.",
+              risiko: "Er erfindet etwas, und es klingt trotzdem richtig.",
+              sonst: ["Er antwortet in ganzen Sätzen.", "Man tippt die Frage unten ein."],
+            },
+          ],
+          ende: "Cleo hat dich fest im Blick. Mit einem Auge.",
+        },
       },
       { art: "blatt", titel: "Gruppenarbeit: Vier Themen", min: 13, info: "Jede Gruppe bearbeitet nur ihr Thema.", blatt: 2,
         text: [
           "Bildet vier Gruppen. Sammelt drei bis vier Punkte mit kurzer Erklärung, auf dem Arbeitsblatt oder auf einer digitalen Pinnwand.",
-          "<ul><li><b>Gruppe 1: Chancen beim Lernen und Informieren</b><br>Wie helfen digitale Medien beim Lernen? Wie kommst du damit an Wissen?</li><li><b>Gruppe 2: Chancen für Kontakt und Kreativität</b><br>Wie bringen sie Menschen zusammen? Wie kannst du eigene Ideen umsetzen?</li><li><b>Gruppe 3: Risiken für Daten und Sicherheit</b><br>Was kann mit deinen Daten passieren? Wer könnte dir schaden wollen?</li><li><b>Gruppe 4: Risiken für Zeit und Aufmerksamkeit</b><br>Wie lenken sie ab? Warum fällt das Aufhören schwer?</li></ul>",
+          "<ul><li><b>Gruppe 1: Chancen beim Lernen und Informieren</b><br>Wie helfen digitale Medien beim Lernen? Wie kommst du damit an Wissen?</li><li><b>Gruppe 2: Chancen für Kontakt und Kreativität</b><br>Wie bringen sie Menschen zusammen? Wie kannst du eigene Ideen umsetzen?</li><li><b>Gruppe 3: Risiken für Daten und Sicherheit</b><br>Was kann mit deinen Daten passieren? Wer könnte dir schaden, zum Beispiel mit Betrug, Belästigung oder Gewaltvideos?</li><li><b>Gruppe 4: Risiken für Zeit und Aufmerksamkeit</b><br>Wie lenken sie ab? Warum fällt das Aufhören schwer?</li></ul>",
         ],
         hilfe: [
           "Beispiele: Gruppe 1: Erklärvideos. Gruppe 2: Freunde weit weg. Gruppe 3: gestohlene Passwörter. Gruppe 4: ständige Meldungen.",
@@ -281,7 +375,7 @@ THEMEN.i19.kapitel = [
           "Teilt auf, wer was sagt. Beginnt mit: „Unser Thema war …“ und endet mit: „Am wichtigsten finden wir …“",
         ],
       },
-      { art: "paare", titel: "Was hilft gegen das Risiko?", min: 4,
+      { art: "paare", titel: "Was hilft gegen das Risiko?", min: 3,
         paare: [
           ["Fremde sehen deine Fotos", "Profil auf privat stellen"],
           ["Ständig blinkt eine neue Meldung", "Benachrichtigungen ausschalten"],
@@ -311,9 +405,9 @@ THEMEN.i19.kapitel = [
   {
     titel: "Fake News erkennen", bild: "bilder/informatik/i19-4.svg", info: "Der Fünf-Finger-Check",
     arbeitsblatt: "IT-1-9-04", material: "Computer und Tablet mit Stift, Internet",
-    start: "Ein Hai schwimmt auf der überfluteten Autobahn neben einem Auto her. Dieses Bild taucht seit 2011 nach großen Stürmen immer wieder auf. Es ist eine Montage. Warum fallen trotzdem jedes Mal Menschen darauf herein?",
+    start: "„Ein Hai schwimmt auf der Autobahn!“, kreischt Ara Arabella, und der halbe Dschungel ist in Panik. Sie plappert alles nach, was sie irgendwo gehört hat. Dabei taucht das Bild seit 2011 nach großen Stürmen immer wieder auf, und es ist eine Montage. Zum Glück klebt da noch Gecko Gino an der Wand. Er hat an jedem Fuß fünf Zehen und für jeden Zeh eine Frage.",
     schritte: [
-      { art: "finde", titel: "Kann das stimmen?", min: 4, info: "Dieser Post geht gerade herum. Klicke alles an, was dich misstrauisch macht.",
+      { art: "finde", titel: "Kann das stimmen?", min: 4, info: "Diesen Post plappert Arabella gerade nach. Klicke alles an, was dich misstrauisch macht.",
         teile: [
           ["Kanal: Schulnews_echt_offiziell24", "Der Name klingt amtlich, ist aber nicht der Kanal einer Schule oder Behörde."],
           ["EILMELDUNG!!! SOFORT TEILEN!!!", "Großbuchstaben, Ausrufezeichen und Druck sollen dich vom Nachdenken abhalten."],
@@ -365,9 +459,9 @@ THEMEN.i19.kapitel = [
           "Schreib: „Dann würden viele Menschen …“",
         ],
       },
-      { art: "lies", titel: "Der Fünf-Finger-Check", min: 3,
+      { art: "lies", titel: "Der Fünf-Finger-Check", min: 3, bild: "bilder/dschungel/fuenf.svg", alt: "Geckohand mit fünf Zehen: Wer? Was? Wann? Woher? Wer noch?", neben: true,
         text: [
-          "Prüfe eine Meldung an einer Hand ab:",
+          "Gino zählt an den Zehen, du an den Fingern:",
           "<ol><li><b>Daumen: Wer</b> steckt dahinter? Gibt es ein Impressum?</li><li><b>Zeigefinger: Was</b> genau wird behauptet? Soll dich der Text wütend oder ängstlich machen?</li><li><b>Mittelfinger: Wann</b> war das? Ist die Meldung alt?</li><li><b>Ringfinger: Woher</b> kommt das Bild? Das zeigt dir die Rückwärtssuche einer Suchmaschine.</li><li><b>Kleiner Finger: Wer noch</b> berichtet darüber? Such eine zweite, unabhängige Quelle.</li></ol>",
         ],
         hilfe: [
@@ -375,13 +469,63 @@ THEMEN.i19.kapitel = [
         ],
       },
       { art: "luecke", titel: "So prüfst du eine Nachricht", min: 4, info: "Setze hier die Wörter ein. Wenn alles stimmt, überträgst du sie auf dein Arbeitsblatt.", text: "Zuerst prüfst du den [[Absender]]: Seriöse Seiten haben ein Impressum. Dann schaust du auf das [[Datum]]. Reißerische Wörter sollen vor allem deine [[Gefühle]] wecken. Mit der [[Rückwärtssuche]] findest du heraus, woher ein Bild stammt. Zum Schluss suchst du eine zweite [[Quelle]]. Bist du unsicher, dann [[teile]] die Meldung nicht.", blatt: 2 },
-      { art: "aufgaben", titel: "Wahr oder erfunden?", min: 7, info: "Rate zuerst. Prüfe dann mit einer Suchmaschine, bevor du antwortest.",
+      { art: "spiel", titel: "Gino prüft", min: 6, info: "Drei Posts, fünfzehn Zehen. Klicke auf einen Zeh und entscheide: Passt das, oder ist es verdächtig?", wort: "Prüfe", name: "gecko",
+        daten: {
+          posts: [
+            {
+              kanal: "Tierpark Grünwinkel",
+              zeit: "vor 2 Tagen",
+              text: "Unser Faultier Berta klettert nur etwa einmal pro Woche vom Baum: um aufs Klo zu gehen.",
+              bild: "🦥🚽",
+              funde: [
+                ["Ein Tierpark mit Adresse und Impressum.", 1],
+                ["Eine ruhige Information. Niemand soll erschrecken.", 1],
+                ["Das Datum steht dabei, der Post ist zwei Tage alt.", 1],
+                ["Das Foto hat die Tierpflegerin gemacht, ihr Name steht darunter.", 1],
+                ["Auch ein Lexikon und ein Radiosender schreiben: ungefähr einmal pro Woche.", 1],
+              ],
+              echt: true,
+              warum: "Klingt verrückt, stimmt aber. Flo nickt. Langsam.",
+            },
+            {
+              kanal: "wahrheit_pur_24",
+              zeit: "gerade eben",
+              text: "😱 HAI AUF DER AUTOBAHN! Die Behörden verschweigen es! SOFORT TEILEN!!!",
+              bild: "🦈🚗",
+              funde: [
+                ["Ein Kanal ohne Namen, erst gestern angelegt.", 0],
+                ["Großbuchstaben, Angst und „sofort teilen“.", 0],
+                ["Im Post steht kein Datum.", 0],
+                ["Die Rückwärtssuche zeigt: Das Bild gibt es seit 2011, und es ist zusammengesetzt.", 0],
+                ["Kein einziger Sender berichtet darüber.", 0],
+              ],
+              echt: false,
+              warum: "Alle fünf Zehen jucken. Arabella ist beleidigt.",
+            },
+            {
+              kanal: "Mias Cousin",
+              zeit: "heute",
+              text: "Schnee im Juli! Heute früh in München.",
+              bild: "❄️🏙️",
+              funde: [
+                ["Den Cousin gibt es wirklich, Mia kennt ihn gut.", 1],
+                ["Erstaunlich, aber ruhig geschrieben.", 1],
+                ["In den Bilddaten steht: aufgenommen am 14. Januar.", 0],
+                ["Das Foto ist echt, nichts ist hineinmontiert.", 1],
+                ["Der Wetterdienst meldet für heute 29 Grad.", 0],
+              ],
+              echt: false,
+              warum: "Das Bild ist echt, aber die Zeit ist falsch. Das ist einer der häufigsten Tricks.",
+            },
+          ],
+          ende: "Gino klatscht mit allen Zehen.",
+        },
+      },
+      { art: "aufgaben", titel: "Wahr oder erfunden?", min: 4, info: "Rate zuerst. Prüfe dann mit einer Suchmaschine, bevor du antwortest.",
         aufgaben: [
           ["Wombats machen würfelförmige Haufen.", ["*wahr", "erfunden"], "Das stimmt. Forscher haben sogar untersucht, wie der Darm die Würfel formt."],
-          ["Goldfische vergessen alles nach drei Sekunden.", ["wahr", "*erfunden"], "Goldfische können sich Dinge monatelang merken. Das zeigen Versuche."],
           ["Das britische Fernsehen zeigte 1957 eine Spaghetti-Ernte an Bäumen.", ["*wahr", "erfunden"], "Den Film gab es wirklich, als Aprilscherz der BBC. Viele Zuschauer riefen an und wollten einen Spaghetti-Baum."],
           ["Vom Mond aus sieht man die Chinesische Mauer mit bloßem Auge.", ["wahr", "*erfunden"], "Die Mauer ist lang, aber viel zu schmal."],
-          ["Auf der Venus dauert eine Drehung um sich selbst länger als ein Jahr dort.", ["*wahr", "erfunden"], "Eine Drehung dauert 243 Erdentage, ein Umlauf um die Sonne nur 225."],
         ],
         hilfe: [
           "Gib den ganzen Satz in eine Suchmaschine ein und lies zwei verschiedene Seiten. Sagen beide dasselbe?",
@@ -406,6 +550,12 @@ THEMEN.i19.kapitel = [
           ["1835 berichtete eine New Yorker Zeitung von Fledermausmenschen auf dem Mond. Was lernst du daraus?", ["*Falschmeldungen gab es schon lange vor dem Internet", "Früher lebten Wesen auf dem Mond", "Zeitungen lügen immer"], "Die Geschichte war erfunden und brachte der Zeitung viele Leser."],
         ],
       },
+      { art: "aufgaben", titel: "Noch zwei Behauptungen", info: "Rate, dann prüfe.", zusatz: "Für Schnelle",
+        aufgaben: [
+          ["Goldfische vergessen alles nach drei Sekunden.", ["wahr", "*erfunden"], "Goldfische können sich Dinge monatelang merken. Das zeigen Versuche."],
+          ["Auf der Venus dauert eine Drehung um sich selbst länger als ein Jahr dort.", ["*wahr", "erfunden"], "Eine Drehung dauert 243 Erdentage, ein Umlauf um die Sonne nur 225."],
+        ],
+      },
     ],
   },
 
@@ -413,7 +563,7 @@ THEMEN.i19.kapitel = [
   {
     titel: "Fake News planen", bild: "bilder/informatik/i19-5.svg", info: "Tricks durchschauen und planen",
     arbeitsblatt: "IT-1-9-05", material: "Computer oder Tablet, Arbeitsblatt, Partnerin oder Partner",
-    start: "Wer selbst einmal eine Falschmeldung gebaut hat, durchschaut die Tricks der anderen. Heute gründet ihr eine Redaktion. Euer Auftrag: eine erfundene, harmlose Meldung aus dem Schulalltag.",
+    start: "Fliegt ein Vogel auf Eulenfalter Eugen zu, klappt Eugen die Flügel auf: zwei riesige Eulenaugen! Der Vogel dreht ab. Dabei ist Eugen nur ein Schmetterling mit guter Verkleidung. Wer solche Tricks selbst einmal benutzt hat, fällt nicht mehr darauf herein. Heute gründet ihr eine Redaktion für die Dschungelzeitung „Das Wandelnde Blatt“. Euer Auftrag: eine erfundene, harmlose Meldung aus dem Schulalltag.",
     schritte: [
       { art: "aufgaben", titel: "Aufwärmrätsel", min: 5,
         aufgaben: [
@@ -438,7 +588,7 @@ THEMEN.i19.kapitel = [
           ["Ein Mitschüler aus der 8b hat angeblich gestohlen", 1],
           ["Im Keller fährt ein Aufzug direkt zum Strand", 0],
           ["In der Schule brennt es, alle müssen raus", 1],
-          ["Ein Lama wird neues Schulmaskottchen", 0],
+          ["Ein Faultier gibt ab Montag Sportunterricht", 0],
           ["Eine Lehrerin soll schwer krank sein", 1],
         ],
         hilfe: [
@@ -447,21 +597,35 @@ THEMEN.i19.kapitel = [
       },
       { art: "lies", titel: "Die Tricks der Fälscher", min: 3,
         text: [
-          "Diese sechs Tricks findest du in fast jeder Falschmeldung:",
+          "Eugen reicht ein einziger Trick: zwei falsche Augen. Fälscher im Netz benutzen sechs:",
           "<ul><li><b>Gefühle:</b> „Unfassbar!“</li><li><b>Eile:</b> „Sofort teilen!“</li><li><b>Falsche Experten:</b> „Forscher sagen …“, aber ohne Namen</li><li><b>Genaue Zahlen:</b> „87,3 Prozent“ klingt nach Beweis</li><li><b>Geheimnis:</b> „Das verschweigen sie dir!“</li><li><b>Falsches Bild:</b> echt, aber aus einem anderen Zusammenhang</li></ul>",
         ],
         hilfe: [
           "Fälscher machen dich aufgeregt, hetzen dich, erfinden Experten und Zahlen, tun geheimnisvoll oder zeigen ein falsches Bild.",
         ],
       },
-      { art: "paare", titel: "Welcher Trick steckt dahinter?", min: 4,
-        paare: [
-          ["„Schau schnell, bevor es gelöscht wird!“", "Eile"],
-          ["„Ein Professor hat es bewiesen.“", "Falsche Experten"],
-          ["„Genau 93,7 Prozent aller Schüler wollen das.“", "Genaue Zahlen"],
-          ["„Darüber darf niemand sprechen.“", "Geheimnis"],
-          ["„Mir kommen die Tränen, so gemein ist das!“", "Gefühle"],
-        ],
+      { art: "spiel", titel: "Eugens Tricks entlarven", min: 5, info: "Im Probedruck der Zeitung stecken alle sechs Tricks. Klicke auf eine gelbe Stelle und dann auf den passenden Trick.", wort: "Entlarve", name: "tricks",
+        daten: {
+          datum: "Probedruck, bitte prüfen",
+          titel: "<mark data-t=\"0\">Mir kommen die Tränen!</mark> Faultier gewinnt 100-Meter-Lauf",
+          bild: "bilder/dschungel/foto-ziel.svg",
+          alt: "Flo schläft an einer Liane. Ein Schild mit der Aufschrift Ziel ist schief hineingeklebt.",
+          bildtext: "<mark data-t=\"5\">Flo kurz vor dem Ziel</mark>",
+          text: [
+            "<mark data-t=\"3\">Genau 9,574 Sekunden</mark> brauchte Flo F. gestern im Stadion.",
+            "<mark data-t=\"2\">Ein berühmter Forscher sagt:</mark> „So schnell war noch nie ein Faultier.“ <mark data-t=\"4\">Der Sportverband will das vertuschen.</mark>",
+            "<mark data-t=\"1\">Sofort teilen, bevor es gelöscht wird!</mark>",
+          ],
+          tricks: [
+            ["Gefühle", "Wer gerührt oder wütend ist, prüft nicht mehr."],
+            ["Eile", "Wer sich beeilen soll, denkt nicht nach."],
+            ["Falsche Experten", "Welcher Forscher? Ohne Namen kann das niemand prüfen."],
+            ["Genaue Zahlen", "Drei Stellen hinter dem Komma klingen nach Messung, beweisen aber nichts."],
+            ["Geheimnis", "Das macht neugierig. Und es erklärt gleich, warum man sonst nirgends etwas darüber findet."],
+            ["Falsches Bild", "Schau genau hin: Flo schläft, und das Ziel ist hineingeklebt."],
+          ],
+          ende: "Eugen klappt beleidigt die Flügel zu.",
+        },
       },
       { art: "blatt", titel: "Euer Redaktionsplan", min: 11, info: "Arbeitet zu zweit.", stopp: "Zeigt eure Idee der Lehrkraft, bevor ihr das Bild macht.", blatt: 1,
         text: [
@@ -508,13 +672,13 @@ THEMEN.i19.kapitel = [
   {
     titel: "Fake News gestalten", bild: "bilder/informatik/i19-6.svg", info: "Gestalten, zeigen, durchschauen",
     arbeitsblatt: "IT-1-9-06", material: "Computer oder Tablet, euer Bild und euer Redaktionsplan, Arbeitsblatt",
-    start: "Idee, Text und Bild stehen. Heute baut ihr daraus euren Post. Danach kommt der spannende Teil: Finden die anderen heraus, mit welchen Tricks ihr arbeitet?",
+    start: "Wanda ist ein Wandelndes Blatt. So heißt dieses Insekt wirklich: Es sieht aus wie ein Blatt, läuft aber davon. Klar, dass Wanda die Dschungelzeitung leitet. Idee, Text und Bild habt ihr schon, heute baut ihr daraus euren Post. Danach wird es spannend: Finden die anderen heraus, mit welchen Tricks ihr arbeitet?",
     schritte: [
       { art: "werkzeug", titel: "Baut euren Post", min: 15, info: "Füllt die Felder aus und ladet euer Bild. Klickt am Ende auf „Bild speichern“.", name: "post",
         hilfe: [
           "Schreibt zuerst Kanalname und Text vom Redaktionsplan ab. Links seht ihr sofort das Ergebnis.",
           "Für euer eigenes Bild: Klickt auf „Datei auswählen“ und sucht den Ordner, in dem ihr es gespeichert habt.",
-          "Kein Bild? Dann wählt eine der vier Zeichnungen aus.",
+          "Kein Bild? Dann wählt eine der sechs Zeichnungen aus.",
         ],
       },
       { art: "auftrag", titel: "Gebt euren Post ab", min: 3,
@@ -555,7 +719,45 @@ THEMEN.i19.kapitel = [
           "Satzanfänge: „Bei mir hat … gewirkt, weil …“ „Viele teilen so etwas, weil sie …“ „Ab heute schaue ich zuerst …“",
         ],
       },
-      { art: "werkzeug", titel: "Teilen oder nicht?", min: 5, info: "Eine Nachricht landet in deinem Klassenchat. Entscheide selbst, wie es weitergeht.", name: "geschichte", daten: {"start": {"t": "<div class=\"chat\"><p><b>Mara</b>Leute!!! Morgen kontrolliert die Polizei alle Handys in der Schule 😱</p><p><b>Mara</b>Schickt das an ALLE weiter, bevor es zu spät ist!!!</p></div>", "w": [["Ich leite es sofort an meine anderen Gruppen weiter", "teilen"], ["Ich frage Mara, woher sie das hat", "fragen"], ["Ich lösche es und sage nichts", "nichts"]]}, "teilen": {"t": "<div class=\"chat\"><p class=ich><b>Du</b>Achtung, morgen Handykontrolle durch die Polizei!!!</p><p><b>Tarek</b>WAS? Meine Mutter ruft gerade in der Schule an</p></div>", "w": [["Ich warte ab, was passiert", "chaos"], ["Ich schreibe überall: „Moment, ich weiß gar nicht, ob das stimmt“", "korrektur"]]}, "fragen": {"t": "<div class=\"chat\"><p class=ich><b>Du</b>Woher hast du das?</p><p><b>Mara</b>Von einem aus der 9a, der hat es von irgendwem</p></div>", "w": [["Ich schaue auf der Webseite der Schule nach", "geprueft"], ["Klingt logisch, ich leite es weiter", "teilen"]]}, "nichts": {"t": "<p>Du hast die Nachricht nicht verbreitet. Im Chat geht die Aufregung aber weiter, und am Abend glauben es alle.</p>", "ende": "mittel", "w": "Nicht teilen ist schon gut. Noch besser: Frag nach der Quelle. Oft reicht eine einzige Nachfrage, um eine Kette zu stoppen."}, "chaos": {"t": "<p>Am Abend rufen vierzig Eltern im Sekretariat an. Die Schule muss eine Richtigstellung verschicken. Nichts davon war wahr.</p>", "ende": "schlecht", "w": "Du hast die Meldung nicht erfunden, aber verbreitet. Auch dafür trägst du Verantwortung."}, "korrektur": {"t": "<div class=\"chat\"><p class=ich><b>Du</b>Moment, ich weiß gar nicht, ob das stimmt. Bitte nicht weiterschicken.</p><p><b>Tarek</b>Gut, dass du es sagst</p></div>", "ende": "mittel", "w": "Ein Fehler kann jedem passieren. Wer ihn schnell berichtigt, verhindert Schlimmeres."}, "geprueft": {"t": "<div class=\"chat\"><p class=ich><b>Du</b>Auf der Schulseite steht nichts davon. Ich glaube, das ist ein Kettenbrief.</p><p><b>Mara</b>Oh. Dann lösche ich es wieder</p></div>", "ende": "gut", "w": "Du hast nach der Quelle gefragt und an der richtigen Stelle nachgeschaut. Genau so stoppt man Falschmeldungen."}},
+      { art: "werkzeug", titel: "Teilen oder nicht?", min: 5, info: "Eine Nachricht landet in deinem Klassenchat. Entscheide selbst, wie es weitergeht.", name: "geschichte",
+        daten: {
+          start: {
+            t: "<div class=\"chat\"><p><b>Mara</b>Leute!!! Morgen kontrolliert die Polizei alle Handys in der Schule 😱</p><p><b>Mara</b>Schickt das an ALLE weiter, bevor es zu spät ist!!!</p></div>",
+            w: [
+              ["Ich leite es sofort an meine anderen Gruppen weiter", "teilen"],
+              ["Ich frage Mara, woher sie das hat", "fragen"],
+              ["Ich lösche es und sage nichts", "nichts"],
+            ],
+          },
+          teilen: {
+            t: "<div class=\"chat\"><p class=ich><b>Du</b>Achtung, morgen Handykontrolle durch die Polizei!!!</p><p><b>Tarek</b>WAS? Meine Mutter ruft gerade in der Schule an</p></div>",
+            w: [["Ich warte ab, was passiert", "chaos"], ["Ich schreibe überall: „Moment, ich weiß gar nicht, ob das stimmt“", "korrektur"]],
+          },
+          fragen: {
+            t: "<div class=\"chat\"><p class=ich><b>Du</b>Woher hast du das?</p><p><b>Mara</b>Von einem aus der 9a, der hat es von irgendwem</p></div>",
+            w: [["Ich schaue auf der Webseite der Schule nach", "geprueft"], ["Klingt logisch, ich leite es weiter", "teilen"]],
+          },
+          nichts: {
+            t: "<p>Du hast die Nachricht nicht verbreitet. Im Chat geht die Aufregung aber weiter, und am Abend glauben es alle.</p>",
+            ende: "mittel",
+            w: "Nicht teilen ist schon gut. Noch besser: Frag nach der Quelle. Oft reicht eine einzige Nachfrage, um eine Kette zu stoppen.",
+          },
+          chaos: {
+            t: "<p>Am Abend rufen vierzig Eltern im Sekretariat an. Die Schule muss eine Richtigstellung verschicken. Nichts davon war wahr.</p>",
+            ende: "schlecht",
+            w: "Du hast die Meldung nicht erfunden, aber verbreitet. Auch dafür trägst du Verantwortung.",
+          },
+          korrektur: {
+            t: "<div class=\"chat\"><p class=ich><b>Du</b>Moment, ich weiß gar nicht, ob das stimmt. Bitte nicht weiterschicken.</p><p><b>Tarek</b>Gut, dass du es sagst</p></div>",
+            ende: "mittel",
+            w: "Ein Fehler kann jedem passieren. Wer ihn schnell berichtigt, verhindert Schlimmeres.",
+          },
+          geprueft: {
+            t: "<div class=\"chat\"><p class=ich><b>Du</b>Auf der Schulseite steht nichts davon. Ich glaube, das ist ein Kettenbrief.</p><p><b>Mara</b>Oh. Dann lösche ich es wieder</p></div>",
+            ende: "gut",
+            w: "Du hast nach der Quelle gefragt und an der richtigen Stelle nachgeschaut. Genau so stoppt man Falschmeldungen.",
+          },
+        },
         hilfe: [
           "Es gibt mehrere Enden. Spiel die Geschichte noch einmal und entscheide anders.",
         ],
@@ -577,11 +779,11 @@ THEMEN.i19.kapitel = [
     ],
   },
 
-  // ---------- 7: Cybermobbing ----------
+  // ---------- 7: Cybermobbing und Belästigung ----------
   {
-    titel: "Cybermobbing", bild: "bilder/informatik/i19-7.svg", info: "Erkennen, eingreifen, Hilfe holen",
+    titel: "Cybermobbing und Belästigung", bild: "bilder/informatik/i19-7.svg", info: "Erkennen, eingreifen, Hilfe holen",
     arbeitsblatt: "IT-1-9-07", material: "Computer und Tablet mit Stift, Beamer für das Video",
-    start: "Ein peinliches Bild im Klassenchat, zwei Minuten später dreißig Lachsmileys. Für die meisten ist es ein Scherz. Für eine Person ist der Tag gelaufen. Heute geht es darum, was man dagegen tun kann. Du musst nichts von dir erzählen. Wenn dich das Thema gerade selbst betrifft, sag deiner Lehrkraft Bescheid.",
+    start: "Die drei Affen halten sich die Augen, die Ohren und den Mund zu: nichts sehen, nichts hören, nichts sagen. Bei Cybermobbing machen es viele genauso. Ein peinliches Bild im Klassenchat, dreißig Lachsmileys, und alle schauen weg. Für eine Person ist der Tag gelaufen. Heute geht es darum, was man dagegen tun kann. Du musst nichts von dir erzählen. Wenn dich das Thema gerade selbst betrifft, sag deiner Lehrkraft Bescheid.",
     schritte: [
       { art: "video", titel: "Film: „cybermobbing“", min: 7, url: "https://www.youtube.com/watch?v=9fKEUlumGBQ", quelle: "Landesfilmdienst Baden-Württemberg, knapp 5 Minuten.",
         text: [
@@ -623,7 +825,7 @@ THEMEN.i19.kapitel = [
           ["wird bloßgestellt", "Betroffener"],
         ],
       },
-      { art: "blatt", titel: "Fallarbeit in Gruppen", min: 13, stopp: "Jede Gruppe stellt ihren Fall in einer Minute vor.", loesung: "<p>In allen sechs Fällen ist die Grenze überschritten, weil die betroffene Person nicht mitlachen kann.</p><ul><li>Betroffene: Beweise sichern, blockieren, melden, mit einem Erwachsenen reden</li><li>Andere: nicht liken, nicht weiterleiten, sich dagegenstellen, der Person schreiben: „Ich finde das nicht in Ordnung. Soll ich mitkommen, wenn du es jemandem sagst?“</li></ul>", blatt: 1,
+      { art: "blatt", titel: "Fallarbeit in Gruppen", min: 12, stopp: "Jede Gruppe stellt ihren Fall in einer Minute vor.", loesung: "<p>In allen sechs Fällen ist die Grenze überschritten, weil die betroffene Person nicht mitlachen kann.</p><ul><li>Betroffene: Beweise sichern, blockieren, melden, mit einem Erwachsenen reden</li><li>Andere: nicht liken, nicht weiterleiten, sich dagegenstellen, der Person schreiben: „Ich finde das nicht in Ordnung. Soll ich mitkommen, wenn du es jemandem sagst?“</li></ul>", blatt: 1,
         text: [
           "Auf dem Arbeitsblatt stehen sechs Fälle. Würfelt, welchen eure Gruppe bearbeitet, und beantwortet die vier Fragen:",
           "<ul><li>Ist das noch Spaß?</li><li>Wie geht es der betroffenen Person?</li><li>Was kann sie tun?</li><li>Was können die anderen tun?</li></ul>",
@@ -655,13 +857,87 @@ THEMEN.i19.kapitel = [
           "Nicht zurückschimpfen. Screenshot machen. Blockieren. Einem Erwachsenen sagen. Nicht aufgeben. Telefon: 116 111.",
         ],
       },
-      { art: "werkzeug", titel: "Du liest mit", min: 5, info: "Im Klassenchat geht es gegen Milan. Du bist weder Täter noch Opfer. Was tust du?", name: "geschichte", daten: {"start": {"t": "<div class=\"chat\"><p><b>Noah</b>Habt ihr Milans neue Frisur gesehen? 😂</p><p><b>Jana</b>sieht aus wie ein Wischmopp</p><p><b>Noah</b>Wer macht das beste Meme draus?</p></div>", "w": [["Ich schicke auch ein lustiges Bild", "mit"], ["Ich schreibe nichts und lese weiter", "still"], ["Ich schreibe: „Lasst Milan in Ruhe“", "stopp"], ["Ich schreibe Milan eine private Nachricht", "privat"]]}, "mit": {"t": "<div class=\"chat\"><p class=ich><b>Du</b>🧹🧹🧹</p><p><b>Jana</b>hahaha</p><p><b>Milan</b>Milan hat die Gruppe verlassen</p></div>", "ende": "schlecht", "w": "Du hast nur einen Smiley geschickt. Für Milan bist du damit einer mehr, der gegen ihn ist."}, "still": {"t": "<p>Eine Stunde später sind es 14 Bilder. Milan liest alles mit. Er denkt: „Niemand findet das schlimm.“</p>", "w": [["Das geht zu weit. Ich melde mich bei Milan", "privat"], ["Es geht mich nichts an", "weg"]]}, "weg": {"t": "<p>Am nächsten Tag fehlt Milan in der Schule.</p>", "ende": "schlecht", "w": "Schweigen wirkt wie Zustimmung. Schon eine einzige Person, die etwas sagt, macht einen Unterschied."}, "stopp": {"t": "<div class=\"chat\"><p class=ich><b>Du</b>Lasst Milan in Ruhe, das ist nicht witzig.</p><p><b>Noah</b>chill, war nur Spaß</p><p><b>Aylin</b>Finde ich auch nicht lustig</p></div>", "w": [["Ich mache Screenshots und spreche unsere Lehrkraft an", "lehrer"], ["Gut, das reicht", "reicht"]]}, "privat": {"t": "<div class=\"chat\"><p class=ich><b>Du</b>Hey, ich finde das echt mies von denen. Geht’s dir gut?</p><p><b>Milan</b>Nicht so. Aber danke, dass du schreibst</p></div>", "w": [["Ich biete an, mit ihm zur Lehrkraft zu gehen", "lehrer"], ["Ich sage: „Nimm’s nicht so ernst“", "ernst"]]}, "ernst": {"t": "<div class=\"chat\"><p><b>Milan</b>Du hast leicht reden.</p></div>", "ende": "mittel", "w": "Du hast dich gemeldet, das war gut. Nimm die Gefühle des anderen aber ernst und frag, was er braucht."}, "reicht": {"t": "<p>Im Chat ist jetzt Ruhe. Zwei Tage später geht es in einer neuen Gruppe ohne dich weiter.</p>", "ende": "mittel", "w": "Mutig, dass du etwas gesagt hast! Damit es wirklich aufhört, braucht es oft einen Erwachsenen."}, "lehrer": {"t": "<p>Eure Lehrkraft nimmt die Sache ernst. Sie spricht mit Noah und Jana und fragt Milan, was er sich wünscht. Die Bilder verschwinden.</p>", "ende": "gut", "w": "Hilfe holen ist kein Petzen. Du hast Milan gezeigt, dass er nicht allein ist."}},
+      { art: "werkzeug", titel: "Du liest mit", min: 5, info: "Im Klassenchat geht es gegen Milan. Du bist weder Täter noch Opfer. Was tust du?", name: "geschichte",
+        daten: {
+          start: {
+            t: "<div class=\"chat\"><p><b>Noah</b>Habt ihr Milans neue Frisur gesehen? 😂</p><p><b>Jana</b>sieht aus wie ein Wischmopp</p><p><b>Noah</b>Wer macht das beste Meme draus?</p></div>",
+            w: [
+              ["Ich schicke auch ein lustiges Bild", "mit"],
+              ["Ich schreibe nichts und lese weiter", "still"],
+              ["Ich schreibe: „Lasst Milan in Ruhe“", "stopp"],
+              ["Ich schreibe Milan eine private Nachricht", "privat"],
+            ],
+          },
+          mit: {
+            t: "<div class=\"chat\"><p class=ich><b>Du</b>🧹🧹🧹</p><p><b>Jana</b>hahaha</p><p><b>Milan</b>Milan hat die Gruppe verlassen</p></div>",
+            ende: "schlecht",
+            w: "Du hast nur einen Smiley geschickt. Für Milan bist du damit einer mehr, der gegen ihn ist.",
+          },
+          still: {
+            t: "<p>Eine Stunde später sind es 14 Bilder. Milan liest alles mit. Er denkt: „Niemand findet das schlimm.“</p>",
+            w: [["Das geht zu weit. Ich melde mich bei Milan", "privat"], ["Es geht mich nichts an", "weg"]],
+          },
+          weg: {
+            t: "<p>Am nächsten Tag fehlt Milan in der Schule.</p>",
+            ende: "schlecht",
+            w: "Schweigen wirkt wie Zustimmung. Schon eine einzige Person, die etwas sagt, macht einen Unterschied.",
+          },
+          stopp: {
+            t: "<div class=\"chat\"><p class=ich><b>Du</b>Lasst Milan in Ruhe, das ist nicht witzig.</p><p><b>Noah</b>chill, war nur Spaß</p><p><b>Aylin</b>Finde ich auch nicht lustig</p></div>",
+            w: [["Ich mache Screenshots und spreche unsere Lehrkraft an", "lehrer"], ["Gut, das reicht", "reicht"]],
+          },
+          privat: {
+            t: "<div class=\"chat\"><p class=ich><b>Du</b>Hey, ich finde das echt mies von denen. Geht’s dir gut?</p><p><b>Milan</b>Nicht so. Aber danke, dass du schreibst</p></div>",
+            w: [["Ich biete an, mit ihm zur Lehrkraft zu gehen", "lehrer"], ["Ich sage: „Nimm’s nicht so ernst“", "ernst"]],
+          },
+          ernst: {
+            t: "<div class=\"chat\"><p><b>Milan</b>Du hast leicht reden.</p></div>",
+            ende: "mittel",
+            w: "Du hast dich gemeldet, das war gut. Nimm die Gefühle des anderen aber ernst und frag, was er braucht.",
+          },
+          reicht: {
+            t: "<p>Im Chat ist jetzt Ruhe. Zwei Tage später geht es in einer neuen Gruppe ohne dich weiter.</p>",
+            ende: "mittel",
+            w: "Mutig, dass du etwas gesagt hast! Damit es wirklich aufhört, braucht es oft einen Erwachsenen.",
+          },
+          lehrer: {
+            t: "<p>Eure Lehrkraft nimmt die Sache ernst. Sie spricht mit Noah und Jana und fragt Milan, was er sich wünscht. Die Bilder verschwinden.</p>",
+            ende: "gut",
+            w: "Hilfe holen ist kein Petzen. Du hast Milan gezeigt, dass er nicht allein ist.",
+          },
+        },
         hilfe: [
           "Es gibt fünf Enden, aber nur eines ist richtig gut. Spiel ruhig mehrmals.",
         ],
       },
+      { art: "lies", titel: "Wenn Fremde dich belästigen", min: 2,
+        text: [
+          "Manchmal kommt der Ärger nicht aus der Klasse, sondern von Fremden. <b>Belästigung</b> heißt: Jemand schickt dir ungefragt Dinge, die du nicht sehen willst, zum Beispiel Gewaltvideos oder Nacktbilder, oder lässt dich nicht in Ruhe.",
+          "Manche Erwachsene geben sich im Netz als Jugendliche aus, um Vertrauen aufzubauen. Das heißt <b>Cybergrooming</b> und ist strafbar. Warnzeichen: viele Komplimente, „Erzähl niemandem davon“, der Wunsch nach Bildern oder einem Treffen.",
+          "Dann gilt: nicht antworten, nichts schicken, blockieren und es einem Erwachsenen zeigen. <b>Du hast nichts falsch gemacht.</b> Schuld ist immer die andere Person.",
+        ],
+        hilfe: [
+          "Will eine fremde Person ein Geheimnis mit dir haben, ist das ein Alarmzeichen.",
+          "Hilfe bekommst du auch hier unter 116 111.",
+        ],
+      },
+      { art: "ordnen", titel: "Harmlos oder Warnzeichen?", min: 2, gruppen: ["harmlos", "Warnzeichen"],
+        dinge: [
+          ["Ein Mitspieler fragt: „Noch eine Runde?“", 0],
+          ["Ein Fremder schreibt: „Das bleibt unser Geheimnis“", 1],
+          ["Dein Verein schickt den neuen Trainingsplan", 0],
+          ["Jemand, den du nur aus einem Spiel kennst, will ein Foto von dir", 1],
+          ["Eine Freundin fragt, ob du zum Baden mitkommst", 0],
+          ["Ein Unbekannter will sich allein mit dir treffen", 1],
+        ],
+        hilfe: [
+          "Frag dich: Kenne ich diese Person wirklich? Dürfte ich zu Hause davon erzählen?",
+        ],
+      },
       { art: "blatt", titel: "Drei Dinge, die ich tun kann", min: 3, blatt: 2,
         text: [
+          "<img class=\"fragebild\" src=\"bilder/dschungel/affen-offen.svg\" alt=\"Drei Affen: Einer schaut genau hin, einer hört zu, einer meldet sich\">",
+          "Die drei Affen haben die Hände heruntergenommen: <b>hinsehen, zuhören, etwas sagen</b>.",
           "Schreib drei Dinge auf, die <b>du</b> tun kannst, wenn du Cybermobbing beobachtest. Überlege dir auch, an welche erwachsene Person du dich wenden würdest.",
         ],
         hilfe: [
@@ -683,7 +959,7 @@ THEMEN.i19.kapitel = [
   {
     titel: "Mediensucht", bild: "bilder/informatik/i19-8.svg", info: "Mediensucht und Medienkompetenz",
     arbeitsblatt: "IT-1-9-08", material: "Computer und Tablet mit Stift, Beamer für das Video",
-    start: "Nur kurz aufs Handy geschaut, und plötzlich ist eine Stunde weg. Das kennt fast jeder. Aber wann ist das normal, und ab wann wird es zum Problem?",
+    start: "Die Kannenpflanze lockt mit süßem Saft am Rand. Wer nur kurz naschen will, rutscht ab und kommt nicht mehr heraus. Manche Apps sind ähnlich gebaut: Nur kurz geschaut, und plötzlich ist eine Stunde weg. Das kennt fast jeder, Flo auch. Aber wann ist das normal, und ab wann wird es zum Problem?",
     schritte: [
       { art: "video", titel: "Süchtig nach Social Media?", min: 13, url: "https://www.youtube.com/watch?v=zGXDfdKZA8c", quelle: "PUR+ (ZDF), gut 11 Minuten.",
         text: [
@@ -718,7 +994,7 @@ THEMEN.i19.kapitel = [
           "Frag dich: Leidet etwas darunter, zum Beispiel Schlaf, Freunde oder Ehrlichkeit?",
         ],
       },
-      { art: "blatt", titel: "Gruppenarbeit: Vier Blickwinkel", min: 11, info: "Jede Gruppe sammelt drei Punkte zu ihrem Thema.", loesung: "<ul><li>Körper: müde, Kopfschmerzen, trockene Augen, Nackenschmerzen</li><li>Gefühle: gereizt oder nervös ohne Handy, ständiges Vergleichen, schlechte Laune</li><li>Freunde, Familie, Schule: weniger Treffen, Streit zu Hause, schlechtere Noten</li><li>Lange Sicht: Hobbys gehen verloren, Schlafprobleme, Schulabschluss in Gefahr</li></ul>", stopp: "Vergleicht eure Ergebnisse in der Klasse.", blatt: 1,
+      { art: "blatt", titel: "Gruppenarbeit: Vier Blickwinkel", min: 10, info: "Jede Gruppe sammelt drei Punkte zu ihrem Thema.", loesung: "<ul><li>Körper: müde, Kopfschmerzen, trockene Augen, Nackenschmerzen</li><li>Gefühle: gereizt oder nervös ohne Handy, ständiges Vergleichen, schlechte Laune</li><li>Freunde, Familie, Schule: weniger Treffen, Streit zu Hause, schlechtere Noten</li><li>Lange Sicht: Hobbys gehen verloren, Schlafprobleme, Schulabschluss in Gefahr</li></ul>", stopp: "Vergleicht eure Ergebnisse in der Klasse.", blatt: 1,
         text: [
           "Was passiert, wenn jemand viel zu viel Zeit mit Medien verbringt? Jede Gruppe sammelt drei Punkte:",
           "<ul><li>Gruppe 1: Was merkt man am <b>Körper</b>?</li><li>Gruppe 2: Was passiert mit <b>Gefühlen und Gedanken</b>?</li><li>Gruppe 3: Was ändert sich bei <b>Freunden, Familie, Schule</b>?</li><li>Gruppe 4: Welche Folgen gibt es <b>auf lange Sicht</b>?</li></ul>",
@@ -729,7 +1005,34 @@ THEMEN.i19.kapitel = [
           "Macht aus jedem Stichwort einen kurzen Satz.",
         ],
       },
-      { art: "werkzeug", titel: "Selbstcheck: Wer steuert wen?", min: 4, info: "Antworte ehrlich, das Ergebnis ist nur für dich. Dieser Check ist kein Test beim Arzt.", name: "selbsttest", daten: {"fragen": [["Du hast eine Minute nichts zu tun. Was machst du?", ["Ich schaue mich um oder rede mit jemandem", "Mal so, mal so", "Ich greife sofort zum Handy"]], ["Dein Handy liegt einen Nachmittag lang zu Hause. Wie geht es dir?", ["Gar kein Problem", "Komisch, aber es geht", "Ich bin nervös oder schlecht gelaunt"]], ["Du nimmst dir vor: nur zehn Minuten. Klappt das?", ["Meistens", "Manchmal", "Fast nie"]], ["Wo ist dein Handy, wenn du schläfst?", ["In einem anderen Raum", "Im Zimmer, aber stumm", "Neben mir, ich schaue auch nachts drauf"]], ["Wie oft unterbrichst du die Hausaufgaben wegen einer Nachricht?", ["Selten", "Ab und zu", "Ständig"]], ["Gab es zu Hause schon Streit wegen deiner Bildschirmzeit?", ["Nein", "Ab und zu", "Oft"]], ["Hast du ein Hobby oder Treffen ausfallen lassen, um online zu sein?", ["Nie", "Einmal", "Schon öfter"]]], "stufen": [[4, "Du hast das Steuer in der Hand.", "Medien sind für dich ein Werkzeug. Behalte deine Gewohnheiten bei und hilf anderen mit deinen Tipps."], [9, "Du steuerst meistens selbst.", "Manchmal übernimmt das Handy. Such dir auf den nächsten Seiten einen Trick aus und probiere ihn eine Woche lang aus."], [14, "Das Handy steuert ziemlich oft mit.", "Das geht vielen so, und du kannst es ändern. Fang mit einer festen handyfreien Zeit an und erzähl jemandem davon. Wenn es allein nicht klappt oder dich belastet, sprich mit deinen Eltern, der Schulberatung oder der Nummer gegen Kummer: 116 111."]], "hinweis": "Der Check gibt dir nur einen Hinweis. Er stellt keine Krankheit fest."},
+      { art: "werkzeug", titel: "Selbstcheck: Wer steuert wen?", min: 4, info: "Antworte ehrlich, das Ergebnis ist nur für dich. Dieser Check ist kein Test beim Arzt.", name: "selbsttest",
+        daten: {
+          fragen: [
+            [
+              "Du hast eine Minute nichts zu tun. Was machst du?",
+              ["Ich schaue mich um oder rede mit jemandem", "Mal so, mal so", "Ich greife sofort zum Handy"],
+            ],
+            [
+              "Dein Handy liegt einen Nachmittag lang zu Hause. Wie geht es dir?",
+              ["Gar kein Problem", "Komisch, aber es geht", "Ich bin nervös oder schlecht gelaunt"],
+            ],
+            ["Du nimmst dir vor: nur zehn Minuten. Klappt das?", ["Meistens", "Manchmal", "Fast nie"]],
+            ["Wo ist dein Handy, wenn du schläfst?", ["In einem anderen Raum", "Im Zimmer, aber stumm", "Neben mir, ich schaue auch nachts drauf"]],
+            ["Wie oft unterbrichst du die Hausaufgaben wegen einer Nachricht?", ["Selten", "Ab und zu", "Ständig"]],
+            ["Gab es zu Hause schon Streit wegen deiner Bildschirmzeit?", ["Nein", "Ab und zu", "Oft"]],
+            ["Hast du ein Hobby oder Treffen ausfallen lassen, um online zu sein?", ["Nie", "Einmal", "Schon öfter"]],
+          ],
+          stufen: [
+            [4, "Du hast das Steuer in der Hand.", "Medien sind für dich ein Werkzeug. Behalte deine Gewohnheiten bei und hilf anderen mit deinen Tipps."],
+            [9, "Du steuerst meistens selbst.", "Manchmal übernimmt das Handy. Such dir auf den nächsten Seiten einen Trick aus und probiere ihn eine Woche lang aus."],
+            [
+              14,
+              "Das Handy steuert ziemlich oft mit.",
+              "Das geht vielen so, und du kannst es ändern. Fang mit einer festen handyfreien Zeit an und erzähl jemandem davon. Wenn es allein nicht klappt oder dich belastet, sprich mit deinen Eltern, der Schulberatung oder der Nummer gegen Kummer: 116 111.",
+            ],
+          ],
+          hinweis: "Der Check gibt dir nur einen Hinweis. Er stellt keine Krankheit fest.",
+        },
         hilfe: [
           "Nimm die Antwort, die am häufigsten stimmt. Niemand sieht dein Ergebnis.",
         ],
@@ -743,14 +1046,20 @@ THEMEN.i19.kapitel = [
           "Medienkompetent bist du, wenn du dich auskennst, Nachrichten prüfst, deine Daten schützt und selbst aufhören kannst.",
         ],
       },
-      { art: "paare", titel: "Kleine Tricks, große Wirkung", min: 3,
-        paare: [
-          ["Das Handy lädt nachts im Flur", "Du schläfst ruhiger"],
-          ["Benachrichtigungen sind aus", "Du entscheidest, wann du schaust"],
-          ["Eine App bekommt einen Timer", "Du merkst, wann die Zeit um ist"],
-          ["Beim Lernen liegt das Handy in der Tasche", "Du bist schneller fertig"],
-          ["Du verabredest dich zum Sport", "Langeweile kommt gar nicht erst auf"],
-        ],
+      { art: "spiel", titel: "Raus aus der Kanne", min: 4, info: "Flo ist hineingerutscht. Jede gute Idee ist eine Sprosse nach oben.", wort: "Entscheide", name: "leiter",
+        daten: {
+          karten: [
+            ["Flo lädt sein Handy nachts am Nachbarbaum.", 1, "Was nicht neben dem Bett liegt, weckt niemanden auf. Das hilft."],
+            ["Flo schaltet alle Benachrichtigungen aus, die er nicht braucht.", 1, "Dann entscheidet Flo, wann er schaut, und nicht die App. Das hilft."],
+            ["Flo stellt für Videos einen Timer auf 20 Minuten.", 1, "Ohne Timer merkt man kaum, wie die Zeit vergeht. Das hilft."],
+            ["Flo verabredet sich mit Cleo zum Klettern.", 1, "Wer etwas vorhat, greift nicht aus Langeweile zum Handy. Das hilft."],
+            ["Beim Essen bleibt das Handy in der Tasche.", 1, "Was man nicht sieht, vergisst man leichter. Das hilft."],
+            ["Flo nimmt sich vor: „Ab morgen schaue ich weniger.“", 0, "Das klingt gut, ist aber zu ungenau. Was genau macht er morgen anders?"],
+            ["Gegen Langeweile lädt Flo noch eine App herunter.", 0, "Damit hat er einen Grund mehr, aufs Handy zu schauen."],
+            ["Flo schaut heimlich weiter und erzählt Cleo, er habe aufgehört.", 0, "Wer über seine Bildschirmzeit lügt, sollte mit jemandem darüber reden. Das ist ein Warnzeichen."],
+          ],
+          ende: "Such dir selbst einen dieser Tricks aus und probiere ihn eine Woche lang.",
+        },
       },
       { art: "blatt", titel: "Mein Medienvertrag", min: 6, blatt: 2,
         text: [
@@ -792,7 +1101,7 @@ THEMEN.i19.kapitel = [
   {
     titel: "Daten und Werbung", bild: "bilder/informatik/i19-9.svg", info: "Wie Apps dich kennenlernen",
     arbeitsblatt: "IT-1-9-09", material: "Computer und Tablet mit Stift",
-    start: "Du suchst einmal nach Turnschuhen. Danach verfolgen sie dich wochenlang durchs Netz. Zufall? Heute schaust du den Apps und Werbefirmen über die Schulter.",
+    start: "Radnetzspinne Rada sitzt in der Mitte und rührt sich nicht. Muss sie auch nicht: Berührt jemand einen Faden, spürt sie es sofort. So ähnlich arbeiten Werbefirmen im Internet. Flo hat einmal nach einer Hängematte gesucht, seitdem verfolgt ihn die Hängematte durchs ganze Netz. Zufall? Heute schaust du Rada über die Schulter. Über alle acht.",
     schritte: [
       { art: "blatt", titel: "Länger als geplant", min: 4, blatt: 1,
         text: [
@@ -818,16 +1127,23 @@ THEMEN.i19.kapitel = [
           "Die App merkt sich, was du lange anschaust, und zeigt dir mehr davon. Sie will, dass du bleibst. Am Ende siehst du nur noch Ähnliches.",
         ],
       },
-      { art: "werkzeug", titel: "Das Notizbuch der Werbefirma", min: 6, info: "Besuche drei Seiten mit Cookies. Schalte die Cookies dann aus und besuche wieder drei. Was ändert sich im Notizbuch?", name: "cookies",
-        hilfe: [
-          "Klicke mit Haken auf Schuhladen, Kochblog und Tierheim. Was steht rechts im Notizbuch?",
-          "Nimm den Haken weg und klicke auf drei andere Seiten. Bekommst du jedes Mal eine neue Nummer?",
-        ],
+      { art: "spiel", titel: "Radas Netz", min: 7, info: "Auf allen sechs Seiten steckt dieselbe Werbefirma. Was erfährt sie über dich, wenn du herumklickst? Es ist ein vereinfachtes Modell.", wort: "Probier aus", name: "netz",
+        daten: {
+          seiten: [
+            ["Schuhladen", "👟", "Schuhe", "Sneaker"],
+            ["Kochblog", "🍝", "Kochen", "Nudelmaschine"],
+            ["Spieleseite", "🎮", "Spiele", "Spielkonsole"],
+            ["Fahrradshop", "🚲", "Radfahren", "Fahrradhelm"],
+            ["Tierheim", "🐶", "Hunde", "Hundefutter"],
+            ["Kletterhalle", "🧗", "Klettern", "Kletterschuhe"],
+          ],
+          ende: "Rada legt den Stift weg.",
+        },
       },
       { art: "lies", titel: "Warum die Werbung zu dir passt", min: 3,
         text: [
-          "Tarek sucht am Tablet nach einem Skateboard. Abends sieht er am Handy Werbung für genau dieses Board. So geht das:",
-          "<ul><li><b>Cookies</b> sind kleine Textdateien, die eine Webseite in deinem Browser speichert. <b>Tracking-Cookies</b> erkennen dich auf vielen Seiten wieder.</li><li>Tarek ist auf beiden Geräten mit <b>demselben Konto</b> angemeldet. So weiß die Firma, dass es dieselbe Person ist.</li><li>Aus Alter, Ort und Interessen entsteht ein <b>Profil</b>. Firmen bezahlen dafür, dass ihre Werbung bei passenden Profilen erscheint.</li></ul>",
+          "Flo sucht am Tablet nach einer Hängematte. Abends sieht er am Handy Werbung für genau diese Hängematte. So geht das:",
+          "<ul><li><b>Cookies</b> sind kleine Textdateien, die eine Webseite in deinem Browser speichert. <b>Tracking-Cookies</b> erkennen dich auf vielen Seiten wieder.</li><li>Flo ist auf beiden Geräten mit <b>demselben Konto</b> angemeldet. So weiß die Firma, dass es dieselbe Person ist.</li><li>Aus Alter, Ort und Interessen entsteht ein <b>Profil</b>. Firmen bezahlen dafür, dass ihre Werbung bei passenden Profilen erscheint.</li></ul>",
         ],
         hilfe: [
           "Cookies merken sich, wo du warst. Dein Konto verbindet Handy und Tablet. Daraus baut die Firma ein Bild von dir und zeigt passende Werbung.",
@@ -835,16 +1151,16 @@ THEMEN.i19.kapitel = [
       },
       { art: "aufgaben", titel: "Richtig verstanden?", min: 4,
         aufgaben: [
-          ["Tarek hat das Skateboard nur am Tablet gesucht. Warum sieht er die Werbung auch am Handy?", ["Das Handy hat ihn belauscht", "*Er ist auf beiden Geräten mit demselben Konto angemeldet", "Die Werbung bekommen alle"], "Das Konto verbindet die Geräte."],
+          ["Flo hat die Hängematte nur am Tablet gesucht. Warum sieht er die Werbung auch am Handy?", ["Das Handy hat ihn belauscht", "*Er ist auf beiden Geräten mit demselben Konto angemeldet", "Die Werbung bekommen alle"], "Das Konto verbindet die Geräte."],
           ["Sammeln Webseiten nur dann Daten, wenn du etwas kaufst?", ["ja", "*nein, auch beim Anschauen"], "Schon der Besuch einer Seite hinterlässt Spuren."],
           ["Was ist ein Cookie?", ["ein Virus", "*eine kleine Textdatei im Browser", "ein Werbefilm"], "Manche Cookies sind nützlich: Sie merken sich zum Beispiel, was in deinem Warenkorb liegt."],
           ["Was hilft gegen Tracking?", ["*Cookies ablehnen und regelmäßig löschen", "den Bildschirm dunkler stellen", "schneller scrollen"], "Klicke bei Cookie-Fenstern auf „Ablehnen“ oder „Nur notwendige“."],
         ],
       },
       { art: "luecke", titel: "So entsteht dein Profil", min: 4, info: "Setze hier die Wörter ein. Wenn alles stimmt, überträgst du sie auf dein Arbeitsblatt.", text: "Werbung, die zu deinen Interessen passt, heißt [[personalisierte]] Werbung. Firmen sammeln dafür Daten wie Alter, Ort und besuchte [[Seiten]]. Kleine Textdateien im Browser nennt man [[Cookies]]. Bist du auf zwei Geräten mit demselben [[Konto]] angemeldet, lassen sich beide verbinden. Aus allen Daten entsteht ein [[Profil]] von dir.", blatt: 2 },
-      { art: "paare", titel: "Welche Werbung für wen?", min: 3, info: "Die Werbefirma hat vier Profile. Wer bekommt was zu sehen?",
+      { art: "paare", titel: "Welche Werbung für wen?", min: 3, info: "In Radas Notizbuch stehen vier Profile. Wer bekommt was zu sehen?",
         paare: [
-          ["Sucht nach Trainingsplänen und Laufstrecken", "Laufschuhe"],
+          ["Hat dreimal „gemütlich hängen“ eingegeben", "Hängematte"],
           ["Schaut Backvideos, folgt drei Konditoreien", "Tortenform"],
           ["Liest Testberichte über Grafikkarten", "Gaming-Monitor"],
           ["Hat „Zelten mit Hund“ eingegeben", "Reisenapf für Hunde"],
@@ -884,7 +1200,7 @@ THEMEN.i19.kapitel = [
   {
     titel: "Datenspuren", bild: "bilder/informatik/i19-10.svg", info: "Datenspuren und deine Rechte",
     arbeitsblatt: "IT-1-9-10", material: "Computer und Tablet mit Stift, PowerPoint",
-    start: "Standort, Suchen, Likes, Einkäufe: Jeden Tag hinterlässt du Spuren im Netz. Wer sammelt sie, wozu, und was darfst du dagegen tun?",
+    start: "Elefantin Ella vergisst nichts. Sie weiß noch, wer ihr vor neun Jahren eine Erdnuss geklaut hat. Und wo sie entlanggeht, sieht man noch Tage später ihre Spuren. Im Netz sind wir alle ein bisschen wie Ella: Standort, Suchen, Likes, Einkäufe, überall bleibt etwas zurück. Wer sammelt diese Spuren, wozu, und was darfst du dagegen tun?",
     schritte: [
       { art: "aufgaben", titel: "Weißt du es noch?", min: 4,
         aufgaben: [
@@ -927,6 +1243,27 @@ THEMEN.i19.kapitel = [
         ],
         hilfe: [
           "Ort oder Weg: Standort. Getippte Frage: Suche. Herz oder Kommentar: Social Media. Warenkorb: Einkauf.",
+        ],
+      },
+      { art: "spiel", titel: "Nützen oder beeinflussen?", min: 3, info: "Aus vielen kleinen Spuren wird Wissen. Wozu wird es hier benutzt?", wort: "Sortiere", name: "fliessband",
+        daten: {
+          frage: "Wozu werden die Daten ausgewertet?",
+          kisten: ["nützt vielen", "soll dich beeinflussen"],
+          farben: ["#3aa01e", "#a5140d"],
+          dinge: [
+            ["Viele Handys stehen: Die Karten-App meldet einen Stau", 0, "", "So lässt sich der Verkehr umleiten, bevor alle feststecken."],
+            ["Du bekommst Werbung für Schuhe, die du nur angesehen hast", 1, "", "Aus deinem Besuch soll ein Kauf werden."],
+            ["Die Stadt zählt Fahrräder und plant dort einen Radweg", 0, "", "Dafür muss niemand wissen, wer da fährt."],
+            ["Eine Partei zeigt ihre Anzeige nur Leuten mit bestimmten Likes", 1, "", "Hier geht es um deine politische Meinung. Andere sehen vielleicht eine ganz andere Anzeige."],
+            ["Zu Stoßzeiten fahren mehr U-Bahnen", 0, "", "Die Fahrgastzahlen helfen beim Planen."],
+            ["„Nur noch 2 Stück! 14 Leute sehen sich das gerade an“", 1, "", "Der Shop will, dass du schnell kaufst."],
+            ["Viele Handys zittern gleichzeitig: Alarm wegen Erdbeben", 0, "", "Solche Warnungen gibt es wirklich."],
+            ["Dir werden fast nur Videos gezeigt, die deiner Meinung entsprechen", 1, "", "So bleibst du länger und hörst selten andere Meinungen."],
+          ],
+          ende: "Dieselben Daten können vielen helfen oder dich lenken. Es kommt darauf an, wer sie wozu benutzt.",
+        },
+        hilfe: [
+          "Frag dich: Wer hat etwas davon? Alle, die unterwegs sind, oder jemand, der etwas von dir will?",
         ],
       },
       { art: "lies", titel: "Wem gehören die Daten?", min: 3,
@@ -973,16 +1310,16 @@ THEMEN.i19.kapitel = [
   {
     titel: "Netiquette", bild: "bilder/informatik/i19-11.svg", info: "Gute Regeln für Chat und Kommentar",
     arbeitsblatt: "IT-1-9-11", material: "Computer und Tablet mit Stift",
-    start: "Im Klassenchat platzen an einem Nachmittag 214 Nachrichten herein. Drei davon waren wichtig. Der Rest: Kettenbriefe, Streit und Sprachnachrichten um Mitternacht. Das geht besser.",
+    start: "Im Chat der Affenbande platzen an einem Nachmittag 214 Nachrichten herein. Drei davon waren wichtig. Der Rest: Kettenbriefe, Streit und Sprachnachrichten um Mitternacht. So ein Affentheater! In eurem Klassenchat geht das besser.",
     schritte: [
-      { art: "finde", titel: "Was läuft hier schief?", min: 5, info: "Klicke alle Nachrichten an, die gegen gute Umgangsformen verstoßen.", chat: true,
+      { art: "finde", titel: "Was läuft hier schief?", min: 5, info: "Ein Blick in den Chat der Affenbande. Klicke alle Nachrichten an, die gegen gute Umgangsformen verstoßen.", chat: true,
         teile: [
-          ["<b>Luis, 15:02</b> Weiß jemand, was wir in Mathe aufhaben?", ""],
-          ["<b>Jana, 15:03</b> boah luis pass halt auf du honk", "Das ist eine Beleidigung. Eine kurze Antwort oder gar keine wäre besser."],
-          ["<b>Emil, 15:04</b> S. 48 Nr. 3 und 4 🙂", ""],
-          ["<b>Noah, 15:05</b> 😂😂😂😂😂😂😂😂😂😂😂😂", "Zwölf Smileys ohne Inhalt: Alle Handys brummen, niemand hat etwas davon."],
-          ["<b>Mara, 15:09</b> Hier das Bild von Zoe beim Niesen 🤣", "Ein peinliches Foto ohne Zoes Erlaubnis. Das verletzt ihr Recht am eigenen Bild."],
-          ["<b>Noah, 23:47</b> SCHLÄFT SCHON JEMAND????", "Mitten in der Nacht und in Großbuchstaben. Das wirkt wie Schreien und weckt andere."],
+          ["<b>Coco, 15:02</b> Weiß jemand, was wir in Mathe aufhaben?", ""],
+          ["<b>Momo, 15:03</b> boah coco pass halt auf du honk", "Das ist eine Beleidigung. Eine kurze Antwort oder gar keine wäre besser."],
+          ["<b>Zaza, 15:04</b> S. 48 Nr. 3 und 4 🍌", ""],
+          ["<b>Momo, 15:05</b> 😂😂😂😂😂😂😂😂😂😂😂😂", "Zwölf Smileys ohne Inhalt: Alle Handys brummen, niemand hat etwas davon."],
+          ["<b>Jojo, 15:09</b> Hier das Bild von Zaza beim Niesen 🤣", "Ein peinliches Foto ohne Zazas Erlaubnis. Das verletzt ihr Recht am eigenen Bild."],
+          ["<b>Momo, 23:47</b> SCHLÄFT SCHON JEMAND????", "Mitten in der Nacht und in Großbuchstaben. Das wirkt wie Schreien und weckt andere."],
         ],
         hilfe: [
           "Lies jede Nachricht und frag dich: Würde ich mich darüber freuen? Achte auch auf die Uhrzeit.",
@@ -1006,17 +1343,88 @@ THEMEN.i19.kapitel = [
           ["„Du kapierst auch gar nichts“", "„Soll ich es dir noch einmal erklären?“"],
         ],
       },
-      { art: "ordnen", titel: "Okay oder nicht okay?", min: 3, gruppen: ["okay", "nicht okay"],
-        dinge: [
-          ["Du fragst, bevor du jemanden in eine Gruppe holst", 0],
-          ["Du verschickst einen Screenshot aus einem privaten Chat", 1],
-          ["Du schreibst in der Gruppe nur, was alle angeht", 0],
-          ["Du verlässt eine Gruppe, in der gelästert wird", 0],
-          ["Du schickst fünf Sprachnachrichten mit je vier Minuten", 1],
-          ["Du markierst jemanden auf einem peinlichen Foto", 1],
-        ],
+      { art: "spiel", titel: "Du bist Admin", min: 5, info: "Ab heute passt du auf den Chat der Affenbande auf. Was machst du mit jeder Nachricht?", wort: "Greif ein", name: "admin",
+        daten: {
+          gruppe: "Affenbande",
+          wahl: ["Stehen lassen", "Freundlich nachhaken", "Löschen und ansprechen"],
+          nachrichten: [
+            {
+              von: "Coco",
+              zeit: "14:10",
+              t: "Morgen fällt die erste Stunde aus. Steht auch auf der Schulseite.",
+              soll: 0,
+              warum: "Wichtig für alle, kurz und mit Quelle. So soll es sein.",
+              nein: { 1: "Warum nachhaken? Alles Wichtige steht da.", 2: "Das wollen doch alle wissen!" },
+            },
+            {
+              von: "Momo",
+              zeit: "14:12",
+              t: "WER HAT MEIN LINEAL??? Immer verschwindet was!!!",
+              soll: 1,
+              warum: "Momo ist sauer, beleidigt aber niemanden. Ein freundlicher Satz reicht.",
+              danach: "Du: Ich schau gleich in meiner Tasche nach.",
+              nein: { 0: "Dann brüllt gleich der Nächste zurück, und der Streit ist da.", 2: "Löschen ist übertrieben. Momo hat niemanden beleidigt." },
+            },
+            {
+              von: "Jojo",
+              zeit: "14:20",
+              t: "📷 Zaza mit vollem Mund 🤣🤣",
+              soll: 2,
+              warum: "Zaza hat nicht zugestimmt. Ein peinliches Bild ohne Erlaubnis muss weg.",
+              danach: "Jojo entschuldigt sich bei Zaza.",
+              nein: { 0: "Und wie geht es Zaza dabei?", 1: "Solange du nachhakst, speichern andere das Bild." },
+            },
+            {
+              von: "Zaza",
+              zeit: "14:31",
+              t: "Bringt jemand für Sport einen Ball mit?",
+              soll: 0,
+              warum: "Eine kurze Frage, die alle angeht.",
+              nein: { 1: "Die Frage ist freundlich und klar.", 2: "Ohne Ball wird Sport langweilig." },
+            },
+            {
+              von: "Momo",
+              zeit: "15:02",
+              t: "Schick das an 10 Leute, sonst hast du 7 Jahre Pech 🐒",
+              soll: 2,
+              warum: "Ein Kettenbrief macht manchen Angst und nützt niemandem. Weg damit.",
+              danach: "Momo: Ups. Hab ich auch nur weitergeleitet.",
+              nein: { 0: "Und wenn es jemand glaubt?", 1: "Bis Momo antwortet, haben es drei schon weitergeschickt." },
+            },
+            {
+              von: "Coco",
+              zeit: "16:45",
+              t: "🎤 Sprachnachricht, 7:48 Minuten",
+              soll: 1,
+              warum: "Acht Minuten hört sich niemand an. Eine freundliche Bitte hilft.",
+              danach: "Du: Kannst du das Wichtigste kurz schreiben? Danke!",
+              nein: {
+                0: "Und wenn darin etwas Wichtiges steckt? Niemand hört es bis zum Ende.",
+                2: "Löschen musst du das nicht. Es tut niemandem weh, es ist nur lang.",
+              },
+            },
+            {
+              von: "Jojo",
+              zeit: "18:03",
+              t: "Coco ist so dumm, der soll nicht mehr mitspielen",
+              soll: 2,
+              warum: "Das beleidigt Coco und schließt ihn aus. Löschen, mit Jojo reden und Coco fragen, wie es ihm geht.",
+              danach: "Du schreibst Coco privat.",
+              nein: { 0: "Wer dazu schweigt, macht mit.", 1: "Das ist mehr als ein schlechter Ton. Hier wird jemand fertiggemacht." },
+            },
+            {
+              von: "Zaza",
+              zeit: "20:58",
+              t: "Gute Nacht, ich stelle jetzt auf stumm 🌙",
+              soll: 0,
+              warum: "Gute Idee. Ab 21 Uhr ist Ruhe.",
+              nein: { 1: "Lass Zaza schlafen.", 2: "Das ist doch freundlich." },
+            },
+          ],
+          ende: "Aus dem Affentheater ist ein richtiger Klassenchat geworden.",
+        },
       },
-      { art: "blatt", titel: "Mindmap in Dreiergruppen", min: 13, loesung: "<ul><li>Gruppenchat: Wir schreiben nur, was alle betrifft. Nach 21 Uhr ist Ruhe.</li><li>Bilder: Wir fragen vorher. Wir löschen ein Bild, wenn jemand darum bittet.</li><li>Streit: Wir klären ihn persönlich. Wir ziehen niemanden hinein.</li><li>Fremde: Wir bleiben höflich. Wir geben keine Adressen und Telefonnummern weiter.</li></ul>", blatt: 1,
+      { art: "blatt", titel: "Mindmap in Dreiergruppen", min: 12, loesung: "<ul><li>Gruppenchat: Wir schreiben nur, was alle betrifft. Nach 21 Uhr ist Ruhe.</li><li>Bilder: Wir fragen vorher. Wir löschen ein Bild, wenn jemand darum bittet.</li><li>Streit: Wir klären ihn persönlich. Wir ziehen niemanden hinein.</li><li>Fremde: Wir bleiben höflich. Wir geben keine Adressen und Telefonnummern weiter.</li></ul>", blatt: 1,
         text: [
           "Erstellt eine Mindmap mit dem Titel „Unsere Netiquette“, auf dem Arbeitsblatt oder in einem Zeichenprogramm. Sie hat vier Äste:",
           "<ul><li>Gruppenchat</li><li>Bilder und Videos</li><li>Streit und Ärger</li><li>Umgang mit Fremden, zum Beispiel in Kommentaren</li></ul>",
@@ -1027,7 +1435,7 @@ THEMEN.i19.kapitel = [
           "Regeln beginnen mit „Wir …“: Wir schreiben kurz. Wir fragen vorher. Wir löschen, wenn jemand darum bittet.",
         ],
       },
-      { art: "blatt", titel: "Eure Klassenregeln", min: 11, info: "Jetzt wird abgestimmt.", blatt: 2,
+      { art: "blatt", titel: "Eure Klassenregeln", min: 10, info: "Jetzt wird abgestimmt.", blatt: 2,
         text: [
           "<ol><li>Jede Gruppe schlägt ihre zwei besten Regeln vor.</li><li>Fasst gleiche Regeln zusammen.</li><li>Stimmt ab und wählt höchstens acht Regeln aus.</li><li>Legt fest, was passiert, wenn sich jemand nicht daran hält.</li></ol>",
           "Schreib die Regeln auf dein Arbeitsblatt und unterschreib. Hängt eine Kopie im Klassenzimmer auf.",
@@ -1053,6 +1461,16 @@ THEMEN.i19.kapitel = [
           ["Aus welchen zwei Wörtern ist Netiquette entstanden?", ["nett und Quittung", "*Netz und Etikette", "Netto und Ticket"], "Etikette heißt gutes Benehmen."],
         ],
       },
+      { art: "ordnen", titel: "Okay oder nicht okay?", zusatz: "Für Schnelle", gruppen: ["okay", "nicht okay"],
+        dinge: [
+          ["Du fragst, bevor du jemanden in eine Gruppe holst", 0],
+          ["Du verschickst einen Screenshot aus einem privaten Chat", 1],
+          ["Du schreibst in der Gruppe nur, was alle angeht", 0],
+          ["Du verlässt eine Gruppe, in der gelästert wird", 0],
+          ["Du schickst fünf Sprachnachrichten mit je vier Minuten", 1],
+          ["Du markierst jemanden auf einem peinlichen Foto", 1],
+        ],
+      },
       { art: "aufgaben", titel: "Die Emoji-Falle", info: "Nicht alle verstehen ein Emoji gleich.", zusatz: "Für Schnelle",
         aufgaben: [
           ["Deine Oma schickt „Tante Erna ist gestorben 😂“. Was ist wahrscheinlich passiert?", ["Sie findet es lustig", "*Sie hält das Gesicht für ein weinendes", "Ihr Handy wurde gehackt"], "Die Lachtränen sehen auf den ersten Blick wie Weinen aus."],
@@ -1067,7 +1485,7 @@ THEMEN.i19.kapitel = [
   {
     titel: "Werkzeuge und KI", bild: "bilder/informatik/i19-12.svg", info: "Cloud, Teamarbeit, Lernen, KI",
     arbeitsblatt: "IT-1-9-12", material: "Computer und Tablet mit Stift, KI-Zugang eurer Lehrkraft (zum Beispiel telli in der BayernCloud Schule)",
-    start: "Ihr schreibt zu dritt gleichzeitig am selben Referat, jeder an seinem Gerät. Eine KI schlägt euch eine Gliederung vor. Was steckt hinter diesen Werkzeugen, und wann kannst du ihnen trauen?",
+    start: "Drei Millionen Blattschneiderameisen arbeiten am selben Projekt, und nie fragt jemand: „Wer hat die neueste Version?“ So gut läuft Teamarbeit selten. Und Ara Arabella hat wieder etwas gehört: Es gibt jetzt Programme, die auf jede Frage sofort eine Antwort haben. Was steckt hinter Cloud, Teamarbeit und KI, und wann kannst du ihnen trauen?",
     schritte: [
       { art: "aufgaben", titel: "Was weißt du schon?", min: 4,
         aufgaben: [
@@ -1102,7 +1520,63 @@ THEMEN.i19.kapitel = [
           ["KI: Antworten in Sekunden", "Manche Antworten sind erfunden"],
         ],
       },
-      { art: "werkzeug", titel: "Die Wortmaschine", min: 5, info: "So ähnlich arbeitet eine Text-KI, nur viel größer: Sie wählt Wort für Wort, was wahrscheinlich als Nächstes kommt. Schafft sie es, etwas Falsches zu schreiben?", name: "wortmaschine", daten: {"texte": ["Die Hauptstadt von Bayern ist München.", "Die Hauptstadt von Bayern ist München.", "Die Hauptstadt von Bayern ist Passau.", "Die Hauptstadt von Italien ist Rom.", "Der Hund frisst gern Wurst.", "Der Hund frisst gern Hausaufgaben.", "Der Hund bellt sehr laut.", "Die Katze schläft auf dem Sofa.", "Die Katze schläft auf dem Dach.", "Die Katze frisst gern Fisch.", "Der Hund schläft auf dem Sofa.", "Unsere Klasse fährt nach Italien.", "Unsere Klasse fährt nach München.", "Unsere Klasse frisst gern Eis."]},
+      { art: "spiel", titel: "Alle schreiben gleichzeitig", min: 4, info: "Die Ameisen Rot, Blau und Gelb schreiben mit dir an einem Referat. Vier Dinge musst du regeln.", wort: "Probier aus", name: "teamtext",
+        daten: {
+          name: "Referat: Unser Regenwald",
+          absaetze: [
+            ["Rot", "In keinem anderen Wald leben so viele Tierarten wie im Regenwald."],
+            ["Blau", "Viele davon wohnen oben in den Baumkronen, zum Beispiel Faultiere."],
+            ["Gelb", "Faultiere sind die schnellsten Tiere der Welt."],
+            ["Rot", "Für Äcker, Weiden und Goldgruben wird viel Regenwald abgeholzt."],
+          ],
+          weg: 1,
+          zweifel: 2,
+          freigabe: "Die Ameisen sollen mitschreiben. Arabella darf alles lesen, aber nichts hineinplappern.",
+          verlauf: [
+            ["14:02 Uhr: Rot schreibt den ersten Absatz", "Dann wäre auch alles weg, was danach kam.", 0],
+            ["14:20 Uhr: Rot schreibt den letzten Absatz", "Genau, in dieser Fassung war noch alles da.", 1],
+            ["14:21 Uhr: Gelb löscht aus Versehen Absatz 2", "Zu spät, da fehlt der Absatz schon.", 0],
+          ],
+          kommentar: {
+            frage: "Der gelbe Satz kann nicht stimmen. Was machst du?",
+            wahl: [
+              ["Ich schreibe einen Kommentar: „Hast du eine Quelle?“", "So weiß Gelb Bescheid und kann es selbst verbessern.", 1],
+              ["Ich lösche den Satz heimlich.", "Im Verlauf sieht man es trotzdem. Und Gelb wundert sich.", 0],
+              ["Ich schreibe FALSCH!!! daneben.", "Hilft das Gelb weiter? Denk an die Affenbande.", 0],
+            ],
+            danach: "Faultiere sind die langsamsten Säugetiere der Welt.<em>💬 Du: Hast du eine Quelle?<br>Gelb: Ups! Danke, ist verbessert.</em>",
+          },
+          link: {
+            frage: "Das Referat ist fertig. Wer darf hinein?",
+            wahl: [
+              ["Nur unsere Gruppe und die Lehrkraft", "Richtig. So sieht es nur, wer es braucht.", 1],
+              ["Jeder mit dem Link darf bearbeiten", "Dann kann jeder Fremde hineinschreiben oder alles löschen.", 0],
+              ["Ganz öffentlich im Internet", "Im Referat stehen eure Namen. Die gehen nicht alle etwas an.", 0],
+            ],
+          },
+          ende: "Drei Millionen Ameisen nicken.",
+        },
+      },
+      { art: "werkzeug", titel: "Die Wortmaschine", min: 5, info: "Arabella plappert nach, was sie oft gehört hat. So ähnlich arbeitet eine Text-KI, nur viel größer: Sie wählt Wort für Wort, was wahrscheinlich als Nächstes kommt. Schafft sie es, etwas Falsches zu schreiben?", name: "wortmaschine",
+        daten: {
+          texte: [
+            "Die Hauptstadt von Bayern ist München.",
+            "Die Hauptstadt von Bayern ist München.",
+            "Die Hauptstadt von Bayern ist Passau.",
+            "Die Hauptstadt von Italien ist Rom.",
+            "Das Faultier hängt gern am Ast.",
+            "Das Faultier hängt gern am Handy.",
+            "Das Faultier schläft sehr lange.",
+            "Der Papagei plappert sehr laut.",
+            "Der Papagei plappert alles nach.",
+            "Die Affen essen gern Bananen.",
+            "Die Affen fahren nach Italien.",
+            "Das Faultier isst gern Blätter.",
+            "Unsere Klasse fährt nach Italien.",
+            "Unsere Klasse fährt nach München.",
+            "Unsere Klasse isst gern Eis.",
+          ],
+        },
         hilfe: [
           "Beginne mit „Die“ und wähle „Hauptstadt“. Was steht am Ende zur Auswahl?",
           "Klicke mehrmals auf „Neuer Satz“ und „Maschine schreiben lassen“. Kommt auch einmal Unsinn heraus?",
@@ -1111,7 +1585,7 @@ THEMEN.i19.kapitel = [
       },
       { art: "lies", titel: "Was KI kann und was nicht", min: 3,
         text: [
-          "Eine Text-KI <b>weiß</b> nichts. Sie berechnet, welche Wörter gut zusammenpassen. Meistens kommt etwas Richtiges heraus, manchmal klingt Erfundenes genauso überzeugend.",
+          "Eine Text-KI <b>weiß</b> nichts. Forscherinnen haben solche Programme 2021 mit Papageien verglichen: Sie berechnen nur, welche Wörter gut zusammenpassen. Meistens kommt etwas Richtiges heraus, manchmal klingt Erfundenes genauso überzeugend.",
           "<b>Gut geeignet:</b> Ideen sammeln, Texte vereinfachen, sich abfragen lassen, etwas anders erklären lassen.",
           "<b>Vorsicht:</b> aktuelle Ereignisse, Zahlen, Quellenangaben, Ratschläge zu Gesundheit und Gefühlen.",
           "92 von 100 Jugendlichen nutzen KI zumindest ab und zu (JIM-Studie 2026).",
@@ -1133,7 +1607,7 @@ THEMEN.i19.kapitel = [
           "Such nach dem Fluss, nach den Türmen der Frauenkirche und nach der Zahl der Einwohner.",
         ],
       },
-      { art: "blatt", titel: "Frag die KI", min: 14, info: "Höchstens zehn Fragen. Überlege also gut!", stopp: "Tauscht euch aus: Welche Frage hat die beste Antwort gebracht?", blatt: 1,
+      { art: "blatt", titel: "Frag die KI", min: 13, info: "Höchstens zehn Fragen. Überlege also gut!", stopp: "Tauscht euch aus: Welche Frage hat die beste Antwort gebracht?", blatt: 1,
         text: [
           "Wähle eines der vier Werkzeuge. Überlege dir eigene Fragen dazu und stell sie der KI, die deine Lehrkraft freigegeben hat.",
           "<ul><li>Schreib die wichtigsten Antworten in eigenen Worten auf.</li><li>Prüfe mindestens zwei Antworten mit einer anderen Quelle.</li><li>Gib keine Namen, Adressen oder Geheimnisse ein.</li></ul>",
@@ -1168,7 +1642,7 @@ THEMEN.i19.kapitel = [
   {
     titel: "Betrug im Netz", bild: "bilder/informatik/i19-13.svg", info: "Maschen erkennen, Konten schützen",
     arbeitsblatt: "IT-1-9-13", material: "Computer und Tablet mit Stift",
-    start: "„Hallo Mama, das ist meine neue Nummer.“ Mit diesem Satz haben Betrüger schon sehr viel Geld erbeutet. Heute lernst du ihre Maschen kennen und machst deine Konten sicher.",
+    start: "Boa Konstanze schreibt sehr nett. Sie will dich nur umarmen, sagt sie. Außerdem verschenkt sie Skins, alle selbst getragen. Betrüger sind im Netz fast immer freundlich, bis es zu spät ist. „Hallo Mama, das ist meine neue Nummer“: Mit diesem Satz haben sie schon sehr viel Geld erbeutet. Heute lernst du ihre Maschen kennen und machst deine Konten sicher.",
     schritte: [
       { art: "finde", titel: "Wer schreibt da wirklich?", min: 4, info: "Eine unbekannte Nummer meldet sich. Klicke alles an, was verdächtig ist.", chat: true,
         teile: [
@@ -1200,7 +1674,43 @@ THEMEN.i19.kapitel = [
           ["„10 000 Münzen geschenkt, gib deine Zugangsdaten ein“", "Gratis-Köder"],
         ],
       },
-      { art: "werkzeug", titel: "Der Skin-Händler", min: 5, info: "Im Spiel schreibt dich jemand an. Was machst du?", name: "geschichte", daten: {"start": {"t": "<div class=\"chat\"><p><b>DragonShop_Pro</b>Hey! Ich verschenke heute 50 seltene Skins 🐉</p><p><b>DragonShop_Pro</b>Willst du einen? Ist nur noch 5 Minuten gültig</p></div>", "w": [["Klar, was muss ich tun?", "link"], ["Warum verschenkst du die?", "warum"], ["Ich melde und blockiere den Account", "melden"]]}, "warum": {"t": "<div class=\"chat\"><p class=ich><b>Du</b>Warum verschenkst du die?</p><p><b>DragonShop_Pro</b>Bin einfach nett 😎 Beeil dich, noch 3 Minuten!</p></div>", "w": [["Okay, her damit", "link"], ["Das ist mir zu komisch. Melden und blockieren", "melden"]]}, "link": {"t": "<div class=\"chat\"><p><b>DragonShop_Pro</b>Super! Melde dich hier mit deinem Spielkonto an: gratis-skins-login.example</p></div>", "w": [["Ich gebe Name und Passwort ein", "weg"], ["Die Adresse gehört nicht zum Spiel. Ich breche ab", "melden"]]}, "weg": {"t": "<p>Zwei Minuten später kommst du nicht mehr in dein Konto. Das Passwort wurde geändert.</p>", "w": [["Ich setze das Passwort über die echte Seite zurück und sage meinen Eltern Bescheid", "rettung"], ["Ich schäme mich und erzähle es niemandem", "still"]]}, "still": {"t": "<p>Die Betrüger verkaufen deine Sachen und schreiben nun deine Freunde an, in deinem Namen.</p>", "ende": "schlecht", "w": "Auf solche Maschen fallen auch Erwachsene herein. Je schneller du Hilfe holst, desto kleiner ist der Schaden."}, "rettung": {"t": "<p>Der Kundendienst sperrt das Konto und gibt es dir zurück. Dein Passwort hattest du auch bei der E-Mail benutzt. Das änderst du sofort mit.</p>", "ende": "mittel", "w": "Gut reagiert! Mit der Anmeldung in zwei Schritten wäre der Dieb gar nicht hineingekommen."}, "melden": {"t": "<p>Du meldest das Profil. Am nächsten Tag ist es gesperrt.</p>", "ende": "gut", "w": "Niemand verschenkt wertvolle Sachen an Fremde. Mit deiner Meldung hast du auch andere geschützt."}},
+      { art: "werkzeug", titel: "Konstanze verschenkt Skins", min: 5, info: "Im Spiel schreibt dich jemand an. Was machst du?", name: "geschichte",
+        daten: {
+          start: {
+            t: "<div class=\"chat\"><p><b>Konstanze_Shop</b>Hallo, mein Lieblingsspieler! Ich verschenke heute 50 seltene Skins 🐍</p><p><b>Konstanze_Shop</b>Alle selbst getragen. Willst du einen? Nur noch 5 Minuten!</p></div>",
+            w: [["Klar, was muss ich tun?", "link"], ["Warum verschenkst du die?", "warum"], ["Ich melde und blockiere den Account", "melden"]],
+          },
+          warum: {
+            t: "<div class=\"chat\"><p class=ich><b>Du</b>Warum verschenkst du die?</p><p><b>Konstanze_Shop</b>Ich bin einfach nett und umarme gern 🤗 Beeil dich, noch 3 Minuten!</p></div>",
+            w: [["Okay, her damit", "link"], ["Das ist mir zu komisch. Melden und blockieren", "melden"]],
+          },
+          link: {
+            t: "<div class=\"chat\"><p><b>Konstanze_Shop</b>Super! Melde dich hier mit deinem Spielkonto an: gratis-skins-login.example</p></div>",
+            w: [["Ich gebe Name und Passwort ein", "weg"], ["Die Adresse gehört nicht zum Spiel. Ich breche ab", "melden"]],
+          },
+          weg: {
+            t: "<p>Zwei Minuten später kommst du nicht mehr in dein Konto. Das Passwort wurde geändert.</p>",
+            w: [
+              ["Ich setze das Passwort über die echte Seite zurück und sage meinen Eltern Bescheid", "rettung"],
+              ["Ich schäme mich und erzähle es niemandem", "still"],
+            ],
+          },
+          still: {
+            t: "<p>Die Betrüger verkaufen deine Sachen und schreiben nun deine Freunde an, in deinem Namen.</p>",
+            ende: "schlecht",
+            w: "Auf solche Maschen fallen auch Erwachsene herein. Je schneller du Hilfe holst, desto kleiner ist der Schaden.",
+          },
+          rettung: {
+            t: "<p>Der Kundendienst sperrt das Konto und gibt es dir zurück. Dein Passwort hattest du auch bei der E-Mail benutzt. Das änderst du sofort mit.</p>",
+            ende: "mittel",
+            w: "Gut reagiert! Mit der Anmeldung in zwei Schritten wäre der Dieb gar nicht hineingekommen.",
+          },
+          melden: {
+            t: "<p>Du meldest das Profil. Am nächsten Tag ist es gesperrt.</p>",
+            ende: "gut",
+            w: "Niemand verschenkt wertvolle Sachen an Fremde. Mit deiner Meldung hast du auch andere geschützt.",
+          },
+        },
         hilfe: [
           "Überlege: Warum sollte ein Fremder dir etwas Wertvolles schenken?",
           "Spiel die Geschichte noch einmal und entscheide anders. Es gibt drei Enden.",
@@ -1239,7 +1749,7 @@ THEMEN.i19.kapitel = [
           "Erst das betroffene Konto retten, dann Hilfe holen, dann die anderen Konten sichern.",
         ],
       },
-      { art: "blatt", titel: "Echter Shop oder Fake-Shop?", min: 7, loesung: "<p>Shop B ist sehr wahrscheinlich ein Fake-Shop: viel zu billig, nur Vorkasse, kein vollständiges Impressum, unglaubwürdige Bewertungen. Ein einzelnes Zeichen beweist noch nichts, aber hier passt alles zusammen.</p>", blatt: 2,
+      { art: "blatt", titel: "Echter Shop oder Fake-Shop?", min: 6, loesung: "<p>Shop B ist sehr wahrscheinlich ein Fake-Shop: viel zu billig, nur Vorkasse, kein vollständiges Impressum, unglaubwürdige Bewertungen. Ein einzelnes Zeichen beweist noch nichts, aber hier passt alles zusammen.</p>", blatt: 2,
         text: [
           "Auf dem Arbeitsblatt siehst du zwei erfundene Shops, die denselben Kopfhörer verkaufen. Prüfe jede Zeile und fälle ein Urteil.",
           "Schreib danach die drei Prüfpunkte auf, die du dir für deinen nächsten Einkauf merken willst.",
@@ -1249,7 +1759,81 @@ THEMEN.i19.kapitel = [
           "Nur Überweisung im Voraus ist ein starkes Warnzeichen, weil du dein Geld kaum zurückbekommst.",
         ],
       },
-      { art: "check", titel: "Sicherheits-Check an deinem Tablet", min: 5, info: "Schau in den Einstellungen nach und hake ab, was schon passt.",
+      { art: "spiel", titel: "Flos Handy", min: 5, info: "Flo hat nie etwas eingestellt. Ändere seine Einstellungen, bis Konstanze nichts mehr über ihn erfährt.", wort: "Stell ein", name: "flohandy",
+        daten: {
+          punkte: [
+            {
+              name: "Bildschirm&shy;sperre",
+              wahl: ["keine", "Wischen", "Code, 6 Ziffern"],
+              ist: 0,
+              gut: 2,
+              weiss: "Keine Sperre am Handy",
+              warum: "Ohne Code kommt jetzt niemand mehr hinein.",
+              nein: "Wischen kann jeder. Sogar ohne Arme.",
+            },
+            {
+              name: "Updates",
+              wahl: ["später", "automatisch"],
+              ist: 0,
+              gut: 1,
+              weiss: "Drei Lücken im System",
+              warum: "Updates schließen Lücken, bevor sie jemand ausnutzt.",
+            },
+            {
+              name: "Mein Profil",
+              wahl: ["öffentlich", "privat"],
+              ist: 0,
+              gut: 1,
+              weiss: "Geburtstag: 20. Oktober",
+              warum: "Nur wen Flo bestätigt hat, der sieht jetzt sein Profil.",
+            },
+            {
+              name: "Nachrichten von",
+              wahl: ["allen", "nur Kontakten"],
+              ist: 0,
+              gut: 1,
+              weiss: "Antwortet auch Fremden",
+              warum: "Fremde landen nicht mehr in Flos Chat.",
+            },
+            {
+              name: "Standort: Karten-App",
+              wahl: ["immer", "beim Benutzen", "nie"],
+              ist: 0,
+              gut: 1,
+              weiss: "Wohnt am dritten Ast links",
+              warum: "Die Karte weiß nur noch, wo Flo ist, wenn er sie braucht.",
+              nein: "Ganz ohne Standort findet Flo den höchsten Baum nicht.",
+            },
+            {
+              name: "Standort: Taschen&shy;lampe",
+              wahl: ["immer", "beim Benutzen", "nie"],
+              ist: 0,
+              gut: 2,
+              weiss: "War um 9:41 Uhr am Fluss",
+              warum: "Eine Taschenlampe braucht Licht, aber keinen Standort.",
+              nein: "Wozu muss eine Taschenlampe wissen, wo sie leuchtet?",
+            },
+            {
+              name: "Vorschau bei Sperre",
+              wahl: ["alles", "nur Hinweis"],
+              ist: 0,
+              gut: 1,
+              weiss: "Schwester kommt am Samstag",
+              warum: "Auf dem gesperrten Bildschirm steht nur noch, dass eine Nachricht da ist.",
+            },
+            {
+              name: "Anmeldung am Konto",
+              wahl: ["Passwort", "dazu ein Code"],
+              ist: 0,
+              gut: 1,
+              weiss: "Passwort: flo123",
+              warum: "Selbst mit dem Passwort kommt Konstanze nicht mehr hinein. Ein besseres braucht Flo trotzdem.",
+            },
+          ],
+          ende: "Das Handy ist dicht.",
+        },
+      },
+      { art: "check", titel: "Sicherheits-Check an deinem Tablet", min: 4, info: "Jetzt ist dein eigenes Gerät dran. Schau in den Einstellungen nach und hake ab, was schon passt.",
         liste: [
           "Der Bildschirm ist mit einem Code gesperrt.",
           "Alle Updates sind installiert.",
@@ -1279,7 +1863,7 @@ THEMEN.i19.kapitel = [
   {
     titel: "Umwelt und Finale", bild: "bilder/informatik/i19-14.svg", info: "Rohstoffe, Strom und neun Schlösser",
     arbeitsblatt: "IT-1-9-14", material: "Computer und Tablet mit Stift",
-    start: "In deinem Handy steckt Gold. In deutschen Schubladen liegen Millionen davon herum. Heute rechnest du nach, was digitale Medien die Umwelt kosten. Danach wartet das große Finale von Modul 1.9.",
+    start: "Da ist er, der höchste Baum! Ganz oben sitzt Goldfrosch Aurelia und schaut auf eine Lichtung, auf der früher Bäume standen. Dort wird nach Gold gegraben, auch für Handys. In deinem steckt ebenfalls ein bisschen davon. Heute rechnest du nach, was digitale Medien die Umwelt kosten. Danach wartet das große Finale: neun Schlösser, dann hat Flo seine fünf Balken.",
     schritte: [
       { art: "aufgaben", titel: "Schätz mal", min: 4,
         aufgaben: [
@@ -1290,9 +1874,9 @@ THEMEN.i19.kapitel = [
       },
       { art: "lies", titel: "Woraus dein Handy besteht", min: 3,
         text: [
-          "In einem Smartphone stecken Gold, Silber, Kupfer und viele seltene Metalle. Sie werden oft weit weg und unter schlechten Bedingungen abgebaut. Danach reisen die Teile um die halbe Welt.",
-          "Deshalb gilt: Das Beste für die Umwelt ist ein Gerät, das du <b>lange benutzt</b>.",
-          "Auch Streaming, Spiele und KI brauchen Strom, vor allem in <b>Rechenzentren</b>. In Deutschland waren das 2022 rund 18 Milliarden Kilowattstunden, mehr als ganz Berlin im selben Jahr verbraucht hat.",
+          "In einem Smartphone stecken Gold, Silber, Kupfer und viele seltene Metalle. Sie werden oft weit weg und unter schlechten Bedingungen abgebaut. Wo im Regenwald nach Gold gegraben wird, verschwinden Bäume, und giftiges Quecksilber gelangt in die Flüsse.",
+          "Aurelia gibt es wirklich: Der Goldene Pfeilgiftfrosch lebt nur in einem kleinen Gebiet in Kolumbien und ist stark gefährdet, auch durch den Bergbau.",
+          "Deshalb gilt: Das Beste für die Umwelt ist ein Gerät, das du <b>lange benutzt</b>. Auch Streaming, Spiele und KI brauchen Strom, vor allem in <b>Rechenzentren</b>. In Deutschland waren das 2022 rund 18 Milliarden Kilowattstunden, mehr als ganz Berlin im selben Jahr verbraucht hat.",
         ],
         hilfe: [
           "Im Handy stecken wertvolle Metalle, die man mühsam abbauen muss. Am besten für die Umwelt: Benutze dein Gerät lange. Auch das Internet braucht viel Strom.",
@@ -1328,7 +1912,7 @@ THEMEN.i19.kapitel = [
           "Handy: Hülle, neuer Akku. Streaming: WLAN, kleinere Auflösung. Alte Geräte: Daten löschen und weitergeben.",
         ],
       },
-      { art: "schloesser", titel: "Finale: Neun Schlösser", min: 17, info: "Notiere jedes Lösungswort. Du brauchst am Ende von jedem den ersten Buchstaben.", ende: "Geschafft! Du bist jetzt offiziell NETZHELD von Modul 1.9.",
+      { art: "schloesser", titel: "Finale: Neun Schlösser", min: 17, info: "Notiere jedes Lösungswort. Du brauchst am Ende von jedem den ersten Buchstaben.", ende: "Geschafft! Du bist jetzt offiziell NETZHELD von Modul 1.9, und Flo ist oben.",
         aufgaben: [
           ["Schloss 1: Benimmregeln im Internet. Die Silben sind durcheinander: QUET – NE – TE – TI", "NETIQUETTE~Netikette", "Netz und Etikette ergeben Netiquette."],
           ["Schloss 2: Dieses Wort steht auf dem roten Stempel in der Post-Werkstatt, hier rückwärts: NEDNUFRE", "ERFUNDEN", "Rückwärts gelesen: ERFUNDEN."],
@@ -1336,12 +1920,22 @@ THEMEN.i19.kapitel = [
           ["Schloss 4: Diese Rolle gibt es beim Cybermobbing. Er liest alles und sagt nichts: Z _ S C H _ U _ R", "ZUSCHAUER", "Aus Zuschauern können Helfer werden."],
           ["Schloss 5: Morsecode. Das solltest du dir holen, wenn du allein nicht weiterkommst: ···· &nbsp; ·· &nbsp; ·−·· &nbsp; ··−· &nbsp; ·", "HILFE", "H, I, L, F, E. Zum Beispiel unter 116 111."],
           ["Schloss 6: Ohne sie darfst du kein Foto einer Freundin veröffentlichen. Silben: GUNG – EIN – LI – WIL", "EINWILLIGUNG", "So steht es auch im Gesetz: Bilder nur mit Einwilligung."],
-          ["Schloss 7: Dualcode aus Modul 1.4. Ein Herz oder Daumen unter einem Beitrag: 01001100 01001001 01001011 01000101", "LIKE", "76, 73, 75, 69 stehen für L, I, K, E."],
+          ["Schloss 7: Dualcode, schöne Grüße von Uhu Hugo aus Modul 1.4. Ein Herz oder Daumen unter einem Beitrag: 01001100 01001001 01001011 01000101", "LIKE", "76, 73, 75, 69 stehen für L, I, K, E."],
           ["Schloss 8: Buchstabensalat: NETAD. Du hinterlässt sie, Firmen sammeln sie.", "DATEN", "Über deine persönlichen Daten bestimmst du."],
           ["Schloss 9: Nimm von allen acht Lösungswörtern den ersten Buchstaben. Welches Wort kommt heraus?", "NETZHELD", "N, E, T, Z, H, E, L, D."],
         ],
         hilfe: [
           "Die Wörter kennst du alle aus Modul 1.9. Schreib dir jedes Lösungswort auf.",
+        ],
+      },
+      { art: "lies", titel: "Fünf Balken", min: 2, bild: "bilder/dschungel/oben.svg", alt: "Flo und Goldfrosch Aurelia sitzen auf dem höchsten Baum vor der aufgehenden Sonne, das Handy liegt daneben", neben: true,
+        text: [
+          "Flo sitzt auf dem höchsten Baum und hat den besten Empfang seines Lebens. Er beantwortet alle Nachrichten. Das dauert bis zum nächsten Morgen.",
+          "Dann passiert etwas Seltsames: Flo legt das Handy neben sich. Er sieht die Sonne, hört die Vögel und merkt, dass der Dschungel schon die ganze Zeit da war.",
+          "Drei Minuten später macht er ein Foto davon. Er ist ja kein Heiliger. Aber danach bleibt das Handy liegen.",
+        ],
+        hilfe: [
+          "Auf der Übersicht kannst du deine Urkunde ausdrucken, sobald elf Stationen geschafft sind.",
         ],
       },
       { art: "blatt", titel: "Rückblick auf Modul 1.9", min: 4, blatt: 2,

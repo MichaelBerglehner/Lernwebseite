@@ -199,8 +199,7 @@ H={'1.4':{
  "Teil 3: Diagramm und Vorstellung":"Markiere die Produktnamen, halte Strg und markiere die Gewinne."}}}
 H['1.4'][3]["Decodiere"]="Nimm immer nur die Zeichen bis zum nächsten senkrechten Strich. Das ist ein Buchstabe.|Kurze Codes zuerst: Ein einzelner Punkt ist E, ein einzelner Strich ist T."
 H['1.9']={
-1:{"Digital oder nicht?":"Frag dich: Brauche ich dafür ein Gerät mit Strom?",
- "Was sind digitale Medien?":"Medien bringen Informationen von einem zum anderen. Digital heißt: Ein Computer steckt dahinter. Bei digitalen Medien kannst du mitmachen, alles geht sehr schnell, und Löschen ist schwer.",
+1:{"Was sind digitale Medien?":"Medien bringen Informationen von einem zum anderen. Digital heißt: Ein Computer steckt dahinter. Bei digitalen Medien kannst du mitmachen, alles geht sehr schnell, und Löschen ist schwer.",
  "Welche Medien nutzt du?":"Geh deinen Tag durch: aufstehen, Schulweg, Unterricht, Nachmittag, Abend.|Beispiele: Messenger, Musik-App, Lernplattform, Spiele, Videos, Wetter-App, Landkarten.",
  "Blick in die Klasse":"Zu b): „Ich nutze … nicht, weil …“|Zu c): Braucht man für alle Internet? Kann man überall etwas schreiben oder teilen?",
  "So sieht es in ganz Deutschland aus":"Fast alle Jugendlichen haben ein Smartphone. Sie schauen im Schnitt vier Stunden am Tag auf den Bildschirm. Mehr als die Hälfte nutzt regelmäßig KI.",
@@ -208,7 +207,6 @@ H['1.9']={
  "Erkläre die Funktionen":"Beginne so: „Du …“ Bei Kommunikation zum Beispiel: „Du tauschst dich mit anderen aus.“|Beispiele findest du auf deiner Liste von vorhin."},
 2:{"Vergleicht eure Beispiele":"Ein gutes Beispiel ist genau: nicht „Handy“, sondern „mit Opa per Video telefonieren“.",
  "Welcher Weg passt?":"Bei Gefühlen: reden. Bei schnellen Fragen: Messenger. Bei wichtigen Sachen: E-Mail. Private Dinge von anderen erzählst du nicht weiter.",
- "Ruf an, schreib oder mail?":"Geht es um Gefühle? Dann Gespräch. Ist es kurz und schnell? Dann Messenger. Ist es offiziell? Dann E-Mail.",
  "Vier Fälle, vier Entscheidungen":"Frag bei jedem Fall: Geht es um Gefühle? Ist es eilig? Ist es privat?|Satzanfang: „Wir würden …, weil …“|In Fall 4 geht es um etwas sehr Privates. Wer darf davon erfahren?",
  "Dein Medientagebuch":"Schreib fünf Tage lang auf: Was habe ich benutzt? Wie lange? Wofür? Was fällt mir auf? Mehr ist es nicht.",
  "Mach den ersten Eintrag":"Beispiel: „Musik-App, 20 min“ und bei Wofür: „Unterhaltung“.|Du weißt die Zeit nicht genau? Dann schätze auf zehn Minuten genau.",
@@ -230,7 +228,7 @@ H['1.9']={
  "Die Tricks der Fälscher":"Fälscher machen dich aufgeregt, hetzen dich, erfinden Experten und Zahlen, tun geheimnisvoll oder zeigen ein falsches Bild.",
  "Euer Redaktionsplan":"Ideen: Hausaufgaben-Roboter, Rutsche statt Treppe, sprechende Tafel, Schule auf dem Schiff.|Textanfang: „Unglaublich! Ab nächster Woche …“|Kommentar-Idee: „Ich wusste es!“ oder „Meine Cousine hat es auch gesehen!“",
  "Euer Bild":"Am schnellsten geht ein eigenes Foto: Tafel, Treppe, Pausenbrot, Schultasche.|Denkt daran: keine Menschen auf dem Bild, auch nicht im Hintergrund."},
-6:{"Baut euren Post":"Schreibt zuerst Kanalname und Text vom Redaktionsplan ab. Links seht ihr sofort das Ergebnis.|Für euer eigenes Bild: Klickt auf „Datei auswählen“ und sucht den Ordner, in dem ihr es gespeichert habt.|Kein Bild? Dann wählt eine der vier Zeichnungen aus.",
+6:{"Baut euren Post":"Schreibt zuerst Kanalname und Text vom Redaktionsplan ab. Links seht ihr sofort das Ergebnis.|Für euer eigenes Bild: Klickt auf „Datei auswählen“ und sucht den Ordner, in dem ihr es gespeichert habt.|Kein Bild? Dann wählt eine der sechs Zeichnungen aus.",
  "Gebt euren Post ab":"Beispiel für einen Dateinamen: 2027-01-12_FakeNews_Aylin_Kofi|Die Datei liegt meistens im Ordner „Downloads“.",
  "Warum steht da „ERFUNDEN“?":"Bilder werden schnell weitergeschickt. Steht der Hinweis im Bild, sieht ihn jeder. Steht er nur daneben, geht er verloren.",
  "Rundgang durch die Ausstellung":"Die sechs Tricks: Gefühle, Eile, falsche Experten, genaue Zahlen, Geheimnis, falsches Bild.|Frag dich: Welches Wort macht mich neugierig oder aufgeregt?",
@@ -252,7 +250,6 @@ H['1.9']={
 9:{"Länger als geplant":"Denk an gestern Abend oder an das Wochenende.|Satzanfang: „Ich wollte nur kurz …, aber dann …“",
  "Die App lernt dich kennen":"Schau dir immer nur ein Thema an, zum Beispiel Tiere, und wisch alles andere weg. Was passiert mit den Balken?",
  "So arbeitet der Algorithmus":"Die App merkt sich, was du lange anschaust, und zeigt dir mehr davon. Sie will, dass du bleibst. Am Ende siehst du nur noch Ähnliches.",
- "Das Notizbuch der Werbefirma":"Klicke mit Haken auf Schuhladen, Kochblog und Tierheim. Was steht rechts im Notizbuch?|Nimm den Haken weg und klicke auf drei andere Seiten. Bekommst du jedes Mal eine neue Nummer?",
  "Warum die Werbung zu dir passt":"Cookies merken sich, wo du warst. Dein Konto verbindet Handy und Tablet. Daraus baut die Firma ein Bild von dir und zeigt passende Werbung.",
  "Manipulation oder freier Wille?":"Tricks: endlos scrollen, nächstes Video startet von selbst, Meldungen, Likes, Tage in Folge.|Satzanfang: „Ich finde, die App entscheidet mit, weil …“ oder „Ich entscheide selbst, weil …“"},
 10:{"Was dein Browser verrät":"Schau in die rechte Spalte: Dort steht, was man aus der Angabe herauslesen kann.|Vergleiche mit deiner Nachbarin oder deinem Nachbarn: Ist der Fingerabdruck gleich?",
@@ -273,7 +270,7 @@ H['1.9']={
  "Frag die KI":"Gute Fragen beginnen mit: Wie funktioniert …? Welche Vorteile …? Was ist gefährlich an …? Nenne ein Beispiel für …|Verstehst du die Antwort nicht? Schreib: „Erkläre es einfacher, für die 8. Klasse.“|Zum Prüfen gibst du einen Satz aus der Antwort in eine Suchmaschine ein."},
 13:{"Wer schreibt da wirklich?":"Achte auf: neue Nummer, Geld, Eile, Ausreden, Geheimnisse.",
  "Vier Maschen":"Phishing: falsche Seite klaut dein Passwort. Neue Nummer: Fremder tut so, als kenne er dich. Fake-Shop: Geld weg, Ware kommt nie. Gratis-Köder: Geschenk nur gegen Passwort.",
- "Der Skin-Händler":"Überlege: Warum sollte ein Fremder dir etwas Wertvolles schenken?|Spiel die Geschichte noch einmal und entscheide anders. Es gibt drei Enden.",
+ "Konstanze verschenkt Skins":"Überlege: Warum sollte ein Fremder dir etwas Wertvolles schenken?|Spiel die Geschichte noch einmal und entscheide anders. Es gibt drei Enden.",
  "Doppelt hält besser":"Stell dir zwei Schlösser an einer Tür vor. Ein Dieb mit dem ersten Schlüssel kommt trotzdem nicht hinein.",
  "Welcher Faktor ist das?":"Im Kopf: Wissen. In der Hand oder Tasche: Haben. Teil deines Körpers: Sein.",
  "Erste Hilfe nach dem falschen Klick":"Was muss sofort passieren, damit der Dieb nicht mehr hineinkommt?|Erst das betroffene Konto retten, dann Hilfe holen, dann die anderen Konten sichern.",

@@ -22,7 +22,8 @@ MODULE = {
     "1.6": ("i16", "BIENEN", "bienen16", ".ba-wabe .da"),
     "1.9": ("i19", "DSCHUNGEL", "dschungel19", ".dj-weg .da"),
 }
-WELCHE = [m for m in WAS if m in MODULE] or list(MODULE)
+DA = [m for m in MODULE if os.path.exists(SEITE + f"js/geschichten/{MODULE[m][1].lower()}.js")]
+WELCHE = [m for m in WAS if m in MODULE] or DA
 KACHELN = [int(x) for x in WAS if x.isdigit()]
 AUS = "/tmp/w/geschichten/"
 FEHLER = []

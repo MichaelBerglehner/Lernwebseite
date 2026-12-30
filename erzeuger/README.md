@@ -6,7 +6,7 @@ Mit diesen Programmen hat Claude die Bilder, Arbeitsblätter, Excel-Dateien und 
 
 | Dateien | Was entsteht? |
 | --- | --- |
-| `bau-….py` | Inhalte, QR-Codes und Arbeitsblätter eines Moduls. Die Texte stehen in `modul-….py`, die Tipps in `hilfen.py`. |
+| `bau-….py` | Inhalte, QR-Codes und Arbeitsblätter eines Moduls. Die Texte stehen in `modul-….py`, die Tipps in `hilfen.py`. Mit Zahlen dahinter werden nur diese Arbeitsblätter gedruckt, mit `0` gar keines (Module 1.4 und 1.9). |
 | `training-mathe/m1-….py`, `m2-….py` | Üben für die Mathematikprüfung, eine Datei je Kachel, mit allen Zeichnungen. `gemeinsam.py` enthält die Helfer. |
 | `training-it….py` | IT-Training mit Zeichnungen |
 | `bilder-….py` | Bilder der Kacheln und Zeichnungen |
@@ -20,6 +20,7 @@ Mit diesen Programmen hat Claude die Bilder, Arbeitsblätter, Excel-Dateien und 
 | `druckstuecke-1-3.py` | „So kann es aussehen“ und Bilder für den Schaukasten in Modul 1.3. Vorher muss `word-1-3.py` laufen. |
 | `auftragsmappe-1-3.py` | Auftragsmappe mit Spickzettel als PDF |
 | `bilder-1-4.py` | Modul 1.4: Vögel, Erklärbilder und Titelbilder. Braucht `bilder-1-8.py` als Baukasten. |
+| `bilder-1-9.py` | Modul 1.9: Tiere bei Tag und Nacht, Szenen, Titelbilder und Bilder für die Post-Werkstatt. Braucht `bilder-1-4.py` als Baukasten. |
 | `bilder-1-5.py` | Modul 1.5: Gemälde, Beweisstücke, Figuren zum Einfügen und Titelbilder. Braucht `bilder-1-3.py` und `muenchen.py` als Baukasten. |
 | `ermittlungsakte-1-5.py` | Ermittlungsakte mit Spickzettel als PDF |
 | `bilder-1-8.py` | Modul 1.8: Meister Heinz, Bauteile, Geräte, Titelbilder und `js/rechner/bauteile.js`. Braucht `bilder-1-5.py` als Baukasten. Mit Namen dahinter nur diese Bilder. |
@@ -30,7 +31,7 @@ Mit diesen Programmen hat Claude die Bilder, Arbeitsblätter, Excel-Dateien und 
 | `probepruefung-2-8-4.py` | Probeprüfung als ZIP und PDF |
 | `medien-2-8-4.py` | Countdown und Raketenstart |
 | `schriftformen.py`, danach `schriftformen-bereinigen.js` | Umrisse der Schriften für die Vektorwerkstatt |
-| `zeichnen_….py`, `schreiben.py`, `ort.py`, `rechenblatt.js` | Helfer für die anderen Programme |
+| `zeichnen_….py`, `schreiben.py`, `bauen.py`, `ort.py`, `rechenblatt.js` | Helfer für die anderen Programme |
 
 Aufruf im Ordner der Webseite, zum Beispiel:
 

@@ -12,7 +12,7 @@
 | `modul-1-6.js` | Einführung in die Tabellenkalkulation, 21 Kacheln |
 | `modul-1-7.js` | Informationsbeschaffung und -präsentation (Linie 1.7), 14 Kacheln |
 | `modul-1-8.js` | Grundlagen elektronischer Datenverarbeitung (Café Kabelsalat), 14 Kacheln |
-| `modul-1-9.js` | Digitale Medien, 14 Kacheln |
+| `modul-1-9.js` | Digitale Medien (Der digitale Dschungel), 14 Kacheln |
 | `modul-2-8-1.js` | Computergrafik, 14 Kacheln |
 | `modul-2-8-4.js` | Webdesign, 14 Kacheln und die Probeprüfung |
 | `vorlagen-1-5.js` | Startbilder und Ziele für Modul 1.5 |

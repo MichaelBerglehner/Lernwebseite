@@ -536,3 +536,282 @@
     grid-template-columns: repeat(4, 1fr);
   }
 }
+
+/* ---------- 1.9: Der digitale Dschungel ---------- */
+.dj {
+  --hell: #dff0cf;
+  --rand: #3aa01e;
+}
+
+/* Je weniger Stationen geschafft sind, desto dunkler ist der Wald (--dunkel) */
+.dj-wald {
+  position: relative;
+  padding: 10px 16px 6px;
+  background:
+    linear-gradient(rgba(10, 40, 29, var(--dunkel)), rgba(10, 40, 29, var(--dunkel))),
+    url(../bilder/dschungel/wald.svg) 50% 100% / cover no-repeat;
+}
+
+.dj-weg {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.dj-weg li {
+  position: relative;
+  padding-bottom: 66px;
+}
+
+/* Die Liane, auf der alle sitzen */
+.dj-weg li::after {
+  content: "";
+  position: absolute;
+  right: -1px;
+  bottom: 50px;
+  left: -1px;
+  height: 22px;
+  background: url(../bilder/dschungel/liane.svg) 0 0 / 100% 100% no-repeat;
+}
+
+.dj-weg a {
+  display: block;
+  position: relative;
+  color: var(--ink);
+  text-align: center;
+  text-decoration: none;
+}
+
+.dj-weg img {
+  display: block;
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 128px;
+  height: auto;
+  aspect-ratio: 150 / 170;
+  margin: 0 auto;
+}
+
+/* Heller Fleck hinter einem Tier, dessen Station geschafft ist */
+.dj-weg .da a::before {
+  content: "";
+  position: absolute;
+  inset: 0 4% -4px;
+  border-radius: 46% 46% 12px 12px;
+  background: radial-gradient(circle at 50% 55%, #f6fbdc 0 46%, transparent 72%);
+}
+
+.dj-weg b {
+  display: grid;
+  position: absolute;
+  bottom: -26px;
+  left: 50%;
+  z-index: 2;
+  place-items: center;
+  width: 31px;
+  height: 31px;
+  border: 3px solid var(--ink);
+  border-radius: 50%;
+  background: #fff;
+  font-size: 14.5px;
+  line-height: 1;
+  transform: translateX(-50%);
+}
+
+.dj-weg .da b {
+  background: #6bbf3a;
+}
+
+.dj-weg a:hover b,
+.dj-weg a:focus-visible b,
+.dj-weg .hier b {
+  background: #ffe14d;
+}
+
+.dj-weg a:focus-visible {
+  outline: 3px solid #ffe14d;
+  outline-offset: 3px;
+  border-radius: 10px;
+}
+
+/* Flo hängt neben der Nummer an der Liane */
+.dj-flo {
+  position: absolute;
+  bottom: -72px;
+  left: calc(50% + 12px);
+  z-index: 3;
+  width: 84px;
+}
+
+.dj-weg .dj-flo img {
+  aspect-ratio: 190 / 130;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .dj-flo {
+    transform-origin: 60% 8%;
+    animation: dj-schaukel 5s ease-in-out infinite;
+  }
+
+  .dj-weg .da a:hover > img {
+    transform: translateY(-5px);
+    transition: transform 0.15s;
+  }
+}
+
+@keyframes dj-schaukel {
+  0%,
+  100% {
+    transform: rotate(-3deg);
+  }
+
+  50% {
+    transform: rotate(4deg);
+  }
+}
+
+.dj-unten {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 0.92fr);
+  gap: 22px 30px;
+  align-items: center;
+  padding: 20px 24px 22px;
+  border-top: 3px solid var(--ink);
+}
+
+.dj-handy {
+  overflow: hidden;
+  border: 7px solid #2c363c;
+  border-radius: 24px;
+  background: #eef5ea;
+}
+
+.dj .dj-leiste {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 0;
+  padding: 8px 18px;
+  background: #2f7a16;
+  color: #fff;
+}
+
+.dj-balken {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 3px;
+  height: 20px;
+  vertical-align: -3px;
+}
+
+.dj-balken i {
+  width: 6px;
+  height: 100%;
+  border-radius: 1px;
+  background: currentcolor;
+  opacity: 0.28;
+}
+
+.dj-balken i:nth-child(1) {
+  height: 28%;
+}
+
+.dj-balken i:nth-child(2) {
+  height: 46%;
+}
+
+.dj-balken i:nth-child(3) {
+  height: 64%;
+}
+
+.dj-balken i:nth-child(4) {
+  height: 82%;
+}
+
+.dj-balken .an {
+  opacity: 1;
+}
+
+.dj-handy ul {
+  margin: 0;
+  padding: 10px 14px 12px;
+  list-style: none;
+}
+
+.dj-handy li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.dj-handy li + li {
+  margin-top: 8px;
+}
+
+.dj-handy img {
+  flex: none;
+  width: 44px;
+  height: 50px;
+  object-fit: contain;
+}
+
+.dj .dj-handy li p {
+  flex: 1;
+  margin: 0;
+  padding: 6px 13px 7px;
+  border: 2.5px solid var(--ink);
+  border-radius: 13px 13px 13px 3px;
+  background: #fff;
+  font-size: 15px;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+
+.dj-handy li b {
+  display: block;
+  color: #2f7a16;
+}
+
+.dj .dj-leer {
+  margin: 0;
+  padding: 34px 26px 38px;
+  text-align: center;
+}
+
+@media (max-width: 1000px) {
+  .dj-unten {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 620px) {
+  .dj-weg {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  .dj-wald {
+    padding-inline: 6px;
+  }
+
+  .dj-weg li {
+    padding-bottom: 54px;
+  }
+
+  .dj-weg li::after {
+    bottom: 40px;
+    height: 18px;
+  }
+
+  .dj-flo {
+    bottom: -62px;
+    left: 40%;
+    width: 68px;
+  }
+
+  .dj-unten {
+    padding: 16px 14px 18px;
+  }
+}

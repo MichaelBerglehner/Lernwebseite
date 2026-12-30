@@ -1,0 +1,1062 @@
+/* Spiele in Modul 1.9 (Der digitale Dschungel). Die Übersicht mit den Augen im Dunkeln steht in geschichten.css.
+   Alle Klassen beginnen mit w19-, dann kommt das Kürzel des Spiels:
+   cl Cleo, ge Gecko, tr Tricks, le Leiter, ne Netz, ad Admin, te Teamtext, fh Flos Handy */
+
+/* ---------- Cleo: Chance und Risiko ---------- */
+.w19-cl {
+  display: grid;
+  grid-template-columns: minmax(0, 0.72fr) minmax(0, 1fr);
+  gap: 6px 26px;
+  align-items: center;
+}
+
+.w19-cl .sp-fuss,
+.w19-ge .sp-fuss,
+.w19-tr .sp-fuss,
+.w19-le .sp-fuss,
+.w19-ne .sp-fuss,
+.w19-te .sp-fuss,
+.w19-fh .sp-fuss {
+  grid-column: 1 / -1;
+}
+
+.w19-cl-cleo {
+  padding: 10px 10px 12px;
+  border: var(--rand);
+  border-radius: 14px;
+  background: #e6f5cf;
+}
+
+.w19-cl-cleo svg {
+  display: block;
+  width: 100%;
+  max-width: 300px;
+  margin: 0 auto;
+}
+
+.w19-cl .auge circle {
+  fill: #fff;
+  stroke: var(--ink);
+  stroke-width: 3.4;
+}
+
+.w19-cl .auge .pupille {
+  fill: var(--ink);
+  stroke: none;
+}
+
+/* Das Auge, das gerade sucht, schaut zu den Karten */
+.w19-cl .auge:first-of-type .pupille {
+  transform: translate(-5px, -3px);
+}
+
+.w19-cl .auge:last-of-type .pupille {
+  transform: translate(5px, 3px);
+}
+
+.w19-cl[data-was="chance"] .auge:first-of-type .pupille,
+.w19-cl[data-was="risiko"] .auge:last-of-type .pupille {
+  transform: translate(5px, 0);
+}
+
+.w19-cl[data-was="risiko"] .auge:first-of-type .pupille,
+.w19-cl[data-was="chance"] .auge:last-of-type .pupille {
+  transform: translate(-3px, -5px);
+}
+
+.w19-cl[data-was="chance"] .auge:first-of-type circle:first-child {
+  fill: #cdf0b4;
+}
+
+.w19-cl[data-was="risiko"] .auge:last-of-type circle:first-child {
+  fill: #ffd0bd;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .w19-cl .auge .pupille {
+    transition: transform 0.25s;
+  }
+}
+
+.w19-cl-schild {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin: 8px 0 0;
+}
+
+.w19-cl-schild span {
+  padding: 3px 14px;
+  border: 2.5px solid var(--ink);
+  border-radius: 99px;
+  background: #fff;
+  font-weight: 700;
+  font-size: 0.86em;
+  opacity: 0.5;
+}
+
+.w19-cl[data-was="chance"] .chance,
+.w19-cl[data-was="beide"] .chance {
+  background: #8ed32b;
+  opacity: 1;
+}
+
+.w19-cl[data-was="risiko"] .risiko,
+.w19-cl[data-was="beide"] .risiko {
+  background: #ff9a7a;
+  opacity: 1;
+}
+
+.w19-cl h4 {
+  margin: 0 0 10px;
+  font-size: 1.3em;
+}
+
+.w19-cl-karten {
+  display: grid;
+  gap: 9px;
+}
+
+.inhalt .w19-cl-karten button {
+  min-height: 52px;
+  padding: 8px 14px;
+  border: var(--rand);
+  border-radius: 12px;
+  background: #fff;
+  color: var(--ink);
+  font:
+    600 17px/1.35 Poppins,
+    sans-serif;
+  text-align: left;
+}
+
+.inhalt .w19-cl-karten button:hover:not(:disabled) {
+  background: #ffe98a;
+}
+
+.inhalt .w19-cl-karten button.chance {
+  background: #bfe8a8;
+}
+
+.inhalt .w19-cl-karten button.risiko {
+  background: #ffc9b5;
+}
+
+.inhalt .w19-cl-karten button:disabled:not(.chance, .risiko) {
+  color: #69757b;
+}
+
+/* ---------- Gecko: fünf Zehen ---------- */
+.w19-ge {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 6px 24px;
+  align-items: center;
+}
+
+.w19-post {
+  padding: 12px 16px 14px;
+  border: var(--rand);
+  border-radius: 14px;
+  background: #fff;
+}
+
+.w19-post p {
+  margin: 0;
+}
+
+.w19-post-kopf {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.w19-post-kopf i {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: #8a5bd0;
+  color: #fff;
+  font-style: normal;
+  font-weight: 700;
+}
+
+.w19-post-kopf b {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.w19-post-kopf small {
+  margin-left: auto;
+  color: #5d6b75;
+  text-align: right;
+}
+
+.spk .w19-post-text {
+  margin-top: 8px;
+  font-size: 1.12em;
+}
+
+.spk .w19-post-bild {
+  margin-top: 10px;
+  padding: 10px;
+  border-radius: 10px;
+  background: #dbeef8;
+  font-size: 44px;
+  line-height: 1.15;
+  text-align: center;
+}
+
+.w19-ge-fund {
+  min-height: 120px;
+  padding-top: 10px;
+}
+
+.w19-ge-fund p {
+  margin: 0 0 8px;
+}
+
+.w19-ge-fuss {
+  display: block;
+  width: 100%;
+}
+
+.w19-ge-fuss path {
+  fill: none;
+  stroke-linecap: round;
+}
+
+.w19-ge-fuss .haut,
+.w19-ge-fuss .rand {
+  stroke: #43b3b0;
+  stroke-width: 26;
+}
+
+.w19-ge-fuss .rand {
+  stroke: var(--ink);
+  stroke-width: 36;
+}
+
+.w19-ge-fuss .dick {
+  stroke-width: 40;
+}
+
+.w19-ge-fuss .ballen {
+  fill: #43b3b0;
+}
+
+.w19-ge-fuss [role="button"] {
+  cursor: pointer;
+}
+
+.w19-ge-fuss [role="button"] circle {
+  fill: #d7f3e6;
+  stroke: var(--ink);
+  stroke-width: 5;
+}
+
+.w19-ge-fuss [role="button"] path {
+  stroke: #9fd9cf;
+  stroke-width: 3;
+}
+
+.w19-ge-fuss text {
+  fill: var(--ink);
+  font:
+    700 17px Poppins,
+    sans-serif;
+  text-anchor: middle;
+}
+
+.w19-ge-fuss [role="button"]:hover circle,
+.w19-ge-fuss .an circle {
+  fill: #ffe14d;
+}
+
+.w19-ge-fuss [role="button"]:focus-visible {
+  outline: 0;
+}
+
+.w19-ge-fuss [role="button"]:focus-visible circle {
+  stroke: #1d5fa8;
+  stroke-width: 8;
+}
+
+.w19-ge-fuss .gut circle {
+  fill: #a9e08a;
+}
+
+.w19-ge-fuss .faul circle {
+  fill: #ff9a7a;
+}
+
+.w19-ge-fuss .gut path,
+.w19-ge-fuss .faul path {
+  stroke: none;
+}
+
+/* ---------- Tricks in der Zeitung ---------- */
+.w19-tr {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 200px;
+  gap: 6px 22px;
+  align-items: center;
+}
+
+.w19-blatt {
+  padding: 14px 20px 16px;
+  border: var(--rand);
+  border-radius: 4px;
+  background: #fffdf3;
+  box-shadow: 5px 5px 0 #d9d2b8;
+  font-size: 0.95em;
+  line-height: 1.75;
+}
+
+.spk .w19-blatt p {
+  margin: 0 0 6px;
+}
+
+.spk .w19-blatt-kopf {
+  margin: 0;
+  border-bottom: 3px solid var(--ink);
+  font-weight: 700;
+  font-size: 1.32em;
+  line-height: 1.3;
+  text-align: center;
+}
+
+.spk .w19-blatt-datum {
+  margin: 2px 0 8px;
+  font-size: 0.8em;
+  line-height: 1.4;
+  text-align: center;
+}
+
+.w19-blatt h4 {
+  margin: 0 0 8px;
+  font-size: 1.24em;
+  line-height: 1.55;
+}
+
+.w19-blatt figure {
+  float: right;
+  width: 42%;
+  margin: 4px 0 4px 16px;
+}
+
+.w19-blatt figure img {
+  display: block;
+  width: 100%;
+  border: 2.5px solid var(--ink);
+}
+
+.w19-blatt figcaption {
+  font-size: 0.82em;
+  line-height: 1.6;
+}
+
+.w19-blatt mark {
+  padding: 1px 4px;
+  border-radius: 5px;
+  background: #ffe98a;
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.w19-blatt mark:hover:not(.da) {
+  background: #ffd21f;
+}
+
+.w19-blatt mark:focus-visible {
+  outline: 3px solid #1d5fa8;
+}
+
+.w19-blatt mark.an {
+  background: #ffc021;
+  box-shadow: 0 0 0 2.5px var(--ink);
+}
+
+.w19-blatt mark.da {
+  background: #ffc9b5;
+  cursor: default;
+}
+
+.w19-blatt mark.da::after {
+  content: attr(data-name);
+  margin-left: 5px;
+  padding: 0 7px;
+  border-radius: 99px;
+  background: #a5140d;
+  color: #fff;
+  font-weight: 700;
+  font-size: 0.8em;
+  white-space: nowrap;
+}
+
+.w19-tr-liste {
+  display: grid;
+  gap: 9px;
+}
+
+.inhalt .w19-tr-liste button {
+  min-height: 48px;
+  padding: 6px 12px;
+  border: var(--rand);
+  border-radius: 12px;
+  background: #fff;
+  color: var(--ink);
+  font:
+    700 16px/1.3 Poppins,
+    sans-serif;
+}
+
+.inhalt .w19-tr-liste button:hover:not(:disabled) {
+  background: #ffe98a;
+}
+
+.inhalt .w19-tr-liste button:disabled {
+  color: #69757b;
+}
+
+.inhalt .w19-tr-liste .weg {
+  background: #eceff0;
+  text-decoration: line-through;
+}
+
+/* ---------- Leiter: raus aus der Kanne ---------- */
+.w19-le {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1fr);
+  gap: 6px 26px;
+  align-items: center;
+}
+
+.w19-le-bild {
+  display: block;
+  width: 100%;
+  max-width: 330px;
+  margin: 0 auto;
+}
+
+.w19-le-sprossen path {
+  stroke: var(--ink);
+  stroke-width: 11;
+  stroke-linecap: round;
+}
+
+.w19-le-sprossen path:last-child {
+  stroke: #8a5a33;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .w19-le-flo {
+    transition: transform 0.5s;
+  }
+}
+
+.spk .w19-le-karte {
+  display: grid;
+  place-items: center;
+  min-height: 130px;
+  margin: 0 0 14px;
+  padding: 14px 18px;
+  border: var(--rand);
+  border-radius: 14px;
+  background: #fff6d6;
+  font-weight: 600;
+  font-size: 1.12em;
+  text-align: center;
+}
+
+.w19-le .sp-wahl button {
+  flex: 1;
+}
+
+/* ---------- Radas Netz ---------- */
+.w19-ne {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 0.92fr);
+  gap: 6px 24px;
+  align-items: center;
+}
+
+.w19-ne-netz {
+  position: relative;
+  aspect-ratio: 1 / 0.92;
+  border: var(--rand);
+  border-radius: 14px;
+  background: #efe6fb;
+}
+
+.w19-ne-netz svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.w19-ne-netz svg path {
+  fill: none;
+  stroke: #fff;
+  stroke-width: 0.8;
+}
+
+.w19-ne-netz .spur path {
+  stroke: #a5140d;
+  stroke-width: 1.3;
+}
+
+.w19-ne-netz .spur .einzeln {
+  stroke: #7a8790;
+  stroke-dasharray: 2 2;
+}
+
+.w19-ne-netz img {
+  position: absolute;
+  top: 48%;
+  left: 50%;
+  width: 27%;
+  transform: translate(-50%, -52%);
+}
+
+/* Eine Webseite im Netz: runder Knopf mit Zeichen, darunter der Name */
+.inhalt .w19-ne-netz button {
+  position: absolute;
+  display: grid;
+  justify-items: center;
+  min-width: 0;
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  font:
+    700 12.5px/1.2 Poppins,
+    sans-serif;
+  transform: translate(-50%, -50%);
+}
+
+.w19-ne-netz button span {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  margin-bottom: 1px;
+  border: 3px solid var(--ink);
+  border-radius: 50%;
+  background: #fff;
+  font-size: 23px;
+  line-height: 1;
+}
+
+.w19-ne-netz button:hover:not(:disabled) span {
+  background: #ffe14d;
+}
+
+.w19-ne-netz button:disabled span {
+  background: #e4e9ec;
+}
+
+.w19-ne-cookies {
+  margin: 0 0 8px;
+}
+
+.inhalt .w19-ne-cookies button {
+  min-height: 42px;
+  padding: 4px 16px 4px 58px;
+  border: 0;
+  background:
+    radial-gradient(circle at 34px 50%, #fff 0 8px, transparent 8.5px),
+    linear-gradient(#2f7a16, #2f7a16) 10px 50% / 36px 22px no-repeat;
+  color: var(--ink);
+  font:
+    700 16px Poppins,
+    sans-serif;
+}
+
+.inhalt .w19-ne-cookies [aria-checked="false"] {
+  background:
+    radial-gradient(circle at 22px 50%, #fff 0 8px, transparent 8.5px),
+    linear-gradient(#7a8790, #7a8790) 10px 50% / 36px 22px no-repeat;
+}
+
+.w19-ne[data-teil="3"] .w19-ne-cookies [aria-checked="true"] {
+  border-radius: 10px;
+  box-shadow: 0 0 0 3px #ffc021;
+}
+
+.w19-ne-fenster,
+.w19-ne-buch {
+  margin-bottom: 10px;
+  padding: 9px 14px;
+  border: 2.5px solid var(--ink);
+  border-radius: 10px;
+  background: #fff;
+  font-size: 0.93em;
+}
+
+.w19-ne-buch {
+  background: #fff6d6;
+}
+
+.w19-ne-buch ul {
+  margin: 4px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.w19-ne-frage p {
+  margin: 0 0 7px;
+}
+
+/* Solange eine Frage offen ist, bleiben nur das Notizbuch und die Frage stehen */
+.w19-ne.fragt .w19-ne-cookies,
+.w19-ne.fragt .w19-ne-fenster {
+  display: none;
+}
+
+.inhalt .w19-ne-frage button,
+.inhalt .w19-te-feld > button {
+  display: block;
+  width: 100%;
+  min-height: 44px;
+  margin: 0 0 7px;
+  padding: 6px 13px;
+  border: 2.5px solid var(--ink);
+  border-radius: 10px;
+  background: #fff;
+  color: var(--ink);
+  font:
+    600 15.5px/1.35 Poppins,
+    sans-serif;
+  text-align: left;
+}
+
+.inhalt .w19-ne-frage button:hover:not(:disabled),
+.inhalt .w19-te-feld > button:hover:not(:disabled) {
+  background: #ffe98a;
+}
+
+.inhalt .w19-ne-frage button:disabled,
+.inhalt .w19-te-feld > button:disabled:not(.ja) {
+  background: #eceff0;
+  color: #69757b;
+}
+
+/* ---------- Admin der Affenbande ---------- */
+.w19-ad-kopf {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 5px 16px;
+  border: var(--rand);
+  border-radius: 14px 14px 0 0;
+  background: #2f7a16;
+  color: #fff;
+}
+
+.w19-ad-kopf img {
+  width: 52px;
+  height: 46px;
+  border: 0;
+  border-radius: 10px;
+  background: #fdebd0;
+  object-fit: cover;
+}
+
+.w19-ad-stimmung {
+  position: relative;
+  flex: none;
+  width: 190px;
+  height: 22px;
+  margin-left: auto;
+  overflow: hidden;
+  border: 2.5px solid var(--ink);
+  border-radius: 99px;
+  background: #fff;
+}
+
+.w19-ad-stimmung i {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: var(--s);
+  background: #ffc021;
+}
+
+.w19-ad-stimmung::after {
+  content: "Stimmung";
+  position: absolute;
+  inset: 0;
+  color: var(--ink);
+  font:
+    700 12px/17px Poppins,
+    sans-serif;
+  text-align: center;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .w19-ad-stimmung i {
+    transition: width 0.4s;
+  }
+}
+
+.w19-ad-chat {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 8px;
+  height: 262px;
+  margin: 0 0 12px;
+  padding: 12px 16px;
+  overflow: hidden;
+  border: var(--rand);
+  border-top: 0;
+  border-radius: 0 0 14px 14px;
+  background: #e9f3e4;
+  list-style: none;
+}
+
+.w19-ad-chat li {
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+}
+
+.w19-ad-chat img {
+  flex: none;
+  width: 46px;
+  height: 42px;
+  border: 0;
+}
+
+.spk .w19-ad-chat p {
+  margin: 0;
+  padding: 5px 13px 7px;
+  border: 2.5px solid var(--ink);
+  border-radius: 14px 14px 14px 3px;
+  background: #fff;
+  font-size: 0.95em;
+  line-height: 1.4;
+}
+
+.w19-ad-chat small {
+  margin-left: 8px;
+  color: #5d6b75;
+}
+
+.w19-ad-chat em {
+  display: block;
+  margin-top: 3px;
+  color: var(--ok);
+  font-weight: 600;
+  font-style: normal;
+}
+
+.w19-ad-chat .neu p {
+  box-shadow: 0 0 0 3px #ffc021;
+}
+
+.w19-ad-chat .fort span {
+  color: #69757b;
+  font-style: italic;
+}
+
+.w19-ad-chat .ok p,
+.w19-ad-chat .sanft p,
+.w19-ad-chat .fort p {
+  border-color: #7a8790;
+}
+
+/* ---------- Teamtext ---------- */
+.w19-te {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  gap: 6px 22px;
+  align-items: start;
+}
+
+.w19-te-doc {
+  border: var(--rand);
+  border-radius: 12px;
+  background: #fff;
+}
+
+.spk .w19-te-leiste {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin: 0;
+  padding: 5px 14px;
+  border-bottom: 3px solid var(--ink);
+  border-radius: 9px 9px 0 0;
+  background: #d9f1fc;
+}
+
+.w19-te-leiste span {
+  display: flex;
+  gap: 4px;
+}
+
+.w19-te-leiste img {
+  width: 38px;
+  height: 36px;
+  border: 0;
+}
+
+.w19-te-text {
+  padding: 14px 16px 6px;
+  font-size: 0.95em;
+}
+
+.spk .w19-te-text p {
+  position: relative;
+  margin: 0 0 10px;
+  padding: 2px 8px 2px 12px;
+  border-left: 5px solid var(--f);
+  line-height: 1.5;
+}
+
+.w19-te-text .weg {
+  color: transparent;
+  background: repeating-linear-gradient(135deg, #fff 0 8px, #f0dcdc 8px 16px);
+  user-select: none;
+}
+
+.w19-te-text .wieder {
+  background: #e3f5d8;
+}
+
+.w19-te-text .zweifel {
+  background: #ffe98a;
+}
+
+.w19-te-text em {
+  display: block;
+  margin-top: 4px;
+  padding: 4px 10px;
+  border: 2px solid var(--ink);
+  border-radius: 9px;
+  background: #fff6d6;
+  font-style: normal;
+  font-size: 0.92em;
+}
+
+.w19-te-feld > p {
+  margin: 0 0 10px;
+}
+
+.w19-te-feld label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 9px;
+  font-weight: 700;
+}
+
+.w19-te-feld select,
+.w19-fh select {
+  min-height: 44px;
+  padding: 4px 10px;
+  border: 2.5px solid var(--ink);
+  border-radius: 10px;
+  background: #fff;
+  font:
+    600 16px Poppins,
+    sans-serif;
+}
+
+.inhalt .w19-te-feld > button.ja {
+  background: #bfe8a8;
+}
+
+.inhalt .w19-te-feld > button.fertig {
+  width: auto;
+  border-color: var(--fach);
+  background: var(--fach);
+  color: #fff;
+  font-weight: 700;
+}
+
+/* ---------- Flos Handy ---------- */
+.w19-fh {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  gap: 6px 20px;
+  align-items: start;
+}
+
+.w19-fh-handy {
+  padding: 6px 12px 12px;
+  border: 8px solid #2c363c;
+  border-radius: 26px;
+  background: #fff;
+}
+
+.spk .w19-fh-leiste {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 0;
+  padding: 2px 8px 5px;
+  font-size: 0.86em;
+}
+
+.w19-fh-leiste b {
+  font-size: 1.2em;
+}
+
+.w19-fh ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.w19-fh-handy li {
+  display: grid;
+  grid-template-columns: minmax(0, 0.92fr) minmax(0, 1fr);
+  gap: 6px;
+  align-items: center;
+  padding: 3px 6px;
+  border-top: 2px solid #dfe5e8;
+  font-size: 0.92em;
+  line-height: 1.25;
+}
+
+.w19-fh-handy label {
+  font-weight: 600;
+}
+
+.w19-fh select {
+  width: 100%;
+  min-width: 0;
+  min-height: 38px;
+  border-width: 2px;
+  font-size: 15px;
+}
+
+.w19-fh-handy .ja {
+  background: #e3f5d8;
+}
+
+.w19-fh-handy .ja select {
+  border-color: #7a8790;
+  background: #fff;
+  color: var(--ink);
+  opacity: 1;
+}
+
+.w19-fh-handy .nein {
+  background: #fbe3df;
+}
+
+.w19-fh-kopf {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.w19-fh-kopf img {
+  flex: none;
+  width: 96px;
+  height: 108px;
+  border: 0;
+}
+
+.w19-fh-kopf p {
+  margin: 0;
+  padding: 8px 14px;
+  border: 2.5px solid var(--ink);
+  border-radius: 14px 14px 14px 3px;
+  background: #fff;
+}
+
+.w19-fh-weiss li {
+  position: relative;
+  padding: 4px 6px 4px 26px;
+  font-size: 0.95em;
+  line-height: 1.35;
+}
+
+.w19-fh-weiss li::before {
+  content: "";
+  position: absolute;
+  top: 9px;
+  left: 6px;
+  width: 11px;
+  height: 11px;
+  border: 2px solid var(--ink);
+  border-radius: 50%;
+  background: #ff9a7a;
+}
+
+.w19-fh-weiss .weg {
+  color: #8a959b;
+  text-decoration: line-through;
+}
+
+.w19-fh-weiss .weg::before {
+  background: #8ed32b;
+}
+
+/* ---------- Schmale Bildschirme ---------- */
+@container spiel (max-width: 560px) {
+  .w19-cl,
+  .w19-ge,
+  .w19-tr,
+  .w19-le,
+  .w19-te {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .w19-cl-cleo svg {
+    max-width: 190px;
+  }
+
+  .w19-ge-fuss {
+    max-width: 320px;
+    margin: 0 auto;
+  }
+
+  .w19-tr-liste {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .w19-le-bild {
+    max-width: 230px;
+  }
+
+  .w19-blatt {
+    padding: 10px 12px 12px;
+  }
+
+  .w19-ad-stimmung {
+    width: 110px;
+  }
+
+  .w19-ad-kopf {
+    padding-inline: 10px;
+    gap: 9px;
+  }
+
+  .w19-ad-kopf b {
+    font-size: 0.92em;
+    white-space: nowrap;
+  }
+
+  .w19-ge-fund {
+    min-height: 0;
+  }
+}
+
+@container spiel (max-width: 440px) {
+  .w19-ne,
+  .w19-fh {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

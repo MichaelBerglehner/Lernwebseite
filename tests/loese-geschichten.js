@@ -127,6 +127,137 @@ async ([name, d]) => {
         weiter();
       }
     },
+
+    // ---------- 1.9 ----------
+    async cleo(d) {
+      for (const r of d.runden) {
+        const b = t => A(".w19-cl-karten button").find(b => b.textContent == t);
+        klick(b(r.risiko));
+        satz();
+        klick(b(r.sonst[0]));
+        satz();
+        klick(b(r.chance));
+        satz();
+        klick(b(r.sonst[1]));
+        satz();
+        klick(b(r.risiko));
+        satz();
+        weiter();
+      }
+    },
+    async gecko(d) {
+      for (const p of d.posts) {
+        for (let j = 4; j >= 0; j--) {
+          klick(A("[data-j]")[j]);
+          klick(q(`[data-u="${1 - p.funde[j][1]}"]`));
+          satz();
+          klick(q(`[data-u="${p.funde[j][1]}"]`));
+          satz();
+        }
+        klick(q(`[data-e="${+!p.echt}"]`));
+        satz();
+        klick(q(`[data-e="${+p.echt}"]`));
+        satz();
+        weiter();
+      }
+    },
+    async tricks(d) {
+      for (const m of A("mark")) {
+        klick(m);
+        satz();
+        const falsch = A("[data-n]").find(b => b.dataset.n != m.dataset.t && !b.disabled);
+        if (falsch) {
+          klick(falsch);
+          satz();
+        }
+        klick(q(`[data-n="${m.dataset.t}"]`));
+        satz();
+      }
+    },
+    async leiter(d) {
+      let n = 0;
+      while (!q(".w19-le-karte").textContent.includes("draußen")) {
+        const k = d.karten.find(k => k[0] == q(".w19-le-karte").innerHTML.replace(/&nbsp;/g, " "));
+        klick(q(`[data-h="${n++ % 4 == 1 ? 1 - k[1] : k[1]}"]`));
+        satz();
+        weiter();
+        if (n > 40) throw new Error("leiter: kein Ende");
+      }
+    },
+    async netz() {
+      const seite = i => klick(A("[data-i]")[i]);
+      const frage = () => {
+        klick(q('[data-a="1"]'));
+        satz();
+        klick(q('[data-a="0"]'));
+        satz();
+      };
+      for (const i of [0, 0, 3, 4]) {
+        seite(i);
+        satz();
+      }
+      frage();
+      weiter();
+      seite(1); // mit Cookies geht es nicht weiter
+      satz();
+      klick(q("[role=switch]"));
+      for (const i of [1, 5, 2]) {
+        seite(i);
+        satz();
+      }
+      frage();
+    },
+    async admin(d) {
+      for (const m of d.nachrichten) {
+        for (const w of [0, 1, 2])
+          if (w != m.soll) {
+            klick(q(`[data-w="${w}"]`));
+            satz();
+          }
+        klick(q(`[data-w="${m.soll}"]`));
+        satz();
+        weiter();
+      }
+    },
+    async teamtext(d) {
+      const recht = (n, r) => (q(`[data-r=${n}]`).value = r);
+      const fertig = () => {
+        klick(q(".fertig"));
+        satz();
+      };
+      fertig();
+      for (const [a, b] of [
+        ["ansehen", "ansehen"],
+        ["bearbeiten", "bearbeiten"],
+        ["bearbeiten", "kommentieren"],
+        ["bearbeiten", "ansehen"],
+      ]) {
+        recht("Ameisen", a);
+        recht("Arabella", b);
+        fertig();
+      }
+      weiter();
+      for (const W of [d.verlauf, d.kommentar.wahl, d.link.wahl]) {
+        W.forEach((x, i) => {
+          if (x[2]) return;
+          klick(q(`[data-a="${i}"]`));
+          satz();
+        });
+        klick(q(`[data-a="${W.findIndex(x => x[2])}"]`));
+        satz();
+        weiter();
+      }
+    },
+    async flohandy(d) {
+      A("select").forEach((s, i) => {
+        const p = d.punkte[i];
+        for (const v of [...p.wahl.keys()].filter(v => v != p.gut).concat(p.gut)) {
+          s.value = v;
+          s.dispatchEvent(new Event("change"));
+          satz();
+        }
+      });
+    },
   };
   if (!LOESER[name]) throw new Error("Kein Lösungsweg für " + name);
   await LOESER[name](d);

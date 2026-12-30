@@ -1,6 +1,6 @@
 # Titelbilder, Zeichnungen und fertige Fotos fuer Modul 2.8.1
 from ort import *;import os,math,re,cv2,numpy as np;os.chdir(SEITE)
-_q=open(HIER+'bilder-1-9.py').read().split('\n');exec('\n'.join(_q[:next(i for i,z in enumerate(_q) if z.startswith('sv='))]))
+exec(open(HIER+'zeichnen_titelbilder.py').read())
 sv=lambda n,b:save(f'i281-{n}',b)
 INK='#111'
 def birne(x,y,an):return (''.join(L(f'M{x+38*math.cos(a):.0f} {y+38*math.sin(a):.0f}L{x+47*math.cos(a):.0f} {y+47*math.sin(a):.0f}',4,'#ffd21f') for a in(-2.6,-2.05,-1.57,-1.1,-.55)) if an else '')+ci(x,y,30,'#ffd21f' if an else '#5d6b86',4)+L(f'M{x-8} {y+6}L{x-4} {y-8} {x} {y+2} {x+4} {y-8} {x+8} {y+6}',2.5)+r(x-12,y+26,24,18,'#aab4bf',3,3)
