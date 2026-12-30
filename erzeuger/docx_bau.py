@@ -44,7 +44,10 @@ def emu(cm):
     return round(cm * 360000)
 
 
-def rpr(schrift=None, groesse=None, farbe=None, fett=False, kursiv=False, unter=False, gross=False, **_):
+def rpr(
+    schrift=None, groesse=None, farbe=None, fett=False, kursiv=False, unter=False, gross=False, ungeprueft=False, **_
+):
+    """ungeprueft: Die Rechtschreibprüfung lässt diesen Text in Ruhe"""
     t = ""
     if schrift:
         t += f'<w:rFonts w:ascii="{schrift}" w:hAnsi="{schrift}" w:cs="{schrift}"/>'
@@ -54,6 +57,8 @@ def rpr(schrift=None, groesse=None, farbe=None, fett=False, kursiv=False, unter=
         t += "<w:i/><w:iCs/>"
     if gross:
         t += "<w:caps/>"
+    if ungeprueft:
+        t += "<w:noProof/>"
     if farbe:
         t += f'<w:color w:val="{farbe}"/>'
     if groesse:
@@ -161,7 +166,7 @@ def ppr(
 
 def absatz_xml(teile, **f):
     teile = teile if isinstance(teile, list) else [teile]
-    z = {k: f.get(k) for k in ("schrift", "groesse", "farbe", "fett", "kursiv", "unter", "gross")}
+    z = {k: f.get(k) for k in ("schrift", "groesse", "farbe", "fett", "kursiv", "unter", "gross", "ungeprueft")}
     p = ppr(**f)
     marke = rpr(**z)
     return f"<w:p>{f'<w:pPr>{p}{marke}</w:pPr>' if p or marke else ''}{''.join(lauf(t, **z) for t in teile if t)}</w:p>"
@@ -230,7 +235,8 @@ class Dokument:
         return self
 
     def tabelle(self, zeilen, breiten, hoehe=None, aussen=None, kopf=None, ausrichtung=None, linien="auto", **f):
-        """zeilen: Listen mit Zellen. Eine Zelle ist ein Text oder (Text, {spannt, fuellung, vaus, runter, …})"""
+        """zeilen: Listen mit Zellen. Eine Zelle ist ein Text oder (Text, {spannt, fuellung, vaus, runter, …})
+        hoehe: für alle Zeilen oder eine Liste mit einer Höhe je Zeile"""
         rand = ""
         if aussen or linien != "auto":
             a = f'w:val="single" w:sz="{round((aussen or 0.5) * 8)}" w:space="0" w:color="{linien}"'
@@ -244,8 +250,9 @@ class Dokument:
         t += f'<w:jc w:val="{RICHTUNG[ausrichtung]}"/>' if ausrichtung else ""
         t += f'{rand}<w:tblLook w:val="04A0" w:firstRow="1" w:lastRow="0" w:firstColumn="1" w:lastColumn="0" w:noHBand="0" w:noVBand="1"/></w:tblPr>'
         t += "<w:tblGrid>" + "".join(f'<w:gridCol w:w="{tw(b)}"/>' for b in breiten) + "</w:tblGrid>"
-        for z in zeilen:
-            h = f'<w:trPr><w:trHeight w:val="{tw(hoehe)}"/></w:trPr>' if hoehe else ""
+        for i, z in enumerate(zeilen):
+            cm = hoehe[i] if isinstance(hoehe, list) else hoehe
+            h = f'<w:trPr><w:trHeight w:val="{tw(cm)}"/></w:trPr>' if cm else ""
             t += f"<w:tr>{h}"
             sp = 0
             for c in z:

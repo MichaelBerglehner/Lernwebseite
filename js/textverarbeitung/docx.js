@@ -10,8 +10,10 @@
                rahmen }
    tabellen    { spalten, zeilen: [{ hoehe, zellen: [{ text, absaetze, spannt, senkrecht, fuellung, vAus, breite }] }],
                aussen } aussen: Dicke der Außenlinie in Punkt
-   bilder      { alt, breite, hoehe, verzerrt, umbruch, geschnitten } Maße in cm, verzerrt: 1 = richtig
-               umbruch: zeile, quadrat, eng, obenunten, hinter oder vor
+   bilder      { alt, breite, hoehe, verzerrt, umbruch, geschnitten, datei, nr } Maße in cm, verzerrt: 1 = richtig
+               umbruch: zeile, quadrat, eng, obenunten, hinter oder vor. datei: Name im Archiv
+               nr: die wievielte Zeichnung im Dokument, auch bei Formen. absaetze zählen sie mit objekte
+               links: Abstand vom linken Rand des Papiers, auch bei Formen. null = steht in der Zeile
    formen      { art, text, farbe, breite, hoehe, textfeld, ebene, linie, zeichen, absaetze }
    kopf, fuss  { text, seitenzahl, absaetze } und kopf1, fuss1 für die erste Seite, falls sie anders ist
    ersteAnders true, wenn „Erste Seite anders“ eingeschaltet ist
@@ -386,7 +388,7 @@ const DOCX = (() => {
     async function objekte(x, bez) {
       const bilder = [];
       const formen = [];
-      for (const z of alle(x, "drawing")) {
+      for (const [nr, z] of alle(x, "drawing").entries()) {
         const rahmen = kind(z, "anchor") || kind(z, "inline");
         if (!rahmen) continue;
         const fest = rahmen.localName == "inline";
@@ -397,7 +399,12 @@ const DOCX = (() => {
         const aus = kind(rahmen, "extent");
         const ebene = zahl(rahmen, "relativeHeight");
         const stelle = n => (parseFloat(pfad(rahmen, n, "posOffset")?.textContent) || 0) / EMU;
-        const lage = { x: stelle("positionH"), y: stelle("positionV") };
+        const lage = {
+          x: stelle("positionH"),
+          y: stelle("positionV"),
+          vonX: att(kind(rahmen, "positionH"), "relativeFrom"),
+          ausX: pfad(rahmen, "positionH", "align")?.textContent.trim(),
+        };
         for (const b of alle(rahmen, "pic")) {
           if (b.namespaceURI && !/picture/.test(b.namespaceURI)) continue;
           const g = pfad(b, "spPr", "xfrm", "ext") || aus;
@@ -413,6 +420,9 @@ const DOCX = (() => {
             hoehe: zahl(g, "cy") / EMU,
             verzerrt: bb > 0 && hh > 0 && zahl(g, "cy") ? zahl(g, "cx") / zahl(g, "cy") / (bb / hh) : 1,
             geschnitten: rand.some(k => k > 0.004),
+            rand,
+            datei: d,
+            nr,
             umbruch,
             ebene,
             ...lage,
@@ -441,7 +451,10 @@ const DOCX = (() => {
                   ? formFarbe(eins(kind(sp, "gradFill"), "gs"))
                   : formFarbe(pfad(w, "style", "fillRef")),
             linie: !pfad(sp, "ln", "noFill"),
+            vonX: lage.vonX,
+            ausX: lage.ausX,
             textfeld: /^(1|true)$/.test(att(kind(w, "cNvSpPr"), "txBox") || ""),
+            nr,
             breite: zahl(g, "cx") / EMU,
             hoehe: zahl(g, "cy") / EMU,
             umbruch,
@@ -502,6 +515,19 @@ const DOCX = (() => {
       quer: zahl(g, "w") > zahl(g, "h"),
       rahmen: !!kind(A, "pgBorders")?.children.length,
     };
+    // Wo steht ein Bild oder eine Form auf dem Blatt? Word rechnet vom Papier, vom Seitenrand oder von der Spalte aus
+    const blatt = d.seite;
+    [...d.bilder, ...d.formen].forEach(o => {
+      const papier = o.vonX == "page";
+      const breite = papier ? blatt.breite : blatt.breite - blatt.links - blatt.rechts;
+      const ab = papier ? 0 : blatt.links;
+      const frei = breite - o.breite;
+      o.links =
+        o.umbruch == "zeile"
+          ? null
+          : ({ left: ab, inside: ab, center: ab + frei / 2, right: ab + frei, outside: ab + frei }[o.ausX] ??
+            ab + o.x);
+    });
     d.ersteAnders = an(kind(A, "titlePg"));
     const leer = () => ({ text: "", seitenzahl: false, datum: false, absaetze: [], bilder: [], formen: [] });
     const rand = async (art, typ) => {
