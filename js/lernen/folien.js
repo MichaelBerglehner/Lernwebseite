@@ -113,11 +113,14 @@ const FOLIEN = (() => {
         k.style.zoom = "";
         return;
       }
+      // Gemessen wird ohne Bildlaufleiste. Sonst nimmt sie selbst Platz weg und bleibt stehen, obwohl alles passt.
+      t.style.overflow = "hidden";
       let s = nurKleiner ? +k.style.zoom || max : max;
       for (; ; s -= 0.05) {
         k.style.zoom = s.toFixed(2);
-        if (s < 0.8 || (t.scrollHeight <= t.clientHeight + 1 && t.scrollWidth <= t.clientWidth + 1)) break;
+        if (s < 0.8 || (t.scrollHeight <= t.clientHeight && t.scrollWidth <= t.clientWidth)) break;
       }
+      t.style.overflow = "";
     });
   }
 

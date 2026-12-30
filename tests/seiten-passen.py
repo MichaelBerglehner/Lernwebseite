@@ -1,4 +1,5 @@
 # Prüft die Seitenansicht: passt jede Seite auf den Bildschirm? (ohne und mit geöffneter Lösung)
+# Die Bildlaufleisten sind an wie in Windows, denn auch sie brauchen Platz.
 from seite import *
 import sys,json,os
 from playwright.sync_api import sync_playwright
@@ -6,7 +7,7 @@ U=('file://'+SEITE)
 G=[(1366,620),(1280,585),(1024,690),(1180,740),(1920,940),(820,1106),(390,664)]
 if len(sys.argv)>1:G=[tuple(map(int,a.split('x'))) for a in sys.argv[1:]]
 with sync_playwright() as p:
-    b=p.chromium.launch(executable_path='/usr/bin/google-chrome',args=['--no-sandbox','--allow-file-access-from-files'])
+    b=p.chromium.launch(executable_path='/usr/bin/google-chrome',args=['--no-sandbox','--allow-file-access-from-files'],ignore_default_args=['--hide-scrollbars'])
     for w,h in G:
         g=b.new_page(viewport={'width':w,'height':h});g.route('https://**',lambda r:r.abort());g.add_init_script('window.NUR='+json.dumps(os.environ.get('NUR','')));E=[];g.on('pageerror',lambda e:E.append(str(e)));res=[];zahl=0
         for f in('informatik','mathe'):
@@ -15,7 +16,7 @@ with sync_playwright() as p:
              const gross=innerWidth>=900&&innerHeight>=520;
              const schau=(art)=>{const f=document.querySelector('.folie:not([hidden])'),a=f.querySelector('.feld'),s=f.querySelector('.seite'),z=+a.firstElementChild.style.zoom||1,zs=+s.firstElementChild.style.zoom||1,h2=f.querySelector('h2'),max=Math.min(1.45,Math.max(1,Math.min(innerWidth/1366,innerHeight/680)));const m=[];
                if(document.documentElement.scrollWidth>innerWidth)m.push('breit');
-               if(gross){if(document.documentElement.scrollHeight>innerHeight)m.push('Seite rollt');if(a.scrollHeight>a.clientHeight+1)m.push('Feld '+a.scrollHeight+'/'+a.clientHeight);const tippt=f.matches('.f-tippen'),sd=f.querySelector('.tb-schild');/* dort liegt die Hilfe ueber der Seite */if(sd&&(sd.scrollHeight>sd.clientHeight+1||sd.scrollWidth>sd.clientWidth+1))m.push('Schild '+sd.scrollWidth+'x'+sd.scrollHeight+' statt '+sd.clientWidth+'x'+sd.clientHeight);if(!tippt&&s.scrollHeight>s.clientHeight+1)m.push('Leiste '+s.scrollHeight+'/'+s.clientHeight);if(!tippt&&z/max<.89)m.push('klein '+(z/max).toFixed(2));if(!tippt&&zs/max<.89)m.push('Leiste klein '+(zs/max).toFixed(2))}
+               if(gross){if(document.documentElement.scrollHeight>innerHeight)m.push('Seite rollt');if(a.scrollHeight>a.clientHeight)m.push('Feld '+a.scrollHeight+'/'+a.clientHeight);const tippt=f.matches('.f-tippen'),sd=f.querySelector('.tb-schild');/* dort liegt die Hilfe ueber der Seite */if(sd&&(sd.scrollHeight>sd.clientHeight+1||sd.scrollWidth>sd.clientWidth+1))m.push('Schild '+sd.scrollWidth+'x'+sd.scrollHeight+' statt '+sd.clientWidth+'x'+sd.clientHeight);if(!tippt&&s.scrollHeight>s.clientHeight)m.push('Leiste '+s.scrollHeight+'/'+s.clientHeight);if(!tippt&&z/max<.89)m.push('klein '+(z/max).toFixed(2));if(!tippt&&zs/max<.89)m.push('Leiste klein '+(zs/max).toFixed(2))}
                else{const y=document.documentElement.scrollHeight;if(y>innerHeight*1.02)m.push('lang '+(y/innerHeight).toFixed(2))}
                if(m.length)aus.push([location.hash+art,m.join(', ')])};
              for(const k in KLASSEN)for(const x of KLASSEN[k]){const i=Array.isArray(x)?x[0]:x;if(fertig.has(i)||THEMEN[i].zu||window.NUR&&i!=window.NUR)continue;fertig.add(i);

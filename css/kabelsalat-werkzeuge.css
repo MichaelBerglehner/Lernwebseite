@@ -2803,6 +2803,13 @@
   vertical-align: middle;
 }
 
+@media (max-height: 660px) {
+  .ks-klein {
+    width: 30px;
+    height: 28px;
+  }
+}
+
 /* Drei Zahlen der Backup-Regel als große Kreise */
 .ks-321 {
   display: grid;
