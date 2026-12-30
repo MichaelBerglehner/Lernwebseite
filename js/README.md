@@ -61,7 +61,7 @@ Diese Dateien machen aus den Inhalten die fertigen Seiten. Oben in jeder Datei s
 | `ardubot.js` | schickt ein Programm per USB-Kabel auf den echten Ardubot und liest Messwerte |
 | `einrichten.js` | Seite `ardubot.html` |
 | `frei.js` | Seite `blockwerkstatt.html` |
-| `pruefung.js` | Prüfungsmodus: Öffnet man in der Blockwerkstatt eine Prüfungsdatei, erscheinen Aufgaben, Uhr und „Abgeben“. Die Aufgaben selbst stehen nicht auf der Webseite. Oben in der Datei steht der Aufbau. |
+| `pruefung.js` | Prüfungsmodus: Öffnet man in der Blockwerkstatt eine Prüfungsdatei, erscheinen Aufgaben, Uhr und „Abgeben“. Der Rahmen dazu ist `pruefungen/leistungsnachweis.js`. Die Aufgaben selbst stehen nicht auf der Webseite. Oben in der Datei steht der Aufbau. |
 | `fuehrerschein.js` | Führerschein über den Kacheln, Code mit 7 Zeichen, Ohren und Farbe, Ausdruck |
 | `aussehen.js` | zeichnet den Ardubot |
 | `klang.js` | Geräusche |
@@ -111,6 +111,7 @@ Diese Dateien machen aus den Inhalten die fertigen Seiten. Oben in jeder Datei s
 | `python.js` | ein kleines Python für den Browser, erklärt Fehler auf Deutsch |
 | `formeln.js` | rechnet Excel-Formeln nach und merkt, wenn Dollarzeichen fehlen |
 | `netz.js` | Netzwerke zum Reparieren mit IP-Adresse, Subnetzmaske, Gateway und DNS-Server |
+| `leistungsnachweis.js` | gemeinsamer Rahmen für Leistungsnachweise: Startseite, Aufgabenleiste, Uhr, Fragen, Speichern, „Abgeben“ und Weiterarbeiten |
 
 ## spiele
 
@@ -130,13 +131,16 @@ Diese Dateien machen aus den Inhalten die fertigen Seiten. Oben in jeder Datei s
 | `vektor.js`, `pfade.js`, `schriftformen.js` | Vektorwerkstatt, ähnlich wie Inkscape, mit Kurvenrechnung und Umrissen der Schriften |
 | `pixel.js` | Pixelwerkstatt, ähnlich wie GIMP |
 | `web.js`, `webcode.js` | Webwerkstatt: HTML und CSS schreiben, Fehler finden, als ZIP speichern |
+| `pruefung.js` | Prüfungsmodus für Vektorwerkstatt und Pixelwerkstatt: alle Schritte auf einmal, keine Tipps, kein „richtig“, keine fremden Dateien. Der Aufbau steht oben in der Datei. |
 
 **Nur ein paar Werkzeuge zeigen:** Mit `nur` bei einem Schritt sind Vektorwerkstatt und Pixelwerkstatt auf das Nötige verkleinert. Beispiele stehen in `modul-1-5.js`, erklärt ist es in der [Anleitung für die Inhalte](../inhalte/informatik).
+
+**Leistungsnachweis mit Bildern:** `pruefung.js` wird auf keiner Seite der Webseite geladen. Daraus baut man eine einzelne HTML-Datei, die ohne Internet läuft. Ein kleines Beispiel steht in `tests/bildpruefung.py`.
 
 **Leistungsnachweis in der Webwerkstatt:** Öffnet man eine ZIP-Datei, in der `pruefung.json` steckt, zeigt die Webwerkstatt die Aufgaben daraus und blendet alle Hilfen aus. Der Aufbau steht oben in `web.js`.
 
 ## Gut zu wissen
 
 - Die Seiten laden die Dateien in einer festen Reihenfolge, sie steht unten in jeder HTML-Datei.
-- Hinter jedem Namen steht dort eine Versionsnummer, zum Beispiel `?v=48`. Zählt man sie überall hoch, holen sich alle Browser sofort die neue Fassung. Ohne das dauert es bis zu zehn Minuten.
+- Hinter jedem Namen steht dort eine Versionsnummer, zum Beispiel `?v=49`. Zählt man sie überall hoch, holen sich alle Browser sofort die neue Fassung. Ohne das dauert es bis zu zehn Minuten.
 - Nichts wird verschickt. Auf dem Gerät speichern nur der Tippberg (Spielstand), die Linie 1.7 (Stempel), der Ardubot-Führerschein (Felder, Sterne, Programme), das Studio GBR (Aufträge, Tempo, Sterne), die Pixakothek (Bilder, Spuren) und das Üben für die Mathematikprüfung (Fahnen) etwas, und auch das nur, wenn man das Häkchen dafür setzt. Videos von YouTube laden erst nach einem Klick.

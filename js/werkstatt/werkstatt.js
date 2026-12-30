@@ -7,6 +7,9 @@
    Einfacher Modus für Anfänger: nur: ["pinsel", "m-farben", "b-groesse", "r-ebenen", "eneu"] zeigt nur diese
    Werkzeuge, Menüs, Menüeinträge, Reiter und Knöpfe. frisch: ["pinsel"] klebt ein Schild „neu“ daran.
    bildFertig: Funktion, sie bekommt beim Schließen das fertige Bild (für den Rahmen in Modul 1.5).
+   Leistungsnachweis: pruefung: {nr, schritte: [Texte], haken: [], speichern: Funktion, leer: Funktion} zeigt unten
+   alle Schritte auf einmal, ohne Tipps und ohne zu sagen, ob etwas stimmt. geaendert: Funktion, sie läuft nach jeder
+   Änderung. zielbild: Adresse eines Bildes statt einer Vorlage. Siehe pruefung.js.
    Die Zeichnungen bleiben nur im Arbeitsspeicher, bis die Seite geschlossen wird. Es wird nichts auf dem
    Gerät oder im Internet gespeichert. */
 const WERKSTATT = (() => {
@@ -516,7 +519,7 @@ const WERKSTATT = (() => {
       m.eintraege = () => {
         const E = typeof L == "function" ? L() : L;
         if (!W.nur || W.nur.has(b.dataset.k)) return E;
-        const R = E.filter(i => i == "-" || W.nur.has(i[3]) || IMMER.has(i[3]));
+        const R = E.filter(i => i == "-" || W.nur.has(i[3]) || immer(i[3]));
         const da = i => i != "-";
         return R.filter(
           (i, j) => da(i) || (R.slice(0, j).some(da) && R.slice(j + 1).some(da) && da(R[j + 1])),
@@ -678,7 +681,7 @@ const WERKSTATT = (() => {
         x.stopPropagation();
         return;
       }
-      prog.taste?.(x);
+      if (!pruefungsTaste(x)) prog.taste?.(x);
       x.stopPropagation();
     });
     e.addEventListener("keyup", x => {
@@ -692,7 +695,7 @@ const WERKSTATT = (() => {
   }
 
   /* ---------- Einfacher Modus ---------- */
-  const IMMER = new Set(["d-export", "d-start"]); // diese Menüeinträge gibt es immer
+  const immer = k => k == "d-start" || (k == "d-export" && !offen?.p.pruefung); // diese Menüeinträge gibt es immer
   const FREI = ["r-farbe", "r-code"]; // in diesen Reitern bleibt alles stehen
   function vereinfache(W, p) {
     const nur = (W.nur = p.nur ? new Set(p.nur) : null);
@@ -760,10 +763,43 @@ const WERKSTATT = (() => {
     (p.stand = dateien[p.schluessel].staende[p.id || "-"] =
       dateien[p.schluessel].staende[p.id || "-"] || { n: 0, ok: [], taten: [] });
 
+  // Im Leistungsnachweis: alle Schritte auf einmal. Wer will, hakt sie selbst ab, das zählt aber nicht
+  function pruefungsleiste(el, p) {
+    const { nr, schritte, haken } = p.pruefung;
+    el.hidden = false;
+    el.classList.remove("geloest");
+    el.innerHTML = `<p class="pl-nr">Aufgabe ${nr}</p><ol class="pl-schritte" style="--n:${schritte.length}">${schritte.map((t, i) => `<li><button type="button" aria-pressed="${!!haken[i]}" title="Selbst abhaken">${haken[i] ? '<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M6 17l7 7L27 8"/></svg>' : i + 1}</button><span>${t}</span></li>`).join("")}</ol><div class="pl-ende"><p class="pl-zeit" role="timer"></p><button type="button" class="wk mit haupt"><span>Fertig</span></button></div>`;
+    el.querySelectorAll("li button").forEach(
+      (b, i) =>
+        (b.onclick = () => {
+          haken[i] = !haken[i];
+          pruefungsleiste(el, p);
+          el.querySelectorAll("li button")[i].focus();
+        }),
+    );
+    el.querySelector(".pl-ende button").onclick = () => schliesse();
+    p.pruefung.uhr?.();
+  }
+
+  // Strg+S speichert im Leistungsnachweis die ganze Prüfung. Fremde Dateien kann man dort nicht öffnen
+  function pruefungsTaste(e) {
+    if (!offen?.p.pruefung || !(e.ctrlKey || e.metaKey) || e.altKey) return false;
+    const k = e.key.toLowerCase();
+    if (!["s", "o", "e"].includes(k)) return false;
+    e.preventDefault();
+    if (k == "s") offen.p.pruefung.speichern();
+    return true;
+  }
+
   function auftragsleiste() {
     const { p, prog } = offen;
     const W = prog.W;
     const L = p.auftraege || [];
+    W.auftrag.classList.toggle("pruefung", !!p.pruefung);
+    if (p.pruefung) {
+      zeigZiel(null);
+      return pruefungsleiste(W.auftrag, p);
+    }
     const s = stand(p);
     const a = L[s.n];
     const el = W.auftrag;
@@ -875,7 +911,10 @@ const WERKSTATT = (() => {
     const { p, prog } = offen;
     const s = stand(p);
     const a = p.auftraege?.[s.n];
-    if (geaendert) dateien[p.schluessel].neu = true;
+    if (geaendert) {
+      dateien[p.schluessel].neu = !p.pruefung; // Im Leistungsnachweis warnt der Rahmen vor dem Schließen
+      p.geaendert?.();
+    }
     if (name == "neu" || name == "oeffnen") dateien[p.schluessel].neu = false;
     if (!a) return;
     if (name) s.taten.push(name);
@@ -899,10 +938,24 @@ const WERKSTATT = (() => {
   function zeigZiel(z) {
     const W = offen.prog.W;
     if (offen.prog.zeigZiel) return offen.prog.zeigZiel(z);
+    if (offen.p.zielbild) return zeigZielbild(offen.p.zielbild);
     W.ziel.hidden = !z;
     if (!z) return;
     W.ziel.classList.remove("zu");
     offen.prog.malZiel(z, W.ziel.querySelector("canvas"));
+  }
+
+  async function zeigZielbild(adresse) {
+    const W = offen.prog.W;
+    const c = W.ziel.querySelector("canvas");
+    const b = await ladeBild(adresse);
+    const m = Math.min(230 / b.naturalWidth, 170 / b.naturalHeight);
+    c.width = b.naturalWidth * m * 2;
+    c.height = b.naturalHeight * m * 2;
+    c.style.width = b.naturalWidth * m + "px";
+    c.getContext("2d").drawImage(b, 0, 0, c.width, c.height);
+    W.ziel.hidden = false;
+    W.ziel.classList.remove("zu");
   }
 
   async function oeffne(p) {
@@ -978,7 +1031,7 @@ const WERKSTATT = (() => {
       if (offen && !offen.prog.W.e.contains(e.target)) {
         e.stopImmediatePropagation();
         offen.prog.W.echteTasten(e);
-        offen.prog.taste?.(e);
+        if (!pruefungsTaste(e)) offen.prog.taste?.(e);
       }
     },
     true,
@@ -1017,6 +1070,10 @@ const WERKSTATT = (() => {
       d.staende[p.id || "-"] = null;
       d.neu = false;
       await prog.oeffne(d.inhalt, p, d);
+      if (p.pruefung) {
+        p.pruefung.haken.fill(false);
+        p.pruefung.leer?.();
+      }
       auftragsleiste();
       melden();
     },
@@ -1028,6 +1085,8 @@ const WERKSTATT = (() => {
       if (offen) dateien[offen.p.schluessel].neu = true;
     },
     leiste: auftragsleiste,
+    // Hinweis im offenen Fenster zeigen. Ist keines offen, kommt false zurück
+    melde: (t, lang) => !!offen && (offen.prog.W.melde(t, lang), true),
     hatStart: () => !!offen?.p.start,
     p: () => offen?.p,
   };

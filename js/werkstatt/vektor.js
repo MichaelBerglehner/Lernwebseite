@@ -4035,7 +4035,9 @@ const VEKTOR = (() => {
     start() {
       W.dialog({
         titel: "Von vorne anfangen",
-        inhalt: "<p>Die Zeichnung und alle Aufträge werden auf den Anfang zurückgesetzt.</p>",
+        inhalt: WERKSTATT.p()?.pruefung
+          ? "<p>Deine Zeichnung in dieser Aufgabe wird gelöscht.</p>"
+          : "<p>Die Zeichnung und alle Aufträge werden auf den Anfang zurückgesetzt.</p>",
         knoepfe: [["Zurücksetzen", () => WERKSTATT.neuAnfangen(), true], ["Abbrechen"]],
       });
     },
@@ -4432,7 +4434,7 @@ const VEKTOR = (() => {
       ["Als PNG exportieren …", "Strg+Umschalt+E", DATEI.exportieren, "d-export"],
       "-",
       ["Blattgröße …", "", DATEI.blatt, "d-blatt"],
-      ...(WERKSTATT.hatStart() || WERKSTATT.p()?.auftraege
+      ...(WERKSTATT.hatStart() || WERKSTATT.p()?.auftraege || WERKSTATT.p()?.pruefung
         ? [["Von vorne anfangen …", "", DATEI.start, "d-start"]]
         : []),
     ]);
@@ -4619,11 +4621,11 @@ const VEKTOR = (() => {
     W.buehne.addEventListener("dragover", e => e.preventDefault());
     W.buehne.addEventListener("drop", e => {
       e.preventDefault();
-      const f = e.dataTransfer.files[0];
+      const f = !WERKSTATT.p()?.pruefung && e.dataTransfer.files[0];
       if (f && /^image\/(png|jpe?g|gif|webp)/.test(f.type) && aktFrei()) bildRein(f);
     });
     addEventListener("paste", e => {
-      if (!W.e.isConnected || e.target.closest?.("input")) return;
+      if (!W.e.isConnected || WERKSTATT.p()?.pruefung || e.target.closest?.("input")) return;
       const f = [...(e.clipboardData?.files || [])].find(f => /^image\//.test(f.type));
       if (f && aktFrei()) bildRein(f);
     });
@@ -4717,6 +4719,8 @@ const VEKTOR = (() => {
     },
     svg: k => svgDatei(k ? zielD(k) : D),
     lies: liesSvg,
+    // Die offene Zeichnung als Daten, so wie einlesen sie liest (für den Leistungsnachweis)
+    alsVorlage: () => JSON.parse(JSON.stringify(D)),
     deckung,
     farbgleich,
     linienAbstand,

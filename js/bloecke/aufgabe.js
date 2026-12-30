@@ -115,8 +115,9 @@ const BLOCKSTAND = {
         );
       await Promise.all([
         dazu("link", { rel: "stylesheet", href: "css/blockpruefung.css" + VERSION }),
-        dazu("script", { src: "js/bloecke/pruefung.js" + VERSION }),
+        dazu("script", { src: "js/pruefungen/leistungsnachweis.js" + VERSION }),
       ]);
+      await dazu("script", { src: "js/bloecke/pruefung.js" + VERSION });
     }
     return BLOCKPRUEFUNG.oeffne(text);
   };

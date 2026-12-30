@@ -1,6 +1,7 @@
-/* Prüfungsmodus der Blockwerkstatt (js/bloecke/pruefung.js): Startseite, Kopfzeile, Fragen und Abgabe.
-   Die Werkstatt selbst steht in bloecke.css. Alles hier beginnt mit bp-. */
-.in-pruefung > :not(.bp):not(dialog) {
+/* Rahmen für Leistungsnachweise am Computer (js/pruefungen/leistungsnachweis.js): Startseite, Kopfzeile, Fragen und
+   Abgabe. Weiter unten stehen die Programme zum Ansehen aus der Blockwerkstatt. Die Werkstatt selbst steht in
+   bloecke.css, für die Bildbearbeitung kommt bildpruefung.css dazu. Alles hier beginnt mit bp-. */
+.in-pruefung > :not(.bp, .ws):not(dialog) {
   display: none !important;
 }
 

@@ -10,7 +10,8 @@
 | `auswahl.css` | Auswahl „Aufgabe 1 bis 10“ beim Üben für die Mathematikprüfung |
 | `tippen.css` | Tippberg in Modul 1.1 und Tipptest |
 | `bloecke.css` | Modul 1.2: Blockwerkstatt, Ardubot-Führerschein, Seite „Ardubots vorbereiten“ |
-| `blockpruefung.css` | Prüfungsmodus der Blockwerkstatt |
+| `blockpruefung.css` | Leistungsnachweise: Startseite, Aufgabenleiste und Fragen |
+| `bildpruefung.css` | Leistungsnachweise mit Vektorwerkstatt und Pixelwerkstatt |
 | `praesentation.css` | Modul 1.7: Aufträge in PowerPoint, Linie 1.7, Werkzeuge |
 | `studio.css` | Modul 1.3: Schaukasten, Tempokurve, Kasse, Urkunde und Ziffern auf der Tastatur |
 | `studio-werkzeuge.css` | Werkzeuge in Modul 1.3 |

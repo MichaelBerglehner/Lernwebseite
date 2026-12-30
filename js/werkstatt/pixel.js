@@ -2977,7 +2977,9 @@ const PIXEL = (() => {
     start() {
       W.dialog({
         titel: "Von vorne anfangen",
-        inhalt: "<p>Das Bild und alle Aufträge werden auf den Anfang zurückgesetzt.</p>",
+        inhalt: WERKSTATT.p()?.pruefung
+          ? "<p>Dein Bild in dieser Aufgabe wird gelöscht, und das Startbild ist wieder da.</p>"
+          : "<p>Das Bild und alle Aufträge werden auf den Anfang zurückgesetzt.</p>",
         knoepfe: [["Zurücksetzen", () => WERKSTATT.neuAnfangen(), true], ["Abbrechen"]],
       });
     },
@@ -4018,7 +4020,9 @@ const PIXEL = (() => {
       "-",
       ["Projekt speichern …", "Strg+S", DATEI.projekt, "d-speichern"],
       ["Exportieren (PNG, JPG) …", "Strg+Umschalt+E", DATEI.exportieren, "d-export"],
-      ...(WERKSTATT.p()?.auftraege ? ["-", ["Von vorne anfangen …", "", DATEI.start, "d-start"]] : []),
+      ...(WERKSTATT.p()?.auftraege || WERKSTATT.p()?.pruefung
+        ? ["-", ["Von vorne anfangen …", "", DATEI.start, "d-start"]]
+        : []),
     ]);
     W.neuesMenue("Auswahl", [
       ["Alles", "Strg+A", BEFEHL.alles, "a-alles"],
@@ -4193,10 +4197,11 @@ const PIXEL = (() => {
     W.buehne.addEventListener("drop", e => {
       e.preventDefault();
       const f = e.dataTransfer.files[0];
+      if (WERKSTATT.p()?.pruefung) return; // Im Leistungsnachweis kommen keine fremden Bilder dazu
       if (f && /^image\/(png|jpe?g|gif|webp)/.test(f.type)) alsEbene(f, f.name.replace(/\.\w+$/, ""));
     });
     addEventListener("paste", e => {
-      if (!W.e.isConnected || e.target.closest?.("input")) return;
+      if (!W.e.isConnected || WERKSTATT.p()?.pruefung || e.target.closest?.("input")) return;
       const f = [...(e.clipboardData?.files || [])].find(f => /^image\//.test(f.type));
       if (f) alsEbene(f, "Eingefügt");
     });
@@ -4301,6 +4306,18 @@ const PIXEL = (() => {
     oraDatei,
     liesOra,
     ausVorlage,
+    // Das offene Bild mit allen Ebenen als Daten, so wie ausVorlage sie liest (für den Leistungsnachweis)
+    alsVorlage: () => ({
+      b: P.b,
+      h: P.h,
+      akt: P.ebenen.indexOf(akt()),
+      ebenen: P.ebenen.map(l => {
+        const nur = { ...l, x: 0, y: 0, sicht: true, deck: 1, modus: "source-over" };
+        const c = l.maske ? setzeZusammen(leinwand(l.c.width, l.c.height), [nur]) : l.c;
+        const { name, x, y, sicht, deck, modus } = l;
+        return { name, x, y, sicht, deck, modus, bild: c.toDataURL("image/png") };
+      }),
+    }),
     zusammen: async v => {
       const d = await ausVorlage(v);
       return setzeZusammen(leinwand(d.b, d.h), d.ebenen);
