@@ -1,5 +1,8 @@
 """Modul 1.1: Benutzt jedes Level nur bekannte Tasten? Stimmt die Auswertung? Ein Roboter spielt alle Level durch,
 sammelt 210 Sterne, öffnet die Truhe und schreibt den Tipptest. Dauert etwa fünf Minuten."""
+
+import zipfile
+
 from playwright.sync_api import sync_playwright
 
 from seite import *
@@ -44,8 +47,7 @@ FAELLE = [
 
 def spiele(g, n):
     """Spielt das sichtbare Level mit Tastendrücken durch und wartet auf das Ergebnis."""
-    return g.evaluate(
-        """async () => {
+    return g.evaluate("""async () => {
       const w = t => new Promise(r => setTimeout(r, t)), L = TIPPEN.jetzt();
       const druck = k => { const o = TASTATUR.ort(k); if (o?.gross) document.dispatchEvent(new KeyboardEvent("keydown", {key: "Shift", code: o.finger < 5 ? "ShiftRight" : "ShiftLeft", bubbles: true}));
         document.dispatchEvent(new KeyboardEvent("keydown", {key: k == "\\n" ? "Enter" : k, bubbles: true, cancelable: true})); };
@@ -62,8 +64,7 @@ def spiele(g, n):
       }
       await w(1200);
       return {level: L.s.level || "start", lage: L.lage, stern: TIPPSTAND.level(L.s.level)?.sterne ?? null, genau: L.w("genau").textContent, weiter: document.querySelector(".vor").classList.contains("bereit")};
-    }"""
-    )
+    }""")
 
 
 with sync_playwright() as p:
@@ -93,9 +94,15 @@ with sync_playwright() as p:
     pruef("14 Etappen", len(K), 14)
     for n, k in enumerate(K, 1):
         L = [s for s in k if s["level"]]
-        zuviel = [s["level"] for s in L if s["ab"] > (n - 1 if s["level"].endswith("-1") and n > 1 else n) or not s["ab"]]
+        zuviel = [
+            s["level"] for s in L if s["ab"] > (n - 1 if s["level"].endswith("-1") and n > 1 else n) or not s["ab"]
+        ]
         pruef(f"Etappe {n}: nur bekannte Tasten", zuviel, [])
-        pruef(f"Etappe {n}: fünf Level", [s["level"] for s in L if "x" not in s["level"]], [f"{n}-{i}" for i in range(1, 6)])
+        pruef(
+            f"Etappe {n}: fünf Level",
+            [s["level"] for s in L if "x" not in s["level"]],
+            [f"{n}-{i}" for i in range(1, 6)],
+        )
         zeit = sum(s["min"] or 0 for s in k if not s["zusatz"])
         pruef(f"Etappe {n}: {zeit} Minuten", 33 <= zeit <= 43)
 
@@ -103,9 +110,7 @@ with sync_playwright() as p:
     g.goto(U + "informatik.html#6-i11-1")
     g.wait_for_timeout(250)
     for n in range(1, 15):
-        anker = g.evaluate(
-            "[...document.querySelectorAll('.folie')].map((f,i)=>[i,!!f.querySelector('.tb')])"
-        )
+        anker = g.evaluate("[...document.querySelectorAll('.folie')].map((f,i)=>[i,!!f.querySelector('.tb')])")
         for i, tb in anker:
             if tb:
                 r = spiele(g, n)
@@ -120,7 +125,11 @@ with sync_playwright() as p:
                 g.click(".tt-fertig")
                 g.click(".tt-fertig")
                 g.wait_for_timeout(100)
-                pruef("Probetest: ein Fehler, drei Sterne", g.inner_text(".tt-kopf p").strip() + str(g.evaluate("TIPPSTAND.level('14-2').sterne")), "1 Fehler3")
+                pruef(
+                    "Probetest: ein Fehler, drei Sterne",
+                    g.inner_text(".tt-kopf p").strip() + str(g.evaluate("TIPPSTAND.level('14-2').sterne")),
+                    "1 Fehler3",
+                )
             if i < len(anker) - 1:
                 g.evaluate("document.querySelector('.vor').click()")
                 g.wait_for_timeout(30)
@@ -146,7 +155,11 @@ with sync_playwright() as p:
     pruef("Fehler bleibt stehen", g.evaluate("[TIPPEN.jetzt().pos,TIPPEN.jetzt().fehler]"), [3, 1])
     g.keyboard.press("Backspace")
     g.keyboard.type("ieda ")
-    pruef("Rücktaste löscht", g.evaluate("[TIPPEN.jetzt().pos,TIPPEN.jetzt().fehler,document.querySelectorAll('.tb-rolle .nein').length]"), [7, 1, 0])
+    pruef(
+        "Rücktaste löscht",
+        g.evaluate("[TIPPEN.jetzt().pos,TIPPEN.jetzt().fehler,document.querySelectorAll('.tb-rolle .nein').length]"),
+        [7, 1, 0],
+    )
     g.keyboard.press("Escape")
     pruef("Esc bricht ab", g.evaluate("TIPPEN.jetzt().lage"), "start")
     # Nach dem Level geht es mit Enter weiter, ohne Stern noch einmal von vorn
@@ -162,7 +175,11 @@ with sync_playwright() as p:
     g.wait_for_timeout(100)
     pruef("Enter wiederholt ohne Stern", g.evaluate("[location.hash,TIPPEN.jetzt().lage]"), ["#6-i11-7/8", "start"])
     U_ = [("d", "k", "hand"), ("e", "r", "nachbar"), ("i", "e", "dreher"), ("F", "f", "gross"), ("a", " ", "leer")]
-    pruef("Ursachen erkannt", [g.evaluate("([a,b])=>TIPPEN.ursache(a,b,a=='i'?'e':'x','q')", [a, x]) for a, x, _ in U_], [u for *_, u in U_])
+    pruef(
+        "Ursachen erkannt",
+        [g.evaluate("([a,b])=>TIPPEN.ursache(a,b,a=='i'?'e':'x','q')", [a, x]) for a, x, _ in U_],
+        [u for *_, u in U_],
+    )
 
     # ---------- Tipptest: erstellen, schreiben, auswerten ----------
     g.goto(U + "tipptest.html")
@@ -182,7 +199,11 @@ with sync_playwright() as p:
     g.wait_for_timeout(200)
     pruef("Testdatei wieder geöffnet", [g.input_value("[name=n]"), g.input_value("[name=t]")], ["Probe", V])
     D = []
-    for name, text in (("Anna Berger", V), ("Ben Zirner", V.replace("Luft", "Lfut").replace("ganze ", "")), ("Cem Aydin", V[:120])):
+    for name, text in (
+        ("Anna Berger", V),
+        ("Ben Zirner", V.replace("Luft", "Lfut").replace("ganze ", "")),
+        ("Cem Aydin", V[:120]),
+    ):
         h = c.new_page()
         h.on("pageerror", lambda e: er.append(str(e)))
         h.goto(link)
@@ -207,6 +228,50 @@ with sync_playwright() as p:
     pruef("Tipptest: sortiert nach Nachnamen", [z[0] for z in Z], ["Cem Aydin", "Anna Berger", "Ben Zirner"])
     pruef("Tipptest: Fehler", [z[4] for z in Z], ["0", "0", "2"])
     pruef("Tipptest: Noten", [z[5] for z in Z], ["5", "1", "2"])
+
+    # ---------- Dasselbe in Word: Datei bauen, „tippen“ und auswerten ----------
+    g.goto("about:blank")
+    g.goto(U + "tipptest.html")
+    g.wait_for_timeout(200)
+    W = 'Der Igel sagt: "Heute ist ein guter Tag!"\nEr geht um 8 Uhr los. Am Bach trifft er Frieda.'
+    g.fill("[name=n]", "In Word")
+    g.fill("[name=t]", W)
+    g.select_option("[name=b]", "1")
+    pruef("Word: andere Knöpfe", [g.is_visible("[data-tu=link]"), g.is_visible("[data-tu=word]")], [False, True])
+    for knopf, ziel in (("word", "leer.docx"), ("datei", "test-word.json")):
+        with g.expect_download() as d:
+            g.click(f"[data-tu={knopf}]")
+        d.value.save_as("/tmp/w/" + ziel)
+    leer = zipfile.ZipFile("/tmp/w/leer.docx")
+
+    def tippe(name, text):
+        """Name in die Tabelle, Text darunter, typografische Zeichen wie in Word"""
+        x = leer.read("word/document.xml").decode()
+        x = x.replace("</w:pPr></w:p></w:tc>", f"</w:pPr><w:r><w:t>{name}</w:t></w:r></w:p></w:tc>", 1)
+        P = "".join(f'<w:p><w:r><w:t xml:space="preserve">{z}</w:t></w:r></w:p>' for z in text.split("\n"))
+        x = x.replace("</w:tbl>", "</w:tbl>" + P)
+        with zipfile.ZipFile(f"/tmp/w/{name or 'ohne'}.docx", "w") as z:
+            for n in leer.namelist():
+                z.writestr(n, x if n == "word/document.xml" else leer.read(n))
+        return f"/tmp/w/{name or 'ohne'}.docx"
+
+    schoen = W.replace(' "', " „").replace('!"', "!“")
+    D = [tippe("Anna Berger", schoen), tippe("Ben Zirner", schoen.replace("Igel", "Iegl").replace("8 Uhr", "8  Uhr"))]
+    with zipfile.ZipFile("/tmp/w/word.zip", "w") as z:
+        z.write(D[0], "Anna Berger_1_assignsubmission_file/In Word.docx")
+        z.write(D[1], "Ben Zirner_2_assignsubmission_file/In Word.docx")
+        z.write(D[0], "Cem Aydin_3_assignsubmission_file/In Word.docx")
+    g.goto(U + "tipptest.html#auswerten")
+    g.wait_for_timeout(200)
+    g.set_input_files(".lk-datei input", "/tmp/w/word.zip")
+    g.wait_for_timeout(400)
+    pruef("Word: Vorlage fehlt noch", "Word-Dateien fehlt die Vorlage" in g.inner_text("#inhalt"), True)
+    g.set_input_files(".lk-datei input", "/tmp/w/test-word.json")
+    g.wait_for_timeout(400)
+    Z = [r.split("\t") for r in g.inner_text("tbody").strip().split("\n")]
+    pruef("Word: Namen", [z[0] for z in Z], ["Cem Aydin", "Anna Berger", "Ben Zirner"])
+    pruef("Word: Fehler", [z[4] for z in Z], ["0", "0", "2"])
+    pruef("Word: fremder Name fällt auf", "Anna Berger" in Z[0][6], True)
     pruef("Keine Programmfehler", er, [])
     b.close()
 

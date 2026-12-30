@@ -42,6 +42,7 @@ Diese Dateien machen aus den Inhalten die fertigen Seiten. Oben in jeder Datei s
 | `bewerten.js` | zählt Fehler in einer Abschrift nach den Regeln für den Leistungsnachweis und schlägt eine Note vor |
 | `test.js` | Schreibfeld für den Probetest und den Tipptest |
 | `lehrkraft.js` | Seite `tipptest.html`: Test erstellen, schreiben und auswerten |
+| `word.js` | Tipptest in Word: baut die leere Word-Datei und liest die Abschriften |
 
 **Sterne strenger oder leichter vergeben:** In `level.js` steht ganz oben `STERNE = [85, 92, 97]`. Das ist die Genauigkeit in Prozent für einen, zwei und drei Sterne.
 
@@ -173,5 +174,5 @@ Diese Dateien machen aus den Inhalten die fertigen Seiten. Oben in jeder Datei s
 ## Gut zu wissen
 
 - Die Seiten laden die Dateien in einer festen Reihenfolge, sie steht unten in jeder HTML-Datei.
-- Hinter jedem Namen steht dort eine Versionsnummer, zum Beispiel `?v=57`. Zählt man sie überall hoch, holen sich alle Browser sofort die neue Fassung. Ohne das dauert es bis zu zehn Minuten.
+- Hinter jedem Namen steht dort eine Versionsnummer, zum Beispiel `?v=58`. Zählt man sie überall hoch, holen sich alle Browser sofort die neue Fassung. Ohne das dauert es bis zu zehn Minuten.
 - Nichts wird verschickt. Auf dem Gerät speichern nur der Tippberg (Spielstand), die Linie 1.7 (Stempel), der Ardubot-Führerschein (Felder, Sterne, Programme), das Studio GBR (Aufträge, Tempo, Sterne), die Pixakothek (Bilder, Spuren), das Café Kabelsalat (Teile, Farben), die Vogelpost, die Bienen-AG und der Dschungel (Stunden) und das Üben für die Mathematikprüfung (Fahnen) etwas, und auch das nur, wenn man das Häkchen dafür setzt. Videos von YouTube laden erst nach einem Klick.

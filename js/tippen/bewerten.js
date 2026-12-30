@@ -15,22 +15,28 @@
    - Fehler bei Leerzeichen und Absätzen zählen je einmal.
    - Bricht der Text ab, zählt das letzte Wort nicht mehr, auch nicht bei den Anschlägen.
 
-   BEWERTEN.note(schluessel, fehler) liefert einen Vorschlag für die Note, die Schlüssel stehen in SCHLUESSEL. */
+   BEWERTEN.note(schluessel, fehler) liefert einen Vorschlag für die Note, die Schlüssel stehen in SCHLUESSEL.
+   Beim Schlüssel quotient sind es Fehler je 100 Anschläge.
+   BEWERTEN.gerade(text) macht aus „ “ – … wieder " - ..., weil Word diese Zeichen beim Tippen austauscht. */
 const BEWERTEN = (() => {
-  // Vorlage so umschreiben, dass man jedes Zeichen tippen kann
-  const tippbar = t =>
+  // Zeichen, die Word beim Tippen selbst austauscht, wieder so schreiben, wie sie auf der Tastatur stehen
+  const gerade = t =>
     String(t)
       .replace(/\r\n?/g, "\n")
       .replace(/[„“”»«]/g, '"')
       .replace(/[‚‘’]/g, "'")
       .replace(/[–—]/g, "-")
       .replace(/…/g, "...")
-      .replace(/[\u00a0\t]/g, " ")
+      .replace(/[\u00a0\t]/g, " ");
+  // Vorlage so umschreiben, dass man jedes Zeichen tippen kann
+  const tippbar = t =>
+    gerade(t)
       .replace(/ +/g, " ")
       .replace(/ *\n[ \n]*/g, "\n")
       .trim();
 
-  const DOPPELT = /[A-ZÄÖÜ°!"§$%&/()=?*';:_>]/;
+  // Dafür braucht man zwei Tasten: Umschalttaste oder AltGr
+  const DOPPELT = /[A-ZÄÖÜ°!"§$%&/()=?*';:_>@€{}[\]\\~|²³]/;
   const anschlaege = t => [...t].reduce((n, c) => n + (DOPPELT.test(c) ? 2 : 1), 0);
 
   // In Wörter zerlegen, zu jedem Wort merken, was davor steht
@@ -316,12 +322,13 @@ const BEWERTEN = (() => {
     kurz: ["Modul 1.1, Mitte bis Ende, Text bis 600 Anschläge", [1, 2, 3, 4, 5]],
     lang: ["Modul 1.1, Mitte bis Ende, Text ab 600 Anschlägen", [1, 3, 5, 7, 8]],
     zehn: ["Modul 1.3, zehn Minuten, ab 600 Anschläge", [1, 2, 3, 4, 6]],
+    quotient: ["Modul 2.1, zehn Minuten, ab 1000 Anschläge, Fehler in Prozent", [0.1, 0.2, 0.3, 0.4, 0.5]],
   };
   const note = (grenzen, fehler) => {
     const i = grenzen.findIndex(g => fehler <= g);
     return i < 0 ? 6 : i + 1;
   };
 
-  return { pruefe, tippbar, anschlaege, note, SCHLUESSEL };
+  return { pruefe, tippbar, gerade, anschlaege, note, SCHLUESSEL };
 })();
 if (typeof module != "undefined") module.exports = BEWERTEN;

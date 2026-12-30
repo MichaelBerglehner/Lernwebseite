@@ -2798,6 +2798,18 @@
   grid-column: 1/-1;
 }
 
+@media (min-width: 700px) {
+  .lk-form .doppelt {
+    grid-column: span 2;
+  }
+}
+
+/* Beim Schreiben in Word braucht man andere Einstellungen und Knöpfe als auf der Webseite */
+.in-word .nur-web,
+main:not(.in-word) .nur-word {
+  display: none !important;
+}
+
 :is(.lk-form, .lk-wer, .lk-blick) label {
   font-weight: 700;
   font-size: 16px;
@@ -3092,9 +3104,25 @@
     font-weight: 700;
   }
   .lk-vorlage {
+    margin-top: 14pt;
     font: 400 14pt/1.9 var(--tippen);
   }
   .lk-vorlage p {
-    margin: 0 0 8pt;
+    display: flex;
+    justify-content: space-between;
+    gap: 5mm;
+    max-width: none;
+    margin: 0;
+  }
+  .lk-vorlage .neu {
+    margin-top: 8pt;
+  }
+  .lk-vorlage span {
+    white-space: nowrap;
+  }
+  .lk-vorlage i {
+    color: #555;
+    font-size: 0.75em;
+    font-style: normal;
   }
 }
