@@ -1,0 +1,161 @@
+/* Bausteine für die Spiele in den Modulen 1.4, 1.6 und 1.9 (js/werkzeuge/spielkasten.js).
+   Das Aussehen der einzelnen Spiele steht in vogelpost.css, bienen.css und dschungel.css.
+
+   Jedes Spiel richtet sich nach dem Platz, den es wirklich hat (@container spiel), nicht nach der Breite des
+   Bildschirms: Die Seiten werden vergrößert oder verkleinert, und links steht die farbige Spalte. */
+.spk {
+  --rand: 3px solid var(--ink);
+  container: spiel / inline-size;
+}
+
+.spk p {
+  max-width: none;
+}
+
+.spk img {
+  user-select: none;
+}
+
+.spk .satz {
+  max-width: none;
+  min-height: 1.6em;
+  margin: 0;
+  font-weight: 700;
+}
+
+.spk .satz.ja,
+.spk .satz.nein {
+  padding: 5px 13px;
+  border-radius: 10px;
+}
+
+.spk .satz .gut {
+  color: var(--ok);
+}
+
+.inhalt .spk button:disabled {
+  cursor: default;
+}
+
+/* Fußzeile mit Fortschritt, Meldung und Knopf */
+.sp-fuss {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 16px;
+  margin-top: 14px;
+}
+
+.sp-fuss .satz {
+  flex: 1 1 280px;
+}
+
+.sp-stand {
+  display: inline-flex;
+  flex: none;
+  flex-wrap: wrap;
+  gap: 5px;
+  max-width: 260px;
+}
+
+.sp-stand i {
+  width: 16px;
+  height: 16px;
+  border: 2.5px solid var(--ink);
+  border-radius: 50%;
+  background: #fff;
+}
+
+.inhalt .sp-stand .ja {
+  border-color: var(--ink);
+  background: #6bbf3a;
+}
+
+.sp-sterne {
+  color: #e09a00;
+  font-size: 1.35em;
+  line-height: 1;
+  letter-spacing: 0.04em;
+  -webkit-text-stroke: 1.2px var(--ink);
+  paint-order: stroke;
+}
+
+.sp-sterne i {
+  color: #d5dbde;
+  font-style: normal;
+}
+
+/* Große Knöpfe zum Auswählen, als Reihe oder untereinander */
+.sp-wahl {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.inhalt .sp-wahl button {
+  min-width: 64px;
+  min-height: 52px;
+  padding: 8px 16px;
+  border: var(--rand);
+  border-radius: 12px;
+  background: #fff;
+  color: var(--ink);
+  font:
+    700 18px/1.3 Poppins,
+    sans-serif;
+}
+
+.inhalt .sp-wahl button:hover:not(:disabled) {
+  background: #ffe98a;
+}
+
+.inhalt .sp-wahl button.ja {
+  background: #bfe8a8;
+}
+
+.inhalt .sp-wahl button.nein,
+.inhalt .sp-wahl button:disabled:not(.ja) {
+  background: #eceff0;
+  color: #69757b;
+}
+
+/* Eingabe mit Knopf */
+.sp-ein {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+}
+
+.sp-ein input {
+  width: 150px;
+  min-height: 50px;
+  padding: 4px 14px;
+  border: var(--rand);
+  border-radius: 12px;
+  background: #fff;
+  font:
+    700 22px Poppins,
+    sans-serif;
+}
+
+@keyframes sp-nein {
+  25% {
+    transform: translateX(-6px);
+  }
+
+  50% {
+    transform: translateX(5px);
+  }
+
+  75% {
+    transform: translateX(-3px);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .spk .wackel {
+    animation: sp-nein 0.3s;
+  }
+}

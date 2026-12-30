@@ -19,6 +19,7 @@ Mit diesen Programmen hat Claude die Bilder, Arbeitsblätter, Excel-Dateien und 
 | `bilder-1-3.py` | Modul 1.3: Titelbilder, Erklärbilder und Bilder zum Einfügen in Word (Bühne, Torwand, Schule und andere) |
 | `druckstuecke-1-3.py` | „So kann es aussehen“ und Bilder für den Schaukasten in Modul 1.3. Vorher muss `word-1-3.py` laufen. |
 | `auftragsmappe-1-3.py` | Auftragsmappe mit Spickzettel als PDF |
+| `bilder-1-4.py` | Modul 1.4: Vögel, Erklärbilder und Titelbilder. Braucht `bilder-1-8.py` als Baukasten. |
 | `bilder-1-5.py` | Modul 1.5: Gemälde, Beweisstücke, Figuren zum Einfügen und Titelbilder. Braucht `bilder-1-3.py` und `muenchen.py` als Baukasten. |
 | `ermittlungsakte-1-5.py` | Ermittlungsakte mit Spickzettel als PDF |
 | `bilder-1-8.py` | Modul 1.8: Meister Heinz, Bauteile, Geräte, Titelbilder und `js/rechner/bauteile.js`. Braucht `bilder-1-5.py` als Baukasten. Mit Namen dahinter nur diese Bilder. |

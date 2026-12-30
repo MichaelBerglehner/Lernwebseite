@@ -14,7 +14,15 @@
    teilen      Schritt für Schritt teilen
    zaehler     Zählwerk
    einheiten   Speicher-Umrechner
-   passwort    Wie stark ist ein Passwort? */
+   passwort    Wie stark ist ein Passwort?
+
+   Spiele, die als Aufgabe zählen (art: "spiel", siehe spielkasten.js). Aussehen: css/vogelpost.css
+   klopfen     Toni klopft Buchstaben, man erkennt sie
+   eulen       Eulen wecken, bis die Zahl stimmt
+   reste       Durch 2 teilen, Erwin sammelt die Reste
+   pfau        Eine Zahl von Pauls Federn ablesen
+   zeigen      Zahlen mit den Fingern einer Hand zeigen
+   eier        Acht Eier in einen Karton packen: ein Byte */
 (() => {
   const MORSE = {
     A: ".-",
@@ -43,19 +51,19 @@
     X: "-..-",
     Y: "-.--",
     Z: "--..",
-    "Ä": ".-.-",
-    "Ö": "---.",
-    "Ü": "..--",
-    "0": "-----",
-    "1": ".----",
-    "2": "..---",
-    "3": "...--",
-    "4": "....-",
-    "5": ".....",
-    "6": "-....",
-    "7": "--...",
-    "8": "---..",
-    "9": "----.",
+    Ä: ".-.-",
+    Ö: "---.",
+    Ü: "..--",
+    0: "-----",
+    1: ".----",
+    2: "..---",
+    3: "...--",
+    4: "....-",
+    5: ".....",
+    6: "-....",
+    7: "--...",
+    8: "---..",
+    9: "----.",
   };
 
   // Morsezeichen mit größeren Punkten und Strichen anzeigen
@@ -706,6 +714,551 @@
         I.oninput = neu;
         neu();
       },
+    },
+  });
+  /* ================= Spiele ================= */
+  const VP = "bilder/vogelpost/";
+  const tief = t => `<sub>${t}</sub>`;
+  const dual = (z, n = 0) => z.toString(2).padStart(n, "0");
+  // Eingabefeld mit Knopf. f(wert) bekommt den Text ohne Leerzeichen
+  const eingabe = (el, name, f) => {
+    const F = el.querySelector(".sp-ein");
+    const I = F.querySelector("input");
+    I.setAttribute("aria-label", name);
+    F.onsubmit = e => {
+      e.preventDefault();
+      const w = I.value.replace(/\s/g, "");
+      if (w) f(w, I);
+    };
+    return I;
+  };
+  const FELD =
+    '<form class="sp-ein"><input type="text" inputmode="numeric" autocomplete="off"><button>Prüfen</button></form>';
+
+  /* ---------- Was klopft Toni? ---------- */
+  // buchstaben: ["E", "T", …] werden einzeln geklopft. wort: kommt zum Schluss, Buchstabe für Buchstabe.
+  // Ein Klopfer ist kurz, ein Trommelwirbel ist lang.
+  SPIELKASTEN("w14", "klopfen", {
+    titel: "Was klopft Toni?",
+    tipps: d => [
+      "Zähl die Zeichen, die unter Toni erscheinen: ein Punkt ist kurz, ein Balken ist lang.",
+      "Öffne die Morse-Tabelle unter den Buchstaben und vergleiche.",
+      el => {
+        const z = el.querySelector(".w14-kl").dataset.z;
+        return z ? `Toni klopft ${zeige(MORSE[z])}. Das ist ein ${z}.` : "Du hast alles erkannt.";
+      },
+    ],
+    bau(el, d, gut, k) {
+      const einzeln = d.buchstaben || [..."ETANSO"];
+      const wort = [...(d.wort || "SPATZ")];
+      const alle = [...einzeln, ...wort];
+      let i = 0;
+      let sofort = 0;
+      let patzer = false;
+      let lauf = 0;
+      el.innerHTML = `<div class="w14-kl"><div class="w14-kl-toni"><img src="${VP}toni.svg" alt="Specht Toni an einem Mast"><div class="w14-kl-zeichen" aria-live="polite"></div></div><div class="w14-kl-rechts"><p class="w14-kl-wort"></p><div class="knoepfe"><button type="button" class="w14-kl-an">Toni klopft</button><button type="button" class="hell w14-kl-aus" aria-pressed="false">Ton aus</button></div><div class="sp-wahl" role="group" aria-label="Welcher Buchstabe ist das?"></div><details><summary>Morse-Tabelle zeigen</summary><ul class="tab">${Object.entries(
+        MORSE,
+      )
+        .slice(0, 26)
+        .map(([b, c]) => `<li><b>${b}</b> ${zeige(c)}</li>`)
+        .join(
+          "",
+        )}</ul></details></div>${k.fuss(alle.length, "Klicke auf „Toni klopft“ und hör genau hin.")}</div>`;
+      const q = s => el.querySelector(s);
+      let still = false;
+      q(".w14-kl-aus").onclick = e => {
+        still = !still;
+        e.target.setAttribute("aria-pressed", still);
+        e.target.textContent = still ? "Ton an" : "Ton aus";
+      };
+      // Ein Schlag auf Holz
+      const schlag = t => {
+        const g = ton.createGain();
+        const o = ton.createOscillator();
+        o.type = "triangle";
+        o.frequency.setValueAtTime(980, t);
+        o.frequency.exponentialRampToValueAtTime(420, t + 0.05);
+        g.gain.setValueAtTime(0.5, t);
+        g.gain.exponentialRampToValueAtTime(0.001, t + 0.07);
+        o.connect(g).connect(ton.destination);
+        o.start(t);
+        o.stop(t + 0.08);
+      };
+      const spiele = () => {
+        const nr = ++lauf;
+        const z = MORSE[alle[i]];
+        const B = q(".w14-kl-zeichen");
+        const T = q(".w14-kl-toni img");
+        B.innerHTML = "";
+        stopp();
+        if (!still) {
+          try {
+            ton = new AudioContext();
+          } catch (e) {
+            ton = null;
+          }
+        }
+        let t = 0.15;
+        [...z].forEach(s => {
+          const lang = s == "-";
+          if (ton) for (let j = 0; j < (lang ? 7 : 1); j++) schlag(ton.currentTime + t + j * 0.062);
+          setTimeout(() => {
+            if (nr != lauf || !el.isConnected) return;
+            B.insertAdjacentHTML("beforeend", `<i class="${lang ? "lang" : ""}"></i>`);
+            T.className = "";
+            void T.offsetWidth;
+            T.className = lang ? "wirbel" : "klopf";
+          }, t * 1000);
+          t += lang ? 0.95 : 0.6;
+        });
+      };
+      const zeig = () => {
+        const z = alle[i];
+        q(".w14-kl").dataset.z = z;
+        patzer = false;
+        const w = i >= einzeln.length;
+        q(".w14-kl-wort").innerHTML = w
+          ? `Jetzt klopft Toni ein ganzes Wort: <b>${wort.map((x, j) => (j < i - einzeln.length ? x : "_")).join(" ")}</b>`
+          : `Buchstabe ${i + 1} von ${einzeln.length}. Dann kommt ein ganzes Wort.`;
+        const andere = k.misch([..."ETIANMSURWDGOHLPKZ"].filter(x => x != z)).slice(0, 3);
+        q(".sp-wahl").innerHTML = k
+          .misch([z, ...andere])
+          .map(x => `<button type="button">${x}</button>`)
+          .join("");
+        q(".w14-kl-zeichen").innerHTML = "";
+      };
+      q(".w14-kl-an").onclick = () => {
+        if (i < alle.length) spiele();
+      };
+      q(".sp-wahl").onclick = e => {
+        const b = e.target.closest("button");
+        if (!b || i >= alle.length) return;
+        const z = alle[i];
+        if (b.textContent != z) {
+          patzer = true;
+          b.disabled = true;
+          return k.melde(
+            `${b.textContent} klingt anders: ${zeige(MORSE[b.textContent])}. Hör noch einmal hin.`,
+            "nein",
+          );
+        }
+        sofort += !patzer;
+        i++;
+        k.stand(i);
+        if (i == alle.length) {
+          q(".w14-kl").dataset.z = "";
+          q(".w14-kl-wort").innerHTML = `Tonis Wort: <b>${wort.join(" ")}</b>`;
+          q(".sp-wahl").innerHTML = "";
+          k.melde(`${k.sterne(sofort / alle.length)} ${d.ende || "Alles erkannt!"}`, "ja");
+          return gut();
+        }
+        k.melde(`<b>Richtig!</b> ${z} ist ${zeige(MORSE[z])}.`, "ja");
+        zeig();
+        k.warte(700, spiele);
+      };
+      zeig();
+    },
+  });
+
+  /* ---------- Weck die richtigen Eulen ---------- */
+  // runden: Zahlen, die man einstellt. ohne: Ab dieser Runde (gezählt ab 0) steht die Summe nicht mehr da.
+  SPIELKASTEN("w14", "eulen", {
+    titel: "Weck die richtigen Eulen",
+    tipps: d => [
+      "Fang links an: Passt der größte Wert noch in die Zahl? Dann weck diese Eule und zieh ihren Wert ab.",
+      el => {
+        const z = +el.querySelector(".w14-eu").dataset.z;
+        if (!z) return "Alle Zahlen sind geschafft.";
+        const W = [...dual(z)].map((b, i, a) => (+b ? 2 ** (a.length - 1 - i) : 0)).filter(Boolean);
+        return `${z} = ${W.join(" + ")}`;
+      },
+    ],
+    bau(el, d, gut, k) {
+      const Z = d.runden || [3, 5, 12, 21, 38, 53];
+      const n = d.eulen || 6;
+      const ohne = d.ohne ?? 3;
+      let i = 0;
+      let bits = Array(n).fill(0);
+      el.innerHTML = `<div class="w14-eu"><p class="w14-eu-zahl" aria-live="polite"></p><div class="w14-eu-ast">${bits
+        .map(
+          (_, j) =>
+            `<button type="button" aria-pressed="false" aria-label="Eule mit dem Wert ${2 ** (n - 1 - j)}"><img src="${VP}eule-zu.svg" alt=""><b>0</b><span>${2 ** (n - 1 - j)}</span></button>`,
+        )
+        .join(
+          "",
+        )}</div><p class="w14-eu-summe" aria-live="polite"></p>${k.fuss(Z.length, "Augen auf heißt 1, Augen zu heißt 0. Klicke auf die Eulen.")}</div>`;
+      const q = s => el.querySelector(s);
+      const E = [...el.querySelectorAll(".w14-eu-ast button")];
+      const summe = () => bits.reduce((a, b, j) => a + b * 2 ** (n - 1 - j), 0);
+      const zeig = () => {
+        E.forEach((e, j) => {
+          e.setAttribute("aria-pressed", !!bits[j]);
+          e.querySelector("img").src = `${VP}eule${bits[j] ? "" : "-zu"}.svg`;
+          e.querySelector("b").textContent = bits[j];
+        });
+        const W = bits.map((b, j) => (b ? 2 ** (n - 1 - j) : 0)).filter(Boolean);
+        q(".w14-eu-summe").textContent =
+          i < ohne || summe() == Z[i]
+            ? `${W.join(" + ") || "0"}${W.length > 1 ? " = " + summe() : ""}`
+            : "Jetzt ohne Hilfe: Rechne selbst mit.";
+      };
+      const runde = () => {
+        q(".w14-eu").dataset.z = Z[i];
+        q(".w14-eu-zahl").innerHTML = `Hugo braucht die Zahl <b>${Z[i]}</b>`;
+        bits = bits.map(() => 0);
+        E.forEach(e => (e.disabled = false));
+        zeig();
+      };
+      E.forEach((e, j) => {
+        e.onclick = () => {
+          bits[j] ^= 1;
+          zeig();
+          if (summe() != Z[i]) {
+            const zu = summe() > Z[i];
+            return k.melde(zu ? "Zu viel! Lass eine Eule wieder schlafen." : "Noch nicht genug.", "");
+          }
+          E.forEach(x => (x.disabled = true));
+          i++;
+          k.stand(i);
+          const satz = `<b>Richtig!</b> ${Z[i - 1]} ist im Dualsystem ${dual(Z[i - 1])}.`;
+          if (i == Z.length) {
+            q(".w14-eu").dataset.z = "";
+            k.melde(`${satz} ${d.ende || "Die Nachtschicht ist zufrieden."}`, "ja");
+            return gut();
+          }
+          k.melde(satz, "ja");
+          k.weiter("Nächste Zahl", () => {
+            k.melde("Klicke auf die Eulen.");
+            runde();
+          });
+        };
+      });
+      runde();
+    },
+  });
+
+  /* ---------- Erwin sammelt die Reste ---------- */
+  // zahlen: werden nacheinander umgewandelt
+  SPIELKASTEN("w14", "reste", {
+    titel: "Erwin sammelt die Reste",
+    tipps: d => [
+      "Gerade Zahlen lassen sich ohne Rest teilen, der Rest ist 0. Bei ungeraden Zahlen bleibt 1 übrig.",
+      "Beispiel: 13 : 2 = 6 und 1 bleibt übrig, denn 2 · 6 = 12.",
+      el => {
+        const R = el.querySelector(".w14-re").dataset;
+        return R.jetzt
+          ? `${R.jetzt} : 2 = ${Math.floor(R.jetzt / 2)} Rest ${R.jetzt % 2}`
+          : "Klicke die Reste von unten nach oben an.";
+      },
+    ],
+    bau(el, d, gut, k) {
+      const Z = d.zahlen || [13, 22, 41];
+      let i = 0;
+      let jetzt, zeilen, lesen;
+      el.innerHTML = `<div class="w14-re"><div class="w14-re-links"><img src="${VP}erpel.svg" alt="Erpel Erwin"><p class="w14-re-dual" aria-live="polite"></p></div><div class="w14-re-rechts"><table><thead><tr><th>Rechnung</th><th>Ergebnis</th><th>Rest</th></tr></thead><tbody></tbody></table></div>${k.fuss(Z.length)}</div>`;
+      const q = s => el.querySelector(s);
+      const zeig = () => {
+        const n = zeilen.length;
+        q(".w14-re").dataset.jetzt = lesen ? "" : jetzt;
+        q("tbody").innerHTML =
+          zeilen
+            .map(
+              ([a, b, c], j) =>
+                `<tr><td>${a} : 2</td><td>${b}</td><td><button type="button" class="w14-re-rest${lesen && n - 1 - j < lesen.n ? " weg" : ""}" data-j="${j}"${lesen ? "" : " disabled"} aria-label="Rest ${c}">${c}</button></td></tr>`,
+            )
+            .join("") +
+          (lesen
+            ? ""
+            : `<tr class="w14-re-offen"><td>${jetzt} : 2</td><td><input type="text" inputmode="numeric" autocomplete="off" aria-label="Ergebnis von ${jetzt} durch 2"></td><td><span class="w14-re-wahl"><button type="button" data-r="0">0</button><button type="button" data-r="1">1</button></span></td></tr>`);
+        q(".w14-re-dual").innerHTML = lesen
+          ? `${Z[i]}${tief(10)} = <b>${lesen.t || "…"}</b>${lesen.t.length == n ? tief(2) : ""}`
+          : `Erwin teilt die <b>${Z[i]}</b>`;
+        k.passt();
+      };
+      const start = () => {
+        jetzt = Z[i];
+        zeilen = [];
+        lesen = null;
+        zeig();
+        k.melde("Trag das Ergebnis ein und klicke dann auf den Rest.");
+        q(".w14-re-offen input").focus({ preventScroll: true });
+      };
+      q("tbody").addEventListener("keydown", e => {
+        if (e.key == "Enter" && e.target.matches("input")) {
+          e.preventDefault();
+          k.melde("Und welcher Rest bleibt? Klicke auf 0 oder 1.");
+        }
+      });
+      q("tbody").onclick = e => {
+        const r = e.target.closest("[data-r]");
+        if (r) {
+          const w = q(".w14-re-offen input").value.trim();
+          if (!w) return k.melde("Trag zuerst das Ergebnis ein.", "nein");
+          const soll = Math.floor(jetzt / 2);
+          if (+w != soll)
+            return k.melde(
+              `Die Hälfte von ${jetzt} ist nicht ${w}. Was übrig bleibt, kommt zum Rest.`,
+              "nein",
+            );
+          if (+r.dataset.r != jetzt % 2)
+            return k.melde(
+              jetzt % 2
+                ? `Erwin meldet: Da bleibt 1 übrig, ${jetzt} ist ungerade.`
+                : `${jetzt} ist gerade. Für Erwin bleibt nichts übrig.`,
+              "nein",
+            );
+          zeilen.push([jetzt, soll, jetzt % 2]);
+          jetzt = soll;
+          if (jetzt) {
+            zeig();
+            k.melde(`Richtig. Weiter mit ${jetzt}.`, "ja");
+            return q(".w14-re-offen input").focus({ preventScroll: true });
+          }
+          lesen = { n: 0, t: "" };
+          zeig();
+          return k.melde("Bei 0 ist Schluss. Klicke jetzt die Reste in der richtigen Reihenfolge an.", "ja");
+        }
+        const b = e.target.closest(".w14-re-rest");
+        if (!b || !lesen || b.classList.contains("weg")) return;
+        const n = zeilen.length;
+        if (+b.dataset.j != n - 1 - lesen.n)
+          return k.melde("Erwin frisst immer von unten nach oben.", "nein");
+        lesen.n++;
+        lesen.t += b.textContent;
+        zeig();
+        if (lesen.n < n) return k.melde("Lecker. Und der nächste?", "ja");
+        i++;
+        k.stand(i);
+        const satz = `<b>Richtig!</b> ${Z[i - 1]} ist im Dualsystem ${lesen.t}.`;
+        if (i == Z.length) {
+          k.melde(`${satz} ${d.ende || "Erwin ist satt."}`, "ja");
+          return gut();
+        }
+        k.melde(satz, "ja");
+        k.weiter("Nächste Zahl", start);
+      };
+      start();
+    },
+  });
+
+  /* ---------- Welche Zahl zeigt Paul? ---------- */
+  // runden: Zahlen. federn: so viele Federn hat das Rad
+  SPIELKASTEN("w14", "pfau", {
+    titel: "Welche Zahl zeigt Paul?",
+    tipps: d => [
+      "Nur die bunten Federn zählen. Addiere die Zahlen, die darauf stehen.",
+      el => {
+        const z = +el.querySelector(".w14-pf").dataset.z;
+        if (!z) return "Alle Zahlen sind geschafft.";
+        const W = [...dual(z)].map((b, i, a) => (+b ? 2 ** (a.length - 1 - i) : 0)).filter(Boolean);
+        return `Rechne: ${W.join(" + ")}`;
+      },
+    ],
+    bau(el, d, gut, k) {
+      const Z = d.runden || [5, 9, 22, 35, 44, 63];
+      const n = d.federn || 6;
+      let i = 0;
+      let sofort = 0;
+      let patzer = false;
+      const feder = (j, an) => {
+        const w = -72 + (144 * j) / (n - 1);
+        return `<g transform="translate(190 206) rotate(${w.toFixed(1)})" class="${an ? "an" : ""}"><path d="M-6 0L-22-114C-34-152-18-174 0-174C18-174 34-152 22-114L6 0Z"/><ellipse cy="-139" rx="21" ry="23"/><circle cy="-137" r="16"/><text y="-131" transform="rotate(${(-w).toFixed(1)} 0 -137)">${2 ** (n - 1 - j)}</text></g>`;
+      };
+      el.innerHTML = `<div class="w14-pf"><svg class="w14-pf-rad" viewBox="-18 14 416 256" role="img"></svg><div class="w14-pf-rechts"><p class="w14-pf-bits" aria-live="polite"></p>${FELD}</div>${k.fuss(Z.length, "Welche Dezimalzahl ist das?")}</div>`;
+      const q = s => el.querySelector(s);
+      const zeig = () => {
+        const b = dual(Z[i], n);
+        patzer = false;
+        q(".w14-pf").dataset.z = Z[i];
+        q(".w14-pf-rad").setAttribute("aria-label", `Pfau Paul zeigt ${b}`);
+        q(".w14-pf-rad").innerHTML =
+          `${[...b].map((x, j) => feder(j, +x)).join("")}<image href="${VP}pfau-vorn.svg" x="130" y="116" width="120" height="150"/>`;
+        q(".w14-pf-bits").innerHTML = `${b}${tief(2)} = ?`;
+      };
+      const I = eingabe(el, "Dezimalzahl", w => {
+        if (i >= Z.length) return;
+        if (+w != Z[i]) {
+          patzer = true;
+          return k.melde(
+            +w > Z[i] ? "Zu groß. Graue Federn zählen nicht mit." : "Zu klein. Hast du eine Feder vergessen?",
+            "nein",
+          );
+        }
+        sofort += !patzer;
+        const W = [...dual(Z[i], n)].map((b, j) => (+b ? 2 ** (n - 1 - j) : 0)).filter(Boolean);
+        const satz = `<b>Richtig!</b> ${W.join(" + ")}${W.length > 1 ? " = " + Z[i] : ""}`;
+        i++;
+        k.stand(i);
+        I.value = "";
+        if (i == Z.length) {
+          q(".w14-pf").dataset.z = "";
+          q(".w14-pf-bits").innerHTML = `${dual(Z[i - 1], n)}${tief(2)} = ${Z[i - 1]}`;
+          k.melde(`${satz}. ${k.sterne(sofort / i)} ${d.ende || ""}`, "ja");
+          return gut();
+        }
+        k.melde(satz, "ja");
+        zeig();
+        I.focus({ preventScroll: true });
+      });
+      zeig();
+    },
+  });
+
+  /* ---------- Zahlen mit den Fingern zeigen ---------- */
+  SPIELKASTEN("w14", "zeigen", {
+    titel: "Zählen mit einer Hand",
+    tipps: d => [
+      "Der Daumen ist 1. Dann verdoppelt sich der Wert von Finger zu Finger: 2, 4, 8, 16.",
+      el => {
+        const z = +el.querySelector(".w14-fz").dataset.z;
+        if (!z) return "Alle Zahlen sind geschafft.";
+        const N = ["Daumen", "Zeigefinger", "Mittelfinger", "Ringfinger", "kleiner Finger"];
+        return `Für ${z} brauchst du: ${N.filter((_, i) => (z >> i) & 1).join(", ")}.`;
+      },
+    ],
+    bau(el, d, gut, k) {
+      const Z = d.runden || [2, 5, 10, 19, 31];
+      // Rechte Hand, Handfläche nach vorn. Je Finger: Name, dann Ansatz (x, y), Winkel und Länge,
+      // zuerst ausgestreckt, dann eingeklappt. Eingeklappte Finger liegen auf der Handfläche.
+      const F = [
+        ["Daumen", [98, 226, -56, 84], [100, 240, 80, 66]],
+        ["Zeigefinger", [122, 180, -12, 112], [122, 162, 184, 52]],
+        ["Mittelfinger", [159, 174, -2, 128], [159, 154, 180, 60]],
+        ["Ringfinger", [196, 176, 8, 116], [196, 157, 176, 57]],
+        ["Kleiner Finger", [230, 190, 18, 92], [231, 172, 172, 46]],
+      ];
+      let an = F.map(() => 0);
+      let i = 0;
+      const stelle = ([x, y, w]) => `translate(${x} ${y}) rotate(${w})`;
+      const kuppe = l => `V${16 - l}Q-17 ${-l} 0 ${-l}T17 ${16 - l}`;
+      const zahl = ([, , w, l], j, y = 20 - l) =>
+        `<text transform="rotate(${-w} 0 ${y})" y="${y + 7}">${2 ** j}</text>`;
+      el.innerHTML = `<div class="w14-fz"><svg viewBox="0 20 330 290" class="w14-fz-hand"><path class="aermel" d="M136 284H222V314H136Z"/><path class="flaeche" d="M100 184Q98 166 116 166H222Q250 170 250 196V240Q250 284 208 286H148Q114 286 100 254Q84 236 76 220Q90 204 100 184Z"/><path class="linien" d="M150 274Q134 250 152 232M180 278Q184 252 214 246M172 262Q200 236 240 232"/>${F.map(
+        ([n, A, B], j) =>
+          `<g role="button" tabindex="0" aria-pressed="false" aria-label="${n}, Wert ${2 ** j}" data-j="${j}"><g class="lang" transform="${stelle(A)}"><path d="M-17 6${kuppe(A[3])}V6"/>${zahl(A, j)}</g><g class="kurz" transform="${stelle(B)}"><path d="M-17 0${kuppe(B[3])}V0Q17 14 0 14T-17 0Z"/>${zahl(B, j)}</g></g>`,
+      ).join(
+        "",
+      )}</svg><div class="w14-fz-rechts"><p class="w14-fz-zahl" aria-live="polite"></p><p class="w14-fz-bits"></p></div>${k.fuss(Z.length, "Klicke auf die Finger, um sie auszustrecken.")}</div>`;
+      const q = s => el.querySelector(s);
+      const G = [...el.querySelectorAll("[data-j]")];
+      const summe = () => an.reduce((a, b, j) => a + b * 2 ** j, 0);
+      const zeig = () => {
+        G.forEach((g, j) => g.setAttribute("aria-pressed", !!an[j]));
+        q(".w14-fz-bits").innerHTML = `${[...an].reverse().join("")}${tief(2)} = ${summe()}`;
+      };
+      const runde = () => {
+        q(".w14-fz").dataset.z = Z[i];
+        q(".w14-fz-zahl").innerHTML = `Zeig die Zahl <b>${Z[i]}</b>`;
+        an = an.map(() => 0);
+        zeig();
+      };
+      const klick = j => {
+        if (q(".w14-fz").classList.contains("fertig")) return;
+        an[j] ^= 1;
+        zeig();
+        if (summe() != Z[i]) return;
+        q(".w14-fz").classList.add("fertig");
+        i++;
+        k.stand(i);
+        const satz = `<b>Richtig!</b> So zeigst du die ${Z[i - 1]}. Mach sie mit deiner echten Hand nach.`;
+        if (i == Z.length) {
+          q(".w14-fz").dataset.z = "";
+          k.melde(`${satz} ${d.ende || ""}`, "ja");
+          return gut();
+        }
+        k.melde(satz, "ja");
+        k.weiter("Nächste Zahl", () => {
+          q(".w14-fz").classList.remove("fertig");
+          k.melde("Welche Finger brauchst du?");
+          runde();
+        });
+      };
+      G.forEach((g, j) => {
+        g.onclick = () => klick(j);
+        g.onkeydown = e => {
+          if (e.key == " " || e.key == "Enter") {
+            e.preventDefault();
+            klick(j);
+          }
+        };
+      });
+      runde();
+    },
+  });
+
+  /* ---------- Hilde packt Kartons ---------- */
+  // auftraege: { t: Text, zahl: 65, gut: Satz } zum Packen, { t: Frage, antwort: 256, gut: Satz } zum Eintippen
+  SPIELKASTEN("w14", "eier", {
+    titel: "Hilde packt Kartons",
+    tipps: d => [
+      "Unter jedem Ei steht sein Stellenwert. Braune Eier zählen, weiße nicht.",
+      el => {
+        const a = d.auftraege[el.querySelector(".w14-ei").dataset.i];
+        if (!a) return "Alle Kartons sind gepackt.";
+        if (a.antwort != null) return a.tipp || "Mit jedem Ei mehr verdoppelt sich die Anzahl.";
+        const W = [...dual(a.zahl)].map((b, i, x) => (+b ? 2 ** (x.length - 1 - i) : 0)).filter(Boolean);
+        return a.zahl ? `Du brauchst diese Eier in Braun: ${W.join(", ")}.` : "Lass alle Eier weiß.";
+      },
+    ],
+    bau(el, d, gut, k) {
+      const A = d.auftraege;
+      let i = 0;
+      let bits = Array(8).fill(0);
+      el.innerHTML = `<div class="w14-ei"><p class="w14-ei-t" aria-live="polite"></p><div class="w14-ei-unten"><img src="${VP}henne.svg" alt="Henne Hilde"><div class="w14-ei-karton">${bits
+        .map(
+          (_, j) =>
+            `<button type="button" aria-pressed="false" aria-label="Ei mit dem Wert ${2 ** (7 - j)}"><i><b>0</b></i><span>${2 ** (7 - j)}</span></button>`,
+        )
+        .join(
+          "",
+        )}</div></div><p class="w14-ei-summe" aria-live="polite"></p>${FELD}${k.fuss(A.length, "")}</div>`;
+      const q = s => el.querySelector(s);
+      const E = [...el.querySelectorAll(".w14-ei-karton button")];
+      const summe = () => bits.reduce((a, b, j) => a + b * 2 ** (7 - j), 0);
+      const zeig = () => {
+        E.forEach((e, j) => {
+          e.setAttribute("aria-pressed", !!bits[j]);
+          e.querySelector("b").textContent = bits[j];
+        });
+        q(".w14-ei-summe").innerHTML = `${bits.join("")}${tief(2)} = ${summe()}`;
+      };
+      const auftrag = () => {
+        const a = A[i];
+        q(".w14-ei").dataset.i = i;
+        q(".w14-ei-t").innerHTML = a.t;
+        q(".sp-ein").hidden = a.antwort == null;
+        E.forEach(e => (e.disabled = a.antwort != null));
+        q(".sp-ein input").value = "";
+        if (a.antwort == null) bits = bits.map(() => 0);
+        zeig();
+        k.melde(a.antwort != null ? "Tipp deine Antwort ein." : "Klicke auf ein Ei, um es zu tauschen.");
+      };
+      const geschafft = () => {
+        const a = A[i];
+        E.forEach(e => (e.disabled = true));
+        q(".sp-ein").hidden = true;
+        i++;
+        k.stand(i);
+        const satz = `<b>Richtig!</b> ${a.gut || ""}`;
+        if (i == A.length) {
+          q(".w14-ei").dataset.i = "";
+          k.melde(`${satz} ${d.ende || ""}`, "ja");
+          return gut();
+        }
+        k.melde(satz, "ja");
+        k.weiter("Nächster Karton", auftrag);
+      };
+      E.forEach((e, j) => {
+        e.onclick = () => {
+          bits[j] ^= 1;
+          zeig();
+          if (summe() == A[i].zahl) geschafft();
+        };
+      });
+      eingabe(el, "Deine Antwort", w =>
+        w == String(A[i].antwort) ? geschafft() : k.melde(A[i].nein || "Das stimmt noch nicht.", "nein"),
+      );
+      auftrag();
     },
   });
 })();

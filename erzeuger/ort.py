@@ -3,6 +3,7 @@
 HIER   dieser Ordner
 SEITE  der Ordner der Webseite. Beide enden mit einem Schrägstrich.
 """
+
 import functools
 import http.server
 import json
@@ -11,7 +12,7 @@ import re
 import subprocess
 import threading
 
-__all__ = ["HIER", "SEITE", "modul", "js_wert", "server"]
+__all__ = ["HIER", "SEITE", "modul", "js_wert", "js_text", "schritt_text", "server"]
 HIER = os.path.dirname(os.path.abspath(__file__)) + "/"
 SEITE = os.path.dirname(HIER[:-1]) + "/"
 
@@ -36,6 +37,49 @@ def ueberschriften(text):
             ergebnis += ["", f"  // ---------- {'' if 'ohne: true' in kopf else f'{nr}: '}{titel} ----------"]
         ergebnis.append(zeile)
     return "\n".join(ergebnis)
+
+
+def js_text(wert, einzug=""):
+    """Python-Werte als gut lesbarer JavaScript-Text: Kurzes bleibt in einer Zeile, Langes wird untereinander geschrieben"""
+    if isinstance(wert, dict):
+        teile = [(k if re.fullmatch(r"[A-Za-z_]\w*", k) else json.dumps(k)) + ": " for k in wert]
+        zeile = "{ " + ", ".join(a + js_text(w) for a, w in zip(teile, wert.values())) + " }"
+        if len(zeile) + len(einzug) <= 150 and "\n" not in zeile:
+            return zeile
+        innen = einzug + "  "
+        return "{\n" + "".join(f"{innen}{a}{js_text(w, innen)},\n" for a, w in zip(teile, wert.values())) + einzug + "}"
+    if isinstance(wert, (list, tuple)):
+        zeile = "[" + ", ".join(js_text(w) for w in wert) + "]"
+        if (
+            len(zeile) + len(einzug) <= 150
+            and "\n" not in zeile
+            or not any(isinstance(w, (list, tuple, dict)) for w in wert)
+            and len(zeile) <= 260
+        ):
+            return zeile
+        innen = einzug + "  "
+        return "[\n" + "".join(f"{innen}{js_text(w, innen)},\n" for w in wert) + einzug + "]"
+    return json.dumps(wert, ensure_ascii=False)
+
+
+def schritt_text(schritt):
+    """Ein Schritt einer Kachel, so wie er in inhalte/informatik/modul-….js steht. Listen und daten stehen untereinander."""
+    lang = [k for k, w in schritt.items() if k == "daten" or isinstance(w, list) and k not in ("gruppen", "kopf")]
+    kopf = ", ".join(f"{k}: {json.dumps(w, ensure_ascii=False)}" for k, w in schritt.items() if k not in lang)
+    if not lang:
+        return "      { " + kopf + " },\n"
+    text = "      { " + kopf + ",\n"
+    for k in lang:
+        w = schritt[k]
+        if k == "daten":
+            text += f"        daten: {js_text(w, '        ')},\n"
+        else:
+            text += (
+                f"        {k}: [\n"
+                + "".join(f"          {json.dumps(x, ensure_ascii=False)},\n" for x in w)
+                + "        ],\n"
+            )
+    return text + "      },\n"
 
 
 def js_wert(datei, name):

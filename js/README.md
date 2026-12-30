@@ -11,6 +11,7 @@ Diese Dateien machen aus den Inhalten die fertigen Seiten. Oben in jeder Datei s
 | `textverarbeitung/` | Modul 1.3: Aufträge in Word mit Word-Check, Schaukasten und Tempokurve über den Kacheln |
 | `bilder/` | Modul 1.5: die Pixakothek mit Museumssaal und Ermittlungsakte über den Kacheln |
 | `rechner/` | Modul 1.8: das Café Kabelsalat mit dem eigenen PC über den Kacheln, Modellrechner, Dateimanager |
+| `geschichten/` | Modul 1.4: die Vogelpost mit der rätselhaften Nachricht über den Kacheln |
 | `werkzeuge/` | kleine Werkzeuge in den Kacheln, zum Beispiel Morse-Übersetzer oder Box-Modell, eine Datei je Modul |
 | `pruefungen/` | Seite „Abschlussprüfungen“ mit Lösungsvideos und besonderen Aufgaben im Training |
 | `spiele/` | die acht Lernspiele, eine Datei je Spiel |
@@ -117,6 +118,17 @@ Diese Dateien machen aus den Inhalten die fertigen Seiten. Oben in jeder Datei s
 
 **Strompreis ändern:** In `modul-1-8.js` steht in Stunde 8 `preis: 37` (Cent je Kilowattstunde). Danach die Ergebnisse bei `wert` neu ausrechnen.
 
+## geschichten
+
+| Datei | Aufgabe |
+| --- | --- |
+| `geschichte.js` | gemeinsamer Rahmen: Wann ist eine Kachel geschafft? Code mit 7 Zeichen, „Auf meinem eigenen Gerät merken“, Urkunde |
+| `vogelpost.js` | Modul 1.4: die Nachricht aus 16 Zeichen, die 16 Vögel und was sie nach der Stunde sagen |
+
+**Zeichen leichter oder schwerer verdienen:** In `geschichte.js` steht `GENUG = 0.7`. So viel muss man in einer Stunde lösen, damit sie zählt. Ab wann es die Urkunde gibt, steht in `vogelpost.js` bei `urkunde` hinter `ab`.
+
+**Was ein Vogel am Ende sagt:** In `vogelpost.js` bei `VOEGEL`.
+
 ## pruefungen
 
 | Datei | Aufgabe |
@@ -159,5 +171,5 @@ Diese Dateien machen aus den Inhalten die fertigen Seiten. Oben in jeder Datei s
 ## Gut zu wissen
 
 - Die Seiten laden die Dateien in einer festen Reihenfolge, sie steht unten in jeder HTML-Datei.
-- Hinter jedem Namen steht dort eine Versionsnummer, zum Beispiel `?v=51`. Zählt man sie überall hoch, holen sich alle Browser sofort die neue Fassung. Ohne das dauert es bis zu zehn Minuten.
-- Nichts wird verschickt. Auf dem Gerät speichern nur der Tippberg (Spielstand), die Linie 1.7 (Stempel), der Ardubot-Führerschein (Felder, Sterne, Programme), das Studio GBR (Aufträge, Tempo, Sterne), die Pixakothek (Bilder, Spuren), das Café Kabelsalat (Teile, Farben) und das Üben für die Mathematikprüfung (Fahnen) etwas, und auch das nur, wenn man das Häkchen dafür setzt. Videos von YouTube laden erst nach einem Klick.
+- Hinter jedem Namen steht dort eine Versionsnummer, zum Beispiel `?v=52`. Zählt man sie überall hoch, holen sich alle Browser sofort die neue Fassung. Ohne das dauert es bis zu zehn Minuten.
+- Nichts wird verschickt. Auf dem Gerät speichern nur der Tippberg (Spielstand), die Linie 1.7 (Stempel), der Ardubot-Führerschein (Felder, Sterne, Programme), das Studio GBR (Aufträge, Tempo, Sterne), die Pixakothek (Bilder, Spuren), das Café Kabelsalat (Teile, Farben), die Vogelpost (Stunden) und das Üben für die Mathematikprüfung (Fahnen) etwas, und auch das nur, wenn man das Häkchen dafür setzt. Videos von YouTube laden erst nach einem Klick.

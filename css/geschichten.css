@@ -1,0 +1,538 @@
+/* Die Geschichten in den Modulen 1.4 (Vogelpost), 1.6 (Bienen-AG) und 1.9 (Dschungel): Übersicht über den Kacheln,
+   letzte Seite einer Kachel und Urkunde. Die Spiele stehen in vogelpost.css, bienen.css und dschungel.css.
+
+   --hell und --rand sind die Farben der Geschichte. */
+
+/* ---------- Gemeinsam ---------- */
+.ge {
+  margin-bottom: 26px;
+  overflow: hidden;
+  border: 3px solid var(--ink);
+  border-radius: 18px;
+  background: #fff;
+}
+
+.ge h3 {
+  margin-bottom: 8px;
+  font-size: 25px;
+  line-height: 1.2;
+}
+
+.ge-code {
+  margin-top: 14px;
+}
+
+.ge-code b {
+  white-space: nowrap;
+}
+
+.ge-code div {
+  display: flex;
+  gap: 8px;
+  max-width: 380px;
+  margin-top: 5px;
+}
+
+.ge-code input {
+  flex: 1;
+  width: 100%;
+  min-width: 0;
+  min-height: 46px;
+  padding: 4px 12px;
+  border: 2.5px solid var(--ink);
+  border-radius: 10px;
+  background: #fff;
+  font:
+    700 16px Poppins,
+    sans-serif;
+  text-transform: uppercase;
+}
+
+.ge-code input::placeholder {
+  color: #7b868b;
+  font-weight: 400;
+}
+
+.ge-code button,
+.ge .laden,
+.ge-ende .laden {
+  display: inline-flex;
+  align-items: center;
+  min-height: 46px;
+  padding: 6px 18px;
+  border: 2px solid var(--fach);
+  border-radius: 10px;
+  background: var(--fach);
+  color: #fff;
+  font:
+    700 16px Poppins,
+    sans-serif;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.ge .laden:hover,
+.ge-ende .laden:hover {
+  text-decoration: underline;
+}
+
+.ge .ziele {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.ge .ziele:empty,
+.ge-ende .ziele:empty,
+.ge-meldung:empty {
+  display: none;
+}
+
+.ge-merk {
+  margin-top: 8px;
+  font-size: 15px;
+}
+
+.ge-meldung {
+  font-weight: 700;
+}
+
+.ge-meldung.gut {
+  color: var(--ok);
+}
+
+.ge-meldung.nein {
+  color: var(--nein);
+}
+
+/* ---------- Letzte Seite einer Kachel ---------- */
+.ge-ende {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+}
+
+.ge-ende figure {
+  flex: none;
+  width: 190px;
+  margin: 0;
+  padding: 14px;
+  border: 3px solid var(--ink);
+  border-radius: 14px;
+  background: var(--hell);
+  text-align: center;
+}
+
+.ge-ende figure img {
+  display: block;
+  width: 100%;
+  height: 160px;
+  margin: 0 auto;
+  border: 0;
+  object-fit: contain;
+}
+
+.ge-ende p + p {
+  margin-top: 10px;
+}
+
+.ge-zeichen {
+  font-size: 1.15em;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+}
+
+@media (max-width: 620px) {
+  .ge-ende {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 14px;
+  }
+
+  .ge h3 {
+    font-size: 21px;
+  }
+}
+
+/* ---------- Urkunde ---------- */
+.ge-dialog.li-dialog {
+  width: min(94vw, 740px);
+  padding: 16px;
+}
+
+.ge-dialog .ziele {
+  justify-content: center;
+}
+
+.ge-urkunde {
+  padding: 24px 40px 18px;
+  border: 4px solid var(--ink);
+  border-radius: 6px;
+  background: #fffdf5;
+  box-shadow:
+    inset 0 0 0 10px var(--rand),
+    inset 0 0 0 13px var(--ink);
+  text-align: center;
+  line-height: 1.45;
+}
+
+.ge-urkunde h2 {
+  margin: 2px 0 8px;
+  font-size: 50px;
+  line-height: 1.1;
+}
+
+.ge-urkunde > p:first-child {
+  margin-top: 8px;
+  font-weight: 700;
+}
+
+.ge-name input {
+  width: min(100%, 460px);
+  padding: 2px 10px;
+  border: 0;
+  border-bottom: 3px solid var(--ink);
+  background: none;
+  font:
+    700 28px Poppins,
+    sans-serif;
+  text-align: center;
+}
+
+.ge-name input:focus-visible {
+  outline: 0;
+  border-bottom-color: var(--fach);
+}
+
+.ge-name + p {
+  max-width: 34em;
+  margin: 12px auto;
+}
+
+.ge-urkunde ul {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px 26px;
+  margin: 0;
+  padding: 12px 18px 12px 36px;
+  border: 3px solid var(--ink);
+  border-radius: 10px;
+  background: var(--hell);
+  text-align: left;
+  font-size: 15px;
+}
+
+.ge-bildchen {
+  display: block;
+  width: min(100%, 440px);
+  margin: 12px auto -2px;
+}
+
+.ge-datum {
+  display: flex;
+  gap: 40px;
+  margin: 30px 0 6px;
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+.ge-datum span {
+  flex: 1;
+  padding-top: 4px;
+  border-top: 2px solid var(--ink);
+}
+
+@media (max-width: 620px) {
+  .ge-urkunde {
+    padding: 22px 26px 16px;
+  }
+
+  .ge-urkunde h2 {
+    font-size: 36px;
+  }
+
+  .ge-urkunde ul {
+    grid-template-columns: 1fr;
+  }
+
+  .ge-datum {
+    gap: 14px;
+    font-size: 11px;
+  }
+}
+
+/* Drucken: ein Blatt A4, nur die Urkunde */
+@media print {
+  .ge-dialog.li-dialog {
+    width: 100%;
+    max-width: none;
+    padding: 0;
+  }
+
+  .ge-urkunde {
+    zoom: 1.2;
+    padding-bottom: 24px;
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+
+  .ge-urkunde h2 {
+    margin: 14px 0 20px;
+    font-size: 58px;
+  }
+
+  .ge-name + p {
+    margin: 22px auto;
+  }
+
+  .ge-urkunde ul {
+    gap: 9px 26px;
+    padding-block: 16px;
+  }
+
+  .ge-bildchen {
+    width: 480px;
+    margin-top: 22px;
+  }
+
+  .ge-datum {
+    margin-top: 56px;
+  }
+
+  .ge-name input,
+  .ge-name input:focus-visible {
+    border-bottom-color: var(--ink);
+  }
+
+  .ge-name input::placeholder {
+    color: transparent;
+  }
+}
+
+/* ---------- 1.4: Die Vogelpost ---------- */
+.vp {
+  --hell: #d9f1fc;
+  --rand: #1d7ca1;
+}
+
+.vp-himmel {
+  padding: 0 14px 34px;
+  background: #d9f1fc url(../bilder/vogelpost/himmel.svg) 50% 100% / cover no-repeat;
+}
+
+/* Zwei Leitungen mit je acht Plätzen, dazwischen die beiden Masten */
+.vp-leitung {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  margin: 0;
+  padding: 12px 22px 0;
+  list-style: none;
+}
+
+.vp-leitung::before,
+.vp-leitung::after {
+  content: "";
+  position: absolute;
+  top: 26px;
+  bottom: -40px;
+  left: 4px;
+  width: 15px;
+  border: 3px solid var(--ink);
+  border-radius: 3px;
+  background: #8a5a33;
+}
+
+.vp-leitung::after {
+  right: 4px;
+  left: auto;
+}
+
+.vp-leitung li {
+  position: relative;
+  padding-bottom: 21px;
+}
+
+/* Die Leitung */
+.vp-leitung li::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: 27px;
+  left: 0;
+  height: 4px;
+  background: var(--ink);
+}
+
+.vp-leitung a {
+  display: block;
+  position: relative;
+  color: var(--ink);
+  text-align: center;
+  text-decoration: none;
+}
+
+.vp-leitung img {
+  display: block;
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 118px;
+  height: auto;
+  aspect-ratio: 150 / 170;
+  margin: 0 auto;
+}
+
+.vp-leitung li:not(.da) img {
+  filter: brightness(0);
+  opacity: 0.13;
+}
+
+.vp-leitung li:not(.da) a:hover img,
+.vp-leitung li:not(.da) a:focus-visible img {
+  opacity: 0.32;
+}
+
+.vp-leitung b {
+  display: grid;
+  position: absolute;
+  bottom: -22px;
+  left: 50%;
+  z-index: 2;
+  place-items: center;
+  width: 31px;
+  height: 31px;
+  border: 3px solid var(--ink);
+  border-radius: 50%;
+  background: #fff;
+  font-size: 14.5px;
+  line-height: 1;
+  transform: translateX(-50%);
+}
+
+.vp-leitung .da b {
+  background: #6bbf3a;
+}
+
+.vp-leitung a:hover b,
+.vp-leitung a:focus-visible b {
+  background: #ffe14d;
+}
+
+.vp-leitung a:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 3px;
+  border-radius: 10px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .vp-leitung .da a:hover img {
+    transform: translateY(-5px);
+    transition: transform 0.15s;
+  }
+}
+
+.vp-unten {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr);
+  gap: 22px 28px;
+  align-items: center;
+  padding: 20px 24px 22px;
+  border-top: 3px solid var(--ink);
+}
+
+/* Das Funkgerät mit der Nachricht */
+.vp-geraet {
+  padding: 14px 16px 16px;
+  border: 3px solid var(--ink);
+  border-radius: 14px;
+  background: #a8602c;
+  color: #fff;
+}
+
+.vp .vp-geraet h3 {
+  margin-bottom: 10px;
+  font-size: 17px;
+}
+
+.vp-funk {
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  gap: 8px 4px;
+  margin: 0;
+  padding: 12px 8px;
+  border: 3px solid var(--ink);
+  border-radius: 8px;
+  background: #12301f;
+  list-style: none;
+}
+
+.vp-funk li {
+  color: #6fae62;
+  text-align: center;
+}
+
+.vp-funk code {
+  display: block;
+  font:
+    700 11px "DejaVu Mono",
+    monospace;
+}
+
+.vp-funk b {
+  font-size: 23px;
+  line-height: 1.25;
+}
+
+.vp-funk .da {
+  color: #a4ff7d;
+}
+
+.vp-byte {
+  padding: 1px 6px;
+  border-radius: 5px;
+  background: #12301f;
+  color: #a4ff7d;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+@media (max-width: 1000px) {
+  .vp-unten {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 620px) {
+  .vp-leitung {
+    grid-template-columns: repeat(4, 1fr);
+    padding-inline: 16px;
+  }
+
+  .vp-leitung::before,
+  .vp-leitung::after {
+    left: 0;
+    width: 11px;
+  }
+
+  .vp-leitung::after {
+    right: 0;
+    left: auto;
+  }
+
+  .vp-himmel {
+    padding-inline: 8px;
+  }
+
+  .vp-unten {
+    padding: 16px 14px 18px;
+  }
+
+  .vp-geraet {
+    padding: 12px 10px;
+  }
+
+  .vp-funk {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}

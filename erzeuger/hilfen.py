@@ -2,16 +2,14 @@
 H={'1.4':{
 1:{"Zeichen sammeln":"Denk an Schilder im Schulhaus: Notausgang, Toilette, Rauchverbot, WLAN.|Schreib unter jedes Zeichen einen Satz: „Das Zeichen sagt mir, dass …“",
  "Nachricht oder Information?":"Eine Nachricht kommt bei dir an. Verstehst du sie und ist sie neu für dich, wird daraus eine Information.",
- "Was gehört zu Kommunikation?":"Frag dich: Wer spricht mit wem? Womit? Worüber?|Beispiele: sprechen, Handy, Gesicht, Sprache, zuhören, Brief.",
  "Das Kommunikationsmodell":"Einer sendet, einer empfängt. Dazwischen liegt der Kanal, zum Beispiel die Luft. Der Sender verpackt seinen Gedanken (Codierung), der Empfänger packt ihn wieder aus (Decodierung).",
- "Vier Kanäle und dein eigenes Modell":"Schallwellen hörst du, Lichtwellen siehst du. Kabel kannst du anfassen, Funkwellen nicht.|Beim Anruf bist du der Sender und Oma die Empfängerin. Was liegt dazwischen?",
- "Wenn die Kommunikation gestört ist":"Denk an einen Streit in einer Chatgruppe oder an eine laute Pause.|Überlege: Lag es am Sprechen, am Weg dazwischen oder am Zuhören?"},
+ "Vier Kanäle und dein eigenes Modell":"Schallwellen hörst du, Lichtwellen siehst du. Kabel kannst du anfassen, Funkwellen nicht.|Beim Anruf bist du der Sender und Oma die Empfängerin. Was liegt dazwischen?"},
 2:{"Zwei Uhren im Vergleich":"Schau nur auf den roten Zeiger. Bleibt er je stehen?|Schau dann eine Minute auf die Digitaluhr. Wie oft ändert sie sich?",
  "Deine Beobachtung":"Klicke auf „Anhalten“ und lies erst die Zeigeruhr ab, auch die Sekunden.|Die Digitaluhr zeigt keine Sekunden. Genau das ist der Unterschied.",
  "Analog und digital":"Analog heißt: Der Zeiger gleitet, jeder Wert ist möglich. Digital heißt: Die Anzeige springt in festen Stufen.",
  "Geräte in deiner Umgebung":"Suche Geräte, die etwas messen: Zeit, Gewicht, Temperatur, Geschwindigkeit.|Mit Zeiger ist es meist analog, mit Ziffern digital.",
  "Was ist Digitalisierung?":"Der Computer misst immer wieder, rundet jeden Messwert und speichert ihn als Zahl. Aus etwas Fließendem werden viele einzelne Zahlen.",
- "Eine Welle digitalisieren":"Schieb zuerst nur „Messungen“ ganz nach rechts. Was macht die Treppe?|Schieb danach auch „Stufen“ nach rechts und lies die Bit-Zahl ab.",
+ "Haralds Krähen digitalisieren":"Schieb zuerst nur „Messungen“ ganz nach rechts. Was macht die Treppe?|Schieb danach auch „Stufen“ nach rechts und lies die Bit-Zahl ab.",
  "Digitalisiere selbst eine Temperaturkurve":"Geh von jeder Uhrzeit senkrecht nach oben bis zur Kurve und von dort waagrecht nach links.|Runde auf die nächste ganze Zahl: 15,2 wird 15 und 17,8 wird 18.",
  "Digitalisierung in deinem Alltag":"Was war früher aus Papier und ist heute auf dem Handy?|Beispiele: Fotoalbum, Stadtplan, Fahrkarte, Musik."},
 3:{"Hör mal rein":"Tippe nur einen Buchstaben ein, zum Beispiel E. Wie klingt er?|Öffne die Morse-Tabelle und vergleiche.",
@@ -25,11 +23,8 @@ H={'1.4':{
  "Warum rechnet ein Computer mit 0 und 1?":"Im Computer fließt Strom oder es fließt keiner. Zwei Zustände, zwei Ziffern: 1 und 0.",
  "Vier Vorteile":"Lies den Text im Schritt davor noch einmal. Dort stehen alle vier.|Stichwörter: unterscheiden, Preis, Größe, Geschwindigkeit.",
  "Stellenwertsysteme":"Jede Stelle hat einen Wert. Im Zehnersystem sind das 1, 10, 100. Im Dualsystem sind es 1, 2, 4, 8 und so weiter, immer das Doppelte.",
- "Zwei Tabellen":"Rechts steht immer die 1. Nach links geht es dezimal mal 10, dual mal 2.|Multipliziere jede Ziffer mit dem Wert darüber und zähle alles zusammen.",
- "Zahlen einschalten":"Beginne mit der größten Lampe, die noch in die Zahl passt.|Zieh ihren Wert ab und such die nächste Lampe für den Rest.",
- "Lampenbilder":"Leuchtende Lampe heißt 1, dunkle Lampe heißt 0.|Schreib die Stellenwerte 8, 4, 2, 1 unter die Lampen und addiere nur die leuchtenden."},
+ "Zwei Tabellen":"Rechts steht immer die 1. Nach links geht es dezimal mal 10, dual mal 2.|Multipliziere jede Ziffer mit dem Wert darüber und zähle alles zusammen."},
 5:{"So wird aus 25 eine Dualzahl":"Teile immer durch 2 und schreib den Rest auf (0 oder 1). Bist du bei 0 angekommen, lies die Reste von unten nach oben.",
- "Rechne mit":"Gerade Zahlen haben Rest 0, ungerade Zahlen haben Rest 1.|Rechne jede Zeile erst selbst, dann klicke auf „Nächster Schritt“.",
  "Drei Zahlen alleine":"Fang so an: Zahl : 2 = Ergebnis, Rest 0 oder 1. Schreib das Ergebnis in die nächste Zeile.|Hör auf, wenn 0 herauskommt. Lies von unten nach oben.",
  "Ein zweiter Weg: Stellenwerte abziehen":"Such den größten Stellenwert, der hineinpasst, und zieh ihn ab. Dafür schreibst du eine 1. Passt ein Wert nicht, schreibst du eine 0.",
  "Teste beide Wege":"Schreib dir zuerst die Stellenwerte auf: 32, 16, 8, 4, 2, 1.|Beide Wege müssen dieselbe Dualzahl ergeben.",
@@ -58,7 +53,6 @@ H={'1.4':{
  "Im Dualsystem gehen die Ziffern schnell aus":"Es gibt nur 0 und 1. Nach der 1 ist Schluss: Die Stelle wird 0, und links kommt eine 1 dazu.",
  "Zählwerk":"Klicke langsam und schau nur auf die letzte Stelle. Dann schau auf die vorletzte.",
  "Von 0 bis 20":"Schau dir das Zählwerk noch einmal an, wenn du hängst.|Die letzte Ziffer wechselt immer: 0, 1, 0, 1. Die vorletzte: 0, 0, 1, 1.",
- "Zählen mit einer Hand":"Beginne mit dem größten Finger, der in die Zahl passt, und zieh ihn ab.",
  "Zahlen mit den Fingern":"Der Daumen ist 1, dann verdoppelt sich jeder Finger: 2, 4, 8, 16.|6 = 4 + 2. Welche zwei Finger sind das?",
  "Addieren im Dualsystem":"Rechne wie schriftliches Addieren. Nur gilt: 1 + 1 ergibt 0 und 1 im Übertrag."},
 11:{"Die kleinste Einheit":"Ein Bit ist eine 0 oder eine 1. Acht Bit zusammen sind ein Byte, das reicht für einen Buchstaben.",
@@ -84,7 +78,7 @@ H={'1.4':{
  "Vorträge":"Beim Zuhören reicht ein Stichwort pro Spalte.|Achte auf den Namen des Dienstes, einen Vorteil und eine Gefahr.",
  "Rückmeldung":"Satzanfänge: „Mir hat gefallen, dass …“, „Beim nächsten Mal könntet ihr …“",
  "Meine Regeln":"Beginne jede Regel mit „Ich“: „Ich schicke keine Fotos von anderen, ohne zu fragen.“"},
-15:{"Der Fall Jonas":"Wer hat das Bild gemacht? Hat er zugestimmt?|Überlege: Was hätte Jonas vorher tun können?",
+15:{"Der Fall Elli":"Wer hat das Foto gemacht? Wer hat die Musik geschrieben? Und hat jemand Kiki gefragt?|Überlege: Was hätte Elli vorher tun können?",
  "Das Urheberrecht":"Wer etwas selbst erschafft, darf bestimmen, was damit passiert. Willst du es benutzen, brauchst du eine Erlaubnis.",
  "Creative Commons: Benutzen erlaubt, mit Regeln":"Manche erlauben die Nutzung im Voraus. Die Kürzel sagen dir, welche Regeln gelten. BY heißt: Name nennen.",
  "Finde ein Bild, das du benutzen darfst":"Gute Startseiten: pixabay.com oder commons.wikimedia.org.|Notiere vier Dinge: Titel, Urheber, Quelle, Lizenz.",
@@ -360,8 +354,7 @@ H['2.8.1']={
 14:{"Erkläre dein Logo":"Beantworte jede Frage mit zwei bis drei Sätzen. Dann hast du schon fast 100 Wörter.|Satzanfänge: „In der Mitte siehst du …“, „Das steht für …“, „Die Farbe … habe ich gewählt, weil …“, „Den Rand habe ich mit … gebaut.“",
 "Rundgang durch die Galerie":"Schreibe etwas Genaues: nicht „schön“, sondern „Der Baum in Form eines Buchs passt gut zur Schule“.",
 "Schätze dich selbst ein":"Bist du unsicher? Überlege, ob du es jemandem erklären könntest. Wenn ja, kreuzt du „sicher“ an.",
-"Der Tresor des Grafikers":"Schloss 1: 24 Bit sind 3 Byte.|Schloss 4: Ein voller Kreis hat 360°."},
-}
+"Der Tresor des Grafikers":"Schloss 1: 24 Bit sind 3 Byte.|Schloss 4: Ein voller Kreis hat 360°."}}
 import re as _re
 H['2.8.4']={
 1:{"Drei Schichten":"Klicke von links nach rechts. Der Text bleibt immer gleich, nur seine Form ändert sich.|Achte auf die Überschrift: In welcher Ansicht wird sie zum ersten Mal groß?",
@@ -462,6 +455,6 @@ def hilfen(modul,K,mehr=None):
             if s.get('masken'):T.append('So fangen die Formeln an:<ul>'+''.join(f'<li>{b}: {m}</li>' for b,m in s.pop('masken'))+'</ul>')
             s.pop('masken',None)
             if T:s['hilfe']=T
-            elif s['art'] in('lies','blatt','excel','auftrag','werkzeug','frei') and not s.get('zusatz'):fehlt.append((n,s['titel']))
+            elif s['art'] in('lies','blatt','excel','auftrag','werkzeug','frei') and not s.get('zusatz') and 'hilfe' not in s:fehlt.append((n,s['titel']))
     fremd=[(n,t) for n in H[modul] for t in H[modul][n] if (n,t) not in benutzt]
     print('ohne Hilfe:',fehlt,'| unbekannte Titel:',fremd)

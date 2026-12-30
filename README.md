@@ -57,6 +57,7 @@ Die Seiten selbst liegen hier oben:
 | Aufgaben in der Blockwerkstatt | [`inhalte/informatik/modul-1-2.js`](inhalte/informatik/modul-1-2.js): nach `karte` suchen |
 | Aufträge in Vektorwerkstatt und Pixelwerkstatt | [`inhalte/informatik/modul-1-5.js`](inhalte/informatik/modul-1-5.js) und [`modul-2-8-1.js`](inhalte/informatik/modul-2-8-1.js): nach `auftraege` suchen |
 | Verdächtige und Spuren in Modul 1.5 | [`js/bilder/pixakothek.js`](js/bilder/pixakothek.js): ganz oben `LEUTE` und `SPUREN` |
+| Vögel und Nachricht in Modul 1.4 | [`js/geschichten/vogelpost.js`](js/geschichten/vogelpost.js): ganz oben `NACHRICHT` und `VOEGEL` |
 | Spiele, Dateien und Programme in Modul 1.8 | [`inhalte/informatik/modul-1-8.js`](inhalte/informatik/modul-1-8.js): nach `daten` suchen |
 | Welches Teil gibt es nach welcher Stunde in Modul 1.8? | [`js/rechner/werkstatt.js`](js/rechner/werkstatt.js): ganz oben `TEILE` |
 | Texte zum Abtippen im Tippberg | [`inhalte/informatik/modul-1-1.js`](inhalte/informatik/modul-1-1.js): nach `runden` suchen |

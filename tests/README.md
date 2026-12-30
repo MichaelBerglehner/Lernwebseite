@@ -21,6 +21,7 @@ Diese Programme bedienen die Webseite automatisch und melden, wenn etwas nicht s
 | `modul-1-5.py` | alle Aufträge und Spiele in Modul 1.5, dazu Museumssaal, Akte, Code und Urkunde. Mit Zahlen dahinter nur diese Stunden, zum Beispiel `9 11`. |
 | `modul-1-7.py` | Folien-Check in Modul 1.7 mit fertigen und unfertigen PowerPoint-Dateien, alle Werkzeuge, Uhr, Stempel und Urkunde (die Lösungen stehen in `loese-1-7.js`) |
 | `modul-1-8.py` | alle Spiele in Modul 1.8, zuerst mit Fehlern, dann richtig, dazu Werkbank, Code, Einschalten und Gesellenbrief. Mit Zahlen dahinter nur diese Stunden (die Lösungswege stehen in `loese-1-8.js` und `loese-dateien.js`). |
+| `geschichten.py` | alle Spiele in Modul 1.4, zuerst mit Fehlern, dann richtig, dazu Übersicht, Code, Merken und Urkunde. Mit `1.4 bilder` dahinter gibt es Bilder von jedem Spiel (die Lösungswege stehen in `loese-geschichten.js`). |
 | `vektor-und-pixelwerkstatt.py` | alle Aufträge in Modul 2.8.1 |
 | `webwerkstatt.py` | alle Aufträge in Modul 2.8.4 |
 | `test-….js` | Rechenteile einzeln: Antworten, Excel-Formeln, Python, Netzwerk, Datenbankabfragen |

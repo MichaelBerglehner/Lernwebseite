@@ -1,0 +1,623 @@
+/* Spiele in Modul 1.4 (Die Vogelpost), siehe js/werkzeuge/werkzeuge-1-4.js. Gemeinsame Bausteine: spielkasten.css */
+
+.w14 sub {
+  font-size: 0.62em;
+  line-height: 0;
+}
+
+/* ---------- Toni klopft ---------- */
+.w14-kl {
+  display: grid;
+  grid-template-columns: 190px minmax(0, 1fr);
+  gap: 6px 26px;
+  align-items: center;
+}
+
+.w14-kl .sp-fuss {
+  grid-column: 1 / -1;
+}
+
+.w14-kl-toni {
+  padding: 12px 12px 10px;
+  border: var(--rand);
+  border-radius: 14px;
+  background: #dff3e4;
+}
+
+.w14-kl-toni img {
+  display: block;
+  width: 100%;
+  max-width: 150px;
+  margin: 0 auto;
+  border: 0;
+}
+
+.w14-kl-zeichen {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 30px;
+}
+
+.w14-kl-zeichen i {
+  width: 18px;
+  height: 18px;
+  border: 3px solid var(--ink);
+  border-radius: 10px;
+  background: #e2362c;
+}
+
+.w14-kl-zeichen .lang {
+  width: 42px;
+}
+
+.w14-kl-wort {
+  min-height: 1.6em;
+  margin: 0 0 10px;
+}
+
+.w14-kl-wort b {
+  font-size: 1.15em;
+  letter-spacing: 0.08em;
+}
+
+.w14-kl .knoepfe {
+  margin: 0 0 14px;
+}
+
+.inhalt .w14-kl .sp-wahl button {
+  min-width: 74px;
+  min-height: 62px;
+  font-size: 28px;
+}
+
+.w14-kl details {
+  margin-top: 12px;
+}
+
+.w14-kl .tab {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(80px, 1fr));
+  gap: 0 10px;
+  margin: 8px 0 0;
+  font-size: 15px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .w14-kl-toni .klopf {
+    animation: kl-klopf 0.16s;
+  }
+
+  .w14-kl-toni .wirbel {
+    animation: kl-klopf 0.09s 5;
+  }
+
+  @keyframes kl-klopf {
+    50% {
+      transform: rotate(5deg);
+    }
+  }
+}
+
+@container spiel (max-width: 520px) {
+  .w14-kl {
+    grid-template-columns: 1fr;
+  }
+
+  .w14-kl-toni {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    padding: 6px;
+  }
+
+  .w14-kl-toni img {
+    width: 84px;
+    margin: 0;
+  }
+
+  .w14-kl-zeichen {
+    min-width: 150px;
+  }
+}
+
+/* ---------- Eulen wecken ---------- */
+.w14-eu-zahl {
+  margin: 0 0 10px;
+  font-size: 1.12em;
+}
+
+.w14-eu-zahl b,
+.w14-fz-zahl b {
+  padding: 2px 13px;
+  border-radius: 9px;
+  background: #ffe14d;
+  font-size: 1.3em;
+}
+
+.w14-eu-ast {
+  display: flex;
+  position: relative;
+  gap: 4px;
+  justify-content: center;
+  padding: 14px 8px 8px;
+  border: var(--rand);
+  border-radius: 14px;
+  background: #1d2b4f radial-gradient(circle at 92% 18%, #fff3c4 0 17px, #0000 18px);
+}
+
+.w14-eu-ast::before {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: 58px;
+  left: 0;
+  height: 15px;
+  border-block: 3px solid var(--ink);
+  background: #7a4a21;
+}
+
+.inhalt .w14-eu-ast button {
+  position: relative;
+  flex: 0 1 104px;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 10px;
+  background: none;
+  color: #fff;
+  font: inherit;
+}
+
+.w14-eu-ast img {
+  display: block;
+  width: 100%;
+  border: 0;
+}
+
+.w14-eu-ast b {
+  display: block;
+  color: #9cb0d6;
+  font-size: 25px;
+  line-height: 1.1;
+}
+
+.w14-eu-ast [aria-pressed="true"] b {
+  color: #ffd21f;
+}
+
+.w14-eu-ast span {
+  display: block;
+  color: #cdd8ee;
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.inhalt .w14-eu-ast button:hover:not(:disabled) img {
+  transform: translateY(-4px);
+}
+
+.w14-eu-summe {
+  min-height: 1.6em;
+  margin: 10px 0 0;
+  font-weight: 700;
+}
+
+.w14-eu .sp-fuss {
+  margin-top: 6px;
+}
+
+/* ---------- Erwin und die Reste ---------- */
+.w14-re {
+  display: grid;
+  grid-template-columns: 170px minmax(0, 1fr);
+  gap: 6px 26px;
+  align-items: center;
+}
+
+.w14-re .sp-fuss {
+  grid-column: 1 / -1;
+}
+
+.w14-re-links {
+  text-align: center;
+}
+
+.w14-re-links img {
+  display: block;
+  width: 100%;
+  max-width: 140px;
+  margin: 0 auto;
+  border: 0;
+}
+
+.w14-re-dual {
+  margin: 8px 0 0;
+  font-size: 1.08em;
+}
+
+.w14-re-dual b {
+  white-space: nowrap;
+}
+
+.w14-re table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.w14-re th,
+.w14-re td {
+  height: 45px;
+  padding: 2px 10px;
+  border: 2.5px solid var(--ink);
+  text-align: center;
+}
+
+.w14-re th {
+  height: 36px;
+  background: #ffe0ea;
+}
+
+.w14-re td:nth-child(3) {
+  background: #fff6dc;
+}
+
+.w14-re-offen td {
+  background: #ffe98a;
+}
+
+.w14-re input {
+  width: 84px;
+  min-height: 38px;
+  padding: 2px 10px;
+  border: 2.5px solid var(--ink);
+  border-radius: 8px;
+  background: #fff;
+  font:
+    700 18px Poppins,
+    sans-serif;
+  text-align: center;
+}
+
+.w14-re-wahl {
+  display: inline-flex;
+  gap: 8px;
+}
+
+.inhalt .w14-re-wahl button,
+.inhalt .w14-re-rest {
+  min-width: 42px;
+  min-height: 38px;
+  padding: 0;
+  border: 2.5px solid var(--ink);
+  border-radius: 50%;
+  background: #fff;
+  color: var(--ink);
+  font:
+    700 18px Poppins,
+    sans-serif;
+}
+
+.inhalt .w14-re-rest {
+  background: #d99a55;
+}
+
+.inhalt .w14-re-wahl button:hover,
+.inhalt .w14-re-rest:hover:not(:disabled) {
+  background: #ffe14d;
+}
+
+.inhalt .w14-re-rest.weg {
+  opacity: 0.25;
+}
+
+@container spiel (max-width: 520px) {
+  .w14-re {
+    grid-template-columns: 1fr;
+  }
+
+  .w14-re-links {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+  }
+
+  .w14-re-links img {
+    width: 74px;
+    margin: 0;
+  }
+
+  .w14-re th,
+  .w14-re td {
+    padding-inline: 5px;
+  }
+
+  .w14-re input {
+    width: 64px;
+  }
+}
+
+/* ---------- Pauls Federn ---------- */
+.w14-pf {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  gap: 6px 26px;
+  align-items: center;
+}
+
+.w14-pf .sp-fuss {
+  grid-column: 1 / -1;
+}
+
+.w14-pf-rad {
+  display: block;
+  width: 100%;
+  border: var(--rand);
+  border-radius: 14px;
+  background: linear-gradient(to top, #a9d977 28px, var(--ink) 28px 32px, #e3f2ff 32px);
+}
+
+.w14-pf-rad path {
+  fill: #7d8b93;
+  stroke: var(--ink);
+  stroke-width: 5;
+  stroke-linejoin: round;
+}
+
+.w14-pf-rad ellipse {
+  fill: #aab4bb;
+  stroke: var(--ink);
+  stroke-width: 4;
+}
+
+.w14-pf-rad circle {
+  fill: #8b979e;
+}
+
+.w14-pf-rad .an path {
+  fill: #2f9e6e;
+}
+
+.w14-pf-rad .an ellipse {
+  fill: #ffd21f;
+}
+
+.w14-pf-rad .an circle {
+  fill: #1d6f96;
+}
+
+.w14-pf-rad text {
+  fill: #fff;
+  font:
+    700 18px Poppins,
+    sans-serif;
+  text-anchor: middle;
+}
+
+.w14-pf-bits {
+  margin: 0 0 14px;
+  font-size: 1.6em;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+@container spiel (max-width: 520px) {
+  .w14-pf {
+    grid-template-columns: 1fr;
+  }
+
+  .w14-pf-rad {
+    max-width: 330px;
+    margin: 0 auto;
+  }
+}
+
+/* ---------- Zahlen mit den Fingern ---------- */
+.w14-fz {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  gap: 6px 26px;
+  align-items: center;
+}
+
+.w14-fz .sp-fuss {
+  grid-column: 1 / -1;
+}
+
+.w14-fz-hand {
+  display: block;
+  width: 100%;
+  border: var(--rand);
+  border-radius: 14px;
+  background: #fff1c9;
+}
+
+.w14-fz-hand path {
+  fill: #ffc98f;
+  stroke: var(--ink);
+  stroke-width: 5;
+  stroke-linejoin: round;
+}
+
+.w14-fz-hand .aermel {
+  fill: #3aa01e;
+}
+
+.w14-fz-hand .linien {
+  fill: none;
+  stroke: #d99a5b;
+  stroke-width: 4;
+  stroke-linecap: round;
+}
+
+.w14-fz-hand [role="button"] {
+  cursor: pointer;
+}
+
+.w14-fz-hand [role="button"]:focus-visible {
+  outline: 0;
+}
+
+.w14-fz-hand [role="button"]:focus-visible path {
+  stroke: #1d5fa8;
+  stroke-width: 7;
+}
+
+.w14-fz-hand [aria-pressed="false"] .lang,
+.w14-fz-hand [aria-pressed="true"] .kurz {
+  display: none;
+}
+
+.w14-fz-hand .lang path {
+  fill: #ffe14d;
+}
+
+.w14-fz-hand [role="button"]:hover path {
+  fill: #ffe98a;
+}
+
+.w14-fz-hand text {
+  fill: var(--ink);
+  font:
+    700 19px Poppins,
+    sans-serif;
+  text-anchor: middle;
+}
+
+.w14-fz-zahl {
+  margin: 0 0 14px;
+  font-size: 1.12em;
+}
+
+.w14-fz-bits {
+  margin: 0;
+  font-size: 1.6em;
+  font-weight: 700;
+}
+
+.w14-fz.fertig [role="button"] {
+  cursor: default;
+}
+
+@container spiel (max-width: 520px) {
+  .w14-fz {
+    grid-template-columns: 1fr;
+  }
+
+  .w14-fz-hand {
+    max-width: 300px;
+    margin: 0 auto;
+  }
+}
+
+/* ---------- Hildes Eierkarton ---------- */
+.w14-ei-t {
+  min-height: 3.2em;
+  margin: 0 0 8px;
+}
+
+.w14-ei-unten {
+  display: flex;
+  align-items: flex-end;
+  gap: 14px;
+}
+
+.w14-ei-unten > img {
+  flex: none;
+  width: 118px;
+  border: 0;
+}
+
+.w14-ei-karton {
+  display: grid;
+  flex: 1;
+  grid-template-columns: repeat(8, 1fr);
+  max-width: 660px;
+  padding: 10px 8px 0;
+  border: var(--rand);
+  border-radius: 12px 12px 20px 20px;
+  background: linear-gradient(to top, #8d99a1 74px, #0000 74px);
+}
+
+.inhalt .w14-ei-karton button {
+  min-width: 0;
+  padding: 0 3px 6px;
+  border: 0;
+  background: none;
+  color: #fff;
+  font: inherit;
+}
+
+.w14-ei-karton i {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  max-width: 58px;
+  margin: 0 auto;
+  aspect-ratio: 0.8;
+  border: var(--rand);
+  border-radius: 50% 50% 50% 50% / 58% 58% 42% 42%;
+  background: #fffdf6;
+  color: var(--ink);
+  font-style: normal;
+}
+
+.w14-ei-karton b {
+  font-size: 24px;
+}
+
+.w14-ei-karton span {
+  display: block;
+  margin-top: 5px;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.w14-ei-karton [aria-pressed="true"] i {
+  background: #a8602c;
+  color: #fff;
+}
+
+.inhalt .w14-ei-karton button:hover:not(:disabled) i {
+  transform: translateY(-4px);
+}
+
+.w14-ei-summe {
+  margin: 10px 0 0;
+  font-size: 1.25em;
+  font-weight: 700;
+}
+
+.w14-ei .sp-ein {
+  margin-top: 8px;
+}
+
+.w14-ei .sp-ein[hidden] {
+  display: none;
+}
+
+@container spiel (max-width: 520px) {
+  .w14-ei-unten > img {
+    display: none;
+  }
+
+  .w14-ei-karton {
+    padding-inline: 2px;
+    background: linear-gradient(to top, #8d99a1 52px, #0000 52px);
+  }
+
+  .inhalt .w14-ei-karton button {
+    padding-inline: 1px;
+  }
+
+  .w14-ei-karton b {
+    font-size: 17px;
+  }
+
+  .w14-ei-karton span {
+    font-size: 13px;
+  }
+}

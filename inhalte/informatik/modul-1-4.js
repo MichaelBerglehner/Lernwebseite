@@ -1,15 +1,29 @@
-/* Informatik, Modul 1.4: Informationsaustausch. 16 Kacheln.
+/* Informatik, Modul 1.4: Informationsaustausch (Die Vogelpost). 16 Kacheln.
 
    Jede Kachel dauert etwa 45 Minuten und besteht aus Schritten. Ein Schritt ist eine Bildschirmseite (oder mehrere, wenn er mehrere Aufgaben hat).
    Bei art steht, was für ein Schritt es ist, bei min die Zeit in Minuten, bei hilfe stehen die Tipps. zusatz: "Für Schnelle" zählt nicht zur Zeit.
-   Alle Arten von Schritten sind in der Anleitung erklärt: README.md in diesem Ordner. */
+   Alle Arten von Schritten sind in der Anleitung erklärt: README.md in diesem Ordner.
+
+   art "spiel": Welche Spiele es gibt und welche daten sie brauchen, steht oben in js/werkzeuge/werkzeuge-1-4.js.
+   Übersicht mit der rätselhaften Nachricht, Vögel und Urkunde: js/geschichten/vogelpost.js */
 THEMEN.i14.kapitel = [
   // ---------- 1: Nachricht, Information, Kommunikation ----------
   {
     titel: "Nachricht, Information, Kommunikation", bild: "bilder/informatik/i14-1.svg", info: "Sender, Kanal, Empfänger",
     arbeitsblatt: "IT-1-4-01", material: "Computer und Tablet mit Stift",
-    start: "Dein Handy vibriert, die Ampel wird rot, jemand winkt dir zu. Überall bekommst du Nachrichten. Aber wann weißt du danach wirklich etwas Neues?",
+    start: "Montag, acht Uhr, hoch oben im Turm vom Alten Peter. Hier wohnt die Münchner Vogelpost. Brieftaube Gurrtrud ist die Chefin, und sie hat ein Problem: Niemand schreibt mehr Briefe. Da knattert plötzlich das alte Funkgerät los …",
     schritte: [
+      { art: "lies", titel: "Dein erster Tag bei der Vogelpost", min: 2, bild: "bilder/vogelpost/empfang.svg", alt: "Brieftaube Gurrtrud mit Dienstmütze steht vor einem alten Funkgerät, auf dem Nullen und Einsen leuchten", neben: true,
+        text: [
+          "Seit 150 Jahren trägt Gurrtruds Familie Briefe durch die Luft. Jetzt soll die <b>Vogelpost</b> digital werden. Dafür braucht sie jemanden, der sich auskennt: dich.",
+          "Im Funkgerät steht seit heute früh eine <b>rätselhafte Nachricht</b>: 16 Blöcke aus Nullen und Einsen, kein Absender. Niemand kann sie lesen.",
+          "In jeder Stunde hilfst du einem Vogel. Dafür entschlüsselst du <b>ein Zeichen</b> der Nachricht. Ach ja: Spatz Xaver ist heute nicht zur Arbeit gekommen. Seltsam.",
+        ],
+        hilfe: [
+          "Auf der Übersicht von Modul 1.4 siehst du die Nachricht und deinen Fortschritt.",
+          "Dort bekommst du auch einen Code. Schreib ihn am Ende der Stunde oben auf dein Arbeitsblatt, dann kannst du an jedem Computer weitermachen.",
+        ],
+      },
       { art: "paare", titel: "Was sagen dir diese Zeichen?", min: 3, gross: true,
         paare: [
           ["☔", "Nimm einen Schirm mit"],
@@ -19,7 +33,7 @@ THEMEN.i14.kapitel = [
           ["🚻", "Hier sind die Toiletten"],
         ],
       },
-      { art: "blatt", titel: "Zeichen sammeln", min: 6, loesung: "<p>Zum Beispiel das WLAN-Zeichen: Um 1800 gab es kein Funknetz. Der Mensch hätte das Bild gesehen, aber nicht gewusst, was es bedeutet.</p>", blatt: 1,
+      { art: "blatt", titel: "Zeichen sammeln", min: 4, loesung: "<p>Zum Beispiel das WLAN-Zeichen: Um 1800 gab es kein Funknetz. Der Mensch hätte das Bild gesehen, aber nicht gewusst, was es bedeutet.</p>", blatt: 1,
         text: [
           "Schau dich um oder denk an deinen Schulweg. Zeichne drei Zeichen auf dein Arbeitsblatt und schreib darunter, was sie dir mitteilen.",
           "Überlege dann: Welches davon hätte ein Mensch im Jahr 1800 nicht verstanden?",
@@ -32,24 +46,14 @@ THEMEN.i14.kapitel = [
       { art: "lies", titel: "Nachricht oder Information?", min: 3,
         text: [
           "Eine <b>Nachricht</b> ist das, was bei dir ankommt: gesprochene Wörter, ein Text, ein Bild, ein Geräusch oder ein Zeichen. Du nimmst sie mit deinen Sinnen wahr, und man kann sie mit Technik speichern und verschicken.",
-          "Zur <b>Information</b> wird sie erst, wenn du sie verstehst und dadurch etwas Neues weißt. Ein Brief auf Finnisch ist für dich nur eine Nachricht, wenn du kein Finnisch kannst.",
+          "Zur <b>Information</b> wird sie erst, wenn du sie verstehst und dadurch etwas Neues weißt. Ein Brief auf Finnisch ist für Gurrtrud nur eine Nachricht, denn sie kann kein Finnisch. Mit den Nullen und Einsen im Funkgerät geht es ihr genauso.",
           "Auch eine Nachricht, die du schon kennst, bringt dir keine neue Information. Wenn dir zwei Leute nacheinander sagen, dass morgen Wandertag ist, erfährst du nur beim ersten Mal etwas.",
         ],
         hilfe: [
           "Eine Nachricht kommt bei dir an. Verstehst du sie und ist sie neu für dich, wird daraus eine Information.",
         ],
       },
-      { art: "luecke", titel: "Halte das Wichtigste fest", min: 5, info: "Setze hier die Wörter ein. Wenn alles stimmt, überträgst du sie auf dein Arbeitsblatt.", text: "Wörter, Bilder und Geräusche können eine [[Nachricht]] sein. Du nimmst sie mit deinen [[Sinnen]] wahr. Mit [[Technik]] kann man sie speichern und verschicken. Verstehst du die Nachricht und erfährst etwas [[Neues]], dann hast du eine [[Information]] bekommen.", stopp: "Besprecht den Lückentext in der Klasse, bevor es weitergeht.", blatt: 2 },
-      { art: "blatt", titel: "Was gehört zu Kommunikation?", min: 4, blatt: 3,
-        text: [
-          "Sammle eine Minute lang alleine Begriffe rund um das Wort „Kommunikation“.",
-          "Vergleiche dann zu zweit und kreist gemeinsam die drei wichtigsten ein.",
-        ],
-        hilfe: [
-          "Frag dich: Wer spricht mit wem? Womit? Worüber?",
-          "Beispiele: sprechen, Handy, Gesicht, Sprache, zuhören, Brief.",
-        ],
-      },
+      { art: "luecke", titel: "Halte das Wichtigste fest", min: 4, info: "Setze hier die Wörter ein. Wenn alles stimmt, überträgst du sie auf dein Arbeitsblatt.", text: "Wörter, Bilder und Geräusche können eine [[Nachricht]] sein. Du nimmst sie mit deinen [[Sinnen]] wahr. Mit [[Technik]] kann man sie speichern und verschicken. Verstehst du die Nachricht und erfährst etwas [[Neues]], dann hast du eine [[Information]] bekommen.", stopp: "Besprecht den Lückentext in der Klasse, bevor es weitergeht.", blatt: 2 },
       { art: "lies", titel: "Das Kommunikationsmodell", min: 3,
         text: [
           "Wenn Menschen sich austauschen, spricht man von <b>Kommunikation</b>. Einer ist der <b>Sender</b>, der andere der <b>Empfänger</b>. Im Gespräch wechseln sie sich ab.",
@@ -59,7 +63,7 @@ THEMEN.i14.kapitel = [
           "Einer sendet, einer empfängt. Dazwischen liegt der Kanal, zum Beispiel die Luft. Der Sender verpackt seinen Gedanken (Codierung), der Empfänger packt ihn wieder aus (Decodierung).",
         ],
       },
-      { art: "paare", titel: "Beschrifte das Modell", min: 3, info: "Zwei Kinder sprechen über Funkgeräte. Was gehört zu welcher Nummer?", bild: "bilder/informatik/i14-modell.svg", alt: "Zwei Kinder mit Funkgeräten. 1: Kind links, 2: Funkgerät links, 3: Funkwellen, 4: Funkgerät rechts, 5: Kind rechts",
+      { art: "paare", titel: "Beschrifte das Modell", min: 3, info: "Gurrtrud ruft Pinguin Pit mit dem Funkgerät. Was gehört zu welcher Nummer?", bild: "bilder/vogelpost/modell.svg", alt: "Taube und Pinguin mit Funkgeräten. 1: Taube, 2: Funkgerät links, 3: Funkwellen, 4: Funkgerät rechts, 5: Pinguin",
         paare: [
           ["1", "Sender"],
           ["2", "Codierung"],
@@ -68,9 +72,71 @@ THEMEN.i14.kapitel = [
           ["5", "Empfänger"],
         ],
       },
-      { art: "blatt", titel: "Vier Kanäle und dein eigenes Modell", min: 7, loesung: "<ul><li>Schallwellen: Gespräch, Lautsprecherdurchsage</li><li>Lichtwellen: Ampel, Leuchtturm</li><li>Kabel: Festnetz, Netzwerkkabel</li><li>Funkwellen: WLAN, Radio</li><li>Anruf bei Oma: Sender bist du. Dein Telefon wandelt Sprache in Signale um (Codierung). Kanal ist das Telefonnetz. Omas Telefon macht daraus wieder Sprache (Decodierung). Empfängerin ist Oma.</li></ul>", blatt: 4,
+      { art: "spiel", titel: "Welcher Kanal passt?", min: 5, info: "Fünf Kollegen wollen etwas verschicken. Such für jeden den besten Kanal aus.", wort: "Berate", name: "beratung",
+        daten: {
+          frage: "Welcher Kanal passt am besten?",
+          wahl: ["Schall&shy;wellen", "Licht&shy;wellen", "Kabel", "Funk&shy;wellen"],
+          kunden: [
+            {
+              bild: "bilder/vogelpost/nachtigall.svg",
+              name: "Nadja",
+              t: "„Ich will Toni etwas zurufen. Er sitzt zwei Bäume weiter.“",
+              richtig: 0,
+              nein: "Das geht viel einfacher. Nadja will ja rufen.",
+              gruende: ["Schall kommt durch jede Wand und bis nach Berlin.", "Die Luft trägt die Töne bis zu Tonis Ohr.", "Toni hat ein Kabel im Nest."],
+              grund: 1,
+              warum: "Genau. Rufen, Singen, Klopfen: Der Schall läuft durch die Luft.",
+            },
+            {
+              bild: "bilder/vogelpost/eule.svg",
+              name: "Hugo",
+              t: "„Heute Nacht soll ein Schiff auf dem Starnberger See wissen, wo der Hafen liegt. Rufen hilft nicht, der Motor ist zu laut.“",
+              richtig: 1,
+              nein: "Denk an einen Leuchtturm.",
+              gruende: ["Licht sieht man im Dunkeln von Weitem.", "Licht ist lauter als der Motor.", "Schiffe hängen immer am Kabel."],
+              grund: 0,
+              warum: "So arbeiten auch Leuchttürme und Ampeln. Nur bei Nebel wird es schwierig.",
+            },
+            {
+              bild: "bilder/vogelpost/adler.svg",
+              name: "Arnold",
+              t: "„Ich muss einem Rover auf dem Mars einen Befehl schicken.“",
+              richtig: 3,
+              nein: "Zwischen Erde und Mars gibt es keine Luft und ganz sicher kein Kabel.",
+              gruende: ["Im Weltraum trägt die Luft den Schall besonders weit.", "Das Kabel zum Mars liegt schon.", "Funk kommt auch durch den leeren Weltraum."],
+              grund: 2,
+              warum: "Im Weltraum gibt es keine Luft, also auch keinen Schall. Funkwellen brauchen keine.",
+            },
+            {
+              bild: "bilder/vogelpost/rabe.svg",
+              name: "Rufus",
+              t: "„Im Serverraum laufen riesige Datenmengen von einem Schrank zum nächsten. Das darf nie stocken.“",
+              richtig: 2,
+              nein: "Die Geräte stehen direkt nebeneinander und bewegen sich nie. Was ist am zuverlässigsten?",
+              gruende: ["Ein Kabel ist schnell und wird kaum gestört.", "Ein Kabel funktioniert auch ohne Stecker.", "Server können nichts hören."],
+              grund: 0,
+              warum: "Deshalb hängen Server fast immer am Kabel.",
+            },
+            {
+              bild: "bilder/vogelpost/pinguin.svg",
+              name: "Pit",
+              t: "„Ich sitze im Bus und will auf dem Handy Musik streamen.“",
+              richtig: 3,
+              nein: "Der Bus fährt. Was kommt da mit?",
+              gruende: ["Busse fahren an der Leine.", "Funk braucht keine feste Verbindung, der Bus darf also fahren.", "Funk ist der einzige Kanal, den nichts stören kann."],
+              grund: 1,
+              warum: "Mobilfunk und WLAN sind beides Funkwellen. Im Tunnel reißt die Verbindung manchmal ab.",
+            },
+          ],
+        },
+        hilfe: [
+          "Frag dich: Wie weit ist es? Gibt es dort Luft? Bewegt sich jemand?",
+          "Schall hörst du, Licht siehst du, ein Kabel kannst du anfassen. Funk merkst du gar nicht.",
+        ],
+      },
+      { art: "blatt", titel: "Vier Kanäle und dein eigenes Modell", min: 4, loesung: "<ul><li>Schallwellen: Gespräch, Lautsprecherdurchsage</li><li>Lichtwellen: Ampel, Leuchtturm</li><li>Kabel: Festnetz, Netzwerkkabel</li><li>Funkwellen: WLAN, Radio</li><li>Anruf bei Oma: Sender bist du. Dein Telefon wandelt Sprache in Signale um (Codierung). Kanal ist das Telefonnetz. Omas Telefon macht daraus wieder Sprache (Decodierung). Empfängerin ist Oma.</li></ul>", blatt: 3,
         text: [
-          "a) Finde zu jedem Kanal zwei Beispiele: Schallwellen, Lichtwellen, Kabel, Funkwellen.",
+          "a) Finde zu jedem Kanal ein eigenes Beispiel: Schallwellen, Lichtwellen, Kabel, Funkwellen.",
           "b) Du rufst deine Oma an und erzählst von deinem Tag. Fülle dafür die fünf Felder des Kommunikationsmodells aus.",
         ],
         hilfe: [
@@ -80,7 +146,7 @@ THEMEN.i14.kapitel = [
       },
       { art: "ordnen", titel: "Wo steckt die Störung?", min: 3, gruppen: ["beim Sender", "im Kanal", "beim Empfänger"],
         dinge: [
-          ["Lukas nuschelt so, dass man kein Wort versteht", 0],
+          ["Kakadu Kiki redet so schnell, dass man kein Wort versteht", 0],
           ["Auf dem Pausenhof ist es viel zu laut", 1],
           ["Das WLAN fällt mitten im Videoanruf aus", 1],
           ["Aylin schaut aufs Handy und hört nicht zu", 2],
@@ -88,13 +154,30 @@ THEMEN.i14.kapitel = [
           ["Die Durchsage enthält den falschen Raum", 0],
         ],
       },
-      { art: "blatt", titel: "Wenn die Kommunikation gestört ist", min: 5, loesung: "<p>Beispiel: Ein ironischer Satz im Chat wird ernst genommen. Die Störung liegt in der Codierung, weil der Tonfall fehlt. Ein Smiley oder ein Anruf hätte geholfen.</p>", blatt: 5,
-        text: [
-          "Denk an drei Situationen, in denen etwas anderes angekommen ist, als gemeint war. Schreib auf, wo die Störung lag und wie es besser geklappt hätte.",
+      { art: "ordnen", titel: "Einbahnstraße oder Gegenverkehr?", min: 3, info: "Nicht jeder Kanal funktioniert in beide Richtungen gleichzeitig. Wann kann die andere Seite antworten?", gruppen: ["gar nicht", "erst danach", "gleichzeitig"],
+        dinge: [
+          ["Durchsage am Hauptbahnhof", 0],
+          ["Funkgerät: Wer spricht, drückt die Taste", 1],
+          ["Telefonat", 2],
+          ["Radiosendung", 0],
+          ["Abfrage: erst die Frage, dann die Antwort", 1],
+          ["Streit, bei dem alle durcheinanderreden", 2],
         ],
         hilfe: [
-          "Denk an einen Streit in einer Chatgruppe oder an eine laute Pause.",
-          "Überlege: Lag es am Sprechen, am Weg dazwischen oder am Zuhören?",
+          "Kannst du dem Radio widersprechen? Es hört dich nicht.",
+          "Beim Funkgerät sagt man am Ende „kommen“. Erst dann ist der andere dran.",
+        ],
+      },
+      { art: "auftrag", titel: "Stille Post", min: 4, blatt: 4,
+        liste: [
+          "Bildet Reihen mit mindestens sechs Personen.",
+          "Die erste Person denkt sich einen Satz mit zehn Wörtern aus und flüstert ihn weiter. Jede Person flüstert genau einmal.",
+          "Die letzte Person sagt laut, was angekommen ist.",
+          "Besprecht: Wo lag die Störung? Füllt das Arbeitsblatt aus.",
+        ],
+        hilfe: [
+          "Nehmt einen Satz mit Namen und Zahlen. Da geht besonders viel verloren.",
+          "Beim Sender: undeutlich geflüstert. Im Kanal: zu laut im Raum. Beim Empfänger: nicht aufgepasst.",
         ],
       },
       { art: "aufgaben", titel: "Teste dich", min: 3,
@@ -121,9 +204,9 @@ THEMEN.i14.kapitel = [
   {
     titel: "Analog und digital", bild: "bilder/informatik/i14-2.svg", info: "Anzeigen und Digitalisierung",
     arbeitsblatt: "IT-1-4-02", material: "Computer und Tablet mit Stift",
-    start: "Am Lautstärkeregler einer alten Stereoanlage kannst du beliebig fein drehen. Am Handy springt die Lautstärke von Stufe zu Stufe. Genau das ist der Unterschied zwischen analog und digital.",
+    start: "Hahn Harald weckt jeden Morgen die ganze Vogelpost. „Ich krähe, sobald es hell wird“, sagt er stolz. „Also ungefähr um fünf.“ Gurrtrud reicht das nicht: Der Nachtflug nach Nürnberg startet um 04:52 Uhr. Auf die Minute.",
     schritte: [
-      { art: "werkzeug", titel: "Zwei Uhren im Vergleich", min: 3, info: "Beobachte beide Uhren eine Minute lang ganz genau.", name: "uhren",
+      { art: "werkzeug", titel: "Zwei Uhren im Vergleich", min: 3, info: "Harald schwört auf die Zeigeruhr, Gurrtrud auf die Digitaluhr. Beobachte beide eine Minute lang ganz genau.", name: "uhren",
         hilfe: [
           "Schau nur auf den roten Zeiger. Bleibt er je stehen?",
           "Schau dann eine Minute auf die Digitaluhr. Wie oft ändert sie sich?",
@@ -150,16 +233,25 @@ THEMEN.i14.kapitel = [
         ],
       },
       { art: "luecke", titel: "Analog und digital vergleichen", min: 4, info: "Setze hier die Wörter ein. Wenn alles stimmt, überträgst du sie auf dein Arbeitsblatt.", text: "Bei einer analogen Anzeige ändert sich der Wert [[stufenlos]]. Man kann jeden [[Zwischenwert]] ablesen. Eine digitale Anzeige kennt nur feste [[Stufen]]. Sie [[springt]] von einem Wert zum nächsten, dazwischen entsteht eine [[Lücke]].", stopp: "Besprecht den Lückentext in der Klasse.", blatt: 2 },
-      { art: "ordnen", titel: "Wie zeigt das Gerät an?", min: 3, gruppen: ["analog", "digital"],
-        dinge: [
-          ["Flüssigkeitsthermometer am Fenster", 0],
-          ["Küchenwaage mit Display", 1],
-          ["Tacho mit Zeiger", 0],
-          ["Punktestand auf der Anzeigetafel", 1],
-          ["Fieberthermometer mit Ziffern", 1],
-          ["Sanduhr", 0],
-          ["Lineal", 0],
-          ["Schrittzähler am Handgelenk", 1],
+      { art: "spiel", titel: "Haralds Gerätesammlung", min: 4, info: "Harald sammelt alles, was etwas anzeigt. Welche Geräte arbeiten analog, welche digital?", wort: "Sortiere", name: "fliessband",
+        daten: {
+          frage: "Wie zeigt dieses Gerät seinen Wert an?",
+          kisten: ["analog", "digital"],
+          farben: ["#a5140d", "#1d7ca1"],
+          dinge: [
+            ["Flüssigkeitsthermometer am Fenster", 0, "", "Die Flüssigkeit steigt stufenlos."],
+            ["Küchenwaage mit Display", 1, "", "Die Zahl springt von Gramm zu Gramm."],
+            ["Tacho mit Zeiger", 0, "", "Der Zeiger gleitet über alle Werte."],
+            ["Punktestand auf der Anzeigetafel", 1, "", "Zwischen 2 und 3 Toren gibt es nichts."],
+            ["Fieberthermometer mit Ziffern", 1, "", "Es zeigt nur Zehntelgrad, dazwischen nichts."],
+            ["Sanduhr", 0, "", "Der Sand rieselt ohne Pause."],
+            ["Lineal", 0, "", "Zwischen zwei Strichen ist jeder Wert möglich."],
+            ["Schrittzähler am Handgelenk", 1, "", "Er zählt nur ganze Schritte."],
+          ],
+          ende: "Haralds Sammlung ist sortiert. Er selbst zählt sich zu den analogen Geräten.",
+        },
+        hilfe: [
+          "Analog: Ein Zeiger oder eine Flüssigkeit gleitet. Digital: Eine Zahl springt.",
         ],
       },
       { art: "blatt", titel: "Geräte in deiner Umgebung", min: 4, loesung: "<p>Analog: Wasseruhr mit Zeigern, Luftdruckmesser am Fahrrad, Küchenwecker zum Drehen. Digital: Mikrowelle, Taschenrechner, Bushaltestellen-Anzeige.</p>", blatt: 3,
@@ -173,14 +265,15 @@ THEMEN.i14.kapitel = [
       },
       { art: "lies", titel: "Was ist Digitalisierung?", min: 3,
         text: [
-          "Beim <b>Digitalisieren</b> wird etwas Analoges gemessen und als Zahlen gespeichert. Das läuft in drei Schritten: in regelmäßigen Abständen <b>messen</b>, auf feste Stufen <b>runden</b>, als Zahl <b>speichern</b>. So arbeiten Scanner, Mikrofone und Kameras.",
+          "Haralds Krähen ist eine Schallwelle, also analog. Soll es als Klingelton aufs Handy, muss man es <b>digitalisieren</b>: Es wird gemessen und als Zahlen gespeichert.",
+          "Das läuft in drei Schritten: in regelmäßigen Abständen <b>messen</b>, auf feste Stufen <b>runden</b>, als Zahl <b>speichern</b>. So arbeiten auch Scanner und Kameras.",
           "Heute meint man mit Digitalisierung auch, dass Computer und Internet immer mehr Bereiche verändern: Du kaufst dein Ticket in der App, Roboter bauen Autos, und dein Stundenplan steht im Netz.",
         ],
         hilfe: [
           "Der Computer misst immer wieder, rundet jeden Messwert und speichert ihn als Zahl. Aus etwas Fließendem werden viele einzelne Zahlen.",
         ],
       },
-      { art: "werkzeug", titel: "Eine Welle digitalisieren", min: 4, info: "Verändere beide Regler. Wann passt die blaue Treppe gut zur roten Welle? Was passiert dabei mit der Datenmenge?", name: "abtasten",
+      { art: "werkzeug", titel: "Haralds Krähen digitalisieren", min: 4, info: "Die rote Welle ist Haralds Krähen, die blaue Treppe speichert der Computer. Verändere beide Regler: Wann passt die Treppe gut? Was passiert dabei mit der Datenmenge?", name: "abtasten",
         hilfe: [
           "Schieb zuerst nur „Messungen“ ganz nach rechts. Was macht die Treppe?",
           "Schieb danach auch „Stufen“ nach rechts und lies die Bit-Zahl ab.",
@@ -188,7 +281,7 @@ THEMEN.i14.kapitel = [
       },
       { art: "blatt", titel: "Digitalisiere selbst eine Temperaturkurve", min: 7, kontrolle: {"frage": "Kontrollzahl (Summe aller Werte)", "code": "171"}, loesung: "<p>Gespeicherte Werte: 15, 16, 18, 19, 21, 22, 21, 20, 19 °C.</p><p>Verloren gehen die Werte zwischen den Messungen und die Stellen hinter dem Komma.</p>", blatt: 4,
         text: [
-          "Auf deinem Arbeitsblatt siehst du, wie sich die Temperatur an einem Tag verändert hat. Miss zu jeder vollen Stunde, runde auf ganze Grad und trage die Zahlen in die Tabelle ein.",
+          "Auf deinem Arbeitsblatt siehst du, wie sich die Temperatur im Turm der Vogelpost an einem Tag verändert hat. Miss zu jeder vollen Stunde, runde auf ganze Grad und trage die Zahlen in die Tabelle ein.",
           "Addiere am Ende alle neun gerundeten Werte. Das ist deine Kontrollzahl.",
         ],
         hilfe: [
@@ -244,7 +337,7 @@ THEMEN.i14.kapitel = [
   {
     titel: "Codierung", bild: "bilder/informatik/i14-3.svg", info: "Morsen und andere Codes",
     arbeitsblatt: "IT-1-4-03", material: "Computer und Tablet mit Stift, Kopfhörer",
-    start: "Vor dem Telefon schickten Menschen Nachrichten als kurze und lange Stromsignale durch ein Kabel. Aus nur zwei Zeichen wurden ganze Texte.",
+    start: "Specht Toni ist der schnellste Nachrichtenklopfer von München. Ein Klopfer ist kurz, ein Trommelwirbel ist lang. So hämmert er ganze Sätze in den Baum, und der halbe Englische Garten weiß Bescheid. Vor fast 200 Jahren hatten Menschen dieselbe Idee, nur mit Strom statt mit Schnabel.",
     schritte: [
       { art: "werkzeug", titel: "Hör mal rein", min: 3, info: "Drücke auf „Anhören“. Verstehst du etwas? Tippe danach eigene Wörter ein.", name: "morse",
         hilfe: [
@@ -255,7 +348,7 @@ THEMEN.i14.kapitel = [
       { art: "lies", titel: "Was ist ein Code?", min: 3,
         text: [
           "Ein <b>Code</b> legt fest, durch welche Zeichen andere Zeichen ersetzt werden. So passt eine Nachricht zum Kanal: Ein Stromkabel kann keine Buchstaben übertragen, wohl aber kurze und lange Signale.",
-          "1837 stellte Samuel Morse seinen Telegrafen vor. Der Morsecode kennt nur kurz (<b class=\"mo\">·</b>), lang (<b class=\"mo\">−</b>) und Pause. Häufige Buchstaben sind kurz: E ist nur ein Punkt.",
+          "1837 stellte Samuel Morse seinen Telegrafen vor. Der Morsecode kennt drei Zeichen: kurz (<b class=\"mo\">·</b>), lang (<b class=\"mo\">−</b>) und Pause. Ohne Pause wüsste niemand, wo ein Buchstabe aufhört. Häufige Buchstaben sind besonders kurz: E ist nur ein Punkt.",
           "Sender und Empfänger brauchen denselben Code, sonst wird aus der Nachricht keine Information.",
         ],
         hilfe: [
@@ -271,7 +364,7 @@ THEMEN.i14.kapitel = [
           ["Empfänger", "Person, die am anderen Ende mitschreibt"],
         ],
       },
-      { art: "blatt", titel: "Codiere", min: 6, loesung: "<ul><li>WLAN: <b class=\"mo\">·−−   ·−··   ·−   −·</b></li><li>PAUSE: <b class=\"mo\">·−−·   ·−   ··−   ···   ·</b></li><li>INFORMATIK: <b class=\"mo\">··   −·   ··−·   −−−   ·−·   −−   ·−   −   ··   −·−</b></li></ul>", blatt: 1,
+      { art: "blatt", titel: "Codiere", min: 5, loesung: "<ul><li>WLAN: <b class=\"mo\">·−−   ·−··   ·−   −·</b></li><li>PAUSE: <b class=\"mo\">·−−·   ·−   ··−   ···   ·</b></li><li>INFORMATIK: <b class=\"mo\">··   −·   ··−·   −−−   ·−·   −−   ·−   −   ··   −·−</b></li></ul>", blatt: 1,
         text: [
           "Schreib die drei Wörter und deinen Vornamen im Morsecode auf. Trenne die Buchstaben mit einem senkrechten Strich.",
           "Kontrolliere danach mit dem Übersetzer in Schritt 1.",
@@ -281,7 +374,14 @@ THEMEN.i14.kapitel = [
           "WLAN beginnt mit W, das ist kurz, lang, lang.",
         ],
       },
-      { art: "blatt", titel: "Decodiere", min: 8, kontrolle: {"frage": "Kontrollzahl (Anzahl aller E)", "code": "9"}, loesung: "<ol><li>TABLET</li><li>HEUTE KEINE SCHULE</li><li>GUTEN MORGEN KLASSE ACHT</li></ol>", blatt: 2,
+      { art: "spiel", titel: "Was klopft Toni?", min: 5, info: "Hör genau hin oder schau auf die Zeichen unter Toni. Zum Schluss klopft er ein ganzes Wort.", wort: "Hör zu", name: "klopfen",
+        daten: {
+          buchstaben: ["E", "T", "A", "N", "S", "O"],
+          wort: "SPATZ",
+          ende: "Toni vermisst seinen Freund Xaver. Der ist immer noch nicht aufgetaucht.",
+        },
+      },
+      { art: "blatt", titel: "Decodiere", min: 7, kontrolle: {"frage": "Kontrollzahl (Anzahl aller E)", "code": "11"}, loesung: "<ol><li>GEFIEDER</li><li>HEUTE KEINE POST</li><li>WO IST XAVER GEBLIEBEN</li></ol>", blatt: 2,
         text: [
           "Übersetze die drei Nachrichten auf deinem Arbeitsblatt. Der Strich | trennt Buchstaben, der Schrägstrich / trennt Wörter.",
           "Zähle in deinen drei Lösungen alle Buchstaben E. Das ist deine Kontrollzahl.",
@@ -291,13 +391,13 @@ THEMEN.i14.kapitel = [
           "Kurze Codes zuerst: Ein einzelner Punkt ist E, ein einzelner Strich ist T.",
         ],
       },
-      { art: "werkzeug", titel: "Morse selbst", min: 4, info: "Versuche zuerst SOS, dann deinen Vornamen.", name: "taste",
+      { art: "werkzeug", titel: "Morse selbst", min: 3, info: "Versuche zuerst SOS, dann deinen Vornamen.", name: "taste",
         hilfe: [
           "SOS geht so: dreimal kurz, dreimal lang, dreimal kurz.",
           "Warte nach jedem Buchstaben eine Sekunde.",
         ],
       },
-      { art: "auftrag", titel: "Geheime Botschaft", min: 7, blatt: 3,
+      { art: "auftrag", titel: "Geheime Botschaft", min: 6, blatt: 3,
         liste: [
           "Arbeite mit jemandem zusammen, der nicht neben dir sitzt.",
           "Schreib eine kurze Nachricht mit höchstens 15 Buchstaben im Morsecode auf.",
@@ -309,7 +409,7 @@ THEMEN.i14.kapitel = [
           "Schreibt nach jedem Buchstaben einen Strich, sonst ist der Code nicht lesbar.",
         ],
       },
-      { art: "blatt", titel: "Codes sind überall", min: 7, loesung: "<ul><li>Strichcode: dicke und dünne Striche, Preise an der Kasse</li><li>Blindenschrift: fühlbare Punkte, Lesen mit den Fingern</li><li>QR-Code: schwarze und weiße Quadrate, Links öffnen</li><li>Flaggenalphabet: bunte Flaggen, Nachrichten zwischen Schiffen</li></ul>", stopp: "Sammelt eure Codes in der Klasse. Wer hat einen gefunden, den sonst niemand hat?", blatt: 4,
+      { art: "blatt", titel: "Codes sind überall", min: 6, loesung: "<ul><li>Strichcode: dicke und dünne Striche, Preise an der Kasse</li><li>Blindenschrift: fühlbare Punkte, Lesen mit den Fingern</li><li>QR-Code: schwarze und weiße Quadrate, Links öffnen</li><li>Flaggenalphabet: bunte Flaggen, Nachrichten zwischen Schiffen</li></ul>", stopp: "Sammelt eure Codes in der Klasse. Wer hat einen gefunden, den sonst niemand hat?", blatt: 4,
         text: [
           "Suche im Internet nach drei weiteren Codes. Schreib auf, welche Zeichen sie benutzen und wofür man sie braucht.",
         ],
@@ -339,7 +439,7 @@ THEMEN.i14.kapitel = [
   {
     titel: "Dezimal- und Dualsystem", bild: "bilder/informatik/i14-4.svg", info: "Binär denken, Stellenwerte",
     arbeitsblatt: "IT-1-4-04", material: "Computer und Tablet mit Stift, drei Buntstifte",
-    start: "In einem Computer gibt es nur zwei Zustände: Strom an oder Strom aus. Trotzdem kann er mit riesigen Zahlen rechnen. Ihm reichen dafür zwei Ziffern.",
+    start: "Nachts übernehmen die Eulen. Uhu Hugo und seine Familie reden nicht gern, sie wollen niemanden wecken. Deshalb blinzeln sie: Augen auf heißt 1, Augen zu heißt 0. Mehr brauchen sie nicht, um jede Zahl der Welt zu zeigen. Ein Computer macht dasselbe, nur mit Strom.",
     schritte: [
       { art: "ordnen", titel: "Binär oder nicht?", min: 3, info: "Binär heißt: Es gibt genau zwei Möglichkeiten.", gruppen: ["binär", "nicht binär"],
         dinge: [
@@ -402,7 +502,7 @@ THEMEN.i14.kapitel = [
           ["Summe", "[[13]]", "", "", ""],
         ],
       },
-      { art: "blatt", titel: "Zwei Tabellen", min: 6, kontrolle: {"frage": "Kontrollzahl", "code": "45"}, loesung: "<p>60 938 = 60 000 + 0 + 900 + 30 + 8</p><p>101101₂: Stellenwerte 32, 16, 8, 4, 2, 1. Also 32 + 8 + 4 + 1 = 45.</p>", blatt: 4,
+      { art: "blatt", titel: "Zwei Tabellen", min: 5, kontrolle: {"frage": "Kontrollzahl", "code": "45"}, loesung: "<p>60 938 = 60 000 + 0 + 900 + 30 + 8</p><p>101101₂: Stellenwerte 32, 16, 8, 4, 2, 1. Also 32 + 8 + 4 + 1 = 45.</p>", blatt: 4,
         text: [
           "Fülle beide Tabellen aus: die Dezimalzahl 60&nbsp;938 und die Dualzahl 101101.",
           "Die Dezimalzahl zu 101101₂ ist deine Kontrollzahl.",
@@ -412,19 +512,16 @@ THEMEN.i14.kapitel = [
           "Multipliziere jede Ziffer mit dem Wert darüber und zähle alles zusammen.",
         ],
       },
-      { art: "werkzeug", titel: "Zahlen einschalten", min: 4, info: "Löse mindestens fünf Aufgaben.", name: "schalter",
-        hilfe: [
-          "Beginne mit der größten Lampe, die noch in die Zahl passt.",
-          "Zieh ihren Wert ab und such die nächste Lampe für den Rest.",
-        ],
+      { art: "spiel", titel: "Weck die richtigen Eulen", min: 5, info: "Jede Eule hat einen Stellenwert. Weck so viele, dass die Zahl stimmt.", wort: "Probier aus", name: "eulen",
+        daten: { runden: [3, 10, 13, 21, 38, 53], eulen: 6, ohne: 3 },
       },
-      { art: "blatt", titel: "Lampenbilder", min: 4, loesung: "<ul><li>9 = 8 + 1, also 001001</li><li>20 = 16 + 4, also 010100</li><li>37 = 32 + 4 + 1, also 100101</li><li>63 = 32 + 16 + 8 + 4 + 2 + 1, also 111111</li></ul>", blatt: 5,
+      { art: "blatt", titel: "Eulenbilder", min: 4, loesung: "<ul><li>9 = 8 + 1, also 001001</li><li>20 = 16 + 4, also 010100</li><li>37 = 32 + 4 + 1, also 100101</li><li>63 = 32 + 16 + 8 + 4 + 2 + 1, also 111111</li></ul>", blatt: 5,
         text: [
-          "Male auf dem Arbeitsblatt die Lampen aus, die für die Zahlen 9, 20, 37 und 63 leuchten müssen.",
+          "Zeichne den Eulen auf dem Arbeitsblatt die Augen. Welche müssen für die Zahlen 9, 20, 37 und 63 wach sein?",
         ],
         hilfe: [
-          "Leuchtende Lampe heißt 1, dunkle Lampe heißt 0.",
-          "Schreib die Stellenwerte 8, 4, 2, 1 unter die Lampen und addiere nur die leuchtenden.",
+          "Such zuerst die größte Eule, die noch in die Zahl passt. Zieh ihren Wert ab.",
+          "9 ist 8 + 1. Bei 9 sind also nur zwei Eulen wach.",
         ],
       },
       { art: "aufgaben", titel: "Teste dich", min: 3,
@@ -455,7 +552,7 @@ THEMEN.i14.kapitel = [
   {
     titel: "Von dezimal nach dual", bild: "bilder/informatik/i14-5.svg", info: "Teilen mit Rest",
     arbeitsblatt: "IT-1-4-05", material: "Computer und Tablet mit Stift",
-    start: "Du tippst 13 in den Taschenrechner. Bevor er rechnet, macht er daraus 1101. Diesen Trick lernst du jetzt.",
+    start: "Erpel Erwin vom Kleinhesseloher See teilt alles durch zwei: Brezen, Semmeln und sogar Zahlen. Bleibt dabei etwas übrig, frisst er es sofort auf. Das klingt verfressen, ist aber schlau: Aus den Resten entsteht eine Dualzahl.",
     schritte: [
       { art: "aufgaben", titel: "Weißt du es noch?", min: 4,
         aufgaben: [
@@ -474,23 +571,10 @@ THEMEN.i14.kapitel = [
           "Teile immer durch 2 und schreib den Rest auf (0 oder 1). Bist du bei 0 angekommen, lies die Reste von unten nach oben.",
         ],
       },
-      { art: "werkzeug", titel: "Rechne mit", min: 6, info: "Schreib jeden Schritt auf dein Arbeitsblatt, bevor du klickst.", name: "teilen", blatt: 1,
-        hilfe: [
-          "Gerade Zahlen haben Rest 0, ungerade Zahlen haben Rest 1.",
-          "Rechne jede Zeile erst selbst, dann klicke auf „Nächster Schritt“.",
-        ],
+      { art: "spiel", titel: "Erwin sammelt die Reste", min: 7, info: "Teile immer weiter durch 2. Am Ende liest du die Reste von unten nach oben.", wort: "Rechne mit", name: "reste",
+        daten: { zahlen: [13, 22, 37], ende: "Erwin ist satt, und du kannst jede Zahl umwandeln." },
       },
-      { art: "tabelle", titel: "Jetzt du: Wandle 22 um", min: 5, kopf: ["Rechnung", "Ergebnis", "Rest"],
-        zeilen: [
-          ["22 : 2", "[[11]]", "[[0]]"],
-          ["[[11]] : 2", "[[5]]", "[[1]]"],
-          ["[[5]] : 2", "[[2]]", "[[1]]"],
-          ["2 : 2", "[[1]]", "[[0]]"],
-          ["1 : 2", "[[0]]", "[[1]]"],
-          ["Dualzahl", "[[10110]]", ""],
-        ],
-      },
-      { art: "blatt", titel: "Drei Zahlen alleine", min: 10, kontrolle: {"frage": "Kontrollzahl (Anzahl aller Einsen)", "code": "12"}, loesung: "<ul><li>29₁₀ = 11101₂</li><li>54₁₀ = 110110₂</li><li>83₁₀ = 1010011₂</li></ul>", blatt: 2,
+      { art: "blatt", titel: "Drei Zahlen alleine", min: 9, kontrolle: {"frage": "Kontrollzahl (Anzahl aller Einsen)", "code": "12"}, loesung: "<ul><li>29₁₀ = 11101₂</li><li>54₁₀ = 110110₂</li><li>83₁₀ = 1010011₂</li></ul>", blatt: 1,
         text: [
           "Wandle 29, 54 und 83 ins Dualsystem um. Rechne auf dem Arbeitsblatt.",
           "Zähle in deinen drei Ergebnissen alle Einsen zusammen. Das ist deine Kontrollzahl.",
@@ -509,7 +593,7 @@ THEMEN.i14.kapitel = [
           "Such den größten Stellenwert, der hineinpasst, und zieh ihn ab. Dafür schreibst du eine 1. Passt ein Wert nicht, schreibst du eine 0.",
         ],
       },
-      { art: "blatt", titel: "Teste beide Wege", min: 6, loesung: "<ul><li>42 = 32 + 8 + 2, also 101010₂</li><li>99 = 64 + 32 + 2 + 1, also 1100011₂</li></ul>", blatt: 3,
+      { art: "blatt", titel: "Teste beide Wege", min: 6, loesung: "<ul><li>42 = 32 + 8 + 2, also 101010₂</li><li>99 = 64 + 32 + 2 + 1, also 1100011₂</li></ul>", blatt: 2,
         text: [
           "Wandle 42 und 99 um, diesmal durch Abziehen. Entscheide dann, welcher Weg dir besser gefällt, und begründe es.",
         ],
@@ -518,13 +602,14 @@ THEMEN.i14.kapitel = [
           "Beide Wege müssen dieselbe Dualzahl ergeben.",
         ],
       },
-      { art: "werkzeug", titel: "Endlos-Training", min: 5, info: "Schaffst du acht richtige hintereinander?", name: "training", daten: "dual",
+      { art: "werkzeug", titel: "Endlos-Training", min: 5, info: "Schaffst du acht richtige hintereinander?", name: "training",
+        daten: "dual",
         hilfe: [
           "Schreib dir 32, 16, 8, 4, 2, 1 auf einen Zettel.",
           "Ist die Zahl ungerade, endet die Dualzahl auf 1.",
         ],
       },
-      { art: "aufgaben", titel: "Teste dich", min: 3,
+      { art: "aufgaben", titel: "Teste dich", min: 4,
         aufgaben: [
           ["Wandle 10₁₀ ins Dualsystem um.", "1010", "10 : 2 = 5 R 0, 5 : 2 = 2 R 1, 2 : 2 = 1 R 0, 1 : 2 = 0 R 1. Von unten gelesen: 1010."],
           ["Welche Zahl endet im Dualsystem mit einer 1?", ["28", "*37", "50"], "Nur ungerade Zahlen brauchen den Stellenwert 1."],
@@ -543,9 +628,9 @@ THEMEN.i14.kapitel = [
 
   // ---------- 6: Von dual nach dezimal ----------
   {
-    titel: "Von dual nach dezimal", bild: "bilder/informatik/i14-13.svg", info: "Stellenwerte addieren",
+    titel: "Von dual nach dezimal", bild: "bilder/informatik/i14-6.svg", info: "Stellenwerte addieren",
     arbeitsblatt: "IT-1-4-06", material: "Computer und Tablet mit Stift",
-    start: "Dein Computer hat gerechnet, und heraus kam 11110. Was heißt das für uns Menschen? Heute gehst du den Weg zurück.",
+    start: "Pfau Paul aus dem Tierpark Hellabrunn trägt seine Zahlen auf den Federn. Bunte Federn zählen mit, graue nicht. Paul findet das sehr elegant. Erwin findet, er gibt an. Praktisch ist es auf jeden Fall, denn so siehst du sofort, welche Zahl hinter 10110 steckt.",
     schritte: [
       { art: "memo", titel: "Zum Aufwärmen", min: 4,
         paare: [
@@ -574,7 +659,10 @@ THEMEN.i14.kapitel = [
           ["Summe", "[[19]]", "", "", "", ""],
         ],
       },
-      { art: "blatt", titel: "Vier Zahlen alleine", min: 10, kontrolle: {"frage": "Kontrollzahl (größtes − kleinstes Ergebnis)", "code": "235"}, loesung: "<ul><li>101₂ = 4 + 1 = 5₁₀</li><li>110101₂ = 32 + 16 + 4 + 1 = 53₁₀</li><li>1001110₂ = 64 + 8 + 4 + 2 = 78₁₀</li><li>11110000₂ = 128 + 64 + 32 + 16 = 240₁₀</li></ul>", blatt: 1,
+      { art: "spiel", titel: "Welche Zahl zeigt Paul?", min: 5, info: "Addiere die Werte auf den bunten Federn.", wort: "Lies ab", name: "pfau",
+        daten: { runden: [5, 9, 22, 35, 44, 63], federn: 6, ende: "Paul verneigt sich." },
+      },
+      { art: "blatt", titel: "Vier Zahlen alleine", min: 9, kontrolle: {"frage": "Kontrollzahl (größtes − kleinstes Ergebnis)", "code": "235"}, loesung: "<ul><li>101₂ = 4 + 1 = 5₁₀</li><li>110101₂ = 32 + 16 + 4 + 1 = 53₁₀</li><li>1001110₂ = 64 + 8 + 4 + 2 = 78₁₀</li><li>11110000₂ = 128 + 64 + 32 + 16 = 240₁₀</li></ul>", blatt: 1,
         text: [
           "Wandle die vier Dualzahlen auf dem Arbeitsblatt um.",
           "Ziehe das kleinste Ergebnis vom größten ab. Das ist deine Kontrollzahl.",
@@ -592,7 +680,7 @@ THEMEN.i14.kapitel = [
           ["1011₂ als 1101₂", 1],
         ],
       },
-      { art: "blatt", titel: "Forscherauftrag: Null anhängen", min: 6, loesung: "<p>3 wird 6, 5 wird 10, 14 wird 28: Die Zahl verdoppelt sich, weil jede Ziffer um eine Stelle nach links rutscht. Hängst du eine 1 an, kommt zusätzlich 1 dazu: doppelt plus 1.</p>", blatt: 2,
+      { art: "blatt", titel: "Forscherauftrag: Null anhängen", min: 5, loesung: "<p>3 wird 6, 5 wird 10, 14 wird 28: Die Zahl verdoppelt sich, weil jede Ziffer um eine Stelle nach links rutscht. Hängst du eine 1 an, kommt zusätzlich 1 dazu: doppelt plus 1.</p>", blatt: 2,
         text: [
           "Hänge an 11₂, 101₂ und 1110₂ rechts eine 0 an und vergleiche die Dezimalzahlen. Was fällt dir auf?",
           "Finde auch heraus, was beim Anhängen einer 1 passiert.",
@@ -602,12 +690,13 @@ THEMEN.i14.kapitel = [
           "Im Zehnersystem macht eine angehängte 0 aus 7 eine 70. Was passiert hier?",
         ],
       },
-      { art: "werkzeug", titel: "Endlos-Training", min: 5, info: "Schaffst du acht richtige hintereinander?", name: "training", daten: "dezimal",
+      { art: "werkzeug", titel: "Endlos-Training", min: 4, info: "Schaffst du acht richtige hintereinander?", name: "training",
+        daten: "dezimal",
         hilfe: [
           "Schreib über die Ziffern von rechts nach links: 1, 2, 4, 8, 16, 32.",
         ],
       },
-      { art: "blatt", titel: "Gemischte Aufgaben", min: 5, loesung: "<ul><li>11011₂ = 27₁₀</li><li>33₁₀ = 100001₂</li><li>1000001₂ = 65₁₀</li><li>70₁₀ = 1000110₂</li></ul>", blatt: 3,
+      { art: "blatt", titel: "Gemischte Aufgaben", min: 4, loesung: "<ul><li>11011₂ = 27₁₀</li><li>33₁₀ = 100001₂</li><li>1000001₂ = 65₁₀</li><li>70₁₀ = 1000110₂</li></ul>", blatt: 3,
         text: [
           "Jetzt geht es in beide Richtungen. Ergänze die Tabelle auf dem Arbeitsblatt.",
         ],
@@ -636,12 +725,12 @@ THEMEN.i14.kapitel = [
 
   // ---------- 7: Rover-Mission 1: Text und Ton ----------
   {
-    titel: "Rover-Mission 1: Text und Ton", bild: "bilder/informatik/i14-6.svg", info: "Nachrichten vom Mars entschlüsseln",
+    titel: "Rover-Mission 1: Text und Ton", bild: "bilder/informatik/i14-7.svg", info: "Nachrichten vom Mars entschlüsseln",
     arbeitsblatt: "IT-1-4-07", material: "Computer und Tablet mit Stift, Kopfhörer",
-    start: "Der Rover „Rosti“ sendet vom Mars Nachrichten zur Erde. Angekommen sind nur 0 und 1. Hilf dem Kontrollzentrum: Was hat Rosti geschickt?",
+    start: "Das Telefon klingelt. Am Apparat ist das Kontrollzentrum in Oberpfaffenhofen: Mars-Rover Rosti funkt seit Tagen nur Nullen und Einsen, und dort wird niemand schlau daraus. „Ihr seid doch die Vogelpost“, sagt die Stimme. „Ihr könnt so was.“ Nachtigall Nadja setzt schon die Kopfhörer auf.",
     schritte: [
-      { art: "luecke", titel: "Station 1: Was du schon weißt", min: 4, info: "Setze hier die Wörter ein. Wenn alles stimmt, überträgst du sie auf dein Arbeitsblatt.", text: "Computer arbeiten [[binär]], also nur mit zwei Zeichen: 0 und [[1]]. Auch der [[Morsecode]] kommt mit kurzen und langen Signalen aus. Wer eine Nachricht verstehen will, muss sie [[decodieren]]. Dafür muss er den [[Code]] kennen.", blatt: 1 },
-      { art: "aufgaben", titel: "Station 2: Der erste Funkspruch", min: 3, info: "Rosti morst, um die Verbindung zu testen.",
+      { art: "luecke", titel: "Station 1: Was du schon weißt", min: 4, info: "Setze hier die Wörter ein. Wenn alles stimmt, überträgst du sie auf dein Arbeitsblatt.", text: "Computer arbeiten [[binär]], also nur mit zwei Zeichen: 0 und [[1]]. Der [[Morsecode]] braucht kurze und lange Signale und dazwischen Pausen. Wer eine Nachricht verstehen will, muss sie [[decodieren]]. Dafür muss er den [[Code]] kennen.", blatt: 1 },
+      { art: "aufgaben", titel: "Station 2: Der erste Funkspruch", min: 3, info: "Rosti testet die Verbindung. Dafür nimmt er Tonis Code.",
         aufgaben: [
           ["Decodiere: <b class=\"mo\">·−·   −−−   ···−   ·   ·−·      −···   ·   ·−·   ·   ··   −</b>", "ROVER BEREIT", "Die Tabelle findest du im Kapitel „Codierung“."],
         ],
@@ -722,14 +811,21 @@ THEMEN.i14.kapitel = [
           ["Erfinde eine Melodie aus sechs Tönen und codiere sie mit 3 Bit pro Ton. Wer kann sie entschlüsseln?", ""],
         ],
       },
+      { art: "auftrag", titel: "Darfst du schon vorauslesen?", info: "Auch die rätselhafte Nachricht im Funkgerät ist im ASCII-Code geschrieben. Ab heute kannst du sie selbst knacken.", zusatz: "Für Schnelle",
+        liste: [
+          "Klicke oben auf „Alle Kapitel“. Im Funkgerät stehen die 16 Zeichen.",
+          "Entschlüssle mit der ASCII-Tabelle aus Schritt 5 so viele, wie du schaffst.",
+          "Verrate nichts! Die anderen wollen auch noch rätseln.",
+        ],
+      },
     ],
   },
 
   // ---------- 8: Rover-Mission 2: Bilder und Finale ----------
   {
-    titel: "Rover-Mission 2: Bilder und Finale", bild: "bilder/informatik/i14-14.svg", info: "Pixel und drei geheime Nachrichten",
+    titel: "Rover-Mission 2: Bilder und Finale", bild: "bilder/informatik/i14-8.svg", info: "Pixel und drei geheime Nachrichten",
     arbeitsblatt: "IT-1-4-08", material: "Computer und Tablet mit Stift, Kopfhörer",
-    start: "Rosti hat noch mehr geschickt: ein Bild, und am Ende drei Nachrichten, bei denen niemand weiß, ob es Text, Ton oder Bild ist. Jetzt bist du als Expertin oder Experte gefragt.",
+    start: "Adler Arnold hat die schärfsten Augen der Vogelpost. Er entdeckt eine Maus aus großer Höhe. Auf dem Bildschirm sieht er trotzdem nur schwarze und weiße Kästchen. Dabei hat Rosti ein Bild geschickt, und danach drei Nachrichten, bei denen niemand weiß, was sie sind.",
     schritte: [
       { art: "lies", titel: "So entschlüsselst du Bilder", min: 2,
         text: [
@@ -801,7 +897,7 @@ THEMEN.i14.kapitel = [
         aufgaben: [
           ["Was steht in Nachricht A?", "LEBEN", "76 = L, 69 = E, 66 = B, 69 = E, 78 = N"],
           ["Welche sieben Töne stehen in Nachricht B? Schreib sie hintereinander, zum Beispiel CDEF.", "EDCDEEE", "010 = E, 001 = D, 000 = C, 001 = D und dreimal 010 = E."],
-          ["Was zeigt Nachricht C?", ["ein Haus", "*ein Gesicht", "einen Pfeil"], "Runder Rand, zwei Augen und ein Mund. Rosti freut sich: Er hat Leben gefunden!"],
+          ["Was zeigt Nachricht C?", ["ein Haus", "*einen Vogel", "einen Pfeil"], "Schnabel links, Schwanz rechts, unten zwei Beine. Ein Vogel auf dem Mars? Gurrtrud muss sich setzen."],
         ],
       },
       { art: "werkzeug", titel: "Schick selbst eine Bildnachricht", zusatz: "Für Schnelle", name: "pixel" },
@@ -810,9 +906,9 @@ THEMEN.i14.kapitel = [
 
   // ---------- 9: Das Rätsel im Serverraum ----------
   {
-    titel: "Das Rätsel im Serverraum", bild: "bilder/informatik/i14-11.svg", info: "Zehn Schlösser, alles aus 1.4",
+    titel: "Das Rätsel im Serverraum", bild: "bilder/informatik/i14-9.svg", info: "Zehn Schlösser, alles aus 1.4",
     arbeitsblatt: "IT-1-4-09", material: "Computer und Tablet mit Stift, Schmierpapier",
-    start: "Freitag, 13 Uhr: Die Tür zum Serverraum ist zugefallen, und drinnen blinkt der Schulserver. Zehn Schlösser trennen dich vom Hauptschalter. Alles, was du brauchst, hast du in den letzten Stunden gelernt.",
+    start: "Freitag, 13 Uhr. Rabe Rufus wollte im Serverraum nur schnell das Licht ausmachen. Jetzt ist die Tür zu, er sitzt drin, und der Server blinkt rot. Zehn Schlösser trennen dich vom Hauptschalter. „Keine Sorge“, krächzt es durchs Schlüsselloch. „Du kannst das alles schon.“",
     schritte: [
       { art: "lies", titel: "Dein Spickzettel", min: 2,
         text: [
@@ -826,7 +922,7 @@ THEMEN.i14.kapitel = [
           "Text: immer 8 Ziffern. Ton: immer 3 Ziffern. Bild: 1 schwarz, 0 weiß. Stellenwerte: 1, 2, 4, 8, 16, 32.",
         ],
       },
-      { art: "schloesser", titel: "Der Weg zum Hauptschalter", min: 28, info: "Ihr könnt zu zweit arbeiten. Notiert jede Lösung auf dem Arbeitsblatt, ihr braucht einige davon später wieder.", ende: "Geschafft! Der Hauptschalter klickt, der Server läuft wieder, und das Wochenende ist gerettet.", blatt: 1,
+      { art: "schloesser", titel: "Der Weg zum Hauptschalter", min: 28, info: "Ihr könnt zu zweit arbeiten. Notiert jede Lösung auf dem Arbeitsblatt, ihr braucht einige davon später wieder.", ende: "Geschafft! Der Hauptschalter klickt, und der Server läuft wieder. Rufus hüpft heraus und behauptet, er habe alles im Griff gehabt.", blatt: 1,
         aufgaben: [
           ["Schloss 1: Im Dunkeln blinkt eine Lampe: <b class=\"mo\">·−··   ··   −·−·   ····   −</b>. Welches Wort ist das?", "LICHT", "Sieh jeden Buchstaben auf dem Spickzettel nach."],
           ["Schloss 2: Es wird hell. An einem Schrank steht 10110₂. Welche Schranknummer ist das im Dezimalsystem?", "22", "16 + 4 + 2 = 22."],
@@ -870,9 +966,9 @@ THEMEN.i14.kapitel = [
 
   // ---------- 10: Zählen im Dualsystem ----------
   {
-    titel: "Zählen im Dualsystem", bild: "bilder/informatik/i14-12.svg", info: "Weiterzählen und Fingertrick",
+    titel: "Zählen im Dualsystem", bild: "bilder/informatik/i14-10.svg", info: "Weiterzählen und Fingertrick",
     arbeitsblatt: "IT-1-4-10", material: "Computer und Tablet mit Stift",
-    start: "Mit zehn Fingern kannst du bis 10 zählen? Im Dualsystem kommst du mit denselben Fingern bis 1023.",
+    start: "Menschen haben zehn Finger, deshalb zählen sie mit zehn Ziffern. Straußin Traudl hat an jedem Fuß nur zwei Zehen. Das ist bei allen Straußen so. Kein Wunder, dass sie mit zwei Ziffern auskommt: 0 und 1. Und jetzt kommt der Trick: Mit deinen zehn Fingern zählst du so bis 1023.",
     schritte: [
       { art: "blatt", titel: "Wie zählen wir eigentlich?", min: 5, loesung: "<ul><li>8 → 9: Nur die letzte Ziffer wird um 1 größer.</li><li>9 → 10: Die Ziffern sind aus. Die Stelle springt auf 0, links kommt eine 1 dazu.</li><li>19 → 20: Die Einer springen auf 0, die Zehner werden um 1 größer.</li><li>99 → 100: Beide Stellen springen auf 0, eine dritte kommt dazu.</li></ul>", blatt: 1,
         text: [
@@ -913,10 +1009,8 @@ THEMEN.i14.kapitel = [
           "Die letzte Ziffer wechselt immer: 0, 1, 0, 1. Die vorletzte: 0, 0, 1, 1.",
         ],
       },
-      { art: "werkzeug", titel: "Zählen mit einer Hand", min: 5, info: "Jeder Finger hat einen Stellenwert. Klicke auf die Finger, um sie auszustrecken. Zeige die Zahlen danach mit deiner echten Hand.", name: "finger",
-        hilfe: [
-          "Beginne mit dem größten Finger, der in die Zahl passt, und zieh ihn ab.",
-        ],
+      { art: "spiel", titel: "Zählen mit einer Hand", min: 5, info: "Jeder Finger hat einen Stellenwert. Zeige jede Zahl danach auch mit deiner echten Hand.", wort: "Zeig mit", name: "zeigen",
+        daten: { runden: [6, 17, 18, 25, 31], ende: "31 ist die größte Zahl, die auf eine Hand passt." },
       },
       { art: "blatt", titel: "Zahlen mit den Fingern", min: 6, loesung: "<ul><li>Rechte Hand: 1, 2, 4, 8, 16. Linke Hand: 32, 64, 128, 256, 512.</li><li>6 = 4 + 2, 13 = 8 + 4 + 1, 21 = 16 + 4 + 1</li><li>Eine Hand: 31, beide Hände: 1023</li></ul>", blatt: 4,
         text: [
@@ -939,7 +1033,7 @@ THEMEN.i14.kapitel = [
       { art: "aufgaben", titel: "Teste dich", min: 4,
         aufgaben: [
           ["Welche Dualzahl folgt auf 111?", "1000", "111₂ ist 7. Die nächste Zahl ist 8 = 1000₂."],
-          ["Nur Daumen (1) und Mittelfinger (4) sind ausgestreckt. Welche Zahl ist das?", "5", "1 + 4 = 5."],
+          ["Nur Daumen (1) und kleiner Finger (16) sind ausgestreckt. Welche Zahl ist das?", "17", "16 + 1 = 17."],
           ["Bei welchem Schritt springen alle vier Stellen um?", ["*0111 → 1000", "1000 → 1001", "1010 → 1011"], "Drei Einsen werden zu 0, und links entsteht eine neue 1."],
           ["Wie viele verschiedene Zahlen kannst du mit einer Hand zeigen, die 0 mitgezählt?", "32", "0 bis 31 sind 32 Zahlen."],
         ],
@@ -964,9 +1058,9 @@ THEMEN.i14.kapitel = [
 
   // ---------- 11: Bit und Byte ----------
   {
-    titel: "Bit und Byte", bild: "bilder/informatik/i14-7.svg", info: "Speichergrößen vergleichen",
+    titel: "Bit und Byte", bild: "bilder/informatik/i14-11.svg", info: "Speichergrößen vergleichen",
     arbeitsblatt: "IT-1-4-11", material: "Computer und Tablet mit Stift (du schaust auch in die Einstellungen deines Geräts)",
-    start: "„Speicher fast voll!“ Aber wie viele Fotos passen eigentlich auf 64 GB? Dafür musst du die Einheiten kennen.",
+    start: "Henne Hilde legt für die Vogelpost Bits: Ein weißes Ei ist eine 0, ein braunes Ei ist eine 1. Acht Eier kommen in einen Karton, und fertig ist ein Byte. Für einen Buchstaben reicht das. Aber wie viele Kartons braucht ein Foto? Und wie viele Fotos passen auf dein Tablet?",
     schritte: [
       { art: "lies", titel: "Die kleinste Einheit", min: 2,
         text: [
@@ -977,7 +1071,32 @@ THEMEN.i14.kapitel = [
           "Ein Bit ist eine 0 oder eine 1. Acht Bit zusammen sind ein Byte, das reicht für einen Buchstaben.",
         ],
       },
-      { art: "luecke", titel: "Bit und Byte", min: 5, info: "Setze hier die Wörter ein. Wenn alles stimmt, überträgst du sie auf dein Arbeitsblatt.", text: "Ein [[Bit]] kann nur 0 oder 1 sein. Der Name kommt von „binary [[digit]]“. Acht davon ergeben ein [[Byte]]. Damit kann man [[256]] verschiedene Werte darstellen, zum Beispiel einen [[Buchstaben]].", stopp: "Besprecht den Lückentext in der Klasse.", blatt: 1 },
+      { art: "spiel", titel: "Hilde packt Kartons", min: 6, info: "In jeden Karton passt ein Byte. Klicke auf die Eier, um weiße gegen braune zu tauschen.", wort: "Pack ein", name: "eier",
+        daten: {
+          auftraege: [
+            { t: "Hilde fängt klein an: Pack die Zahl <b>5</b>.", zahl: 5, gut: "4 + 1 = 5." },
+            {
+              t: "Jeder Buchstabe hat im ASCII-Code eine Nummer. Das <b>A</b> ist die 65. Pack ein A.",
+              zahl: 65,
+              gut: "64 + 1 = 65. In diesem Karton steckt jetzt ein A.",
+            },
+            {
+              t: "Jetzt ein <b>H</b> wie Hilde. A ist 65, B ist 66 und so weiter. Welche Nummer hat das H?",
+              zahl: 72,
+              gut: "H ist die Nummer 72, also 64 + 8.",
+            },
+            { t: "Pack die <b>größte Zahl</b>, die in einen Karton passt.", zahl: 255, gut: "Alle acht Eier sind braun. Zusammen sind das 255." },
+            {
+              t: "Auch acht weiße Eier sind ein Karton, nämlich die 0. Wie viele <b>verschiedene</b> Kartons gibt es also insgesamt?",
+              antwort: 256,
+              gut: "Von 0 bis 255 sind es 256 verschiedene Kartons.",
+              nein: "Die größte Zahl war 255. Zähl auch die 0 mit.",
+              tipp: "Zähl von 0 bis 255. Das ist eine Zahl mehr als von 1 bis 255.",
+            },
+          ],
+        },
+      },
+      { art: "luecke", titel: "Bit und Byte", min: 4, info: "Setze hier die Wörter ein. Wenn alles stimmt, überträgst du sie auf dein Arbeitsblatt.", text: "Ein [[Bit]] kann nur 0 oder 1 sein. Der Name kommt von „binary [[digit]]“. Acht davon ergeben ein [[Byte]]. Damit kann man [[256]] verschiedene Werte darstellen, zum Beispiel einen [[Buchstaben]].", stopp: "Besprecht den Lückentext in der Klasse.", blatt: 1 },
       { art: "lies", titel: "Große Datenmengen", min: 2,
         text: [
           "Niemand sagt: „Mein Foto hat 4 200 000 Byte.“ Mit Vorsilben geht es kürzer: 4,2 Megabyte. Von einer Einheit zur nächsten ist es immer der Faktor 1000.",
@@ -1025,7 +1144,7 @@ THEMEN.i14.kapitel = [
           ["Externe Festplatte", "2 TB"],
         ],
       },
-      { art: "blatt", titel: "Speicher-Check", min: 7, blatt: 4,
+      { art: "blatt", titel: "Speicher-Check", min: 6, blatt: 4,
         text: [
           "Öffne auf deinem Tablet die Einstellungen und suche nach „Speicher“. Trage die Werte ein und rechne den freien Speicher in MB um.",
           "Vergleicht in der Klasse: Welche Apps brauchen am meisten Platz?",
@@ -1035,16 +1154,16 @@ THEMEN.i14.kapitel = [
           "Notiere zuerst den gesamten Speicher, dann den belegten.",
         ],
       },
-      { art: "werkzeug", titel: "Speicher-Umrechner", min: 3, info: "Kontrolliere damit deine Ergebnisse. Wie viele Bit hat dein Tablet insgesamt?", name: "einheiten",
-        hilfe: [
-          "Gib 1 ein und stell „GB“ ein. Lies ab, wie viele MB das sind.",
-        ],
-      },
       { art: "aufgaben", titel: "Teste dich", min: 3,
         aufgaben: [
           ["Was ist am größten?", ["900 MB", "*1 GB", "800 000 KB"], "1 GB = 1000 MB. 800 000 KB sind nur 800 MB."],
           ["Wie viele verschiedene Werte gibt es mit 4 Bit?", "16", "2 · 2 · 2 · 2 = 16, nämlich 0 bis 15."],
           ["Ein Lied hat 5 MB. Wie viele Lieder passen auf einen Stick mit 8 GB?", "1600", "8 GB = 8000 MB. 8000 : 5 = 1600."],
+        ],
+      },
+      { art: "werkzeug", titel: "Speicher-Umrechner", info: "Kontrolliere damit deine Ergebnisse. Wie viele Bit hat dein Tablet insgesamt?", zusatz: "Für Schnelle", name: "einheiten",
+        hilfe: [
+          "Gib 1 ein und stell „GB“ ein. Lies ab, wie viele MB das sind.",
         ],
       },
       { art: "lies", titel: "Mbit pro Sekunde", zusatz: "Für Schnelle",
@@ -1076,17 +1195,17 @@ THEMEN.i14.kapitel = [
 
   // ---------- 12: Digitale Kommunikation 1: Dienste erforschen ----------
   {
-    titel: "Digitale Kommunikation 1: Dienste erforschen", bild: "bilder/informatik/i14-8.svg", info: "E-Mail, Messenger und Co.",
+    titel: "Digitale Kommunikation 1: Dienste erforschen", bild: "bilder/informatik/i14-12.svg", info: "E-Mail, Messenger und Co.",
     arbeitsblatt: "IT-1-4-12", material: "Computer und Tablet mit Stift, Internet für die Recherche",
-    start: "Entschuldigung an die Schule, Treffpunkt mit Freunden, Frage im Online-Spiel: Nicht jeder Weg passt zu jeder Nachricht.",
+    start: "Pinguin Pit kann nicht fliegen. Bei einer Vogelpost ist das ungünstig. Aber Pit hat eine Lösung: Er schreibt aus der Antarktis E-Mails, und die sind nach ein paar Sekunden in München. Das schafft keine Taube. Welche digitalen Dienste gibt es noch? Findet es heraus!",
     schritte: [
       { art: "paare", titel: "Wiederholung: Das Modell bei einer E-Mail", min: 3,
         paare: [
-          ["Sender", "Du schreibst die E-Mail"],
+          ["Sender", "Pit schreibt die E-Mail"],
           ["Codierung", "Der Text wird zu 0 und 1"],
           ["Kanal", "Internet"],
           ["Decodierung", "Aus 0 und 1 wird wieder Text"],
-          ["Empfänger", "Deine Lehrerin liest die E-Mail"],
+          ["Empfänger", "Gurrtrud liest die E-Mail"],
         ],
       },
       { art: "lies", titel: "Der Kanal wird digital", min: 2,
@@ -1098,7 +1217,7 @@ THEMEN.i14.kapitel = [
           "Früher lief Kommunikation über Luft oder Papier. Heute läuft sie oft über das Internet. Sender und Empfänger bleiben gleich.",
         ],
       },
-      { art: "blatt", titel: "Dein Kommunikationstagebuch", min: 6, blatt: 1,
+      { art: "blatt", titel: "Dein Kommunikationstagebuch", min: 5, blatt: 1,
         text: [
           "Denk an gestern: Welche digitalen Dienste hast du benutzt, mit wem und wofür? Schreib keine Namen, sondern nur zum Beispiel „Freund“ oder „Mama“.",
           "Vergleicht zu zweit: Was wäre ohne digitale Dienste anders gewesen?",
@@ -1177,9 +1296,9 @@ THEMEN.i14.kapitel = [
 
   // ---------- 13: Digitale Kommunikation 2: Mappe gestalten ----------
   {
-    titel: "Digitale Kommunikation 2: Mappe gestalten", bild: "bilder/informatik/i14-15.svg", info: "Aus Stichpunkten wird ein Produkt",
+    titel: "Digitale Kommunikation 2: Mappe gestalten", bild: "bilder/informatik/i14-13.svg", info: "Aus Stichpunkten wird ein Produkt",
     arbeitsblatt: "IT-1-4-13", material: "Steckbrief der letzten Stunde, Tablet oder Computer, für die Klappmappe Karton, Schere, Kleber und Stifte",
-    start: "Ihr habt viel herausgefunden. Heute macht ihr daraus etwas, das andere gerne ansehen: eine Klappmappe zum Aufklappen, ein Plakat oder eine Präsentation.",
+    start: "Laubenvögel gibt es wirklich. In Australien bauen die Männchen Lauben aus Zweigen und schmücken sie mit allem, was blau ist: Blüten, Federn, sogar Flaschendeckel. Lauro ist so einer. Heute hilft er euch, aus euren Stichpunkten etwas zu machen, das sich alle gern ansehen: eine Klappmappe, ein Plakat oder eine Präsentation.",
     schritte: [
       { art: "ordnen", titel: "Gut gestaltet oder nicht?", min: 3, gruppen: ["gut", "nicht gut"],
         dinge: [
@@ -1260,9 +1379,9 @@ THEMEN.i14.kapitel = [
 
   // ---------- 14: Digitale Kommunikation 3: Vorstellen ----------
   {
-    titel: "Digitale Kommunikation 3: Vorstellen", bild: "bilder/informatik/i14-16.svg", info: "Präsentieren und Wissen sichern",
+    titel: "Digitale Kommunikation 3: Vorstellen", bild: "bilder/informatik/i14-14.svg", info: "Präsentieren und Wissen sichern",
     arbeitsblatt: "IT-1-4-14", material: "Euer fertiges Produkt, Tablet mit Arbeitsblatt",
-    start: "Heute lernt ihr von den anderen Teams. Am Ende kennst du alle fünf Dienste und weißt, worauf du bei jedem achten musst.",
+    start: "Kakadu Kiki hat alles vorbereitet: Mikrofon, Scheinwerfer, Applaus. Lampenfieber kennt sie nicht, Redepausen leider auch nicht. Heute gehört die Bühne aber euch: Jedes Team stellt seinen Dienst vor. Am Ende kennst du alle fünf und weißt, worauf du bei jedem achten musst.",
     schritte: [
       { art: "lies", titel: "So klappt der Vortrag", min: 2,
         text: [
@@ -1346,17 +1465,17 @@ THEMEN.i14.kapitel = [
 
   // ---------- 15: Urheberrecht und Bildrechte ----------
   {
-    titel: "Urheberrecht und Bildrechte", bild: "bilder/informatik/i14-9.svg", info: "Was darf ich benutzen?",
+    titel: "Urheberrecht und Bildrechte", bild: "bilder/informatik/i14-15.svg", info: "Was darf ich benutzen?",
     arbeitsblatt: "IT-1-4-15", material: "Computer und Tablet mit Stift, Internet für die Recherche",
-    start: "Jonas gestaltet eine öffentliche Seite für seine Band. Er nimmt ein Konzertfoto aus der Bildersuche, einen aktuellen Hit als Hintergrundmusik und ein Bild, auf dem Mia gerade stolpert. Was meinst du dazu?",
+    start: "Die Vogelpost bekommt eine eigene Webseite. Elster Elli hat schon alles besorgt: ein Konzertfoto aus der Bildersuche, einen aktuellen Hit als Hintergrundmusik und ein Bild, auf dem Kiki gerade vom Rednerpult fällt. „Nichts davon ist geklaut“, sagt sie. „Alles nur gefunden.“ Was meinst du dazu?",
     schritte: [
-      { art: "blatt", titel: "Der Fall Jonas", min: 5, blatt: 1,
+      { art: "blatt", titel: "Der Fall Elli", min: 5, blatt: 1,
         text: [
           "Schreib deine erste Einschätzung auf und vergleiche sie mit deinem Nachbarn. Am Ende der Stunde prüfst du, ob du recht hattest.",
         ],
         hilfe: [
-          "Wer hat das Bild gemacht? Hat er zugestimmt?",
-          "Überlege: Was hätte Jonas vorher tun können?",
+          "Wer hat das Foto gemacht? Wer hat die Musik geschrieben? Und hat jemand Kiki gefragt?",
+          "Überlege: Was hätte Elli vorher tun können?",
         ],
       },
       { art: "lies", titel: "Das Urheberrecht", min: 3,
@@ -1387,9 +1506,9 @@ THEMEN.i14.kapitel = [
           ["CC0", "alles erlaubt, ohne Bedingungen"],
         ],
       },
-      { art: "blatt", titel: "Finde ein Bild, das du benutzen darfst", min: 8, loesung: "<p>Muster: „Alpensee“ von Mia Berger, CC BY 4.0, Link zur Seite</p>", blatt: 3,
+      { art: "blatt", titel: "Finde ein Bild, das du benutzen darfst", min: 8, loesung: "<p>Muster: „Amsel im Schnee“ von Mia Berger, CC BY 4.0, Link zur Seite</p>", blatt: 3,
         text: [
-          "Suche ein Bild von einem Berg mit einer Creative-Commons-Lizenz, zum Beispiel bei Wikimedia Commons oder mit dem Lizenz-Filter deiner Suchmaschine.",
+          "Hilf Elli: Suche ein Bild von einem Vogel mit einer Creative-Commons-Lizenz, zum Beispiel bei Wikimedia Commons oder mit dem Lizenz-Filter deiner Suchmaschine.",
           "Trage Titel, Urheber, Lizenz und Link ein und schreib daraus eine vollständige Quellenangabe.",
         ],
         hilfe: [
@@ -1406,15 +1525,25 @@ THEMEN.i14.kapitel = [
           "Ein Foto von dir gehört nicht einfach allen. Man muss dich fragen, bevor man es zeigt oder verschickt.",
         ],
       },
-      { art: "ordnen", titel: "Darfst du das veröffentlichen?", min: 4, gruppen: ["erlaubt", "nicht erlaubt"],
-        dinge: [
-          ["Dein selbst gemaltes Fantasiebild", 0],
-          ["Ein Foto deiner Freundin, die Nein gesagt hat", 1],
-          ["Ein Bild mit der Lizenz CC BY, mit Namen des Urhebers und Lizenz", 0],
-          ["Ein Poster-Motiv, das du aus dem Netz kopiert hast", 1],
-          ["Dein eigenes Foto von einem leeren Strand", 0],
-          ["Ein peinliches Bild vom Klassenausflug ohne zu fragen", 1],
-          ["Ein Selfie mit deinem Bruder, der zugestimmt hat und dessen Eltern einverstanden sind", 0],
+      { art: "spiel", titel: "Darf das auf die Webseite?", min: 4, info: "Elli bringt immer neue Sachen an. Entscheide, was auf die Webseite der Vogelpost darf.", wort: "Entscheide", name: "fliessband",
+        daten: {
+          frage: "Darf das veröffentlicht werden?",
+          kisten: ["darf rein", "darf nicht rein"],
+          farben: ["#3aa01e", "#a5140d"],
+          dinge: [
+            ["Ein selbst gemaltes Fantasiebild", 0, "", "Wer etwas selbst macht, ist Urheber und darf entscheiden."],
+            ["Ein Foto von Kiki, die Nein gesagt hat", 1, "", "Kiki hat ein Recht am eigenen Bild."],
+            ["Ein Bild mit der Lizenz CC BY, dazu Name und Lizenz", 0, "", "CC BY heißt: Name nennen, dann ist es erlaubt."],
+            ["Ein Poster-Motiv, aus dem Netz kopiert", 1, "", "Ohne Erlaubnis oder Lizenz geht das nicht."],
+            ["Ein eigenes Foto von einem leeren Strand", 0, "", "Selbst fotografiert, und niemand ist darauf zu sehen."],
+            ["Ein peinliches Bild vom Klassenausflug, ohne zu fragen", 1, "", "Peinliche Bilder können sogar strafbar sein."],
+            ["Ein Selfie mit deinem Bruder, er und eure Eltern sind einverstanden", 0, "", "Alle haben zugestimmt."],
+            ["Der aktuelle Hit als Hintergrundmusik", 1, "", "Musik ist geschützt. Dafür braucht man eine Lizenz."],
+          ],
+          ende: "Die Webseite ist sauber. Elli trägt den Rest zurück.",
+        },
+        hilfe: [
+          "Zwei Fragen: Wer hat es gemacht? Und wer ist darauf zu sehen?",
         ],
       },
       { art: "blatt", titel: "Erlaubt und nicht erlaubt", min: 5, blatt: 4,
@@ -1452,9 +1581,9 @@ THEMEN.i14.kapitel = [
 
   // ---------- 16: Datenschutz ----------
   {
-    titel: "Datenschutz", bild: "bilder/informatik/i14-10.svg", info: "Deine Daten gehören dir",
+    titel: "Datenschutz", bild: "bilder/informatik/i14-16.svg", info: "Deine Daten gehören dir",
     arbeitsblatt: "IT-1-4-16", material: "Computer und Tablet mit Stift",
-    start: "Name, Schule, Lieblingsplatz, Urlaubsfotos: Einzeln wirkt das harmlos. Zusammen verrät es, wer du bist, wo du bist und wann niemand zu Hause ist.",
+    start: "Spatz Xaver ist seit Wochen verschwunden. In seinem Nistkasten am Viktualienmarkt wohnt plötzlich Kuckuck Kasimir. Woher wusste der, dass dort niemand zu Hause ist? Und wo steckt Xaver? Beides steht im Netz. Xaver hat es selbst hineingeschrieben.",
     schritte: [
       { art: "lies", titel: "Was wird geschützt?", min: 2,
         text: [
@@ -1465,28 +1594,28 @@ THEMEN.i14.kapitel = [
           "Persönliche Daten sind alles, womit man dich finden oder erkennen kann: Name, Adresse, Foto, Handynummer.",
         ],
       },
-      { art: "finde", titel: "Wo verrät Timo zu viel?", min: 4, info: "Timo hat ein öffentliches Profil. Klicke auf alles, was er besser ändern sollte.",
+      { art: "finde", titel: "Wo verrät Xaver zu viel?", min: 4, info: "So sieht Xavers öffentliches Profil aus. Klicke auf alles, was er besser ändern sollte.",
         teile: [
-          ["<b>@timo.weber.2012</b>", "Voller Name und Geburtsjahr im Profilnamen: Ein Spitzname ist sicherer."],
-          ["🎸 Ich mag Musik und Pizza", ""],
-          ["🏠 Wohnt in der Lindenstraße 8, Musterstadt", "Die Adresse geht niemanden etwas an."],
-          ["🏫 Realschule Musterstadt, Klasse 8c", "Mit Schule und Klasse kann man Timo leicht finden."],
-          ["📷 „Mein neues Fahrrad! Steht immer unabgeschlossen im Hof.“", "Das ist eine Einladung für Diebe."],
-          ["📷 „Unser Kater schläft schon wieder.“", ""],
-          ["✈️ „Zwei Wochen weg, das ganze Haus ist leer!“", "Einbrecher wissen jetzt, dass niemand zu Hause ist."],
-          ["📷 „Haha, Ben ist beim Vorlesen rot geworden!“", "Ben wurde sicher nicht gefragt. Er hat ein Recht am eigenen Bild."],
+          ["<b>@xaver.spatz.viktualienmarkt</b>", "Voller Name und Wohnort im Profilnamen: Ein Spitzname ist sicherer."],
+          ["🎵 Ich mag Musik und Brezen", ""],
+          ["🏠 Nistkasten 3, gleich links neben dem Maibaum", "Die Adresse geht niemanden etwas an."],
+          ["💼 Vogelpost München, jeden Tag von 6 bis 11 Uhr", "Damit weiß jeder, wo Xaver ist und wann er nicht zu Hause ist. Bei dir wäre das die Schule."],
+          ["📷 „Meine neuen Körner! Die Tür klemmt, die geht nie zu.“", "Das ist eine Einladung für Diebe."],
+          ["📷 „Sonnenaufgang über der Frauenkirche“", ""],
+          ["🚀 „Bin dann mal weg. Ganz weit weg! Der Kasten steht ein Jahr leer.“", "So hat Kasimir erfahren, dass niemand zu Hause ist. Und wohin fliegt man mit einer Rakete?"],
+          ["📷 „Haha, Toni ist beim Klopfen eingeschlafen!“", "Toni wurde sicher nicht gefragt. Er hat ein Recht am eigenen Bild."],
         ],
       },
-      { art: "blatt", titel: "Ein sicheres Profil", min: 5, loesung: "<p>Zum Beispiel: Profilname „pizzagitarre“, über mich: „Musik, Pizza, Katzen“, erster Beitrag: das Bild vom Kater. Einstellungen: Profil privat, Standort aus, Nachrichten nur von Freunden.</p>", blatt: 1,
+      { art: "blatt", titel: "Ein sicheres Profil", min: 4, loesung: "<p>Zum Beispiel: Profilname „brezenflieger“, über mich: „Musik, Brezen, frische Luft“, erster Beitrag: der Sonnenaufgang. Einstellungen: Profil privat, Standort aus, Nachrichten nur von Freunden.</p>", blatt: 1,
         text: [
-          "Hilf Timo: Entwirf ein Profil, das zu ihm passt, aber nichts Wichtiges verrät. Schreib auch auf, welche Einstellungen er wählen soll.",
+          "Hilf Xaver: Entwirf ein Profil, das zu ihm passt, aber nichts Wichtiges verrät. Schreib auch auf, welche Einstellungen er wählen soll.",
         ],
         hilfe: [
           "Nimm einen Spitznamen ohne Geburtsjahr.",
           "Schreib nur Dinge, die auch ein Fremder wissen darf: Hobbys ja, Schule und Wohnort nein.",
         ],
       },
-      { art: "blatt", titel: "Deine Datenspur", min: 7, loesung: "<p>Beispiele: Wetter-App (Standort), Messenger (Kontakte, Uhrzeiten), Schulverpflegung mit Karte (was du isst), Suchmaschine (wonach du suchst).</p>", blatt: 2,
+      { art: "blatt", titel: "Deine Datenspur", min: 5, loesung: "<p>Beispiele: Wetter-App (Standort), Messenger (Kontakte, Uhrzeiten), Schulverpflegung mit Karte (was du isst), Suchmaschine (wonach du suchst).</p>", blatt: 2,
         text: [
           "Geh deinen Tag in Gedanken durch: Welche Apps, Geräte und Karten hast du benutzt? Welche Daten sind dabei angefallen?",
         ],
@@ -1502,17 +1631,77 @@ THEMEN.i14.kapitel = [
           "Tipp: Nimm vier Wörter hintereinander, die nichts miteinander zu tun haben.",
         ],
       },
-      { art: "finde", titel: "Echt oder Falle?", min: 4, info: "Diese Mail will an deine Daten. Klicke auf alles, was verdächtig ist.",
-        teile: [
-          ["<b>Von:</b> service@paket-zustell-info.beispiel.ru", "Die Adresse passt nicht zu einem bekannten Paketdienst."],
-          ["<b>Betreff:</b> LETZTE WARNUNG!!!", "Betrüger machen Druck, damit du nicht nachdenkst."],
-          ["Sehr geehrter Kunde,", "Ein echter Anbieter kennt meistens deinen Namen."],
-          ["Ihr Paket kann nicht geliefert werden.", ""],
-          ["Bestätigen Sie in 30 Minuten Ihr Passwort.", "Seriöse Anbieter fragen nie per Mail nach deinem Passwort."],
-          ["Hier klicken: bit-link.beispiel/xy7", "Der Link zeigt nicht, wohin er wirklich führt."],
+      { art: "lies", titel: "Kuckuckseier", min: 2,
+        text: [
+          "Ein Kuckuck legt sein Ei in ein fremdes Nest. Die anderen Vögel brüten es aus und merken nichts. Genauso arbeitet <b>Schadsoftware</b>: Sie versteckt sich in etwas Harmlosem, zum Beispiel in einem Anhang oder in einer kostenlosen App. Öffnest du es, kann sie Dateien löschen oder mitlesen, was du tippst.",
+          "<b>Phishing</b>-Nachrichten wollen dein Passwort oder dein Geld. Sie sehen aus, als kämen sie von einer Bank, einem Paketdienst oder einem Freund.",
+          "<b>Kettenbriefe</b> machen Angst, damit du sie weiterschickst. Mach nicht mit: löschen, fertig.",
+        ],
+        hilfe: [
+          "Drei Gefahren im Postfach: ein Anhang mit Schadsoftware, eine Frage nach deinem Passwort, ein Kettenbrief. Öffne nichts, was du nicht erwartest.",
         ],
       },
-      { art: "check", titel: "Privatsphäre-Check an deinem Tablet", min: 6, info: "Öffne die Einstellungen und prüfe eine App, die du oft benutzt.", blatt: 4,
+      { art: "spiel", titel: "Kuckuckseier im Postfach", min: 7, info: "Fünf Nachrichten für die Vogelpost. Welche hat Kasimir untergeschoben?", wort: "Prüfe", name: "postfach",
+        daten: {
+          mails: [
+            {
+              von: "Gurrtrud",
+              adresse: "gurrtrud@vogelpost.example",
+              betreff: "Dienstplan für nächste Woche",
+              text: "<p>Liebe Kolleginnen und Kollegen,</p><p>der neue Dienstplan hängt ab morgen wie immer am Schwarzen Brett im Turm.</p><p>Viele Grüße<br>Gurrtrud</p>",
+              gut: "Bekannte Adresse, kein Link, kein Druck: alles in Ordnung.",
+            },
+            {
+              von: "Paketdienst",
+              adresse: "<mark data-s='a'>service@paket-info77.example</mark>",
+              betreff: "<mark data-s='b'>LETZTE WARNUNG!!!</mark>",
+              text: "<p>Sehr geehrter Kunde,</p><p>Ihr Paket kann nicht geliefert werden. <mark data-s='c'>Bestätigen Sie in 30 Minuten Ihr Passwort</mark>, sonst geht es zurück.</p><p>Hier klicken: bit-link.example/xy7</p>",
+              falle: true,
+              stellen: {
+                a: "Die Adresse gehört zu keinem bekannten Paketdienst.",
+                b: "Wer Druck macht, will, dass du nicht nachdenkst.",
+                c: "Kein seriöser Anbieter fragt per Mail nach deinem Passwort. Das ist Phishing.",
+              },
+            },
+            {
+              von: "Unbekannt",
+              adresse: "glueck-13@beispiel.example",
+              betreff: "Lies das bis zum Ende",
+              text: "<p><mark data-s='a'>Schick diese Nachricht heute noch an 15 Vögel weiter!</mark></p><p><mark data-s='b'>Wer es nicht tut, dem fallen morgen alle Federn aus.</mark> Meine Cousine hat auch nicht daran geglaubt, und jetzt trägt sie einen Pullover.</p>",
+              falle: true,
+              stellen: {
+                a: "Daran erkennt man einen Kettenbrief: Alle sollen ihn weiterschicken.",
+                b: "Die Drohung ist erfunden. Kettenbriefe wollen Angst machen. Löschen, nicht weiterleiten!",
+              },
+            },
+            {
+              von: "Stadtbücherei",
+              adresse: "info@buecherei.example",
+              betreff: "Dein Buch ist am Freitag fällig",
+              text: "<p>Hallo Erwin,</p><p>du hast „Fliegen für Fortgeschrittene“ ausgeliehen. Bitte gib das Buch bis Freitag zurück oder verlängere es am Schalter.</p><p>Deine Bücherei</p>",
+              gut: "Erwin hat das Buch wirklich ausgeliehen, und niemand will Daten von ihm.",
+              nein: "Hier will niemand Daten oder Geld, und das Buch gibt es wirklich.",
+            },
+            {
+              von: "K. Kuckuck",
+              adresse: "kasimir@nest.example",
+              betreff: "<mark data-s='a'>Das Foto von dir ist ja peinlich!</mark>",
+              text: "<p>Hihi, schau mal, was ich gefunden habe. Einfach den Anhang öffnen:</p><p>📎 <mark data-s='b'>foto_von_dir.jpg.exe</mark></p>",
+              falle: true,
+              stellen: {
+                a: "Der Betreff soll dich neugierig machen, damit du schnell klickst.",
+                b: "Entscheidend ist die letzte Endung: .exe ist ein Programm und kein Foto. Das ist das Kuckucksei!",
+              },
+            },
+          ],
+          ende: "Alle Eier gefunden. Kasimir muss sich ein anderes Nest suchen.",
+        },
+        hilfe: [
+          "Schau zuerst auf die Adresse hinter dem Namen.",
+          "Verdächtig sind Zeitdruck, Drohungen, Fragen nach dem Passwort und Anhänge, die du nicht erwartest.",
+        ],
+      },
+      { art: "check", titel: "Privatsphäre-Check an deinem Tablet", min: 5, info: "Öffne die Einstellungen und prüfe eine App, die du oft benutzt.", blatt: 4,
         liste: [
           "Ich habe die Berechtigungen gefunden.",
           "Ich habe geprüft, ob die App meinen Standort braucht.",
@@ -1524,7 +1713,7 @@ THEMEN.i14.kapitel = [
           "iPad: Einstellungen, dann „Datenschutz & Sicherheit“. Android: Einstellungen, dann „Datenschutz“.",
         ],
       },
-      { art: "aufgaben", titel: "Teste dich", min: 4,
+      { art: "aufgaben", titel: "Teste dich", min: 3,
         aufgaben: [
           ["Was sind personenbezogene Daten?", ["*deine Handynummer", "das Wetter von heute", "der Name deiner Stadtbücherei"], "Über deine Handynummer kann man dich erkennen und erreichen."],
           ["Eine Taschenlampen-App will auf deine Kontakte zugreifen. Was tust du?", ["zulassen", "*ablehnen", "die Kontakte vorher löschen"], "Für Licht braucht die App keine Kontakte."],
@@ -1532,7 +1721,23 @@ THEMEN.i14.kapitel = [
           ["Eine Mail fordert dich auf, dein Passwort über einen Link zu bestätigen. Was tust du?", ["schnell bestätigen", "*nicht klicken und die Mail löschen oder melden", "ein falsches Passwort eingeben"], "Das ist typisch für Phishing. Seriöse Anbieter fragen nicht per Mail nach deinem Passwort."],
         ],
       },
-      { art: "blatt", titel: "Das nehme ich aus Modul 1.4 mit", min: 4, blatt: 5,
+      { art: "aufgaben", titel: "Das letzte Zeichen", min: 2, info: "Im Funkgerät fehlt nur noch ein Buchstabe.",
+        aufgaben: [
+          ["Das letzte Zeichen heißt 01001110. Welcher Buchstabe ist das?", "N", "64 + 8 + 4 + 2 = 78. Im ASCII-Code ist A die 65, also ist die 78 ein N."],
+          ["Die Nachricht ist komplett: ICH BIN ANGEKOMMEN. Wer hat sie geschickt?", ["Rover Rosti", "Kuckuck Kasimir", "*Spatz Xaver"], "In seinem Profil stand eine Rakete, und Rosti hat auf dem Mars einen Vogel fotografiert."],
+        ],
+      },
+      { art: "lies", titel: "Schöne Grüße vom Mars", min: 2, bild: "bilder/vogelpost/ankunft.svg", alt: "Spatz Xaver mit Raumfahrerhelm und Fahne auf dem Mars, neben ihm Rover Rosti", neben: true,
+        text: [
+          "Xaver ist als blinder Passagier mitgeflogen. Rosti hat ihn gefunden, fotografiert und nach München gemeldet.",
+          "Kasimir ist ausgezogen. An Xavers Nistkasten hängt jetzt ein Schloss, und sein Profil ist privat.",
+          "Und die <b>Vogelpost</b> ist digital. Du hast ihr gezeigt, wie aus Nullen und Einsen Texte, Töne und Bilder werden und wie man Daten schützt. Gurrtrud sagt danke!",
+        ],
+        hilfe: [
+          "Ab 13 entschlüsselten Zeichen kannst du auf der Übersicht deine Urkunde drucken.",
+        ],
+      },
+      { art: "blatt", titel: "Das nehme ich aus Modul 1.4 mit", zusatz: "Hausaufgabe", blatt: 5,
         text: [
           "Du hast das ganze Modul geschafft! Blättere durch deine Arbeitsblätter und fülle den Rückblick aus.",
         ],

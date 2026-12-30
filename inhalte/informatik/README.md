@@ -7,7 +7,7 @@
 | `modul-1-1.js` | Texterfassung (Tippberg), 14 Kacheln |
 | `modul-1-2.js` | Einführung in die Programmierung (Ardubot-Führerschein), 14 Kacheln |
 | `modul-1-3.js` | Einführung in die Textverarbeitung (Studio GBR), 14 Kacheln |
-| `modul-1-4.js` | Informationsaustausch, 16 Kacheln |
+| `modul-1-4.js` | Informationsaustausch (Die Vogelpost), 16 Kacheln |
 | `modul-1-5.js` | Einführung in die Bildbearbeitung (Die Pixakothek), 14 Kacheln |
 | `modul-1-6.js` | Einführung in die Tabellenkalkulation, 21 Kacheln |
 | `modul-1-7.js` | Informationsbeschaffung und -präsentation (Linie 1.7), 14 Kacheln |
