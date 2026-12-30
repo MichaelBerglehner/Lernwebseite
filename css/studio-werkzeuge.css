@@ -1106,11 +1106,7 @@
   padding: 16px 24px;
   border: var(--rand);
   border-radius: 10px;
-  font:
-    400 19px/1.5 Calibri,
-    Carlito,
-    Arial,
-    sans-serif;
+  font: 400 16.5px/1.5 var(--tippen);
   -webkit-user-select: none;
   user-select: none;
 }

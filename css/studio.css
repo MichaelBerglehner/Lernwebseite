@@ -386,11 +386,7 @@
   padding: 2px 16px;
   border-radius: 12px;
   background: #22303b;
-  font:
-    700 clamp(34px, 7vh, 60px) / 1.2 "DejaVu Mono",
-    ui-monospace,
-    Consolas,
-    monospace;
+  font: 700 clamp(34px, 7vh, 60px) / 1.2 var(--tippen);
 }
 
 .ka-text.lang {

@@ -2053,9 +2053,7 @@ sup {
   width: 100%;
   margin: 0;
   overflow: hidden;
-  font:
-    700 clamp(1.4rem, 3.5vw, 2.9rem)/1.5 "DejaVu Mono",
-    monospace;
+  font: 700 clamp(1.4rem, 3.5vw, 2.9rem)/1.5 var(--tippen);
   white-space: nowrap;
   border: 3px solid var(--ink);
   border-radius: 0.8rem;

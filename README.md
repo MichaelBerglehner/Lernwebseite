@@ -64,6 +64,7 @@ Die Seiten selbst liegen hier oben:
 | Vögel und Nachricht in Modul 1.4 | [`js/geschichten/vogelpost.js`](js/geschichten/vogelpost.js): ganz oben `NACHRICHT` und `VOEGEL` |
 | Spiele, Dateien und Programme in Modul 1.8 | [`inhalte/informatik/modul-1-8.js`](inhalte/informatik/modul-1-8.js): nach `daten` suchen |
 | Welches Teil gibt es nach welcher Stunde in Modul 1.8? | [`js/rechner/werkstatt.js`](js/rechner/werkstatt.js): ganz oben `TEILE` |
+| Schrift beim Tippen (Consolas oder Courier New) | [`css/grundlagen.css`](css/grundlagen.css): nach `--tippen` suchen |
 | Texte zum Abtippen im Tippberg | [`inhalte/informatik/modul-1-1.js`](inhalte/informatik/modul-1-1.js): nach `runden` suchen |
 | Hefteinträge und Aufgaben in Mathematik | [`inhalte/mathe/`](inhalte/mathe), eine Datei je Klasse |
 | Welcher Lernbereich kommt in welcher Klasse? | [`inhalte/mathe/klassen.js`](inhalte/mathe/klassen.js) |

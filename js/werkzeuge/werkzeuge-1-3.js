@@ -912,7 +912,7 @@
       let ende = 0;
       let takt = 0;
       let rest = d.minuten * 60;
-      el.innerHTML = `<div class="ab"><div class="ab-leiste"><b class="ab-uhr">${uhr(rest)}</b><button type="button" class="ab-los">Uhr starten</button><button type="button" class="hell ab-hand">Schon fertig</button><p class="satz" role="status">Öffne in Word ein leeres Dokument und stell beide Fenster nebeneinander.</p></div><div class="ab-text"><h4>${T[0]}</h4>${T.slice(
+      el.innerHTML = `<div class="ab"><div class="ab-leiste"><b class="ab-uhr">${uhr(rest)}</b><button type="button" class="ab-los">Uhr starten</button><button type="button" class="hell ab-hand">Schon fertig</button><p class="satz" role="status">Öffne in Word ein leeres Dokument, wähle die Schriftart <b>Consolas</b> und stell beide Fenster nebeneinander.</p></div><div class="ab-text"><h4>${T[0]}</h4>${T.slice(
         1,
       )
         .map(t => `<p>${t}</p>`)

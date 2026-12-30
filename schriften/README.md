@@ -18,3 +18,5 @@ Die Datei `js/werkstatt/schriftformen.js` enthält die Umrisse dieser Schriften,
 - **Bitter**, Copyright 2011 The Bitter Project Authors (https://github.com/solmatas/BitterPro)
 - **Crimson Text**, Copyright 2010 The Crimson Text Project Authors (https://github.com/googlefonts/Crimson)
 - **DM Sans**, Copyright 2014 The DM Sans Project Authors (https://github.com/googlefonts/dm-fonts)
+
+Beim **Tippen** (Module 1.1 und 1.3, Tipptest, Zehnfinger-Spiel) nimmt die Webseite **Consolas**. Diese Schrift gehört zu Windows und darf nicht hier liegen. Fehlt sie auf einem Gerät, kommt Courier New, sonst DejaVu Sans Mono. Ändern kann man das in [`css/grundlagen.css`](../css/grundlagen.css) bei `--tippen`.

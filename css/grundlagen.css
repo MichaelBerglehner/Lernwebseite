@@ -24,6 +24,22 @@
   src: url(../schriften/dejavu-mono-normal.woff) format("woff");
 }
 
+/* Schrift zum Tippen: Consolas. Sie ist auf jedem Windows-Computer schon da und wird nicht heruntergeladen.
+   size-adjust macht sie genauso breit wie Courier New und DejaVu Mono, damit alle Zeilen passen. */
+@font-face {
+  font-family: Tippschrift;
+  font-weight: 400;
+  size-adjust: 109%;
+  src: local("Consolas");
+}
+
+@font-face {
+  font-family: Tippschrift;
+  font-weight: 700;
+  size-adjust: 109%;
+  src: local("Consolas Bold"), local("Consolas-Bold");
+}
+
 @font-face {
   font-family: Poppins;
   font-weight: 700;
@@ -40,6 +56,9 @@
 
 :root {
   color-scheme: light;
+  /* Fehlt Consolas, kommt Courier New (zum Beispiel auf dem iPad), sonst DejaVu Mono aus dem Ordner schriften.
+     Lieber Courier New? Dann „Tippschrift, “ löschen. */
+  --tippen: Tippschrift, "Courier New", "DejaVu Mono", monospace;
   --ink: #11181b;
   --fach: #1a6f8e;
   --stein: #ded7c8;
