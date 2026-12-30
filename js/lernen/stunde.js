@@ -13,7 +13,7 @@
    aufgaben    aufgaben [[Frage, Lösung, Lösungsweg, Tipps], ...], siehe fragen.js
    werkzeug    name und daten, siehe Ordner js/werkzeuge
    auftrag     liste, dazu text und dateien [[Name, Adresse], ...] zum Herunterladen
-   blatt       Aufgabe auf dem Arbeitsblatt, mit loesung oder kontrolle
+   blatt       Aufgabe auf dem Arbeitsblatt, mit loesung oder kontrolle. bild und alt zeigen links ein Bild dazu.
    excel       wie blatt, dazu datei: Name der Datei im Ordner excel. noch: true, wenn sie schon geladen ist.
    video       url, text, fragen, quelle. Öffnet das Video auf YouTube.
    film        filme [[Name, YouTube-Nummer, Länge], ...], von, text. Das Video läuft auf der Seite, YouTube wird
@@ -34,12 +34,12 @@
    zusatz      "Für Schnelle" oder "Hausaufgabe", zählt nicht zur Zeit
    name        Text neben dem Zeichen, zum Beispiel "Arbeite in Word".
                Ein Auftrag bekommt dann einen Bildschirm als Zeichen.
-   wort        dasselbe für Werkzeuge, weil name dort das Werkzeug ist
+   wort        dasselbe für Werkzeuge, weil name dort das Werkzeug ist, und für Aufgaben auf dem Arbeitsblatt
    zeichen     anderes Bild neben dem Namen, zum Beispiel "ardubot", siehe ZEICHEN in folien.js
    figur       Bild einer Figur für die Spalte links. Sonst steht dort die Figur des Kapitels.
 
-   Beim Kapitel: arbeitsblatt (PDF), material (was man braucht), blattname und blatttext (wenn das PDF kein
-   Arbeitsblatt ist), ohne: true (Kachel ohne Nummer), figur (Tier, das links steht, solange dort Platz ist). */
+   Beim Kapitel: arbeitsblatt (PDF), material (was man braucht), blattname und blatttext (wenn das PDF anders heißt,
+   zum Beispiel Zeichenblatt), ohne: true (Kachel ohne Nummer), figur (Tier, das links steht, solange dort Platz ist). */
 const STUNDE = (() => {
   const misch = a => {
     a = [...a];
@@ -133,10 +133,14 @@ const STUNDE = (() => {
   const anzahl = k => k.schritte.reduce((n, s) => n + (s.aufgaben?.length || +PRUEFBAR.includes(s.art)), 0);
   const absatz = T => T.map(t => (/^<(div|ul|ol|pre|figure|table)/.test(t) ? t : `<p>${t}</p>`)).join("");
 
+  // Bild links, Text rechts daneben
+  const mitBild = s =>
+    `<div class="mit-bild"><img class="gross-bild" src="${s.bild}" alt="${s.alt || ""}"><div>${absatz(s.text)}</div></div>`;
+
   const html = {
     lies: s =>
       s.bild && s.neben
-        ? `<div class="mit-bild"><img class="gross-bild" src="${s.bild}" alt="${s.alt || ""}"><div>${absatz(s.text)}</div></div>`
+        ? mitBild(s)
         : `${s.bild ? `<img class="gross-bild" src="${s.bild}" alt="${s.alt || ""}">` : ""}${absatz(s.text)}`,
 
     luecke: s => {
@@ -186,9 +190,12 @@ const STUNDE = (() => {
 
     finde: s =>
       `<div class="suche${s.bild ? " mitbild" : ""}"><div class="profil${s.chat ? " chatform" : s.fliess ? " fliessform" : s.brief ? " briefform" : s.teile.every(t => /^\d+$/.test(t[0])) ? " nummern" : ""}">${s.teile.map(([t], i) => `<button type="button" aria-pressed="false">${t}</button>`).join("")}</div><div>${s.bild ? `<img src="${s.bild}" alt="${s.alt || ""}">` : ""}<p class="stand" role="status"></p><ul class="gruende"></ul></div></div>`,
-    werkzeug: () => '<div class="wz"></div>',
+    werkzeug: s => {
+      const k = WERKZEUGE[s.name].klasse;
+      return `<div class="wz${k ? " " + k : ""}"></div>`;
+    },
     blatt: s =>
-      `${absatz(s.text)}${s.datei ? `<p><a class="laden${s.noch ? " hell" : ""}" href="excel/${s.datei}.xlsx" download>${s.noch ? "Datei noch einmal laden" : "Excel-Datei herunterladen"}</a></p>` : ""}${s.kontrolle ? `<form class="kontrolle"><label><b>${s.kontrolle.frage}</b><input type="text" inputmode="numeric" autocomplete="off"></label><button>Lösung öffnen</button></form><div class="antwort" role="status"></div><div class="loesung" hidden>${s.loesung}</div>` : s.loesung ? `<details><summary>Lösung vergleichen</summary><div class="loesung">${s.loesung}</div></details>` : ""}`,
+      `${s.bild ? mitBild(s) : absatz(s.text)}${s.datei ? `<p><a class="laden${s.noch ? " hell" : ""}" href="excel/${s.datei}.xlsx" download>${s.noch ? "Datei noch einmal laden" : "Excel-Datei herunterladen"}</a></p>` : ""}${s.kontrolle ? `<form class="kontrolle"><label><b>${s.kontrolle.frage}</b><input type="text" inputmode="numeric" autocomplete="off"></label><button>Lösung öffnen</button></form><div class="antwort" role="status"></div><div class="loesung" hidden>${s.loesung}</div>` : s.loesung ? `<details><summary>Lösung vergleichen</summary><div class="loesung">${s.loesung}</div></details>` : ""}`,
 
     memo: s =>
       `<div class="memo">${misch(
@@ -640,14 +647,13 @@ const STUNDE = (() => {
           g: "s" + i,
           anker: String(i + 1),
           pdf: s.blatt && k.arbeitsblatt,
+          pdfName: k.blattname,
           zaehl: s.zusatz ? "" : `Schritt ${i + 1} von ${pflicht}`,
           kurz: "Schritt " + (i + 1),
         };
         if (s.blatt) {
-          f.name =
-            s.art == "blatt"
-              ? "Arbeitsblatt, Aufgabe " + s.blatt
-              : wort(s) + " und Arbeitsblatt, Aufgabe " + s.blatt;
+          const blatt = `${s.wort || k.blattname || "Arbeitsblatt"}, Aufgabe ${s.blatt}`;
+          f.name = s.art == "blatt" ? blatt : `${wort(s)} und ${blatt}`;
         }
         if (!s.aufgaben) {
           return {

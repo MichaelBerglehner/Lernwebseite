@@ -20,10 +20,12 @@
 | `kabelsalat.css` | Modul 1.8: Werkbank mit dem eigenen PC, Einschalten und Gesellenbrief |
 | `kabelsalat-werkzeuge.css` | Spiele in Modul 1.8 |
 | `kabelsalat-rechner.css` | Modellrechner, Dateimanager und Eingabeaufforderung in Modul 1.8 |
-| `geschichten.css` | Übersicht, Code und Urkunde in den Modulen 1.4, 1.6 und 1.9 |
+| `geschichten.css` | Übersicht, Code und Urkunde in den Modulen 1.4, 1.6, 1.9 und 2.4.1 |
 | `vogelpost.css` | Spiele in Modul 1.4 |
 | `bienen.css` | Spiele in Modul 1.6 |
 | `dschungel.css` | Spiele in Modul 1.9 |
+| `murmelbahn.css` | Modul 2.4.1: die Murmelbahn über den Kacheln und die Seite „Murmelbahn vorbereiten“ |
+| `murmelbahn-werkzeuge.css` | Spiele und Zeichnungen in Modul 2.4.1 |
 | `spielkasten.css` | was alle Spiele aus dem Spielkasten gemeinsam haben: Meldung, Punkte, Sterne |
 | `spiele.css` | Lernspiele |
 | `werkstatt.css` | Vektorwerkstatt und Pixelwerkstatt |

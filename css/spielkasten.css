@@ -1,5 +1,5 @@
-/* Bausteine für die Spiele in den Modulen 1.4, 1.6 und 1.9 (js/werkzeuge/spielkasten.js).
-   Das Aussehen der einzelnen Spiele steht in vogelpost.css, bienen.css und dschungel.css.
+/* Bausteine für die Spiele in den Modulen 1.4, 1.6, 1.9 und 2.4.1 (js/werkzeuge/spielkasten.js).
+   Das Aussehen der einzelnen Spiele steht in vogelpost.css, bienen.css, dschungel.css und murmelbahn-werkzeuge.css.
 
    Jedes Spiel richtet sich nach dem Platz, den es wirklich hat (@container spiel), nicht nach der Breite des
    Bildschirms: Die Seiten werden vergrößert oder verkleinert, und links steht die farbige Spalte. */

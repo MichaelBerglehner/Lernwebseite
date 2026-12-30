@@ -10,7 +10,8 @@
    key, pruefbar, aktiv   für Aufgaben: Nummer, zählt mit?, Funktion zum Prüfen
    sperre            Schloss: weiter erst nach der Lösung
    tipps             Liste für den Hilfe-Knopf
-   min, pdf, stopp, zusatz   links: Zeit, Arbeitsblatt, Hinweis zum Besprechen, „Für Schnelle“
+   min, pdf, stopp, zusatz   links: Zeit, Arbeitsblatt, Hinweis zum Besprechen, „Für Schnelle“. pdfName ersetzt das
+                             Wort Arbeitsblatt
    figur             Tier der Geschichte. Es steht links, wenn dort noch Platz ist
    kurz              Name in der Liste „Diese fehlen dir noch“
 
@@ -54,6 +55,8 @@ const FOLIEN = (() => {
     werkzeug: '<path d="M17 15l24 12-11 3-5 11z"/><path d="M14 4v6M4 14h6M7 7l4 4M22 6l-2 4M6 22l4-2"/>',
     blatt:
       '<rect x="6" y="4" width="28" height="40" rx="4"/><path d="M12 13h14M12 21h10M12 29h6"/><path class="v" d="M22 37l1-7 15-15 6 6-15 15z"/>',
+    brett:
+      '<rect x="4" y="6" width="40" height="36" rx="4"/><path d="M12 12h24v22H12z"/><path class="v" d="M2 32h44v5H2z"/><path d="M16 31V15l16 16z"/>',
     excel:
       '<rect x="4" y="6" width="40" height="30" rx="4"/><path d="M4 16h40M17 6v30M17 26h27"/><path class="v" d="M4 6h13v10H4z"/><path d="M16 43h16M24 36v7"/>',
     memo: '<rect class="v" x="5" y="6" width="22" height="30" rx="4"/><rect x="21" y="13" width="22" height="30" rx="4"/><path d="M27 28l4 4 7-8" fill="none"/>',
@@ -101,7 +104,7 @@ const FOLIEN = (() => {
   const seite =
     f => `<div class="seite"><div>${f.bild ? `<img class="titelbild" src="${f.bild}" alt="">` : f.art == "ende" ? GIPFEL : `<p class="was">${z(ZEICHEN[f.zeichen || (f.art == "film" ? "video" : f.art)] || ZEICHEN.lies)}<b>${f.name}</b></p>`}
   <h2 tabindex="-1">${trenn(f.titel)}</h2>${f.zusatz ? `<p class="marke">${f.zusatz}</p>` : ""}${f.info ? `<p>${trenn(f.info)}</p>` : ""}${f.stopp ? `<p class="stopp"><b>Stopp!</b> ${f.stopp}</p>` : ""}${f.tipps?.length ? '<div class="tippfeld" role="status" hidden></div>' : ""}${f.figur ? `<div class="begleiter"><img src="${f.figur}" alt=""></div>` : ""}
-  <div class="fuss">${f.tipps?.length ? `<button type="button" class="hilfe">${f.art == "lies" ? "Einfach erklärt" : "Hilfe"}</button>` : ""}${A.wissen && f.art != "ende" ? '<button type="button" class="nachschlagen">Das hilft dir</button>' : ""}${f.pdf ? `<a href="arbeitsblaetter/${f.pdf}.pdf" target="_blank" rel="noopener">Arbeitsblatt öffnen</a>` : ""}<p>${[f.zaehl ? `<b>${f.zaehl}</b>` : "", f.teil ? `Aufgabe ${f.teil} von ${f.von}` : "", f.min ? `etwa ${f.min} ${f.min == 1 ? "Minute" : "Minuten"}${f.von > 1 ? " für alle " + f.von : ""}` : ""].filter(Boolean).join("<br>")}</p></div></div></div>`;
+  <div class="fuss">${f.tipps?.length ? `<button type="button" class="hilfe">${f.art == "lies" ? "Einfach erklärt" : "Hilfe"}</button>` : ""}${A.wissen && f.art != "ende" ? '<button type="button" class="nachschlagen">Das hilft dir</button>' : ""}${f.pdf ? `<a href="arbeitsblaetter/${f.pdf}.pdf" target="_blank" rel="noopener">${f.pdfName || "Arbeitsblatt"} öffnen</a>` : ""}<p>${[f.zaehl ? `<b>${f.zaehl}</b>` : "", f.teil ? `Aufgabe ${f.teil} von ${f.von}` : "", f.min ? `etwa ${f.min} ${f.min == 1 ? "Minute" : "Minuten"}${f.von > 1 ? " für alle " + f.von : ""}` : ""].filter(Boolean).join("<br>")}</p></div></div></div>`;
 
   // Größe anpassen, damit jede Seite ohne Scrollen auf den Bildschirm passt
   function passt(nurKleiner) {

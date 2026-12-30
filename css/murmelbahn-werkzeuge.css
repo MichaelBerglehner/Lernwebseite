@@ -1,0 +1,1311 @@
+/* Werkzeuge in Modul 2.4.1 (Die Murmelbahn). Die Übersicht mit der Bahn steht in murmelbahn.css.
+   Alle Klassen beginnen mit w24-, dann kommt das Kürzel des Werkzeugs:
+   bp Vormachen (Schritt für Schritt), ra Raster, dt Drehteller, fh Freihand, am Augenmaß, li Linien, pa Was passt,
+   zw Zählwerk, sg Säge, kp Körperpass, di Zeichendiktat, km Kontrollmaß, kk Klappkiste, an Ansichten, fe Fehler,
+   wb Würfelbau */
+.w24 {
+  --papier: #fdfdf8;
+}
+
+.w24 figure {
+  margin: 0;
+}
+
+.w24 svg {
+  display: block;
+  width: 100%;
+}
+
+.w24 .w24-t {
+  max-width: none;
+  margin: 0 0 12px;
+}
+
+.w24 [hidden] {
+  display: none !important;
+}
+
+.w24 .sp-fuss .weiter,
+.w24 .sp-fuss .pr {
+  margin-left: auto;
+}
+
+.w24-nr {
+  margin: 0 0 4px;
+  color: #4f5c63;
+}
+
+/* Knöpfe in den Werkzeugen: weiß mit schwarzem Rand, ausgewählt gelb, richtig grün */
+.inhalt .w24 .w24-blicke button,
+.inhalt .w24 .w24-dt-wahl button,
+.inhalt .w24 .w24-leiste [data-a],
+.inhalt .w24 .w24-leiste .zur,
+.inhalt .w24 .w24-zw-liste div button,
+.inhalt .w24 .w24-sg-liste button,
+.inhalt .w24 .w24-di-wahl button {
+  min-height: 40px;
+  padding: 4px 13px;
+  border: 2.5px solid var(--ink);
+  border-radius: 10px;
+  background: #fff;
+  color: var(--ink);
+  font:
+    700 15.5px/1.2 Poppins,
+    sans-serif;
+}
+
+.inhalt .w24 .w24-blicke button:hover,
+.inhalt .w24 .w24-dt-wahl button:hover:not(:disabled),
+.inhalt .w24 .w24-leiste [data-a]:hover,
+.inhalt .w24 .w24-sg-liste button:hover,
+.inhalt .w24 .w24-di-wahl button:hover {
+  background: #fff3bf;
+}
+
+.inhalt .w24 [aria-pressed="true"]:not(.ja) {
+  background: #ffe14d;
+}
+
+/* ---------- Körper zum Drehen ---------- */
+.w24-dreh {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.w24-dreh-bild {
+  border: var(--rand);
+  border-radius: 14px;
+  background: #eaf4f9;
+  cursor: grab;
+  touch-action: none;
+}
+
+.w24-dreh-bild:active {
+  cursor: grabbing;
+}
+
+.w24-dreh-bild svg {
+  height: 262px;
+  pointer-events: none;
+}
+
+.w24-blicke {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+}
+
+/* ---------- Bauplan ---------- */
+.w24-bp {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(210px, 1fr);
+  align-items: center;
+  gap: 24px;
+}
+
+.w24-bp figure {
+  padding: 8px;
+  border: var(--rand);
+  border-radius: 14px;
+  background: var(--papier);
+}
+
+.w24-bp figure svg {
+  height: 380px;
+}
+
+.w24-bp-teil {
+  width: 130px;
+  margin-bottom: 10px;
+}
+
+.w24-bp-teil svg {
+  max-height: 100px;
+}
+
+.w24-bp-text .w24-t {
+  min-height: 7.6em;
+}
+
+.w24-bp .knoepfe {
+  display: flex;
+  gap: 8px;
+}
+
+.inhalt .w24-bp .rueckw {
+  padding: 8px 14px;
+}
+
+.inhalt .w24-bp .rueckw:disabled {
+  opacity: 0.35;
+}
+
+.w24-bp .vorw {
+  flex: 1;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .w24-bp .neu {
+    stroke-dasharray: 1;
+    animation: w24-ziehen 0.7s ease-out;
+  }
+}
+
+@keyframes w24-ziehen {
+  from {
+    stroke-dashoffset: 1;
+  }
+}
+
+/* ---------- Rasterskizze ---------- */
+.w24-ra {
+  display: grid;
+  grid-template:
+    "auftrag auftrag"
+    "vorlage blatt" / minmax(0, 0.62fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 0 18px;
+}
+
+.w24-ra.allein {
+  grid-template: "auftrag" "blatt" / minmax(0, 1fr);
+}
+
+.w24-ra > .w24-t {
+  grid-area: auftrag;
+}
+
+.w24-ra-vor {
+  grid-area: vorlage;
+}
+
+.w24-ra-blatt {
+  grid-area: blatt;
+}
+
+.w24-ra-vor svg {
+  max-height: 290px;
+}
+
+.w24-ra-blatt {
+  border: var(--rand);
+  border-radius: 12px;
+  background: var(--papier);
+  cursor: crosshair;
+  touch-action: none;
+  outline-offset: 3px;
+}
+
+.w24-ra-blatt svg {
+  height: 292px;
+}
+
+.w24-leiste {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.w24-leiste span {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.w24-leiste svg {
+  flex: none;
+  width: 40px;
+  height: 20px;
+}
+
+.w24-leiste .zur svg {
+  width: 24px;
+  height: 24px;
+}
+
+.inhalt .w24-leiste [data-a] {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.w24-leiste .pr {
+  margin-left: auto;
+}
+
+.w24-leiste + .sp-fuss {
+  margin-top: 10px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .w24-ra .blink {
+    animation: w24-blink 0.8s infinite alternate;
+  }
+}
+
+@keyframes w24-blink {
+  to {
+    opacity: 0.35;
+  }
+}
+
+/* ---------- Drehteller ---------- */
+.w24-dt {
+  display: grid;
+  grid-template-columns: minmax(150px, 0.42fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 20px;
+}
+
+.w24-dt-wahl {
+  display: grid;
+  gap: 9px;
+}
+
+.inhalt .w24 .w24-dt-wahl button {
+  min-height: 52px;
+  text-align: left;
+}
+
+.inhalt .w24 .w24-dt-wahl .da {
+  background: #eef7e6;
+}
+
+.inhalt .w24 .w24-dt-wahl .ja {
+  background: #bfe8a8;
+}
+
+.inhalt .w24 .w24-dt-wahl button:disabled:not(.ja) {
+  background: #eceff0;
+  color: #69757b;
+}
+
+/* ---------- Freihand und Augenmaß ---------- */
+.w24-fh svg,
+.w24-am svg {
+  border: var(--rand);
+  border-radius: 14px;
+  background: var(--papier);
+  touch-action: none;
+}
+
+.w24-fh svg {
+  max-height: 350px;
+  cursor: crosshair;
+}
+
+.w24-fh .a {
+  fill: #3aa01e;
+}
+
+.w24-fh .b {
+  fill: #d8342a;
+}
+
+.w24-fh .m {
+  fill: #1d7ca1;
+}
+
+.w24-fh text {
+  fill: #4f5c63;
+  font: 16px Poppins;
+  text-anchor: middle;
+}
+
+.w24-fh .strich,
+.w24-fh .gut {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.w24-fh .strich {
+  stroke: #2b3338;
+  stroke-width: 3.4;
+}
+
+.w24-fh .gut {
+  stroke: #6bbf3a;
+  stroke-width: 7;
+  opacity: 0.6;
+}
+
+.w24-am svg {
+  max-height: 300px;
+}
+
+.w24-am .l,
+.w24-am .g,
+.w24-am .soll {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.w24-am .soll {
+  stroke: #1d62c9;
+  stroke-width: 7;
+}
+
+.w24-am .griff {
+  cursor: grab;
+}
+
+.w24-am .griff circle {
+  fill: #ffd21f;
+  stroke: var(--ink);
+  stroke-width: 3.5;
+}
+
+/* ---------- Linien lesen ---------- */
+.w24-li {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(220px, 1fr);
+  align-items: center;
+  gap: 24px;
+}
+
+.w24-li figure {
+  padding: 8px;
+  border: var(--rand);
+  border-radius: 14px;
+  background: var(--papier);
+}
+
+.w24-li figure svg {
+  height: 310px;
+}
+
+.w24-li .sp-wahl {
+  display: grid;
+}
+
+.inhalt .w24-li .sp-wahl button {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  text-align: left;
+}
+
+.w24-li button svg {
+  flex: none;
+  width: 90px;
+}
+
+/* ---------- Was passt? ---------- */
+.w24-pa.mitvor {
+  display: grid;
+  grid-template-columns: minmax(0, 0.62fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 22px;
+}
+
+.w24-pa-vor svg {
+  max-height: 330px;
+}
+
+.w24-pa-bilder {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.w24-pa-bilder.n2,
+.mitvor .w24-pa-bilder.n4,
+.w24-pa-bilder.breit {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.w24-pa-bilder.n3,
+.w24-pa-bilder.n6 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.inhalt .w24-pa-bilder button {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: 80px;
+  padding: 12px 10px 10px;
+  border: var(--rand);
+  border-radius: 14px;
+  background: #fff;
+  color: var(--ink);
+  font:
+    500 16px/1.35 Poppins,
+    sans-serif;
+  text-align: left;
+}
+
+.w24-pa-bilder button > b {
+  position: absolute;
+  top: 5px;
+  left: 9px;
+}
+
+.w24-pa-bilder button > span {
+  padding-left: 20px;
+}
+
+.w24-pa-bilder svg {
+  height: 150px;
+  max-width: 100%;
+}
+
+.mitvor .w24-pa-bilder svg {
+  height: 116px;
+}
+
+/* Gezeichnete Dinge statt berechneter Körper */
+.inhalt .w24-pa-bilder img {
+  display: block;
+  width: 100%;
+  height: 122px;
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+  object-fit: contain;
+}
+
+.inhalt .w24-pa-bilder button:hover:not(:disabled) {
+  background: #fff9dc;
+}
+
+.inhalt .w24-pa-bilder .an {
+  background: #ffe98a;
+}
+
+.inhalt .w24-pa-bilder .ja {
+  background: #d3f0c0;
+}
+
+.inhalt .w24-pa-bilder .nein {
+  background: #fde4e2;
+}
+
+.w24-pa-bilder button:disabled:not(.ja) {
+  opacity: 0.6;
+}
+
+/* ---------- Zählwerk ---------- */
+.w24-zw {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(250px, 1fr);
+  align-items: center;
+  gap: 22px;
+}
+
+.w24-zw-liste {
+  display: grid;
+  gap: 8px;
+}
+
+.w24-zw-liste > div {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 44px 34px 44px;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 8px 5px 14px;
+  border: var(--rand);
+  border-radius: 12px;
+  background: #fff;
+  font-weight: 700;
+}
+
+.w24-zw-liste > div.ja {
+  background: #d3f0c0;
+}
+
+.w24-zw-liste > div.nein {
+  background: #fde4e2;
+}
+
+.w24-zw-liste output {
+  font-size: 22px;
+  text-align: center;
+}
+
+.inhalt .w24 .w24-zw-liste div button {
+  min-height: 42px;
+  padding: 0;
+  font-size: 22px;
+}
+
+.w24-zw-liste .pr {
+  justify-self: end;
+}
+
+/* ---------- Burgis Säge ---------- */
+.w24-sg {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: 18px;
+}
+
+.w24-sg figcaption,
+.w24-sg p {
+  margin: 0 0 5px;
+}
+
+.w24-sg figcaption {
+  font-weight: 700;
+}
+
+.w24-sg figure > svg {
+  height: 338px;
+  padding: 6px;
+  border: var(--rand);
+  border-radius: 14px;
+  background: var(--papier);
+}
+
+.w24-sg .w24-dreh-bild svg {
+  height: 176px;
+}
+
+.w24-sg-werk {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 7px;
+  margin-top: 9px;
+}
+
+.inhalt .w24-sg-werk button {
+  min-height: 38px;
+  padding: 2px 8px;
+  font-size: 15.5px;
+}
+
+.w24-sg-chips,
+.w24-sg-felder {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.w24-sg-chips span {
+  display: inline-flex;
+}
+
+.inhalt .w24 .w24-sg-chips [data-an] {
+  border-right-width: 1px;
+  border-radius: 10px 0 0 10px;
+}
+
+.inhalt .w24 .w24-sg-chips [data-weg] {
+  padding: 0 11px;
+  border-left-width: 1px;
+  border-radius: 0 10px 10px 0;
+}
+
+.w24-sg-felder {
+  gap: 6px 14px;
+  font-size: 15px;
+}
+
+.w24-sg-felder div {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.w24-sg-felder output {
+  min-width: 26px;
+  font-weight: 700;
+  text-align: center;
+}
+
+.inhalt .w24 .w24-sg-felder button {
+  min-width: 36px;
+  min-height: 36px;
+  padding: 2px 9px;
+}
+
+/* ---------- Körperpass ---------- */
+.w24-kp {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(240px, 1fr);
+  align-items: center;
+  gap: 22px;
+}
+
+.w24-kp-pass {
+  display: grid;
+  gap: 9px;
+  padding: 12px 18px 16px;
+  border: var(--rand);
+  border-radius: 14px;
+  background: #e9f3dd;
+}
+
+.w24-kp-pass p {
+  margin: 0;
+  font-size: 1.15em;
+  font-weight: 700;
+}
+
+.w24-kp-pass label {
+  display: grid;
+  grid-template-columns: 94px minmax(0, 1fr);
+  align-items: center;
+  font-weight: 700;
+}
+
+.w24-kp-pass .pr {
+  justify-self: end;
+}
+
+/* ---------- Zeichendiktat ---------- */
+.w24-di {
+  display: grid;
+  grid-template-columns: 190px minmax(0, 1fr);
+  gap: 20px;
+}
+
+.w24-di-wahl {
+  display: grid;
+  align-content: start;
+  gap: 8px;
+}
+
+.inhalt .w24 .w24-di-wahl button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 46px;
+}
+
+.w24-di-wahl small {
+  font-weight: 400;
+}
+
+.w24-di-karte {
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 12px;
+  min-height: 330px;
+  padding: 16px;
+  border: var(--rand);
+  border-radius: 14px;
+  background: repeating-linear-gradient(45deg, #dbe7ee 0 14px, #e9f1f5 14px 28px);
+  text-align: center;
+}
+
+.w24-di-karte.offen {
+  place-content: stretch;
+  background: var(--papier);
+}
+
+.w24-di-karte svg {
+  height: 280px;
+}
+
+/* ---------- Kontrollmaß ---------- */
+.w24-km {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 26px;
+}
+
+.w24-km figure {
+  padding: 10px;
+  border: var(--rand);
+  border-radius: 14px;
+  background: var(--papier);
+}
+
+.w24-km svg {
+  max-height: 300px;
+}
+
+.w24-km .sp-ein input {
+  width: 110px;
+}
+
+/* ---------- Klappkiste ---------- */
+.w24-kk-bild {
+  border: var(--rand);
+  border-radius: 14px;
+  background: #fff;
+}
+
+.w24-kk-bild svg {
+  height: 330px;
+}
+
+.w24-kk-regler {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.inhalt .w24-kk-regler button {
+  min-height: 42px;
+  padding: 4px 14px;
+  font-size: 16px;
+}
+
+.w24-kk-regler input {
+  flex: 1 1 220px;
+  height: 34px;
+  accent-color: var(--fach);
+}
+
+.w24-kk + .sp-fuss {
+  min-height: 3.2em;
+}
+
+/* ---------- Drei Ansichten ---------- */
+.w24-an {
+  display: grid;
+  grid-template-columns: minmax(0, 0.72fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 20px;
+}
+
+.w24-an figure svg {
+  max-height: 330px;
+}
+
+.w24-an-tafel {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.inhalt .w24-an-tafel button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+  min-height: 142px;
+  padding: 6px;
+  border: 3px solid var(--f);
+  border-radius: 12px;
+  background: #fff;
+  color: var(--ink);
+}
+
+.w24-an-tafel b {
+  color: var(--f);
+  font-size: 13.5px;
+  line-height: 1.2;
+}
+
+.w24-an-tafel span {
+  display: grid;
+  place-items: center;
+  flex: 1;
+  width: 100%;
+}
+
+.w24-an-tafel svg {
+  height: 92px;
+}
+
+.inhalt .w24-an-tafel .wartet {
+  background: #fff9dc;
+}
+
+.inhalt .w24-an-tafel .ja {
+  background: #d3f0c0;
+}
+
+.inhalt .w24-an-tafel .nein {
+  background: #fde4e2;
+}
+
+.w24-an-karten {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.inhalt .w24-an-karten button {
+  display: grid;
+  place-items: center;
+  min-height: 86px;
+  padding: 6px;
+  border: 2.5px solid var(--ink);
+  border-radius: 10px;
+  background: #fff;
+}
+
+.w24-an-karten svg {
+  height: 68px;
+}
+
+.inhalt .w24-an-karten button:hover:not(.weg) {
+  background: #fff9dc;
+}
+
+.inhalt .w24-an-karten .an {
+  background: #ffe14d;
+}
+
+.inhalt .w24-an-karten .weg {
+  visibility: hidden;
+}
+
+/* ---------- Prüfzeichnung ---------- */
+.w24-fe {
+  display: grid;
+  grid-template-columns: minmax(0, 0.55fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 20px;
+}
+
+.w24-fe:not(:has(.w24-fe-vor)) {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.w24-fe figcaption {
+  margin-top: 6px;
+  font-size: 15px;
+  text-align: center;
+}
+
+.w24-fe-vor svg {
+  max-height: 250px;
+}
+
+.w24-fe-blatt {
+  padding: 6px;
+  border: var(--rand);
+  border-radius: 14px;
+  background: var(--papier);
+  cursor: pointer;
+}
+
+.w24-fe-blatt svg {
+  height: 330px;
+}
+
+/* ---------- Würfelbau ---------- */
+.w24-wb {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  align-items: center;
+  gap: 24px;
+}
+
+.w24-wb-plan {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.w24-wb-plan figure {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 6px;
+  padding: 8px;
+  border: 3px solid var(--f);
+  border-radius: 12px;
+  background: #fff;
+}
+
+.w24-wb-plan figure.ja {
+  background: #d3f0c0;
+}
+
+.w24-wb-plan figcaption {
+  color: var(--f);
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.w24-wb-plan .ja figcaption::after {
+  content: " ✓";
+}
+
+.w24-wb-plan svg {
+  height: 104px;
+}
+
+.w24-wb-bau {
+  display: grid;
+  justify-items: center;
+  gap: 10px;
+}
+
+.w24-wb-bild {
+  width: 100%;
+}
+
+.w24-wb-bild svg {
+  height: 190px;
+}
+
+.w24-wb-grund {
+  display: grid;
+  grid-template-columns: repeat(var(--n), 48px);
+}
+
+.inhalt .w24-wb-grund button {
+  min-height: 48px;
+  margin: 0 -2px -2px 0;
+  padding: 0;
+  border: 2.5px solid var(--ink);
+  border-radius: 0;
+  background: #fff;
+  color: var(--ink);
+  font-size: 20px;
+}
+
+.inhalt .w24-wb-grund .h1 {
+  background: #ffe9bf;
+}
+
+.inhalt .w24-wb-grund .h2 {
+  background: #ffd185;
+}
+
+.inhalt .w24-wb-grund .h3,
+.inhalt .w24-wb-grund .h4 {
+  background: #f0ab4a;
+}
+
+.w24-wb-bau small {
+  margin-top: -6px;
+  font-weight: 700;
+}
+
+/* ---------- Handy und Tablet hochkant: alles untereinander ---------- */
+@media (max-width: 899px), (max-height: 519px) {
+  @container spiel (max-width: 600px) {
+    .w24-bp,
+    .w24-li,
+    .w24-zw,
+    .w24-kp,
+    .w24-km,
+    .w24-fe,
+    .w24-an,
+    .w24-wb,
+    .w24-dt,
+    .w24-pa.mitvor,
+    .w24-di {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 14px;
+    }
+
+    .w24-bp figure svg,
+    .w24-fe-blatt svg,
+    .w24-kk-bild svg {
+      height: auto;
+      max-height: 62vh;
+    }
+
+    .w24-bp-teil,
+    .w24-ra-vor,
+    .w24-fe-vor {
+      max-width: 260px;
+    }
+
+    .w24-bp-text .w24-t {
+      min-height: 0;
+    }
+
+    .w24-dt-wahl {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .w24-ra:not(.allein) {
+      grid-template: "auftrag" "vorlage" "blatt" / minmax(0, 1fr);
+      gap: 0;
+    }
+
+    .w24-ra-vor {
+      margin-bottom: 12px;
+    }
+
+    .w24-ra-blatt svg {
+      height: auto;
+    }
+
+    .w24-pa-bilder.n4,
+    .w24-pa-bilder.n6 {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .w24-di-wahl {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .w24-an-karten {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+}
+
+@container spiel (max-width: 420px) {
+  .w24-sg {
+    gap: 8px;
+  }
+
+  .w24-sg figure > svg {
+    height: 240px;
+  }
+
+  .w24-sg .w24-dreh-bild svg {
+    height: 130px;
+  }
+
+  .w24-sg-werk {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .w24-an-tafel {
+    gap: 5px;
+  }
+
+  .w24-an-tafel b {
+    font-size: 12px;
+  }
+
+  .w24-leiste svg {
+    width: 26px;
+  }
+
+  .w24-di-wahl {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* ---------- Kleines Tablet im Querformat: Hier soll alles ohne Scrollen auf die Seite passen. Darum stehen die
+   Bilder untereinander, aber jedes ist nur so hoch wie nötig. ---------- */
+@media (min-width: 900px) and (min-height: 520px) {
+  @container spiel (max-width: 640px) {
+    .w24-bp,
+    .w24-km,
+    .w24-an,
+    .w24-wb,
+    .w24-di,
+    .w24-pa.mitvor {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 12px;
+    }
+
+    .w24-bp figure svg {
+      height: 246px;
+    }
+
+    .w24-bp-teil {
+      float: right;
+      width: 100px;
+      margin: 0 0 6px 14px;
+    }
+
+    .w24-bp-teil svg {
+      max-height: 84px;
+    }
+
+    .w24-bp-text .w24-t {
+      min-height: 5.2em;
+    }
+
+    .w24-ra:not(.allein) {
+      grid-template:
+        "auftrag vorlage"
+        "blatt blatt" / minmax(0, 1fr) 200px;
+      gap: 10px 16px;
+    }
+
+    .w24-ra-vor svg {
+      max-height: 136px;
+    }
+
+    .w24-ra-blatt svg {
+      height: 264px;
+    }
+
+    .w24-li {
+      grid-template-columns: minmax(0, 1fr) 218px;
+      gap: 16px;
+    }
+
+    .w24-li button svg {
+      width: 44px;
+    }
+
+    .inhalt .w24-li .sp-wahl button {
+      gap: 10px;
+      font-size: 15px;
+    }
+
+    .w24-pa-bilder.n4 {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .w24-pa-bilder svg {
+      height: 124px;
+    }
+
+    .w24-pa-vor svg {
+      max-height: 190px;
+    }
+
+    .mitvor .w24-pa-bilder.n4 {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    .mitvor .w24-pa-bilder svg {
+      height: 96px;
+    }
+
+    .w24-zw {
+      grid-template-columns: minmax(0, 1fr) 274px;
+      gap: 14px;
+    }
+
+    .w24-zw-liste > div {
+      grid-template-columns: minmax(0, 1fr) 36px 26px 36px;
+      padding: 5px 7px 5px 11px;
+      font-size: 15px;
+    }
+
+    .w24-sg {
+      gap: 14px;
+    }
+
+    .w24-sg figure > svg {
+      height: 300px;
+    }
+
+    .w24-sg .w24-dreh-bild svg {
+      height: 146px;
+    }
+
+    .w24-sg-werk {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 5px;
+    }
+
+    .inhalt .w24-sg-werk button {
+      min-height: 33px;
+      font-size: 14.5px;
+    }
+
+    .w24-di-wahl {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .w24-km svg {
+      max-height: 210px;
+    }
+
+    .w24-an figure svg {
+      max-height: 168px;
+    }
+
+    .inhalt .w24-an-tafel button {
+      min-height: 124px;
+    }
+
+    .w24-an-tafel svg {
+      height: 82px;
+    }
+
+    .inhalt .w24-an-karten button {
+      min-height: 76px;
+    }
+
+    .w24-an-karten svg {
+      height: 60px;
+    }
+
+    .w24-fe-blatt svg {
+      height: 300px;
+    }
+
+    .w24-wb-plan {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .w24-wb-plan svg {
+      height: 92px;
+    }
+
+    .w24-wb-bau {
+      grid-template: "bild grund" 1fr "bild vorne" auto / minmax(0, 1fr) auto;
+      align-items: end;
+      gap: 4px 20px;
+    }
+
+    .w24-wb-bild {
+      grid-area: bild;
+    }
+  }
+}
+
+/* ---------- Bilder in den Texten ---------- */
+.w24-linien {
+  counter-reset: linie;
+  margin: 0 0 14px;
+  padding: 0;
+  list-style: none;
+}
+
+.w24-linien li {
+  display: grid;
+  grid-template-columns: 27px 84px 1fr;
+  gap: 10px;
+  align-items: center;
+  counter-increment: linie;
+}
+
+.w24-linien li + li {
+  margin-top: 9px;
+}
+
+.w24-linien li::before {
+  content: counter(linie);
+  display: grid;
+  place-items: center;
+  width: 27px;
+  height: 27px;
+  border-radius: 50%;
+  background: var(--ink);
+  color: #fff;
+  font-weight: 700;
+  font-size: 15px;
+}
+
+.w24-linien b {
+  display: block;
+}
+
+.w24-linien span {
+  font-size: 16.5px;
+  line-height: 1.3;
+}
+
+/* Lösung am Zeichenbrett: Sie nimmt den Platz der Aufgabe ein. So passt beides ohne Scrollen auf die Seite. */
+.inhalt:has(details[open] .w24-loesung) > .mit-bild {
+  display: none;
+}
+
+.w24-loesung {
+  display: block;
+  width: 100%;
+  max-width: 640px;
+  max-height: 350px;
+  margin: 0 auto;
+}

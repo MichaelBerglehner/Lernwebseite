@@ -1,6 +1,6 @@
 /* Informatik: alle Module mit Nummer, Titel und Bild.
 
-   Elf Module haben eine eigene Datei mit allen Kacheln: 1.1 bis 1.9, 2.8.1 und 2.8.4.
+   Zwölf Module haben eine eigene Datei mit allen Kacheln: 1.1 bis 1.9, 2.4.1, 2.8.1 und 2.8.4.
    Sie heißt zum Beispiel modul-1-4.js.
    Die anderen Module haben hier drei kurze Aufgaben, bis sie ausgebaut werden.
    In welcher Klasse ein Modul drankommt, steht in klassen.js.
@@ -118,19 +118,8 @@ i231: {
   videos: [],
 },
 i241: {
-  nr: "2.4.1", titel: "Grundlagen des Technischen Zeichnens", bild: "bilder/informatik/i241.svg", info: "Ansichten, Linienarten, Bemaßung", zeichen: "90 mm",
-  merke: [
-    "Drei Ansichten: Vorderansicht, Seitenansicht von links, Draufsicht.",
-    "Sichtbare Kanten: breite Volllinie. Verdeckte Kanten: Strichlinie. Mittellinien: Strichpunktlinie.",
-    "Maße in technischen Zeichnungen gelten in Millimetern.",
-  ],
-  beispiel: ["Anordnung der Ansichten", "Vorderansicht zuerst, Seitenansicht von links rechts daneben", "Draufsicht unter die Vorderansicht"],
-  aufgaben: [
-    ["Wie zeichnest du verdeckte Kanten?", ["Volllinie", "*Strichlinie", "Strichpunktlinie"], "Verdeckte Kanten sind gestrichelt."],
-    ["In welcher Einheit sind Maße ohne Angabe gemeint?", ["cm", "m", "*mm"], "In technischen Zeichnungen gilt Millimeter."],
-    ["Wo liegt die Draufsicht?", ["über der Vorderansicht", "*unter der Vorderansicht", "links daneben"], "Bei der in Deutschland üblichen Anordnung liegt sie darunter."],
-  ],
-  videos: [],
+  nr: "2.4.1", titel: "Grundlagen des Technischen Zeichnens", bild: "bilder/informatik/i241.svg", rahmen: "Die Murmelbahn", info: "Skizzen, Raumbilder, Dreitafelbild", zeichen: "90 mm",
+  // Die Kacheln stehen in modul-2-4-1.js.
 },
 i242: {
   nr: "2.4.2", titel: "Grundlagen des Computer Aided Design", bild: "bilder/informatik/i242.svg", info: "Skizze, Extrusion, 3D-Körper", zeichen: "3D",

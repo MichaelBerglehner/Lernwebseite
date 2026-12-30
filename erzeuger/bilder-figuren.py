@@ -416,6 +416,71 @@ def _():
     return _lade("bilder-1-2").ardubot(95, 163, 0.74, ohren="fuchs", farbe="#ff9a2e", rot=True, gruen=True)
 
 
+# ---------- Baubüro in Modul 2.4.1 ----------
+_b241 = {}
+
+
+def aus_241():
+    """Bausteine aus bilder-2-4-1.py, erst geladen, wenn man sie braucht"""
+    if not _b241:
+        _b241.update(vars(_lade("bilder-2-4-1")))
+    return _b241
+
+
+@figur("burgi")
+def _():
+    m = aus_241()
+    return m["burgi"](88, 163, 0.8, ("huefte", "zeigt"), mund="offen")
+
+
+@figur("burgi-stift")
+def _():
+    """Burgi mit einem Bleistift, der so groß ist wie sie"""
+    m = aus_241()
+    stift = Gr("translate(0 6) rotate(-86) scale(1.95)", m["riesenstift"]())
+    return m["burgi"](80, 163, 0.8, ("huefte", "auf"), ("", stift), schwanz=70)
+
+
+@figur("burgi-plan")
+def _():
+    m = aus_241()
+    plan = P("M-50 -26Q-24 -32 0 -26T50 -26V30Q24 36 0 30T-50 30Z", "#dff0f7", 3.6)
+    plan += m["holz"](m["quader"](60, 30, 40), -6, 24, 0.62, farbe="ohne", dick=2.6)
+    return m["burgi"](88, 163, 0.8, ("vor", "vor"), vorn=Gr("translate(0 -42)", plan) + m["pfotenpaar"](50, -46))
+
+
+@figur("burgi-saege")
+def _():
+    m = aus_241()
+    return m["burgi"](80, 163, 0.8, ("huefte", "auf"), ("", Gr("translate(0 0) rotate(-62)", m["saege"]())), mund="offen")
+
+
+@figur("burgi-truhe")
+def _():
+    m = aus_241()
+    return m["burgi"](108, 160, 0.74, ("zeigt", "huefte"), mund="offen") + m["truhe"](46, 165, 0.6)
+
+
+@figur("burgi-schluessel")
+def _():
+    m = aus_241()
+    s = Gr("translate(2 6) rotate(-90) scale(.92)", m["schluessel"](0, 0, 1))
+    return m["burgi"](80, 163, 0.8, ("huefte", "auf"), ("", s), mund="offen") + funkel(172, 40, 9) + funkel(134, 22, 6)
+
+
+@figur("mauritz")
+def _():
+    return aus_241()["maulwurf"](95, 163, 1.0)
+
+
+@figur("konrad")
+def _():
+    m = aus_241()
+    last = L("M-84 -146V-122", 4) + L("M-84 -114L-94 -80M-84 -114L-75 -99", 3) + ci(-84, -118, 5, "#c3ccd1", 3)
+    last += m["holz"](m["DACHKLOTZ"], -117, -44, 0.9, blick="kab", dick=4.2)
+    return m["kranich"](108, 163, 0.8, vorn=last)
+
+
 def main():
     os.chdir(SEITE)
     ordner = Path("bilder/figuren")

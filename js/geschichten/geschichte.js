@@ -1,6 +1,7 @@
-/* Das gemeinsame Gerüst für die Geschichten in den Modulen 1.4 (Vogelpost), 1.6 (Bienen-AG) und 1.9 (Dschungel).
+/* Das gemeinsame Gerüst für die Geschichten in den Modulen 1.4 (Vogelpost), 1.6 (Bienen-AG), 1.9 (Dschungel) und
+   2.4.1 (Murmelbahn).
    Hier stehen Fortschritt, Code zum Weitermachen, Merken im Browser, letzte Seite einer Kachel und Urkunde.
-   Was man sieht, steht in vogelpost.js, bienen.js und dschungel.js. Aussehen: css/geschichten.css
+   Was man sieht, steht in vogelpost.js, bienen.js, dschungel.js und murmelbahn.js. Aussehen: css/geschichten.css
 
    Eine Kachel gilt als geschafft, wenn man 70 Prozent ihrer Aufgaben gelöst hat. Aufgaben „Für Schnelle“ zählen
    nicht mit, und Aufgaben auf dem Arbeitsblatt kann die Webseite nicht prüfen.

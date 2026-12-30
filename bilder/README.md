@@ -16,6 +16,7 @@
 | `vogelpost/` | Modul 1.4: die Vögel der Vogelpost und Zeichnungen zu den Erklärungen. Alles ist selbst gezeichnet. |
 | `dschungel/` | Modul 1.9: die Tiere im digitalen Dschungel. Bilder mit `-nacht` am Ende zeigen nur den Schatten und die leuchtenden Augen. Alles ist selbst gezeichnet. |
 | `bienen/` | Modul 1.6: die Tiere der Bienen-AG und Zeichnungen zu den Erklärungen. Alles ist selbst gezeichnet. |
+| `murmelbahn/` | Modul 2.4.1: technische Zeichnungen und Szenen aus dem Baubüro. Die Zeichnungen sind aus den Maßen der Teile berechnet, nicht von Hand gemalt. |
 | [`web/`](web) | Zeichnungen für eigene Webseiten der Schülerinnen und Schüler |
 | [`werkstatt/`](werkstatt) | Fotos und Skizzen zum Üben, mit Quellenangaben |
 | `schullogo.png` | Logo der Schule an der Turnhalle auf der Titelseite |

@@ -30,6 +30,10 @@ Mit diesen Programmen hat Claude die Bilder, Arbeitsblätter, Excel-Dateien und 
 | `bilder-figuren.py` | Die Tiere aus `bilder/figuren`, die links neben den Aufgaben stehen. Braucht `bilder-1-8.py` als Baukasten. Mit Namen dahinter nur diese Bilder. |
 | `bilder-1-8.py` | Modul 1.8: Meister Heinz, Bauteile, Geräte, Titelbilder und `js/rechner/bauteile.js`. Braucht `bilder-1-5.py` als Baukasten. Mit Namen dahinter nur diese Bilder. |
 | `rollenkarten-1-8.py` | Rollenkarten zum Von-Neumann-Rechner als PDF |
+| `zeichnungen-2-4-1.js` | Modul 2.4.1: alle technischen Zeichnungen. Die Maße stehen in `inhalte/informatik/modul-2-4-1.js` bei `TEILE`. |
+| `bilder-2-4-1.py` | Modul 2.4.1: Burgi, Mauritz, Konrad, Szenen und Titelbilder. Braucht `bilder-1-8.py` als Baukasten. |
+| `zeichenblaetter-2-4-1.py`, `zeichenblaetter-2-4-1.js` | Zeichenblätter und Lösungen in Originalgröße als PDF. Vorher muss `zeichnungen-2-4-1.js` laufen. |
+| `druckteile-2-4-1.py` | Teile für den 3D-Drucker (3MF und STL). Prüft jedes Netz auf Lücken. |
 | `bilder-1-7.py`, `muenchen.py` | Zeichnungen von München, Linie 1.7 und Bilder zum Einfügen in PowerPoint |
 | `powerpoint-1-7.py` | PowerPoint-Dateien in Modul 1.7 und die Bilder „So kann deine Folie aussehen“ |
 | `reiseheft-1-7.py` | Reiseheft als PDF |

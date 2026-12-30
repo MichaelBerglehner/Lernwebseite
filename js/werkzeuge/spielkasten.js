@@ -1,4 +1,4 @@
-/* Bausteine für die Spiele in den Modulen 1.4, 1.6 und 1.9: Fortschrittspunkte, Meldung, Weiter-Knopf, Sterne.
+/* Bausteine für die Spiele in den Modulen 1.4, 1.6, 1.9 und 2.4.1: Fortschrittspunkte, Meldung, Weiter-Knopf, Sterne.
    Aussehen: css/spielkasten.css
 
    SPIELKASTEN("w14", "eulen", {
@@ -19,6 +19,10 @@ const SPIELKASTEN = (klasse, name, o) => {
   const passt = () => dispatchEvent(new Event("resize"));
   const punkte = (n, da) =>
     `<span class="sp-stand" role="img" aria-label="${da} von ${n} geschafft">${Array.from({ length: n }, (_, i) => `<i class="${i < da ? "ja" : ""}"></i>`).join("")}</span>`;
+
+  // Zwei Module auf derselben Seite dürfen sich nicht gegenseitig ein Spiel überschreiben
+  if (WERKZEUGE[name])
+    console.error(`Das Spiel „${name}“ (${klasse}) gibt es schon. Bitte einen anderen Namen nehmen.`);
 
   WERKZEUGE[name] = {
     ...o,

@@ -11,7 +11,8 @@ Diese Dateien machen aus den Inhalten die fertigen Seiten. Oben in jeder Datei s
 | `textverarbeitung/` | Modul 1.3: Aufträge in Word mit Word-Check, Schaukasten und Tempokurve über den Kacheln |
 | `bilder/` | Modul 1.5: die Pixakothek mit Museumssaal und Ermittlungsakte über den Kacheln |
 | `rechner/` | Modul 1.8: das Café Kabelsalat mit dem eigenen PC über den Kacheln, Modellrechner, Dateimanager |
-| `geschichten/` | Module 1.4, 1.6 und 1.9: die Vogelpost, die Bienen-AG und der digitale Dschungel über den Kacheln |
+| `geschichten/` | Module 1.4, 1.6, 1.9 und 2.4.1: die Vogelpost, die Bienen-AG, der digitale Dschungel und die Murmelbahn über den Kacheln |
+| `zeichnen/` | Modul 2.4.1: rechnet eckige Körper aus und zeichnet Raumbilder, Ansichten und Dreitafelbilder |
 | `werkzeuge/` | kleine Werkzeuge in den Kacheln, zum Beispiel Morse-Übersetzer oder Box-Modell, eine Datei je Modul |
 | `pruefungen/` | Seite „Abschlussprüfungen“ mit Lösungsvideos und besonderen Aufgaben im Training |
 | `spiele/` | die acht Lernspiele, eine Datei je Spiel |
@@ -127,10 +128,22 @@ Diese Dateien machen aus den Inhalten die fertigen Seiten. Oben in jeder Datei s
 | `vogelpost.js` | Modul 1.4: die Nachricht aus 16 Zeichen, die 16 Vögel und was sie nach der Stunde sagen |
 | `bienen.js` | Modul 1.6: die Wabe mit 21 Zellen, der Dienstausweis, die Zettel am Schwarzen Brett und das Zeugnis |
 | `dschungel.js` | Modul 1.9: die 14 Stationen mit den Augen im Dunkeln und die Nachrichten auf Flos Handy |
+| `murmelbahn.js` | Modul 2.4.1: die Bahn aus 14 Teilen, erst als Bauplan, dann aus Holz, „Murmel los!“, Burgis Bautagebuch und der Meisterbrief |
 
-**Zeichen leichter oder schwerer verdienen:** In `geschichte.js` steht `GENUG = 0.7`. So viel muss man in einer Stunde lösen, damit sie zählt. Ab wann es die Urkunde gibt, steht in `vogelpost.js`, `bienen.js` und `dschungel.js` bei `urkunde` hinter `ab`.
+**Zeichen leichter oder schwerer verdienen:** In `geschichte.js` steht `GENUG = 0.7`. So viel muss man in einer Stunde lösen, damit sie zählt. Ab wann es die Urkunde gibt, steht in `vogelpost.js`, `bienen.js` und `dschungel.js` bei `urkunde` hinter `ab`, in `murmelbahn.js` bei `AB`.
 
-**Was ein Tier am Ende sagt:** In `vogelpost.js` bei `VOEGEL`, in `bienen.js` bei `KACHELN`, in `dschungel.js` bei `TIERE`. Dort stehen auch die Zettel am Schwarzen Brett und die Nachrichten an Flo.
+**Was ein Tier am Ende sagt:** In `vogelpost.js` bei `VOEGEL`, in `bienen.js` bei `KACHELN`, in `dschungel.js` bei `TIERE`, in `murmelbahn.js` bei `TEILE`. Dort stehen auch die Zettel am Schwarzen Brett, die Nachrichten an Flo und das Bautagebuch.
+
+## zeichnen
+
+| Datei | Aufgabe |
+| --- | --- |
+| `koerper.js` | rechnet mit Körpern: zusammensetzen, Nut oder Stufe wegnehmen, Ecken zählen, sichtbare und verdeckte Kanten finden |
+| `blatt.js` | zeichnet daraus Raumbilder, einzelne Ansichten, Dreitafelbilder und flache Werkstücke, mit Linienarten und Maßen nach Norm |
+| `schritte.js` | Anleitungen, bei denen eine Zeichnung Schritt für Schritt entsteht |
+| `raster.js` | digitale Rasterskizze auf Karopapier oder Dreieckspapier, mit Prüfung |
+
+**Neuer Körper:** Ein Quader 60 × 40 × 30 (Breite, Höhe, Tiefe) mit einer Nut heißt in `modul-2-4-1.js` zum Beispiel `quader(60, 40, 30, nut(20, 20, 15))`. Oben in der Datei steht, welche Veränderungen es gibt. Alle Bilder und Lösungen rechnet die Webseite daraus selbst aus.
 
 ## pruefungen
 
@@ -175,5 +188,5 @@ Diese Dateien machen aus den Inhalten die fertigen Seiten. Oben in jeder Datei s
 ## Gut zu wissen
 
 - Die Seiten laden die Dateien in einer festen Reihenfolge, sie steht unten in jeder HTML-Datei.
-- Hinter jedem Namen steht dort eine Versionsnummer, zum Beispiel `?v=62`. Zählt man sie überall hoch, holen sich alle Browser sofort die neue Fassung. Ohne das dauert es bis zu zehn Minuten.
-- Nichts wird verschickt. Auf dem Gerät speichern nur der Tippberg (Spielstand), die Linie 1.7 (Stempel), der Ardubot-Führerschein (Felder, Sterne, Programme), das Studio GBR (Aufträge, Tempo, Sterne), die Pixakothek (Bilder, Spuren), das Café Kabelsalat (Teile, Farben), die Vogelpost, die Bienen-AG und der Dschungel (Stunden) und das Üben für die Mathematikprüfung (Fahnen) etwas, und auch das nur, wenn man das Häkchen dafür setzt. Videos von YouTube laden erst nach einem Klick.
+- Hinter jedem Namen steht dort eine Versionsnummer, zum Beispiel `?v=63`. Zählt man sie überall hoch, holen sich alle Browser sofort die neue Fassung. Ohne das dauert es bis zu zehn Minuten.
+- Nichts wird verschickt. Auf dem Gerät speichern nur der Tippberg (Spielstand), die Linie 1.7 (Stempel), der Ardubot-Führerschein (Felder, Sterne, Programme), das Studio GBR (Aufträge, Tempo, Sterne), die Pixakothek (Bilder, Spuren), das Café Kabelsalat (Teile, Farben), die Vogelpost, die Bienen-AG, der Dschungel und die Murmelbahn (Stunden) und das Üben für die Mathematikprüfung (Fahnen) etwas, und auch das nur, wenn man das Häkchen dafür setzt. Videos von YouTube laden erst nach einem Klick.

@@ -1,0 +1,348 @@
+/* Die Murmelbahn: Übersicht von Modul 2.4.1. Das gemeinsame Gerüst (Code, letzte Seite, Urkunde) steht in
+   geschichten.css, die Spiele in murmelbahn-werkzeuge.css. Alle Klassen beginnen mit mb-. */
+
+.mb {
+  --hell: #dff0f7;
+  --rand: #1d7ca1;
+}
+
+.mb-buehne {
+  position: relative;
+  background: #cfeefc;
+}
+
+.mb-szene {
+  overflow: auto hidden;
+}
+
+.mb-szene svg {
+  display: block;
+  width: 100%;
+  min-width: 860px;
+  height: auto;
+}
+
+.mb-szene a {
+  outline: 0;
+}
+
+/* Nummer an jedem Teil */
+.mb-szene .nr circle {
+  fill: #fff;
+  stroke: var(--ink);
+  stroke-width: 3;
+}
+
+.mb-szene .nr text {
+  fill: var(--ink);
+  font:
+    700 15px Poppins,
+    sans-serif;
+  text-anchor: middle;
+}
+
+.mb-szene .da .nr circle {
+  fill: #6bbf3a;
+}
+
+.mb-szene .hier .nr circle,
+.mb-szene a:hover .nr circle,
+.mb-szene a:focus-visible .nr circle {
+  fill: #ffe14d;
+}
+
+.mb-szene a:focus-visible .nr circle {
+  stroke-width: 6;
+}
+
+.mb-szene a:not(.da) {
+  opacity: 0.86;
+}
+
+.mb-szene a:not(.da):hover,
+.mb-szene a.hier {
+  opacity: 1;
+}
+
+.mb-schrift {
+  fill: var(--ink);
+  font:
+    700 23px Poppins,
+    sans-serif;
+  text-anchor: middle;
+}
+
+.mb-schrift.klein {
+  font-size: 17px;
+}
+
+.mb-murmel[hidden] {
+  display: none;
+}
+
+.mb-murmel,
+.mb-vorn,
+.mb-burgi,
+.mb-platsch {
+  pointer-events: none;
+}
+
+/* Der Startknopf und was danach passiert ist */
+.mb .mb-los {
+  position: absolute;
+  top: 14px;
+  right: 104px;
+  border: 3px solid var(--ink);
+  border-radius: 99px;
+  background: #3aa01e;
+  box-shadow: 0 4px 0 var(--ink);
+}
+
+.mb .mb-los:active {
+  box-shadow: none;
+  transform: translateY(4px);
+}
+
+.mb .mb-los:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+
+.mb .mb-ruf {
+  position: absolute;
+  bottom: 12px;
+  left: 50%;
+  width: max-content;
+  max-width: min(94%, 940px);
+  margin: 0;
+  padding: 7px 18px;
+  border: 3px solid var(--ink);
+  border-radius: 14px;
+  background: #fff;
+  font-weight: 700;
+  text-align: center;
+  transform: translateX(-50%);
+}
+
+.mb .mb-ruf:empty {
+  display: none;
+}
+
+.mb .mb-ruf.gut {
+  background: #d8f3c6;
+}
+
+.mb .ge-meldung + .ziele {
+  margin-top: 10px;
+}
+
+.mb-unten {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 0.95fr);
+  gap: 22px 30px;
+  align-items: center;
+  padding: 20px 24px 22px;
+  border-top: 3px solid var(--ink);
+}
+
+/* Bautagebuch: kariertes Papier mit Ringbindung */
+.mb-buch {
+  padding: 12px 18px 14px 40px;
+  border: 3px solid var(--ink);
+  border-radius: 12px;
+  background:
+    radial-gradient(circle at 18px 50%, #fff 0 5px, var(--ink) 5px 7.5px, transparent 8px) 0 0 / 36px 34px
+      repeat-y,
+    linear-gradient(#cfe3ea 1.5px, transparent 1.5px) 0 0 / 17px 17px,
+    linear-gradient(90deg, #cfe3ea 1.5px, transparent 1.5px) 0 0 / 17px 17px,
+    #fffdf4;
+}
+
+.mb .mb-buch h4 {
+  margin: 0 0 8px;
+  color: #a5140d;
+  font-size: 17px;
+}
+
+.mb-buch ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.mb-buch li {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+}
+
+.mb-buch li + li {
+  margin-top: 8px;
+}
+
+.mb-buch b {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border: 2.5px solid var(--ink);
+  border-radius: 50%;
+  background: #6bbf3a;
+  font-size: 14px;
+}
+
+.mb .mb-buch p {
+  margin: 0;
+  font-size: 15.5px;
+  line-height: 1.45;
+}
+
+/* Seite murmelbahn.html für Lehrkräfte: Bild links, Text und Dateien rechts */
+.mb-satz {
+  display: grid;
+  grid-template-columns: 330px minmax(0, 1fr);
+  align-items: center;
+  gap: 8px 30px;
+  padding: 18px 0;
+  border-top: 2px solid #c9cfd2;
+}
+
+.mb-satz:last-child {
+  padding-bottom: 0;
+}
+
+.mb-satz img {
+  display: block;
+  width: 100%;
+  max-height: 330px;
+}
+
+.mb-satz p + p {
+  margin-top: 8px;
+}
+
+.mb-satz a:not(.laden) {
+  white-space: nowrap;
+}
+
+.mb-ideen th {
+  white-space: nowrap;
+}
+
+@media (max-width: 640px) {
+  .mb-satz {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .mb-satz img {
+    max-width: 230px;
+  }
+
+  .mb-ideen,
+  .mb-ideen :is(tbody, tr, th, td) {
+    display: block;
+  }
+
+  .mb-ideen th {
+    border-bottom: 0;
+    padding-bottom: 0;
+  }
+
+  .mb-ideen td {
+    border-top: 0;
+  }
+
+  .mb-ideen tr + tr {
+    margin-top: 10px;
+  }
+}
+
+.mb .mb-lehrkraft {
+  margin: 10px 0 0;
+  font-size: 14px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .mb-szene .hier .nr circle {
+    animation: mb-puls 1.8s ease-in-out infinite;
+  }
+
+  .mb-szene .ziel .mb-glocke {
+    transform-origin: 0 0;
+    animation: mb-laeuten 0.5s ease-in-out 8;
+  }
+
+  .mb-platsch path {
+    animation: mb-tropfen 0.75s calc(var(--i) * 0.03s) ease-out both;
+  }
+
+  .mb-platsch ellipse {
+    animation: mb-welle 0.8s ease-out both;
+  }
+}
+
+.mb-platsch path {
+  transform: rotate(var(--w)) translateY(-22px);
+}
+
+@keyframes mb-puls {
+  50% {
+    r: 17.5px;
+  }
+}
+
+@keyframes mb-laeuten {
+  25% {
+    transform: rotate(20deg);
+  }
+
+  75% {
+    transform: rotate(-20deg);
+  }
+}
+
+@keyframes mb-tropfen {
+  0% {
+    transform: rotate(var(--w)) translateY(0) scale(0.4);
+  }
+
+  60% {
+    transform: rotate(var(--w)) translateY(-44px);
+  }
+
+  100% {
+    transform: rotate(var(--w)) translateY(-22px);
+  }
+}
+
+@keyframes mb-welle {
+  0% {
+    transform: scale(0.3);
+  }
+}
+
+@media (max-width: 1000px) {
+  .mb-unten {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 620px) {
+  .mb .mb-los {
+    position: static;
+    margin: 12px 14px 0;
+  }
+
+  .mb .mb-ruf {
+    position: static;
+    width: auto;
+    max-width: none;
+    margin: 12px 14px 0;
+    transform: none;
+  }
+
+  .mb-unten {
+    padding: 16px 14px 18px;
+  }
+}

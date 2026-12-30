@@ -13,6 +13,7 @@
 | `modul-1-7.js` | Informationsbeschaffung und -präsentation (Linie 1.7), 14 Kacheln |
 | `modul-1-8.js` | Grundlagen elektronischer Datenverarbeitung (Café Kabelsalat), 14 Kacheln |
 | `modul-1-9.js` | Digitale Medien (Der digitale Dschungel), 14 Kacheln |
+| `modul-2-4-1.js` | Grundlagen des Technischen Zeichnens (Die Murmelbahn), 14 Kacheln |
 | `modul-2-8-1.js` | Computergrafik, 14 Kacheln |
 | `modul-2-8-4.js` | Webdesign, 14 Kacheln und die Probeprüfung |
 | `vorlagen-1-5.js` | Startbilder und Ziele für Modul 1.5 |
@@ -58,7 +59,7 @@ Die Zeiten bei `min` ergeben zusammen etwa 45 Minuten. Zusätzliches für Schnel
 | `frei` | Schreibfelder | `felder: [["Frage", "Beispiel-Lösung"]]` |
 | `auftrag` | Liste mit Aufträgen | `liste: ["Erstens", "Zweitens"]` |
 | `check` | Liste zum Abhaken | `liste: ["Die Datei ist gespeichert."]` |
-| `blatt` | Aufgabe auf dem Arbeitsblatt | `text`, dazu `loesung` |
+| `blatt` | Aufgabe auf dem Arbeitsblatt | `text`, dazu `loesung`, `bild` und `alt` |
 | `excel` | Aufgabe in Excel | `text`, `datei: "IT-1-6-01"`, `loesung`, dazu `kontrolle: {frage: "Kontrollzahl", code: "57"}` |
 | `video` | Link zu einem Film auf YouTube | `url`, `quelle`, `text`, `fragen` |
 | `film` | Film von YouTube direkt auf der Seite | `filme: [["Name", "Nummer aus dem YouTube-Link", "2:10"]]`, `von` |
@@ -79,7 +80,8 @@ Bei jedem Schritt möglich:
 - `stopp`: Hinweis, etwas gemeinsam zu besprechen
 - `info`: Satz in der farbigen Spalte links
 - `zusatz`: `"Für Schnelle"` oder `"Hausaufgabe"`
-- `zeichen`: anderes Bild neben dem Namen, zum Beispiel `"ardubot"`
+- `zeichen`: anderes Bild neben dem Namen, zum Beispiel `"ardubot"` oder `"brett"`
+- `wort`: anderes Wort über der Überschrift, zum Beispiel `"Am Zeichenbrett"`
 - `figur`: Tier in der farbigen Spalte links, zum Beispiel `"bilder/bienen/bruno.svg"`. Steht `figur` bei der Kachel, gilt es für alle Schritte ohne eigenes Bild. Ist links kein Platz, erscheint es nicht.
 
 ## Aufgaben in der Blockwerkstatt ändern
