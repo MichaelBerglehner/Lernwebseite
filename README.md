@@ -40,6 +40,7 @@ Die Seiten selbst liegen hier oben:
 | [`blockwerkstatt.html`](blockwerkstatt.html) | Blockwerkstatt ohne Aufgabe: Ardubot, Strand, Disco und Schnecke |
 | [`ardubot.html`](ardubot.html) | Ardubots vorbereiten, testen und einstellen. Für Lehrkräfte, der Link steht in Modul 1.2 unter den Kacheln. |
 | [`tipptest.html`](tipptest.html) | Tipptest erstellen, im Browser oder in Word schreiben und auswerten. Für Lehrkräfte, der Link steht in den Modulen 1.1 und 1.3 unter den Kacheln. |
+| [`test.html`](test.html) | Öffnet am Tablet einen Leistungsnachweis, den du verteilt hast: www.herrberglehner.de/test. Hier steht kein Test, die Schüler wählen ihre heruntergeladene Datei aus. Die Seite ist nirgends verlinkt. |
 | [`impressum.html`](impressum.html), [`datenschutz.html`](datenschutz.html) | Impressum und Datenschutzerklärung |
 
 `.nojekyll` ist leer. Die Datei sorgt dafür, dass GitHub die Seiten unverändert anzeigt. Bitte nicht löschen. In `CNAME` steht die Adresse www.herrberglehner.de. Auch diese Datei bitte nicht löschen, sonst ist die Webseite dort nicht mehr erreichbar. In `.gitignore` steht, was nicht mit hochgeladen wird.

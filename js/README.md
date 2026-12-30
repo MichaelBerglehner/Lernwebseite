@@ -143,6 +143,7 @@ Diese Dateien machen aus den Inhalten die fertigen Seiten. Oben in jeder Datei s
 | `python.js` | ein kleines Python für den Browser, erklärt Fehler auf Deutsch |
 | `formeln.js` | rechnet Excel-Formeln nach und merkt, wenn Dollarzeichen fehlen |
 | `netz.js` | Netzwerke zum Reparieren mit IP-Adresse, Subnetzmaske, Gateway und DNS-Server |
+| `oeffnen.js` | Seite `test.html`: öffnet am Tablet die Datei eines Leistungsnachweises |
 | `leistungsnachweis.js` | gemeinsamer Rahmen für Leistungsnachweise: Startseite, Aufgabenleiste, Uhr, Fragen, Speichern, „Abgeben“ und Weiterarbeiten |
 
 ## spiele
@@ -174,5 +175,5 @@ Diese Dateien machen aus den Inhalten die fertigen Seiten. Oben in jeder Datei s
 ## Gut zu wissen
 
 - Die Seiten laden die Dateien in einer festen Reihenfolge, sie steht unten in jeder HTML-Datei.
-- Hinter jedem Namen steht dort eine Versionsnummer, zum Beispiel `?v=61`. Zählt man sie überall hoch, holen sich alle Browser sofort die neue Fassung. Ohne das dauert es bis zu zehn Minuten.
+- Hinter jedem Namen steht dort eine Versionsnummer, zum Beispiel `?v=62`. Zählt man sie überall hoch, holen sich alle Browser sofort die neue Fassung. Ohne das dauert es bis zu zehn Minuten.
 - Nichts wird verschickt. Auf dem Gerät speichern nur der Tippberg (Spielstand), die Linie 1.7 (Stempel), der Ardubot-Führerschein (Felder, Sterne, Programme), das Studio GBR (Aufträge, Tempo, Sterne), die Pixakothek (Bilder, Spuren), das Café Kabelsalat (Teile, Farben), die Vogelpost, die Bienen-AG und der Dschungel (Stunden) und das Üben für die Mathematikprüfung (Fahnen) etwas, und auch das nur, wenn man das Häkchen dafür setzt. Videos von YouTube laden erst nach einem Klick.

@@ -15,6 +15,7 @@ Diese Programme bedienen die Webseite automatisch und melden, wenn etwas nicht s
 | `bloecke.js` | rechnet alle Musterlösungen in Modul 1.2 nach, dazu Minuten, Tipps und Bilder. Schnell, ohne Browser. |
 | `blockwerkstatt.py` | spielt alle Aufgaben der Blockwerkstatt im Browser durch, auch das eigene Spiel. Mit Zahlen dahinter nur diese Stunden, zum Beispiel `3 10`. |
 | `blockpruefung.py` | Prüfungsmodus der Blockwerkstatt mit einer Beispielprüfung: Fragen, Programme, Neuladen, Speichern, Uhr, beschädigte Dateien, sieben Bildschirmgrößen |
+| `test-oeffnen.py` | Seite `test.html`: öffnet eine Beispieldatei, erkennt falsche Dateien, fünf Bildschirmgrößen. Mit dem Namen einer echten Prüfungsdatei dahinter öffnet es auch diese |
 | `bildpruefung.py` | Prüfungsmodus von Vektorwerkstatt und Pixelwerkstatt mit einer Beispielprüfung: Fragen, Bilder, Neuladen, Speichern, veränderte Dateien, vier Bildschirmgrößen |
 | `ardubot.py` | übersetzt das Grundprogramm für einen nachgebauten Ardubot (`ardubot/`), vergleicht ihn mit der Arena und prüft Verbinden, Übertragen, Einstellen und die Dateien für die Arduino IDE. Ersetzt keinen Versuch mit einem echten Roboter. |
 | `modul-1-3.py` | Word-Check in Modul 1.3 mit fertigen, unfertigen und anders gespeicherten Word-Dateien, alle Werkzeuge, alle Level, Code, Schaukasten und Urkunde. Vorher einmal `python3 erzeuger/word-1-3.py` starten. |
