@@ -94,7 +94,7 @@
     bau(el, d, gut) {
       const S = d.stellen.map(s => (s.o ? s : { o: [s], t: s[3] }));
       const da = new Set();
-      el.innerHTML = `<div class="w15-st"><div class="w15-bild${d.vorher ? " zwei" : ""}" style="--x:50%"><img src="${d.bild}" alt="${d.alt || ""}">${d.vorher ? `<img class="vorher" src="${d.vorher}" alt="">` : ""}<div class="w15-ringe"></div>${d.vorher ? '<i class="w15-griff"></i><b class="li">Vorher</b><b class="re">Heute</b>' : ""}</div>${d.vorher ? '<input type="range" class="w15-schieb" min="0" max="100" value="50" aria-label="Vorher und heute vergleichen">' : ""}${fuss(S.length, d.frage)}</div>`;
+      el.innerHTML = `<div class="w15-st${d.hoch ? " hoch" : ""}"><div class="w15-bild${d.vorher ? " zwei" : ""}" style="--x:50%"><img src="${d.bild}" alt="${d.alt || ""}">${d.vorher ? `<img class="vorher" src="${d.vorher}" alt="">` : ""}<div class="w15-ringe"></div>${d.vorher ? '<i class="w15-griff"></i><b class="li">Vorher</b><b class="re">Heute</b>' : ""}</div>${d.vorher ? '<input type="range" class="w15-schieb" min="0" max="100" value="50" aria-label="Vorher und heute vergleichen">' : ""}${fuss(S.length, d.frage)}</div>`;
       const bild = el.querySelector(".w15-bild");
       el.querySelector(".w15-schieb")?.addEventListener("input", e =>
         bild.style.setProperty("--x", e.target.value + "%"),

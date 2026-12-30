@@ -12,6 +12,8 @@ Zu Modul 1.5 gibt es die Ermittlungsakte `IT-1-5-ermittlungsakte.pdf`. Seite 1 i
 
 Zu Modul 1.7 gibt es das Reiseheft `IT-1-7-reiseheft.pdf` mit fünf Seiten: Fahrschein, Thema und Quellen, Mindmap und Fakten, Vortrag und Feedback, Stichwortkarten. Seite 5 wird ausgeschnitten und deshalb am besten einseitig gedruckt.
 
+Zu Modul 1.8 gibt es die Rollenkarten `IT-1-8-rollenkarten.pdf` für das Rollenspiel in Stunde 6: Anleitung, sieben Rollen, Speicherzellen und Befehle zum Ausschneiden. Einseitig drucken, eine Kopie reicht für sieben Personen.
+
 **Eigenes Blatt verwenden:** PDF mit demselben Namen hier hochladen. Link und QR-Code bleiben dann gleich.
 
 Bitte die Namen und diesen Ordner nicht ändern. Sonst führen ausgedruckte QR-Codes ins Leere.

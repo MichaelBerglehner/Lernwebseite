@@ -1,6 +1,6 @@
 /* Werkzeuge für Modul 1.7 (Informationsbeschaffung und -präsentation):
    ppfenster     Das Fenster von PowerPoint entdecken und finden
-   reihe         Karten in die richtige Reihenfolge bringen
+   reihe         Karten in die richtige Reihenfolge bringen: dinge, plaetze (Beschriftung), spalten, fertig
    streichen     Aus Sätzen werden Stichpunkte: Wörter durchstreichen
    letztereihe   Folie so einstellen, dass man sie hinten im Zimmer lesen kann
    suchlabor     Suchmaschine zum Üben mit 32 erfundenen Seiten, ohne Internet
@@ -578,7 +578,8 @@
               .split(" ")
               .map(w => w.length),
           ) > 15;
-        const breit = lang ? 3 : d.dinge.length > 5 ? Math.ceil(d.dinge.length / 2) : d.dinge.length;
+        const breit =
+          d.spalten || (lang ? 3 : d.dinge.length > 5 ? Math.ceil(d.dinge.length / 2) : d.dinge.length);
         el.innerHTML = `<div class="re"><ol class="re-plaetze" style="--n:${breit}">${d.dinge.map((_, i) => `<li><small>${d.plaetze?.[i] || i + 1}</small><button type="button" data-p="${i}" aria-label="Platz ${i + 1}, leer"></button></li>`).join("")}</ol><div class="re-vorrat">${V.map(i => `<button type="button" data-i="${i}">${d.dinge[i]}</button>`).join("")}</div></div><p class="satz" role="status">Klicke die Karten in der richtigen Reihenfolge an. Ein Klick auf einen Platz legt die Karte zurück.</p>`;
         const plaetze = [...el.querySelectorAll(".re-plaetze button")];
         const karte = i => el.querySelector(`.re-vorrat [data-i="${i}"]`);

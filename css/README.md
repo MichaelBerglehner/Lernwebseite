@@ -17,6 +17,9 @@
 | `studio-werkzeuge.css` | Werkzeuge in Modul 1.3 |
 | `pixakothek.css` | Modul 1.5: Museumssaal, Ermittlungsakte, Spurenzettel und Urkunde |
 | `pixakothek-werkzeuge.css` | Spiele und Labore in Modul 1.5 |
+| `kabelsalat.css` | Modul 1.8: Werkbank mit dem eigenen PC, Einschalten und Gesellenbrief |
+| `kabelsalat-werkzeuge.css` | Spiele in Modul 1.8 |
+| `kabelsalat-rechner.css` | Modellrechner, Dateimanager und Eingabeaufforderung in Modul 1.8 |
 | `spiele.css` | Lernspiele |
 | `werkstatt.css` | Vektorwerkstatt und Pixelwerkstatt |
 | `web.css` | Webwerkstatt |

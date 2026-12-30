@@ -21,6 +21,8 @@ Mit diesen Programmen hat Claude die Bilder, Arbeitsblätter, Excel-Dateien und 
 | `auftragsmappe-1-3.py` | Auftragsmappe mit Spickzettel als PDF |
 | `bilder-1-5.py` | Modul 1.5: Gemälde, Beweisstücke, Figuren zum Einfügen und Titelbilder. Braucht `bilder-1-3.py` und `muenchen.py` als Baukasten. |
 | `ermittlungsakte-1-5.py` | Ermittlungsakte mit Spickzettel als PDF |
+| `bilder-1-8.py` | Modul 1.8: Meister Heinz, Bauteile, Geräte, Titelbilder und `js/rechner/bauteile.js`. Braucht `bilder-1-5.py` als Baukasten. Mit Namen dahinter nur diese Bilder. |
+| `rollenkarten-1-8.py` | Rollenkarten zum Von-Neumann-Rechner als PDF |
 | `bilder-1-7.py`, `muenchen.py` | Zeichnungen von München, Linie 1.7 und Bilder zum Einfügen in PowerPoint |
 | `powerpoint-1-7.py` | PowerPoint-Dateien in Modul 1.7 und die Bilder „So kann deine Folie aussehen“ |
 | `reiseheft-1-7.py` | Reiseheft als PDF |

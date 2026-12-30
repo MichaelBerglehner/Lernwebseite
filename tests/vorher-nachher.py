@@ -93,7 +93,7 @@ def aufnahme(ordner, ziel, start):
             s.goto(adresse)
             s.evaluate(BEREIT)
             eintrag = {"inhalt": s.evaluate(INHALT), "lage": [kurz(s.evaluate(LAGE))]}
-            for link in s.evaluate("() => [...document.querySelectorAll('a[href]')].map(a => a.href)"):
+            for link in s.evaluate("() => [...document.querySelectorAll('a[href]')].map(a => new URL(a.getAttribute('href'), location.href).href)"):
                 if link not in gesehen and re.match(re.escape(BASIS) + r"([a-z-]+\.html)?(#.*)?$", link):
                     gesehen.add(link)
                     offen.append(link)

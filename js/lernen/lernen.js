@@ -74,7 +74,7 @@
     // Nach dem Laden eines Spielstands die Übersicht neu zeichnen und die Meldung zeigen
     e?.an(haupt, text => {
       kapitel(p, i);
-      const f = haupt.querySelector(".tk-meldung,.li-meldung,.fs-meldung,.st-meldung,.pk-meldung");
+      const f = haupt.querySelector(".tk-meldung,.li-meldung,.fs-meldung,.st-meldung,.pk-meldung,.ks-meldung");
       f.textContent = text;
       f.classList.add("gut");
     });

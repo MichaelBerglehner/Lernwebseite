@@ -2,7 +2,8 @@
    entdecke   Ein Bild erkunden: Teile anklicken, Erklärung lesen, danach testen.
      daten: { bild: "Adresse", SVG-Text oder Funktion, die einen liefert, breite, hoehe,
               teile: [[Name, Erklärung, x, y, Breite, Höhe], …]   Rahmen in den Maßen des Bildes
-              fragen: [[Frage, Nummer des Teils ab 0], …], fertig: "Text am Ende" }
+              fragen: [[Frage, Nummer des Teils ab 0], …], fertig: "Text am Ende",
+              hoch: true stellt den Text neben ein hohes Bild }
    Aufruf in den Inhalten: { art: "spiel", name: "entdecke", daten: {...} } */
 WERKZEUGE.entdecke = {
   titel: "Entdecke",
@@ -10,6 +11,7 @@ WERKZEUGE.entdecke = {
     const b = typeof d.bild == "function" ? d.bild() : d.bild;
     const [ax, ay] = (d.ab || "0 0").split(" ").map(Number);
     const r = d.punkt || 13;
+    el.classList.toggle("ed-hoch", !!d.hoch);
     const innen = /^\s*</.test(b) ? b : `<image href="${b}" width="${d.breite}" height="${d.hoehe}"/>`;
     el.innerHTML = `<div class="ed"><svg viewBox="${d.ab || "0 0"} ${d.breite} ${d.hoehe}" role="group" aria-label="${d.alt || "Bild zum Erkunden"}">${innen}${d.teile
       .map(

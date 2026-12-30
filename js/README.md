@@ -10,6 +10,7 @@ Diese Dateien machen aus den Inhalten die fertigen Seiten. Oben in jeder Datei s
 | `praesentation/` | Modul 1.7: Aufträge in PowerPoint mit Folien-Check, Straßenbahnlinie über den Kacheln |
 | `textverarbeitung/` | Modul 1.3: Aufträge in Word mit Word-Check, Schaukasten und Tempokurve über den Kacheln |
 | `bilder/` | Modul 1.5: die Pixakothek mit Museumssaal und Ermittlungsakte über den Kacheln |
+| `rechner/` | Modul 1.8: das Café Kabelsalat mit dem eigenen PC über den Kacheln, Modellrechner, Dateimanager |
 | `werkzeuge/` | kleine Werkzeuge in den Kacheln, zum Beispiel Morse-Übersetzer oder Box-Modell, eine Datei je Modul |
 | `pruefungen/` | Seite „Abschlussprüfungen“ mit Lösungsvideos und besonderen Aufgaben im Training |
 | `spiele/` | die acht Lernspiele, eine Datei je Spiel |
@@ -100,6 +101,22 @@ Diese Dateien machen aus den Inhalten die fertigen Seiten. Oben in jeder Datei s
 
 **Verdächtige und Spuren ändern:** Oben stehen `LEUTE` und `SPUREN`. `raus` ist das Tier, das durch diese Spur ausscheidet. Ändert man ein Merkmal, muss die Frage dazu in `modul-1-5.js` noch passen, und die Akte zum Drucken gehört neu erzeugt (`erzeuger/ermittlungsakte-1-5.py`).
 
+## rechner
+
+| Datei | Aufgabe |
+| --- | --- |
+| `werkstatt.js` | Café Kabelsalat: Werkbank mit dem eigenen PC, Code mit 7 Zeichen, Einschalten und Gesellenbrief |
+| `bauteile.js` | Zeichnungen der Bauteile und Stecker, erzeugt von `erzeuger/bilder-1-8.py` |
+| `modell.js` | Modellrechner mit neun Befehlen und das Spiel „Du bist das Steuerwerk“ |
+| `dateien.js` | Dateimanager und Eingabeaufforderung zum Üben, beide mit einem erfundenen Laufwerk |
+| `ziehen.js` | Karten und Dateien mit der Maus ziehen |
+
+**Teile leichter oder schwerer verdienen:** In `werkstatt.js` steht `GENUG = 0.7`. So viel muss man in einer Stunde lösen, damit es das Teil gibt. `URKUNDE = 12` ist die Zahl der Teile, ab der es den Gesellenbrief gibt.
+
+**Aufträge im Dateimanager ändern:** Sie stehen in `modul-1-8.js` bei `auftraege`. Oben in `dateien.js` steht, was geprüft werden kann, zum Beispiel `da: ["C:/Fiona/Mathe"]` für einen Ordner, den es geben muss.
+
+**Strompreis ändern:** In `modul-1-8.js` steht in Stunde 8 `preis: 37` (Cent je Kilowattstunde). Danach die Ergebnisse bei `wert` neu ausrechnen.
+
 ## pruefungen
 
 | Datei | Aufgabe |
@@ -142,5 +159,5 @@ Diese Dateien machen aus den Inhalten die fertigen Seiten. Oben in jeder Datei s
 ## Gut zu wissen
 
 - Die Seiten laden die Dateien in einer festen Reihenfolge, sie steht unten in jeder HTML-Datei.
-- Hinter jedem Namen steht dort eine Versionsnummer, zum Beispiel `?v=49`. Zählt man sie überall hoch, holen sich alle Browser sofort die neue Fassung. Ohne das dauert es bis zu zehn Minuten.
-- Nichts wird verschickt. Auf dem Gerät speichern nur der Tippberg (Spielstand), die Linie 1.7 (Stempel), der Ardubot-Führerschein (Felder, Sterne, Programme), das Studio GBR (Aufträge, Tempo, Sterne), die Pixakothek (Bilder, Spuren) und das Üben für die Mathematikprüfung (Fahnen) etwas, und auch das nur, wenn man das Häkchen dafür setzt. Videos von YouTube laden erst nach einem Klick.
+- Hinter jedem Namen steht dort eine Versionsnummer, zum Beispiel `?v=50`. Zählt man sie überall hoch, holen sich alle Browser sofort die neue Fassung. Ohne das dauert es bis zu zehn Minuten.
+- Nichts wird verschickt. Auf dem Gerät speichern nur der Tippberg (Spielstand), die Linie 1.7 (Stempel), der Ardubot-Führerschein (Felder, Sterne, Programme), das Studio GBR (Aufträge, Tempo, Sterne), die Pixakothek (Bilder, Spuren), das Café Kabelsalat (Teile, Farben) und das Üben für die Mathematikprüfung (Fahnen) etwas, und auch das nur, wenn man das Häkchen dafür setzt. Videos von YouTube laden erst nach einem Klick.

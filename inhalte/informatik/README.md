@@ -11,6 +11,7 @@
 | `modul-1-5.js` | Einführung in die Bildbearbeitung (Die Pixakothek), 14 Kacheln |
 | `modul-1-6.js` | Einführung in die Tabellenkalkulation, 21 Kacheln |
 | `modul-1-7.js` | Informationsbeschaffung und -präsentation (Linie 1.7), 14 Kacheln |
+| `modul-1-8.js` | Grundlagen elektronischer Datenverarbeitung (Café Kabelsalat), 14 Kacheln |
 | `modul-1-9.js` | Digitale Medien, 14 Kacheln |
 | `modul-2-8-1.js` | Computergrafik, 14 Kacheln |
 | `modul-2-8-4.js` | Webdesign, 14 Kacheln und die Probeprüfung |
@@ -152,6 +153,20 @@ auftraege: [
 `t`, `tipp` und `p` bedeuten dasselbe wie bei PowerPoint. `"Freitag"` ist der Anfang des Absatzes, um den es geht. Hier muss er genau 20 Punkt groß und fett sein, `[20, 40]` würde 20 bis 40 Punkt erlauben. Alle Regeln stehen mit Beispiel in [`js/textverarbeitung/pruefen.js`](../../js/textverarbeitung/pruefen.js).
 
 Änderst du einen Text in einer Startdatei im Ordner [`word/`](../../word), ändere ihn auch bei `p`. Sonst findet der Word-Check den Absatz nicht.
+
+## Spiele in Modul 1.8 ändern
+
+Alle Spiele sind Schritte mit `art: "spiel"`. Texte und Lösungen stehen bei `daten`, zum Beispiel beim Fließband:
+
+```js
+{ art: "spiel", titel: "Kann es dir auf den Fuß fallen?", min: 5, name: "fliessband",
+  daten: { frage: "In welche Kiste gehört die Karte?", kisten: ["Hardware", "Software"],
+    dinge: [["Maus", 0, "maus", "Auch Peripherie ist Hardware."], ["Browser", 1, "s-browser", "Ein Programm."]] } },
+```
+
+`0` ist die erste Kiste, `1` die zweite. Danach stehen das Bild aus `bilder/kabelsalat/` und der Satz, der nach der richtigen Antwort erscheint. Welche Angaben jedes Spiel versteht, steht oben in [`js/werkzeuge/werkzeuge-1-8.js`](../../js/werkzeuge/werkzeuge-1-8.js), [`modell.js`](../../js/rechner/modell.js) und [`dateien.js`](../../js/rechner/dateien.js).
+
+Nach einer Änderung zeigt `python3 tests/modul-1-8.py 4`, ob sich alle Spiele in Stunde 4 noch lösen lassen.
 
 ## Aufträge in den Programmen ändern
 

@@ -6,6 +6,7 @@ Diese Programme bedienen die Webseite automatisch und melden, wenn etwas nicht s
 | --- | --- |
 | `alle-aufgaben.py` | jede Aufgabe in Mathematik und Informatik mit leerer, falscher und richtiger Antwort, dazu Pfeile und Schlösser |
 | `seiten-passen.py` | Passt jede Seite auf den Bildschirm? Sieben Größen vom Handy bis zum großen Monitor |
+| `text-im-kasten.py` | Ragt irgendwo ein Wort über den Rand seines Kastens? Sechs Größen, mit `NUR=i18` davor nur dieses Modul |
 | `pruefungstraining.py` | Üben für die Abschlussprüfungen: jede Auswahl und jede Aufgabe mit falscher und richtiger Antwort, dazu Hilfen und Fahnen |
 | `pruefung-it-bedienen.py` | Python, Netzwerk, Datenbank und Excel-Formeln im IT-Training |
 | `loesungsvideos.py` | alle Fenster mit Lösungsvideos, alle Knöpfe und Links |
@@ -19,6 +20,7 @@ Diese Programme bedienen die Webseite automatisch und melden, wenn etwas nicht s
 | `modul-1-3.py` | Word-Check in Modul 1.3 mit fertigen, unfertigen und anders gespeicherten Word-Dateien, alle Werkzeuge, alle Level, Code, Schaukasten und Urkunde. Vorher einmal `python3 erzeuger/word-1-3.py` starten. |
 | `modul-1-5.py` | alle Aufträge und Spiele in Modul 1.5, dazu Museumssaal, Akte, Code und Urkunde. Mit Zahlen dahinter nur diese Stunden, zum Beispiel `9 11`. |
 | `modul-1-7.py` | Folien-Check in Modul 1.7 mit fertigen und unfertigen PowerPoint-Dateien, alle Werkzeuge, Uhr, Stempel und Urkunde (die Lösungen stehen in `loese-1-7.js`) |
+| `modul-1-8.py` | alle Spiele in Modul 1.8, zuerst mit Fehlern, dann richtig, dazu Werkbank, Code, Einschalten und Gesellenbrief. Mit Zahlen dahinter nur diese Stunden (die Lösungswege stehen in `loese-1-8.js` und `loese-dateien.js`). |
 | `vektor-und-pixelwerkstatt.py` | alle Aufträge in Modul 2.8.1 |
 | `webwerkstatt.py` | alle Aufträge in Modul 2.8.4 |
 | `test-….js` | Rechenteile einzeln: Antworten, Excel-Formeln, Python, Netzwerk, Datenbankabfragen |

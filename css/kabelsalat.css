@@ -1,0 +1,585 @@
+/* Modul 1.8 (Café Kabelsalat): Übersicht mit Werkbank und eigenem PC, letzte Seite, Einschalten, Gesellenbrief.
+   Die Spiele stehen in kabelsalat-werkzeuge.css. */
+
+/* ---------- Übersicht ---------- */
+.ks {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 368px;
+  gap: 22px 28px;
+  margin-bottom: 26px;
+  padding: 22px 24px;
+  border: 3px solid var(--ink);
+  border-radius: 18px;
+  background: #fff;
+}
+
+.ks h3 {
+  margin-bottom: 8px;
+  font-size: 25px;
+  line-height: 1.2;
+}
+
+.ks-szene {
+  margin-top: 14px;
+  overflow: hidden;
+  border: 3px solid var(--ink);
+  border-radius: 14px;
+  background: #fbe8c6;
+}
+
+.ks-bank {
+  display: block;
+  width: 100%;
+}
+
+.ks-bank g,
+.ks-start g,
+.w18 .ks-tower g {
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.ks-hinten {
+  fill: #ffffff80;
+}
+
+/* Platz für ein Teil, das noch fehlt */
+.ks-luecke rect {
+  fill: #ffffff1f;
+  stroke: #7c6a45;
+  stroke-width: 3.5;
+  stroke-dasharray: 9 8;
+}
+
+.ks-luecke circle {
+  fill: #ffe14d;
+  stroke: var(--ink);
+  stroke-width: 3;
+}
+
+.ks-luecke text {
+  fill: var(--ink);
+  font:
+    700 17px Poppins,
+    sans-serif;
+}
+
+.ks-luecke:hover circle,
+.ks-luecke:focus-visible circle {
+  fill: #fff;
+}
+
+.ks-luecke:hover rect,
+.ks-luecke:focus-visible rect {
+  fill: #ffe14d66;
+  stroke: var(--ink);
+}
+
+.ks-luecke:focus-visible {
+  outline: 0;
+}
+
+/* Text auf dem Bildschirm des PCs */
+.ks-text text {
+  fill: #fff;
+  font:
+    700 11px Poppins,
+    sans-serif;
+}
+
+.ks-text .klein {
+  font-size: 9.4px;
+}
+
+/* Farbe, Licht und Hintergrundbild aussuchen */
+.ks-wahl {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 26px;
+  margin-top: 12px;
+}
+
+.ks-punkte {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.ks-punkte span {
+  margin-right: 4px;
+  font-weight: 700;
+}
+
+.ks .ks-punkte button {
+  width: 32px;
+  min-height: 32px;
+  height: 32px;
+  padding: 0;
+  overflow: hidden;
+  border: 2.5px solid var(--ink);
+  border-radius: 50%;
+  background: var(--c);
+  cursor: pointer;
+}
+
+.ks .ks-punkte button svg {
+  display: block;
+  width: 100%;
+}
+
+.ks .ks-punkte button:has(svg) {
+  width: 52px;
+  border-radius: 8px;
+}
+
+.ks .ks-punkte button[aria-pressed="true"] {
+  box-shadow:
+    0 0 0 2.5px #fff,
+    0 0 0 5.5px var(--ink);
+}
+
+/* Liste der Teile */
+.ks-rechts {
+  padding: 18px 18px 14px;
+  border: 3px solid var(--ink);
+  border-radius: 14px;
+  background: #e8f3f7;
+}
+
+.ks-liste {
+  display: grid;
+  grid-template-rows: repeat(7, auto);
+  grid-auto-flow: column;
+  gap: 4px 6px;
+  margin: 0 0 12px;
+  padding: 0;
+  list-style: none;
+  counter-reset: teil;
+}
+
+.ks-liste li {
+  counter-increment: teil;
+}
+
+.ks-liste a {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 1px 4px 1px 2px;
+  border-radius: 8px;
+  color: var(--ink);
+  font-size: 15px;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.ks-liste a::before {
+  content: counter(teil);
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 27px;
+  height: 27px;
+  border: 2.5px solid var(--ink);
+  border-radius: 50%;
+  background: #fff;
+  font-size: 13.5px;
+  font-weight: 700;
+}
+
+.ks-liste a:hover {
+  background: #ffe98a;
+}
+
+.ks-liste .da a {
+  font-weight: 700;
+}
+
+.ks-liste .da a::before {
+  content: "✓";
+  background: #6bbf3a;
+  font-size: 16px;
+}
+
+.ks-code {
+  margin-top: 14px;
+}
+
+.ks-code b {
+  white-space: nowrap;
+}
+
+.ks-code div {
+  display: flex;
+  gap: 8px;
+  margin-top: 5px;
+}
+
+.ks-code input {
+  flex: 1;
+  width: 100%;
+  min-width: 0;
+  min-height: 46px;
+  padding: 4px 12px;
+  border: 2.5px solid var(--ink);
+  border-radius: 10px;
+  background: #fff;
+  font:
+    700 16px Poppins,
+    sans-serif;
+  text-transform: uppercase;
+}
+
+.ks-code input::placeholder {
+  color: #7b868b;
+  font-weight: 400;
+}
+
+.ks-code button,
+.ks .laden,
+.ks-ende .laden,
+.ks-start .laden {
+  display: inline-flex;
+  align-items: center;
+  min-height: 46px;
+  padding: 6px 18px;
+  border: 2px solid var(--fach);
+  border-radius: 10px;
+  background: var(--fach);
+  color: #fff;
+  font:
+    700 16px Poppins,
+    sans-serif;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.ks .laden.hell,
+.ks-ende .laden.hell {
+  background: #fff;
+  color: var(--fach);
+}
+
+.ks .laden:hover,
+.ks-ende .laden:hover {
+  text-decoration: underline;
+}
+
+.ks .ziele {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.ks .ziele:empty {
+  display: none;
+}
+
+.ks-merk {
+  margin-top: 8px;
+  font-size: 15px;
+}
+
+.ks-meldung {
+  font-weight: 700;
+}
+
+.ks-meldung.gut {
+  color: var(--ok);
+}
+
+.ks-meldung.nein {
+  color: var(--nein);
+}
+
+@media (max-width: 1080px) {
+  .ks {
+    grid-template-columns: 1fr;
+  }
+
+  .ks-liste {
+    grid-template-rows: none;
+    grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+    grid-auto-flow: row;
+  }
+
+  .ks-code div {
+    max-width: 360px;
+  }
+}
+
+@media (max-width: 620px) {
+  .ks {
+    padding: 18px 12px;
+  }
+
+  .ks h3 {
+    font-size: 21px;
+  }
+
+  .ks-liste {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .ks-liste a {
+    gap: 6px;
+    font-size: 14px;
+  }
+}
+
+/* ---------- Letzte Seite einer Kachel ---------- */
+.ks-ende {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+}
+
+.ks-ende figure {
+  flex: none;
+  width: 190px;
+  margin: 0;
+  padding: 14px 14px 8px;
+  border: 3px solid var(--ink);
+  border-radius: 14px;
+  background: #e8f3f7;
+  text-align: center;
+}
+
+.ks-ende figure img {
+  display: block;
+  width: 132px;
+  height: 120px;
+  margin: 0 auto 6px;
+  border: 0;
+  object-fit: contain;
+}
+
+.ks-ende figcaption {
+  font-weight: 700;
+}
+
+.ks-ende p + p {
+  margin-top: 10px;
+}
+
+.ks-zeichen {
+  font-size: 1.15em;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+}
+
+@media (max-width: 620px) {
+  .ks-ende {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 14px;
+  }
+}
+
+/* ---------- Einschalten ---------- */
+.li-dialog.ks-schalter {
+  width: min(94vw, 860px);
+  padding: 18px 20px;
+}
+
+.ks-start svg {
+  display: block;
+  width: 100%;
+  max-height: 58vh;
+  border: 3px solid var(--ink);
+  border-radius: 14px;
+  background: linear-gradient(to top, #c98a4b 46px, var(--ink) 46px 50px, #fbe8c6 50px);
+}
+
+.ks-start .satz {
+  margin: 12px 0;
+  font-weight: 700;
+}
+
+.ks-start:not(.an) .knopf,
+.ks-bank .knopf {
+  cursor: pointer;
+}
+
+.ks-start .knopf circle {
+  cursor: pointer;
+}
+
+.ks-start.an .licht rect,
+.ks-start.an .knopf circle {
+  fill: var(--licht);
+  filter: drop-shadow(0 0 7px var(--licht));
+}
+
+.rad {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+@keyframes ks-dreh {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .ks-start.an .rad,
+  .w18 .laeuft .rad {
+    animation: ks-dreh 0.7s linear infinite;
+  }
+}
+
+/* ---------- Gesellenbrief ---------- */
+.ks-brief.li-dialog {
+  width: min(94vw, 740px);
+  padding: 16px;
+}
+
+.ks-brief .ziele {
+  justify-content: center;
+}
+
+.ks-urkunde {
+  padding: 24px 40px 18px;
+  border: 4px solid var(--ink);
+  border-radius: 6px;
+  background: #fffdf5;
+  box-shadow:
+    inset 0 0 0 10px #1d7ca1,
+    inset 0 0 0 13px var(--ink);
+  text-align: center;
+  line-height: 1.45;
+}
+
+.ks-urkunde h2 {
+  margin: 2px 0 8px;
+  font-size: 50px;
+  line-height: 1.1;
+}
+
+.ks-urkunde > p:first-child {
+  margin-top: 8px;
+  font-weight: 700;
+}
+
+.ks-name input {
+  width: min(100%, 460px);
+  padding: 2px 10px;
+  border: 0;
+  border-bottom: 3px solid var(--ink);
+  background: none;
+  font:
+    700 28px Poppins,
+    sans-serif;
+  text-align: center;
+}
+
+.ks-name input:focus-visible {
+  outline: 0;
+  border-bottom-color: var(--fach);
+}
+
+.ks-name + p {
+  max-width: 34em;
+  margin: 12px auto;
+}
+
+.ks-urkunde ul {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px 26px;
+  margin: 0;
+  padding: 12px 18px 12px 36px;
+  border: 3px solid var(--ink);
+  border-radius: 10px;
+  background: #e8f3f7;
+  text-align: left;
+  font-size: 15px;
+}
+
+.ks-bildchen {
+  display: block;
+  width: min(100%, 420px);
+  margin: 10px auto -2px;
+}
+
+.ks-datum {
+  display: flex;
+  gap: 40px;
+  margin: 30px 0 6px;
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+.ks-datum span {
+  flex: 1;
+  padding-top: 4px;
+  border-top: 2px solid var(--ink);
+}
+
+@media (max-width: 620px) {
+  .ks-urkunde {
+    padding: 22px 26px 16px;
+  }
+
+  .ks-urkunde h2 {
+    font-size: 36px;
+  }
+
+  .ks-urkunde ul {
+    grid-template-columns: 1fr;
+  }
+
+  .ks-datum {
+    gap: 14px;
+    font-size: 11px;
+  }
+}
+
+/* Drucken: ein Blatt A4, nur der Gesellenbrief */
+@media print {
+  .ks-brief.li-dialog {
+    width: 100%;
+    max-width: none;
+    padding: 0;
+  }
+
+  .ks-urkunde {
+    zoom: 1.2;
+    padding-bottom: 24px;
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+
+  .ks-urkunde h2 {
+    margin: 14px 0 20px;
+    font-size: 58px;
+  }
+
+  .ks-name + p {
+    margin: 22px auto;
+  }
+
+  .ks-urkunde ul {
+    gap: 9px 26px;
+    padding-block: 16px;
+  }
+
+  .ks-bildchen {
+    width: 460px;
+    margin-top: 22px;
+  }
+
+  .ks-datum {
+    margin-top: 56px;
+  }
+
+  .ks-name input,
+  .ks-name input:focus-visible {
+    border-bottom-color: var(--ink);
+  }
+
+  .ks-name input::placeholder {
+    color: transparent;
+  }
+}

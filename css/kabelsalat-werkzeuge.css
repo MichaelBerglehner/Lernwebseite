@@ -1,0 +1,2841 @@
+/* Spiele in Modul 1.8 (js/werkzeuge/werkzeuge-1-8.js), dazu kleine Bausteine in den Texten.
+   Modellrechner und Dateimanager stehen in kabelsalat-rechner.css. */
+
+.w18 {
+  --rand: 3px solid var(--ink);
+  --e: #3aa01e;
+  --v: #1d7ca1;
+  --a: #a5140d;
+}
+
+/* Jedes Spiel richtet sich nach dem Platz, den es wirklich hat, nicht nach der Breite des Bildschirms:
+   Die Seiten werden vergrößert oder verkleinert, und links steht die farbige Spalte. */
+.w18 {
+  container: spiel / inline-size;
+}
+
+.w18 p {
+  max-width: none;
+}
+
+.w18 .satz {
+  max-width: none;
+  min-height: 1.6em;
+  margin: 0;
+  font-weight: 700;
+}
+
+.w18 .satz.ja,
+.w18 .satz.nein {
+  padding: 5px 13px;
+  border-radius: 10px;
+}
+
+.w18 .satz .gut {
+  color: var(--ok);
+}
+
+.w18 img {
+  user-select: none;
+}
+
+/* ---------- Fußzeile mit Fortschritt, Meldung und Knopf ---------- */
+.w18-fuss {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 16px;
+  margin-top: 12px;
+}
+
+.w18-fuss .satz {
+  flex: 1 1 300px;
+}
+
+.w18-stand {
+  display: inline-flex;
+  flex: none;
+  flex-wrap: wrap;
+  gap: 5px;
+  max-width: 260px;
+}
+
+.w18-stand i {
+  width: 16px;
+  height: 16px;
+  border: 2.5px solid var(--ink);
+  border-radius: 50%;
+  background: #fff;
+}
+
+.inhalt .w18-stand .ja {
+  border-color: var(--ink);
+  background: #6bbf3a;
+}
+
+.w18-sterne {
+  color: #e09a00;
+  font-size: 1.35em;
+  line-height: 1;
+  letter-spacing: 0.04em;
+  -webkit-text-stroke: 1.2px var(--ink);
+  paint-order: stroke;
+}
+
+.w18-sterne i {
+  color: #d5dbde;
+  font-style: normal;
+}
+
+.w18-frage {
+  margin: 0 0 10px;
+}
+
+.inhalt .w18 button:disabled {
+  cursor: default;
+}
+
+@keyframes w18-nein {
+  25% {
+    transform: translateX(-6px);
+  }
+
+  50% {
+    transform: translateX(5px);
+  }
+
+  75% {
+    transform: translateX(-3px);
+  }
+}
+
+@keyframes w18-ja {
+  40% {
+    transform: scale(1.06);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .w18 .nein:not(.satz):not(li):not(p) {
+    animation: w18-nein 0.3s;
+  }
+
+  .w18-kisten .ja,
+  .w18-abteilungen .ja {
+    animation: w18-ja 0.3s;
+  }
+}
+
+/* ---------- Ziehen mit der Maus (js/rechner/ziehen.js) ---------- */
+.zieh-geist {
+  position: fixed;
+  z-index: 9999;
+  top: 0;
+  left: 0;
+  margin: 0;
+  border: 3px solid #11181b;
+  border-radius: 12px;
+  background: #ffe98a;
+  color: #11181b;
+  font:
+    700 16px/1.25 Poppins,
+    sans-serif;
+  text-align: center;
+  opacity: 0.95;
+  box-shadow: 0 8px 0 #11181b40;
+  pointer-events: none;
+}
+
+.zieh-geist img {
+  max-width: 80%;
+  max-height: 60%;
+}
+
+.zieh-geist.text {
+  padding: 5px 14px;
+}
+
+.zieh-unterwegs {
+  opacity: 0.35;
+}
+
+.inhalt .zieh-ziel {
+  box-shadow: 0 0 0 4px #ffc400;
+}
+
+/* ---------- Fließband ---------- */
+.w18-band {
+  position: relative;
+  min-height: 176px;
+  padding: 14px 0 44px;
+  overflow: hidden;
+  border: var(--rand);
+  border-radius: 14px;
+  background:
+    repeating-radial-gradient(circle at 20px 50%, #dfe5e8 0 5px, #11181b 5.5px 8px, #5d6b73 8.5px 20px) 0
+      100% / 40px 34px repeat-x,
+    linear-gradient(to top, #5d6b73 34px, #11181b 34px 37px, #e8f3f7 37px);
+}
+
+.w18-karten {
+  display: flex;
+  align-items: flex-end;
+  gap: 22px;
+  min-height: 118px;
+  padding-left: clamp(16px, 24%, 240px);
+}
+
+.w18-karte {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 12px;
+  min-height: 74px;
+  max-width: 230px;
+  padding: 8px 14px;
+  border: 2.5px solid var(--ink);
+  border-radius: 10px;
+  background: #fff;
+  font-size: 14px;
+  line-height: 1.25;
+  opacity: 0.5;
+}
+
+.w18-karte img {
+  flex: none;
+  width: 42px;
+  height: 42px;
+}
+
+.w18-karte.vorn {
+  min-height: 112px;
+  max-width: 360px;
+  border-width: 3px;
+  background: #ffe98a;
+  font-size: 19px;
+  opacity: 1;
+  cursor: grab;
+  touch-action: none;
+}
+
+.w18-karte.vorn img {
+  width: 82px;
+  height: 82px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .w18-karte {
+    animation: w18-rutsch 0.32s ease-out;
+  }
+
+  @keyframes w18-rutsch {
+    from {
+      transform: translateX(70px);
+    }
+  }
+}
+
+.w18-leer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 12px;
+  align-self: center;
+  margin: 0;
+  font-size: 19px;
+}
+
+.w18-kisten {
+  display: grid;
+  grid-auto-columns: minmax(0, 1fr);
+  grid-auto-flow: column;
+  gap: 12px;
+  margin-top: 14px;
+}
+
+.inhalt .w18-kisten button {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 92px;
+  padding: 16px 8px 8px;
+  border: var(--rand);
+  border-radius: 6px 6px 14px 14px;
+  background: linear-gradient(to bottom, #11181b 0 9px, #e2b27a 9px);
+  color: var(--ink);
+  font-size: 17px;
+  line-height: 1.2;
+}
+
+.inhalt .w18-kisten button[style] {
+  background: linear-gradient(to bottom, #11181b 0 9px, color-mix(in srgb, var(--k) 38%, #fff) 9px);
+}
+
+.inhalt .w18-kisten button:hover {
+  filter: brightness(1.06);
+}
+
+.w18-kisten small {
+  position: absolute;
+  top: 14px;
+  right: 9px;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.w18-kisten kbd,
+.w18-prozesse kbd {
+  position: absolute;
+  top: 14px;
+  left: 9px;
+  min-width: 24px;
+  padding: 0 5px;
+  border: 2px solid var(--ink);
+  border-radius: 6px;
+  background: #fff;
+  font:
+    700 13px/20px Poppins,
+    sans-serif;
+  text-align: center;
+}
+
+.w18-kisten.fertig {
+  opacity: 0.6;
+  pointer-events: none;
+}
+
+@container spiel (max-width: 560px) {
+  .w18-band {
+    min-height: 158px;
+  }
+
+  .w18-karten {
+    min-height: 100px;
+    padding-left: 12px;
+  }
+
+  .w18-karte.vorn {
+    min-height: 92px;
+    max-width: 290px;
+    font-size: 16px;
+  }
+
+  .w18-karte.vorn img {
+    width: 60px;
+    height: 60px;
+  }
+
+  .w18-kisten {
+    grid-auto-flow: row;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-top: 10px;
+  }
+
+  .inhalt .w18-kisten button {
+    min-height: 58px;
+    padding: 13px 30px 5px 40px;
+    font-size: 15.5px;
+  }
+}
+
+/* ---------- Tabelle zum Belegen ---------- */
+.w18-tafel {
+  overflow: hidden;
+  border: var(--rand);
+  border-radius: 12px;
+  background: var(--ink);
+}
+
+.w18-zeile {
+  display: grid;
+  grid-template-columns: minmax(196px, 1fr) repeat(var(--s), minmax(0, 1fr));
+  gap: 2.5px;
+}
+
+.w18-zeile + .w18-zeile {
+  margin-top: 2.5px;
+}
+
+.w18-zeile > * {
+  display: flex;
+  align-items: center;
+  min-height: 48px;
+  padding: 3px 10px;
+  background: #fff;
+}
+
+.w18-zeile > span {
+  gap: 10px;
+  background: #f3efe4;
+  font-size: 15.5px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.w18-zeile > span img {
+  flex: none;
+  width: 38px;
+  height: 38px;
+}
+
+.w18-zeile > b {
+  min-height: 38px;
+  justify-content: center;
+  background: var(--k, #ffe98a);
+  color: var(--ink);
+  text-align: center;
+  line-height: 1.2;
+}
+
+.w18-zeile > b[style] {
+  color: #fff;
+}
+
+.w18-zeile > div {
+  padding: 4px;
+}
+
+.inhalt .w18-tafel .feld {
+  width: 100%;
+  min-height: 40px;
+  height: 100%;
+  padding: 2px 8px;
+  border: 2.5px dashed #aab4b9;
+  border-radius: 8px;
+  background: #fbfaf6;
+  color: var(--ink);
+  font-size: 14.5px;
+  font-weight: 500;
+  line-height: 1.2;
+}
+
+.inhalt .w18-tafel.wartet .feld:not(:disabled) {
+  border-color: var(--fach);
+  background: #eef7ea;
+}
+
+.inhalt .w18-tafel.wartet .feld:not(:disabled):hover {
+  background: #ffe98a;
+}
+
+.inhalt .w18-tafel .feld.ja {
+  border: 2.5px solid var(--ok);
+  background: #dff3d6;
+  color: var(--ink);
+}
+
+.w18-vorrat {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 8px;
+  min-height: 40px;
+  margin-top: 10px;
+}
+
+.inhalt .w18-vorrat .karte {
+  min-height: 37px;
+  padding: 4px 13px;
+  border: 2.5px solid var(--ink);
+  border-radius: 10px;
+  background: #ffe98a;
+  color: var(--ink);
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.25;
+  cursor: grab;
+  touch-action: none;
+}
+
+.inhalt .w18-vorrat .karte[aria-pressed="true"] {
+  background: var(--fach);
+  color: #fff;
+}
+
+@container spiel (max-width: 560px) {
+  .w18-zeile {
+    grid-template-columns: 104px repeat(var(--s), minmax(0, 1fr));
+  }
+
+  .w18-zeile > * {
+    padding: 4px;
+  }
+
+  .w18-zeile > b {
+    font-size: 14.5px;
+  }
+
+  .w18-zeile > span {
+    flex-direction: column;
+    justify-content: center;
+    gap: 2px;
+    font-size: 12.5px;
+    text-align: center;
+  }
+
+  .w18-zeile > span img {
+    width: 32px;
+    height: 32px;
+  }
+
+  .inhalt .w18-tafel .feld {
+    padding: 2px 4px;
+    font-size: 13px;
+  }
+}
+
+@container spiel (max-width: 400px) {
+  .w18-zeile {
+    grid-template-columns: 88px repeat(var(--s), minmax(0, 1fr));
+  }
+
+  .w18-zeile > b {
+    font-size: 12px;
+  }
+
+  .inhalt .w18-tafel .feld {
+    font-size: 12px;
+  }
+}
+
+/* ---------- Getränkeautomat ---------- */
+.w18-au {
+  display: grid;
+  grid-template-columns: minmax(0, 330px) minmax(0, 1fr);
+  gap: 26px;
+}
+
+.w18-au svg {
+  display: block;
+  width: 100%;
+  max-height: 62vh;
+}
+
+.w18-au svg text {
+  fill: var(--ink);
+  font:
+    700 15px Poppins,
+    sans-serif;
+}
+
+.w18-au svg .klein {
+  font-size: 12px;
+}
+
+.w18-anzeige {
+  display: grid;
+  place-content: center;
+  height: 58px;
+  margin: 0;
+  color: #8ff0a4;
+  font:
+    700 12.5px/1.3 Poppins,
+    sans-serif;
+  text-align: center;
+}
+
+.w18-taste {
+  cursor: pointer;
+}
+
+.w18-taste:hover rect,
+.w18-taste:focus-visible rect {
+  fill: #ffe98a;
+}
+
+.w18-taste:focus-visible {
+  outline: 0;
+}
+
+.w18-taste:active {
+  transform: translateY(2px);
+}
+
+.w18-neben {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 14px;
+}
+
+.w18-log {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-height: 216px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.w18-log li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 2px 10px 2px 3px;
+  border: 2.5px solid var(--ink);
+  border-radius: 20px;
+  background: #fff;
+  font-size: 15.5px;
+}
+
+.w18-log .leer {
+  padding: 8px 14px;
+  border: 2.5px dashed #aab4b9;
+  color: #56646b;
+}
+
+.w18-log b,
+.w18-eva {
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--c, #11181b);
+  color: #fff;
+}
+
+.w18-log .E,
+.w18-eva.e {
+  --c: #3aa01e;
+}
+
+.w18-log .V,
+.w18-eva.v {
+  --c: #1d7ca1;
+}
+
+.w18-log .A,
+.w18-eva.a {
+  --c: #a5140d;
+}
+
+.w18-geld {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0;
+  font-weight: 700;
+}
+
+.inhalt .w18-geld button {
+  flex: none;
+  width: 62px;
+  height: 62px;
+  padding: 0;
+  border: 3.5px solid var(--ink);
+  border-radius: 50%;
+  background: #ffd21f;
+  box-shadow: inset 0 0 0 4px #ffeb94;
+  color: var(--ink);
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.inhalt .w18-geld button + button {
+  box-shadow: inset 0 0 0 7px #dfe5e8;
+}
+
+.inhalt .w18-geld button:hover {
+  transform: translateY(-3px);
+}
+
+.w18-wahl {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.inhalt .w18-wahl.eva button {
+  flex: 1 1 130px;
+  min-height: 54px;
+  border: var(--rand);
+  border-radius: 12px;
+  background: var(--e);
+  color: #fff;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.inhalt .w18-wahl.eva button:nth-child(2) {
+  background: var(--v);
+}
+
+.inhalt .w18-wahl.eva button:nth-child(3) {
+  background: var(--a);
+}
+
+.inhalt .w18-fuss .weiter {
+  border-color: var(--fach);
+  background: var(--fach);
+  color: #fff;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .w18 .faellt {
+    animation: w18-fall 0.45s cubic-bezier(0.5, 0, 0.8, 0.6);
+  }
+
+  @keyframes w18-fall {
+    from {
+      transform: translateY(-190px);
+    }
+  }
+
+  .schlitz.an {
+    animation: w18-schlitz 0.4s;
+  }
+
+  @keyframes w18-schlitz {
+    50% {
+      fill: #ffd21f;
+    }
+  }
+}
+
+@container spiel (max-width: 560px) {
+  .w18-au {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 16px;
+  }
+
+  .inhalt .w18-geld button {
+    width: 54px;
+    height: 54px;
+  }
+
+  .w18-log {
+    min-height: 196px;
+  }
+
+  .w18-log li {
+    font-size: 14px;
+    line-height: 1.25;
+  }
+}
+
+@container spiel (max-width: 370px) {
+  .w18-au {
+    grid-template-columns: 1fr;
+  }
+
+  .w18-au svg {
+    max-width: 260px;
+    margin: 0 auto;
+  }
+}
+
+/* ---------- Kabel anschließen ---------- */
+.w18-ks svg {
+  display: block;
+  width: 100%;
+  max-height: 66vh;
+  touch-action: none;
+  user-select: none;
+}
+
+.w18-geraet rect {
+  fill: #e8f3f7;
+  stroke: var(--ink);
+  stroke-width: 3;
+}
+
+.w18-geraet.fest rect {
+  fill: #dff3d6;
+}
+
+.w18-geraet text {
+  fill: var(--ink);
+  font:
+    700 13.5px Poppins,
+    sans-serif;
+}
+
+/* Wenig Platz: Das Bild nutzt auch den Rand der Karte */
+@container spiel (max-width: 560px) {
+  .w18-ks svg {
+    width: calc(100% + 44px);
+    margin: 0 -22px;
+  }
+
+  .w18-geraet text {
+    font-size: 15.5px;
+  }
+}
+
+@container spiel (max-width: 400px) {
+  .w18-ks svg {
+    width: calc(100% + 26px);
+    margin: 0 -13px;
+  }
+}
+
+.w18-kabel path {
+  fill: none;
+  stroke-linecap: round;
+  pointer-events: none;
+}
+
+.w18-stecker {
+  cursor: grab;
+}
+
+.w18-stecker.fest {
+  cursor: default;
+  pointer-events: none;
+}
+
+/* Vorne sieht man die Form des Steckers. Steckt er, sieht man nur noch die Hülle. */
+.w18-stecker .huelle {
+  display: none;
+}
+
+.w18-stecker.fest .huelle {
+  display: inline;
+}
+
+.w18-stecker.fest > :not(.huelle) {
+  display: none;
+}
+
+.w18-stecker:not(.fest):hover,
+.w18-stecker.wahl,
+.w18-stecker:focus-visible {
+  outline: 0;
+  filter: drop-shadow(0 0 5px #ffc400) drop-shadow(0 0 2px #ffc400);
+}
+
+.w18-buchse {
+  fill: transparent;
+  cursor: pointer;
+}
+
+.w18-buchse:hover,
+.w18-buchse:focus-visible {
+  outline: 0;
+  stroke: #ffe14d;
+  stroke-width: 4;
+}
+
+/* ---------- PC zusammenbauen ---------- */
+.w18-pc svg {
+  display: block;
+  width: 100%;
+  max-height: 46vh;
+}
+
+.w18-pc .zone {
+  fill: transparent;
+}
+
+.w18-pc .wartet .zone {
+  cursor: pointer;
+}
+
+.w18-pc .wartet .zone:hover,
+.w18-pc .wartet .zone:focus-visible {
+  outline: 0;
+  fill: #ffe14d66;
+  stroke: #ffe14d;
+  stroke-width: 4;
+  stroke-dasharray: 10 7;
+}
+
+.w18-pc .laeuft .licht rect,
+.w18-pc .laeuft .knopf circle {
+  fill: #7cf08a;
+  filter: drop-shadow(0 0 7px #7cf08a);
+}
+
+.w18-leise {
+  fill: #7b868b;
+  font:
+    500 16px Poppins,
+    sans-serif;
+}
+
+.w18-regal {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 8px;
+  padding-bottom: 8px;
+  border-bottom: 9px solid #b9773f;
+}
+
+.inhalt .w18-regal .teil {
+  display: flex;
+  flex: 1 1 74px;
+  flex-direction: column;
+  align-items: center;
+  max-width: 128px;
+  min-height: 76px;
+  padding: 4px 1px;
+  border: 2.5px solid var(--ink);
+  border-radius: 10px;
+  background: #fff;
+  color: var(--ink);
+  font-size: 12.5px;
+  line-height: 1.15;
+  cursor: grab;
+  touch-action: none;
+}
+
+.w18-regal .teil[hidden] {
+  display: none;
+}
+
+.w18-regal img {
+  width: 48px;
+  height: 42px;
+  object-fit: contain;
+}
+
+.inhalt .w18-regal .teil:hover,
+.inhalt .w18-regal .teil[aria-pressed="true"] {
+  background: #ffe14d;
+}
+
+/* ---------- Arbeitsspeicher und SSD ---------- */
+.w18-orte:has(.ram) {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  gap: 14px;
+}
+
+.w18-ge section {
+  padding: 12px 14px 14px;
+  border: var(--rand);
+  border-radius: 14px;
+  background: #fff1c9;
+}
+
+.w18-ge .ssd {
+  background: #dcedf5;
+}
+
+.w18-ge h3 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 8px;
+  font-size: 18px;
+}
+
+.w18-ge h3 img {
+  width: 42px;
+  height: 36px;
+}
+
+.w18-ge .blatt {
+  min-height: 178px;
+  padding: 10px 12px;
+  border: 2.5px solid var(--ink);
+  border-radius: 6px;
+  background: #fff;
+  font-size: 15.5px;
+  line-height: 1.4;
+}
+
+.w18-ge .blatt p {
+  margin: 6px 0 0;
+}
+
+.w18-ge textarea {
+  display: block;
+  width: 100%;
+  margin-top: 4px;
+  padding: 4px 6px;
+  border: 2px dashed #aab4b9;
+  border-radius: 6px;
+  font:
+    500 15.5px/1.4 Poppins,
+    sans-serif;
+  resize: none;
+}
+
+.w18-ge .mitte {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 14px;
+}
+
+.w18-ge.aus .ram {
+  background: #5d6b73;
+  color: #fff;
+}
+
+.w18-ge.aus .ram .blatt {
+  background: #11181b;
+  color: #c3ccd1;
+}
+
+.w18-ge .knoepfe {
+  margin: 12px 0 0;
+}
+
+@container spiel (max-width: 560px) {
+  .w18-orte:has(.ram) {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 10px 14px;
+  }
+
+  .w18-ge .mitte {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    flex-direction: row;
+  }
+
+  .w18-ge section {
+    padding: 8px 10px 10px;
+  }
+
+  .w18-ge h3 {
+    font-size: 16px;
+  }
+
+  .w18-ge h3 img {
+    width: 32px;
+    height: 28px;
+  }
+
+  .w18-ge .blatt {
+    min-height: 140px;
+    font-size: 14.5px;
+  }
+}
+
+/* ---------- Wunsch-PC ---------- */
+.w18-kunde {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 10px;
+}
+
+.w18-kunde img {
+  flex: none;
+  width: 92px;
+  height: 84px;
+  object-fit: contain;
+}
+
+.w18-kunde blockquote {
+  position: relative;
+  flex: 1;
+  margin: 0;
+  padding: 10px 16px;
+  border: var(--rand);
+  border-radius: 14px;
+  background: #fff;
+}
+
+.w18-regale {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.w18-regale fieldset {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.w18-regale legend {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 38px;
+  line-height: 1.15;
+  margin-bottom: 4px;
+  padding: 0;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.w18-regale legend img {
+  width: 34px;
+  height: 30px;
+  object-fit: contain;
+}
+
+.inhalt .w18-regale button {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  min-height: 48px;
+  padding: 3px 10px;
+  border: 2.5px solid var(--ink);
+  border-radius: 9px;
+  background: #fff;
+  color: var(--ink);
+  font-size: 15px;
+  line-height: 1.2;
+}
+
+.w18-regale small {
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.inhalt .w18-regale button:hover {
+  background: #ffe98a;
+}
+
+.inhalt .w18-regale button[aria-pressed="true"] {
+  background: var(--fach);
+  color: #fff;
+}
+
+.w18-kasse {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 18px;
+  margin-top: 12px;
+}
+
+.w18-messer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 2px 10px;
+  margin: 0;
+  font-size: 15px;
+}
+
+.w18-messer i,
+.w18-zeit i,
+.w18-uhr,
+.w18-tempo {
+  order: 3;
+  flex: 1 0 100%;
+  height: 16px;
+  overflow: hidden;
+  border: 2.5px solid var(--ink);
+  border-radius: 9px;
+  background: #fff;
+}
+
+.w18-messer u,
+.w18-zeit u,
+.w18-uhr i,
+.w18-tempo i {
+  display: block;
+  height: 100%;
+  background: #6bbf3a;
+  transition: width 0.2s;
+}
+
+.w18-messer.zuviel u {
+  background: #d8342a;
+}
+
+.w18-messer.zuviel b {
+  color: var(--nein);
+}
+
+@container spiel (max-width: 560px) {
+  .w18-kunde img {
+    width: 70px;
+  }
+
+  .w18-regale {
+    gap: 6px;
+  }
+
+  .w18-regale legend {
+    font-size: 13px;
+  }
+
+  .w18-regale legend img {
+    display: none;
+  }
+
+  .inhalt .w18-regale button {
+    padding: 3px 6px;
+    font-size: 13.5px;
+  }
+
+  .w18-regale small {
+    font-size: 11.5px;
+  }
+
+  .w18-kasse {
+    gap: 12px;
+  }
+}
+
+@container spiel (max-width: 400px) {
+  .w18-regale {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .w18-kasse {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+}
+
+/* ---------- Schichten: der Weg durch den Computer ---------- */
+.w18-schichten {
+  display: grid;
+  gap: 8px;
+}
+
+.w18-schichten > div {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 7px 12px;
+  border: var(--rand);
+  border-radius: 12px;
+  background: #efe6fb;
+}
+
+.w18-schichten .s1 {
+  background: #dcedf5;
+}
+
+.w18-schichten .s2 {
+  gap: 8px;
+  background: #e6e9eb;
+}
+
+.inhalt .w18-schichten .s2 button {
+  font-size: 14px;
+}
+
+.w18-schichten > div > span {
+  flex: none;
+  width: 134px;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.inhalt .w18-schichten button {
+  position: relative;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  min-width: 0;
+  min-height: 80px;
+  padding: 5px 4px;
+  border: 2.5px solid var(--ink);
+  border-radius: 10px;
+  background: #fff;
+  color: var(--ink);
+  font-size: 15px;
+  line-height: 1.15;
+}
+
+.w18-schichten img {
+  flex: none;
+  width: 42px;
+  height: 42px;
+  object-fit: contain;
+}
+
+.inhalt .w18-schichten button:hover {
+  background: #ffe98a;
+}
+
+.inhalt .w18-schichten .an {
+  background: #ffe14d;
+}
+
+.w18-schichten i {
+  position: absolute;
+  top: -9px;
+  right: -7px;
+  min-width: 27px;
+  padding: 0 6px;
+  border: 2.5px solid var(--ink);
+  border-radius: 15px;
+  background: var(--fach);
+  color: #fff;
+  font:
+    700 14px/22px Poppins,
+    sans-serif;
+  text-align: center;
+}
+
+.w18-schichten i:empty {
+  display: none;
+}
+
+@container spiel (max-width: 560px) {
+  .w18-schichten > div {
+    flex-wrap: wrap;
+    gap: 5px 7px;
+    padding: 5px 9px 8px;
+  }
+
+  .w18-schichten > div > span {
+    width: 100%;
+    font-size: 14.5px;
+  }
+
+  .inhalt .w18-schichten button {
+    min-height: 72px;
+    font-size: 13px;
+  }
+
+  .inhalt .w18-schichten .s2 button {
+    font-size: 12.5px;
+  }
+
+  .w18-schichten img {
+    width: 36px;
+    height: 36px;
+  }
+}
+
+@container spiel (max-width: 400px) {
+  .inhalt .w18-schichten .s2 button {
+    flex: 1 1 92px;
+  }
+}
+
+/* ---------- Zentrale ---------- */
+.w18-anfrage {
+  display: grid;
+  grid-template-columns: 170px minmax(0, 1fr);
+  align-items: center;
+  gap: 18px;
+  min-height: 150px;
+}
+
+.w18-anfrage figure {
+  display: grid;
+  place-items: center;
+  height: 150px;
+  margin: 0;
+}
+
+.w18-anfrage figure img {
+  width: 134px;
+  transition: transform 0.35s;
+}
+
+.w18-blase {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  min-height: 104px;
+  padding: 12px 20px;
+  border: var(--rand);
+  border-radius: 16px;
+  background: #fff;
+  font-size: 19px;
+}
+
+.w18-blase::before {
+  content: "";
+  position: absolute;
+  top: calc(50% - 12px);
+  left: -14px;
+  width: 22px;
+  height: 22px;
+  border: solid var(--ink);
+  border-width: 0 0 3px 3px;
+  background: inherit;
+  transform: rotate(45deg);
+}
+
+.w18-blase img {
+  flex: none;
+  width: 68px;
+  height: 68px;
+}
+
+.w18-blase p {
+  margin: 0;
+}
+
+.w18-blase p b:first-child:not(.w18-leer b) {
+  display: block;
+  font-size: 15px;
+}
+
+.w18-uhr {
+  margin: 8px 0 0;
+}
+
+.w18-abteilungen {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.inhalt .w18-abteilungen button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-height: 132px;
+  padding: 8px 6px;
+  border: var(--rand);
+  border-radius: 12px;
+  background: #dcedf5;
+  color: var(--ink);
+  font-size: 17px;
+  line-height: 1.2;
+}
+
+.w18-abteilungen img {
+  width: 50px;
+  height: 46px;
+  margin-bottom: 4px;
+  object-fit: contain;
+}
+
+.w18-abteilungen small {
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.inhalt .w18-abteilungen button:hover {
+  background: #ffe98a;
+}
+
+@container spiel (max-width: 560px) {
+  .w18-anfrage {
+    grid-template-columns: 96px minmax(0, 1fr);
+    min-height: 116px;
+  }
+
+  .w18-anfrage figure {
+    height: 100px;
+  }
+
+  .w18-anfrage figure img {
+    width: 86px;
+  }
+
+  .w18-blase {
+    gap: 12px;
+    min-height: 92px;
+    padding: 9px 14px;
+    font-size: 16px;
+    line-height: 1.35;
+  }
+
+  .w18-blase img {
+    width: 48px;
+    height: 48px;
+  }
+
+  .w18-abteilungen {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 8px;
+    margin-top: 10px;
+  }
+
+  .inhalt .w18-abteilungen button {
+    grid-column: span 2;
+    min-height: 98px;
+    padding: 5px 6px;
+    font-size: 15.5px;
+  }
+
+  .inhalt .w18-abteilungen button:nth-child(n + 4) {
+    grid-column: span 3;
+  }
+
+  .w18-abteilungen img {
+    width: 38px;
+    height: 34px;
+    margin-bottom: 1px;
+  }
+}
+
+@container spiel (max-width: 400px) {
+  .inhalt .w18-abteilungen button {
+    padding: 5px 3px;
+    font-size: 14.5px;
+  }
+
+  .w18-abteilungen small {
+    font-size: 12px;
+  }
+}
+
+/* ---------- Platz im Arbeitsspeicher ---------- */
+.w18-riegel {
+  display: grid;
+  grid-template-columns: repeat(var(--n), minmax(0, 1fr));
+  gap: 6px;
+  padding: 14px 14px 26px;
+  border: var(--rand);
+  border-radius: 8px;
+  background: linear-gradient(to top, #ffd21f 12px, #11181b 12px 15px, #2f8a5b 15px);
+}
+
+.w18-riegel i {
+  height: clamp(34px, 7vh, 58px);
+  border: 2.5px solid var(--ink);
+  border-radius: 6px;
+}
+
+.w18-riegel .frei {
+  border-style: dashed;
+  background: #ffffff33;
+}
+
+.w18-offen {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.inhalt .w18-offen button {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 48px;
+  padding: 4px 14px 4px 10px;
+  border: 2.5px solid var(--ink);
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--k) 45%, #fff);
+  color: var(--ink);
+  font-size: 16px;
+}
+
+.w18-offen small {
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.w18-offen span {
+  font-weight: 700;
+}
+
+.inhalt .w18-offen button:hover {
+  filter: brightness(1.07);
+}
+
+.inhalt .w18-offen .neu {
+  margin-left: auto;
+  border-width: 3.5px;
+  box-shadow: 0 0 0 3px #ffe14d;
+}
+
+/* ---------- Jongleur ---------- */
+.w18-prozesse {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.inhalt .w18-prozesse button {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  min-height: 170px;
+  padding: 16px 8px 12px;
+  border: var(--rand);
+  border-radius: 14px;
+  background: #fff;
+  color: var(--ink);
+  font-size: 15.5px;
+  line-height: 1.2;
+  touch-action: manipulation;
+}
+
+.w18-prozesse kbd {
+  top: 8px;
+  left: 8px;
+}
+
+.w18-prozesse img {
+  width: 76px;
+  height: 72px;
+}
+
+.w18-prozesse .balken {
+  width: 100%;
+  height: 18px;
+  margin-top: auto;
+  overflow: hidden;
+  border: 2.5px solid var(--ink);
+  border-radius: 9px;
+}
+
+.w18-prozesse .balken i {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: #6bbf3a;
+}
+
+.inhalt .w18-prozesse .knapp {
+  background: #fde3df;
+}
+
+.w18-prozesse .knapp .balken i {
+  background: #d8342a;
+}
+
+.inhalt .w18-prozesse .an {
+  background: #ffe14d;
+}
+
+.w18-zeit {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 2px 10px;
+  margin: 12px 0;
+  font-weight: 700;
+}
+
+@container spiel (max-width: 560px) {
+  .w18-prozesse {
+    gap: 6px;
+  }
+
+  .inhalt .w18-prozesse button {
+    min-height: 130px;
+    padding: 30px 4px 8px;
+    font-size: 13px;
+  }
+
+  .w18-prozesse img {
+    width: 46px;
+    height: 46px;
+  }
+}
+
+@container spiel (max-width: 400px) {
+  .inhalt .w18-prozesse button {
+    padding-inline: 2px;
+    font-size: 11.5px;
+  }
+}
+
+/* ---------- Task-Manager ---------- */
+.w18-fenster {
+  overflow: hidden;
+  border: var(--rand);
+  border-radius: 12px;
+  background: #fff;
+}
+
+.w18-titel {
+  margin: 0;
+  padding: 5px 14px;
+  border-bottom: var(--rand);
+  background: #4a555c;
+  color: #fff;
+}
+
+.w18-liste {
+  overflow-x: auto;
+}
+
+.w18-liste table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 15.5px;
+}
+
+.w18-liste th {
+  padding: 0;
+  border-bottom: 2.5px solid var(--ink);
+  text-align: left;
+}
+
+.inhalt .w18-liste th button {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+  min-height: 38px;
+  padding: 2px 12px;
+  border: 0;
+  border-radius: 0;
+  background: #e8f3f7;
+  color: var(--ink);
+  font-size: 14.5px;
+}
+
+.inhalt .w18-liste th button:hover,
+.inhalt .w18-liste th button[aria-pressed="true"] {
+  background: #ffe98a;
+}
+
+.w18-liste td {
+  padding: 5px 12px;
+  border-bottom: 1.5px solid #dde3e6;
+  white-space: nowrap;
+}
+
+.w18-liste td[style] {
+  background: rgb(255 176 0 / calc(var(--h) * 0.8));
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.w18-liste tbody tr {
+  cursor: pointer;
+}
+
+.w18-liste tbody tr:hover {
+  background: #f3f7f9;
+}
+
+.w18-liste tr[aria-selected="true"] td {
+  background: #bfe0f2;
+}
+
+.w18-unten {
+  display: flex;
+  justify-content: flex-end;
+  margin: 0;
+  padding: 9px 12px;
+}
+
+/* Die Spalte „Status“ fällt weg, damit Prozessor und Speicher zu sehen sind */
+@container spiel (max-width: 560px) {
+  .w18-liste th:nth-child(2),
+  .w18-liste td:nth-child(2) {
+    display: none;
+  }
+
+  .inhalt .w18-liste th button,
+  .w18-liste td {
+    padding-inline: 7px;
+  }
+
+  .inhalt .w18-liste th button {
+    font-size: 13px;
+  }
+
+  .w18-liste table {
+    font-size: 14px;
+  }
+}
+
+/* ---------- Wettrechnen ---------- */
+.w18-gegner {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  gap: 20px;
+}
+
+.w18-gegner figure {
+  margin: 0;
+  text-align: center;
+}
+
+.w18-gegner svg {
+  display: block;
+  width: 100%;
+  max-width: 340px;
+  max-height: 34vh;
+  margin: 0 auto;
+}
+
+.w18-gegner figcaption {
+  margin: 4px 0;
+  font-weight: 700;
+}
+
+.w18-tempo {
+  max-width: 300px;
+  margin: 0 auto;
+}
+
+.w18-tempo i {
+  width: 0;
+  background: #d8342a;
+  transition: none;
+}
+
+.w18-we .knoepfe {
+  margin: 14px 0 0;
+}
+
+.w18-gegner .relais rect {
+  fill: #c3ccd1;
+}
+
+.w18-gegner .relais .an {
+  fill: #ffd21f;
+}
+
+.w18-gegner text {
+  fill: #8ff0a4;
+  font:
+    700 17px Poppins,
+    sans-serif;
+}
+
+.w18-punkte {
+  font-size: 40px;
+  white-space: nowrap;
+}
+
+.w18-gegner .du {
+  text-align: center;
+}
+
+.w18-gegner .aufgabe {
+  margin: 0 0 10px;
+  font-size: 34px;
+  font-weight: 700;
+}
+
+.w18-gegner form {
+  justify-content: center;
+}
+
+.wz .w18-gegner form input {
+  flex: 0 1 130px;
+  width: 130px;
+  font-size: 24px;
+  text-align: center;
+}
+
+@container spiel (max-width: 560px) {
+  .w18-gegner {
+    gap: 12px;
+  }
+
+  .w18-gegner .aufgabe {
+    font-size: 26px;
+  }
+
+  .w18-punkte {
+    font-size: 30px;
+  }
+}
+
+@container spiel (max-width: 400px) {
+  .w18-gegner {
+    grid-template-columns: 1fr;
+    gap: 10px;
+    text-align: center;
+  }
+}
+
+/* ---------- Schätzen und Stromrechner ---------- */
+.w18-schaetz {
+  display: grid;
+  grid-template-columns: 170px minmax(0, 1fr);
+  align-items: center;
+  gap: 24px;
+}
+
+.w18-schaetz figure {
+  margin: 0;
+}
+
+.w18-schaetz img {
+  width: 100%;
+}
+
+.w18-schaetz .w18-frage {
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.w18-wert {
+  margin: 0 0 6px;
+  font-size: 24px;
+}
+
+.w18-skala {
+  position: relative;
+}
+
+.w18 input[type="range"] {
+  flex: 1;
+  width: 100%;
+  min-width: 90px;
+  height: 30px;
+  margin: 0;
+  accent-color: var(--fach);
+  cursor: pointer;
+}
+
+.w18-skala i {
+  position: absolute;
+  top: -14px;
+  width: 20px;
+  height: 20px;
+  margin-left: -10px;
+  background: #d8342a;
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+}
+
+.w18-enden {
+  display: flex;
+  justify-content: space-between;
+  margin: 0;
+  font-size: 14px;
+}
+
+.w18-sa .knoepfe {
+  margin: 14px 0 0;
+}
+
+@container spiel (max-width: 560px) {
+  .w18-schaetz {
+    grid-template-columns: 116px minmax(0, 1fr);
+    gap: 18px;
+  }
+
+  .w18-schaetz .w18-frage {
+    font-size: 18px;
+  }
+}
+
+.w18-geraete {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.inhalt .w18-geraete button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 8px 6px;
+  border: var(--rand);
+  border-radius: 12px;
+  background: #fff;
+  color: var(--ink);
+  font-size: 15.5px;
+  line-height: 1.25;
+}
+
+.w18-geraete img {
+  width: 64px;
+  height: 58px;
+  object-fit: contain;
+}
+
+.w18-geraete small {
+  font-weight: 500;
+}
+
+.inhalt .w18-geraete button:hover {
+  background: #ffe98a;
+}
+
+.inhalt .w18-geraete button[aria-pressed="true"] {
+  background: #ffe14d;
+}
+
+.w18 .w18-regler {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 12px 0;
+  font-weight: 700;
+}
+
+.w18-regler output {
+  min-width: 44px;
+  padding: 2px 8px;
+  border: 2.5px solid var(--ink);
+  border-radius: 8px;
+  background: #fff;
+  text-align: center;
+}
+
+.w18-rechnung {
+  padding: 8px 16px;
+  border: var(--rand);
+  border-radius: 12px;
+  background: #fff3c4;
+}
+
+.w18-rechnung p {
+  max-width: none;
+  margin: 2px 0;
+}
+
+.wz .w18-rechnung .gross {
+  font-size: 1.15em;
+}
+
+.w18 .w18-eingabe {
+  align-items: center;
+  margin-top: 12px;
+}
+
+.wz .w18-eingabe input {
+  flex: 0 1 140px;
+}
+
+@container spiel (max-width: 560px) {
+  .w18-geraete {
+    gap: 7px;
+  }
+
+  .inhalt .w18-geraete button {
+    padding: 6px 3px;
+    font-size: 13.5px;
+  }
+
+  .w18-geraete img {
+    width: 48px;
+    height: 44px;
+  }
+}
+
+@container spiel (max-width: 400px) {
+  .w18-geraete {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* ---------- Datenblöcke ---------- */
+.w18-db {
+  display: grid;
+  grid-template-columns: minmax(240px, 0.8fr) minmax(0, 1.4fr);
+  gap: 0 26px;
+}
+
+.w18-db .w18-fuss {
+  grid-column: 1 / -1;
+}
+
+.w18-verz table {
+  width: 100%;
+  border: var(--rand);
+  border-collapse: collapse;
+  background: #fff;
+}
+
+.w18-verz th,
+.w18-verz td {
+  padding: 7px 12px;
+  border: 2px solid var(--ink);
+  text-align: left;
+}
+
+.w18-verz thead th {
+  background: #e8f3f7;
+}
+
+.w18-verz tbody th {
+  white-space: nowrap;
+}
+
+.w18-verz i {
+  display: inline-block;
+  width: 18px;
+  height: 18px;
+  margin-right: 9px;
+  border: 2px solid var(--ink);
+  border-radius: 4px;
+  vertical-align: -3px;
+}
+
+.w18-platte {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 7px;
+  padding: 12px;
+  border: var(--rand);
+  border-radius: 14px;
+  background: #4a555c;
+}
+
+.inhalt .w18-platte button {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: clamp(42px, 7.6vh, 62px);
+  padding: 8px 0 0;
+  border: 2.5px solid var(--ink);
+  border-radius: 7px;
+  background: #fff;
+  color: var(--ink);
+  font-size: 19px;
+}
+
+.w18-platte small {
+  position: absolute;
+  top: 2px;
+  left: 6px;
+  font-size: 12px;
+}
+
+.inhalt .w18-platte .frei {
+  border-style: dashed;
+  background: #dfe5e8;
+}
+
+.inhalt .w18-platte .geloescht {
+  border-style: dashed;
+  background: repeating-linear-gradient(45deg, #f7b6c2 0 7px, #dfe5e8 7px 14px);
+}
+
+.inhalt .w18-platte button:hover {
+  box-shadow: 0 0 0 3px #ffe14d;
+}
+
+@container spiel (max-width: 560px) {
+  .w18-db {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+  }
+
+  .w18-verz th,
+  .w18-verz td {
+    padding: 4px 12px;
+  }
+
+  .w18-platte {
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+    gap: 6px;
+    padding: 9px;
+  }
+}
+
+@container spiel (max-width: 400px) {
+  .w18-platte {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+}
+
+/* ---------- Postfach ---------- */
+.w18-po {
+  display: grid;
+  grid-template-columns: 250px minmax(0, 1fr);
+  gap: 0 16px;
+}
+
+.w18-po .w18-fuss {
+  grid-column: 1 / -1;
+}
+
+.w18-eingang {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.inhalt .w18-eingang button {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  width: 100%;
+  min-height: 0;
+  padding: 5px 12px;
+  border: 2.5px solid var(--ink);
+  border-radius: 9px;
+  background: #fff;
+  color: var(--ink);
+  font-size: 14.5px;
+  line-height: 1.3;
+  text-align: left;
+}
+
+.w18-eingang span {
+  overflow: hidden;
+  max-width: 100%;
+  font-weight: 500;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.inhalt .w18-eingang button[aria-current="true"] {
+  background: #ffe14d;
+}
+
+.w18-eingang .falle b::after,
+.w18-eingang .echt b::after {
+  content: " ✓";
+  color: var(--ok);
+}
+
+.inhalt .w18-eingang .falle:not([aria-current="true"]) {
+  background: #fde3df;
+}
+
+.inhalt .w18-eingang .echt:not([aria-current="true"]) {
+  background: #dff3d6;
+}
+
+.w18-mail {
+  display: flex;
+  flex-direction: column;
+  min-height: 316px;
+  border: var(--rand);
+  border-radius: 12px;
+  background: #fff;
+  font-size: 16px;
+}
+
+.w18-mail .kopf {
+  padding: 10px 18px 8px;
+  border-bottom: 2.5px solid var(--ink);
+  background: #e8f3f7;
+  border-radius: 9px 9px 0 0;
+}
+
+.w18-mail .kopf p {
+  max-width: none;
+  margin: 0;
+  font-size: 15px;
+  overflow-wrap: anywhere;
+}
+
+.w18-mail h3 {
+  margin: 2px 0 0;
+  font-size: 19px;
+}
+
+.w18-text {
+  flex: 1;
+  padding: 12px 18px;
+}
+
+.w18-text p {
+  margin: 0 0 8px;
+}
+
+.w18-text .link {
+  color: #0b5aa8;
+  text-decoration: underline;
+}
+
+.w18-text .anhang {
+  display: inline-block;
+  padding: 3px 12px;
+  border: 2px solid var(--ink);
+  border-radius: 8px;
+  background: #f3efe4;
+  font-weight: 700;
+}
+
+.w18-mail .unten {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 10px 18px 14px;
+}
+
+.w18-mail mark {
+  background: none;
+  color: inherit;
+}
+
+.w18-mail.sucht {
+  cursor: help;
+}
+
+.w18-mail mark.da {
+  padding: 0 4px;
+  border-radius: 5px;
+  background: #ffc2ba;
+  box-shadow: 0 0 0 2px #d8342a;
+}
+
+@container spiel (max-width: 560px) {
+  .w18-po {
+    grid-template-columns: minmax(0, 0.7fr) minmax(0, 1fr);
+    gap: 0 10px;
+  }
+
+  .inhalt .w18-eingang button {
+    padding: 4px 9px;
+    font-size: 13.5px;
+  }
+
+  .w18-mail {
+    font-size: 15px;
+  }
+
+  .w18-mail .kopf {
+    padding: 7px 12px 6px;
+  }
+
+  .w18-mail .kopf p {
+    font-size: 13.5px;
+    line-height: 1.3;
+  }
+
+  .w18-mail h3 {
+    font-size: 17px;
+  }
+
+  .w18-text {
+    padding: 9px 12px;
+  }
+
+  .w18-mail .unten {
+    gap: 8px;
+    padding: 6px 12px 12px;
+  }
+}
+
+@container spiel (max-width: 400px) {
+  .w18-po {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+
+  .w18-mail {
+    min-height: 0;
+  }
+}
+
+/* ---------- Wurm ---------- */
+.w18-wu svg {
+  display: block;
+  width: 100%;
+  max-height: 50vh;
+  border: var(--rand);
+  border-radius: 14px;
+  background: #e8f3f7;
+}
+
+.w18-wu path {
+  fill: none;
+  stroke: #6b7a82;
+  stroke-width: 5;
+}
+
+.w18-wu path.krank {
+  stroke: #d8342a;
+}
+
+.w18-wu .pc rect {
+  fill: #fff;
+  stroke: var(--ink);
+  stroke-width: 3.5;
+}
+
+.w18-wu .pc .fuss {
+  fill: #4a555c;
+}
+
+.w18-wu .frei {
+  cursor: pointer;
+}
+
+.w18-wu .pc.frei:hover rect:not(.fuss),
+.w18-wu .pc.frei:focus-visible rect:not(.fuss) {
+  fill: #ffe14d;
+}
+
+.w18-wu .pc:focus-visible {
+  outline: 0;
+}
+
+.w18-wu .pc.sicher rect:not(.fuss) {
+  fill: #6bbf3a;
+}
+
+.w18-wu .pc.krank rect:not(.fuss) {
+  fill: #fbd0ca;
+}
+
+.w18-wu .haken {
+  stroke: #fff;
+  stroke-width: 6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.w18-wu text {
+  fill: var(--ink);
+  font:
+    700 17px Poppins,
+    sans-serif;
+}
+
+.w18-legende {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 20px;
+  max-width: none;
+  margin: 10px 0 0;
+  font-size: 15px;
+}
+
+.w18-legende span::before {
+  content: "";
+  display: inline-block;
+  width: 20px;
+  height: 15px;
+  margin-right: 7px;
+  border: 2.5px solid var(--ink);
+  border-radius: 4px;
+  background: #fff;
+  vertical-align: -2px;
+}
+
+.w18-legende .sicher::before {
+  background: #6bbf3a;
+}
+
+.w18-legende .krank::before {
+  background: #fbd0ca;
+}
+
+.w18-legende button {
+  margin-left: auto;
+}
+
+/* ---------- Sicherungskopien ---------- */
+.w18-ba .w18-orte {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.inhalt .w18-ba .w18-orte button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  min-height: 150px;
+  padding: 10px 6px;
+  border: var(--rand);
+  border-radius: 12px;
+  background: #fff;
+  color: var(--ink);
+  font-size: 14.5px;
+  line-height: 1.25;
+}
+
+.w18-ba .w18-orte img {
+  width: 72px;
+  height: 66px;
+  object-fit: contain;
+}
+
+.inhalt .w18-ba .w18-orte button:hover {
+  background: #ffe98a;
+}
+
+.inhalt .w18-ba .w18-orte button[aria-pressed="true"] {
+  background: #dff3d6;
+  box-shadow: 0 0 0 4px #6bbf3a;
+}
+
+.w18-ba .test {
+  pointer-events: none;
+}
+
+.w18-probe {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 7px;
+  margin-top: 12px;
+}
+
+.w18-probe[hidden] {
+  display: none;
+}
+
+.w18-probe p {
+  display: grid;
+  grid-template-columns: 38px minmax(0, 1fr);
+  align-items: center;
+  gap: 12px;
+  max-width: none;
+  margin: 0;
+  padding: 3px 14px 3px 8px;
+  border: 2.5px solid var(--ink);
+  border-radius: 10px;
+  background: #dff3d6;
+  font-size: 15.5px;
+  line-height: 1.25;
+}
+
+.w18-probe .nein {
+  background: #fde3df;
+}
+
+.w18-probe img {
+  width: 38px;
+  height: 38px;
+}
+
+.w18-probe b {
+  display: block;
+}
+
+.w18-ba .knoepfe {
+  margin: 12px 0 0;
+}
+
+@container spiel (max-width: 560px) {
+  .w18-probe {
+    grid-template-columns: 1fr;
+    gap: 5px;
+  }
+
+  .w18-ba .w18-orte {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .inhalt .w18-ba .w18-orte button {
+    gap: 3px;
+    min-height: 104px;
+    padding: 6px;
+    font-size: 13.5px;
+  }
+
+  .w18-ba .w18-orte img {
+    width: 52px;
+    height: 48px;
+  }
+}
+
+/* ---------- Passwörter ---------- */
+.w18-kn .w18-frage {
+  max-width: none;
+  font-size: 19px;
+}
+
+.wz .w18-kn form input {
+  flex: 0 1 220px;
+  font:
+    700 24px "DejaVu Mono",
+    ui-monospace,
+    Consolas,
+    monospace;
+  letter-spacing: 0.12em;
+}
+
+.w18-schloss {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 26px;
+  max-width: none;
+  margin: 16px 0;
+  padding: 14px 22px;
+  border: var(--rand);
+  border-radius: 14px;
+  background: #11181b;
+  color: #8ff0a4;
+  font-variant-numeric: tabular-nums;
+}
+
+.w18-schloss b {
+  font:
+    700 44px/1.1 "DejaVu Mono",
+    ui-monospace,
+    Consolas,
+    monospace;
+  letter-spacing: 0.12em;
+}
+
+.w18-schloss.offen {
+  background: #5a1510;
+  color: #ffd8d2;
+}
+
+.w18-arten {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+}
+
+.inhalt .w18-arten button {
+  border: 2.5px solid var(--ink);
+  border-radius: 10px;
+  background: #fff;
+  color: var(--ink);
+  font-weight: 500;
+}
+
+.inhalt .w18-arten button[aria-pressed="true"] {
+  background: var(--fach);
+  color: #fff;
+  font-weight: 700;
+}
+
+.w18-dauer {
+  max-width: none;
+  margin: 14px 0 0;
+  padding: 12px 20px;
+  border: var(--rand);
+  border-radius: 14px;
+  background: #fde3df;
+}
+
+.w18-dauer.sicher {
+  background: #dff3d6;
+}
+
+.wz .w18-dauer .gross {
+  display: block;
+  font-size: 28px;
+}
+
+.w18-me .w18-frage {
+  max-width: none;
+  font-size: 22px;
+}
+
+.wz .w18-me form input {
+  flex: 1 1 320px;
+  max-width: 620px;
+}
+
+.w18-ergebnis {
+  margin: 14px 0 8px;
+}
+
+.w18-ergebnis b {
+  display: inline-block;
+  min-width: 180px;
+  min-height: 1.5em;
+  padding: 2px 14px;
+  border: 2.5px solid var(--ink);
+  border-radius: 9px;
+  background: #11181b;
+  color: #8ff0a4;
+  font:
+    700 22px/1.5 "DejaVu Mono",
+    ui-monospace,
+    Consolas,
+    monospace;
+}
+
+.w18-regeln {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.w18-regeln li {
+  padding: 3px 13px;
+  border: 2.5px solid var(--ink);
+  border-radius: 18px;
+  background: #fff;
+  font-size: 15px;
+}
+
+.w18-regeln .ja {
+  background: #dff3d6;
+}
+
+.w18-regeln .ja::before {
+  content: "✓ ";
+  color: var(--ok);
+  font-weight: 700;
+}
+
+.w18-regeln .nein {
+  background: #fde3df;
+  font-weight: 700;
+}
+
+.w18-pw .w18-regeln {
+  margin-top: 12px;
+}
+
+.w18-pw textarea {
+  display: block;
+  width: 100%;
+  padding: 10px 16px;
+  border: var(--rand);
+  border-radius: 12px;
+  font:
+    700 24px/1.4 "DejaVu Mono",
+    ui-monospace,
+    Consolas,
+    monospace;
+  resize: none;
+}
+
+/* ---------- Kleine Bausteine in den Texten ---------- */
+/* E, V und A im Kreis */
+.w18-eva {
+  width: 1.55em;
+  height: 1.55em;
+  font-weight: 700;
+  vertical-align: middle;
+}
+
+/* Reihe aus Bildern mit Unterschrift */
+.ks-reihe {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 12px 0;
+}
+
+.ks-reihe figure {
+  flex: 1 1 110px;
+  max-width: 190px;
+  margin: 0;
+  padding: 10px 8px 7px;
+  border: 3px solid var(--ink);
+  border-radius: 12px;
+  background: #fff;
+  text-align: center;
+}
+
+.ks-reihe img {
+  display: block;
+  width: 74px;
+  height: 70px;
+  margin: 0 auto 5px;
+  border: 0;
+  object-fit: contain;
+}
+
+.ks-reihe figcaption {
+  font-size: 15px;
+  line-height: 1.25;
+}
+
+.ks-reihe b {
+  display: block;
+}
+
+/* Hohe Bilder: beim Entdecken (werkzeuge-1-2.js) steht der Text daneben, beim Suchen (werkzeuge-1-5.js) wird das Bild
+   schmaler */
+.ed-hoch {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 0 34px;
+}
+
+.ed-hoch .ed {
+  grid-row: 1 / 3;
+}
+
+.ed-hoch .ed svg {
+  max-height: 74vh;
+}
+
+.ed-hoch .satz {
+  align-self: end;
+  min-height: 6.4em;
+}
+
+.ed-hoch .knoepfe {
+  align-self: start;
+}
+
+.w15-st.hoch {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 34px;
+}
+
+@media (max-width: 720px) {
+  .ed-hoch,
+  .w15-st.hoch {
+    grid-template-columns: 1fr;
+  }
+
+  .ed-hoch .ed {
+    grid-row: auto;
+  }
+}
+
+/* Pfad oder Dateiname groß im Text */
+.ks-pfad {
+  display: inline-block;
+  margin: 2px 0 10px;
+  padding: 7px 18px;
+  border: 3px solid var(--ink);
+  border-radius: 10px;
+  background: #11181b;
+  color: #8ff0a4;
+  font:
+    700 20px/1.4 "DejaVu Mono",
+    ui-monospace,
+    Consolas,
+    monospace;
+}
+
+.ks-pfad b {
+  color: #ffe14d;
+}
+
+/* Kleine Bilder auf den Karten vom Zeitstrahl */
+.ks-klein {
+  display: inline-block;
+  width: 40px;
+  height: 38px;
+  margin: 0 8px 0 0;
+  object-fit: contain;
+  vertical-align: middle;
+}
+
+/* Drei Zahlen der Backup-Regel als große Kreise */
+.ks-321 {
+  display: grid;
+  gap: 10px;
+  margin: 14px 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ks-321 li {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin: 0;
+}
+
+.ks-321 b {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 58px;
+  height: 58px;
+  border: 3px solid var(--ink);
+  border-radius: 50%;
+  background: #3aa01e;
+  color: #fff;
+  font-size: 30px;
+}
+
+.ks-321 li:nth-child(2) b {
+  background: #1d7ca1;
+}
+
+.ks-321 li:nth-child(3) b {
+  background: #a5140d;
+}
