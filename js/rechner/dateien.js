@@ -23,7 +23,12 @@
                  nach      danach muss die Liste sortiert sein: name, art, kb oder datum
                  leer      true: In diesem Ordner darf nichts mehr übrig sein (zusammen mit pfad)
                  tipp      Tipp zu genau diesem Auftrag
-   Pfade schreibt man in den Inhalten mit /, auf der Seite erscheinen sie wie in Windows mit \. */
+   Pfade schreibt man in den Inhalten mit /, auf der Seite erscheinen sie wie in Windows mit \.
+
+   Ohne auftraege ist es ein Dateimanager, der nichts prüft. So benutzen ihn die Leistungsnachweise:
+   geaendert   Funktion, bekommt nach jedem Schritt den Stand { laufwerke, korb }. Darin ist [Name, [Inhalt]] ein Ordner
+               und [Name, Nummer] eine Datei. Die Nummern gehören zu den Dateien in baum, von oben nach unten gezählt
+   stand       so ein Stand, um später weiterzumachen */
 {
   const VERBOTEN = /[\\/:*?"<>|]/;
   const ARTEN = {
@@ -66,9 +71,25 @@
   function laufwerk(d) {
     const wurzel = { name: "", vater: null, kinder: [] };
     wurzel.kinder = Object.entries(d.baum).map(([n, b]) => baue(n, b, wurzel));
+    const korb = { name: "Papierkorb", kinder: [], vater: null };
+    const D = [];
+    const zaehle = k => (k.kinder ? k.kinder.forEach(zaehle) : (k.nr = D.push(k) - 1));
+    zaehle(wurzel);
+    if (d.stand) {
+      const hole =
+        vater =>
+        ([name, x, herkunft]) => {
+          const k = Array.isArray(x) ? { name, vater } : { ...D[x], name, vater };
+          if (Array.isArray(x)) k.kinder = x.map(hole(k));
+          if (herkunft) k.herkunft = herkunft;
+          return k;
+        };
+      wurzel.kinder = d.stand.laufwerke.map(hole(wurzel));
+      korb.kinder = d.stand.korb.map(hole(korb));
+    }
     const S = {
       wurzel,
-      korb: { name: "Papierkorb", kinder: [], vater: null },
+      korb,
       ort: null,
       geoeffnet: "",
       versuch: "",
@@ -80,6 +101,10 @@
     S.ort = finde(S, d.ort) || wurzel.kinder[0];
     return S;
   }
+  const abbild = S => {
+    const kurz = k => [k.name, k.kinder ? k.kinder.map(kurz) : k.nr, ...(k.herkunft ? [k.herkunft] : [])];
+    return { laufwerke: S.wurzel.kinder.map(kurz), korb: S.korb.kinder.map(kurz) };
+  };
   const kind = (k, n) => k.kinder?.find(x => x.name.toLowerCase() == n.toLowerCase());
   // Pfad mit / von oben nach unten durchgehen
   function finde(S, p) {
@@ -233,9 +258,9 @@
         ["ein", "Einfügen", "Strg + V"],
         ["weg", "Löschen", "Entf"],
       ];
-      el.innerHTML = `<div class="dm-auftrag" data-nr="0"></div><div class="dm" tabindex="-1"><div class="dm-oben"><button type="button" data-k="zurueck" aria-label="Zurück" title="Zurück">←</button><button type="button" data-k="hoch" aria-label="Ein Ordner nach oben" title="Ein Ordner nach oben">↑</button><button type="button" data-k="undo" aria-label="Rückgängig" title="Rückgängig (Strg + Z)">↶</button><nav class="dm-pfad" aria-label="Pfad"></nav><input type="search" class="dm-suche" placeholder="Suchen" aria-label="In diesem Ordner suchen"></div><div class="dm-leiste">${KNOEPFE.map(([k, t, s]) => `<button type="button" data-k="${k}"${s ? ` title="${s}"` : ""}>${t}</button>`).join("")}</div><div class="dm-teile"><div class="dm-baum" role="tree" aria-label="Ordner"></div><div class="dm-liste"></div></div><p class="dm-status"></p><div class="dm-datei" hidden></div><div class="dm-menue" hidden role="menu"></div></div><div class="w18-fuss"><p class="satz" role="status">Doppelklick öffnet einen Ordner oder eine Datei.</p></div>`;
+      el.innerHTML = `${d.auftraege ? '<div class="dm-auftrag" data-nr="0"></div>' : ""}<div class="dm" tabindex="-1"><div class="dm-oben"><button type="button" data-k="zurueck" aria-label="Zurück" title="Zurück">←</button><button type="button" data-k="hoch" aria-label="Ein Ordner nach oben" title="Ein Ordner nach oben">↑</button><button type="button" data-k="undo" aria-label="Rückgängig" title="Rückgängig (Strg + Z)">↶</button><div class="dm-pfad" role="navigation" aria-label="Pfad"></div><input type="search" class="dm-suche" placeholder="Suchen" aria-label="In diesem Ordner suchen"></div><div class="dm-leiste">${KNOEPFE.map(([k, t, s]) => `<button type="button" data-k="${k}"${s ? ` title="${s}"` : ""}>${t}</button>`).join("")}</div><div class="dm-teile"><div class="dm-baum" role="tree" aria-label="Ordner"></div><div class="dm-liste"></div></div><p class="dm-status"></p><div class="dm-datei" hidden></div><div class="dm-menue" hidden role="menu"></div></div><div class="w18-fuss"><p class="satz" role="status">Doppelklick öffnet einen Ordner oder eine Datei.</p></div>`;
       const q = s => el.querySelector(s);
-      const pruef = ablauf(el, d, S, gut);
+      const pruef = d.auftraege ? ablauf(el, d, S, gut) : () => false;
       let sichtbar = [];
       const imKorb = () => S.ort == S.korb;
 
@@ -289,12 +314,13 @@
         L.classList.remove("ohne-art", "ohne-datum", "ohne-kb");
         for (const k of ["art", "datum", "kb"]) {
           if (L.scrollWidth <= L.clientWidth + 1) break;
-          if (!d.auftraege.some(a => a.nach == k)) L.classList.add("ohne-" + k);
+          if (!d.auftraege?.some(a => a.nach == k)) L.classList.add("ohne-" + k);
         }
       };
       const zeig = () => {
         halte(zeichne);
         schmal();
+        d.geaendert?.(abbild(S));
       };
       const zeichne = () => {
         zeigBaum();
