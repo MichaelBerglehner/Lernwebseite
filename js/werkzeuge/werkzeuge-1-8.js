@@ -703,6 +703,15 @@
     ],
     ["seitenwand", "Seitenwand", "t-gehaeuse", "gehaeuse", "Fast fertig! Mach das Gehäuse <b>zu</b>.", ""],
   ];
+  // Plätze für die Teile. Die großen zuerst, damit die kleinen darüber liegen.
+  const ZONEN = {
+    gehaeuse: "offenes Gehäuse",
+    steckplatz: "langer schwarzer Steckplatz",
+    sockel: "goldener Sockel",
+    speicher: "schmale Steckplätze",
+    unten: "Platz unten links im Gehäuse",
+    schacht: "Schacht unten rechts im Gehäuse",
+  };
   // pruefung: true zeigt keine Hinweise und stoppt die Zeit
   neu("pcbau", {
     titel: "Bau den PC zusammen",
@@ -769,11 +778,10 @@
           schacht: [C[0] + 226, C[1] + 300, 110, 90],
           gehaeuse: [C[0], C[1], 380, 412],
         };
-        // Die großen Zonen zuerst, damit die kleinen darüber liegen
-        q(".w18-zonen").innerHTML = ["gehaeuse", "steckplatz", "sockel", "speicher", "unten", "schacht"]
+        q(".w18-zonen").innerHTML = Object.keys(ZONEN)
           .map(
             n =>
-              `<rect class="zone" data-z="${n}" x="${Z[n][0]}" y="${Z[n][1]}" width="${Z[n][2]}" height="${Z[n][3]}" rx="10" tabindex="${wahl ? 0 : -1}" role="button" aria-label="${n}"/>`,
+              `<rect class="zone" data-z="${n}" x="${Z[n][0]}" y="${Z[n][1]}" width="${Z[n][2]}" height="${Z[n][3]}" rx="10" tabindex="${wahl ? 0 : -1}" role="button" aria-label="${ZONEN[n]}"/>`,
           )
           .join("");
       };
