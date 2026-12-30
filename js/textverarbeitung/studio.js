@@ -224,7 +224,7 @@ const STUDIO = (() => {
 
   function oben(p) {
     const n = zaehl();
-    return `<section class="st"><div class="st-links"><div class="st-oben"><div><h3>Der Schaukasten vor dem Sekretariat</h3><p>${n ? `<b>${n} von ${N}</b> Aufträgen sind fertig.` : "Noch ist er leer. Das Studio GBR gestaltet alles, was unsere Schule für ihre drei Feste druckt. Jeder fertige Auftrag kommt hier hinein."}</p></div><img src="bilder/studio/frieda.svg" alt=""></div>${kasten(p)}</div>
+    return `<section class="st"><div class="st-links"><div class="st-oben"><div><h3>Der Schaukasten vor dem Sekretariat</h3><p>${n ? `<b>${n} von ${N}</b> Aufträgen sind fertig.` : "Noch ist er leer. Das Studio GBR gestaltet alles für unsere drei Feste: Frieda nimmt die Aufträge an, Karl druckt sie. Dazwischen kommst du!"}</p></div><img src="bilder/studio/frieda.svg" alt=""></div>${kasten(p)}</div>
   <div class="st-rechts"><h3>Deine Tempokurve</h3>${kurve()}${S.tempo.some(Boolean) ? "" : "<p>In sieben Stunden gibt es einen Tempo-Check. Ziel sind 80 Anschläge pro Minute.</p>"}${eingabe()}<p class="ziele"><a class="laden hell" href="arbeitsblaetter/IT-1-3-auftragsmappe.pdf" target="_blank" rel="noopener">Auftragsmappe (PDF)</a>${n >= URKUNDE ? '<button type="button" class="laden st-druck">Urkunde drucken</button>' : ""}</p></div></section>`;
   }
 
@@ -241,7 +241,7 @@ const STUDIO = (() => {
     }
     const f = FESTE.find(f => n >= f.von && n <= f.bis);
     const komplett = S.fertig.slice(f.von - 1, f.bis).every(Boolean);
-    return `<div class="st-ende"><ol class="st-einzeln ${f.farbe}">${stueck(n)}</ol><div><p><b>Auftrag ${n} ist freigegeben</b> und hängt im Schaukasten.${komplett ? ` Damit ist für das Fest <b>${f.name}</b> alles gedruckt!` : ""}</p><p>Dein Code: <b class="st-zeichen">${code()}</b><br>Schreib ihn in deine Auftragsmappe. Damit machst du an jedem Computer weiter.</p>${zaehl() >= URKUNDE ? '<p class="ziele"><button type="button" class="laden st-druck">Urkunde drucken</button></p>' : ""}</div></div>`;
+    return `<div class="st-ende"><ol class="st-einzeln ${f.farbe}">${stueck(n)}</ol><div><p><b>Auftrag ${n} ist freigegeben!</b> Karl hat ihn gedruckt und in den Schaukasten gehängt.${komplett ? ` Damit ist für das Fest <b>${f.name}</b> alles gedruckt!` : ""}</p><p>Dein Code: <b class="st-zeichen">${code()}</b><br>Schreib ihn in deine Auftragsmappe. Damit machst du an jedem Computer weiter.</p>${zaehl() >= URKUNDE ? '<p class="ziele"><button type="button" class="laden st-druck">Urkunde drucken</button></p>' : ""}</div></div>`;
   }
 
   /* ---------- Urkunde zum Drucken. Der Name wird nicht gespeichert. ---------- */

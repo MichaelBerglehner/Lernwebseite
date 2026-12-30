@@ -59,7 +59,8 @@ Die Seiten selbst liegen hier oben:
 | Verdächtige und Spuren in Modul 1.5 | [`js/bilder/pixakothek.js`](js/bilder/pixakothek.js): ganz oben `LEUTE` und `SPUREN` |
 | Tiere und Nachrichten in Modul 1.9 | [`js/geschichten/dschungel.js`](js/geschichten/dschungel.js): ganz oben `TIERE` |
 | Bienen und Zettel am Schwarzen Brett in Modul 1.6 | [`js/geschichten/bienen.js`](js/geschichten/bienen.js): ganz oben `KACHELN` und `BERUFE` |
-| Tier links neben den Aufgaben (Module 1.4, 1.6 und 1.9) | [`inhalte/informatik/`](inhalte/informatik): bei der Kachel oder beim Schritt hinter `figur` |
+| Tier links neben den Aufgaben (Module 1.1 bis 1.9) | [`inhalte/informatik/`](inhalte/informatik): bei der Kachel oder beim Schritt hinter `figur`. Die Tiere liegen in [`bilder/figuren/`](bilder/figuren). |
+| Link zur Webseite der Schule | [`index.html`](index.html): nach `gbr.m-bildung.de` suchen, die Adresse kommt dreimal vor |
 | Vögel und Nachricht in Modul 1.4 | [`js/geschichten/vogelpost.js`](js/geschichten/vogelpost.js): ganz oben `NACHRICHT` und `VOEGEL` |
 | Spiele, Dateien und Programme in Modul 1.8 | [`inhalte/informatik/modul-1-8.js`](inhalte/informatik/modul-1-8.js): nach `daten` suchen |
 | Welches Teil gibt es nach welcher Stunde in Modul 1.8? | [`js/rechner/werkstatt.js`](js/rechner/werkstatt.js): ganz oben `TEILE` |

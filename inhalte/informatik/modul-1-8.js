@@ -15,7 +15,7 @@
   const LEUTE = {
     Heinz: K + "heinz.svg", Karl: "bilder/studio/karl.svg", Rosi: TIER + "rosi.svg", Frieda: "bilder/tippen/frieda-sitzt.svg", Wastl: TIER + "seite-wastl.svg",
     Willi: TIER + "willi.svg", Ella: TIER + "elefant.svg", Susi: TIER + "seite-schnecke.svg", Dachs: "bilder/pixakothek/dachs.svg", Fritz: TIER + "seite-fuchs.svg",
-    Fiona: TIER + "seite-fiona.svg", Gisela: TIER + "gisela.svg",
+    Fiona: TIER + "seite-fiona.svg", Gisela: TIER + "gisela.svg", Gerda: TIER + "giraffe.svg",
   };
   // Grün, Blau und Rot stehen im ganzen Modul für Eingabe, Verarbeitung und Ausgabe
   const EVA = ["#3aa01e", "#1d7ca1", "#a5140d"];
@@ -36,7 +36,7 @@
 THEMEN.i18.kapitel = [
   // ---------- 1: Rein, rechnen, raus ----------
   {
-    titel: "Rein, rechnen, raus", bild: "bilder/informatik/i18-1.svg", info: "Eingabe, Verarbeitung, Ausgabe",
+    titel: "Rein, rechnen, raus", bild: "bilder/informatik/i18-1.svg", figur: "bilder/figuren/heinz.svg", info: "Eingabe, Verarbeitung, Ausgabe",
     material: "Computer mit Maus, Zettel für deinen Code",
     start: "Samstag, neun Uhr, im Café Kabelsalat in Pasing. Zwischen Kuchen und Kaffeemaschine stapeln sich kaputte Computer. Meister Heinz hat acht Arme und trotzdem zu viel zu tun. Gut, dass du heute als Azubi anfängst!",
     schritte: [
@@ -124,7 +124,7 @@ THEMEN.i18.kapitel = [
 
   // ---------- 2: Kabelsalat ----------
   {
-    titel: "Kabelsalat", bild: "bilder/informatik/i18-2.svg", info: "Geräte und ihre Anschlüsse",
+    titel: "Kabelsalat", bild: "bilder/informatik/i18-2.svg", figur: "bilder/figuren/rosi.svg", info: "Geräte und ihre Anschlüsse",
     material: "Computer mit Maus",
     start: "Robbe Rosi will heute Abend mit ihrer Cousine in der Nordsee telefonieren, mit Bild und Ton. Sie stellt einen Karton auf den Tisch. Darin liegt ein Knäuel aus vierzig Kabeln, und irgendwo piepst etwas.",
     schritte: [
@@ -200,7 +200,7 @@ THEMEN.i18.kapitel = [
 
   // ---------- 3: Unter der Haube ----------
   {
-    titel: "Unter der Haube", bild: "bilder/informatik/i18-3.svg", info: "Bauteile im Computer",
+    titel: "Unter der Haube", bild: "bilder/informatik/i18-3.svg", figur: "bilder/figuren/frieda.svg", info: "Bauteile im Computer",
     material: "Computer mit Maus",
     start: "Eichhörnchen Frieda schiebt ihren Computer durch die Tür. Er rattert beim Einschalten und riecht nach Wald. „Ich habe da vielleicht etwas versteckt“, sagt sie leise. Heinz greift zum Schraubenzieher.",
     schritte: [
@@ -264,7 +264,7 @@ THEMEN.i18.kapitel = [
   },
   // ---------- 4: Hardware trifft Software ----------
   {
-    titel: "Hardware trifft Software", bild: "bilder/informatik/i18-4.svg", info: "Wozu gibt es ein Betriebssystem?",
+    titel: "Hardware trifft Software", bild: "bilder/informatik/i18-4.svg", figur: "bilder/figuren/wastl.svg", info: "Wozu gibt es ein Betriebssystem?",
     material: "Computer mit Maus",
     start: "Dackel Wastl kommt mit einem Computer und einem weichen Kissen. Auf seinem Bildschirm steht: „Kein Betriebssystem gefunden“. Der Verkäufer hat gesagt, ihm fehlt Software. Und „soft“ heißt doch weich, oder?",
     schritte: [
@@ -337,7 +337,7 @@ THEMEN.i18.kapitel = [
 
   // ---------- 5: Du bist das Betriebssystem ----------
   {
-    titel: "Du bist das Betriebssystem", bild: "bilder/informatik/i18-5.svg", info: "Fünf Aufgaben, alle gleichzeitig",
+    titel: "Du bist das Betriebssystem", bild: "bilder/informatik/i18-5.svg", figur: "bilder/figuren/willi.svg", info: "Fünf Aufgaben, alle gleichzeitig",
     material: "Computer mit Maus",
     start: "Kugelfisch Willi hat 17 Programme gleichzeitig geöffnet. Sein Laptop wird langsam, dann heiß, dann laut. Und je länger Willi warten muss, desto runder wird er. Heinz sagt: „Heute spielst du selbst Betriebssystem.“",
     schritte: [
@@ -433,7 +433,7 @@ THEMEN.i18.kapitel = [
 
   // ---------- 6: Der Rechner im Rechner ----------
   {
-    titel: "Der Rechner im Rechner", bild: "bilder/informatik/i18-6.svg", info: "Der Von-Neumann-Rechner",
+    titel: "Der Rechner im Rechner", bild: "bilder/informatik/i18-6.svg", figur: "bilder/figuren/ella.svg", info: "Der Von-Neumann-Rechner",
     material: "Computer mit Maus, ausgeschnittene Rollenkarten (eine Kopie für je sieben Personen)",
     start: "Elefantin Ella vergisst nie etwas. Trotzdem fragt sie: „Woher weiß mein Computer eigentlich, was er als Nächstes tun soll?“ Heinz holt einen Bauplan aus der Schublade. Die Idee ist über 80 Jahre alt.",
     schritte: [
@@ -492,7 +492,7 @@ THEMEN.i18.kapitel = [
 
   // ---------- 7: Dein Programm für den Modellrechner ----------
   {
-    titel: "Dein Programm für den Modellrechner", bild: "bilder/informatik/i18-7.svg", info: "Befehle für den Prozessor",
+    titel: "Dein Programm für den Modellrechner", bild: "bilder/informatik/i18-7.svg", figur: "bilder/figuren/susi.svg", info: "Befehle für den Prozessor",
     material: "Computer mit Maus, Zettel und Stift",
     start: "Schnecke Susi will wissen, wie weit es einmal rund um ihr Beet ist. „Rechne du“, sagt sie zu dir, „ich brauche dafür den ganzen Tag.“ Heinz schmunzelt: „Schreib doch ein Programm! Aber in der Sprache, die der Prozessor versteht.“",
     schritte: [
@@ -544,7 +544,7 @@ THEMEN.i18.kapitel = [
   },
   // ---------- 8: Von der Z3 zum grünen Rechner ----------
   {
-    titel: "Von der Z3 zum grünen Rechner", bild: "bilder/informatik/i18-8.svg", info: "Geschichte und Green IT",
+    titel: "Von der Z3 zum grünen Rechner", bild: "bilder/informatik/i18-8.svg", figur: "bilder/figuren/dachs.svg", info: "Geschichte und Green IT",
     material: "Computer mit Maus, Taschenrechner",
     start: "Frau Dr. Dachs vom Museum bringt ein altes Foto mit. Der Computer darauf ist so groß wie drei Kleiderschränke und wog eine Tonne. In der anderen Pfote hält sie ihren Laptop. „Fünf Jahre alt“, sagt sie. „Muss der jetzt auch ins Museum?“",
     schritte: [
@@ -616,7 +616,7 @@ THEMEN.i18.kapitel = [
         hilfe: ["Denk an die Schätzfragen: Wann entstehen die meisten Treibhausgase?"],
       },
       { art: "check", titel: "Was machst du ab heute?", min: 2, info: "Hake an, was du dir vornimmst. Eins genügt!",
-        liste: ["Ich schalte den Bildschirm aus, wenn ich ihn nicht brauche.", "Ich frage zuerst, ob man etwas reparieren kann.", "Ich benutze mein Handy, solange es geht.", "Ich suche zu Hause ein altes Gerät und bringe es zum Wertstoffhof."],
+        liste: ["Ich schalte den Bildschirm aus, wenn ich ihn nicht brauche.", "Ich frage zuerst, ob man etwas reparieren kann, so wie in unserer Fahrradwerkstatt.", "Ich benutze mein Handy, solange es geht.", "Ich suche zu Hause ein altes Gerät und bringe es zum Wertstoffhof."],
         hilfe: ["Nimm etwas, das du wirklich schaffst."],
       },
       { art: "aufgaben", titel: "Hätte die Z3 das geschafft?", zusatz: "Für Schnelle", info: "Die Z3 brauchte für eine Malaufgabe 3 Sekunden.",
@@ -632,7 +632,7 @@ THEMEN.i18.kapitel = [
 
   // ---------- 9: Darf ich das kopieren? ----------
   {
-    titel: "Darf ich das kopieren?", bild: "bilder/informatik/i18-9.svg", info: "Lizenzen für Programme",
+    titel: "Darf ich das kopieren?", bild: "bilder/informatik/i18-9.svg", figur: "bilder/figuren/fritz.svg", info: "Lizenzen für Programme",
     material: "Computer mit Maus",
     start: "Fuchs Fritz schüttet 30 USB-Sticks auf den Tisch. „Ich habe mir ein tolles Spiel gekauft, und jetzt kopiere ich es für die ganze Klasse. Nett von mir, oder?“ Heinz hört auf zu schrauben. Im Café wird es ganz still.",
     schritte: [
@@ -718,7 +718,7 @@ THEMEN.i18.kapitel = [
 
   // ---------- 10: Ordnung im Datei-Chaos ----------
   {
-    titel: "Ordnung im Datei-Chaos", bild: "bilder/informatik/i18-10.svg", info: "Ordner, Pfade und Dateioperationen",
+    titel: "Ordnung im Datei-Chaos", bild: "bilder/informatik/i18-10.svg", figur: "bilder/figuren/fiona.svg", info: "Ordner, Pfade und Dateioperationen",
     material: "Computer mit Maus",
     start: "Fledermaus Fiona hat 214 Symbole auf ihrem Desktop. Das Hintergrundbild hat sie seit Jahren nicht mehr gesehen. „Ich finde mich sogar im Dunkeln zurecht“, seufzt sie, „aber hier nicht.“",
     schritte: [
@@ -798,9 +798,9 @@ THEMEN.i18.kapitel = [
 
   // ---------- 11: Was steckt hinter dem Punkt? ----------
   {
-    titel: "Was steckt hinter dem Punkt?", bild: "bilder/informatik/i18-11.svg", info: "Dateiendungen",
+    titel: "Was steckt hinter dem Punkt?", bild: "bilder/informatik/i18-11.svg", figur: "bilder/figuren/gerda.svg", info: "Dateiendungen",
     material: "Computer mit Maus",
-    start: "Giraffe Gisela beugt sich über die Theke. „Mein Referat ist kaputt! Ich habe nur den Namen schöner gemacht. Jetzt heißt es referat.jpg und lässt sich nicht mehr öffnen.“ Heinz legt den Schraubenzieher weg. Den braucht er hier nicht.",
+    start: "Giraffe Gerda beugt sich über die Theke. „Mein Referat ist kaputt! Ich habe nur den Namen schöner gemacht. Jetzt heißt es referat.jpg und lässt sich nicht mehr öffnen.“ Heinz legt den Schraubenzieher weg. Den braucht er hier nicht.",
     schritte: [
       { art: "spiel", titel: "Welches Programm öffnet das?", min: 5, wort: "Sortiere", name: "fliessband", info: "Schau auf die Buchstaben nach dem Punkt.",
         daten: { frage: "Womit öffnet das Betriebssystem diese Datei?", kisten: ["Textprogramm", "Tabellenprogramm", "Bildanzeige", "Player"], farben: ["#1d7ca1", "#3aa01e", "#7a55b8", "#c9557f"],
@@ -820,36 +820,36 @@ THEMEN.i18.kapitel = [
           "Wer die Endung ändert, ändert <b>nicht den Inhalt</b>. Das ist, als würdest du auf ein Glas Marmelade „Senf“ schreiben: Drin ist immer noch Marmelade, aber jemand streicht sie auf seine Bratwurst.",
           "Windows zeigt die Endungen oft nicht an. Im Explorer schaltest du sie ein: {Anzeigen > Einblenden > Dateinamenerweiterungen}.",
         ],
-        hilfe: ["Giselas Referat ist nicht kaputt. Es trägt nur das falsche Etikett."],
+        hilfe: ["Gerdas Referat ist nicht kaputt. Es trägt nur das falsche Etikett."],
       },
       { art: "memo", titel: "Endungen-Memo", min: 5, info: "Zu jeder Endung gehört eine Dateiart.",
         paare: [[".docx", "Textdokument"], [".xlsx", "Tabelle"], [".pptx", "Präsentation"], [".pdf", "sieht überall gleich aus"], [".jpg", "Foto"], [".mp3", "Musik"], [".mp4", "Video"], [".exe", "Programm"]],
         hilfe: ["Beginne mit den Endungen, die du kennst, zum Beispiel .mp3."],
       },
-      { art: "spiel", titel: "Rette Giselas Referat", min: 6, wort: "Repariere", name: "dateimanager", info: "Drei Dateien haben ein falsches Etikett oder gar keins.",
-        daten: { ort: "C:/Gisela/Schule", namen: { "C:": "Festplatte" }, baum: { "C:": { Gisela: { Schule: {
+      { art: "spiel", titel: "Rette Gerdas Referat", min: 6, wort: "Repariere", name: "dateimanager", info: "Drei Dateien haben ein falsches Etikett oder gar keins.",
+        daten: { ort: "C:/Gerda/Schule", namen: { "C:": "Festplatte" }, baum: { "C:": { Gerda: { Schule: {
             "referat.jpg": [212, "2026-12-11", "<p><b>Giraffen</b></p><p>Eine Giraffe schläft nur etwa zwei Stunden am Tag. Ihre Zunge ist rund 50 cm lang.</p>", "docx"],
             "tierpark.txt": [2600, "2026-12-09", bildDatei("tierpark.jpg"), "jpg"],
             "gutenachtlied": [3900, "2026-12-01", "<p>♪ ♫ ♪ Ein langes Lied für einen langen Hals</p>", "mp3"],
             "stundenplan.pdf": [88, "2026-09-10", "<p>Montag: Mathe, Deutsch, IT</p>"],
           } } } }, auftraege: [
-          { t: "Versuche, <b>referat.jpg</b> zu öffnen.", versuch: "C:/Gisela/Schule/referat.jpg", gut: "Die Bildanzeige sucht Pixel und findet Buchstaben.", tipp: "Doppelklicke auf referat.jpg und lies die Meldung." },
-          { t: "Es war ein Textdokument. Benenne es um in <b>referat.docx</b>.", da: ["C:/Gisela/Schule/referat.docx"], weg: ["C:/Gisela/Schule/referat.jpg"], gut: "Das richtige Etikett klebt wieder.", tipp: "Schließ die Meldung. Klicke die Datei an, drücke F2 und tippe referat.docx." },
-          { t: "Öffne <b>referat.docx</b>. Ist alles noch da?", auf: "C:/Gisela/Schule/referat.docx", gut: "Kein Buchstabe fehlt! Gisela macht einen Luftsprung.", tipp: "Doppelklick auf referat.docx." },
-          { t: "Auch <b>tierpark.txt</b> trägt das falsche Etikett. Es ist ein <b>Foto</b>. Repariere es und öffne es.", auf: "C:/Gisela/Schule/tierpark.jpg", gut: "Da ist das Foto.", tipp: "Fotos haben die Endung .jpg. Benenne die Datei um in tierpark.jpg und öffne sie." },
-          { t: "<b>gutenachtlied</b> hat gar keine Endung. Was könnte es sein? Repariere es und öffne es.", auf: "C:/Gisela/Schule/gutenachtlied.mp3", gut: "Gisela summt mit.", tipp: "Lieder haben die Endung .mp3. Der neue Name ist gutenachtlied.mp3." },
+          { t: "Versuche, <b>referat.jpg</b> zu öffnen.", versuch: "C:/Gerda/Schule/referat.jpg", gut: "Die Bildanzeige sucht Pixel und findet Buchstaben.", tipp: "Doppelklicke auf referat.jpg und lies die Meldung." },
+          { t: "Es war ein Textdokument. Benenne es um in <b>referat.docx</b>.", da: ["C:/Gerda/Schule/referat.docx"], weg: ["C:/Gerda/Schule/referat.jpg"], gut: "Das richtige Etikett klebt wieder.", tipp: "Schließ die Meldung. Klicke die Datei an, drücke F2 und tippe referat.docx." },
+          { t: "Öffne <b>referat.docx</b>. Ist alles noch da?", auf: "C:/Gerda/Schule/referat.docx", gut: "Kein Buchstabe fehlt! Gerda macht einen Luftsprung.", tipp: "Doppelklick auf referat.docx." },
+          { t: "Auch <b>tierpark.txt</b> trägt das falsche Etikett. Es ist ein <b>Foto</b>. Repariere es und öffne es.", auf: "C:/Gerda/Schule/tierpark.jpg", gut: "Da ist das Foto.", tipp: "Fotos haben die Endung .jpg. Benenne die Datei um in tierpark.jpg und öffne sie." },
+          { t: "<b>gutenachtlied</b> hat gar keine Endung. Was könnte es sein? Repariere es und öffne es.", auf: "C:/Gerda/Schule/gutenachtlied.mp3", gut: "Gerda summt mit.", tipp: "Lieder haben die Endung .mp3. Der neue Name ist gutenachtlied.mp3." },
         ], ende: "Drei Dateien gerettet, und zwar ohne Schraubenzieher." },
       },
       { art: "ordnen", titel: "Gute Namen, schlechte Namen", min: 4, info: "Diese Zeichen sind in Dateinamen verboten: \\ / : * ? \" < > |", gruppen: ["gut", "schlecht", "verboten"],
         dinge: [["referat_giraffe_2026-12-11.docx", 0], ["neu neu WIRKLICH fertig 2.docx", 1], ["Was ist Strom?.docx", 2], ["einladung-geburtstag.pdf", 0], ["asdf.xlsx", 1], ["Mathe 1/2.docx", 2]],
         hilfe: ["Ein guter Name verrät, was in der Datei ist. Such danach nach den verbotenen Zeichen."],
       },
-      { art: "spiel", titel: "Wo ist nur …?", min: 6, wort: "Suche", name: "dateimanager", info: "Gisela hat alles in einen einzigen Ordner geworfen. Mit Suchen und Sortieren findest du trotzdem jede Datei.",
-        daten: { ort: "C:/Gisela/Durcheinander", namen: { "C:": "Festplatte" }, baum: { "C:": { Gisela: { Durcheinander: {
+      { art: "spiel", titel: "Wo ist nur …?", min: 6, wort: "Suche", name: "dateimanager", info: "Gerda hat alles in einen einzigen Ordner geworfen. Mit Suchen und Sortieren findest du trotzdem jede Datei.",
+        daten: { ort: "C:/Gerda/Durcheinander", namen: { "C:": "Festplatte" }, baum: { "C:": { Gerda: { Durcheinander: {
             "blätter.jpg": [2100, "2026-05-14", bildDatei("garten.jpg")], "brief-oma.docx": [31, "2025-12-22"], "ebike.pdf": [640, "2026-04-02"], "einkauf.txt": [1, "2026-12-29"], "film-savanne.mp4": [845000, "2026-08-19"], "giraffe-1.jpg": [1900, "2026-08-19"], "giraffe-2.jpg": [2300, "2026-08-19"], "hals-übungen.pdf": [410, "2026-03-11"], "lied.mp3": [4100, "2024-06-30"], "mathe.xlsx": [18, "2026-10-05"], "referat-giraffe.docx": [212, "2026-12-11"], "stundenplan.pdf": [88, "2026-09-10"], "sterne.png": [760, "2026-01-17"], "vortrag.pptx": [5200, "2026-11-23"], "wunschliste.txt": [2, "2026-11-30"],
           } } } }, auftraege: [
-          { t: "Die Festplatte ist voll. Welche Datei ist am <b>größten</b>? Sortiere nach Größe und klicke sie an.", nach: "kb", wahl: "C:/Gisela/Durcheinander/film-savanne.mp4", gut: "Das Video braucht 845 MB, mehr als alles andere zusammen.", tipp: "Klicke auf die Überschrift „Größe“. Die größte Datei steht dann ganz oben." },
-          { t: "Welche Datei wurde <b>zuletzt geändert</b>? Klicke sie an.", nach: "datum", wahl: "C:/Gisela/Durcheinander/einkauf.txt", gut: "Es war der Einkaufszettel.", tipp: "Klicke auf die Überschrift „Geändert“." },
+          { t: "Die Festplatte ist voll. Welche Datei ist am <b>größten</b>? Sortiere nach Größe und klicke sie an.", nach: "kb", wahl: "C:/Gerda/Durcheinander/film-savanne.mp4", gut: "Das Video braucht 845 MB, mehr als alles andere zusammen.", tipp: "Klicke auf die Überschrift „Größe“. Die größte Datei steht dann ganz oben." },
+          { t: "Welche Datei wurde <b>zuletzt geändert</b>? Klicke sie an.", nach: "datum", wahl: "C:/Gerda/Durcheinander/einkauf.txt", gut: "Es war der Einkaufszettel.", tipp: "Klicke auf die Überschrift „Geändert“." },
           { t: "Such nach <b>giraffe</b>. Wie viele Dateien findest du?", suche: "giraffe", gut: "Drei Stück! Unten links steht die Anzahl.", tipp: "Klicke oben rechts in das Suchfeld und tippe giraffe." },
           { t: "Such nach allen <b>PDF-Dateien</b>.", suche: ".pdf", gut: "Mit Punkt und Endung findest du alle Dateien einer Art.", tipp: "Tippe .pdf in das Suchfeld." },
         ], ende: "Suchen ist praktisch. Mit guten Namen klappt es noch besser." },
@@ -861,7 +861,7 @@ THEMEN.i18.kapitel = [
         aufgaben: [
           ["Du bekommst eine E-Mail mit der Datei <b>rechnung.pdf.exe</b>. Was ist das in Wirklichkeit?", ["eine Rechnung als PDF", "*ein Programm", "zwei Dateien"], "Nur der letzte Punkt zählt. „.exe“ ist ein Programm, und es könnte Schaden anrichten. Nicht öffnen!"],
           ["Welche Endung hat die Datei <b>urlaub.italien.2026.jpg</b>?", ".jpg~jpg~.JPG", "Ein Name darf mehrere Punkte haben. Die Endung steht hinter dem letzten: .jpg"],
-          ["Gisela will ihr Referat verschicken. Es soll bei allen genau gleich aussehen, und niemand soll es aus Versehen verändern. Welches Format passt?", [".docx", ".txt", "*.pdf"], "PDF-Dateien sehen auf jedem Gerät gleich aus. Zum Weiterschreiben behält sie die .docx-Datei."],
+          ["Gerda will ihr Referat verschicken. Es soll bei allen genau gleich aussehen, und niemand soll es aus Versehen verändern. Welches Format passt?", [".docx", ".txt", "*.pdf"], "PDF-Dateien sehen auf jedem Gerät gleich aus. Zum Weiterschreiben behält sie die .docx-Datei."],
           ["Du benennst lied.mp3 in lied.mp4 um. Was hast du jetzt?", ["ein Musikvideo", "*immer noch ein Lied, nur mit falschem Etikett", "zwei Lieder"], "Zum Umwandeln braucht man ein Programm. Umbenennen ändert nur den Namen."],
         ],
         hilfe: ["Decke alles vor dem letzten Punkt mit dem Finger zu."],
@@ -874,7 +874,7 @@ THEMEN.i18.kapitel = [
   },
   // ---------- 12: Vorsicht, Falle! ----------
   {
-    titel: "Vorsicht, Falle!", bild: "bilder/informatik/i18-12.svg", info: "Schadsoftware und Betrug",
+    titel: "Vorsicht, Falle!", bild: "bilder/informatik/i18-12.svg", figur: "bilder/figuren/wastl.svg", info: "Schadsoftware und Betrug",
     material: "Computer mit Maus",
     start: "Dackel Wastl kommt mit wedelndem Schwanz hereingestürmt. „Ich habe 1000 Würste gewonnen! Ich muss nur noch schnell mein Passwort eingeben.“ Heinz lässt vor Schreck drei Schraubenzieher auf einmal fallen.",
     schritte: [
@@ -961,7 +961,7 @@ THEMEN.i18.kapitel = [
 
   // ---------- 13: Sicher ist sicher ----------
   {
-    titel: "Sicher ist sicher", bild: "bilder/informatik/i18-13.svg", info: "Backup, Passwörter, Virenschutz",
+    titel: "Sicher ist sicher", bild: "bilder/informatik/i18-13.svg", figur: "bilder/figuren/frieda.svg", info: "Backup, Passwörter, Virenschutz",
     material: "Computer mit Maus",
     start: "Eichhörnchen Frieda dreht alle Taschen um. Der USB-Stick mit den Fotos vom ganzen Sommer ist weg. „Bei meinen Nüssen passiert mir das nie“, seufzt sie, „die verstecke ich an hundert verschiedenen Stellen.“ Heinz grinst: „Genau so macht man das auch mit Dateien!“",
     schritte: [
@@ -1025,16 +1025,16 @@ THEMEN.i18.kapitel = [
 
   // ---------- 14: Deine Gesellenprüfung ----------
   {
-    titel: "Deine Gesellenprüfung", bild: "bilder/informatik/i18-14.svg", info: "Alles, was du gelernt hast",
+    titel: "Deine Gesellenprüfung", bild: "bilder/informatik/i18-14.svg", figur: "bilder/figuren/heinz.svg", info: "Alles, was du gelernt hast",
     material: "Computer mit Maus, dein Code",
-    start: "Montag, erste Stunde, im Computerraum der Georg-Büchner-Realschule. Nichts geht mehr! Meister Heinz wollte alles auf einmal reparieren und hat sich mit allen acht Armen in den Kabeln verheddert. „Jetzt bist du dran“, ruft er unter dem Tisch hervor. „Das ist deine Gesellenprüfung!“",
+    start: "Montag, 7:45 Uhr, im Computerraum der Georg-Büchner-Realschule. Nichts geht mehr! Meister Heinz wollte alles auf einmal reparieren und hat sich mit allen acht Armen in den Kabeln verheddert. „Jetzt bist du dran“, ruft er unter dem Tisch hervor. „Das ist deine Gesellenprüfung!“",
     schritte: [
       { art: "spiel", titel: "Sieben Notfälle im Computerraum", min: 10, wort: "Hilf", name: "beratung", info: "Alle rufen gleichzeitig. Was tust du bei jedem zuerst?",
         daten: { frage: "Was tust du?", kunden: [
           { name: "Ella", bild: LEUTE.Ella, t: "Mein Bildschirm ist schwarz. Am Computer leuchtet aber ein Lämpchen.", wahl: ["neuen Computer bestellen", "Kabel und Schalter am Bildschirm prüfen", "Tastatur austauschen"], richtig: 1, nein: "Der Computer läuft. Welches Gerät gibt nichts aus?", warum: "Das Kabel war locker. Ein Problem bei der Ausgabe!" },
           { name: "Karl", bild: LEUTE.Karl, t: "Mein Passwort wird nicht angenommen. Dabei stimmt es ganz sicher!", wahl: ["Passwort laut vorlesen", "Feststelltaste prüfen", "SSD löschen"], richtig: 1, nein: "Vielleicht kommen andere Buchstaben an, als Karl denkt.", warum: "Die Feststelltaste war an. Aus „murmel“ wurde „MURMEL“." },
           { name: "Susi", bild: LEUTE.Susi, t: "Mein Zeichenprogramm rührt sich nicht. Oben steht „Keine Rückmeldung“.", wahl: ["Stecker ziehen", "Bildschirm drehen", "kurz warten, dann im Task-Manager beenden"], richtig: 2, nein: "Es hängt nur ein Programm, nicht der ganze Computer.", warum: "Und beim nächsten Mal speichert Susi öfter." },
-          { name: "Gisela", bild: LEUTE.Gisela, t: "Hilfe, ich habe vorhin mein Referat gelöscht!", wahl: ["im Papierkorb nachsehen", "alles neu schreiben", "Computer neu starten"], richtig: 0, nein: "Wohin kommen gelöschte Dateien zuerst?", warum: "Da lag es ja noch! Ein Klick auf „Wiederherstellen“ genügt." },
+          { name: "Gerda", bild: LEUTE.Gerda, t: "Hilfe, ich habe vorhin mein Referat gelöscht!", wahl: ["im Papierkorb nachsehen", "alles neu schreiben", "Computer neu starten"], richtig: 0, nein: "Wohin kommen gelöschte Dateien zuerst?", warum: "Da lag es ja noch! Ein Klick auf „Wiederherstellen“ genügt." },
           { name: "Rosi", bild: LEUTE.Rosi, t: "Ich habe elfmal auf „Drucken“ geklickt, und es kommt nichts! Am Drucker blinkt eine Lampe.", wahl: ["noch ein zwölftes Mal klicken", "Papier und Kabel am Drucker prüfen", "Browser schließen"], richtig: 1, nein: "Das Blinken will dir etwas sagen.", warum: "Das Papier war leer. Jetzt kommt Rosis Blatt elfmal heraus." },
           { name: "Fiona", bild: LEUTE.Fiona, t: "Alles ist furchtbar langsam. Ich habe nur 87 Tabs und 12 Programme offen.", wahl: ["schließen, was sie nicht braucht", "Maus schneller bewegen", "Virenschutz ausschalten"], richtig: 0, nein: "Welcher Speicher ist wohl voll?", warum: "Der Arbeitsspeicher atmet auf." },
           { name: "Wastl", bild: LEUTE.Wastl, t: "Hier steht: „5 Viren gefunden! Rufen Sie sofort diese Nummer an!“", wahl: ["anrufen", "auf „Reparieren“ klicken", "Fenster schließen und Bescheid sagen"], richtig: 2, nein: "Denk an Stunde 12. Wer hat das wohl geschrieben?", warum: "Wastl hat dieses Mal vorher gefragt. Heinz ist stolz auf ihn." },

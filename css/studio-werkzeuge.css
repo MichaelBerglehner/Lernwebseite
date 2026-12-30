@@ -1369,3 +1369,10 @@
     min-height: 30px;
   }
 }
+
+/* Handy: Auch die letzte Zeile muss auf die Seite passen */
+@media (max-width: 480px) {
+  .tu-seite {
+    height: 404px;
+  }
+}

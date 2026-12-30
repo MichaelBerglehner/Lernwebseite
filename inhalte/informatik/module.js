@@ -1,6 +1,6 @@
 /* Informatik: alle Module mit Nummer, Titel und Bild.
 
-   Zehn Module haben eine eigene Datei mit allen Kacheln: 1.1 bis 1.7, 1.9, 2.8.1 und 2.8.4.
+   Elf Module haben eine eigene Datei mit allen Kacheln: 1.1 bis 1.9, 2.8.1 und 2.8.4.
    Sie heißt zum Beispiel modul-1-4.js.
    Die anderen Module haben hier drei kurze Aufgaben, bis sie ausgebaut werden.
    In welcher Klasse ein Modul drankommt, steht in klassen.js.
@@ -9,6 +9,7 @@
    titel      Name auf der Kachel
    bild       Bild der Kachel (.svg, .jpg oder .png). Ohne bild erscheint das zeichen.
    info       kurze Beschreibung
+   rahmen     Name der Geschichte, steht unten links auf der Kachel
    zeichen    großer Text auf der Kachel, wenn es kein Bild gibt
    aufgaben   [Frage, Antwort, Lösungsweg]
               Antwort als Text = Eingabefeld, mehrere richtige Antworten mit ~ trennen: "1/2~0,5"
@@ -18,35 +19,35 @@
    Ein Modul ohne merke und ohne eigene Datei erscheint als „Kommt bald“. */
 const THEMEN = {
 i11: {
-  nr: "1.1", titel: "Texterfassung", bild: "bilder/informatik/i11.svg", info: "Zehnfingersystem und Arbeitsplatz", zeichen: "A S D F",
+  nr: "1.1", titel: "Texterfassung", bild: "bilder/informatik/i11.svg", rahmen: "Der Tippberg", info: "Zehnfingersystem und Arbeitsplatz", zeichen: "A S D F",
   // Die Kacheln stehen in modul-1-1.js.
 },
 i12: {
-  nr: "1.2", titel: "Einführung in die Programmierung", bild: "bilder/informatik/i12.svg", info: "Bausteine, Python und der Ardubot", zeichen: "<img src=\"bilder/scratch-logo.png\" alt=\"\">",
+  nr: "1.2", titel: "Einführung in die Programmierung", bild: "bilder/informatik/i12.svg", rahmen: "Ardubot-Führerschein", info: "Bausteine, Python und der Ardubot", zeichen: "<img src=\"bilder/scratch-logo.png\" alt=\"\">",
   // Die Kacheln stehen in modul-1-2.js.
 },
 i13: {
-  nr: "1.3", titel: "Einführung in die Textverarbeitung", bild: "bilder/informatik/i13.svg", info: "Studio GBR: Texte in Word gestalten", zeichen: "Abc",
+  nr: "1.3", titel: "Einführung in die Textverarbeitung", bild: "bilder/informatik/i13.svg", rahmen: "Studio GBR", info: "Studio GBR: Texte in Word gestalten", zeichen: "Abc",
   // Die Kacheln stehen in modul-1-3.js.
 },
 i14: {
-  nr: "1.4", titel: "Informationsaustausch", bild: "bilder/informatik/i14.svg", info: "Codieren, Dualsystem, Datenschutz", zeichen: "01101",
+  nr: "1.4", titel: "Informationsaustausch", bild: "bilder/informatik/i14.svg", rahmen: "Vogelpost", info: "Codieren, Dualsystem, Datenschutz", zeichen: "01101",
   // Die Kacheln stehen in modul-1-4.js.
 },
 i15: {
-  nr: "1.5", titel: "Einführung in die Bildbearbeitung", bild: "bilder/informatik/i15.svg", info: "Die Pixakothek: Wer fälscht hier Bilder?", zeichen: "PNG",
+  nr: "1.5", titel: "Einführung in die Bildbearbeitung", bild: "bilder/informatik/i15.svg", rahmen: "Pixakothek", info: "Die Pixakothek: Wer fälscht hier Bilder?", zeichen: "PNG",
   // Die Kacheln stehen in modul-1-5.js.
 },
 i16: {
-  nr: "1.6", titel: "Einführung in die Tabellenkalkulation", bild: "bilder/informatik/i16.svg", info: "Zellen, Formeln, Diagramme", zeichen: "=SUMME(A1:A5)",
+  nr: "1.6", titel: "Einführung in die Tabellenkalkulation", bild: "bilder/informatik/i16.svg", rahmen: "Bienen-AG", info: "Zellen, Formeln, Diagramme", zeichen: "=SUMME(A1:A5)",
   // Die Kacheln stehen in modul-1-6.js.
 },
 i17: {
-  nr: "1.7", titel: "Informationsbeschaffung und -präsentation", bild: "bilder/informatik/i17.svg", info: "Suchen, Quellen prüfen, Folien gestalten", zeichen: "www",
+  nr: "1.7", titel: "Informationsbeschaffung und -präsentation", bild: "bilder/informatik/i17.svg", rahmen: "Linie 1.7", info: "Suchen, Quellen prüfen, Folien gestalten", zeichen: "www",
   // Die Kacheln stehen in modul-1-7.js.
 },
 i18: {
-  nr: "1.8", titel: "Grundlagen elektronischer Datenverarbeitung", bild: "bilder/informatik/i18.svg", info: "EVA-Prinzip, Aufbau des Computers, Dateien", zeichen: "EVA",
+  nr: "1.8", titel: "Grundlagen elektronischer Datenverarbeitung", bild: "bilder/informatik/i18.svg", rahmen: "Café Kabelsalat", info: "EVA-Prinzip, Aufbau des Computers, Dateien", zeichen: "EVA",
   merke: [
     "EVA-Prinzip: Eingabe, Verarbeitung, Ausgabe.",
     "Der Prozessor (CPU) rechnet und steuert. Der Arbeitsspeicher (RAM) ist schnell, verliert aber ohne Strom seinen Inhalt.",
@@ -62,7 +63,7 @@ i18: {
   videos: [],
 },
 i19: {
-  nr: "1.9", titel: "Digitale Medien", bild: "bilder/informatik/i19.svg", info: "Sicherheit, Rechte, bewusster Umgang", zeichen: "****",
+  nr: "1.9", titel: "Digitale Medien", bild: "bilder/informatik/i19.svg", rahmen: "Digitaler Dschungel", info: "Sicherheit, Rechte, bewusster Umgang", zeichen: "****",
   // Die Kacheln stehen in modul-1-9.js.
 },
 i211: {

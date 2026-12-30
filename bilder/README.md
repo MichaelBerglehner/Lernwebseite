@@ -12,6 +12,7 @@
 | `studio/` | Modul 1.3: fertige Beispiele (`ziel-….jpg`), kleine Bilder für den Schaukasten (`s-….jpg`), Bilder zum Einfügen in Word und Zeichnungen zu den Erklärungen (`.svg`). Alles ist selbst gezeichnet. |
 | `pixakothek/` | Modul 1.5: Gemälde zum Bearbeiten (`.jpg`), Figuren zum Einfügen (`s-….png`), Beispiele für den Museumssaal (`r-….jpg`), Beweisstücke und Zeichnungen (`.svg`). Alles ist selbst gezeichnet. Einige Aufträge prüfen bestimmte Stellen in den Bildern, deshalb bitte Größe und Inhalt nicht ändern. |
 | `kabelsalat/` | Modul 1.8: Geräte, Bauteile (`t-…`), Stecker (`k-…`), Programme (`s-…`), Schädlinge (`m-…`) und Zeichnungen zu den Erklärungen. Alles ist selbst gezeichnet, ohne Logos von Herstellern. |
+| `figuren/` | Die Tiere, die in mehreren Modulen vorkommen, zum Beispiel Frieda, Karl, Heinz und Dr. Dachs. Sie stehen links neben den Aufgaben. Alle sind gleich groß (190 mal 170). |
 | `vogelpost/` | Modul 1.4: die Vögel der Vogelpost und Zeichnungen zu den Erklärungen. Alles ist selbst gezeichnet. |
 | `dschungel/` | Modul 1.9: die Tiere im digitalen Dschungel. Bilder mit `-nacht` am Ende zeigen nur den Schatten und die leuchtenden Augen. Alles ist selbst gezeichnet. |
 | `bienen/` | Modul 1.6: die Tiere der Bienen-AG und Zeichnungen zu den Erklärungen. Alles ist selbst gezeichnet. |

@@ -26,7 +26,7 @@ const KABELSALAT = (() => {
     ["Netzteil", "Frau Dr. Dachs bezahlt mit einem sparsamen Netzteil.", "t-netzteil"],
     ["Betriebssystem", "Fritz hat ein Betriebssystem mit gültiger Lizenz für dich. Ehrlich!", "s-system"],
     ["Ordner", "Fiona hat dir ordentliche Ordner angelegt. Alle richtig herum.", "ordner"],
-    ["Programme", "Gisela installiert dir Programme für jede Dateiart.", "s-text"],
+    ["Programme", "Gerda installiert dir Programme für jede Dateiart.", "s-text"],
     ["Virenschutz", "Wastl hat dazugelernt und richtet dir Virenschutz und Firewall ein.", "s-schutz"],
     ["Backup", "Frieda schenkt dir eine Platte für Sicherungskopien.", "externe-platte"],
     ["Startknopf", "Heinz schraubt die Seitenwand an. Jetzt darfst du einschalten.", "startknopf"],

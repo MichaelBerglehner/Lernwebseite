@@ -139,10 +139,10 @@ with sync_playwright() as p:
     .kasten{{border:.6mm solid #11181b;border-radius:3mm;overflow:hidden}} .regeln td{{padding:1.3mm 2mm;font-size:9.6pt}} .regeln td:first-child{{width:31mm;font-weight:700;background:#ffe9a8}} .regeln td:nth-child(2){{width:82mm;font-family:Carlito,Calibri,sans-serif;font-size:12pt;line-height:1.15}} .regeln td:last-child{{font-size:8.8pt;color:#46525c}}
     .s{{display:inline-block;width:1.5mm;height:3.4mm;margin:0 .3mm;background:#ff9a2e;vertical-align:-.4mm}}
     .zwei{{display:grid;grid-template-columns:1fr 1fr;gap:8mm}} .werte div{{display:block;padding:1mm 0}} .werte dt{{font-weight:700;white-space:normal}} .werte dd{{text-align:left;font-size:8.8pt}}
-    .farben{{display:grid;grid-template-columns:repeat(3,1fr);gap:3mm}} .farben p{{padding:2mm 3mm;color:#fff;border:.6mm solid #11181b;border-radius:2.5mm;line-height:1.3}} .farben b{{display:block}} .farben .g{{color:#11181b}}
+    .farben{{display:grid;grid-template-columns:repeat(3,1fr);gap:3mm}} .farben p{{padding:1.6mm 2.4mm;color:#fff;border:.6mm solid #11181b;border-radius:2.5mm;line-height:1.3}} .farben b,.farben small{{display:block}} .farben small{{font-size:7.6pt;font-weight:700}} .farben .g{{color:#11181b}}
     ul{{list-style:none;margin:0;padding:0}} li{{position:relative;padding:0 0 1.4mm 7mm;font-size:9.4pt;line-height:1.3}} li:before{{content:"";position:absolute;left:0;top:.2mm;width:3.8mm;height:3.8mm;border:.45mm solid #11181b;border-radius:.9mm}}
     </style></head><body>
-    <section><div class="kopf"><div><h1>Auftragsmappe</h1><p>Studio GBR: alles Gedruckte für drei Feste</p></div><img src="bilder/studio/frieda.svg" alt=""></div>
+    <section><div class="kopf"><div><h1>Auftragsmappe</h1><p>Studio GBR: Frieda nimmt an, du gestaltest, Karl druckt.</p></div><img src="bilder/studio/frieda.svg" alt=""></div>
     <div class="linien"><span>Name:</span><span>Klasse:</span></div>{bloecke}
     <p class="hin">Der letzte Code zählt. Er enthält alle fertigen Aufträge und deine Tempokurve.</p>
     <h2>Meine Tempokurve <span class="hin">in Anschlägen pro Minute</span></h2>{kurve(checks)}</section>
@@ -151,7 +151,7 @@ with sync_playwright() as p:
     <h2>So schreibt man es (DIN 5008)</h2><div class="kasten"><table class="regeln"><tbody>{"".join(f"<tr><td>{a}</td><td>{schutz(x)}</td><td>{r}</td></tr>" for a, x, r in REGELN)}</tbody></table></div>
     <p class="hin" style="margin-top:1.6mm"><i class="s"></i> geschütztes Leerzeichen: {taste("Strg + Umschalt + Leertaste")} Hier trennt Word die Zeile nicht.</p>
     <div class="zwei"><div><h2>Welches Objekt hat welche Eigenschaften?</h2><dl class="werte">{"".join(f"<div><dt>{a}</dt><dd>{w}</dd></div>" for a, w in WERTE)}</dl></div>
-    <div><h2>Vor dem Drucken</h2><ul>{"".join(f"<li>{x}</li>" for x in PRUEFEN)}</ul><h2>Unsere Schulfarben (RGB)</h2><div class="farben"><p class="g"><b>Grün</b>58, 160, 30</p><p class="b_"><b>Blau</b>29, 124, 161</p><p class="r"><b>Rot</b>134, 10, 5</p></div></div></div></section>
+    <div><h2>Vor dem Drucken</h2><ul>{"".join(f"<li>{x}</li>" for x in PRUEFEN)}</ul><h2>Unsere Schulfarben (RGB)</h2><div class="farben"><p class="g"><b>Grün</b>58, 160, 30<small>Gemeinschaft</small></p><p class="b_"><b>Blau</b>29, 124, 161<small>Begeisterung</small></p><p class="r"><b>Rot</b>134, 10, 5<small>Respekt</small></p></div></div></div></section>
     </body></html>"""
     # Als Seite der Webseite öffnen, damit die Schriften geladen werden
     g.route(U + "auftragsmappe.html", lambda r: r.fulfill(body=html, content_type="text/html; charset=utf-8"))

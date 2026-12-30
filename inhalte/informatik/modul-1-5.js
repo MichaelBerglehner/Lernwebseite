@@ -29,7 +29,7 @@
 THEMEN.i15.kapitel = [
   // ---------- 1: Echt oder gefälscht? ----------
   {
-    titel: "Echt oder gefälscht?", bild: "bilder/informatik/i15-1.svg", info: "Was Bilder mit uns machen",
+    titel: "Echt oder gefälscht?", bild: "bilder/informatik/i15-1.svg", figur: "bilder/figuren/dachs.svg", info: "Was Bilder mit uns machen",
     material: "Computer mit Maus, Zettel für deinen Code",
     start: "Montagmorgen in der Pixakothek, dem Comic-Museum in München. Direktorin Dr. Dachs steht vor ihrem Lieblingsbild und reibt sich die Augen. Hatte die Frauenkirche gestern nicht nur zwei Türme?",
     schritte: [
@@ -124,9 +124,9 @@ THEMEN.i15.kapitel = [
 
   // ---------- 2: Kästchen für Kästchen ----------
   {
-    titel: "Kästchen für Kästchen", bild: "bilder/informatik/i15-2.svg", info: "So ist eine Pixelgrafik aufgebaut",
+    titel: "Kästchen für Kästchen", bild: "bilder/informatik/i15-2.svg", figur: "bilder/figuren/dachs.svg", info: "So ist eine Pixelgrafik aufgebaut",
     material: "Computer mit Maus",
-    start: "Stell dich ganz nah vor ein Mosaik: Du siehst nur bunte Steinchen. Geh ein paar Schritte zurück, und plötzlich ist es ein Bild. Genauso funktioniert jedes Foto auf deinem Handy.",
+    start: "Dr. Dachs drückt ihre Nase an das Mosaik im zweiten Saal: lauter bunte Steinchen! Erst ein paar Schritte weiter hinten wird daraus ein Pinguin. Genauso funktioniert jedes Foto auf deinem Handy. Und genau da setzt der Fälscher an.",
     schritte: [
       { art: "spiel", titel: "Geh ganz nah heran", min: 4, wort: "Erforsche", name: "pixellupe", info: "Bewege die Maus über das Bild. Die Lupe zeigt jedes einzelne Pixel.",
         daten: { bild: B + "abend.jpg", breite: 300, ziele: [["ein Pixel aus dem Mond", "#fff3c4", 30], ["ein blaues Pixel der Straßenbahn", "#1a6fb8", 45], ["ein Pixel aus einem hell erleuchteten Fenster", "#ffe08a", 45]],
@@ -190,9 +190,9 @@ THEMEN.i15.kapitel = [
 
   // ---------- 3: Aus Formen gebaut ----------
   {
-    titel: "Aus Formen gebaut", bild: "bilder/informatik/i15-3.svg", info: "So ist eine Vektorgrafik aufgebaut",
+    titel: "Aus Formen gebaut", bild: "bilder/informatik/i15-3.svg", figur: "bilder/figuren/dachs.svg", info: "So ist eine Vektorgrafik aufgebaut",
     material: "Computer mit Maus",
-    start: "„Zeichne einen gelben Kreis, die Mitte 5 cm von links und 4 cm von oben, Radius 2 cm.“ Mehr braucht ein Computer nicht, um eine Sonne zu malen. Heute zeichnest du mit Zahlen.",
+    start: "Dr. Dachs diktiert am Telefon: „Ein gelber Kreis, die Mitte 5 cm von links und 4 cm von oben, Radius 2 cm.“ Mehr braucht ein Computer nicht, um eine Sonne zu malen. Heute zeichnest du mit Zahlen und baust die Frauenkirche neu, diesmal mit zwei Türmen.",
     schritte: [
       { art: "spiel", titel: "Dreh an den Zahlen", min: 8, wort: "Baue", name: "bauplan", info: "Jede Zeile beschreibt eine Form. Ändere die Zahlen und schau, was im Bild passiert.",
         daten: { b: 400, h: 300, grund: '<rect width="400" height="300" fill="#dff3fd"/><rect y="250" width="400" height="50" fill="#a9d977"/>',
@@ -272,7 +272,7 @@ THEMEN.i15.kapitel = [
 
   // ---------- 4: Welche passt? ----------
   {
-    titel: "Welche passt?", bild: "bilder/informatik/i15-4.svg", info: "Pixelgrafik oder Vektorgrafik einsetzen",
+    titel: "Welche passt?", bild: "bilder/informatik/i15-4.svg", figur: "bilder/figuren/heinz-dj.svg", info: "Pixelgrafik oder Vektorgrafik einsetzen",
     material: "Computer mit Maus",
     start: "Das neue Logo der Pixakothek kommt auf die Eintrittskarte und auf ein zehn Meter breites Banner am Eingang. Nimmst du die falsche Datei, wird aus dem Banner ein einziger Klötzchenhaufen.",
     schritte: [
@@ -357,9 +357,9 @@ THEMEN.i15.kapitel = [
 
   // ---------- 5: Wie viele Pixel? ----------
   {
-    titel: "Wie viele Pixel?", bild: "bilder/informatik/i15-5.svg", info: "Auflösung, Megapixel und ppi",
+    titel: "Wie viele Pixel?", bild: "bilder/informatik/i15-5.svg", figur: "bilder/figuren/fritz.svg", info: "Auflösung, Megapixel und ppi",
     material: "Computer mit Maus, Taschenrechner",
-    start: "„Neues Handy mit 50 Megapixeln!“ Klingt großartig. Aber was ist eigentlich ein Megapixel, und wie viele davon brauchst du wirklich?",
+    start: "„50 Megapixel!“, ruft Fuchs Fritz und hält sein neues Handy in die Luft. Klingt großartig. Aber was ist eigentlich ein Megapixel, und wie viele davon brauchst du wirklich?",
     schritte: [
       { art: "spiel", titel: "Erkennst du es schon?", min: 6, wort: "Rate", name: "bilderraten", info: "Je weniger Pixel du brauchst, desto mehr Punkte bekommst du.",
         daten: { bilder: [
@@ -444,9 +444,9 @@ THEMEN.i15.kapitel = [
 
   // ---------- 6: Licht und Druckfarbe ----------
   {
-    titel: "Licht und Druckfarbe", bild: "bilder/informatik/i15-6.svg", info: "Farben mischen mit RGB und CMYK",
+    titel: "Licht und Druckfarbe", bild: "bilder/informatik/i15-6.svg", figur: "bilder/figuren/ente.svg", info: "Farben mischen mit RGB und CMYK",
     material: "Computer mit Maus",
-    start: "Unter einer starken Lupe besteht dein Bildschirm nur aus roten, grünen und blauen Punkten. Gelb ist nirgends zu sehen. Und trotzdem leuchtet die Ente aus der letzten Stunde gelb.",
+    start: "Dr. Dachs hält ihre stärkste Lupe an den Bildschirm: lauter rote, grüne und blaue Punkte. Gelb ist nirgends zu sehen. Und trotzdem leuchtet die Ente aus der letzten Stunde gelb.",
     schritte: [
       { art: "spiel", titel: "Drei Lampen", min: 6, wort: "Mische", name: "lampen", info: "Jeder Regler ist eine Lampe: 0 heißt aus, 255 heißt volle Kraft.",
         daten: { frage: "Mische die Farben unten. Was entsteht, wenn sich zwei Lichter treffen?", ziele: [
@@ -521,9 +521,9 @@ THEMEN.i15.kapitel = [
 
   // ---------- 7: Wie viele Farben? ----------
   {
-    titel: "Wie viele Farben?", bild: "bilder/informatik/i15-7.svg", info: "Farbtiefe und Dateigröße",
+    titel: "Wie viele Farben?", bild: "bilder/informatik/i15-7.svg", figur: "bilder/figuren/loewe.svg", info: "Farbtiefe und Dateigröße",
     material: "Computer mit Maus, Taschenrechner",
-    start: "Der erste Game Boy von 1989 hatte einen Bildschirm mit nur vier Farben, alle grünlich. Dein Handy zeigt über 16 Millionen. Warum hat man damals nicht einfach mehr genommen?",
+    start: "Der Museumsladen will König Löwe als Poster drucken, mit nur vier Farben. „Mehr hatte der erste Game Boy 1989 auch nicht“, sagt Dr. Dachs, „und die waren alle grünlich.“ Dein Handy zeigt über 16 Millionen. Warum hat man damals nicht einfach mehr genommen?",
     schritte: [
       { art: "spiel", titel: "Weniger und weniger", min: 5, wort: "Probier aus", name: "farbtiefe", info: "Dasselbe Foto, gespeichert mit verschieden vielen Farben.",
         daten: { bild: "bilder/werkstatt/katze.jpg", ziele: [
@@ -597,7 +597,7 @@ THEMEN.i15.kapitel = [
 
   // ---------- 8: JPG, PNG, GIF oder SVG? ----------
   {
-    titel: "JPG, PNG, GIF oder SVG?", bild: "bilder/informatik/i15-8.svg", info: "Dateiformate vergleichen",
+    titel: "JPG, PNG, GIF oder SVG?", bild: "bilder/informatik/i15-8.svg", figur: "bilder/figuren/rosi.svg", info: "Dateiformate vergleichen",
     material: "Computer mit Maus",
     start: "Rosi möchte auch einmal in einem Gemälde vorkommen. Sie hat sich ausgeschnitten und dreimal gespeichert: als JPG, als GIF und als PNG. Nur mit einer Datei klappt der Trick.",
     schritte: [
@@ -687,7 +687,7 @@ THEMEN.i15.kapitel = [
 
   // ---------- 9: Drehen, spiegeln, zuschneiden ----------
   {
-    titel: "Drehen, spiegeln, zuschneiden", bild: "bilder/informatik/i15-9.svg", info: "Bilder ausrichten und Ausschnitte wählen",
+    titel: "Drehen, spiegeln, zuschneiden", bild: "bilder/informatik/i15-9.svg", figur: "bilder/figuren/dachs.svg", info: "Bilder ausrichten und Ausschnitte wählen",
     material: "Computer mit Maus",
     start: "Oh nein: Vom Gemälde „Sommer im Park“ gibt es nur noch ein einziges Foto. Es liegt auf der Seite, ist schief und zeigt viel zu viel Wand. Aber das Gemälde ist drauf!",
     schritte: [
@@ -763,7 +763,7 @@ THEMEN.i15.kapitel = [
 
   // ---------- 10: Licht und Retusche ----------
   {
-    titel: "Licht und Retusche", bild: "bilder/informatik/i15-10.svg", info: "Aufhellen, klonen, ausbessern",
+    titel: "Licht und Retusche", bild: "bilder/informatik/i15-10.svg", figur: "bilder/figuren/loewe.svg", info: "Aufhellen, klonen, ausbessern",
     material: "Computer mit Maus",
     start: "König Löwe hat einen Marmeladenfleck auf der Backe, eine Fliege auf dem Mantel und einen grünen Klecks neben dem Ohr. Und das Foto vom Konzert auf dem Marienplatz ist stockdunkel. Zeit für die Werkstatt.",
     schritte: [
@@ -853,7 +853,7 @@ THEMEN.i15.kapitel = [
 
   // ---------- 11: Freistellen und einfügen ----------
   {
-    titel: "Freistellen und einfügen", bild: "bilder/informatik/i15-11.svg", info: "Auswahl, Ebenen und die erste Montage",
+    titel: "Freistellen und einfügen", bild: "bilder/informatik/i15-11.svg", figur: "bilder/figuren/ella.svg", info: "Auswahl, Ebenen und die erste Montage",
     material: "Computer mit Maus",
     start: "Die Elefantendame Ella wollte schon immer einmal auf den Marienplatz. Leider passt sie nicht in die U-Bahn. Also schneiden wir sie aus und setzen sie einfach hin.",
     schritte: [
@@ -936,7 +936,7 @@ THEMEN.i15.kapitel = [
 
   // ---------- 12: Diagramme, die lügen ----------
   {
-    titel: "Diagramme, die lügen", bild: "bilder/informatik/i15-12.svg", info: "Manipulierte Diagramme erkennen und richtigstellen",
+    titel: "Diagramme, die lügen", bild: "bilder/informatik/i15-12.svg", figur: "bilder/figuren/dachs.svg", info: "Manipulierte Diagramme erkennen und richtigstellen",
     material: "Computer mit Maus",
     start: "„Pixakothek platzt aus allen Nähten!“, steht in der Zeitung, daneben ein Diagramm mit einer riesigen Säule. Frau Dr. Dachs wundert sich: Es kamen doch nur 40 Besucher mehr als vor zwei Jahren?",
     schritte: [
@@ -1008,7 +1008,7 @@ THEMEN.i15.kapitel = [
 
   // ---------- 13: München mal anders ----------
   {
-    titel: "München mal anders", bild: "bilder/informatik/i15-13.svg", info: "Dein großes Bild für das Museum",
+    titel: "München mal anders", bild: "bilder/informatik/i15-13.svg", figur: "bilder/figuren/dino.svg", info: "Dein großes Bild für das Museum",
     material: "Computer mit Maus",
     start: "Wer einen Fälscher fangen will, muss denken wie ein Fälscher. Heute stellst du München auf den Kopf: ein Hai im Olympiasee, ein Dino vor dem Rathaus, Palmen auf dem Schulhof. Je echter es wirkt, desto besser.",
     schritte: [
@@ -1061,7 +1061,7 @@ THEMEN.i15.kapitel = [
 
   // ---------- 14: Der Fall wird gelöst ----------
   {
-    titel: "Der Fall wird gelöst", bild: "bilder/informatik/i15-14.svg", info: "Fälschungen erkennen und bewerten",
+    titel: "Der Fall wird gelöst", bild: "bilder/informatik/i15-14.svg", figur: "bilder/figuren/dachs.svg", info: "Fälschungen erkennen und bewerten",
     material: "Computer mit Maus, dein Bild aus Stunde 13",
     start: "Fiona oder Susi? Fiona schwört: „In der Tatnacht war ich gar nicht im Museum!“ Zum Beweis zeigt sie dir ein Foto von der Frauenkirche. Echt oder gefälscht? Heute endet der Fall.",
     schritte: [

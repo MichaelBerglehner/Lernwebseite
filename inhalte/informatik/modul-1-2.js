@@ -83,7 +83,7 @@
   THEMEN.i12.kapitel = [
     // ---------- 1: Der Mähroboter und der Igel ----------
     {
-      titel: "Der Mähroboter und der Igel", bild: "bilder/informatik/i12-1.svg", info: "Was ist eine Handlungsvorschrift?",
+      titel: "Der Mähroboter und der Igel", bild: "bilder/informatik/i12-1.svg", figur: "bilder/figuren/igel.svg", info: "Was ist eine Handlungsvorschrift?",
       material: "Computer, Platz zum Laufen für das Partnerspiel",
       start: "Der Ardubot ist fertig gebaut. Er kann fahren, leuchten und hupen. Trotzdem steht er nur herum, denn ihm fehlt ein <b>Programm</b>. In zehn Theoriestunden lernst du mit Tieren, wie man programmiert. Danach fährst du mit ihm los!",
       schritte: [
@@ -176,7 +176,7 @@
 
     // ---------- 2: Dackel Wastl lernt laufen ----------
     {
-      titel: "Dackel Wastl lernt laufen", bild: "bilder/informatik/i12-2.svg", info: "Entwicklungsumgebung, Anweisung, Sequenz",
+      titel: "Dackel Wastl lernt laufen", bild: "bilder/informatik/i12-2.svg", figur: "bilder/figuren/wastl.svg", info: "Entwicklungsumgebung, Anweisung, Sequenz",
       material: "Computer",
       start: "Das ist Wastl, ein echter Münchner Dackel. Er hat immer Hunger, findet aber seinen Napf nicht. Zeig ihm den Weg! Dabei lernst du die <b>Blockwerkstatt</b> kennen.",
       schritte: [
@@ -277,7 +277,7 @@
 
     // ---------- 3: Unterwasser-Disco ----------
     {
-      titel: "Unterwasser-Disco", bild: "bilder/informatik/i12-3.svg", info: "Ereignisse, Eingabe und Ausgabe",
+      titel: "Unterwasser-Disco", bild: "bilder/informatik/i12-3.svg", figur: "bilder/figuren/heinz-dj.svg", info: "Ereignisse, Eingabe und Ausgabe",
       material: "Computer, wenn möglich Kopfhörer",
       start: "Heute Nacht steigt im Riff eine Party! Heinz, der Oktopus, ist der DJ. Willi, der Kugelfisch, will tanzen und Gisela, die Qualle, leuchtet. Aber noch reagiert niemand, wenn du klickst oder eine Taste drückst.",
       schritte: [
@@ -341,12 +341,12 @@
               loesung: "def bei_taste_hoch():\n    werde(\"groesser\")\n\ndef bei_taste_runter():\n    werde(\"kleiner\")\n\ndef bei_taste_leer():\n    gehe(40, \"rechts\")\n    salto()\n    gehe(40, \"links\")" },
           ],
         },
-        { art: "ordnen", titel: "Sehen oder hören?", min: 2, info: "Alle diese Bausteine sind Ausgaben.",
+        { art: "ordnen", titel: "Sehen oder hören?", figur: "bilder/figuren/gisela.svg", min: 2, info: "Alle diese Bausteine sind Ausgaben.",
           gruppen: ["optisch", "akustisch"],
           dinge: [["sage „Hallo“", 0], ["spiele Tusch", 1], ["wechsle die Farbe", 0], ["Discolicht an", 0], ["spiele Trommel", 1], ["werde größer", 0]],
           hilfe: ["<b>Optisch</b> hat mit den Augen zu tun, wie beim Optiker. <b>Akustisch</b> hat mit den Ohren zu tun. Achtung bei „sage“: Hörst du etwas oder liest du es?"],
         },
-        { art: "aufgaben", titel: "Programme lesen", min: 4, info: "Was ist die Eingabe, was die Ausgabe?",
+        { art: "aufgaben", titel: "Programme lesen", figur: "bilder/figuren/willi.svg", min: 4, info: "Was ist die Eingabe, was die Ausgabe?",
           aufgaben: [
             [code("def beim_klick():\n    farbe_wechseln()\n    ton(\"pling\")", "buehne") + "Das ist das Programm von Gisela. Was passiert, wenn du sie zweimal anklickst?", ["nichts, es fehlt der Start", "sie wechselt einmal die Farbe", "*sie wechselt zweimal die Farbe und macht zweimal Pling", "sie macht Pling und verschwindet"], "Bei jedem Klick läuft das ganze Programm einmal durch."],
             [code("def bei_taste_leer():\n    sage(\"Blubb\", 2)\n    salto()", "buehne") + "Was tut Willi zuerst, wenn du die Leertaste drückst?", ["einen Salto", "*„Blubb“ sagen", "beides gleichzeitig", "einen Ton spielen"], "Es ist eine Sequenz: Zuerst sagt er zwei Sekunden lang „Blubb“, dann kommt der Salto."],
@@ -382,7 +382,7 @@
             ["Wie heißt das Ergebnis, das man am Bildschirm sieht?", ["akustische Ausgabe", "Eingabe", "*optische Ausgabe", "Sensorwert"], "Was man sieht, ist eine optische Ausgabe."],
           ],
         },
-        { art: "auftrag", titel: "Vorführung", min: 3,
+        { art: "auftrag", titel: "Vorführung", figur: "bilder/figuren/gisela.svg", min: 3,
           liste: ["Tausche mit deinem Nachbarn den Platz. Dein Programm läuft weiter.", "Finde alles heraus, was seine Disco kann. Welche Klicks und Tasten gibt es?", "Sagt euch gegenseitig: Welche Ausgabe war die beste Idee?"],
         },
         { art: "bloecke", titel: "Das Konzert", min: 8, zusatz: "Für Schnelle",
@@ -404,7 +404,7 @@
 
     // ---------- 4: Die Schnecke zeichnet ----------
     {
-      titel: "Die Schnecke zeichnet", bild: "bilder/informatik/i12-4.svg", info: "Wiederholung mit fester Anzahl",
+      titel: "Die Schnecke zeichnet", bild: "bilder/informatik/i12-4.svg", figur: "bilder/figuren/susi.svg", info: "Wiederholung mit fester Anzahl",
       material: "Computer",
       start: "Schnecke Susi ist Künstlerin. Wo sie kriecht, bleibt eine grüne Spur. Sie malt gern Quadrate, Sterne und Blumen. Aber sie ist auch ein bisschen faul: Sie mag <b>kurze</b> Programme.",
       schritte: [
@@ -490,7 +490,7 @@
 
     // ---------- 5: Die Fledermaus hört den Weg ----------
     {
-      titel: "Die Fledermaus hört den Weg", bild: "bilder/informatik/i12-5.svg", info: "Wiederholung mit Bedingung, fortlaufende Wiederholung",
+      titel: "Die Fledermaus hört den Weg", bild: "bilder/informatik/i12-5.svg", figur: "bilder/figuren/fiona.svg", info: "Wiederholung mit Bedingung, fortlaufende Wiederholung",
       material: "Computer",
       start: "Fledermaus Fiona wohnt in einer stockdunklen Höhle. Sie sieht nicht, wie lang ein Gang ist. Trotzdem stößt sie nirgends an, denn sie <b>hört</b> die Wände. Genau so findet später der Ardubot seinen Weg.",
       schritte: [
@@ -576,7 +576,7 @@
 
     // ---------- 6: Bergetappe ----------
     {
-      titel: "Bergetappe", bild: "bilder/informatik/i12-6.svg", info: "Wiederholungen üben, Schachteln, Fehler finden",
+      titel: "Bergetappe", bild: "bilder/informatik/i12-6.svg", figur: "bilder/figuren/radler.svg", info: "Wiederholungen üben, Schachteln, Fehler finden",
       material: "Computer",
       start: "Rauf aufs Rennrad! Es geht auf den Kesselberg. Er liegt südlich von München zwischen Kochelsee und Walchensee und ist 858 Meter hoch. Kurve um Kurve geht es bergauf, und in jeder Kurve passiert fast das Gleiche. Du ahnst es schon: Das ist eine Etappe für <b>Wiederholungen</b>.",
       schritte: [
@@ -653,7 +653,7 @@
 
     // ---------- 7: Punkt für uns! ----------
     {
-      titel: "Punkt für uns!", bild: "bilder/informatik/i12-7.svg", info: "Variablen und Rechenoperatoren",
+      titel: "Punkt für uns!", bild: "bilder/informatik/i12-7.svg", figur: "bilder/figuren/rosi.svg", info: "Variablen und Rechenoperatoren",
       material: "Computer",
       start: "Aufschlag, Annahme, Zuspiel, Schmetterball: <b>Punkt für uns!</b> Robbe Rosi ist unsere Ballsammlerin. Sie soll sich merken, wie viele Bälle sie aufgehoben hat und wie es steht. Dafür braucht ihr Programm ein Gedächtnis.",
       schritte: [
@@ -743,7 +743,7 @@
 
     // ---------- 8: Der Fuchs entscheidet ----------
     {
-      titel: "Der Fuchs entscheidet", bild: "bilder/informatik/i12-8.svg", info: "Ein- und zweiseitige Auswahl, Vergleichsoperatoren",
+      titel: "Der Fuchs entscheidet", bild: "bilder/informatik/i12-8.svg", figur: "bilder/figuren/fritz.svg", info: "Ein- und zweiseitige Auswahl, Vergleichsoperatoren",
       material: "Computer",
       start: "Fuchs Fritz ist schlau. Er frisst nicht alles, was am Weg liegt, und an jeder Kreuzung überlegt er kurz. Bring ihm bei, richtig zu entscheiden: <b>Falls</b> es eine Beere ist, dann friss sie. <b>Sonst</b> lass es lieber.",
       schritte: [
@@ -830,7 +830,7 @@
 
     // ---------- 9: Ein Tag im Tierpark ----------
     {
-      titel: "Ein Tag im Tierpark", bild: "bilder/informatik/i12-9.svg", info: "Alles gemischt üben",
+      titel: "Ein Tag im Tierpark", bild: "bilder/informatik/i12-9.svg", figur: "bilder/figuren/loewe.svg", info: "Alles gemischt üben",
       material: "Computer",
       start: "Fütterungszeit in Hellabrunn! Im Münchner Tierpark leben fast 500 Tierarten, und jede frisst etwas anderes. Ein automatischer Futterwagen soll helfen. Du kannst jetzt alles, was er dafür braucht: Wiederholungen, Auswahl und Variablen.",
       schritte: [
@@ -850,7 +850,7 @@
               hilfe: ["In die Lücke bei „sonst“ passt wieder eine Auswahl.", "Für die letzte Tierart brauchst du keine Frage mehr. Wenn es kein Löwe, kein Elefant und keine Robbe ist, muss es eine Giraffe sein."] },
           ],
         },
-        { art: "aufgaben", titel: "Programme lesen", min: 5, info: "Spiel selbst Computer: Geh die Bausteine im Kopf durch.",
+        { art: "aufgaben", titel: "Programme lesen", figur: "bilder/figuren/ella.svg", min: 5, info: "Spiel selbst Computer: Geh die Bausteine im Kopf durch.",
           aufgaben: [
             [code("x = 10\nif x > 5:\n    x = x - 5\nelse:\n    x = x + 5\nmelde(x)") + "Welche Zahl wird gemeldet?", "5", "10 > 5 ist wahr. Also wird 5 abgezogen: 10 − 5 = 5. Der Teil bei „sonst“ läuft nicht."],
             [code("n = 0\nfor i in range(4):\n    n = n + 3\nmelde(n)") + "Welche Zahl wird gemeldet?", "12", "In jeder der 4 Runden kommen 3 dazu: 4 · 3 = 12."],
@@ -879,7 +879,7 @@
               hilfe: ["Wiederholt wird so oft, wie es am Gehege steht. Was gegeben wird, entscheidet die Auswahl.", "Die Auswahl steckt in der Wiederholung mit fester Anzahl, und die steckt in „solange Weg frei“."] },
           ],
         },
-        { art: "check", titel: "Bist du bereit?", min: 2, info: "Hake ab, was du schon kannst. Bei den Lücken hilft dir die passende Kachel.",
+        { art: "check", titel: "Bist du bereit?", figur: "bilder/figuren/gerda.svg", min: 2, info: "Hake ab, was du schon kannst. Bei den Lücken hilft dir die passende Kachel.",
           liste: ["Ich weiß, dass Anweisungen der Reihe nach ablaufen.", "Ich kann Ereignisse benutzen, zum Beispiel Klick und Taste.", "Ich kann etwas mit fester Anzahl und mit Bedingung wiederholen.", "Ich kann eine Variable anlegen, verändern und melden.", "Ich kann mit „falls“ und „sonst“ entscheiden.", "Ich finde Fehler mit dem Einzelschritt."],
         },
         { art: "bloecke", titel: "Feierabend!", min: 10, zusatz: "Für Schnelle", welt: TIERPARK, worte: WAERTER, dinge: TIERE, bloecke: ["vor", "links", "rechts", ["gib", "heu"], ["solange", ["nicht", "ziel"]], ["falls", ["ist", "elefant"]], ["sonst", "frei"]],
@@ -894,7 +894,7 @@
 
     // ---------- 10: Dein Spiel: Beachvolleyball ----------
     {
-      titel: "Dein Spiel: Beachvolleyball", bild: "bilder/informatik/i12-10.svg", info: "Projekt: ein eigenes Spiel, mehrere Programme gleichzeitig",
+      titel: "Dein Spiel: Beachvolleyball", bild: "bilder/informatik/i12-10.svg", figur: "bilder/figuren/rosi-ball.svg", info: "Projekt: ein eigenes Spiel, mehrere Programme gleichzeitig",
       material: "Computer",
       start: "Ab an den Strand! Heute baust du ein <b>richtiges Spiel</b>: Rosi hält den Volleyball in der Luft, du steuerst sie mit den Pfeiltasten. In sechs Etappen wird daraus ein Spiel mit Punkten und Spielende. Dein Programm wächst von Seite zu Seite mit.",
       schritte: [
@@ -973,7 +973,7 @@
 
     // ---------- 11: Ardubot fährt los ----------
     {
-      titel: "Ardubot fährt los", bild: "bilder/informatik/i12-11.svg", info: "1. Fahrstunde: Motoren, LEDs und Summer",
+      titel: "Ardubot fährt los", bild: "bilder/informatik/i12-11.svg", figur: "bilder/figuren/ardubot.svg", info: "1. Fahrstunde: Motoren, LEDs und Summer",
       material: "Computer mit Chrome, Edge oder Firefox, Ardubot, USB-Kabel, Lineal oder Maßband",
       start: "Die Theorie hast du geschafft, jetzt beginnen die <b>Fahrstunden</b>! Zuerst fährst du mit dem virtuellen Ardubot in der Arena. Klappt es dort, überträgst du dein Programm per Kabel auf den echten Roboter.",
       schritte: [
@@ -1071,7 +1071,7 @@
 
     // ---------- 12: Ardubot passt auf ----------
     {
-      titel: "Ardubot passt auf", bild: "bilder/informatik/i12-12.svg", info: "2. Fahrstunde: Sensoren und Entscheidungen",
+      titel: "Ardubot passt auf", bild: "bilder/informatik/i12-12.svg", figur: "bilder/figuren/ardubot.svg", info: "2. Fahrstunde: Sensoren und Entscheidungen",
       material: "Computer, Ardubot, USB-Kabel, Bücher oder Kartons als Hindernisse",
       start: "Bisher fuhr der Ardubot blind: Er hat nur Sekunden gezählt. Heute macht er die Augen auf. Er misst wie Fledermaus Fiona mit <b>Ultraschall</b> und entscheidet dann selbst, was er tut.",
       schritte: [
@@ -1151,7 +1151,7 @@
 
     // ---------- 13: Ardubot folgt der Linie ----------
     {
-      titel: "Ardubot folgt der Linie", bild: "bilder/informatik/i12-13.svg", info: "3. Fahrstunde: der Liniensensor",
+      titel: "Ardubot folgt der Linie", bild: "bilder/informatik/i12-13.svg", figur: "bilder/figuren/ardubot.svg", info: "3. Fahrstunde: der Liniensensor",
       material: "Computer, Ardubot, USB-Kabel, schwarzes Klebeband oder die gedruckte Strecke",
       start: "In großen Lagerhallen fahren Roboter ganz allein von Regal zu Regal. Manche folgen dabei einer Linie auf dem Boden. Das kann der Ardubot auch, und er braucht dafür nur einen einzigen Sensor!",
       schritte: [
@@ -1233,7 +1233,7 @@
 
     // ---------- 14: Robo-Rallye ----------
     {
-      titel: "Robo-Rallye", bild: "bilder/informatik/i12-14.svg", info: "Praktische Prüfung für den Ardubot-Führerschein",
+      titel: "Robo-Rallye", bild: "bilder/informatik/i12-14.svg", figur: "bilder/figuren/ardubot.svg", info: "Praktische Prüfung für den Ardubot-Führerschein",
       material: "Computer, Ardubot, USB-Kabel, Klebeband, Kartons, Stoppuhr",
       start: "Heute ist Prüfungstag! In der Arena warten drei Aufträge. Danach startet die große <b>Robo-Rallye</b> mit den echten Ardubots. Wer alles schafft, bekommt den Führerschein.",
       schritte: [

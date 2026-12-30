@@ -22,15 +22,15 @@ THEMEN.i13.vorlagen = {
 THEMEN.i13.kapitel = [
   // ---------- 1: Tasten statt Maus ----------
   {
-    titel: "Tasten statt Maus", bild: "bilder/informatik/i13-1.svg", info: "Tastenkombinationen, Text umstellen",
+    titel: "Tasten statt Maus", bild: "bilder/informatik/i13-1.svg", figur: "bilder/figuren/frieda-chefin.svg", info: "Tastenkombinationen, Text umstellen",
     material: "Computer mit Word, Auftragsmappe",
-    start: "Drei Feste feiert unsere Schule im Jahr. Alles, was dafür gedruckt wird, kommt ab heute aus dem Studio GBR, also von dir. Erster Auftrag: Die SMV sucht Helfer für den Weihnachtsbazar. Der Text ist da, aber völlig durcheinander.",
+    start: "Drei Feste feiert unsere Schule im Jahr. Alles, was dafür gedruckt wird, kommt aus dem Studio GBR: Eichhörnchen Frieda nimmt die Aufträge an, Murmeltier Karl bedient den Drucker, und du gestaltest. Erster Auftrag: Die SMV sucht Helfer für den Weihnachtsbazar. Der Text ist da, aber völlig durcheinander.",
     schritte: [
       { art: "lies", titel: "Willkommen im Studio GBR", min: 3, bild: "bilder/studio/schule.jpg", alt: "Unsere Schule mit dem roten Ahorn", neben: true,
         text: [
           "Im Studio gestaltest du mit <b>Word</b>: Einladungen, Speisekarten, Plakate und am Ende ein ganzes Festprogramm.",
           "Jedes Fest hat eine Farbe aus unserem Schullogo: <b class=\"st-rot\">Weihnachtsbazar</b>, <b class=\"st-gruen\">Sommerfest</b> und <b class=\"st-blau\">Abschlussfest</b>.",
-          "Jeder fertige Auftrag kommt in den <b>Schaukasten</b>. Am Ende der Stunde bekommst du einen Code. Schreib ihn in deine Auftragsmappe, dann machst du an jedem Computer weiter.",
+          "Ist ein Auftrag fertig, druckt ihn Karl, und er hängt im <b>Schaukasten</b>. Am Ende der Stunde bekommst du einen Code. Schreib ihn in deine Auftragsmappe, dann machst du an jedem Computer weiter.",
           "<p class=\"ziele\"><a class=\"laden hell\" href=\"arbeitsblaetter/IT-1-3-auftragsmappe.pdf\" target=\"_blank\" rel=\"noopener\">Auftragsmappe zum Ausdrucken (PDF)</a></p>",
         ],
         hilfe: ["Word ist ein Programm zur <b>Textverarbeitung</b>. Damit schreibst und gestaltest du Texte. Termine, Preise und Namen in den Aufträgen sind ausgedacht."],
@@ -87,9 +87,9 @@ THEMEN.i13.kapitel = [
 
   // ---------- 2: Zeichen formatieren ----------
   {
-    titel: "Zeichen formatieren", bild: "bilder/informatik/i13-2.svg", info: "Schriftart, Größe, Farbe, Schnitt",
+    titel: "Zeichen formatieren", bild: "bilder/informatik/i13-2.svg", figur: "bilder/figuren/frieda-pinsel.svg", info: "Schriftart, Größe, Farbe, Schnitt",
     material: "Computer mit Word, Auftragsmappe",
-    start: "Der Text für die Einladung steht. Aber so grau würde ihn niemand lesen. Heute bekommt jedes Zeichen das Aussehen, das zu ihm passt.",
+    start: "Der Text für die Einladung steht. Aber er ist so grau, dass Karl beim Probedruck eingeschlafen ist. Heute bekommt jedes Zeichen das Aussehen, das zu ihm passt.",
     schritte: [
       { art: "tippen", level: "2-1", titel: "Neue Tasten: ! und ?", min: 4, form: "neu", neu: "!?", ziel: 40,
         text: "Beide Zeichen brauchen die Umschalttaste. Es hält immer die andere Hand.",
@@ -123,8 +123,8 @@ THEMEN.i13.kapitel = [
       },
       { art: "lies", titel: "Unsere Schulfarben", min: 2, info: "Firmen nennen das Hausfarben. Man soll sofort erkennen, von wem ein Plakat kommt.",
         text: [
-          "Word mischt jede Farbe aus Rot, Grün und Blau. Jeder Wert geht von 0 bis 255. Mit diesen Werten triffst du die Farben aus dem Schullogo genau:",
-          "<div class=\"st-farben\"><span class=\"st-f rot\"><b>Rot</b>134, 10, 5</span><span class=\"st-f gruen\"><b>Grün</b>58, 160, 30</span><span class=\"st-f blau\"><b>Blau</b>29, 124, 161</span></div>",
+          "Das Logo unserer Schule hat drei Buchstaben, drei Farben und drei Wörter. Word mischt jede Farbe aus Rot, Grün und Blau, jeder Wert geht von 0 bis 255. Mit diesen Werten triffst du unsere Farben genau:",
+          "<div class=\"st-farben\"><span class=\"st-f gruen\"><b>Grün</b>58, 160, 30<small>Gemeinschaft</small></span><span class=\"st-f blau\"><b>Blau</b>29, 124, 161<small>Begeisterung</small></span><span class=\"st-f rot\"><b>Rot</b>134, 10, 5<small>Respekt</small></span></div>",
           "So stellst du sie ein: {Start > Schriftfarbe > Weitere Farben > Benutzerdefiniert}",
         ],
         hilfe: ["Den Knopf für die Schriftfarbe erkennst du am A mit dem farbigen Strich. Klicke auf den kleinen Pfeil daneben."],
@@ -166,9 +166,9 @@ THEMEN.i13.kapitel = [
 
   // ---------- 3: Absätze formatieren ----------
   {
-    titel: "Absätze formatieren", bild: "bilder/informatik/i13-3.svg", info: "Absatzmarke, Ausrichtung, Abstände",
+    titel: "Absätze formatieren", bild: "bilder/informatik/i13-3.svg", figur: "bilder/figuren/frieda-chefin.svg", info: "Absatzmarke, Ausrichtung, Abstände",
     material: "Computer mit Word, Auftragsmappe",
-    start: "Die 5b will für den Bazar basteln und braucht Material von zu Hause. Der Brief an die Eltern ist getippt, aber ohne einen einzigen Absatz. Das will kein Mensch lesen.",
+    start: "Die 5b will für den Bazar basteln und braucht Material von zu Hause. Der Brief an die Eltern ist getippt, aber ohne einen einzigen Absatz. Beim Vorlesen ist Frieda die Luft ausgegangen.",
     schritte: [
       { art: "tippen", level: "3-1", titel: "Neue Tasten: \" ( )", min: 4, form: "neu", neu: "\"()", ziel: 40,
         text: "Anführungszeichen liegen über der 2, die Klammern über 8 und 9. Zur Klammer auf geht der Mittelfinger, zur Klammer zu der Ringfinger.",
@@ -236,9 +236,9 @@ THEMEN.i13.kapitel = [
 
   // ---------- 4: Regeln für Satzzeichen ----------
   {
-    titel: "Schreibregeln: Satzzeichen", bild: "bilder/informatik/i13-4.svg", info: "DIN 5008, Bindestrich, geschütztes Leerzeichen",
+    titel: "Schreibregeln: Satzzeichen", bild: "bilder/informatik/i13-4.svg", figur: "bilder/figuren/karl-drucker.svg", info: "DIN 5008, Bindestrich, geschütztes Leerzeichen",
     material: "Computer mit Word, Auftragsmappe",
-    start: "Die 5a verkauft zu ihren Papiersternen auch die Bastelanleitung. Der Text wurde in der Pause schnell getippt. Entsprechend sieht er aus.",
+    start: "Die 5a verkauft zu ihren Papiersternen auch die Bastelanleitung. Karl hat den Text schnell in der Pause getippt, mit dicken Pfoten. Entsprechend sieht er aus.",
     schritte: [
       { art: "tippen", level: "4-1", titel: "Neue Tasten: 4 und 7", min: 3, form: "neu", neu: "47", ziel: 40,
         text: "Zu den Ziffern strecken sich die Finger zwei Reihen nach oben. Danach gehen sie gleich zurück in die Grundstellung.",
@@ -305,9 +305,9 @@ THEMEN.i13.kapitel = [
 
   // ---------- 5: Regeln für Zahlen, Datum und Uhrzeit ----------
   {
-    titel: "Schreibregeln: Zahlen und Zeiten", bild: "bilder/informatik/i13-5.svg", info: "Datum, Uhrzeit, Geld, Einheiten",
+    titel: "Schreibregeln: Zahlen und Zeiten", bild: "bilder/informatik/i13-5.svg", figur: "bilder/figuren/frieda-chefin.svg", info: "Datum, Uhrzeit, Geld, Einheiten",
     material: "Computer mit Word, Auftragsmappe",
-    start: "Morgen ist Weihnachtsbazar, und die SMV hat noch keine Speisekarte. Die Preise kommen als Sprachnachricht. Du bringst sie in die richtige Form.",
+    start: "Morgen ist Weihnachtsbazar, und die SMV hat noch keine Speisekarte. Die Preise kommen als Sprachnachricht. Karl hört nur „Waffeln“. Zum Glück gibt es dich: Du bringst alles in die richtige Form.",
     schritte: [
       { art: "tippen", level: "5-1", titel: "Neue Tasten: 5, 6, 2 und 9", min: 4, form: "neu", neu: "5629", ziel: 40,
         text: "5 und 6 holen die Zeigefinger, 2 und 9 die Ringfinger.",
@@ -382,13 +382,13 @@ THEMEN.i13.kapitel = [
 
   // ---------- 6: Tabellen anlegen ----------
   {
-    titel: "Tabellen anlegen", bild: "bilder/informatik/i13-6.svg", info: "Zeilen, Spalten, Zellen",
+    titel: "Tabellen anlegen", bild: "bilder/informatik/i13-6.svg", figur: "bilder/figuren/karl-karte.svg", info: "Zeilen, Spalten, Zellen",
     material: "Computer mit Word, Auftragsmappe",
-    start: "Sommer! Beim Sommerfest bauen fast alle Klassen einen Stand auf. Nur die 10. Klassen haben frei, sie sind mit ihrem Abschluss beschäftigt. Wer steht wo? Das muss auf einen Blick zu sehen sein.",
+    start: "Sommer! Beim Sommerfest bauen fast alle Klassen einen Stand auf. Nur die 10. Klassen haben frei, sie sind mit ihrem Abschluss beschäftigt. Karl hat sich auf dem Pausenhof schon zweimal verlaufen. Wer steht wo? Das muss auf einen Blick zu sehen sein.",
     schritte: [
       { art: "tippen", level: "6-1", check: 3, titel: "Tempo-Check 3", min: 3, zeit: 120, ziel: 80,
         text: "Zwei Minuten, zehn Finger. Wächst deine Kurve?",
-        runden: ["Beim Sommerfest gleicht der Pausenhof einem kleinen Jahrmarkt. An jeder Ecke gibt es etwas zu tun. Die einen werfen Dosen um, die anderen hüpfen im Sack über die Wiese. Vor der Fotobox lachen zwei Freundinnen über ihre Bilder. Ein Vater versucht sein Glück an der Torwand und trifft nur den Pfosten. Auf der Bühne stimmt die Schulband ihre Gitarren. Überall riecht es nach gegrilltem Gemüse. Kurz vor dem Ende kommen dunkle Wolken, aber es bleibt trocken. Beim Aufräumen packen alle mit an, und am Montag redet die ganze Schule noch davon."],
+        runden: ["Beim Sommerfest gleicht der Pausenhof einem kleinen Jahrmarkt. An jeder Ecke gibt es etwas zu tun. Die einen werfen Dosen um, die anderen hüpfen im Sack über die Wiese. Vor der Fotobox lachen zwei Freundinnen über ihre Bilder. Ein Vater versucht sein Glück an der Torwand und trifft nur den Pfosten. Am Apfelbaum hängen bunte Zettel mit Wünschen. Überall riecht es nach gegrilltem Gemüse. Kurz vor dem Ende kommen dunkle Wolken, aber es bleibt trocken. Beim Aufräumen packen alle mit an, und am Montag redet die ganze Schule noch davon."],
       },
       { art: "tippen", level: "6-2", titel: "Am Eingang", min: 4, form: "kasse", ziel: 60, kasse: "eingang",
         text: "Jede Familie zeigt am Eingang ihre Nummer. Tippe sie ein und drücke Enter.",
@@ -457,9 +457,9 @@ THEMEN.i13.kapitel = [
 
   // ---------- 7: Tabellen gestalten ----------
   {
-    titel: "Tabellen gestalten", bild: "bilder/informatik/i13-7.svg", info: "Zellen verbinden, Schattierung, Rahmen",
+    titel: "Tabellen gestalten", bild: "bilder/informatik/i13-7.svg", figur: "bilder/figuren/karl-drucker.svg", info: "Zellen verbinden, Schattierung, Rahmen",
     material: "Computer mit Word, Auftragsmappe",
-    start: "Die 7c betreibt beim Sommerfest die Torwand. Wer ist wann dran? Der Schichtplan ist fertig getippt, sieht aber langweilig aus. Heute lernst du, wie Tabellen übersichtlich werden.",
+    start: "Die 7c betreibt beim Sommerfest die Torwand. Wer ist wann dran? Der Schichtplan ist fertig getippt, sieht aber so langweilig aus, dass Karl ihn für einen Einkaufszettel hält. Heute lernst du, wie Tabellen übersichtlich werden.",
     schritte: [
       { art: "tippen", level: "7-1", titel: "Neue Tasten: % und &", min: 3, form: "neu", neu: "%&", ziel: 40,
         text: "Die Zeigefinger tippen über 5 und 6, die andere Hand hält die Umschalttaste.",
@@ -501,16 +501,16 @@ THEMEN.i13.kapitel = [
         ],
       },
       { art: "auftrag", name: "Arbeite in Word", titel: "Dein eigener Stundenplan", min: 15, zusatz: "Hausaufgabe", info: "Im nächsten Schuljahr änderst du nur noch die Fächer.",
-        liste: ["Zeichne zuerst eine Skizze: Wie viele Spalten und Zeilen brauchst du?", "Leg die Tabelle in einem neuen Dokument an. Schreib deinen Namen und die Klasse darüber.", "Verbinde die Zellen für die Pausen.", "Färbe jedes Fach in einem hellen Ton. Gleiches Fach, gleiche Farbe.", "Speichere als <b>Stundenplan</b> mit deinem Vornamen und deiner Klasse."],
+        liste: ["Zeichne zuerst eine Skizze: Wie viele Spalten und Zeilen brauchst du?", "Leg die Tabelle in einem neuen Dokument an. Schreib deinen Namen und die Klasse darüber.", "Trag links ein, wann jede Stunde beginnt. An unserer Schule ist das um 07:45, 08:30, 09:35, 10:20, 11:25 und 12:10 Uhr, nachmittags um 13:15 und 14:00 Uhr.", "Verbinde die Zellen für die drei Pausen.", "Färbe jedes Fach in einem hellen Ton. Gleiches Fach, gleiche Farbe.", "Speichere als <b>Stundenplan</b> mit deinem Vornamen und deiner Klasse."],
       },
     ],
   },
 
   // ---------- 8: Bilder einfügen ----------
   {
-    titel: "Bilder einfügen", bild: "bilder/informatik/i13-8.svg", info: "Größe, Zuschneiden, Textumbruch",
+    titel: "Bilder einfügen", bild: "bilder/informatik/i13-8.svg", figur: "bilder/figuren/frieda-schere.svg", info: "Größe, Zuschneiden, Textumbruch",
     material: "Computer mit Word, Auftragsmappe",
-    start: "Vor der Torwand soll eine Schlange stehen und keine Leere herrschen. Dafür braucht der Stand der 7c ein Plakat, das man schon von Weitem sieht. Ohne Bild geht das nicht.",
+    start: "Vor der Torwand soll eine Schlange stehen und keine Leere herrschen. Dafür braucht der Stand der 7c ein Plakat, das man schon von Weitem sieht. „Ohne Bild geht das nicht“, sagt Frieda und holt die Schere.",
     schritte: [
       { art: "tippen", level: "8-1", titel: "Neue Tasten: @ und €", min: 3, form: "neu", neu: "@€", ziel: 40,
         text: "Halte mit dem rechten Daumen <b>AltGr</b>. Dann holt der linke kleine Finger auf dem Q das @ und der Mittelfinger auf dem E das €.",
@@ -560,9 +560,9 @@ THEMEN.i13.kapitel = [
 
   // ---------- 9: Formen und Ebenen ----------
   {
-    titel: "Formen und Ebenen", bild: "bilder/informatik/i13-9.svg", info: "Lageplan zeichnen, Textfelder",
+    titel: "Formen und Ebenen", bild: "bilder/informatik/i13-9.svg", figur: "bilder/figuren/karl-helm.svg", info: "Lageplan zeichnen, Textfelder",
     material: "Computer mit Word, Auftragsmappe",
-    start: "Das Technikteam mit Herrn Berglehner baut die Bühne auf und muss wissen, wo alles hinkommt. Eine Zeichnung sagt hier mehr als tausend Worte. Word kann auch das.",
+    start: "Das Technikteam mit Herrn Berglehner baut die Bühne auf und muss wissen, wo alles hinkommt. Karl hat schon den Helm auf und wartet. Eine Zeichnung sagt hier mehr als tausend Worte. Word kann auch das.",
     schritte: [
       { art: "tippen", level: "9-1", titel: "Bestellungen scannen", min: 4, form: "kasse", kasse: "lager", neu: "_", ziel: 60,
         text: "Das Lager ruft: Tippe die Nummer jeder Kiste ein und drücke Enter. Der Unterstrich ist neu, er liegt auf der Taste vom Bindestrich.",
@@ -619,9 +619,9 @@ THEMEN.i13.kapitel = [
 
   // ---------- 10: Kopfzeile, Fußzeile, Seiten ----------
   {
-    titel: "Kopfzeile, Fußzeile, Seiten", bild: "bilder/informatik/i13-10.svg", info: "Mehrseitige Dokumente",
+    titel: "Kopfzeile, Fußzeile, Seiten", bild: "bilder/informatik/i13-10.svg", figur: "bilder/figuren/frieda-chefin.svg", info: "Mehrseitige Dokumente",
     material: "Computer mit Word, Auftragsmappe",
-    start: "Das Programmheft für das Sommerfest hat vier Seiten. Auf jeder soll stehen, wozu sie gehört und welche Seite es ist. Tippst du das viermal? Nein, einmal reicht.",
+    start: "Das Programmheft für das Sommerfest hat vier Seiten. Eben ist Karl der ganze Stapel heruntergefallen. Damit das nicht noch einmal Stunden dauert, soll auf jeder Seite stehen, wozu sie gehört und die wievielte sie ist. Tippst du das viermal? Nein, einmal reicht.",
     schritte: [
       { art: "tippen", level: "10-1", check: 5, titel: "Tempo-Check 5", min: 3, zeit: 120, ziel: 80,
         text: "Zwei Minuten, zehn Finger. Genau tippen ist wichtiger als schnell tippen.",
@@ -670,9 +670,9 @@ THEMEN.i13.kapitel = [
 
   // ---------- 11: Layout und Wirkung ----------
   {
-    titel: "Layout und Wirkung", bild: "bilder/informatik/i13-11.svg", info: "Ein schlechtes Plakat retten",
+    titel: "Layout und Wirkung", bild: "bilder/informatik/i13-11.svg", figur: "bilder/figuren/karl-drucker.svg", info: "Ein schlechtes Plakat retten",
     material: "Computer mit Word, Auftragsmappe",
-    start: "Die 10. Klassen haben selbst ein Plakat für ihr Abschlussfest gemacht. Sie sind stolz darauf. Leider weiß danach niemand, wann das Fest ist. Rette es!",
+    start: "Die 10. Klassen haben selbst ein Plakat für ihr Abschlussfest gemacht. Sie sind stolz darauf. Karl steht seit zehn Minuten davor und weiß immer noch nicht, wann das Fest ist. Rette es!",
     schritte: [
       { art: "tippen", level: "11-1", check: 6, titel: "Tempo-Check 6", min: 3, zeit: 120, ziel: 80,
         text: "Zwei Minuten, zehn Finger. Die 80 sind nicht mehr weit.",
@@ -722,14 +722,18 @@ THEMEN.i13.kapitel = [
       { art: "auftrag", name: "Arbeite in Word", titel: "Ganz andere Wirkung", min: 8, zusatz: "Für Schnelle", info: "Dieselben Angaben können feierlich, frech oder sachlich wirken.",
         liste: ["Speichere dein Plakat unter einem neuen Namen.", "Such dir eine Wirkung aus: <b>feierlich</b>, <b>frech</b> oder <b>sachlich</b>.", "Ändere nur Schriftart, Farben und Anordnung.", "Zeig beide Fassungen jemandem. Erkennt er, welche Wirkung du wolltest?"],
       },
+      { art: "auftrag", name: "Arbeite in Word", titel: "Ein Plakat für die Fahrradwerkstatt", min: 10, zusatz: "Für Schnelle", info: "Die gibt es an unserer Schule wirklich.",
+        liste: ["Leg ein neues Dokument an und speichere es als <b>Fahrradwerkstatt</b>.", "Das muss darauf stehen: jeden zweiten Donnerstag ab 13:15 Uhr im alten Bandraum. Die Reparatur ist kostenlos, man zahlt nur das Material.", "Denk an die fünf Schalter aus dem Layoutlabor. Was soll als Erstes ins Auge springen?", "Mach mit jemandem den Drei-Sekunden-Test. Was hat er sich gemerkt?"],
+        hilfe: ["Die Angaben gelten für das Schuljahr 2026/27. Vor dem Aushängen fragt man immer nach, ob noch alles stimmt."],
+      },
     ],
   },
 
   // ---------- 12: Abschreiben und korrigieren ----------
   {
-    titel: "Abschreiben und korrigieren", bild: "bilder/informatik/i13-12.svg", info: "10-Minuten-Abschrift, Rechtschreibhilfen",
+    titel: "Abschreiben und korrigieren", bild: "bilder/informatik/i13-12.svg", figur: "bilder/figuren/frieda-rotstift.svg", info: "10-Minuten-Abschrift, Rechtschreibhilfen",
     material: "Computer mit Word, Auftragsmappe",
-    start: "Zum Abschlussfest erscheint eine Festschrift. Ein Text darin erzählt von dem Mann, nach dem unsere Schule heißt. Du tippst ihn ab. Danach bringst du einen fehlerhaften Artikel in Ordnung.",
+    start: "Zum Abschlussfest erscheint eine Festschrift. Ein Text darin erzählt von dem Mann, nach dem unsere Schule heißt. Du tippst ihn ab. Danach braucht Frieda dich und den Rotstift: Ein Artikel steckt voller Fehler.",
     schritte: [
       { art: "tippen", level: "12-1", titel: "Aufwärmen", min: 3, ziel: 80,
         text: "Drei Zeilen zum Warmwerden. Danach geht es in Word weiter.",
@@ -790,13 +794,13 @@ THEMEN.i13.kapitel = [
 
   // ---------- 13: Meisterstück, Teil 1 ----------
   {
-    titel: "Meisterstück: Text und Tabelle", bild: "bilder/informatik/i13-13.svg", info: "Das Festprogramm, Teil 1",
+    titel: "Meisterstück: Text und Tabelle", bild: "bilder/informatik/i13-13.svg", figur: "bilder/figuren/frieda-chefin.svg", info: "Das Festprogramm, Teil 1",
     material: "Computer mit Word, Auftragsmappe",
-    start: "Der größte Auftrag zum Schluss: das Programm für das Abschlussfest. Es liegt an diesem Abend auf jedem Platz. Du hast zwei Stunden Zeit und kannst alles, was du dafür brauchst.",
+    start: "Der größte Auftrag zum Schluss: das Programm für das Abschlussfest. Es liegt an diesem Abend auf jedem Platz. „Das kannst nur du“, sagt Frieda. Du hast zwei Stunden Zeit und kannst alles, was du dafür brauchst.",
     schritte: [
       { art: "tippen", level: "13-1", titel: "Aufwärmen mit allen Tasten", min: 3, ziel: 80,
         text: "Ziffern, Satzzeichen, Sonderzeichen: Alles kommt vor.",
-        runden: ["Einlass ab 16:30 Uhr, Beginn 17:00 Uhr (pünktlich!).", "Gäste: 124 Familien = 372 Personen, dazu 28 Lehrkräfte.", "Fragen? fest@schule.de / Zimmer 104 / täglich 09:35 - 09:50 Uhr"],
+        runden: ["Einlass ab 16:30 Uhr, Beginn 17:00 Uhr (pünktlich!).", "Gäste: 124 Familien = 372 Personen, dazu 28 Lehrkräfte.", "Fragen? fest@schule.de / Zimmer 104 / täglich 09:15 - 09:35 Uhr"],
       },
       { art: "lies", titel: "Der Auftrag", min: 3, info: "Kunde: die 10. Klassen und das Technikteam.",
         text: [
@@ -844,9 +848,9 @@ THEMEN.i13.kapitel = [
 
   // ---------- 14: Meisterstück, Teil 2 ----------
   {
-    titel: "Meisterstück: Bild, Form und Feinschliff", bild: "bilder/informatik/i13-14.svg", info: "Das Festprogramm, Teil 2",
+    titel: "Meisterstück: Bild, Form und Feinschliff", bild: "bilder/informatik/i13-14.svg", figur: "bilder/figuren/karl-drucker.svg", info: "Das Festprogramm, Teil 2",
     material: "Computer mit Word, deine Datei „Festprogramm“, Auftragsmappe",
-    start: "Heute geht dein Festprogramm in Druck. Es fehlen noch das Bild, eine Kopfzeile und der letzte Schliff. Danach zeigst du, was du in diesem Modul gelernt hast.",
+    start: "Heute geht dein Festprogramm in Druck, Karl hat das Papier schon eingelegt. Es fehlen noch das Bild, eine Kopfzeile und der letzte Schliff. Danach zeigst du, was du in diesem Modul gelernt hast.",
     schritte: [
       { art: "word", titel: "Festprogramm, Teil 2", min: 19, info: "Öffne deine Datei vom letzten Mal. Du hast sie nicht? Dann nimm die Zwischenfassung.",
         dateien: [["Bild unserer Schule", "bilder/studio/schule.jpg"], ["Zwischenfassung", "word/studio-14-festprogramm.docx"]],
@@ -860,7 +864,7 @@ THEMEN.i13.kapitel = [
           { t: "Letzter Blick: höchstens <b>zwei Schriftarten</b>, nichts unterstrichen, alles auf <b>einer Seite</b>", tipp: "Passt es nicht auf eine Seite, mach das Bild kleiner oder verringere die Abstände.", p: { schriften: 2, nichtUnterstrichen: true, seiten: 1 } },
         ],
       },
-      { art: "check", titel: "Druckfreigabe", min: 5, info: "Tausch den Platz mit deinem Nachbarn. Prüfe seine Seite, bevor sie in Druck geht.",
+      { art: "check", titel: "Druckfreigabe", min: 5, info: "Tausch den Platz mit deinem Nachbarn. Prüfe seine Seite, bevor Karl auf „Drucken“ drückt.",
         liste: [
           "Drei-Sekunden-Test: Ich weiß sofort, was wann beginnt.",
           "Datum, Uhrzeiten und Satzzeichen folgen der DIN 5008.",

@@ -26,6 +26,7 @@ Mit diesen Programmen hat Claude die Bilder, Arbeitsblätter, Excel-Dateien und 
 | `bilder-1-9.py` | Modul 1.9: Tiere bei Tag und Nacht, Szenen, Titelbilder und Bilder für die Post-Werkstatt. Braucht `bilder-1-4.py` als Baukasten. |
 | `bilder-1-5.py` | Modul 1.5: Gemälde, Beweisstücke, Figuren zum Einfügen und Titelbilder. Braucht `bilder-1-3.py` und `muenchen.py` als Baukasten. |
 | `ermittlungsakte-1-5.py` | Ermittlungsakte mit Spickzettel als PDF |
+| `bilder-figuren.py` | Die Tiere aus `bilder/figuren`, die links neben den Aufgaben stehen. Braucht `bilder-1-8.py` als Baukasten. Mit Namen dahinter nur diese Bilder. |
 | `bilder-1-8.py` | Modul 1.8: Meister Heinz, Bauteile, Geräte, Titelbilder und `js/rechner/bauteile.js`. Braucht `bilder-1-5.py` als Baukasten. Mit Namen dahinter nur diese Bilder. |
 | `rollenkarten-1-8.py` | Rollenkarten zum Von-Neumann-Rechner als PDF |
 | `bilder-1-7.py`, `muenchen.py` | Zeichnungen von München, Linie 1.7 und Bilder zum Einfügen in PowerPoint |

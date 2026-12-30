@@ -229,6 +229,15 @@ main {
 }
 
 /* ---------- Fußzeile ---------- */
+/* Schullogo und Schriftzug auf dem Schulhaus sind Links */
+.zurschule {
+  cursor: pointer;
+}
+
+.zurschule:hover rect:first-of-type {
+  fill: #ffe14d;
+}
+
 footer {
   flex: none;
   padding: 0 16px;

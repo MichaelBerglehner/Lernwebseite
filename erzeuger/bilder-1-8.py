@@ -1599,7 +1599,7 @@ def automat(x, y, k=1, an_="Wähle!"):
 
 @titel("i18-1")
 def _():
-    b = buehne18("#cfeefc", "#a9d977") + automat(196, 222, 1.06)
+    b = automat(196, 222, 1.06)
     b += (
         ci(62, 172, 17, GOLD, 4.4)
         + txt(62, 180, "1 €", 17)
@@ -1608,11 +1608,9 @@ def _():
         + L("M310 164h24M310 172h24", 3, "#fff")
     )
     b += pfeil(92, 172, 132, 172, SCHWARZ, 6) + pfeil(256, 172, 296, 172, SCHWARZ, 6)
-    return (
-        b
-        + "".join(buchstabe(x, 104, z, c, 18) for x, z, c in ((62, "E", G), (322, "A", R_)))
-        + buchstabe(196, 38, "V", B_, 18)
-    )
+    b += "".join(buchstabe(x, 104, z, c, 18) for x, z, c in ((62, "E", G), (322, "A", R_)))
+    b += buchstabe(196, 38, "V", B_, 18)
+    return buehne18("#cfeefc", "#a9d977") + Gr("translate(-32 0)", b) + karl_steht(336, 238, 0.7)
 
 
 @titel("i18-2")
@@ -1678,9 +1676,13 @@ def _():
     b += L("M140 120V146M250 120V146M196 146V160M106 146H286", 7) + L(
         "M140 120V146M250 120V146M196 146V160M106 146H286", 3, "#fff"
     )
-    return b + "".join(
-        r(98 + i * 34, 154, 28, 28, "#dff3fd", 3, 3.4) + txt(112 + i * 34, 175, t_, 17)
-        for i, t_ in enumerate(("7", "5", "12", "?", "0", "3"))
+    return (
+        b
+        + "".join(
+            r(98 + i * 34, 154, 28, 28, "#dff3fd", 3, 3.4) + txt(112 + i * 34, 175, t_, 17)
+            for i, t_ in enumerate(("7", "5", "12", "?", "0", "3"))
+        )
+        + tier("elefant", 333, 262, 1.04)
     )
 
 
@@ -1701,7 +1703,7 @@ def _():
     b = (
         buehne18("#e6f5df", "#a9d977")
         + Gr("translate(10 62) scale(1.56)", TEILE["z-z3"][0]())
-        + pfeil(182, 138, 244, 138, SCHWARZ, 7)
+        + pfeil(182, 104, 244, 104, SCHWARZ, 7)
     )
     b += Gr("translate(258 84) scale(1.22)", TEILE["smartphone"][0]())
     return (
@@ -1709,6 +1711,7 @@ def _():
         + P("M356 108Q330 104 332 78Q360 76 356 108Z", G, 4)
         + L("M356 108Q350 92 340 84", 3)
         + L("M354 108Q356 120 350 132", 4)
+        + dachs(212, 232, 0.56, "zeigt")
     )
 
 
@@ -1797,7 +1800,7 @@ def _():
         + datei_(172, 86, 1.1, "mp3", "#2f9c95", 8)
         + datei_(68, 196, 0.98, "exe", R_, 5)
     )
-    return b + tier("gisela", 292, 222, 1.42) + Gr("translate(352 62) rotate(10)", txt(0, 0, "?", 52, LILA))
+    return b + tier("giraffe", 290, 262, 2.05) + Gr("translate(362 92) rotate(10)", txt(0, 0, "?", 52, LILA))
 
 
 def wurst(x, y, k=1, w=0):

@@ -1557,7 +1557,7 @@ def _():
         8,
     )
     return (
-        b + txt(195, 112, "PIXAKOTHEK", 21) + dachs(300, 240, 0.72, "zeigt", True) + tier("seite-wastl", 92, 240, 0.8)
+        b + txt(195, 112, "PIXAKOTHEK", 21) + dachs(300, 240, 0.72, "zeigt", True) + tier("seite-wastl", 178, 240, 0.8)
     )
 
 
@@ -1609,7 +1609,7 @@ def _():
     for x, y in ((118, 116), (164, 116), (118, 232), (164, 232)):
         b += r(x - 5, y - 5, 10, 10, "#fff", 0, 3.4)
     b += L("M62 118V230M52 118h20M52 230h20", 4, "#1a6fb8") + txt(56, 180, "112", 17, "#1a6fb8", rot=-90)
-    return b + zeiger(330, 176, 0.9)
+    return b + dachs(340, 240, 0.7, "zeigt", True) + zeiger(236, 178, 0.9)
 
 
 @titel("i15-4")
@@ -1666,7 +1666,7 @@ def _():
             + P(f"M{x + 10} 166H{x + 24}V176H{x + 10}Z", "#8b969b", 3)
             + P(f"M{x + 17} 184Q{x + 6} 202 {x + 17} 208Q{x + 28} 202 {x + 17} 184Z", c, 3.4)
         )
-    return b
+    return b + ente(52, 240, 0.78)
 
 
 @titel("i15-7")
@@ -1779,7 +1779,7 @@ def _():
         + P("M250 128L346 134Q352 142 344 146L250 142Z", "#f7a08c", 4)
         + L("M240 158q9 6 18 0", 4)
     )
-    return b + L("M334 134l6 12", 0) + lupe_(74, 206, 26, "", 128, "ld")
+    return b + dachs(342, 244, 0.5, "hoch", True) + lupe_(74, 206, 26, "", 128, "ld")
 
 
 @titel("i15-13")

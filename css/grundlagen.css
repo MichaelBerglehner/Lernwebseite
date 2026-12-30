@@ -284,6 +284,15 @@ h2 {
   font-weight: 700;
 }
 
+/* Name der Geschichte, zum Beispiel „Der Tippberg“ */
+.themen small.rahmen {
+  right: auto;
+  left: 10px;
+  background: #fff;
+  color: #11181b;
+  border: 2px solid #11181b;
+}
+
 .foto {
   display: block;
   width: 100%;

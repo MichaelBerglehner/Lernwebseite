@@ -101,7 +101,7 @@
       const t = THEMEN[id(x)];
       const [n, g] = t.zu ? [0, 0] : stand(id(x), t);
       const da = t.merke || t.kapitel || t.zu;
-      const innen = `${bild(t, i)}<h3><span>${vor(p, i, x)}${titel(x)}</span></h3>${n ? `<small>${n} von ${g} gelöst</small>` : da ? "" : "<small>Kommt bald</small>"}`;
+      const innen = `${bild(t, i)}<h3><span>${vor(p, i, x)}${titel(x)}</span></h3>${n ? `<small>${n} von ${g} gelöst</small>` : !da ? "<small>Kommt bald</small>" : t.rahmen ? `<small class="rahmen">${t.rahmen}</small>` : ""}`;
       return `<li>${da ? `<a href="${t.zu || `#${p}-${id(x)}`}">${innen}</a>` : `<div class="bald">${innen}</div>`}</li>`;
     })
     .join(

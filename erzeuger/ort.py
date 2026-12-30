@@ -12,7 +12,7 @@ import re
 import subprocess
 import threading
 
-__all__ = ["HIER", "SEITE", "modul", "js_wert", "js_text", "schritt_text", "server"]
+__all__ = ["HIER", "SEITE", "aus_figuren", "modul", "js_wert", "js_text", "schritt_text", "server"]
 HIER = os.path.dirname(os.path.abspath(__file__)) + "/"
 SEITE = os.path.dirname(HIER[:-1]) + "/"
 
@@ -104,3 +104,10 @@ def server():
     s = http.server.ThreadingHTTPServer(("127.0.0.1", 0), functools.partial(Still, directory=SEITE))
     threading.Thread(target=s.serve_forever, daemon=True).start()
     return f"http://127.0.0.1:{s.server_port}/"
+
+
+def aus_figuren(name, x, y, k=0.5):
+    """Ein Tier aus bilder/figuren für ein Titelbild, (x, y) ist die Mitte am Boden. Erst bilder-figuren.py aufrufen."""
+    t = open(f"{SEITE}bilder/figuren/{name}.svg", encoding="utf-8").read()
+    innen = t[t.index(">") + 1 : t.rindex("</svg>")]
+    return f'<g transform="translate({x - 90 * k:.1f} {y - 165 * k:.1f}) scale({k})">{innen}</g>'

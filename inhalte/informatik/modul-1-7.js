@@ -12,7 +12,7 @@
 THEMEN.i17.kapitel = [
   // ---------- 1: Was ist eine Präsentation? ----------
   {
-    titel: "Was ist eine Präsentation?", bild: "bilder/informatik/i17-1.svg", info: "Hauptbahnhof: PowerPoint starten, Aufbau, Titelfolie",
+    titel: "Was ist eine Präsentation?", bild: "bilder/informatik/i17-1.svg", figur: "bilder/figuren/karl-koffer.svg", info: "Hauptbahnhof: PowerPoint starten, Aufbau, Titelfolie",
     material: "Computer mit PowerPoint, Reiseheft",
     start: "Nächster Halt: Hauptbahnhof! Karl, das Murmeltier vom Tippberg, ist zum ersten Mal in München. Er kennt nur Berge und Wiesen. Bau ihm eine Präsentation, die ihm die Stadt zeigt.",
     schritte: [
@@ -72,7 +72,7 @@ THEMEN.i17.kapitel = [
 
   // ---------- 2: Folien und Stichpunkte ----------
   {
-    titel: "Folien und Stichpunkte", bild: "bilder/informatik/i17-2.svg", info: "Marienplatz: neue Folien, Layouts, Texte kürzen",
+    titel: "Folien und Stichpunkte", bild: "bilder/informatik/i17-2.svg", figur: "bilder/figuren/karl-muede.svg", info: "Marienplatz: neue Folien, Layouts, Texte kürzen",
     material: "Computer mit PowerPoint, deine Datei „München“, Reiseheft",
     start: "Dong, dong! Am Marienplatz spielt das Glockenspiel. Karl möchte alles darüber wissen. Aber lange Texte schläfern ihn ein, und ein Winterschlaf dauert bei ihm sechs Monate. Also: Fass dich kurz!",
     schritte: [
@@ -140,7 +140,7 @@ THEMEN.i17.kapitel = [
 
   // ---------- 3: Bilder, Pfeile und Textfelder ----------
   {
-    titel: "Bilder, Pfeile und Textfelder", bild: "bilder/informatik/i17-3.svg", info: "Theresienwiese: Bilder einfügen, beschriften, Alternativtext",
+    titel: "Bilder, Pfeile und Textfelder", bild: "bilder/informatik/i17-3.svg", figur: "bilder/figuren/karl-breze.svg", info: "Theresienwiese: Bilder einfügen, beschriften, Alternativtext",
     material: "Computer mit PowerPoint, deine Datei „München“, Reiseheft",
     start: "O’zapft is! Auf der Theresienwiese steht jeden Herbst das Oktoberfest. Karl versteht nur Bahnhof: Was ist ein Riesenrad? Und was bitte ist eine Achterbahn? Da hilft kein Text. Du brauchst Bilder.",
     schritte: [
@@ -190,7 +190,7 @@ THEMEN.i17.kapitel = [
 
   // ---------- 4: Gute Folien, schlechte Folien ----------
   {
-    titel: "Gute Folien, schlechte Folien", bild: "bilder/informatik/i17-4.svg", info: "Viktualienmarkt: Gestaltungsregeln anwenden",
+    titel: "Gute Folien, schlechte Folien", bild: "bilder/informatik/i17-4.svg", figur: "bilder/figuren/karl-korb.svg", info: "Viktualienmarkt: Gestaltungsregeln anwenden",
     material: "Computer mit PowerPoint, Reiseheft",
     start: "Auf dem Viktualienmarkt gibt es einfach alles. Karl hat sich den Korb so vollgepackt, dass er umgekippt ist. Mit seinen Folien ist ihm dasselbe passiert. Rette, was zu retten ist!",
     schritte: [
@@ -238,7 +238,7 @@ THEMEN.i17.kapitel = [
 
   // ---------- 5: Übergänge und Animationen ----------
   {
-    titel: "Übergänge und Animationen", bild: "bilder/informatik/i17-5.svg", info: "Allianz Arena: Bewegung, die hilft",
+    titel: "Übergänge und Animationen", bild: "bilder/informatik/i17-5.svg", figur: "bilder/figuren/karl-ball.svg", info: "Allianz Arena: Bewegung, die hilft",
     material: "Computer mit PowerPoint, deine Datei „München“, Reiseheft",
     start: "Die Allianz Arena kann ihre Farbe wechseln. Und wenn die Mannschaft einläuft, wird ein Name nach dem anderen angesagt. Genau das machst du heute mit deinen Folien, für den besten Verein der Tierwelt.",
     schritte: [
@@ -291,7 +291,7 @@ THEMEN.i17.kapitel = [
 
   // ---------- 6: Eine Karte zum Anklicken ----------
   {
-    titel: "Eine Karte zum Anklicken", bild: "bilder/informatik/i17-6.svg", info: "Stachus: Folienzoom, Links, Rückweg, Quellen",
+    titel: "Eine Karte zum Anklicken", bild: "bilder/informatik/i17-6.svg", figur: "bilder/figuren/karl-karte.svg", info: "Stachus: Folienzoom, Links, Rückweg, Quellen",
     material: "Computer mit PowerPoint, deine Datei „München“, Reiseheft",
     start: "Am Stachus kreuzen sich alle Wege. Wohin zuerst? Karl kann sich nicht entscheiden. Bau ihm einen Stadtplan, auf dem er sein Ziel einfach anklickt. Danach ist deine Präsentation fertig!",
     schritte: [
@@ -344,7 +344,7 @@ THEMEN.i17.kapitel = [
 
   // ---------- 7: Clever suchen ----------
   {
-    titel: "Clever suchen", bild: "bilder/informatik/i17-7.svg", info: "Staatsbibliothek: Thema wählen, Suchmaschinen, Textsuche",
+    titel: "Clever suchen", bild: "bilder/informatik/i17-7.svg", figur: "bilder/figuren/karl-lupe.svg", info: "Staatsbibliothek: Thema wählen, Suchmaschinen, Textsuche",
     material: "Computer mit Internet, Reiseheft, ein Partner oder eine Partnerin",
     start: "Karl ist begeistert und hat jetzt tausend Fragen. Dafür reichen die Info-Texte nicht mehr. Ab heute arbeitet ihr zu zweit: Ihr werdet Fachleute für ein eigenes Thema aus München und haltet am Ende einen Vortrag darüber.",
     schritte: [
@@ -391,7 +391,7 @@ THEMEN.i17.kapitel = [
 
   // ---------- 8: Stimmt das wirklich? ----------
   {
-    titel: "Stimmt das wirklich?", bild: "bilder/informatik/i17-8.svg", info: "Jagdmuseum: Quellen prüfen und bewerten",
+    titel: "Stimmt das wirklich?", bild: "bilder/informatik/i17-8.svg", figur: "bilder/figuren/wolpertinger.svg", info: "Jagdmuseum: Quellen prüfen und bewerten",
     material: "Computer mit Internet, Reiseheft",
     start: "Im Jagd- und Fischereimuseum kann man einen Hasen mit Geweih sehen: den Wolpertinger. Karl ist sicher, dass es ihn gibt. Er hat es ja im Internet gelesen! Zeig ihm, wie man Informationen überprüft.",
     schritte: [
@@ -440,7 +440,7 @@ THEMEN.i17.kapitel = [
 
   // ---------- 9: Wem gehört das Bild? ----------
   {
-    titel: "Wem gehört das Bild?", bild: "bilder/informatik/i17-9.svg", info: "Alte Pinakothek: Urheberrecht, Creative Commons, Quellenangabe",
+    titel: "Wem gehört das Bild?", bild: "bilder/informatik/i17-9.svg", figur: "bilder/figuren/karl-bild.svg", info: "Alte Pinakothek: Urheberrecht, Creative Commons, Quellenangabe",
     material: "Computer mit PowerPoint und Internet, Reiseheft",
     start: "In der Alten Pinakothek hängen berühmte Gemälde. Neben jedem steht, wer es gemalt hat. Karl hat Fotos aus dem Internet auf seine Folien geklebt, ohne ein Wort dazu. Darf er das?",
     schritte: [
@@ -494,7 +494,7 @@ THEMEN.i17.kapitel = [
 
   // ---------- 10: Mindmap und Stoffsammlung ----------
   {
-    titel: "Mindmap und Stoffsammlung", bild: "bilder/informatik/i17-10.svg", info: "Englischer Garten: Gedanken ordnen, Fakten sammeln, Gliederung",
+    titel: "Mindmap und Stoffsammlung", bild: "bilder/informatik/i17-10.svg", figur: "bilder/figuren/frieda.svg", info: "Englischer Garten: Gedanken ordnen, Fakten sammeln, Gliederung",
     material: "Reiseheft, Stifte in vier Farben, Computer mit Internet",
     start: "Im Englischen Garten liegen Karl und Frieda unter einem großen Baum. Ein dicker Stamm, starke Äste, viele Zweige: Genau so ordnet man Gedanken! Das Bild davon heißt Mindmap.",
     schritte: [
@@ -540,9 +540,9 @@ THEMEN.i17.kapitel = [
 
   // ---------- 11: Eure Präsentation entsteht ----------
   {
-    titel: "Eure Präsentation entsteht", bild: "bilder/informatik/i17-11.svg", info: "Deutsches Museum: Folien bauen aus der Stoffsammlung",
+    titel: "Eure Präsentation entsteht", bild: "bilder/informatik/i17-11.svg", figur: "bilder/figuren/karl-helm.svg", info: "Deutsches Museum: Folien bauen aus der Stoffsammlung",
     material: "Computer mit PowerPoint, eure Datei, Reiseheft",
-    start: "Im Deutschen Museum stehen Maschinen, an denen viele Menschen lange gebaut haben. Heute seid ihr die Ingenieure: Aus Mindmap, Fakten und Bildern baut ihr eure Präsentation zusammen.",
+    start: "Im Deutschen Museum stehen Maschinen, an denen viele Menschen lange gebaut haben. Karl setzt gleich einen Helm auf. Heute seid ihr die Ingenieure: Aus Mindmap, Fakten und Bildern baut ihr eure Präsentation zusammen.",
     schritte: [
       { art: "spiel", name: "reihe", wort: "Reihenfolge", titel: "Vom Thema zum Vortrag", min: 3, info: "Das meiste habt ihr schon geschafft. Was kommt wann?",
         daten: { dinge: ["Thema wählen", "Seiten suchen", "Quellen prüfen", "Mindmap und Fakten", "Folien bauen", "Vortrag üben"], fertig: "Ihr seid jetzt bei „Folien bauen“." },
@@ -581,9 +581,9 @@ THEMEN.i17.kapitel = [
 
   // ---------- 12: Feinschliff und Notizen ----------
   {
-    titel: "Feinschliff und Notizen", bild: "bilder/informatik/i17-12.svg", info: "Schloss Nymphenburg: überarbeiten, Folien-Check, Notizen",
+    titel: "Feinschliff und Notizen", bild: "bilder/informatik/i17-12.svg", figur: "bilder/figuren/karl-wedel.svg", info: "Schloss Nymphenburg: überarbeiten, Folien-Check, Notizen",
     material: "Computer mit PowerPoint, eure Datei, Reiseheft",
-    start: "In Schloss Nymphenburg glänzt jeder Kronleuchter. So soll auch eure Präsentation glänzen! Heute poliert ihr sie, bis der große Folien-Check nichts mehr zu meckern hat.",
+    start: "In Schloss Nymphenburg glänzt jeder Kronleuchter, dabei hat Karl extra einen Staubwedel mitgebracht. So soll auch eure Präsentation glänzen! Heute poliert ihr sie, bis der große Folien-Check nichts mehr zu meckern hat.",
     schritte: [
       { art: "finde", titel: "Karls Quellen", min: 3, info: "Karl hat seine Quellen aufgeschrieben. Klicke an, was so nicht reicht. Alle Adressen sind erfunden.",
         teile: [
@@ -624,7 +624,7 @@ THEMEN.i17.kapitel = [
 
   // ---------- 13: Frei vortragen ----------
   {
-    titel: "Frei vortragen", bild: "bilder/informatik/i17-13.svg", info: "Nationaltheater: Haltung, Stimme, Stichwortkarte, Probe",
+    titel: "Frei vortragen", bild: "bilder/informatik/i17-13.svg", figur: "bilder/figuren/karl-mikro.svg", info: "Nationaltheater: Haltung, Stimme, Stichwortkarte, Probe",
     material: "Reiseheft, Schere, Computer mit eurer Präsentation",
     start: "Im Nationaltheater geht der Vorhang auf, und Karl steht auf der Bühne. Seine Knie zittern. Das ist normal und geht allen so! Was hilft? Üben. Heute ist Generalprobe.",
     schritte: [
@@ -657,7 +657,7 @@ THEMEN.i17.kapitel = [
 
   // ---------- 14: Bühne frei! ----------
   {
-    titel: "Bühne frei!", bild: "bilder/informatik/i17-14.svg", info: "Olympiastadion: Vorträge, Feedback, Rückblick",
+    titel: "Bühne frei!", bild: "bilder/informatik/i17-14.svg", figur: "bilder/figuren/karl-popcorn.svg", info: "Olympiastadion: Vorträge, Feedback, Rückblick",
     material: "Computer mit eurer Präsentation, Stichwortkarten, Reiseheft",
     start: "Endstation Olympiastadion! Das Publikum ist da, das Licht geht an. Karl sitzt in der ersten Reihe und ist gespannt, was er heute über München lernt. Viel Erfolg!",
     schritte: [
@@ -687,7 +687,7 @@ THEMEN.i17.kapitel = [
           ["Was machst du, wenn du beim Vortrag nicht mehr weiterweißt?", ["wegrennen", "*durchatmen und auf die Karte schauen", "von vorne anfangen", "die Folien vorlesen"], "Eine kurze Pause ist völlig in Ordnung."],
         ],
       },
-      { art: "frei", titel: "Dein Rückblick", min: 4, info: "Nimm dir kurz Zeit für dich.", zeilen: 2,
+      { art: "frei", titel: "Dein Rückblick", min: 4, info: "In der 9. Klasse wartet die Projektpräsentation. Was nimmst du dafür von heute mit?", zeilen: 2,
         felder: [["Das ist mir heute gut gelungen:", ""], ["Das mache ich beim nächsten Vortrag anders:", ""]],
         hilfe: ["Zum Beispiel: laut gesprochen, ins Publikum geschaut, frei erzählt, eine Frage beantwortet, ruhig geblieben."],
       },

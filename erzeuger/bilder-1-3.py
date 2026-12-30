@@ -810,24 +810,25 @@ def _():
 
 @kachel("i13")
 def _():
-    b = W("#ffe3c2") + tischplatte(218, "#e2b77f")
+    """Frieda nimmt die Aufträge an, Karl druckt sie"""
+    b = W("#ffe3c2") + tischplatte(222, "#e2b77f")
     seite = (
-        txt(74, 36, "Einladung", 25, SCHULROT)
-        + text(16, 58, 116, 3, 13)
-        + r(16, 96, 48, 40, HIMMEL, 2, 3)
-        + P("M17 132L32 110 42 122 50 114 63 132Z", SCHULGRUEN, 2.4)
-        + ci(54, 105, 4, GOLD, 2)
-        + "".join(zeile(74, 102 + i * 14, 58 - (i == 2) * 20) for i in range(3))
+        txt(57, 27, "Einladung", 19, SCHULROT)
+        + text(13, 42, 88, 2, 11)
+        + r(13, 62, 36, 28, HIMMEL, 2, 3)
+        + P("M14 88L25 73 32 81 38 76 48 88Z", SCHULGRUEN, 2.2)
+        + "".join(zeile(58, 67 + i * 11, 43 - (i == 2) * 15) for i in range(3))
     )
-    b += blatt(212, 72, 148, 178, seite, 4, "#fff", 4.500)
-    for i, (t_, c) in enumerate((("F", "#ffe14d"), ("K", "#ff9a2e"), ("U", "#8ed32b"))):
-        x = 24 + i * 58
-        b += (
-            r(x, 104, 48, 48, c, 9, 4)
-            + (Gr(f"translate({x + 24} 139) skewX(-14)", txt(0, 0, t_, 32)) if t_ == "K" else txt(x + 24, 139, t_, 32))
-            + (L(f"M{x + 13} 144h22", 3.4) if t_ == "U" else "")
-        )
-    return b + frieda(110, 222, 0.47, False, ("tuch",))
+    b += blatt(150, 82, 114, 112, seite, 0, "#fff", 4.5)
+    b += (
+        P("M122 172H292Q302 172 302 182V236H112V182Q112 172 122 172Z", "#7f93a0", 5)
+        + P("M140 172H274V182H140Z", "#22303b", 4)
+        + r(124, 193, 166, 30, "#a9bac4", 5, 4)
+        + "".join(ci(142 + i * 22, 208, 7, c, 3.2) for i, c in enumerate((SCHULGRUEN, GOLD, SCHULROT)))
+        + r(206, 200, 72, 16, "#cfeefc", 3, 3.2)
+        + zeile(213, 208, 38, SCHULBLAU, 4)
+    )
+    return b + aus_figuren("frieda-chefin", 62, 244, 0.7) + aus_figuren("karl-drucker", 325, 246, 0.72)
 
 
 # ================= Bilder zum Einfügen in Word =================

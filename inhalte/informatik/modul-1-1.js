@@ -11,7 +11,7 @@
 THEMEN.i11.kapitel = [
   // ---------- 1: Richtig sitzen und losgehen ----------
   {
-    titel: "Richtig sitzen und losgehen", bild: "bilder/informatik/i11-1.svg", info: "Haltung, Grundstellung, f j d k",
+    titel: "Richtig sitzen und losgehen", bild: "bilder/informatik/i11-1.svg", figur: "bilder/figuren/frieda.svg", info: "Haltung, Grundstellung, f j d k",
     material: "Computer mit Tastatur, Gipfelpass zum Ausfüllen",
     start: "Auf dem Gipfel des Tippbergs steht eine Truhe mit der Goldenen Nuss. Das Eichhörnchen Frieda will sie holen. Der Weg geht nur mit zehn Fingern: Du tippst, Frieda läuft.",
     schritte: [
@@ -80,9 +80,9 @@ THEMEN.i11.kapitel = [
 
   // ---------- 2: Die Tastatur erkunden ----------
   {
-    titel: "Die Tastatur erkunden", bild: "bilder/informatik/i11-2.svg", info: "Bereiche, wichtige Tasten, s l a ö",
+    titel: "Die Tastatur erkunden", bild: "bilder/informatik/i11-2.svg", figur: "bilder/figuren/frieda-karte.svg", info: "Bereiche, wichtige Tasten, s l a ö",
     material: "Computer mit Tastatur, Gipfelpass",
-    start: "Im Tannenwald verläuft man sich leicht. Auf der Tastatur auch, denn die meisten haben über 100 Tasten. Heute lernst du, was wo liegt, und bekommst vier neue Buchstaben.",
+    start: "Frieda steht im Tannenwald und dreht ihre Karte hin und her. Auch auf der Tastatur verläuft man sich leicht, denn die meisten haben über 100 Tasten. Heute lernst du, was wo liegt, und bekommst vier neue Buchstaben.",
     schritte: [
       { art: "tippen", level: "2-1", titel: "Aufwärmen mit f, j, d und k", min: 3, ziel: 35,
         text: "Setz dich richtig hin. Fühl die Striche auf f und j. Los geht es mit den Tasten vom letzten Mal.",
@@ -146,9 +146,9 @@ THEMEN.i11.kapitel = [
 
   // ---------- 3: Warum mit zehn Fingern? ----------
   {
-    titel: "Warum mit zehn Fingern?", bild: "bilder/informatik/i11-3.svg", info: "Richtig anschlagen, e i",
+    titel: "Warum mit zehn Fingern?", bild: "bilder/informatik/i11-3.svg", figur: "bilder/figuren/frieda-stein.svg", info: "Richtig anschlagen, e i",
     material: "Computer mit Tastatur, Gipfelpass",
-    start: "Über den Bach führen Trittsteine. Wer falsch springt, wird nass. Beim Tippen ist es ähnlich: Es kommt auf den richtigen Schwung an. Und es lohnt sich, das wirst du gleich ausrechnen.",
+    start: "Frieda hüpft von Stein zu Stein über den Bach. Wer falsch springt, wird nass. Beim Tippen ist es ähnlich: Es kommt auf den richtigen Schwung an. Und es lohnt sich, das wirst du gleich ausrechnen.",
     schritte: [
       { art: "tippen", level: "3-1", titel: "Aufwärmen in der Grundreihe", min: 3, ziel: 40,
         text: "Acht Finger, acht Tasten. Bleib locker.",
@@ -214,9 +214,9 @@ THEMEN.i11.kapitel = [
 
   // ---------- 4: Im Takt tippen ----------
   {
-    titel: "Im Takt tippen", bild: "bilder/informatik/i11-4.svg", info: "Fingergymnastik, r u",
+    titel: "Im Takt tippen", bild: "bilder/informatik/i11-4.svg", figur: "bilder/figuren/frieda-musik.svg", info: "Fingergymnastik, r u",
     material: "Computer mit Tastatur, Gipfelpass",
-    start: "Auf der Kuhalm bimmeln die Glocken: bim, bam, bim, bam, immer gleichmäßig. So soll auch dein Tippen klingen. Wer im Takt bleibt, macht weniger Fehler.",
+    start: "Auf der Kuhalm bimmeln die Glocken: bim, bam, bim, bam, immer gleichmäßig. Frieda wippt schon mit. So soll auch dein Tippen klingen. Wer im Takt bleibt, macht weniger Fehler.",
     schritte: [
       { art: "tippen", level: "4-1", titel: "Aufwärmen mit e und i", min: 3, ziel: 40,
         text: "Setz dich gerade hin, Füße auf den Boden, Finger auf f und j.",
@@ -269,7 +269,7 @@ THEMEN.i11.kapitel = [
 
   // ---------- 5: Der Fehlerdetektiv ----------
   {
-    titel: "Der Fehlerdetektiv", bild: "bilder/informatik/i11-5.svg", info: "Woher Tippfehler kommen, c , .",
+    titel: "Der Fehlerdetektiv", bild: "bilder/informatik/i11-5.svg", figur: "bilder/figuren/karl-lupe.svg", info: "Woher Tippfehler kommen, c , .",
     material: "Computer mit Tastatur, Gipfelpass",
     start: "Auf der Felsentreppe stolpert man leicht. Jeder Stolperer hat einen Grund. Das gilt auch für Tippfehler. Karl hat seine Lupe dabei, heute klärt ihr sechs Fälle auf.",
     schritte: [
@@ -326,7 +326,7 @@ THEMEN.i11.kapitel = [
 
   // ---------- 6: Fehler löschen ----------
   {
-    titel: "Fehler löschen", bild: "bilder/informatik/i11-6.svg", info: "Rücktaste und Entf, g h",
+    titel: "Fehler löschen", bild: "bilder/informatik/i11-6.svg", figur: "bilder/figuren/karl-schaufel.svg", info: "Rücktaste und Entf, g h",
     material: "Computer mit Tastatur, Gipfelpass",
     start: "Auf der Murmelwiese wohnt Karl. Sein Bau hat viele Gänge, und manchmal gräbt er in die falsche Richtung. Dann muss er zurück. Wie das beim Tippen geht, lernst du heute.",
     schritte: [
@@ -360,7 +360,7 @@ THEMEN.i11.kapitel = [
         runden: ["~ich auch sich dich gleich sicher frech reich frisch hier her", "~haus hase igel fisch schaf hirsch drache schal schuh kuh", "~schule regal geige gras glas kugel krug dach dusche kirsche", "~lag sah lief fiel rief las lud fuhr schlief schlug half"],
       },
       { art: "werkzeug", name: "gymnastik", wort: "Bewegungspause", titel: "Das Dach", min: 2, info: "Sanft drücken, nicht mit Gewalt.", daten: { uebungen: ["dach", "kreisen"] } },
-      { art: "tippen", level: "6-4", titel: "Mit der Rücktaste", min: 5, ziel: 45, korrektur: true, bild: "bilder/informatik/i11-7.svg", alt: "Die nächste Etappe: eine Berghütte mit Hüttenbuch",
+      { art: "tippen", level: "6-4", titel: "Mit der Rücktaste", min: 5, ziel: 45, korrektur: true, bild: "bilder/informatik/i11-7.svg", alt: "Die nächste Etappe: Frieda sitzt auf dem Dach der Berghütte, daneben liegt das Hüttenbuch",
         text: "Ab jetzt bleiben Fehler stehen, wie in einem echten Text. Lösche sie mit der Rücktaste und tippe weiter.",
         runden: ["karl sah auf das dach. da lag frieda, sie schlief.", "der igel half karl, er rief sie leise. sie schlief.", "da rief karl sehr, sehr hell. frieda fiel aus der liege.", "ich schlief, rief sie. ich auch, rief der igel."],
       },
@@ -393,9 +393,9 @@ THEMEN.i11.kapitel = [
 
   // ---------- 7: Groß schreiben und in Word speichern ----------
   {
-    titel: "Groß schreiben und in Word speichern", bild: "bilder/informatik/i11-7.svg", info: "Umschalttaste, Speichern",
+    titel: "Groß schreiben und in Word speichern", bild: "bilder/informatik/i11-7.svg", figur: "bilder/figuren/frieda-buch.svg", info: "Umschalttaste, Speichern",
     material: "Computer mit Tastatur und Microsoft Word, Gipfelpass",
-    start: "Geschafft, die Berghütte! Drinnen liegt das Hüttenbuch, in das sich alle Gäste eintragen. Dafür brauchst du große Buchstaben und ein Programm, das deinen Text aufhebt.",
+    start: "Geschafft, die Berghütte! Drinnen liegt das Hüttenbuch. Frieda hat sich schon eingetragen, jetzt bist du dran. Dafür brauchst du große Buchstaben und ein Programm, das deinen Text aufhebt.",
     schritte: [
       { art: "tippen", level: "7-1", titel: "Aufwärmen mit g und h", min: 3, ziel: 50,
         text: "Heute ein letztes Mal alles klein.",
@@ -444,9 +444,9 @@ THEMEN.i11.kapitel = [
 
   // ---------- 8: Öffnen und drucken ----------
   {
-    titel: "Öffnen und drucken", bild: "bilder/informatik/i11-8.svg", info: "Word: Dateien öffnen, drucken, t n",
+    titel: "Öffnen und drucken", bild: "bilder/informatik/i11-8.svg", figur: "bilder/figuren/karl-koffer.svg", info: "Word: Dateien öffnen, drucken, t n",
     material: "Computer mit Microsoft Word, deine Datei „Hüttenbuch“, Gipfelpass",
-    start: "Mit der Seilbahn geht es schneller hinauf. Wer etwas in der Hütte vergessen hat, fährt noch einmal zurück. Auch zu deinem Text vom letzten Mal kommst du zurück, wenn du ihn gespeichert hast.",
+    start: "Mit der Seilbahn geht es schneller hinauf. Nur Karl fährt noch einmal zurück, denn sein Koffer steht noch in der Hütte. Auch zu deinem Text vom letzten Mal kommst du zurück, wenn du ihn gespeichert hast.",
     schritte: [
       { art: "tippen", level: "8-1", titel: "Aufwärmen mit großen Buchstaben", min: 3, ziel: 55,
         text: "Die andere Hand schaltet um.",
@@ -481,7 +481,7 @@ THEMEN.i11.kapitel = [
           ["Du brauchst eine leere Seite.", "Neu"],
         ],
       },
-      { art: "tippen", level: "8-4", titel: "Karl schnarcht", min: 5, ziel: 55, korrektur: true, bild: "bilder/informatik/i11-9.svg", alt: "Die nächste Etappe: ein Wasserfall, daneben ein Schild mit einem Schreibfehler",
+      { art: "tippen", level: "8-4", titel: "Karl schnarcht", min: 5, ziel: 55, korrektur: true, bild: "bilder/informatik/i11-9.svg", alt: "Die nächste Etappe: ein Wasserfall, daneben ein Schild mit einem Schreibfehler und Karl mit dem Rotstift",
         text: "Die Geschichte geht weiter. Was passiert in der Nacht auf der Hütte?",
         runden: ["In der Nacht schliefen alle Tiere. Nur Karl schnarchte laut.", "Frieda lachte leise. Sie legte ihr Halstuch auf Karls Nase.", "Da nieste er. Alle Tiere erschraken und rannten durch das Haus.", "Karl drehte sich auf die andere Seite und schnarchte leiser."],
       },
@@ -501,9 +501,9 @@ THEMEN.i11.kapitel = [
 
   // ---------- 9: Die Rechtschreibhilfe ----------
   {
-    titel: "Die Rechtschreibhilfe", bild: "bilder/informatik/i11-9.svg", info: "Fehler finden in Word, v m b z",
+    titel: "Die Rechtschreibhilfe", bild: "bilder/informatik/i11-9.svg", figur: "bilder/figuren/karl-rotstift.svg", info: "Fehler finden in Word, v m b z",
     material: "Computer mit Microsoft Word, Gipfelpass",
-    start: "Am Wasserfall rauscht es so laut, dass man sich leicht verhört. Und wer sich verhört, schreibt falsch. Word hilft dir beim Suchen, aber nicht bei allem.",
+    start: "Am Wasserfall rauscht es so laut, dass Karl kaum etwas versteht. Und wer sich verhört, schreibt falsch. Word hilft dir beim Suchen, aber nicht bei allem.",
     schritte: [
       { art: "tippen", level: "9-1", titel: "Aufwärmen mit t und n", min: 3, ziel: 60,
         text: "Füße auf den Boden, Rücken gerade, Finger auf f und j.",
@@ -563,9 +563,9 @@ THEMEN.i11.kapitel = [
 
   // ---------- 10: Ein guter Arbeitsplatz ----------
   {
-    titel: "Ein guter Arbeitsplatz", bild: "bilder/informatik/i11-10.svg", info: "Licht, Bildschirm, Tisch, w o",
+    titel: "Ein guter Arbeitsplatz", bild: "bilder/informatik/i11-10.svg", figur: "bilder/figuren/frieda-sonne.svg", info: "Licht, Bildschirm, Tisch, w o",
     material: "Computer mit Tastatur, Gipfelpass",
-    start: "Am Bergsee kann man wunderbar arbeiten, wenn nur die Sonne nicht so blenden würde. Was gehört zu einem guten Platz? Heute findest du neun Fehler in einem Zimmer.",
+    start: "Am Bergsee will Frieda in Ruhe tippen, aber die Sonne blendet. Zum Glück hat sie eine Sonnenbrille dabei. Was gehört zu einem guten Platz? Heute findest du neun Fehler in einem Zimmer.",
     schritte: [
       { art: "tippen", level: "10-1", titel: "Aufwärmen mit v, m, b und z", min: 3, ziel: 65, korrektur: true,
         text: "Weite Griffe, schnelle Heimkehr.",
@@ -626,9 +626,9 @@ THEMEN.i11.kapitel = [
 
   // ---------- 11: Schriftart und Schriftgrad ----------
   {
-    titel: "Schriftart und Schriftgrad", bild: "bilder/informatik/i11-11.svg", info: "Markieren und gestalten, q p ä ü",
+    titel: "Schriftart und Schriftgrad", bild: "bilder/informatik/i11-11.svg", figur: "bilder/figuren/frieda-seil.svg", info: "Markieren und gestalten, q p ä ü",
     material: "Computer mit Microsoft Word, Gipfelpass",
-    start: "Am Klettersteig sichert man sich zuerst und klettert dann. In Word ist es genauso: Zuerst markierst du den Text, dann veränderst du ihn.",
+    start: "Am Klettersteig hängt Frieda zuerst den Haken ein und klettert dann. In Word ist es genauso: Zuerst markierst du den Text, dann veränderst du ihn.",
     schritte: [
       { art: "tippen", level: "11-1", titel: "Aufwärmen mit w und o", min: 3, ziel: 65, korrektur: true, ohne: ["haende"],
         text: "Sitzt du gut? Dann los.",
@@ -693,9 +693,9 @@ THEMEN.i11.kapitel = [
 
   // ---------- 12: Farbe, fett und gute Regeln ----------
   {
-    titel: "Farbe, fett und gute Regeln", bild: "bilder/informatik/i11-12.svg", info: "Hervorheben in Word, y x - : ß",
+    titel: "Farbe, fett und gute Regeln", bild: "bilder/informatik/i11-12.svg", figur: "bilder/figuren/frieda-schnee.svg", info: "Hervorheben in Word, y x - : ß",
     material: "Computer mit Microsoft Word, deine Datei mit den Hüttenregeln, Gipfelpass",
-    start: "Auf dem Schneefeld ist alles weiß. Eine rote Fahne sieht man dort sofort, hundert rote Fahnen sieht keiner mehr an. Mit Farbe im Text ist es genauso.",
+    start: "Auf dem Schneefeld ist alles weiß. Friedas rote Fahne sieht man dort sofort. Hundert rote Fahnen sieht keiner mehr an. Mit Farbe im Text ist es genauso.",
     schritte: [
       { art: "tippen", level: "12-1", titel: "Aufwärmen mit q, p, ä und ü", min: 3, ziel: 70, korrektur: true, ohne: ["haende"],
         text: "Heute kommen die letzten Tasten dazu.",
@@ -756,9 +756,9 @@ THEMEN.i11.kapitel = [
 
   // ---------- 13: Ein Brief vom Berg ----------
   {
-    titel: "Ein Brief vom Berg", bild: "bilder/informatik/i11-13.svg", info: "Schreiben, gestalten, prüfen, drucken",
+    titel: "Ein Brief vom Berg", bild: "bilder/informatik/i11-13.svg", figur: "bilder/figuren/frieda-brief.svg", info: "Schreiben, gestalten, prüfen, drucken",
     material: "Computer mit Microsoft Word, Gipfelpass",
-    start: "Am Grat hängt ein Briefkasten. Heute schreibst du einen Brief und zeigst alles, was du in Word gelernt hast. Danach ist der Gipfel ganz nah.",
+    start: "Am Grat hängt ein Briefkasten. Da fällt Frieda ein, dass sie ihrer Oma noch gar nicht geschrieben hat. Heute schreibst auch du einen Brief und zeigst alles, was du in Word gelernt hast. Danach ist der Gipfel ganz nah.",
     schritte: [
       { art: "tippen", level: "13-1", titel: "Aufwärmen mit dem ganzen Alphabet", min: 3, ziel: 75, korrektur: true, ohne: ["haende"],
         text: "In diesen zwei Sätzen kommt fast jede Taste vor.",
@@ -808,9 +808,9 @@ THEMEN.i11.kapitel = [
 
   // ---------- 14: Der Gipfel ----------
   {
-    titel: "Der Gipfel", bild: "bilder/informatik/i11-14.svg", info: "Probetest, Passwort und Goldene Nuss",
+    titel: "Der Gipfel", bild: "bilder/informatik/i11-14.svg", figur: "bilder/figuren/frieda-nuss.svg", info: "Probetest, Passwort und Goldene Nuss",
     material: "Computer mit Tastatur, Gipfelpass",
-    start: "Du stehst kurz vor dem Gipfel. Heute machst du einen Probetest wie im Ernstfall, vergleichst dich mit deinem Starttest und öffnest die Truhe.",
+    start: "Du stehst mit Frieda und Karl kurz vor dem Gipfel. Heute machst du einen Probetest wie im Ernstfall, vergleichst dich mit deinem Starttest und öffnest die Truhe.",
     schritte: [
       { art: "tippen", level: "14-1", titel: "Aufwärmen vor dem Gipfel", min: 3, ziel: 80, korrektur: true, ohne: ["haende"],
         text: "Wie vor jedem Test: erst die Finger warm tippen.",
