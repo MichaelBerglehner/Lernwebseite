@@ -20,6 +20,7 @@ Mit diesen Programmen hat Claude die Bilder, Arbeitsblätter, Excel-Dateien und 
 | `druckstuecke-1-3.py` | „So kann es aussehen“ und Bilder für den Schaukasten in Modul 1.3. Vorher muss `word-1-3.py` laufen. |
 | `auftragsmappe-1-3.py` | Auftragsmappe mit Spickzettel als PDF |
 | `bilder-1-4.py` | Modul 1.4: Vögel, Erklärbilder und Titelbilder. Braucht `bilder-1-8.py` als Baukasten. |
+| `lapbook-1-4.py` | Vorlagen für das Lapbook in Modul 1.4 als PDF. Mit Seitenzahlen dahinter nur eine Probe. |
 | `bilder-1-6.py` | Modul 1.6: die Tiere der Bienen-AG, Erklärbilder und Titelbilder. Braucht `bilder-1-9.py` als Baukasten. |
 | `bilder-1-6-excel.py` | Modul 1.6: Mauszeiger, Symbole und Programmfenster von Excel |
 | `modul-1-6-spiele.py` | Modul 1.6: Aufgaben in den Spielen |

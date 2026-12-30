@@ -1256,20 +1256,23 @@ THEMEN.i14.kapitel = [
           "Beginne mit „Sehr geehrte Frau …“ oder „Sehr geehrter Herr …“.",
         ],
       },
-      { art: "auftrag", titel: "Teamprojekt: Dienste-Mappe", min: 3, info: "Das Projekt läuft über drei Stunden. Heute wird geforscht, in der nächsten Stunde gestaltet, danach stellt ihr euer Ergebnis vor.",
+      { art: "auftrag", titel: "Teamprojekt: euer Lapbook", min: 3, info: "Ein Lapbook ist eine große Mappe zum Aufklappen, voll mit kleinen Büchern, Taschen und Drehscheiben. Heute wird geforscht, danach gebaut und am Ende vorgestellt.",
+        dateien: [
+          ["Vorlagen für das Lapbook (PDF)", "arbeitsblaetter/IT-1-4-lapbook.pdf"],
+        ],
         liste: [
-          "Bildet Teams mit zwei oder drei Personen.",
-          "Jedes Team bekommt einen Dienst: E-Mail, Messenger, soziale Netzwerke, Lernplattformen oder Online-Spiele.",
-          "Verteilt die Fragen aus dem Steckbrief untereinander.",
+          "Bildet Teams mit zwei oder drei Personen. Jedes Team zieht einen Dienst: E-Mail, Messenger, soziale Netzwerke, Lernplattformen oder Online-Spiele.",
+          "Schaut euch in den Vorlagen die neun Klappen an. Zu zweit baut ihr Klappe 1 bis 6, zu dritt alle neun.",
+          "Jede Person nimmt drei Klappen, von jeder Farbe eine, und forscht zu ihren eigenen Klappen.",
         ],
         hilfe: [
-          "Teilt euch auf: Wer schreibt, wer sucht, wer achtet auf die Zeit?",
-          "Nehmt einen Dienst, den mindestens zwei von euch kennen.",
+          "Grüne Klappen erklären, blaue zeigen, wie etwas funktioniert, bei roten sagst du deine Meinung und begründest sie.",
+          "Leicht zu bauen sind der Briefumschlag, das Leporello und die sechs Türen.",
         ],
       },
       { art: "blatt", titel: "Steckbrief: Recherchiert euren Dienst", min: 15, stopp: "Speichert eure Arbeitsblätter gut. Ihr braucht sie in den nächsten beiden Stunden.", blatt: 3,
         text: [
-          "Recherchiert zu euren Fragen und füllt den Steckbrief in Stichpunkten aus. Schreibt nicht ab, sondern formuliert selbst.",
+          "Jede Person recherchiert zu ihren drei Klappen und füllt die passenden Felder in Stichpunkten aus. Schreibt nicht ab, sondern formuliert selbst.",
           "Prüft jede Seite: Wer hat sie geschrieben? Wie alt ist sie? Schreibt die Quelle sofort auf.",
         ],
         hilfe: [
@@ -1294,11 +1297,11 @@ THEMEN.i14.kapitel = [
     ],
   },
 
-  // ---------- 13: Digitale Kommunikation 2: Mappe gestalten ----------
+  // ---------- 13: Digitale Kommunikation 2: Lapbook bauen ----------
   {
-    titel: "Digitale Kommunikation 2: Mappe gestalten", bild: "bilder/informatik/i14-13.svg", info: "Aus Stichpunkten wird ein Produkt",
-    arbeitsblatt: "IT-1-4-13", figur: "bilder/vogelpost/laubenvogel.svg", material: "Steckbrief der letzten Stunde, Tablet oder Computer, für die Klappmappe Karton, Schere, Kleber und Stifte",
-    start: "Laubenvögel gibt es wirklich. In Australien bauen die Männchen Lauben aus Zweigen und schmücken sie mit allem, was blau ist: Blüten, Federn, sogar Flaschendeckel. Lauro ist so einer. Heute hilft er euch, aus euren Stichpunkten etwas zu machen, das sich alle gern ansehen: eine Klappmappe, ein Plakat oder eine Präsentation.",
+    titel: "Digitale Kommunikation 2: Lapbook bauen", bild: "bilder/informatik/i14-13.svg", info: "Klappen, Taschen und Drehscheiben",
+    arbeitsblatt: "IT-1-4-13", figur: "bilder/vogelpost/laubenvogel.svg", material: "Steckbrief der letzten Stunde, großer Karton (am besten DIN A1), ausgedruckte Vorlagen, Schere, Kleber, dicke Stifte, Musterklammern",
+    start: "Laubenvögel gibt es wirklich. In Australien bauen die Männchen Lauben aus Zweigen und schmücken sie mit allem, was blau ist: Blüten, Federn, sogar Flaschendeckel. Lauro ist so einer. Heute hilft er euch, aus euren Stichpunkten etwas zu machen, das sich alle gern ansehen: ein Lapbook, eine große Mappe voller Klappen, Taschen und Drehscheiben.",
     schritte: [
       { art: "ordnen", titel: "Gut gestaltet oder nicht?", min: 3, gruppen: ["gut", "nicht gut"],
         dinge: [
@@ -1312,7 +1315,7 @@ THEMEN.i14.kapitel = [
       },
       { art: "lies", titel: "Drei Regeln für die Gestaltung", min: 2,
         text: [
-          "<b>Weniger ist mehr:</b> Pro Klappe oder Folie ein Gedanke, in Stichpunkten.",
+          "<b>Weniger ist mehr:</b> Auf jede Klappe kommt ein Gedanke, in Stichpunkten.",
           "<b>Lesbar:</b> Große Schrift, starker Kontrast, höchstens zwei Schriftarten und drei Farben.",
           "<b>Ehrlich:</b> Bilder und Informationen bekommen eine Quelle. Am sichersten sind eigene Zeichnungen und Fotos.",
         ],
@@ -1320,43 +1323,48 @@ THEMEN.i14.kapitel = [
           "Wenig Text, große Schrift, passende Bilder. Lass Platz zwischen den Teilen.",
         ],
       },
-      { art: "blatt", titel: "Skizze", min: 7, stopp: "Zeigt eurer Lehrkraft die Skizze, bevor ihr anfangt.", blatt: 1,
+      { art: "blatt", titel: "Skizze", min: 5, stopp: "Zeigt eurer Lehrkraft die Skizze, bevor ihr anfangt.", blatt: 1,
         text: [
-          "Einigt euch: Klappmappe, Plakat oder Präsentation? Zeichnet dann eine Skizze und legt fest, welcher Teil eures Steckbriefs wohin kommt.",
+          "Faltet den Karton und legt ihn offen vor euch hin.",
+          "Zeichnet auf dem Arbeitsblatt ein, wo welche Klappe hinkommt. In die Mitte passen die großen, auf die Seiten die schmalen.",
         ],
         hilfe: [
-          "Zeichne nur Kästchen: eines für die Überschrift, eines für das Bild, zwei für Text.",
+          "Zeichnet nur Kästchen mit Nummern. Das Leporello braucht rechts Platz zum Aufziehen.",
         ],
       },
-      { art: "blatt", titel: "Wer macht was?", min: 3, blatt: 2,
+      { art: "blatt", titel: "Wer macht was?", min: 2, blatt: 2,
         text: [
-          "Verteilt die Aufgaben im Team und tragt die Namen ein. So wird jede und jeder fertig.",
+          "Tragt ein, wer welche Klappe baut. Zu zweit sind es Klappe 1 bis 6, zu dritt alle neun.",
+          "Jede Person sucht sich einen Vogel aus. Er kommt später auf ihre Klappen, damit man sieht, wer sie gebaut hat.",
         ],
         hilfe: [
-          "Vier Aufgaben: Texte, Bilder, Gestaltung, Quellen. Jede Person nimmt eine.",
+          "Zu zweit zum Beispiel: Person 1 baut 1, 3 und 5. Person 2 baut 2, 4 und 6.",
         ],
       },
-      { art: "auftrag", titel: "Gestaltet euer Produkt", min: 24,
+      { art: "auftrag", titel: "Baut euer Lapbook", min: 28, info: "Werdet ihr heute nicht fertig? Dann baut ihr in der nächsten Stunde weiter.",
+        dateien: [
+          ["Vorlagen für das Lapbook (PDF)", "arbeitsblaetter/IT-1-4-lapbook.pdf"],
+        ],
         liste: [
-          "Schreibt zuerst alle Texte in Stichpunkten vor.",
-          "Sucht oder zeichnet passende Bilder. Notiert bei fremden Bildern sofort Urheber, Lizenz und Link.",
-          "Baut alles nach eurer Skizze zusammen.",
-          "Schreibt die Quellen auf die Rückseite oder die letzte Folie.",
-          "Tipp: Schaut nach 12 Minuten gemeinsam auf den Plan. Seid ihr in der Zeit?",
+          "Schreibt zuerst die Texte auf eure Vorlagen, dann erst ausschneiden und falten. Eigene Formen sind erlaubt.",
+          "Zeichnet passende Bilder. Bei fremden Bildern notiert ihr sofort Urheber, Lizenz und Link.",
+          "Legt alle Klappen in den Karton. Passt alles? Dann klebt ihr nur die unterste Fläche fest.",
+          "Auf jede Klappe kommt der Vogel der Person, die sie gebaut hat.",
+          "Der Titel kommt auf die Türen, die Quellen kommen auf die Rückseite.",
         ],
         hilfe: [
-          "Beginnt mit der Überschrift und den Stichpunkten. Farben und Bilder kommen zum Schluss.",
-          "Schreibt bei jedem Bild sofort die Quelle auf.",
+          "Fang mit der Klappe an, zu der du am meisten weißt.",
+          "Auf den Vorlagen stehen Fragen und Satzanfänge, die dir helfen.",
+          "Schreib bei jedem Bild sofort die Quelle auf.",
         ],
       },
-      { art: "check", titel: "Endkontrolle", min: 4,
+      { art: "check", titel: "Endkontrolle", min: 3,
         liste: [
-          "Alle Punkte aus dem Steckbrief kommen vor.",
-          "Die Überschrift ist groß und gut lesbar.",
-          "Alles ist in eigenen Worten geschrieben.",
-          "Jedes Bild und jede Information hat eine Quelle.",
+          "Jede Person hat drei Klappen gebaut, und ihr Vogel klebt darauf.",
+          "Jede Klappe lässt sich öffnen, nichts wackelt.",
+          "Alles ist in eigenen Worten geschrieben und gut lesbar.",
+          "Jedes Bild und jede Information hat eine Quelle auf der Rückseite.",
           "Jemand anderes hat die Rechtschreibung geprüft.",
-          "Alle Namen des Teams stehen darauf.",
         ],
       },
       { art: "frei", titel: "Zwischenstand", min: 2,
@@ -1371,7 +1379,7 @@ THEMEN.i14.kapitel = [
         liste: [
           "Geh drei Schritte zurück: Kannst du die Überschrift noch lesen? Wenn nicht, mach sie größer oder dunkler.",
           "Prüfe alle Quellen: Steht bei jedem Bild Titel, Urheber und Lizenz?",
-          "Erstelle einen QR-Code, der zu einer offiziellen Hilfeseite deines Dienstes führt.",
+          "Bau eine Klappe nach deiner eigenen Idee, zum Beispiel ein Quiz mit Lösung oder einen QR-Code zu einer Hilfeseite.",
         ],
       },
     ],
@@ -1380,8 +1388,8 @@ THEMEN.i14.kapitel = [
   // ---------- 14: Digitale Kommunikation 3: Vorstellen ----------
   {
     titel: "Digitale Kommunikation 3: Vorstellen", bild: "bilder/informatik/i14-14.svg", info: "Präsentieren und Wissen sichern",
-    arbeitsblatt: "IT-1-4-14", figur: "bilder/vogelpost/kakadu.svg", material: "Euer fertiges Produkt, Tablet mit Arbeitsblatt",
-    start: "Kakadu Kiki hat alles vorbereitet: Mikrofon, Scheinwerfer, Applaus. Lampenfieber kennt sie nicht, Redepausen leider auch nicht. Heute gehört die Bühne aber euch: Jedes Team stellt seinen Dienst vor. Am Ende kennst du alle fünf und weißt, worauf du bei jedem achten musst.",
+    arbeitsblatt: "IT-1-4-14", figur: "bilder/vogelpost/kakadu.svg", material: "Euer fertiges Lapbook, Tablet mit Arbeitsblatt",
+    start: "Kakadu Kiki hat alles vorbereitet: Mikrofon, Scheinwerfer, Applaus. Lampenfieber kennt sie nicht, Redepausen leider auch nicht. Heute gehört die Bühne aber euch: Jedes Team stellt sein Lapbook vor. Am Ende kennst du alle fünf und weißt, worauf du bei jedem achten musst.",
     schritte: [
       { art: "lies", titel: "So klappt der Vortrag", min: 2,
         text: [
@@ -1404,7 +1412,8 @@ THEMEN.i14.kapitel = [
       },
       { art: "blatt", titel: "Vorträge", min: 21, loesung: "<ul><li>E-Mail: Text und Dateien an eine Adresse. Gut für Offizielles. Risiko: Spam und Phishing.</li><li>Messenger: schnelle Nachrichten an Einzelne oder Gruppen. Risiko: Stress durch viele Gruppen, Kettenbriefe.</li><li>Soziale Netzwerke: Beiträge für viele. Risiko: Bloßstellen, Vergleiche, Datensammeln.</li><li>Lernplattformen: Material, Aufgaben und Abgaben für die Schule. Risiko: Ohne Internet kein Zugriff.</li><li>Online-Spiele: Chat und Sprache beim Spielen. Risiko: Fremde, Kaufdruck, viel Zeit.</li></ul>", blatt: 2,
         text: [
-          "Jedes Team hat etwa drei Minuten. Fülle während der Vorträge deine Tabelle aus. Danach ist kurz Zeit für Fragen.",
+          "Jedes Team hat etwa drei Minuten und zeigt dabei seine Klappen. Fülle während der Vorträge deine Tabelle aus.",
+          "Danach dürft ihr die Lapbooks selbst aufklappen und nachlesen, was noch fehlt.",
         ],
         hilfe: [
           "Beim Zuhören reicht ein Stichwort pro Spalte.",
@@ -1414,6 +1423,7 @@ THEMEN.i14.kapitel = [
       { art: "blatt", titel: "Rückmeldung", min: 4, blatt: 3,
         text: [
           "Gib einem anderen Team eine Rückmeldung: Was war besonders gut? Welchen Tipp hast du? Bleib freundlich und genau.",
+          "Vergebt dann zusammen die <b>Goldene Feder</b>: Jede Person hat eine Stimme, aber nicht für das eigene Lapbook.",
         ],
         hilfe: [
           "Satzanfänge: „Mir hat gefallen, dass …“, „Beim nächsten Mal könntet ihr …“",

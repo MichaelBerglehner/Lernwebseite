@@ -23,7 +23,7 @@
      art, merk    Kennzeichen der Dateien und Name im Speicher des Tabs
      roh          Felder der Aufgaben, die keine Texte sind
      arten        weitere Arten von Aufgaben: { name: { zeichne(Element, Aufgabe, { ort, nr, antwort, geaendert, fest }),
-                  ok(Aufgabe, Antwort), fertig(Aufgabe, Antwort) } }
+                  ok(Aufgabe, Antwort), fertig(Aufgabe, Antwort): ja oder nein, auch [beantwortet, Fragen] } }
      beilagen     was neben den Fragen steht: { programm: ["Klasse", (Element, Gruppe, Aufgabe) => …] }
      vorher(x)    lädt alles, was die Prüfung braucht
      bildVon(Name) Adresse eines Bildes, sonst zählen nur die Bilder in der Datei
@@ -174,7 +174,10 @@ const LEISTUNGSNACHWEIS = (() => {
     // Wie weit ist eine Aufgabe? [erledigt, von]
     function stand(i) {
       const [s, a] = [S[i], A[i]];
-      if (arten[s.art]) return [arten[s.art].fertig(s, a) ? 1 : 0, 1];
+      if (arten[s.art]) {
+        const f = arten[s.art].fertig(s, a);
+        return Array.isArray(f) ? f : [f ? 1 : 0, 1];
+      }
       const F = fragen(s);
       return [F.filter((f, j) => (f.stellen ? a?.[j]?.length == f.stellen : a?.[j])).length, F.length];
     }

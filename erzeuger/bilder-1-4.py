@@ -899,19 +899,15 @@ def _():
 
 @titel("i14-13")
 def _():
+    # Lauro bemalt ein offenes Lapbook: in der Mitte Titel, Brief, Drehscheibe und Leporello, auf den Seiten Klappen
     b = W("#f3e3fa") + r(-6, 212, 402, 50, "#c9a8dc", 0, 5)
-    b += r(196, 78, 172, 126, "#fff", 4, 5) + r(196, 78, 172, 30, B_, 4, 4.6) + txt(282, 101, "E-Mail", 20, "#fff")
-    b += umschlag(236, 146, 50, -6) + zeilen(278, 128, 72, 4, 13, "#8b969b", False, 5)
-    b += "".join(
-        ci(x, y, 7, c, 3.4)
-        for x, y, c in (
-            (214, 190, "#4fa8e0"),
-            (238, 188, "#27408f"),
-            (262, 191, "#4fa8e0"),
-            (350, 190, "#27408f"),
-            (328, 188, "#4fa8e0"),
-        )
-    )
+    b += P("M244 60L208 74V214L244 204Z", "#8ccbe0", 5) + P("M348 60L384 74V214L348 204Z", "#8ccbe0", 5)
+    b += r(244, 60, 104, 144, "#5fb3d1", 0, 5) + r(252, 68, 88, 26, "#fff", 4, 4) + txt(296, 88, "E-Mail", 18, B_)
+    b += umschlag(274, 119, 36, -6) + ci(321, 121, 16, GELB, 4) + P("M321 121V105A16 16 0 0 1 337 121Z", "#fff", 3.6)
+    b += "".join(P(f"M{x} {150 + d}l13 {-4 * v}v40l-13 {4 * v}Z", "#fff", 3.6) for x, d, v in ((253, 4, 1), (266, 0, -1), (279, 4, 1)))
+    b += r(304, 149, 34, 19, "#fff", 3, 3.8) + r(304, 175, 34, 19, GELB, 3, 3.8)
+    b += P("M215 92L236 84V118L215 126Z", GELB, 3.8) + P("M215 146L236 140V176L215 183Z", "#fff", 3.8)
+    b += P("M356 84L377 92V126L356 118Z", "#fff", 3.8) + P("M356 140L377 146V183L356 176Z", GELB, 3.8)
     pin = Gr("rotate(38)", r(-4, -34, 8, 44, "#b9773f", 3, 3.4) + P("M-7 -34H7L4 -52Q0 -58 -4 -52Z", "#4fa8e0", 3.4))
     return b + laubenvogel(108, 230, 1.2, ("ab", "hoch"), haelt=("", pin), hut=True)
 
