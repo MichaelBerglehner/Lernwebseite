@@ -14,6 +14,7 @@
 | `kabelsalat/` | Modul 1.8: Geräte, Bauteile (`t-…`), Stecker (`k-…`), Programme (`s-…`), Schädlinge (`m-…`) und Zeichnungen zu den Erklärungen. Alles ist selbst gezeichnet, ohne Logos von Herstellern. |
 | `vogelpost/` | Modul 1.4: die Vögel der Vogelpost und Zeichnungen zu den Erklärungen. Alles ist selbst gezeichnet. |
 | `dschungel/` | Modul 1.9: die Tiere im digitalen Dschungel. Bilder mit `-nacht` am Ende zeigen nur den Schatten und die leuchtenden Augen. Alles ist selbst gezeichnet. |
+| `bienen/` | Modul 1.6: die Tiere der Bienen-AG und Zeichnungen zu den Erklärungen. Alles ist selbst gezeichnet. |
 | [`web/`](web) | Zeichnungen für eigene Webseiten der Schülerinnen und Schüler |
 | [`werkstatt/`](werkstatt) | Fotos und Skizzen zum Üben, mit Quellenangaben |
 | `schullogo.png` | Logo der Schule an der Turnhalle auf der Titelseite |

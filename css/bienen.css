@@ -1,0 +1,799 @@
+/* Spiele in Modul 1.6 (Die Bienen-AG). Die Übersicht mit der Wabe steht in geschichten.css.
+   Alle Klassen beginnen mit w16-, dann kommt das Kürzel des Spiels:
+   wi Wiese, zi Ziehen, fl Honigfluss, ta Tanz, kl Kleben, pl Wilmas Plakate. w16-bl ist das Tabellenblatt für alle. */
+
+.w16-wi .sp-fuss,
+.w16-zi .sp-fuss,
+.w16-fl .sp-fuss,
+.w16-ta .sp-fuss,
+.w16-kl .sp-fuss,
+.w16-pl .sp-fuss {
+  grid-column: 1 / -1;
+}
+
+/* ---------- Tabellenblatt ---------- */
+.w16-bl {
+  display: grid;
+  position: relative;
+  grid-template-columns: 34px repeat(var(--sp), minmax(0, 1fr));
+  grid-auto-rows: minmax(44px, auto);
+  border: var(--rand);
+  border-radius: 8px;
+  background: #fff;
+}
+
+.w16-bl > i,
+.w16-bl > b {
+  display: grid;
+  place-items: center;
+  border: 1px solid #a9b4ba;
+  background: #dfe5e8;
+  font-size: 15px;
+}
+
+.w16-bl > :nth-child(-n + 5):is(i, b) {
+  min-height: 30px;
+}
+
+.inhalt .w16-bl button,
+.w16-bl > span {
+  display: grid;
+  position: relative;
+  place-items: center;
+  min-width: 0;
+  min-height: 44px;
+  margin: 0;
+  padding: 2px 4px;
+  border: 1px solid #a9b4ba;
+  border-radius: 0;
+  background: #fff;
+  color: var(--ink);
+  font:
+    600 16px/1.2 Poppins,
+    sans-serif;
+  overflow-wrap: anywhere;
+}
+
+.inhalt .w16-bl button:hover {
+  background: #fff6c9;
+}
+
+.inhalt .w16-bl button:focus-visible {
+  z-index: 3;
+  outline: 3px solid #1d7ca1;
+  outline-offset: -3px;
+}
+
+.inhalt .w16-bl button.an {
+  background: #ffe98a;
+  box-shadow: inset 0 0 0 3px #c9780d;
+}
+
+.inhalt .w16-bl button.ja,
+.w16-bl > .ja {
+  background: #cdeebb;
+}
+
+.inhalt .w16-bl button.nein,
+.w16-bl > .nein {
+  background: #ffd3cc;
+}
+
+.inhalt .w16-bl button.ziel {
+  background: #ffe98a;
+  box-shadow: inset 0 0 0 3px var(--ink);
+}
+
+.w16-bl > .gelb:not(.ja, .nein) {
+  background: #fff0a3;
+}
+
+.w16-bl > .wort {
+  color: #4a565c;
+  font-weight: 500;
+}
+
+.w16-bl > .schuld {
+  box-shadow: inset 0 0 0 4px #a5140d;
+}
+
+.w16-bl .wackel {
+  animation: sp-nein 0.3s;
+}
+
+/* Emsi sitzt in einer Zelle */
+.w16-biene {
+  position: absolute;
+  z-index: 4;
+  right: -12%;
+  bottom: 30%;
+  width: 78%;
+  max-width: 64px;
+  pointer-events: none;
+}
+
+.w16-biene img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 120 / 110;
+}
+
+.w16-pfeile {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.w16-pfeile path {
+  fill: none;
+  stroke-width: 4;
+  stroke-linecap: round;
+}
+
+/* ---------- Emsi sucht Blumen ---------- */
+.w16-wi {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  gap: 6px 26px;
+  align-items: center;
+}
+
+.w16-wi .w16-bl button {
+  background: #d9efb9;
+}
+
+.w16-wi.zahlen .w16-bl button {
+  background: #fff6dc;
+  font-size: 19px;
+}
+
+.w16-wi .blume {
+  grid-area: 1 / 1;
+  width: 34px;
+  height: auto;
+}
+
+.w16-wi-auftrag {
+  margin: 0 0 12px;
+  font-size: 1.24em;
+  line-height: 1.35;
+}
+
+.w16-wi-auftrag code {
+  padding: 4px 10px;
+  border-radius: 8px;
+  background: #eef3f5;
+  font-size: 0.94em;
+  font-weight: 700;
+}
+
+.inhalt .w16-sammeln {
+  min-height: 52px;
+  padding: 8px 20px;
+  border: var(--rand);
+  border-radius: 12px;
+  background: #f7a81b;
+  color: var(--ink);
+  font:
+    700 18px Poppins,
+    sans-serif;
+}
+
+.inhalt .w16-sammeln:hover:not(:disabled) {
+  background: #ffd15c;
+}
+
+.inhalt .w16-sammeln:disabled {
+  background: #eceff0;
+  color: #69757b;
+}
+
+/* ---------- Dirk zieht ---------- */
+.w16-zi {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1fr);
+  gap: 6px 40px;
+  align-items: center;
+}
+
+.w16-zi-blatt {
+  --h: 42px;
+
+  display: grid;
+  position: relative;
+  grid-template-columns: 38px 1fr;
+  grid-template-rows: 28px repeat(var(--n), var(--h));
+  width: min(100%, 300px);
+  margin: 0 auto;
+  border: var(--rand);
+  background: #fff;
+}
+
+.w16-zi-blatt > i,
+.w16-zi-blatt > b {
+  display: grid;
+  place-items: center;
+  border: 1px solid #a9b4ba;
+  background: #dfe5e8;
+  font-size: 15px;
+}
+
+.inhalt .w16-zi-blatt button[data-z] {
+  min-height: 0;
+  margin: 0;
+  padding: 0 14px;
+  border: 1px solid #a9b4ba;
+  border-radius: 0;
+  background: #fff;
+  color: var(--ink);
+  font:
+    600 18px Poppins,
+    sans-serif;
+  text-align: left;
+}
+
+.inhalt .w16-zi-blatt button[data-z]:not(:disabled):hover {
+  background: #eef8e6;
+}
+
+.inhalt .w16-zi-blatt button[aria-pressed="true"] {
+  background: #dff2d3;
+}
+
+.inhalt .w16-zi-blatt button.neu {
+  color: #2f7a16;
+}
+
+.inhalt .w16-zi-blatt button.falsch {
+  background: #ffd3cc;
+  color: #a5140d;
+}
+
+.w16-zi-rand {
+  position: absolute;
+  top: calc(28px + var(--von) * var(--h));
+  right: 0;
+  left: 38px;
+  height: calc((var(--bis) - var(--von)) * var(--h));
+  border: 4px solid #2f7a16;
+  pointer-events: none;
+}
+
+.w16-zi-rand[hidden],
+.w16-zi-griff[hidden] {
+  display: none;
+}
+
+/* Das Ausfüllkästchen: klein gezeichnet, aber groß genug für den Finger */
+.inhalt .w16-zi-griff {
+  position: absolute;
+  top: calc(28px + var(--bis) * var(--h) - 23px);
+  right: -23px;
+  z-index: 3;
+  width: 46px;
+  min-width: 0;
+  height: 46px;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: crosshair;
+  touch-action: none;
+}
+
+.w16-zi-griff::before {
+  content: "";
+  position: absolute;
+  inset: 13px;
+  border: 3px solid #fff;
+  background: #2f7a16;
+  outline: 2px solid var(--ink);
+}
+
+.w16-zi-griff:focus-visible::before {
+  outline: 4px solid #1d7ca1;
+}
+
+.w16-zi-ziel b,
+.w16-zi-ziel span,
+.w16-zi-ziel small {
+  display: block;
+}
+
+.w16-zi-ziel span {
+  font-size: 1.12em;
+}
+
+.w16-zi-ziel small {
+  margin-top: 4px;
+  color: #4a565c;
+  font-size: 0.86em;
+}
+
+.w16-zi-dirk img {
+  display: block;
+  width: min(100%, 190px);
+  height: auto;
+  aspect-ratio: 190 / 170;
+}
+
+/* ---------- Honigfluss ---------- */
+.w16-fl {
+  display: grid;
+  grid-template-columns: minmax(0, 0.86fr) minmax(0, 1fr);
+  gap: 6px 24px;
+  align-items: center;
+}
+
+.w16-fl-text {
+  margin: 0 0 14px;
+  padding: 10px 14px;
+  border-left: 6px solid #f7a81b;
+  background: #fff6dc;
+  font-size: 1.04em;
+}
+
+.w16-fl-karten {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.w16-fl-karten > p {
+  flex: 1 0 100%;
+  margin: 0;
+}
+
+.inhalt .w16-fl-karten > button {
+  min-height: 48px;
+  margin: 0;
+  padding: 6px 16px;
+  border: var(--rand);
+  border-radius: 6px;
+  background: #fff;
+  color: var(--ink);
+  font:
+    700 17px Poppins,
+    sans-serif;
+}
+
+.inhalt .w16-fl-karten > .op {
+  border-radius: 99px;
+  background: #ffe14d;
+}
+
+.inhalt .w16-fl-karten > button:hover:not(:disabled) {
+  background: #ffe98a;
+}
+
+.inhalt .w16-fl-karten > button:disabled {
+  opacity: 0.25;
+}
+
+.w16-fl-karten .wackel {
+  animation: sp-nein 0.3s;
+}
+
+.w16-fl-bild svg {
+  display: block;
+  width: 100%;
+  max-width: 480px;
+  height: auto;
+  margin: 0 auto;
+}
+
+.w16-fl .rohr path {
+  fill: none;
+  stroke: #9fb0ba;
+  stroke-width: 12;
+  stroke-linejoin: round;
+}
+
+.w16-fl .honig path {
+  fill: none;
+  stroke: #f7a81b;
+  stroke-width: 8;
+  stroke-linejoin: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+}
+
+.w16-fl.fliesst .honig path {
+  stroke-dashoffset: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .w16-fl.fliesst .honig path {
+    transition: stroke-dashoffset 0.7s linear;
+  }
+
+  .w16-fl.fliesst .honig path:nth-child(n + 3) {
+    transition-delay: 0.65s;
+  }
+}
+
+.w16-fl .platz :is(rect, ellipse) {
+  fill: #f4f7f8;
+  stroke: #9fb0ba;
+  stroke-width: 3;
+  stroke-dasharray: 7 6;
+}
+
+.w16-fl .platz text {
+  fill: #9fb0ba;
+  font:
+    700 17px Poppins,
+    sans-serif;
+  text-anchor: middle;
+}
+
+.w16-fl .platz.dran :is(rect, ellipse) {
+  fill: #fff6c9;
+  stroke: var(--ink);
+}
+
+.w16-fl .platz.dran text {
+  fill: var(--ink);
+}
+
+.w16-fl .platz.da :is(rect, ellipse) {
+  fill: #fff;
+  stroke: var(--ink);
+  stroke-dasharray: none;
+}
+
+.w16-fl .platz.da.op ellipse {
+  fill: #ffe14d;
+}
+
+.w16-fl .platz.da.aus rect {
+  fill: #cdeebb;
+}
+
+.w16-fl .platz.da text {
+  fill: var(--ink);
+  font-size: 15.5px;
+}
+
+.w16-fl .platz.da .klein {
+  font-size: 14px;
+  font-weight: 500;
+}
+
+/* ---------- Tanz und Festkleben ---------- */
+.w16-ta,
+.w16-kl {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  gap: 6px 26px;
+  align-items: center;
+}
+
+.w16-ta-formel {
+  margin: 0 0 14px;
+  padding: 10px 14px;
+  border: var(--rand);
+  border-radius: 10px;
+  background: #fff6dc;
+}
+
+.w16-ta-formel code {
+  font-size: 1.12em;
+  font-weight: 700;
+}
+
+.w16-ta-formel span {
+  display: block;
+  margin-top: 4px;
+}
+
+.w16-ta-formel i {
+  font-style: normal;
+  font-weight: 700;
+}
+
+.w16-ta-mehr p {
+  margin: 0 0 8px;
+}
+
+.w16-kl-text {
+  margin: 0 0 12px;
+}
+
+.w16-kl-formel {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 8px;
+  font-size: 1.24em;
+  font-weight: 700;
+}
+
+.w16-kl-formel b {
+  padding: 2px 9px;
+  border: 2px solid #a9b4ba;
+  background: #fff0a3;
+}
+
+.inhalt .w16-kl-formel button {
+  position: relative;
+  min-width: 76px;
+  min-height: 52px;
+  margin: 0;
+  padding: 6px 12px;
+  border: var(--rand);
+  border-radius: 10px;
+  background: #fff;
+  color: #1b44c4;
+  font:
+    700 21px "DejaVu Mono",
+    monospace;
+}
+
+.inhalt .w16-kl-formel button:hover {
+  background: #fff6c9;
+}
+
+.inhalt .w16-kl-formel .klebt {
+  background: #f1d6b4;
+  box-shadow:
+    inset 9px 0 0 #8a4a16,
+    inset -9px 0 0 #8a4a16;
+}
+
+.w16-kl-f4 {
+  margin: 0 0 12px;
+  color: #4a565c;
+  font-size: 0.88em;
+}
+
+.inhalt .w16-kl-zieh {
+  min-height: 52px;
+  padding: 8px 20px;
+  border: var(--rand);
+  border-radius: 12px;
+  background: #2f7a16;
+  color: #fff;
+  font:
+    700 18px Poppins,
+    sans-serif;
+}
+
+.inhalt .w16-kl-zieh:hover:not(:disabled) {
+  background: #3aa01e;
+}
+
+.inhalt .w16-kl-zieh:disabled {
+  background: #cfd7dc;
+  color: #5c686e;
+}
+
+/* ---------- Wilmas Plakate ---------- */
+.w16-pl {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+  gap: 6px 26px;
+  align-items: center;
+}
+
+.w16-pl-plakat {
+  overflow: hidden;
+  border: var(--rand);
+  border-radius: 10px;
+  background: #fff;
+}
+
+.inhalt .w16-pl-plakat h4 {
+  margin: 0;
+  padding: 7px 14px;
+  background: #a5140d;
+  color: #fff;
+  font-size: 18px;
+  text-align: center;
+}
+
+.w16-pl-bild svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.w16-pl-bild text {
+  fill: var(--ink);
+  font:
+    600 14px Poppins,
+    sans-serif;
+  text-anchor: middle;
+}
+
+.w16-pl-bild .r {
+  text-anchor: end;
+}
+
+.w16-pl-bild .riesig {
+  font-size: 38px;
+  font-weight: 700;
+}
+
+.w16-pl-bild .rot {
+  fill: #a5140d;
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.w16-pl-bild .achse {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 3.4;
+}
+
+.w16-pl-bild .saeule {
+  fill: #ffe23b;
+  stroke: var(--ink);
+  stroke-width: 3;
+}
+
+.w16-pl-bild .deckel {
+  fill: #fff;
+  stroke: var(--ink);
+  stroke-width: 3;
+}
+
+.w16-pl-bild .linie {
+  fill: none;
+  stroke: #a5140d;
+  stroke-width: 5;
+  stroke-linejoin: round;
+}
+
+.w16-pl-bild circle:not(.saeule) {
+  fill: #fff;
+  stroke: #a5140d;
+  stroke-width: 3;
+}
+
+.w16-pl-regler {
+  margin-top: 10px;
+}
+
+.w16-pl-regler label {
+  display: block;
+  font-size: 16px;
+}
+
+.w16-pl-regler input {
+  display: block;
+  width: 100%;
+  height: 34px;
+  margin: 2px 0;
+  accent-color: #2f7a16;
+}
+
+.w16-pl-regler p {
+  margin: 0;
+  font-size: 0.95em;
+}
+
+.inhalt .w16-pl-regler button {
+  min-height: 48px;
+  margin: 0;
+  padding: 6px 18px;
+  border: var(--rand);
+  border-radius: 12px;
+  background: #ffe14d;
+  color: var(--ink);
+  font:
+    700 17px Poppins,
+    sans-serif;
+}
+
+.inhalt .w16-pl-regler button:disabled {
+  background: #eceff0;
+  color: #69757b;
+}
+
+.w16-pl-wilma {
+  display: grid;
+  grid-template-columns: 118px minmax(0, 1fr);
+  gap: 10px;
+  align-items: center;
+}
+
+.w16-pl-wilma img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 190 / 170;
+}
+
+.w16-pl-wilma p {
+  position: relative;
+  margin: 0;
+  padding: 9px 14px;
+  border: var(--rand);
+  border-radius: 14px;
+  background: #fff;
+}
+
+.w16-pl-frage {
+  margin-top: 12px;
+}
+
+.w16-pl-frage p {
+  margin: 0 0 8px;
+}
+
+.inhalt .w16-pl-frage .sp-wahl button {
+  width: 100%;
+  min-height: 46px;
+  font-size: 16.5px;
+  text-align: left;
+}
+
+/* Schmale Karte, zum Beispiel auf dem Tablet: beide Spalten bleiben, alles darin wird kompakter */
+@container spiel (min-width: 521px) and (max-width: 640px) {
+  .w16-pl,
+  .w16-kl {
+    column-gap: 18px;
+  }
+
+  .w16-pl-wilma {
+    grid-template-columns: 72px minmax(0, 1fr);
+    gap: 6px;
+  }
+
+  .w16-pl-wilma p {
+    padding: 8px 10px;
+    font-size: 16px;
+    line-height: 1.35;
+  }
+
+  .w16-kl-formel {
+    gap: 5px;
+    font-size: 1.1em;
+  }
+
+  .w16-kl-formel b {
+    padding: 2px 6px;
+  }
+
+  .inhalt .w16-kl-formel button {
+    min-width: 64px;
+    padding: 6px 8px;
+    font-size: 19px;
+  }
+}
+
+@container spiel (max-width: 520px) {
+  .w16-wi,
+  .w16-zi,
+  .w16-fl,
+  .w16-ta,
+  .w16-kl,
+  .w16-pl {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+  }
+
+  .w16-bl {
+    grid-template-columns: 26px repeat(var(--sp), minmax(0, 1fr));
+  }
+
+  .inhalt .w16-bl button,
+  .w16-bl > span {
+    font-size: 14px;
+  }
+
+  .w16-wi .blume {
+    width: 28px;
+  }
+
+  .w16-zi-dirk {
+    display: none;
+  }
+}

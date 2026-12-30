@@ -36,9 +36,10 @@
                Ein Auftrag bekommt dann einen Bildschirm als Zeichen.
    wort        dasselbe für Werkzeuge, weil name dort das Werkzeug ist
    zeichen     anderes Bild neben dem Namen, zum Beispiel "ardubot", siehe ZEICHEN in folien.js
+   figur       Bild einer Figur für die Spalte links. Sonst steht dort die Figur des Kapitels.
 
    Beim Kapitel: arbeitsblatt (PDF), material (was man braucht), blattname und blatttext (wenn das PDF kein
-   Arbeitsblatt ist), ohne: true (Kachel ohne Nummer). */
+   Arbeitsblatt ist), ohne: true (Kachel ohne Nummer), figur (Tier, das links steht, solange dort Platz ist). */
 const STUNDE = (() => {
   const misch = a => {
     a = [...a];
@@ -633,6 +634,7 @@ const STUNDE = (() => {
           titel: s.titel,
           info: s.info,
           stopp: s.stopp,
+          figur: s.figur || (s.art != "spiel" && !s.bild && k.figur),
           min: s.min,
           zusatz: s.zusatz,
           g: "s" + i,

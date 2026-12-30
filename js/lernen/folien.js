@@ -11,6 +11,7 @@
    sperre            Schloss: weiter erst nach der Lösung
    tipps             Liste für den Hilfe-Knopf
    min, pdf, stopp, zusatz   links: Zeit, Arbeitsblatt, Hinweis zum Besprechen, „Für Schnelle“
+   figur             Tier der Geschichte. Es steht links, wenn dort noch Platz ist
    kurz              Name in der Liste „Diese fehlen dir noch“
 
    bau() bekommt basis (Adresse), titel, zur [Adresse, Name], folien, danach [Adresse, Titel, Knopf] und
@@ -99,7 +100,7 @@ const FOLIEN = (() => {
 
   const seite =
     f => `<div class="seite"><div>${f.bild ? `<img class="titelbild" src="${f.bild}" alt="">` : f.art == "ende" ? GIPFEL : `<p class="was">${z(ZEICHEN[f.zeichen || (f.art == "film" ? "video" : f.art)] || ZEICHEN.lies)}<b>${f.name}</b></p>`}
-  <h2 tabindex="-1">${trenn(f.titel)}</h2>${f.zusatz ? `<p class="marke">${f.zusatz}</p>` : ""}${f.info ? `<p>${trenn(f.info)}</p>` : ""}${f.stopp ? `<p class="stopp"><b>Stopp!</b> ${f.stopp}</p>` : ""}${f.tipps?.length ? '<div class="tippfeld" role="status" hidden></div>' : ""}
+  <h2 tabindex="-1">${trenn(f.titel)}</h2>${f.zusatz ? `<p class="marke">${f.zusatz}</p>` : ""}${f.info ? `<p>${trenn(f.info)}</p>` : ""}${f.stopp ? `<p class="stopp"><b>Stopp!</b> ${f.stopp}</p>` : ""}${f.tipps?.length ? '<div class="tippfeld" role="status" hidden></div>' : ""}${f.figur ? `<div class="begleiter"><img src="${f.figur}" alt=""></div>` : ""}
   <div class="fuss">${f.tipps?.length ? `<button type="button" class="hilfe">${f.art == "lies" ? "Einfach erklärt" : "Hilfe"}</button>` : ""}${A.wissen && f.art != "ende" ? '<button type="button" class="nachschlagen">Das hilft dir</button>' : ""}${f.pdf ? `<a href="arbeitsblaetter/${f.pdf}.pdf" target="_blank" rel="noopener">Arbeitsblatt öffnen</a>` : ""}<p>${[f.zaehl ? `<b>${f.zaehl}</b>` : "", f.teil ? `Aufgabe ${f.teil} von ${f.von}` : "", f.min ? `etwa ${f.min} ${f.min == 1 ? "Minute" : "Minuten"}${f.von > 1 ? " für alle " + f.von : ""}` : ""].filter(Boolean).join("<br>")}</p></div></div></div>`;
 
   // Größe anpassen, damit jede Seite ohne Scrollen auf den Bildschirm passt

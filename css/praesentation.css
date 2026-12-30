@@ -448,6 +448,40 @@
   color: var(--ink);
 }
 
+/* Als Struktogramm: Die Plätze liegen ohne Lücke untereinander */
+.inhalt .re-stapel .re-plaetze {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0;
+}
+
+.re-stapel .re-plaetze small {
+  display: none;
+}
+
+.inhalt .re-stapel .re-plaetze button {
+  min-height: 56px;
+  margin-top: -3px;
+  border-radius: 0;
+  font-size: 18px;
+}
+
+.inhalt .re-stapel .re-plaetze .ja,
+.inhalt .re-stapel .re-plaetze .nein {
+  position: relative;
+}
+
+@media (min-width: 760px) {
+  .re-stapel {
+    grid-template-columns: 1fr 1fr;
+    gap: 26px;
+    align-items: start;
+  }
+  .re-stapel .re-vorrat {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
 /* Wörter streichen */
 .st-nr {
   font-weight: 700;

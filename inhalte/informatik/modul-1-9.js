@@ -10,7 +10,7 @@ THEMEN.i19.kapitel = [
   // ---------- 1: Medien im Alltag ----------
   {
     titel: "Medien im Alltag", bild: "bilder/informatik/i19-1.svg", info: "Was nutzt du und wofür?",
-    arbeitsblatt: "IT-1-9-01", material: "Computer und Tablet mit Stift",
+    arbeitsblatt: "IT-1-9-01", figur: "bilder/dschungel/flo.svg", material: "Computer und Tablet mit Stift",
     start: "Seit es im Dschungel WLAN gibt, hängt Faultier Flo nicht mehr am Ast, sondern am Handy. 47 neue Nachrichten, null neue Blätter. Jetzt will er zum höchsten Baum am anderen Ende, denn dort hat er fünf Balken. Du kommst mit. Aber zuerst klärt ihr, was er den ganzen Tag eigentlich macht. Und was du machst.",
     schritte: [
       { art: "lies", titel: "Willkommen im digitalen Dschungel", min: 2, bild: "bilder/dschungel/aufbruch.svg", alt: "Faultier Flo hängt an einer Liane und schaut aufs Handy. Am Baum daneben hängt ein WLAN-Router, ein Schild zeigt zum höchsten Baum", neben: true,
@@ -128,7 +128,7 @@ THEMEN.i19.kapitel = [
   // ---------- 2: Das passende Medium ----------
   {
     titel: "Das passende Medium", bild: "bilder/informatik/i19-2.svg", info: "Funktionen und passende Wege",
-    arbeitsblatt: "IT-1-9-02", material: "Computer und Tablet mit Stift, Arbeitsblatt aus Kapitel 1",
+    arbeitsblatt: "IT-1-9-02", figur: "bilder/dschungel/balduin.svg", material: "Computer und Tablet mit Stift, Arbeitsblatt aus Kapitel 1",
     start: "Brüllaffe Balduin kennt nur eine Lautstärke: volle. Er brüllt seine Einkaufsliste, er brüllt „Gute Nacht“, und er brüllt auch „Herzliches Beileid“. Man hört ihn mehrere Kilometer weit, verstanden fühlt sich niemand. Nicht jeder Weg passt zu jeder Nachricht. Heute wirst du zum Profi für die richtige Wahl.",
     schritte: [
       { art: "memo", titel: "Was gehörte zusammen?", min: 3,
@@ -290,7 +290,7 @@ THEMEN.i19.kapitel = [
   // ---------- 3: Chancen und Risiken ----------
   {
     titel: "Chancen und Risiken", bild: "bilder/informatik/i19-3.svg", info: "Was hilft dir, was schadet dir?",
-    arbeitsblatt: "IT-1-9-03", material: "Computer und Tablet mit Stift, dein Medientagebuch",
+    arbeitsblatt: "IT-1-9-03", figur: "bilder/dschungel/cleo.svg", material: "Computer und Tablet mit Stift, dein Medientagebuch",
     start: "Chamäleon Cleo kann mit jedem Auge in eine andere Richtung schauen. Das linke sucht nach Chancen, das rechte nach Risiken. Praktisch, denn digitale Medien haben fast immer zwei Seiten: Mit dem Handy findest du den Weg nach Hause. Mit demselben Handy läufst du beim Tippen gegen einen Laternenpfahl.",
     schritte: [
       { art: "werkzeug", titel: "Werte dein Tagebuch aus", min: 5, info: "Nimm einen Tag aus deinem Tagebuch. Hast du keins, dann schätze den gestrigen Tag. Deine Zahlen siehst nur du.", name: "tagebuch",
@@ -404,7 +404,7 @@ THEMEN.i19.kapitel = [
   // ---------- 4: Fake News erkennen ----------
   {
     titel: "Fake News erkennen", bild: "bilder/informatik/i19-4.svg", info: "Der Fünf-Finger-Check",
-    arbeitsblatt: "IT-1-9-04", material: "Computer und Tablet mit Stift, Internet",
+    arbeitsblatt: "IT-1-9-04", figur: "bilder/dschungel/gino.svg", material: "Computer und Tablet mit Stift, Internet",
     start: "„Ein Hai schwimmt auf der Autobahn!“, kreischt Ara Arabella, und der halbe Dschungel ist in Panik. Sie plappert alles nach, was sie irgendwo gehört hat. Dabei taucht das Bild seit 2011 nach großen Stürmen immer wieder auf, und es ist eine Montage. Zum Glück klebt da noch Gecko Gino an der Wand. Er hat an jedem Fuß fünf Zehen und für jeden Zeh eine Frage.",
     schritte: [
       { art: "finde", titel: "Kann das stimmen?", min: 4, info: "Diesen Post plappert Arabella gerade nach. Klicke alles an, was dich misstrauisch macht.",
@@ -562,7 +562,7 @@ THEMEN.i19.kapitel = [
   // ---------- 5: Fake News planen ----------
   {
     titel: "Fake News planen", bild: "bilder/informatik/i19-5.svg", info: "Tricks durchschauen und planen",
-    arbeitsblatt: "IT-1-9-05", material: "Computer oder Tablet, Arbeitsblatt, Partnerin oder Partner",
+    arbeitsblatt: "IT-1-9-05", figur: "bilder/dschungel/eugen.svg", material: "Computer oder Tablet, Arbeitsblatt, Partnerin oder Partner",
     start: "Fliegt ein Vogel auf Eulenfalter Eugen zu, klappt Eugen die Flügel auf: zwei riesige Eulenaugen! Der Vogel dreht ab. Dabei ist Eugen nur ein Schmetterling mit guter Verkleidung. Wer solche Tricks selbst einmal benutzt hat, fällt nicht mehr darauf herein. Heute gründet ihr eine Redaktion für die Dschungelzeitung „Das Wandelnde Blatt“. Euer Auftrag: eine erfundene, harmlose Meldung aus dem Schulalltag.",
     schritte: [
       { art: "aufgaben", titel: "Aufwärmrätsel", min: 5,
@@ -671,7 +671,7 @@ THEMEN.i19.kapitel = [
   // ---------- 6: Fake News gestalten ----------
   {
     titel: "Fake News gestalten", bild: "bilder/informatik/i19-6.svg", info: "Gestalten, zeigen, durchschauen",
-    arbeitsblatt: "IT-1-9-06", material: "Computer oder Tablet, euer Bild und euer Redaktionsplan, Arbeitsblatt",
+    arbeitsblatt: "IT-1-9-06", figur: "bilder/dschungel/wanda.svg", material: "Computer oder Tablet, euer Bild und euer Redaktionsplan, Arbeitsblatt",
     start: "Wanda ist ein Wandelndes Blatt. So heißt dieses Insekt wirklich: Es sieht aus wie ein Blatt, läuft aber davon. Klar, dass Wanda die Dschungelzeitung leitet. Idee, Text und Bild habt ihr schon, heute baut ihr daraus euren Post. Danach wird es spannend: Finden die anderen heraus, mit welchen Tricks ihr arbeitet?",
     schritte: [
       { art: "werkzeug", titel: "Baut euren Post", min: 15, info: "Füllt die Felder aus und ladet euer Bild. Klickt am Ende auf „Bild speichern“.", name: "post",
@@ -782,7 +782,7 @@ THEMEN.i19.kapitel = [
   // ---------- 7: Cybermobbing und Belästigung ----------
   {
     titel: "Cybermobbing und Belästigung", bild: "bilder/informatik/i19-7.svg", info: "Erkennen, eingreifen, Hilfe holen",
-    arbeitsblatt: "IT-1-9-07", material: "Computer und Tablet mit Stift, Beamer für das Video",
+    arbeitsblatt: "IT-1-9-07", figur: "bilder/dschungel/affen.svg", material: "Computer und Tablet mit Stift, Beamer für das Video",
     start: "Die drei Affen halten sich die Augen, die Ohren und den Mund zu: nichts sehen, nichts hören, nichts sagen. Bei Cybermobbing machen es viele genauso. Ein peinliches Bild im Klassenchat, dreißig Lachsmileys, und alle schauen weg. Für eine Person ist der Tag gelaufen. Heute geht es darum, was man dagegen tun kann. Du musst nichts von dir erzählen. Wenn dich das Thema gerade selbst betrifft, sag deiner Lehrkraft Bescheid.",
     schritte: [
       { art: "video", titel: "Film: „cybermobbing“", min: 7, url: "https://www.youtube.com/watch?v=9fKEUlumGBQ", quelle: "Landesfilmdienst Baden-Württemberg, knapp 5 Minuten.",
@@ -849,12 +849,13 @@ THEMEN.i19.kapitel = [
       },
       { art: "lies", titel: "Fünf Schritte und wo du Hilfe bekommst", min: 3,
         text: [
-          "<ol><li><b>Nicht zurückbeleidigen.</b></li><li><b>Beweise sichern:</b> Screenshot mit Name und Datum.</li><li><b>Blockieren und melden.</b></li><li><b>Mit einem Erwachsenen reden:</b> Eltern, Lehrkraft, Schulberatung.</li><li><b>Dranbleiben,</b> bis es aufhört.</li></ol>",
+          "<ol><li><b>Nicht zurückbeleidigen.</b></li><li><b>Beweise sichern:</b> Screenshot mit Name und Datum.</li><li><b>Blockieren und melden.</b></li><li><b>Mit einem Erwachsenen reden:</b> Eltern, Lehrkraft, Schulsozialarbeit.</li><li><b>Dranbleiben,</b> bis es aufhört.</li></ol>",
           "<b>Ausnahme:</b> Nacktbilder nie speichern, abfotografieren oder weiterleiten. Zeig oder sag es sofort einem Erwachsenen.",
-          "<b>Kostenlos und anonym:</b> Nummer gegen Kummer, Telefon <b>116 111</b>, Montag bis Samstag 14 bis 20 Uhr, auch als Chat. Jugendliche beraten Jugendliche auf juuuport.de.",
+          "<b>Bei uns im Schulhaus:</b> Die Schulsozialarbeit in <b>Raum 218</b> ist für alle da. Hingehen ist freiwillig.",
+          "<b>Kostenlos und anonym:</b> Nummer gegen Kummer, Telefon <b>116 111</b>, Montag bis Samstag 14 bis 20 Uhr, auch als Chat. Jugendliche beraten Jugendliche auf juuuport.de.",
         ],
         hilfe: [
-          "Nicht zurückschimpfen. Screenshot machen. Blockieren. Einem Erwachsenen sagen. Nicht aufgeben. Telefon: 116 111.",
+          "Nicht zurückschimpfen. Screenshot machen. Blockieren. Einem Erwachsenen sagen. Nicht aufgeben. Telefon: 116 111.",
         ],
       },
       { art: "werkzeug", titel: "Du liest mit", min: 5, info: "Im Klassenchat geht es gegen Milan. Du bist weder Täter noch Opfer. Was tust du?", name: "geschichte",
@@ -918,7 +919,7 @@ THEMEN.i19.kapitel = [
         ],
         hilfe: [
           "Will eine fremde Person ein Geheimnis mit dir haben, ist das ein Alarmzeichen.",
-          "Hilfe bekommst du auch hier unter 116 111.",
+          "Hilfe bekommst du auch hier unter 116 111.",
         ],
       },
       { art: "ordnen", titel: "Harmlos oder Warnzeichen?", min: 2, gruppen: ["harmlos", "Warnzeichen"],
@@ -958,7 +959,7 @@ THEMEN.i19.kapitel = [
   // ---------- 8: Mediensucht ----------
   {
     titel: "Mediensucht", bild: "bilder/informatik/i19-8.svg", info: "Mediensucht und Medienkompetenz",
-    arbeitsblatt: "IT-1-9-08", material: "Computer und Tablet mit Stift, Beamer für das Video",
+    arbeitsblatt: "IT-1-9-08", figur: "bilder/dschungel/kanne.svg", material: "Computer und Tablet mit Stift, Beamer für das Video",
     start: "Die Kannenpflanze lockt mit süßem Saft am Rand. Wer nur kurz naschen will, rutscht ab und kommt nicht mehr heraus. Manche Apps sind ähnlich gebaut: Nur kurz geschaut, und plötzlich ist eine Stunde weg. Das kennt fast jeder, Flo auch. Aber wann ist das normal, und ab wann wird es zum Problem?",
     schritte: [
       { art: "video", titel: "Süchtig nach Social Media?", min: 13, url: "https://www.youtube.com/watch?v=zGXDfdKZA8c", quelle: "PUR+ (ZDF), gut 11 Minuten.",
@@ -1028,7 +1029,7 @@ THEMEN.i19.kapitel = [
             [
               14,
               "Das Handy steuert ziemlich oft mit.",
-              "Das geht vielen so, und du kannst es ändern. Fang mit einer festen handyfreien Zeit an und erzähl jemandem davon. Wenn es allein nicht klappt oder dich belastet, sprich mit deinen Eltern, der Schulberatung oder der Nummer gegen Kummer: 116 111.",
+              "Das geht vielen so, und du kannst es ändern. Fang mit einer festen handyfreien Zeit an und erzähl jemandem davon. Wenn es allein nicht klappt oder dich belastet, sprich mit deinen Eltern, der Schulsozialarbeit oder der Nummer gegen Kummer: 116 111.",
             ],
           ],
           hinweis: "Der Check gibt dir nur einen Hinweis. Er stellt keine Krankheit fest.",
@@ -1064,16 +1065,17 @@ THEMEN.i19.kapitel = [
       { art: "blatt", titel: "Mein Medienvertrag", min: 6, blatt: 2,
         text: [
           "Schließ einen Vertrag mit dir selbst. Er gilt zwei Wochen lang.",
-          "Schreib deine Regeln so auf, dass man sie überprüfen kann. „Weniger Handy“ ist zu ungenau. „Ab 21 Uhr liegt das Handy im Flur“ ist gut.",
+          "Schreib deine Regeln so auf, dass man sie überprüfen kann. „Weniger Handy“ ist zu ungenau. „Ab 21 Uhr liegt das Handy im Flur“ ist gut.",
+          "Eine Klasse an unserer Schule hat 2026 einen „Baum der echten Welt“ gestaltet. Auf jedem Blatt ging derselbe Satz weiter: <b>„Wenn ich mein Smartphone weglege, kann ich …“</b> Schreib ihn auch für dich zu Ende.",
         ],
         hilfe: [
           "Beispiele für Regeln: Kein Handy beim Essen. Handy lädt nachts im Flur. Höchstens 30 Minuten kurze Videos am Tag.",
           "Beginne mit „Ich …“ und schreib eine Uhrzeit oder Zahl dazu.",
         ],
       },
-      { art: "auftrag", titel: "Ein Abend ohne Bildschirm", zusatz: "Hausaufgabe",
+      { art: "auftrag", titel: "Ein Abend ohne Bildschirm", info: "„Smartphones aus, Welt an“ hieß im Oktober 2026 das Motto unserer Gesundheitswoche. Probier es aus.", zusatz: "Hausaufgabe",
         liste: [
-          "Such dir einen Abend aus, an dem alle Bildschirme ab 18 Uhr aus bleiben.",
+          "Such dir einen Abend aus, an dem alle Bildschirme ab 18 Uhr aus bleiben.",
           "Mach etwas, das du lange nicht gemacht hast: kochen, basteln, Karten spielen, rausgehen.",
           "Schreib danach drei Sätze: Was war schwer? Was war schön? Machst du es noch einmal?",
         ],
@@ -1100,7 +1102,7 @@ THEMEN.i19.kapitel = [
   // ---------- 9: Daten und Werbung ----------
   {
     titel: "Daten und Werbung", bild: "bilder/informatik/i19-9.svg", info: "Wie Apps dich kennenlernen",
-    arbeitsblatt: "IT-1-9-09", material: "Computer und Tablet mit Stift",
+    arbeitsblatt: "IT-1-9-09", figur: "bilder/dschungel/rada.svg", material: "Computer und Tablet mit Stift",
     start: "Radnetzspinne Rada sitzt in der Mitte und rührt sich nicht. Muss sie auch nicht: Berührt jemand einen Faden, spürt sie es sofort. So ähnlich arbeiten Werbefirmen im Internet. Flo hat einmal nach einer Hängematte gesucht, seitdem verfolgt ihn die Hängematte durchs ganze Netz. Zufall? Heute schaust du Rada über die Schulter. Über alle acht.",
     schritte: [
       { art: "blatt", titel: "Länger als geplant", min: 4, blatt: 1,
@@ -1199,7 +1201,7 @@ THEMEN.i19.kapitel = [
   // ---------- 10: Datenspuren ----------
   {
     titel: "Datenspuren", bild: "bilder/informatik/i19-10.svg", info: "Datenspuren und deine Rechte",
-    arbeitsblatt: "IT-1-9-10", material: "Computer und Tablet mit Stift, PowerPoint",
+    arbeitsblatt: "IT-1-9-10", figur: "bilder/dschungel/ella.svg", material: "Computer und Tablet mit Stift, PowerPoint",
     start: "Elefantin Ella vergisst nichts. Sie weiß noch, wer ihr vor neun Jahren eine Erdnuss geklaut hat. Und wo sie entlanggeht, sieht man noch Tage später ihre Spuren. Im Netz sind wir alle ein bisschen wie Ella: Standort, Suchen, Likes, Einkäufe, überall bleibt etwas zurück. Wer sammelt diese Spuren, wozu, und was darfst du dagegen tun?",
     schritte: [
       { art: "aufgaben", titel: "Weißt du es noch?", min: 4,
@@ -1298,7 +1300,7 @@ THEMEN.i19.kapitel = [
       },
       { art: "aufgaben", titel: "Datendetektiv", info: "Du siehst nur Daten, keine Namen. Was kannst du herausfinden?", zusatz: "Für Schnelle",
         aufgaben: [
-          ["Ein Handy ist an Schultagen von 7:55 bis 13 Uhr am selben Ort und nachts immer an einem anderen. Was verrät das?", ["nur das Handymodell", "*Schule und Wohnort der Person", "gar nichts, der Name fehlt ja"], "Aus zwei Orten lässt sich oft herausfinden, wer es ist."],
+          ["Ein Handy ist an Schultagen von 7:55 bis 13 Uhr am selben Ort und nachts immer an einem anderen. Was verrät das?", ["nur das Handymodell", "*Schule und Wohnort der Person", "gar nichts, der Name fehlt ja"], "Aus zwei Orten lässt sich oft herausfinden, wer es ist."],
           ["Jemand kauft Windeln, Babybrei und einen Kinderwagen. Welche Werbung kommt als Nächstes?", ["*Spielzeug für Kleinkinder", "Motorradhelme", "Schulranzen für die 8. Klasse"], "Shops erraten aus Einkäufen, was in deinem Leben gerade passiert."],
           ["Eine Karten-App zeigt eine rote Straße. Woher weiß sie vom Stau?", ["von der Polizei", "*viele Handys bewegen sich dort sehr langsam", "aus dem Wetterbericht"], "Standortdaten können also auch allen nützen."],
         ],
@@ -1309,7 +1311,7 @@ THEMEN.i19.kapitel = [
   // ---------- 11: Netiquette ----------
   {
     titel: "Netiquette", bild: "bilder/informatik/i19-11.svg", info: "Gute Regeln für Chat und Kommentar",
-    arbeitsblatt: "IT-1-9-11", material: "Computer und Tablet mit Stift",
+    arbeitsblatt: "IT-1-9-11", figur: "bilder/dschungel/bande.svg", material: "Computer und Tablet mit Stift",
     start: "Im Chat der Affenbande platzen an einem Nachmittag 214 Nachrichten herein. Drei davon waren wichtig. Der Rest: Kettenbriefe, Streit und Sprachnachrichten um Mitternacht. So ein Affentheater! In eurem Klassenchat geht das besser.",
     schritte: [
       { art: "finde", titel: "Was läuft hier schief?", min: 5, info: "Ein Blick in den Chat der Affenbande. Klicke alle Nachrichten an, die gegen gute Umgangsformen verstoßen.", chat: true,
@@ -1330,6 +1332,7 @@ THEMEN.i19.kapitel = [
           "<b>Netiquette</b> ist aus „Netz“ und „Etikette“ zusammengesetzt. Gemeint sind Regeln für gutes Benehmen im Internet.",
           "Die wichtigste Regel lautet: Schreib nichts, was du der Person nicht auch <b>ins Gesicht sagen</b> würdest. Am anderen Ende sitzt immer ein Mensch.",
           "Wer sich nicht daran hält, bekommt keinen Strafzettel. Aber Admins können Beiträge löschen oder Personen ausschließen, und manches ist wirklich verboten, zum Beispiel Beleidigungen.",
+          "An unserer Schule steht <b>GBR</b> auch für Gemeinschaft, Begeisterung und <b>Respekt</b>. Das R gilt im Klassenzimmer genauso wie im Chat.",
         ],
         hilfe: [
           "Netiquette sind Benimmregeln fürs Internet. Schreib nur, was du auch direkt sagen würdest.",
@@ -1417,14 +1420,14 @@ THEMEN.i19.kapitel = [
               zeit: "20:58",
               t: "Gute Nacht, ich stelle jetzt auf stumm 🌙",
               soll: 0,
-              warum: "Gute Idee. Ab 21 Uhr ist Ruhe.",
+              warum: "Gute Idee. Ab 21 Uhr ist Ruhe.",
               nein: { 1: "Lass Zaza schlafen.", 2: "Das ist doch freundlich." },
             },
           ],
           ende: "Aus dem Affentheater ist ein richtiger Klassenchat geworden.",
         },
       },
-      { art: "blatt", titel: "Mindmap in Dreiergruppen", min: 12, loesung: "<ul><li>Gruppenchat: Wir schreiben nur, was alle betrifft. Nach 21 Uhr ist Ruhe.</li><li>Bilder: Wir fragen vorher. Wir löschen ein Bild, wenn jemand darum bittet.</li><li>Streit: Wir klären ihn persönlich. Wir ziehen niemanden hinein.</li><li>Fremde: Wir bleiben höflich. Wir geben keine Adressen und Telefonnummern weiter.</li></ul>", blatt: 1,
+      { art: "blatt", titel: "Mindmap in Dreiergruppen", min: 12, loesung: "<ul><li>Gruppenchat: Wir schreiben nur, was alle betrifft. Nach 21 Uhr ist Ruhe.</li><li>Bilder: Wir fragen vorher. Wir löschen ein Bild, wenn jemand darum bittet.</li><li>Streit: Wir klären ihn persönlich. Wir ziehen niemanden hinein.</li><li>Fremde: Wir bleiben höflich. Wir geben keine Adressen und Telefonnummern weiter.</li></ul>", blatt: 1,
         text: [
           "Erstellt eine Mindmap mit dem Titel „Unsere Netiquette“, auf dem Arbeitsblatt oder in einem Zeichenprogramm. Sie hat vier Äste:",
           "<ul><li>Gruppenchat</li><li>Bilder und Videos</li><li>Streit und Ärger</li><li>Umgang mit Fremden, zum Beispiel in Kommentaren</li></ul>",
@@ -1484,7 +1487,7 @@ THEMEN.i19.kapitel = [
   // ---------- 12: Werkzeuge und KI ----------
   {
     titel: "Werkzeuge und KI", bild: "bilder/informatik/i19-12.svg", info: "Cloud, Teamarbeit, Lernen, KI",
-    arbeitsblatt: "IT-1-9-12", material: "Computer und Tablet mit Stift, KI-Zugang eurer Lehrkraft (zum Beispiel telli in der BayernCloud Schule)",
+    arbeitsblatt: "IT-1-9-12", figur: "bilder/dschungel/ameisen.svg", material: "Computer und Tablet mit Stift, KI-Zugang eurer Lehrkraft (zum Beispiel telli in der BayernCloud Schule)",
     start: "Drei Millionen Blattschneiderameisen arbeiten am selben Projekt, und nie fragt jemand: „Wer hat die neueste Version?“ So gut läuft Teamarbeit selten. Und Ara Arabella hat wieder etwas gehört: Es gibt jetzt Programme, die auf jede Frage sofort eine Antwort haben. Was steckt hinter Cloud, Teamarbeit und KI, und wann kannst du ihnen trauen?",
     schritte: [
       { art: "aufgaben", titel: "Was weißt du schon?", min: 4,
@@ -1641,7 +1644,7 @@ THEMEN.i19.kapitel = [
   // ---------- 13: Betrug im Netz ----------
   {
     titel: "Betrug im Netz", bild: "bilder/informatik/i19-13.svg", info: "Maschen erkennen, Konten schützen",
-    arbeitsblatt: "IT-1-9-13", material: "Computer und Tablet mit Stift",
+    arbeitsblatt: "IT-1-9-13", figur: "bilder/dschungel/konstanze.svg", material: "Computer und Tablet mit Stift",
     start: "Boa Konstanze schreibt sehr nett. Sie will dich nur umarmen, sagt sie. Außerdem verschenkt sie Skins, alle selbst getragen. Betrüger sind im Netz fast immer freundlich, bis es zu spät ist. „Hallo Mama, das ist meine neue Nummer“: Mit diesem Satz haben sie schon sehr viel Geld erbeutet. Heute lernst du ihre Maschen kennen und machst deine Konten sicher.",
     schritte: [
       { art: "finde", titel: "Wer schreibt da wirklich?", min: 4, info: "Eine unbekannte Nummer meldet sich. Klicke alles an, was verdächtig ist.", chat: true,
@@ -1851,9 +1854,9 @@ THEMEN.i19.kapitel = [
       },
       { art: "aufgaben", titel: "Codes knacken", zusatz: "Für Schnelle",
         aufgaben: [
-          ["Ein Anmeldecode hat sechs Ziffern. Wie viele verschiedene Codes gibt es?", "1000000~1.000.000", "10 · 10 · 10 · 10 · 10 · 10 = 1 000 000."],
+          ["Ein Anmeldecode hat sechs Ziffern. Wie viele verschiedene Codes gibt es?", "1000000~1.000.000", "10 · 10 · 10 · 10 · 10 · 10 = 1 000 000."],
           ["Der Code gilt nur 30 Sekunden. Wie viele verschiedene Codes zeigt die App in einer Stunde an?", "120", "60 min = 3600 s, und 3600 : 30 = 120."],
-          ["Ein Betrüger verschickt 20 000 Nachrichten. Eine von 1000 Personen fällt herein und verliert 500 €. Wie viel Euro erbeutet er?", "10000~10.000", "20 Personen · 500 € = 10 000 €. Darum lohnt sich das für Betrüger."],
+          ["Ein Betrüger verschickt 20 000 Nachrichten. Eine von 1000 Personen fällt herein und verliert 500 €. Wie viel Euro erbeutet er?", "10000~10.000", "20 Personen · 500 € = 10 000 €. Darum lohnt sich das für Betrüger."],
         ],
       },
     ],
@@ -1862,7 +1865,7 @@ THEMEN.i19.kapitel = [
   // ---------- 14: Umwelt und Finale ----------
   {
     titel: "Umwelt und Finale", bild: "bilder/informatik/i19-14.svg", info: "Rohstoffe, Strom und neun Schlösser",
-    arbeitsblatt: "IT-1-9-14", material: "Computer und Tablet mit Stift",
+    arbeitsblatt: "IT-1-9-14", figur: "bilder/dschungel/aurelia.svg", material: "Computer und Tablet mit Stift",
     start: "Da ist er, der höchste Baum! Ganz oben sitzt Goldfrosch Aurelia und schaut auf eine Lichtung, auf der früher Bäume standen. Dort wird nach Gold gegraben, auch für Handys. In deinem steckt ebenfalls ein bisschen davon. Heute rechnest du nach, was digitale Medien die Umwelt kosten. Danach wartet das große Finale: neun Schlösser, dann hat Flo seine fünf Balken.",
     schritte: [
       { art: "aufgaben", titel: "Schätz mal", min: 4,
@@ -1918,7 +1921,7 @@ THEMEN.i19.kapitel = [
           ["Schloss 2: Dieses Wort steht auf dem roten Stempel in der Post-Werkstatt, hier rückwärts: NEDNUFRE", "ERFUNDEN", "Rückwärts gelesen: ERFUNDEN."],
           ["Schloss 3: Geheimschrift, jeder Buchstabe ist um eins verschoben (aus A wird B): USBDLJOH. So heißt es, wenn Firmen dich durchs Netz verfolgen.", "TRACKING", "U wird T, S wird R, B wird A und so weiter."],
           ["Schloss 4: Diese Rolle gibt es beim Cybermobbing. Er liest alles und sagt nichts: Z _ S C H _ U _ R", "ZUSCHAUER", "Aus Zuschauern können Helfer werden."],
-          ["Schloss 5: Morsecode. Das solltest du dir holen, wenn du allein nicht weiterkommst: ···· &nbsp; ·· &nbsp; ·−·· &nbsp; ··−· &nbsp; ·", "HILFE", "H, I, L, F, E. Zum Beispiel unter 116 111."],
+          ["Schloss 5: Morsecode. Das solltest du dir holen, wenn du allein nicht weiterkommst: ···· &nbsp; ·· &nbsp; ·−·· &nbsp; ··−· &nbsp; ·", "HILFE", "H, I, L, F, E. Zum Beispiel unter 116 111."],
           ["Schloss 6: Ohne sie darfst du kein Foto einer Freundin veröffentlichen. Silben: GUNG – EIN – LI – WIL", "EINWILLIGUNG", "So steht es auch im Gesetz: Bilder nur mit Einwilligung."],
           ["Schloss 7: Dualcode, schöne Grüße von Uhu Hugo aus Modul 1.4. Ein Herz oder Daumen unter einem Beitrag: 01001100 01001001 01001011 01000101", "LIKE", "76, 73, 75, 69 stehen für L, I, K, E."],
           ["Schloss 8: Buchstabensalat: NETAD. Du hinterlässt sie, Firmen sammeln sie.", "DATEN", "Über deine persönlichen Daten bestimmst du."],
@@ -1947,11 +1950,11 @@ THEMEN.i19.kapitel = [
           "Satzanfang: „Neu war für mich, dass …“",
         ],
       },
-      { art: "aufgaben", titel: "Handy gegen Streaming", info: "Die Deutsche Umwelthilfe schätzt: Wer ein Smartphone aus der Schublade holt und weiterbenutzt, spart etwa 58 kg Treibhausgase.", zusatz: "Für Schnelle",
+      { art: "aufgaben", titel: "Handy gegen Streaming", info: "Die Deutsche Umwelthilfe schätzt: Wer ein Smartphone aus der Schublade holt und weiterbenutzt, spart etwa 58 kg Treibhausgase.", zusatz: "Für Schnelle",
         aufgaben: [
-          ["Wie viele Gramm sind 58 kg?", "58000~58.000", "1 kg = 1000 g."],
-          ["Eine Stunde Streaming über 5G verursacht 5 g. Wie viele Stunden könntest du für 58 kg streamen?", "11600~11.600", "58 000 : 5 = 11 600 Stunden."],
-          ["Wie viele volle Tage sind das ungefähr?", ["etwa 48", "*etwa 480", "etwa 4800"], "11 600 : 24 ist rund 483. Ein weiterbenutztes Handy bringt also viel mehr als weniger Streaming. Der Strom für den Bildschirm ist dabei nicht mitgerechnet."],
+          ["Wie viele Gramm sind 58 kg?", "58000~58.000", "1 kg = 1000 g."],
+          ["Eine Stunde Streaming über 5G verursacht 5 g. Wie viele Stunden könntest du für 58 kg streamen?", "11600~11.600", "58 000 : 5 = 11 600 Stunden."],
+          ["Wie viele volle Tage sind das ungefähr?", ["etwa 48", "*etwa 480", "etwa 4800"], "11 600 : 24 ist rund 483. Ein weiterbenutztes Handy bringt also viel mehr als weniger Streaming. Der Strom für den Bildschirm ist dabei nicht mitgerechnet."],
         ],
       },
     ],

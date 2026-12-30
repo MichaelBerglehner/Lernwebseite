@@ -10,7 +10,7 @@ THEMEN.i14.kapitel = [
   // ---------- 1: Nachricht, Information, Kommunikation ----------
   {
     titel: "Nachricht, Information, Kommunikation", bild: "bilder/informatik/i14-1.svg", info: "Sender, Kanal, Empfänger",
-    arbeitsblatt: "IT-1-4-01", material: "Computer und Tablet mit Stift",
+    arbeitsblatt: "IT-1-4-01", figur: "bilder/vogelpost/taube.svg", material: "Computer und Tablet mit Stift",
     start: "Montag, acht Uhr, hoch oben im Turm vom Alten Peter. Hier wohnt die Münchner Vogelpost. Brieftaube Gurrtrud ist die Chefin, und sie hat ein Problem: Niemand schreibt mehr Briefe. Da knattert plötzlich das alte Funkgerät los …",
     schritte: [
       { art: "lies", titel: "Dein erster Tag bei der Vogelpost", min: 2, bild: "bilder/vogelpost/empfang.svg", alt: "Brieftaube Gurrtrud mit Dienstmütze steht vor einem alten Funkgerät, auf dem Nullen und Einsen leuchten", neben: true,
@@ -203,8 +203,8 @@ THEMEN.i14.kapitel = [
   // ---------- 2: Analog und digital ----------
   {
     titel: "Analog und digital", bild: "bilder/informatik/i14-2.svg", info: "Anzeigen und Digitalisierung",
-    arbeitsblatt: "IT-1-4-02", material: "Computer und Tablet mit Stift",
-    start: "Hahn Harald weckt jeden Morgen die ganze Vogelpost. „Ich krähe, sobald es hell wird“, sagt er stolz. „Also ungefähr um fünf.“ Gurrtrud reicht das nicht: Der Nachtflug nach Nürnberg startet um 04:52 Uhr. Auf die Minute.",
+    arbeitsblatt: "IT-1-4-02", figur: "bilder/vogelpost/hahn.svg", material: "Computer und Tablet mit Stift",
+    start: "Hahn Harald weckt jeden Morgen die ganze Vogelpost. „Ich krähe, sobald es hell wird“, sagt er stolz. „Also ungefähr um fünf.“ Gurrtrud reicht das nicht: Der Nachtflug nach Nürnberg startet um 04:52 Uhr. Auf die Minute.",
     schritte: [
       { art: "werkzeug", titel: "Zwei Uhren im Vergleich", min: 3, info: "Harald schwört auf die Zeigeruhr, Gurrtrud auf die Digitaluhr. Beobachte beide eine Minute lang ganz genau.", name: "uhren",
         hilfe: [
@@ -279,7 +279,7 @@ THEMEN.i14.kapitel = [
           "Schieb danach auch „Stufen“ nach rechts und lies die Bit-Zahl ab.",
         ],
       },
-      { art: "blatt", titel: "Digitalisiere selbst eine Temperaturkurve", min: 7, kontrolle: {"frage": "Kontrollzahl (Summe aller Werte)", "code": "171"}, loesung: "<p>Gespeicherte Werte: 15, 16, 18, 19, 21, 22, 21, 20, 19 °C.</p><p>Verloren gehen die Werte zwischen den Messungen und die Stellen hinter dem Komma.</p>", blatt: 4,
+      { art: "blatt", titel: "Digitalisiere selbst eine Temperaturkurve", min: 7, kontrolle: {"frage": "Kontrollzahl (Summe aller Werte)", "code": "171"}, loesung: "<p>Gespeicherte Werte: 15, 16, 18, 19, 21, 22, 21, 20, 19 °C.</p><p>Verloren gehen die Werte zwischen den Messungen und die Stellen hinter dem Komma.</p>", blatt: 4,
         text: [
           "Auf deinem Arbeitsblatt siehst du, wie sich die Temperatur im Turm der Vogelpost an einem Tag verändert hat. Miss zu jeder vollen Stunde, runde auf ganze Grad und trage die Zahlen in die Tabelle ein.",
           "Addiere am Ende alle neun gerundeten Werte. Das ist deine Kontrollzahl.",
@@ -310,7 +310,7 @@ THEMEN.i14.kapitel = [
       },
       { art: "aufgaben", titel: "Teste dich", min: 2,
         aufgaben: [
-          ["Eine Digitalwaage zeigt nur ganze Gramm. Etwas wiegt genau 12,7 g. Welche Zahl zeigt sie, wenn sie richtig rundet?", "13", "12,7 liegt näher an 13 als an 12."],
+          ["Eine Digitalwaage zeigt nur ganze Gramm. Etwas wiegt genau 12,7 g. Welche Zahl zeigt sie, wenn sie richtig rundet?", "13", "12,7 liegt näher an 13 als an 12."],
           ["Was passiert beim Digitalisieren eines Fotos auf Papier?", ["Das Papier wird dünner", "*Farben werden Punkt für Punkt gemessen und als Zahlen gespeichert", "Das Foto wird schärfer als vorher"], "Der Scanner misst viele einzelne Punkte."],
           ["Du misst eine Stunde lang jede Minute die Temperatur, das erste Mal nach einer Minute. Wie viele Messwerte speicherst du?", "60", "Eine Stunde hat 60 Minuten, also 60 Messungen."],
         ],
@@ -336,7 +336,7 @@ THEMEN.i14.kapitel = [
   // ---------- 3: Codierung ----------
   {
     titel: "Codierung", bild: "bilder/informatik/i14-3.svg", info: "Morsen und andere Codes",
-    arbeitsblatt: "IT-1-4-03", material: "Computer und Tablet mit Stift, Kopfhörer",
+    arbeitsblatt: "IT-1-4-03", figur: "bilder/vogelpost/toni.svg", material: "Computer und Tablet mit Stift, Kopfhörer",
     start: "Specht Toni ist der schnellste Nachrichtenklopfer von München. Ein Klopfer ist kurz, ein Trommelwirbel ist lang. So hämmert er ganze Sätze in den Baum, und der halbe Englische Garten weiß Bescheid. Vor fast 200 Jahren hatten Menschen dieselbe Idee, nur mit Strom statt mit Schnabel.",
     schritte: [
       { art: "werkzeug", titel: "Hör mal rein", min: 3, info: "Drücke auf „Anhören“. Verstehst du etwas? Tippe danach eigene Wörter ein.", name: "morse",
@@ -438,7 +438,7 @@ THEMEN.i14.kapitel = [
   // ---------- 4: Dezimal- und Dualsystem ----------
   {
     titel: "Dezimal- und Dualsystem", bild: "bilder/informatik/i14-4.svg", info: "Binär denken, Stellenwerte",
-    arbeitsblatt: "IT-1-4-04", material: "Computer und Tablet mit Stift, drei Buntstifte",
+    arbeitsblatt: "IT-1-4-04", figur: "bilder/vogelpost/eule.svg", material: "Computer und Tablet mit Stift, drei Buntstifte",
     start: "Nachts übernehmen die Eulen. Uhu Hugo und seine Familie reden nicht gern, sie wollen niemanden wecken. Deshalb blinzeln sie: Augen auf heißt 1, Augen zu heißt 0. Mehr brauchen sie nicht, um jede Zahl der Welt zu zeigen. Ein Computer macht dasselbe, nur mit Strom.",
     schritte: [
       { art: "ordnen", titel: "Binär oder nicht?", min: 3, info: "Binär heißt: Es gibt genau zwei Möglichkeiten.", gruppen: ["binär", "nicht binär"],
@@ -502,7 +502,7 @@ THEMEN.i14.kapitel = [
           ["Summe", "[[13]]", "", "", ""],
         ],
       },
-      { art: "blatt", titel: "Zwei Tabellen", min: 5, kontrolle: {"frage": "Kontrollzahl", "code": "45"}, loesung: "<p>60 938 = 60 000 + 0 + 900 + 30 + 8</p><p>101101₂: Stellenwerte 32, 16, 8, 4, 2, 1. Also 32 + 8 + 4 + 1 = 45.</p>", blatt: 4,
+      { art: "blatt", titel: "Zwei Tabellen", min: 5, kontrolle: {"frage": "Kontrollzahl", "code": "45"}, loesung: "<p>60 938 = 60 000 + 0 + 900 + 30 + 8</p><p>101101₂: Stellenwerte 32, 16, 8, 4, 2, 1. Also 32 + 8 + 4 + 1 = 45.</p>", blatt: 4,
         text: [
           "Fülle beide Tabellen aus: die Dezimalzahl 60&nbsp;938 und die Dualzahl 101101.",
           "Die Dezimalzahl zu 101101₂ ist deine Kontrollzahl.",
@@ -551,7 +551,7 @@ THEMEN.i14.kapitel = [
   // ---------- 5: Von dezimal nach dual ----------
   {
     titel: "Von dezimal nach dual", bild: "bilder/informatik/i14-5.svg", info: "Teilen mit Rest",
-    arbeitsblatt: "IT-1-4-05", material: "Computer und Tablet mit Stift",
+    arbeitsblatt: "IT-1-4-05", figur: "bilder/vogelpost/erpel.svg", material: "Computer und Tablet mit Stift",
     start: "Erpel Erwin vom Kleinhesseloher See teilt alles durch zwei: Brezen, Semmeln und sogar Zahlen. Bleibt dabei etwas übrig, frisst er es sofort auf. Das klingt verfressen, ist aber schlau: Aus den Resten entsteht eine Dualzahl.",
     schritte: [
       { art: "aufgaben", titel: "Weißt du es noch?", min: 4,
@@ -629,7 +629,7 @@ THEMEN.i14.kapitel = [
   // ---------- 6: Von dual nach dezimal ----------
   {
     titel: "Von dual nach dezimal", bild: "bilder/informatik/i14-6.svg", info: "Stellenwerte addieren",
-    arbeitsblatt: "IT-1-4-06", material: "Computer und Tablet mit Stift",
+    arbeitsblatt: "IT-1-4-06", figur: "bilder/vogelpost/pfau.svg", material: "Computer und Tablet mit Stift",
     start: "Pfau Paul aus dem Tierpark Hellabrunn trägt seine Zahlen auf den Federn. Bunte Federn zählen mit, graue nicht. Paul findet das sehr elegant. Erwin findet, er gibt an. Praktisch ist es auf jeden Fall, denn so siehst du sofort, welche Zahl hinter 10110 steckt.",
     schritte: [
       { art: "memo", titel: "Zum Aufwärmen", min: 4,
@@ -726,7 +726,7 @@ THEMEN.i14.kapitel = [
   // ---------- 7: Rover-Mission 1: Text und Ton ----------
   {
     titel: "Rover-Mission 1: Text und Ton", bild: "bilder/informatik/i14-7.svg", info: "Nachrichten vom Mars entschlüsseln",
-    arbeitsblatt: "IT-1-4-07", material: "Computer und Tablet mit Stift, Kopfhörer",
+    arbeitsblatt: "IT-1-4-07", figur: "bilder/vogelpost/nachtigall.svg", material: "Computer und Tablet mit Stift, Kopfhörer",
     start: "Das Telefon klingelt. Am Apparat ist das Kontrollzentrum in Oberpfaffenhofen: Mars-Rover Rosti funkt seit Tagen nur Nullen und Einsen, und dort wird niemand schlau daraus. „Ihr seid doch die Vogelpost“, sagt die Stimme. „Ihr könnt so was.“ Nachtigall Nadja setzt schon die Kopfhörer auf.",
     schritte: [
       { art: "luecke", titel: "Station 1: Was du schon weißt", min: 4, info: "Setze hier die Wörter ein. Wenn alles stimmt, überträgst du sie auf dein Arbeitsblatt.", text: "Computer arbeiten [[binär]], also nur mit zwei Zeichen: 0 und [[1]]. Der [[Morsecode]] braucht kurze und lange Signale und dazwischen Pausen. Wer eine Nachricht verstehen will, muss sie [[decodieren]]. Dafür muss er den [[Code]] kennen.", blatt: 1 },
@@ -824,7 +824,7 @@ THEMEN.i14.kapitel = [
   // ---------- 8: Rover-Mission 2: Bilder und Finale ----------
   {
     titel: "Rover-Mission 2: Bilder und Finale", bild: "bilder/informatik/i14-8.svg", info: "Pixel und drei geheime Nachrichten",
-    arbeitsblatt: "IT-1-4-08", material: "Computer und Tablet mit Stift, Kopfhörer",
+    arbeitsblatt: "IT-1-4-08", figur: "bilder/vogelpost/adler.svg", material: "Computer und Tablet mit Stift, Kopfhörer",
     start: "Adler Arnold hat die schärfsten Augen der Vogelpost. Er entdeckt eine Maus aus großer Höhe. Auf dem Bildschirm sieht er trotzdem nur schwarze und weiße Kästchen. Dabei hat Rosti ein Bild geschickt, und danach drei Nachrichten, bei denen niemand weiß, was sie sind.",
     schritte: [
       { art: "lies", titel: "So entschlüsselst du Bilder", min: 2,
@@ -907,8 +907,8 @@ THEMEN.i14.kapitel = [
   // ---------- 9: Das Rätsel im Serverraum ----------
   {
     titel: "Das Rätsel im Serverraum", bild: "bilder/informatik/i14-9.svg", info: "Zehn Schlösser, alles aus 1.4",
-    arbeitsblatt: "IT-1-4-09", material: "Computer und Tablet mit Stift, Schmierpapier",
-    start: "Freitag, 13 Uhr. Rabe Rufus wollte im Serverraum nur schnell das Licht ausmachen. Jetzt ist die Tür zu, er sitzt drin, und der Server blinkt rot. Zehn Schlösser trennen dich vom Hauptschalter. „Keine Sorge“, krächzt es durchs Schlüsselloch. „Du kannst das alles schon.“",
+    arbeitsblatt: "IT-1-4-09", figur: "bilder/vogelpost/rabe.svg", material: "Computer und Tablet mit Stift, Schmierpapier",
+    start: "Freitag, 13 Uhr. Rabe Rufus wollte im Serverraum nur schnell das Licht ausmachen. Jetzt ist die Tür zu, er sitzt drin, und der Server blinkt rot. Zehn Schlösser trennen dich vom Hauptschalter. „Keine Sorge“, krächzt es durchs Schlüsselloch. „Du kannst das alles schon.“",
     schritte: [
       { art: "lies", titel: "Dein Spickzettel", min: 2,
         text: [
@@ -929,7 +929,7 @@ THEMEN.i14.kapitel = [
           ["Schloss 3: Der Schlüssel liegt im nächsten Schrank, also in Nummer 23. Gib die Nummer dual ein.", "10111", "16 + 4 + 2 + 1 = 23, also 10111."],
           ["Schloss 4: Auf dem Bildschirm steht 01001111 01001011. Was heißt das im ASCII-Code?", "OK", "79 ist O, 75 ist K."],
           ["Schloss 5: Am Hauptkabel hängt ein Zettel: „Nimm den Stecker mit der kleinsten dreistelligen Dualzahl.“ Welche Nummer hat er im Dezimalsystem?", "4", "Die kleinste dreistellige Dualzahl ist 100₂, das ist 4."],
-          ["Schloss 6: Ein Lautsprecher will drei Töne hören: 100 010 000. Gib die drei Buchstaben ein.", "GEC", "100 ist G, 010 ist E, 000 ist C."],
+          ["Schloss 6: Ein Lautsprecher will drei Töne hören: 100 010 000. Gib die drei Buchstaben ein.", "GEC", "100 ist G, 010 ist E, 000 ist C."],
           ["Schloss 7: Ein Pixelbild mit 5 mal 5 Punkten zeigt einen Buchstaben: 11111 10000 11110 10000 11111. Welchen?", "E", "Male die Einsen schwarz aus, dann siehst du ein E."],
           ["Schloss 8: Die Temperatur im Raum ist 58 Grad. Das Bedienfeld versteht nur Dualzahlen. Was gibst du ein?", "111010", "32 + 16 + 8 + 2 = 58."],
           ["Schloss 9: Der Alarm wartet auf ein Wort: 01010011 01010100 01001111 01010000", "STOP", "83 = S, 84 = T, 79 = O, 80 = P."],
@@ -967,7 +967,7 @@ THEMEN.i14.kapitel = [
   // ---------- 10: Zählen im Dualsystem ----------
   {
     titel: "Zählen im Dualsystem", bild: "bilder/informatik/i14-10.svg", info: "Weiterzählen und Fingertrick",
-    arbeitsblatt: "IT-1-4-10", material: "Computer und Tablet mit Stift",
+    arbeitsblatt: "IT-1-4-10", figur: "bilder/vogelpost/strauss.svg", material: "Computer und Tablet mit Stift",
     start: "Menschen haben zehn Finger, deshalb zählen sie mit zehn Ziffern. Straußin Traudl hat an jedem Fuß nur zwei Zehen. Das ist bei allen Straußen so. Kein Wunder, dass sie mit zwei Ziffern auskommt: 0 und 1. Und jetzt kommt der Trick: Mit deinen zehn Fingern zählst du so bis 1023.",
     schritte: [
       { art: "blatt", titel: "Wie zählen wir eigentlich?", min: 5, loesung: "<ul><li>8 → 9: Nur die letzte Ziffer wird um 1 größer.</li><li>9 → 10: Die Ziffern sind aus. Die Stelle springt auf 0, links kommt eine 1 dazu.</li><li>19 → 20: Die Einer springen auf 0, die Zehner werden um 1 größer.</li><li>99 → 100: Beide Stellen springen auf 0, eine dritte kommt dazu.</li></ul>", blatt: 1,
@@ -1059,7 +1059,7 @@ THEMEN.i14.kapitel = [
   // ---------- 11: Bit und Byte ----------
   {
     titel: "Bit und Byte", bild: "bilder/informatik/i14-11.svg", info: "Speichergrößen vergleichen",
-    arbeitsblatt: "IT-1-4-11", material: "Computer und Tablet mit Stift (du schaust auch in die Einstellungen deines Geräts)",
+    arbeitsblatt: "IT-1-4-11", figur: "bilder/vogelpost/henne.svg", material: "Computer und Tablet mit Stift (du schaust auch in die Einstellungen deines Geräts)",
     start: "Henne Hilde legt für die Vogelpost Bits: Ein weißes Ei ist eine 0, ein braunes Ei ist eine 1. Acht Eier kommen in einen Karton, und fertig ist ein Byte. Für einen Buchstaben reicht das. Aber wie viele Kartons braucht ein Foto? Und wie viele Fotos passen auf dein Tablet?",
     schritte: [
       { art: "lies", titel: "Die kleinste Einheit", min: 2,
@@ -1099,8 +1099,8 @@ THEMEN.i14.kapitel = [
       { art: "luecke", titel: "Bit und Byte", min: 4, info: "Setze hier die Wörter ein. Wenn alles stimmt, überträgst du sie auf dein Arbeitsblatt.", text: "Ein [[Bit]] kann nur 0 oder 1 sein. Der Name kommt von „binary [[digit]]“. Acht davon ergeben ein [[Byte]]. Damit kann man [[256]] verschiedene Werte darstellen, zum Beispiel einen [[Buchstaben]].", stopp: "Besprecht den Lückentext in der Klasse.", blatt: 1 },
       { art: "lies", titel: "Große Datenmengen", min: 2,
         text: [
-          "Niemand sagt: „Mein Foto hat 4 200 000 Byte.“ Mit Vorsilben geht es kürzer: 4,2 Megabyte. Von einer Einheit zur nächsten ist es immer der Faktor 1000.",
-          "<div class='tabelle'><table><thead><tr><th>Einheit</th><th>kurz</th><th>Byte</th></tr></thead><tbody><tr><td>Kilobyte</td><td>KB</td><td>1000</td></tr><tr><td>Megabyte</td><td>MB</td><td>1 000 000</td></tr><tr><td>Gigabyte</td><td>GB</td><td>1 000 000 000</td></tr><tr><td>Terabyte</td><td>TB</td><td>1 000 000 000 000</td></tr></tbody></table></div>",
+          "Niemand sagt: „Mein Foto hat 4 200 000 Byte.“ Mit Vorsilben geht es kürzer: 4,2 Megabyte. Von einer Einheit zur nächsten ist es immer der Faktor 1000.",
+          "<div class='tabelle'><table><thead><tr><th>Einheit</th><th>kurz</th><th>Byte</th></tr></thead><tbody><tr><td>Kilobyte</td><td>KB</td><td>1000</td></tr><tr><td>Megabyte</td><td>MB</td><td>1 000 000</td></tr><tr><td>Gigabyte</td><td>GB</td><td>1 000 000 000</td></tr><tr><td>Terabyte</td><td>TB</td><td>1 000 000 000 000</td></tr></tbody></table></div>",
         ],
         hilfe: [
           "Kilo heißt tausend, Mega Million, Giga Milliarde. Jede Einheit ist tausendmal so groß wie die davor.",
@@ -1124,7 +1124,7 @@ THEMEN.i14.kapitel = [
           ["0,5 TB", "= [[500]] GB"],
         ],
       },
-      { art: "blatt", titel: "Vier Fragen aus dem Alltag", min: 9, kontrolle: {"frage": "Kontrollzahl (Lösung von c)", "code": "20"}, loesung: "<ul><li>a) 2 TB = 2000 GB = 2 000 000 MB</li><li>b) 3 MB = 3 000 000 Byte, mal 8 sind 24 000 000 Bit</li><li>c) 12 GB = 12 000 MB. 12 000 : 600 = 20 Folgen</li><li>d) 25 · 2 · 30 = 1500 KB = 1,5 MB</li></ul>", blatt: 3,
+      { art: "blatt", titel: "Vier Fragen aus dem Alltag", min: 9, kontrolle: {"frage": "Kontrollzahl (Lösung von c)", "code": "20"}, loesung: "<ul><li>a) 2 TB = 2000 GB = 2 000 000 MB</li><li>b) 3 MB = 3 000 000 Byte, mal 8 sind 24 000 000 Bit</li><li>c) 12 GB = 12 000 MB. 12 000 : 600 = 20 Folgen</li><li>d) 25 · 2 · 30 = 1500 KB = 1,5 MB</li></ul>", blatt: 3,
         text: [
           "Löse die vier Aufgaben auf deinem Arbeitsblatt. Schreib die Rechnung dazu.",
           "Die Lösung von Aufgabe c) ist deine Kontrollzahl.",
@@ -1156,7 +1156,7 @@ THEMEN.i14.kapitel = [
       },
       { art: "aufgaben", titel: "Teste dich", min: 3,
         aufgaben: [
-          ["Was ist am größten?", ["900 MB", "*1 GB", "800 000 KB"], "1 GB = 1000 MB. 800 000 KB sind nur 800 MB."],
+          ["Was ist am größten?", ["900 MB", "*1 GB", "800 000 KB"], "1 GB = 1000 MB. 800 000 KB sind nur 800 MB."],
           ["Wie viele verschiedene Werte gibt es mit 4 Bit?", "16", "2 · 2 · 2 · 2 = 16, nämlich 0 bis 15."],
           ["Ein Lied hat 5 MB. Wie viele Lieder passen auf einen Stick mit 8 GB?", "1600", "8 GB = 8000 MB. 8000 : 5 = 1600."],
         ],
@@ -1196,7 +1196,7 @@ THEMEN.i14.kapitel = [
   // ---------- 12: Digitale Kommunikation 1: Dienste erforschen ----------
   {
     titel: "Digitale Kommunikation 1: Dienste erforschen", bild: "bilder/informatik/i14-12.svg", info: "E-Mail, Messenger und Co.",
-    arbeitsblatt: "IT-1-4-12", material: "Computer und Tablet mit Stift, Internet für die Recherche",
+    arbeitsblatt: "IT-1-4-12", figur: "bilder/vogelpost/pinguin.svg", material: "Computer und Tablet mit Stift, Internet für die Recherche",
     start: "Pinguin Pit kann nicht fliegen. Bei einer Vogelpost ist das ungünstig. Aber Pit hat eine Lösung: Er schreibt aus der Antarktis E-Mails, und die sind nach ein paar Sekunden in München. Das schafft keine Taube. Welche digitalen Dienste gibt es noch? Findet es heraus!",
     schritte: [
       { art: "paare", titel: "Wiederholung: Das Modell bei einer E-Mail", min: 3,
@@ -1297,7 +1297,7 @@ THEMEN.i14.kapitel = [
   // ---------- 13: Digitale Kommunikation 2: Mappe gestalten ----------
   {
     titel: "Digitale Kommunikation 2: Mappe gestalten", bild: "bilder/informatik/i14-13.svg", info: "Aus Stichpunkten wird ein Produkt",
-    arbeitsblatt: "IT-1-4-13", material: "Steckbrief der letzten Stunde, Tablet oder Computer, für die Klappmappe Karton, Schere, Kleber und Stifte",
+    arbeitsblatt: "IT-1-4-13", figur: "bilder/vogelpost/laubenvogel.svg", material: "Steckbrief der letzten Stunde, Tablet oder Computer, für die Klappmappe Karton, Schere, Kleber und Stifte",
     start: "Laubenvögel gibt es wirklich. In Australien bauen die Männchen Lauben aus Zweigen und schmücken sie mit allem, was blau ist: Blüten, Federn, sogar Flaschendeckel. Lauro ist so einer. Heute hilft er euch, aus euren Stichpunkten etwas zu machen, das sich alle gern ansehen: eine Klappmappe, ein Plakat oder eine Präsentation.",
     schritte: [
       { art: "ordnen", titel: "Gut gestaltet oder nicht?", min: 3, gruppen: ["gut", "nicht gut"],
@@ -1380,7 +1380,7 @@ THEMEN.i14.kapitel = [
   // ---------- 14: Digitale Kommunikation 3: Vorstellen ----------
   {
     titel: "Digitale Kommunikation 3: Vorstellen", bild: "bilder/informatik/i14-14.svg", info: "Präsentieren und Wissen sichern",
-    arbeitsblatt: "IT-1-4-14", material: "Euer fertiges Produkt, Tablet mit Arbeitsblatt",
+    arbeitsblatt: "IT-1-4-14", figur: "bilder/vogelpost/kakadu.svg", material: "Euer fertiges Produkt, Tablet mit Arbeitsblatt",
     start: "Kakadu Kiki hat alles vorbereitet: Mikrofon, Scheinwerfer, Applaus. Lampenfieber kennt sie nicht, Redepausen leider auch nicht. Heute gehört die Bühne aber euch: Jedes Team stellt seinen Dienst vor. Am Ende kennst du alle fünf und weißt, worauf du bei jedem achten musst.",
     schritte: [
       { art: "lies", titel: "So klappt der Vortrag", min: 2,
@@ -1466,7 +1466,7 @@ THEMEN.i14.kapitel = [
   // ---------- 15: Urheberrecht und Bildrechte ----------
   {
     titel: "Urheberrecht und Bildrechte", bild: "bilder/informatik/i14-15.svg", info: "Was darf ich benutzen?",
-    arbeitsblatt: "IT-1-4-15", material: "Computer und Tablet mit Stift, Internet für die Recherche",
+    arbeitsblatt: "IT-1-4-15", figur: "bilder/vogelpost/elster.svg", material: "Computer und Tablet mit Stift, Internet für die Recherche",
     start: "Die Vogelpost bekommt eine eigene Webseite. Elster Elli hat schon alles besorgt: ein Konzertfoto aus der Bildersuche, einen aktuellen Hit als Hintergrundmusik und ein Bild, auf dem Kiki gerade vom Rednerpult fällt. „Nichts davon ist geklaut“, sagt sie. „Alles nur gefunden.“ Was meinst du dazu?",
     schritte: [
       { art: "blatt", titel: "Der Fall Elli", min: 5, blatt: 1,
@@ -1582,7 +1582,7 @@ THEMEN.i14.kapitel = [
   // ---------- 16: Datenschutz ----------
   {
     titel: "Datenschutz", bild: "bilder/informatik/i14-16.svg", info: "Deine Daten gehören dir",
-    arbeitsblatt: "IT-1-4-16", material: "Computer und Tablet mit Stift",
+    arbeitsblatt: "IT-1-4-16", figur: "bilder/vogelpost/kuckuck.svg", material: "Computer und Tablet mit Stift",
     start: "Spatz Xaver ist seit Wochen verschwunden. In seinem Nistkasten am Viktualienmarkt wohnt plötzlich Kuckuck Kasimir. Woher wusste der, dass dort niemand zu Hause ist? Und wo steckt Xaver? Beides steht im Netz. Xaver hat es selbst hineingeschrieben.",
     schritte: [
       { art: "lies", titel: "Was wird geschützt?", min: 2,

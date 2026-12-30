@@ -15,7 +15,7 @@ Jeder Ordner hat eine eigene kurze Anleitung. Sie erscheint, wenn du ihn anklick
 | [`inhalte/`](inhalte) | **Texte, Aufgaben, Termine und Videos.** Hier änderst du am häufigsten etwas. |
 | [`bilder/`](bilder) | Bilder der Kacheln, Zeichnungen und Fotos |
 | [`arbeitsblaetter/`](arbeitsblaetter) | Arbeitsblätter als PDF, dazu die QR-Codes |
-| `excel/` | Excel-Dateien zum Herunterladen (Modul 1.6). Gelbe Zellen werden grün, wenn das Ergebnis stimmt. |
+| `excel/` | Excel-Dateien zum Herunterladen (Modul 1.6). Gelbe Zellen werden grün, wenn das Ergebnis stimmt. Unter den Aufgaben steht das Tier der Kachel. |
 | [`word/`](word) | Word-Dateien zum Herunterladen (Module 1.1 und 1.3) |
 | [`powerpoint/`](powerpoint) | PowerPoint-Dateien zum Herunterladen (Modul 1.7) |
 | [`uebung/`](uebung) | Probeprüfung zu Modul 2.8.4 und Dateien für das Training zur IT-Prüfung |
@@ -58,6 +58,8 @@ Die Seiten selbst liegen hier oben:
 | Aufträge in Vektorwerkstatt und Pixelwerkstatt | [`inhalte/informatik/modul-1-5.js`](inhalte/informatik/modul-1-5.js) und [`modul-2-8-1.js`](inhalte/informatik/modul-2-8-1.js): nach `auftraege` suchen |
 | Verdächtige und Spuren in Modul 1.5 | [`js/bilder/pixakothek.js`](js/bilder/pixakothek.js): ganz oben `LEUTE` und `SPUREN` |
 | Tiere und Nachrichten in Modul 1.9 | [`js/geschichten/dschungel.js`](js/geschichten/dschungel.js): ganz oben `TIERE` |
+| Bienen und Zettel am Schwarzen Brett in Modul 1.6 | [`js/geschichten/bienen.js`](js/geschichten/bienen.js): ganz oben `KACHELN` und `BERUFE` |
+| Tier links neben den Aufgaben (Module 1.4, 1.6 und 1.9) | [`inhalte/informatik/`](inhalte/informatik): bei der Kachel oder beim Schritt hinter `figur` |
 | Vögel und Nachricht in Modul 1.4 | [`js/geschichten/vogelpost.js`](js/geschichten/vogelpost.js): ganz oben `NACHRICHT` und `VOEGEL` |
 | Spiele, Dateien und Programme in Modul 1.8 | [`inhalte/informatik/modul-1-8.js`](inhalte/informatik/modul-1-8.js): nach `daten` suchen |
 | Welches Teil gibt es nach welcher Stunde in Modul 1.8? | [`js/rechner/werkstatt.js`](js/rechner/werkstatt.js): ganz oben `TEILE` |

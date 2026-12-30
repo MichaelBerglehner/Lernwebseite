@@ -1,20 +1,24 @@
-/* Informatik, Modul 1.6: Einführung in die Tabellenkalkulation. 21 Kacheln.
+/* Informatik, Modul 1.6: Einführung in die Tabellenkalkulation (Die Bienen-AG). 21 Kacheln.
 
    Jede Kachel dauert etwa 45 Minuten und besteht aus Schritten. Ein Schritt ist eine Bildschirmseite (oder mehrere, wenn er mehrere Aufgaben hat).
    Bei art steht, was für ein Schritt es ist, bei min die Zeit in Minuten, bei hilfe stehen die Tipps. zusatz: "Für Schnelle" zählt nicht zur Zeit.
    Alle Arten von Schritten sind in der Anleitung erklärt: README.md in diesem Ordner.
-   Excel-Aufgaben haben die art "excel" oder "blatt". Die Excel-Dateien zum Herunterladen liegen im Ordner excel. */
+
+   art "excel": Aufgabe in Microsoft Excel. Die Dateien zum Herunterladen liegen im Ordner excel. Ändert man hier eine Zahl oder eine Zelle,
+   muss die Datei dazu passen.
+   art "spiel": Welche es gibt und welche daten sie brauchen, steht oben in js/werkzeuge/werkzeuge-1-6.js.
+   Wabe, Dienstausweis, Zettel am Schwarzen Brett und Zeugnis: js/geschichten/bienen.js */
 THEMEN.i16.kapitel = [
   // ---------- 1: Was ist eine Tabellenkalkulation? ----------
   {
     titel: "Was ist eine Tabellenkalkulation?", bild: "bilder/informatik/i16-1.svg", info: "Programmfenster und Zelladressen",
-    arbeitsblatt: "IT-1-6-01", material: "Computer mit Excel und Tablet mit Stift",
-    start: "Noten ausrechnen, Taschengeld verwalten, Tore zählen: Überall stecken Listen und Zahlen. Ein Programm rechnet damit schneller als jeder Mensch.",
+    arbeitsblatt: "IT-1-6-01", figur: "bilder/bienen/honigunde.svg", material: "Computer mit Excel und Tablet mit Stift",
+    start: "Auf dem Schuldach wohnen 40 000 Bienen, und Königin Honigunde führt sie wie eine Firma. Leider kleben alle ihre Zahlen auf Zetteln. Heute ist dein erster Tag als Azubiene.",
     schritte: [
-      { art: "lies", titel: "Listen, die rechnen können", min: 3,
+      { art: "lies", titel: "Dein erster Tag in der Bienen-AG", min: 3, bild: "bilder/informatik/i16-1.svg", alt: "Königin Honigunde zwischen vielen Zetteln", neben: true,
         text: [
-          "Stell dir vor, deine Klasse verkauft beim Schulfest Waffeln. Ihr schreibt auf, wie viele Waffeln in jeder Stunde weggehen und was sie kosten. Mit Stift und Papier müsst ihr alles selbst zusammenrechnen.",
-          "Eine <b>Tabellenkalkulation</b> nimmt euch das ab: Ihr tippt Zahlen und Texte in eine Tabelle, und das Programm rechnet. Ändert ihr den Preis, stimmen sofort alle Ergebnisse wieder.",
+          "Stell dir vor, auf dem Dach der Georg-Büchner-Realschule wohnen 40 000 Bienen. Sie machen Honig und verkaufen ihn. Das Ganze heißt <b>Bienen-AG</b>. In der Schule ist eine AG eine Arbeitsgemeinschaft, in der Wirtschaft eine Aktiengesellschaft. Hier passt beides.",
+          "Den ganzen Tag sucht Königin Honigunde Zettel. Eine <b>Tabellenkalkulation</b> nimmt ihr das ab: Du tippst Zahlen und Texte in eine Tabelle, und das Programm rechnet. Ändert sich ein Preis, stimmen sofort alle Ergebnisse wieder.",
           "Bekannte Programme sind <b>Microsoft Excel</b>, LibreOffice Calc und Google Tabellen. Wir arbeiten mit Excel.",
         ],
         hilfe: [
@@ -33,38 +37,62 @@ THEMEN.i16.kapitel = [
           ["7", "Zelle"],
           ["8", "Tabellenblatt"],
         ],
+        hilfe: [
+          "Registerkarten sind die Wörter ganz oben: Datei, Start, Einfügen. Darunter liegt das breite Band mit den Werkzeugen.",
+          "Spalten gehen nach unten, Zeilen gehen nach rechts.",
+        ],
       },
-      { art: "lies", titel: "Jede Zelle hat eine Adresse", min: 2,
+      { art: "lies", titel: "Jede Zelle hat eine Adresse", min: 2, bild: "bilder/bienen/zellen.svg", alt: "Eine Bienenwabe und ein Tabellenblatt, in beiden ist eine Zelle gefüllt",
         text: [
-          "Ein Tabellenblatt ist in <b>Spalten</b> und <b>Zeilen</b> eingeteilt. Spalten laufen von oben nach unten und heißen A, B, C … Zeilen laufen von links nach rechts und heißen 1, 2, 3 …",
-          "Wo sich beide treffen, liegt eine <b>Zelle</b>. Ihre Adresse kennst du vom Spiel „Schiffe versenken“: zuerst der Buchstabe, dann die Zahl. Die Zelle in Spalte C und Zeile 4 heißt <b>C4</b>.",
+          "Bienen wohnen in <b>Zellen</b> mit sechs Ecken. In Excel haben die Zellen vier. Dafür hat jede eine eigene <b>Adresse</b>.",
+          "<b>Spalten</b> laufen von oben nach unten und heißen A, B, C … <b>Zeilen</b> laufen von links nach rechts und heißen 1, 2, 3 …",
+          "Es ist wie beim Spiel „Schiffe versenken“: zuerst der Buchstabe, dann die Zahl. Die Zelle in Spalte C und Zeile 4 heißt <b>C4</b>.",
         ],
         hilfe: [
           "Zuerst der Buchstabe oben, dann die Zahl links. C4 heißt: Spalte C, Zeile 4.",
         ],
       },
+      { art: "spiel", titel: "Emsi sucht Blumen", min: 5, info: "Diese Wiese ist eine Tabelle. Arbeiterin Emsi fliegt genau dorthin, wo du klickst.", wort: "Finde", name: "wiese",
+        daten: {
+          sp: 8,
+          ze: 6,
+          runden: [
+            { art: "klick", ziel: "C4", t: "Krokus" },
+            { art: "klick", ziel: "F2", t: "Löwenzahn" },
+            { art: "klick", ziel: "B6", t: "Klee" },
+            { art: "klick", ziel: "H3", t: "Apfelblüte" },
+            { art: "lies", ziel: "E5", sonst: ["D5", "E6", "F4"] },
+            { art: "lies", ziel: "B3", sonst: ["C2", "B4", "A3"] },
+            { art: "lies", ziel: "G1", sonst: ["H1", "G2", "F1"] },
+            { art: "bereich", ziel: "B2:D3" },
+            { art: "bereich", ziel: "E1:E6" },
+            { art: "bereich", ziel: "C4:H6" },
+          ],
+          ende: "Emsi findet jede Blume. Und du jede Zelle.",
+        },
+      },
       { art: "luecke", titel: "So findest du jede Zelle", min: 4, info: "Setze hier die Wörter ein. Wenn alles stimmt, überträgst du sie auf dein Arbeitsblatt.", text: "Spalten werden mit [[Buchstaben]] bezeichnet, Zeilen mit [[Nummern]]. Zusammen ergeben sie die [[Adresse]] einer Zelle. Zuerst nennt man immer die [[Spalte]], dann die [[Zeile]].", blatt: 3 },
-      { art: "excel", titel: "Triff die Zelle", min: 4, info: "Klicke eine Zelle an, tippe und drücke Enter. Richtige Zellen werden grün.", datei: "IT-1-6-01", loesung: "<ol><li>C3: <b>Hallo</b></li><li>B5: <b>12</b></li><li>E1: <b>Excel</b></li><li>D7: <b>2027</b></li></ol>",
+      { art: "excel", titel: "Triff die Zelle", min: 4, info: "Klicke eine Zelle an, tippe und drücke Enter. Richtige Zellen werden grün.", datei: "IT-1-6-01", loesung: "<ol><li>C3: <b>Honig</b></li><li>B5: <b>12</b></li><li>E1: <b>Excel</b></li><li>D7: <b>2027</b></li></ol>", figur: "bilder/bienen/emsi.svg",
         text: [
           "Lade die Datei herunter und öffne sie in Excel. Klicke auf „Bearbeitung aktivieren“, falls oben ein gelber Balken erscheint. Öffne dann das Blatt <b>Triff die Zelle</b>. Kommst du nicht weiter, hilft dir das gelbe Blatt „Hilfe“ ganz rechts.",
-          "<ol><li>Schreib in C3 das Wort „Hallo“.</li><li>Schreib in B5 die Zahl 12.</li><li>Schreib in E1 das Wort „Excel“.</li><li>Schreib in D7 die Zahl 2027.</li></ol>",
+          "<ol><li>Schreib in C3 das Wort „Honig“.</li><li>Schreib in B5 die Zahl 12.</li><li>Schreib in E1 das Wort „Excel“.</li><li>Schreib in D7 die Zahl 2027.</li></ol>",
         ],
         hilfe: [
           "Der Buchstabe steht oben, die Zahl steht links. Fahre mit dem Finger beide Linien entlang.",
           "Links oben im Namenfeld siehst du, welche Zelle gerade markiert ist.",
         ],
       },
-      { art: "excel", titel: "Das geheime Wort", min: 9, datei: "IT-1-6-01", loesung: "<p>C12 = Z, F9 = E, B15 = L, H11 = L, D14 = T, A10 = Y, G13 = P. Das Wort heißt ZELLTYP.</p>", kontrolle: {"frage": "Lösungswort", "code": "Zelltyp"}, noch: true,
+      { art: "excel", titel: "Das geheime Wort", min: 8, datei: "IT-1-6-01", loesung: "<p>C12 = H, F9 = O, B15 = N, H11 = I, D14 = G, A10 = T, G13 = O, E8 = P, C15 = F. Das Wort heißt HONIGTOPF.</p>", kontrolle: {"frage": "Lösungswort", "code": "Honigtopf"}, figur: "bilder/bienen/bruno.svg", noch: true,
         text: [
           "Wechsle in deiner Excel-Datei zum Blatt <b>Geheimwort</b>.",
-          "<ol><li>In Spalte J stehen sieben Adressen.</li><li>Suche jede Adresse im Buchstabenfeld und schreib den Buchstaben daneben in Spalte K.</li><li>Von oben nach unten gelesen ergibt sich ein Wort.</li></ol>",
+          "<ol><li>In Spalte J stehen neun Adressen.</li><li>Suche jede Adresse im Buchstabenfeld und schreib den Buchstaben daneben in Spalte K.</li><li>Von oben nach unten gelesen ergibt sich ein Wort. Bruno, der Bär, liebt es.</li></ol>",
         ],
         hilfe: [
           "C12: Geh zu Spalte C und dann hinunter bis Zeile 12.",
-          "Der erste Buchstabe ist ein Z.",
+          "Der erste Buchstabe ist ein H.",
         ],
       },
-      { art: "blatt", titel: "Adressen lesen und schreiben", min: 5, loesung: "<p>a) Stern B1, Schirm D2, Herz A3, Gesicht F3, Note C4, Fahne E5</p><p>b) Es entsteht ein L.</p>", blatt: 4,
+      { art: "blatt", titel: "Adressen lesen und schreiben", min: 5, loesung: "<p>a) Stern B1, Schirm D2, Herz A3, Gesicht F3, Note C4, Fahne E5</p><p>b) Es entsteht ein H. So fangen Honig und Honigunde an.</p>", blatt: 4,
         text: [
           "a) Schreib auf dein Arbeitsblatt, in welcher Zelle die sechs Zeichen stehen.",
           "b) Male die angegebenen Zellen aus. Es entsteht ein Buchstabe.",
@@ -81,11 +109,18 @@ THEMEN.i16.kapitel = [
           ["Wie viele Zellen liegen in den Spalten A bis C und den Zeilen 1 bis 4?", "12", "3 Spalten mal 4 Zeilen sind 12 Zellen."],
         ],
       },
+      { art: "lies", titel: "Ist die Königin wirklich die Chefin?", zusatz: "Für Schnelle",
+        text: [
+          "Im echten Bienenstock gibt niemand Befehle, auch die Königin nicht. Sie hat eine andere Aufgabe: Sie legt Eier, im Frühsommer bis zu <b>2 000 Stück am Tag</b>.",
+          "Was zu tun ist, spüren die Arbeiterinnen selbst. In den ersten Tagen putzen sie Zellen, dann füttern sie Larven, bauen Waben und bewachen das Flugloch. Erst nach ungefähr drei Wochen fliegen sie zum Sammeln aus.",
+          "Du steigst in diesem Modul genauso auf: von der Putzbiene bis zur Sammelbiene.",
+        ],
+      },
       { art: "aufgaben", titel: "Bis ans Ende der Tabelle", zusatz: "Für Schnelle",
         aufgaben: [
           ["Nach Spalte Z geht es mit zwei Buchstaben weiter. Wie heißt die Spalte direkt nach Z?", "AA", "Nach Z kommen AA, AB, AC und so weiter."],
           ["Welche Spalte kommt nach AZ?", "BA", "Der zweite Buchstabe ist am Ende angekommen, also springt der erste weiter: BA."],
-          ["Drücke in Excel Strg und Pfeil nach unten. In welcher Zeile landest du bei einem leeren Blatt?", "1048576~1.048.576", "Ein Blatt hat 1 048 576 Zeilen, das ist 2 hoch 20."],
+          ["Drücke in Excel Strg und Pfeil nach unten. In welcher Zeile landest du bei einem leeren Blatt?", "1048576~1.048.576", "Ein Blatt hat 1 048 576 Zeilen, das ist 2 hoch 20."],
         ],
       },
     ],
@@ -94,8 +129,8 @@ THEMEN.i16.kapitel = [
   // ---------- 2: Die erste Tabelle ----------
   {
     titel: "Die erste Tabelle", bild: "bilder/informatik/i16-2.svg", info: "Mauszeiger, Symbole und Formatieren",
-    arbeitsblatt: "IT-1-6-02", material: "Computer mit Excel und Tablet mit Stift",
-    start: "In drei Tagen fährt deine Klasse ins Zeltlager. Damit niemand die Zahnbürste vergisst, baust du heute eine Packliste.",
+    arbeitsblatt: "IT-1-6-02", figur: "bilder/bienen/putzbiene.svg", material: "Computer mit Excel und Tablet mit Stift",
+    start: "Morgen gehen die Neuen aus der Bienen-AG zum ersten Mal an den Bienenkasten. Wer den Schleier vergisst, schaut aus der Ferne zu. Du baust eine Packliste und bringst als Putzbiene die Zellen in Ordnung.",
     schritte: [
       { art: "aufgaben", titel: "Weißt du es noch?", min: 2,
         aufgaben: [
@@ -154,11 +189,12 @@ THEMEN.i16.kapitel = [
       },
       { art: "excel", titel: "Deine Packliste in Excel", min: 15, info: "Schreib zuerst alle Inhalte, formatiere danach. So sparst du Arbeit.", blatt: 2,
         text: [
-          "<ol><li>Öffne eine neue Arbeitsmappe und tippe die Packliste vom Arbeitsblatt ab.</li><li>Ergänze mindestens vier Dinge, die du ins Zeltlager mitnehmen würdest.</li><li>Formatiere die Tabelle mit der Checkliste auf dem Arbeitsblatt. Farben suchst du selbst aus.</li><li>Speichere die Datei in deinem IT-Ordner.</li></ol>",
+          "<ol><li>Öffne eine neue Arbeitsmappe und tippe die Packliste vom Arbeitsblatt ab.</li><li>Ergänze mindestens vier Dinge, die eine Gruppe am Bienenkasten brauchen kann.</li><li>Formatiere die Tabelle mit der Checkliste auf dem Arbeitsblatt. Farben suchst du selbst aus.</li><li>Speichere die Datei in deinem IT-Ordner.</li></ol>",
         ],
         hilfe: [
           "Tippe zuerst alle Wörter ab. Noch keine Farben!",
           "Dann Punkt für Punkt die Checkliste auf dem Arbeitsblatt abarbeiten.",
+          "Ideen zum Ergänzen: lange Hose, feste Schuhe, Wasser, Notizblock, Stift, Lupe, Kamera.",
         ],
       },
       { art: "ordnen", titel: "Gute Tabelle oder nicht?", min: 3, gruppen: ["gut", "nicht gut"],
@@ -191,21 +227,21 @@ THEMEN.i16.kapitel = [
   // ---------- 3: Dein Stundenplan ----------
   {
     titel: "Dein Stundenplan", bild: "bilder/informatik/i16-3.svg", info: "Planen, gestalten und drucken",
-    arbeitsblatt: "IT-1-6-03", material: "Computer mit Excel und Tablet mit Stift",
-    start: "Montag erste Stunde Sport oder Mathe? Heute baust du einen Stundenplan, der so aussieht, wie du ihn magst.",
+    arbeitsblatt: "IT-1-6-03", figur: "bilder/bienen/emsi.svg", material: "Computer mit Excel und Tablet mit Stift",
+    start: "Honigunde will wissen, wann ihre Azubiene Zeit hat. Du baust einen Stundenplan mit den echten Unterrichtszeiten unserer Schule. Er soll so aussehen, wie du ihn magst.",
     schritte: [
-      { art: "excel", titel: "Aufwärmen: Getränkeliste", min: 4, info: "Kannst du noch formatieren?", datei: "IT-1-6-03", loesung: "<ol><li>A1 bis B1 markieren. Auf „Start“ wählst du „Verbinden und zentrieren“.</li><li>A2 bis B2 markieren. Auf „Start“ wählst du „Fett“ (F) und eine Füllfarbe.</li><li>A1 bis B4 markieren. Auf „Start“ wählst du „Alle Rahmenlinien“.</li></ol>",
+      { art: "excel", titel: "Aufwärmen: Getränkekarte", min: 4, info: "Kannst du noch formatieren?", datei: "IT-1-6-03", loesung: "<ol><li>A1 bis B1 markieren. Auf „Start“ wählst du „Verbinden und zentrieren“.</li><li>A2 bis B2 markieren. Auf „Start“ wählst du „Fett“ (F) und eine Füllfarbe.</li><li>A1 bis B4 markieren. Auf „Start“ wählst du „Alle Rahmenlinien“.</li></ol>",
         text: [
-          "Lade die Datei herunter und öffne sie in Excel. Klicke auf „Bearbeitung aktivieren“, falls oben ein gelber Balken erscheint. Öffne dann das Blatt <b>Aufwärmen Getränkeliste</b>. Kommst du nicht weiter, hilft dir das gelbe Blatt „Hilfe“ ganz rechts.",
+          "Lade die Datei herunter und öffne sie in Excel. Klicke auf „Bearbeitung aktivieren“, falls oben ein gelber Balken erscheint. Öffne dann das Blatt <b>Aufwärmen Getränkekarte</b>. Kommst du nicht weiter, hilft dir das gelbe Blatt „Hilfe“ ganz rechts.",
           "<ol><li>Verbinde A1 und B1.</li><li>Mach A2 und B2 fett und farbig.</li><li>Zieh einen Rahmen um A1 bis B4.</li></ol>",
         ],
         hilfe: [
           "Markiere A1 und B1 und klicke auf „Verbinden und zentrieren“.",
         ],
       },
-      { art: "blatt", titel: "Erst planen, dann tippen", min: 5, blatt: 1,
+      { art: "blatt", titel: "Erst planen, dann tippen", min: 6, blatt: 1,
         text: [
-          "Schreib deinen Stundenplan auf das Arbeitsblatt.",
+          "Auf dem Arbeitsblatt stehen schon die Unterrichtszeiten der Georg-Büchner-Realschule. Trag deine Fächer ein. Bist du an einer anderen Schule, änderst du die Zeiten.",
           "Such dir Farben aus: eine für Sprachen, eine für Mathe und Naturwissenschaften, eine für Sport und Kunst.",
         ],
         hilfe: [
@@ -224,12 +260,12 @@ THEMEN.i16.kapitel = [
       },
       { art: "excel", titel: "Bau deinen Stundenplan", min: 22, blatt: 2,
         text: [
-          "<ol><li>Neue Arbeitsmappe: Titel in A1, Wochentage in B2 bis F2, Stunden in Spalte A.</li><li>Trag deine Fächer ein. Nach der letzten Vormittagsstunde kommt eine Zeile „Pause“.</li><li>Verbinde den Titel (A1 bis F1) und die Pausenzeile.</li><li>Markiere die Spalten B bis F an den Buchstaben und zieh sie zusammen auf eine Breite.</li><li>Gestalte Farben, Schrift und Rahmen. Speichere die Datei in deinem IT-Ordner.</li></ol>",
+          "<ol><li>Neue Arbeitsmappe: Titel in A1, Stunden in Spalte A, Uhrzeiten in Spalte B, Wochentage in C2 bis G2.</li><li>Trag deine Fächer ein. Die drei Pausen bekommen eigene Zeilen.</li><li>Verbinde den Titel (A1 bis G1) und jede Pausenzeile von C bis G.</li><li>Markiere die Spalten C bis G an den Buchstaben und zieh sie zusammen auf eine Breite.</li><li>Gestalte Farben, Schrift und Rahmen. Speichere die Datei in deinem IT-Ordner.</li></ol>",
         ],
         hilfe: [
           "Mach eines nach dem anderen: Titel, Wochentage, Stunden, Fächer. Dann erst die Farben.",
-          "Gleiche Breite: Zieh über die Spaltenbuchstaben B bis F und verändere dann nur eine Spalte.",
-          "Rahmen: Markiere A1 bis F11 und wähle „Alle Rahmenlinien“.",
+          "Gleiche Breite: Zieh über die Spaltenbuchstaben C bis G und verändere dann nur eine Spalte.",
+          "Rahmen: Markiere A1 bis G13 und wähle „Alle Rahmenlinien“.",
         ],
       },
       { art: "check", titel: "Endkontrolle", min: 2,
@@ -271,7 +307,8 @@ THEMEN.i16.kapitel = [
       { art: "auftrag", titel: "Deine Nachmittage", zusatz: "Für Schnelle",
         liste: [
           "Lege ein zweites Blatt „Nachmittage“ an.",
-          "Trag Training, Musikstunde und Freizeit mit Uhrzeiten ein.",
+          "Trag Wahlfach, Training und Freizeit mit Uhrzeiten ein.",
+          "Hast du ein Fahrrad? An unserer Schule öffnet jeden zweiten Donnerstag um 13:15 Uhr die Fahrradwerkstatt. Trag sie ein.",
           "Verwende dieselben Farben wie im Stundenplan.",
         ],
       },
@@ -281,8 +318,8 @@ THEMEN.i16.kapitel = [
   // ---------- 4: Automatisch ausfüllen ----------
   {
     titel: "Automatisch ausfüllen", bild: "bilder/informatik/i16-4.svg", info: "Reihen mit dem Ausfüllkästchen",
-    arbeitsblatt: "IT-1-6-04", material: "Computer mit Excel und Tablet mit Stift",
-    start: "Hundert Zahlen eintippen? Zwei reichen. Den Rest erledigt ein winziges Quadrat in der Ecke der Zelle.",
+    arbeitsblatt: "IT-1-6-04", figur: "bilder/bienen/dirk.svg", material: "Computer mit Excel und Tablet mit Stift",
+    start: "Hundert Zellen brauchen eine Nummer. Emsi krempelt schon die Ärmel hoch. Drohne Dirk gähnt, tippt zwei Zahlen und zieht einmal nach unten. Fertig. Heute lernst du vom Faulsten im ganzen Stock.",
     schritte: [
       { art: "excel", titel: "Kurze Wiederholung", min: 4, info: "Mach aus den Daten eine ordentliche Tabelle.", datei: "IT-1-6-04", loesung: "<ol><li>A1 bis B1 markieren. Auf „Start“ wählst du „Verbinden und zentrieren“ und „Fett“ (F).</li><li>A2 bis B2 markieren. Auf „Start“ wählst du eine Füllfarbe.</li><li>A2 bis B5 markieren. Auf „Start“ wählst du „Alle Rahmenlinien“.</li></ol>",
         text: [
@@ -293,7 +330,7 @@ THEMEN.i16.kapitel = [
           "Markieren, dann oben auf „Start“ das Werkzeug anklicken.",
         ],
       },
-      { art: "lies", titel: "Das Ausfüllkästchen", min: 3,
+      { art: "lies", titel: "Das Ausfüllkästchen", min: 3, bild: "bilder/informatik/i16-4.svg", alt: "Drohne Dirk liegt im Liegestuhl und zieht an einem Kästchen", neben: true,
         text: [
           "Markiere eine Zelle. An ihrer rechten unteren Ecke sitzt ein kleines Quadrat, das <b>Ausfüllkästchen</b>. Fährst du darüber, wird der Mauszeiger zum dünnen Kreuz.",
           "Zieh es mit gedrückter Maustaste nach unten oder nach rechts. Excel setzt die Reihe fort: Auf Montag folgt Dienstag, auf Januar folgt Februar.",
@@ -302,6 +339,25 @@ THEMEN.i16.kapitel = [
         hilfe: [
           "Unten rechts an der markierten Zelle ist ein kleines Quadrat. Zieh daran, und Excel schreibt weiter. Bei Zahlen brauchst du zwei Startzellen.",
         ],
+      },
+      { art: "spiel", titel: "Dirk zieht", min: 5, info: "Markiere die Startwerte und zieh am grünen Kästchen. Tippen ist verboten, sagt Dirk.", wort: "Zieh", name: "ziehen",
+        daten: {
+          aufgaben: [
+            { start: ["Montag"], zeig: 1 },
+            { start: ["5", "10"], zeig: 2, t: "Immer 5 mehr" },
+            { start: ["Klasse 5"], zeig: 1, danach: "Eine Klasse 11 gibt es bei uns zwar nicht, aber das weiß Excel nicht." },
+            { start: ["7:45", "8:30"], zeig: 2, t: "Unterrichtsbeginn, wenn es keine Pausen gäbe" },
+            { start: ["14.1.2027", "28.1.2027"], zeig: 2, t: "Jeder zweite Donnerstag" },
+            { start: ["100", "90"], zeig: 2, t: "Immer 10 weniger" },
+            {
+              start: ["3"],
+              zeig: 1,
+              t: "Jede Biene bekommt 3 Löffel Honig.",
+              danach: "Eine einzelne Zahl wird nur kopiert. Manchmal will man genau das.",
+            },
+          ],
+          ende: "Dirk hat Feierabend. Es ist halb neun.",
+        },
       },
       { art: "excel", titel: "Tage und Monate", min: 3, info: "Zieh am Ausfüllkästchen. Tippe nur die erste Zelle.", datei: "IT-1-6-04", loesung: "<ol><li>A1: Montag. Am Ausfüllkästchen bis A7 ziehen.</li><li>C1: Januar. Am Ausfüllkästchen bis C6 ziehen.</li></ol>", noch: true,
         text: [
@@ -312,7 +368,7 @@ THEMEN.i16.kapitel = [
           "Tippe nur das erste Wort und drücke Enter. Klicke die Zelle wieder an und zieh unten rechts am Quadrat.",
         ],
       },
-      { art: "excel", titel: "Zahlenreihen", min: 4, info: "Markiere immer beide Startzellen, bevor du ziehst.", datei: "IT-1-6-04", loesung: "<ol><li>A2: 1, darunter 2. Beide Zellen markieren und am Ausfüllkästchen bis A9 ziehen.</li><li>C1: 1. Stunde. Am Ausfüllkästchen bis C6 ziehen.</li></ol>", noch: true,
+      { art: "excel", titel: "Zahlenreihen", min: 3, info: "Markiere immer beide Startzellen, bevor du ziehst.", datei: "IT-1-6-04", loesung: "<ol><li>A2: 1, darunter 2. Beide Zellen markieren und am Ausfüllkästchen bis A9 ziehen.</li><li>C1: 1. Stunde. Am Ausfüllkästchen bis C6 ziehen.</li></ol>", noch: true,
         text: [
           "Wechsle in deiner Excel-Datei zum Blatt <b>Zahlenreihen</b>.",
           "<ol><li>Fülle A2 bis A9 mit 1, 2, 3 … 8.</li><li>Schreib in C1 „1. Stunde“ und fülle bis C6.</li></ol>",
@@ -321,7 +377,7 @@ THEMEN.i16.kapitel = [
           "Bei Zahlen brauchst du zwei Startwerte. Tippe 1 und 2, markiere beide Zellen, dann zieh.",
         ],
       },
-      { art: "excel", titel: "Zahlenmuster", min: 4, info: "Zwei Startwerte legen das Muster fest.", datei: "IT-1-6-04", loesung: "<ol><li>A1: 5, darunter 10. Beide Zellen markieren und am Ausfüllkästchen bis A8 ziehen.</li><li>C1: 1, darunter 3. Beide Zellen markieren und am Ausfüllkästchen bis C8 ziehen.</li><li>E1: 100, darunter 90. Beide Zellen markieren und am Ausfüllkästchen bis E6 ziehen.</li></ol>", noch: true,
+      { art: "excel", titel: "Zahlenmuster", min: 3, info: "Zwei Startwerte legen das Muster fest.", datei: "IT-1-6-04", loesung: "<ol><li>A1: 5, darunter 10. Beide Zellen markieren und am Ausfüllkästchen bis A8 ziehen.</li><li>C1: 1, darunter 3. Beide Zellen markieren und am Ausfüllkästchen bis C8 ziehen.</li><li>E1: 100, darunter 90. Beide Zellen markieren und am Ausfüllkästchen bis E6 ziehen.</li></ol>", noch: true,
         text: [
           "Wechsle in deiner Excel-Datei zum Blatt <b>Zahlenmuster</b>.",
           "<ol><li>Spalte A: 5, 10, 15 … bis A8</li><li>Spalte C: ungerade Zahlen ab 1 bis C8</li><li>Spalte E: 100, 90, 80 … bis E6</li></ol>",
@@ -330,16 +386,16 @@ THEMEN.i16.kapitel = [
           "Der Abstand zwischen den ersten beiden Zahlen bestimmt das Muster: 5 und 10 heißt immer 5 mehr.",
         ],
       },
-      { art: "excel", titel: "Datum und Uhrzeit", min: 4, info: "Ein Datum zählt schon mit einem Startwert weiter.", datei: "IT-1-6-04", loesung: "<ol><li>A1: 1.3.2027, darunter 2.3.2027. Beide Zellen markieren und am Ausfüllkästchen bis A6 ziehen.</li><li>C1: 1.3.2027, darunter 8.3.2027. Beide Zellen markieren und am Ausfüllkästchen bis C5 ziehen.</li><li>D1: 8:00, darunter 9:00. Beide Zellen markieren und am Ausfüllkästchen bis D6 ziehen.</li></ol>", noch: true,
+      { art: "excel", titel: "Datum und Uhrzeit", min: 4, info: "Spalte C zeigt, wann die Fahrradwerkstatt an unserer Schule öffnet, wenn sie am 14. Januar beginnt.", datei: "IT-1-6-04", loesung: "<ol><li>A1: 1.3.2027, darunter 2.3.2027. Beide Zellen markieren und am Ausfüllkästchen bis A6 ziehen.</li><li>C1: 14.1.2027, darunter 28.1.2027. Beide Zellen markieren und am Ausfüllkästchen bis C5 ziehen.</li><li>D1: 7:45, darunter 8:30. Beide Zellen markieren und am Ausfüllkästchen bis D6 ziehen.</li></ol>", noch: true,
         text: [
           "Wechsle in deiner Excel-Datei zum Blatt <b>Datum und Uhrzeit</b>.",
-          "<ol><li>A1: 1.3.2027, fülle Tag für Tag bis A6.</li><li>Spalte C: jeden Montag im März 2027, Start 1.3. und 8.3., bis C5</li><li>D1: 8:00, fülle stundenweise bis D6.</li></ol>",
+          "<ol><li>A1: 1.3.2027, fülle Tag für Tag bis A6.</li><li>Spalte C: jeder zweite Donnerstag, Start 14.1. und 28.1.2027, bis C5</li><li>Spalte D: Stundenbeginn ohne Pausen, Start 7:45 und 8:30, bis D6</li></ol>",
         ],
         hilfe: [
-          "Für jeden Montag brauchst du zwei Startwerte mit 7 Tagen Abstand.",
+          "Jeder zweite Donnerstag: Das sind immer 14 Tage Abstand. Dafür brauchst du zwei Startwerte.",
         ],
       },
-      { art: "blatt", titel: "Was kommt heraus?", min: 5, loesung: "<ul><li>Mi: Do, Fr, Sa</li><li>3: 3, 3, 3 (nur ein Startwert, also wird kopiert)</li><li>3 und 6: 9, 12, 15</li><li>20 und 18: 16, 14, 12</li><li>Klasse 7: Klasse 8, Klasse 9, Klasse 10</li><li>31.12.2026: 01.01.2027, 02.01.2027, 03.01.2027</li><li>Apfel: Apfel, Apfel, Apfel</li></ul>", blatt: 1,
+      { art: "blatt", titel: "Was kommt heraus?", min: 4, loesung: "<ul><li>Mi: Do, Fr, Sa</li><li>3: 3, 3, 3 (nur ein Startwert, also wird kopiert)</li><li>3 und 6: 9, 12, 15</li><li>20 und 18: 16, 14, 12</li><li>Klasse 7: Klasse 8, Klasse 9, Klasse 10</li><li>31.12.2026: 01.01.2027, 02.01.2027, 03.01.2027</li><li>Apfel: Apfel, Apfel, Apfel</li></ul>", blatt: 1,
         text: [
           "Schreib auf das Arbeitsblatt, was Excel in die nächsten drei Zellen einträgt.",
           "Prüfe danach in Excel.",
@@ -348,9 +404,9 @@ THEMEN.i16.kapitel = [
           "Ein Wochentag oder Monat zählt weiter. Eine einzelne Zahl wird nur kopiert. Zwei Zahlen ergeben ein Muster.",
         ],
       },
-      { art: "excel", titel: "Trainingsplan mit wenig Tippen", min: 13, info: "Tippe so wenig wie möglich. Wer schafft es mit unter 20 Eingaben?", kontrolle: {"frage": "Kontrollzahl: Was steht in H11?", "code": "57"}, loesung: "<p>Zeile 4 geht von 10 bis 22, Zeile 5 von 15 bis 27. Markiere B4 bis H5 und zieh bis Zeile 11. In H11 steht 22 + 7 · 5 = 57.</p>", blatt: 2,
+      { art: "excel", titel: "Emsis Flugplan mit wenig Tippen", min: 13, info: "Tippe so wenig wie möglich. Dirk schafft es mit unter 20 Eingaben. Du auch?", kontrolle: {"frage": "Kontrollzahl: Was steht in H11?", "code": "57"}, loesung: "<p>Zeile 4 geht von 10 bis 22, Zeile 5 von 15 bis 27. Markiere B4 bis H5 und zieh bis Zeile 11. In H11 steht 22 + 7 · 5 = 57. Emsi sollte mal Urlaub machen.</p>", blatt: 2, figur: "bilder/bienen/emsi.svg",
         text: [
-          "<ol><li>A1: „Trainingsplan“, verbunden bis H1.</li><li>A3: „Woche“, B3 bis H3: Montag bis Sonntag, automatisch.</li><li>A4 bis A11: Woche 1 bis Woche 8, automatisch.</li><li>In Zeile 4 stehen Liegestütze: 10, 12, 14 … bis Sonntag.</li><li>In jeder Woche sind es am Montag 5 mehr: 10, 15, 20 … Fülle den ganzen Plan. Tipp: Markiere zwei Zeilen und zieh nach unten.</li></ol>",
+          "<ol><li>A1: „Emsis Flugplan“, verbunden bis H1.</li><li>A3: „Woche“, B3 bis H3: Montag bis Sonntag, automatisch.</li><li>A4 bis A11: Woche 1 bis Woche 8, automatisch.</li><li>In Zeile 4 stehen Emsis Flüge: 10, 12, 14 … bis Sonntag.</li><li>In jeder Woche sind es am Montag 5 mehr: 10, 15, 20 … Fülle den ganzen Plan. Tipp: Markiere zwei Zeilen und zieh nach unten.</li></ol>",
         ],
         hilfe: [
           "Fülle zuerst nur Zeile 4 bis Sonntag aus, dann nur Zeile 5.",
@@ -380,83 +436,82 @@ THEMEN.i16.kapitel = [
     ],
   },
 
-  // ---------- 5: Projekt: Die Fundkiste ----------
+  // ---------- 5: Projekt: Der Blühkalender ----------
   {
-    titel: "Projekt: Die Fundkiste", bild: "bilder/informatik/i16-5.svg", info: "Anwenden und üben",
-    arbeitsblatt: "IT-1-6-05", material: "Computer mit Excel und Tablet mit Stift",
-    start: "Im Sekretariat stapeln sich Mützen, Trinkflaschen und einzelne Schuhe. Du bringst mit einer Tabelle Ordnung in die Fundkiste.",
+    titel: "Projekt: Der Blühkalender", bild: "bilder/informatik/i16-5.svg", info: "Anwenden und üben",
+    arbeitsblatt: "IT-1-6-05", figur: "bilder/bienen/helga.svg", material: "Computer mit Excel und Tablet mit Stift",
+    start: "Im Winter ist der Tisch leer, im Juni biegt er sich. Hummel Helga will genau wissen, wann welche Blume blüht. Du baust ihr einen Kalender, den man auf einen Blick versteht.",
     schritte: [
       { art: "aufgaben", titel: "Bist du bereit?", min: 2,
         aufgaben: [
           ["Wie benennst du ein Tabellenblatt um?", ["*Doppelklick auf den Blattnamen", "Doppelklick auf A1", "Rechtsklick auf die Zeile 1"], "Danach kannst du den neuen Namen direkt tippen."],
-          ["Du brauchst die Nummern 1 bis 15. Wie viele Zahlen tippst du?", "2", "Zwei Startwerte reichen, dann ziehst du am Ausfüllkästchen."],
+          ["Du brauchst die Monate Jan bis Dez. Wie viele davon tippst du?", "1", "Ein Monat reicht, dann ziehst du am Ausfüllkästchen."],
         ],
       },
-      { art: "lies", titel: "Der Auftrag", min: 2,
+      { art: "lies", titel: "Der Auftrag", min: 2, bild: "bilder/informatik/i16-5.svg", alt: "Emsi zeigt auf einen bunten Blühkalender", neben: true,
         text: [
-          "Das Sekretariat möchte wissen, was alles gefunden wurde, wo und wann. Bisher liegt nur ein Zettelstapel da.",
-          "Du legst eine übersichtliche Tabelle an, damit jede Schülerin und jeder Schüler in Sekunden nachschauen kann. Die Einträge erfindest du selbst.",
-          "Arbeite mit geteiltem Bildschirm: links die Webseite, rechts Excel. Das geht mit der Windows-Taste und einer Pfeiltaste.",
+          "Bienen und Hummeln brauchen vom ersten warmen Tag bis in den Herbst etwas zu fressen. Findet Helga zu lange keine Blüte, geht ihr die Kraft aus.",
+          "Auf deinem Arbeitsblatt stehen zwölf Pflanzen mit ihrer Blütezeit. Auch der Apfelbaum ist dabei, so einer steht an unserer Schule.",
+          "Daraus machst du eine Tabelle, in der man die Blütezeit als <b>farbigen Balken</b> sieht.",
         ],
         hilfe: [
-          "Du baust eine Liste mit Fundsachen: Was wurde wann und wo gefunden?",
+          "Du baust eine Tabelle mit zwölf Pflanzen. Farbige Zellen zeigen, in welchen Monaten sie blühen.",
         ],
       },
-      { art: "excel", titel: "Teil 1: Tabelle anlegen", min: 13, blatt: 1,
+      { art: "excel", titel: "Teil 1: Tabelle anlegen", min: 12, blatt: 1,
         text: [
-          "<ol><li>Neue Arbeitsmappe. Benenne das Blatt in „Fundkiste“ um.</li><li>Lass Zeile 1 frei. Schreib in A2 bis F2: Nummer, Gegenstand, Farbe, Fundort, Gefunden am, Abgeholt.</li><li>Fülle A3 bis A17 automatisch mit 1 bis 15.</li><li>Erfinde 15 Fundstücke. „Abgeholt“ bleibt leer.</li></ol>",
+          "<ol><li>Neue Arbeitsmappe. Benenne das Blatt in „Blühkalender“ um.</li><li>Lass Zeile 1 frei. Schreib in A2: Nr., in B2: Pflanze, in C2: Blüte.</li><li>Schreib in D2: Jan. Fülle automatisch bis Dez in O2.</li><li>Fülle A3 bis A14 automatisch mit 1 bis 12.</li><li>Übertrag die zwölf Pflanzen und ihre Blütenfarben vom Arbeitsblatt.</li></ol>",
         ],
         hilfe: [
           "Blatt umbenennen: Doppelklick unten auf „Tabelle1“.",
-          "Nummern: 1 und 2 tippen, beide markieren, bis Zeile 17 ziehen.",
-          "Ideen: Mütze, Turnbeutel, Brotdose, Schlüssel, Regenschirm, Handschuh.",
+          "Nummern: 1 und 2 tippen, beide markieren, bis Zeile 14 ziehen.",
+          "Monate: Jan tippen, dann nach rechts ziehen.",
         ],
       },
-      { art: "excel", titel: "Teil 2: Tabelle gestalten", min: 12, info: "Hak auf dem Arbeitsblatt ab, was du geschafft hast.",
+      { art: "excel", titel: "Teil 2: Balken und Gestaltung", min: 13, info: "Tipp: Die Taste F4 wiederholt den letzten Schritt. So färbst du schneller.",
         text: [
-          "<ol><li>Schreib in A1 „Fundkiste“ und verbinde A1 bis F1.</li><li>Gestalte Titel und Überschriften mit Farbe, Fettdruck und größerer Schrift.</li><li>Setze Rahmen um alle Zellen von A2 bis F17.</li><li>Passe Spaltenbreite und Zeilenhöhe an. Ein Doppelklick zwischen zwei Spaltenbuchstaben wählt die beste Breite.</li><li>Speichere die Datei in deinem IT-Ordner. Du brauchst sie vielleicht noch einmal.</li></ol>",
+          "<ol><li>Markiere bei jeder Pflanze die Monate, in denen sie blüht, und fülle die Zellen mit einer passenden Farbe.</li><li>Schreib in A1 „Blühkalender“ und verbinde A1 bis O1.</li><li>Mach die Spalten D bis O schmal und gleich breit.</li><li>Setze Rahmen um A2 bis O14 und gestalte die Überschriften.</li><li>Speichere die Datei in deinem IT-Ordner.</li></ol>",
         ],
         hilfe: [
-          "Markiere A1 bis F1 und klicke auf „Verbinden und zentrieren“.",
-          "Markiere A2 bis F17 und wähle „Alle Rahmenlinien“.",
+          "Beispiel Krokus: Er blüht von Februar bis März. Färbe in seiner Zeile die Zellen E und F.",
+          "Schmale Spalten: Zieh über die Buchstaben D bis O und mach eine davon schmäler. Alle machen mit.",
         ],
       },
-      { art: "auftrag", titel: "Tauscht die Plätze", min: 4,
-        liste: [
-          "Setz dich an den Computer deiner Nachbarin oder deines Nachbarn.",
-          "Finde in der fremden Tabelle in zehn Sekunden: Was wurde in der Turnhalle gefunden?",
-          "Gebt euch je ein Lob und einen Verbesserungstipp.",
+      { art: "blatt", titel: "Lies deinen Kalender", min: 5, kontrolle: {"frage": "Wie viele Pflanzen blühen im Juni?", "code": "6"}, loesung: "<ul><li>a) Dezember und Januar</li><li>b) Juni: Löwenzahn, Himbeere, Robinie, Linde, Lavendel und Klee</li><li>c) Lavendel, Klee und Sonnenblume</li><li>d) Zum Beispiel Herbstastern oder Heidekraut</li></ul>", blatt: 2,
+        text: [
+          "Ein guter Kalender beantwortet Fragen in Sekunden. Schau in deine Tabelle und beantworte die vier Fragen auf dem Arbeitsblatt.",
         ],
         hilfe: [
-          "Satzanfänge: „Mir gefällt, dass …“, „Leichter lesbar wäre es, wenn …“",
+          "Schau eine Spalte von oben nach unten durch. Ist keine Zelle gefärbt, blüht in diesem Monat nichts.",
+          "Zähl die farbigen Zellen in jeder Spalte. Wo sind es am meisten?",
         ],
       },
-      { art: "finde", titel: "Was stimmt in dieser Fundliste nicht?", min: 4, info: "Klicke auf alles, was die Liste unübersichtlich macht.",
+      { art: "finde", titel: "Dirks Blühkalender", min: 4, info: "Dirk hat auch einen gemacht. Klicke auf alles, was ihn unübersichtlich macht.", figur: "bilder/bienen/dirk.svg",
         teile: [
-          ["Spalte A: 1, 2, 3, 5, 6", "Die Nummer 4 fehlt. Mit dem Ausfüllkästchen passiert das nicht."],
-          ["Spalte B: Mütze, Schal, Trinkflasche", ""],
-          ["Spalte C: blau, BLAU, bl.", "Immer gleich schreiben, sonst findet die Suche nur einen Teil."],
-          ["Spalte D: Turnhalle, Mensa, Pausenhof", ""],
-          ["Spalte E: 3. März, 04.03.27, gestern", "Ein Datum immer in derselben Form eintragen."],
-          ["Überschrift über Spalte F fehlt", "Ohne Überschrift weiß niemand, was die Häkchen bedeuten."],
+          ["Spalte A: 1, 2, 3, 5, 6", "Die 4 fehlt. Mit dem Ausfüllkästchen passiert das nicht."],
+          ["Spalte B: Linde, Klee, Efeu", ""],
+          ["Spalte C: gelb, GELB, g.", "Immer gleich schreiben, sonst findet die Suche nur einen Teil."],
+          ["Überschriften: Jan, Feb, Mrz, Apr", ""],
+          ["Blütezeit: Juni, 06, wenn es warm ist", "Einen Monat immer in derselben Form eintragen."],
+          ["Über Spalte C steht nichts", "Ohne Überschrift weiß niemand, was gemeint ist."],
           ["Alle Zellen haben einen Rahmen", ""],
         ],
       },
       { art: "ordnen", titel: "Inhalt oder Format?", min: 3, gruppen: ["Inhalt", "Format"],
         dinge: [
-          ["Das Wort „Mütze“", 0],
+          ["Das Wort „Krokus“", 0],
           ["Fettdruck", 1],
           ["Die Nummer 7", 0],
-          ["Gelbe Füllfarbe", 1],
-          ["Das Funddatum", 0],
+          ["Lila Füllfarbe", 1],
+          ["Der Monat „Jan“", 0],
           ["Rahmenlinie", 1],
         ],
       },
       { art: "aufgaben", titel: "Teste dich", min: 3,
         aufgaben: [
-          ["Wie viele Zellen hat der Bereich A3 bis F17?", "90", "6 Spalten mal 15 Zeilen sind 90 Zellen."],
+          ["Wie viele Zellen hat der Bereich A3 bis C14?", "36", "3 Spalten mal 12 Zeilen sind 36 Zellen."],
           ["Was macht ein Doppelklick auf die Linie zwischen den Spaltenbuchstaben B und C?", ["Er löscht Spalte B", "*Er passt die Breite von B an den längsten Text an", "Er verbindet B und C"], "Das ist der schnellste Weg zu einer passenden Breite."],
-          ["Du löschst eine Zelle mit der Entf-Taste. Was verschwindet?", ["*nur der Inhalt", "Inhalt und Farbe", "die ganze Zeile"], "Das Format bleibt. Deshalb haben leere Zellen manchmal noch eine Farbe."],
+          ["Du löschst eine gefüllte Zelle mit der Entf-Taste. Was verschwindet?", ["*nur der Inhalt", "Inhalt und Farbe", "die ganze Zeile"], "Das Format bleibt. Deshalb haben leere Zellen manchmal noch eine Farbe."],
         ],
       },
       { art: "excel", titel: "Kalender für den März", zusatz: "Für Schnelle", loesung: "<p>Der 31. März 2027 steht in Zeile 33 und ist ein Mittwoch.</p>",
@@ -470,19 +525,29 @@ THEMEN.i16.kapitel = [
   // ---------- 6: Datentypen ----------
   {
     titel: "Datentypen", bild: "bilder/informatik/i16-6.svg", info: "Zahl, Text, Datum und Währung",
-    arbeitsblatt: "IT-1-6-06", material: "Computer mit Excel und Tablet mit Stift",
-    start: "Tippst du 12/3/27 ein, steht plötzlich etwas anderes da. Excel will dir helfen und rät, was du meinst. Heute lernst du, das zu steuern.",
+    arbeitsblatt: "IT-1-6-06", figur: "bilder/bienen/dirk.svg", material: "Computer mit Excel und Tablet mit Stift",
+    start: "Dirk soll 3,5 Kilo Zucker bestellen. Er tippt 3.5 in die Tabelle, und Excel schreibt: 03. Mai. Jetzt kommt der Zucker im Frühling. Wie konnte das passieren?",
     schritte: [
-      { art: "excel", titel: "Beobachte genau", min: 5, info: "Tippe alles genau so ein, wie es dasteht. Schau dann, was in der Zelle erscheint.", datei: "IT-1-6-06", loesung: "<ol><li>A2: <b>12/3/27</b></li><li>B2: <b>Tierpark</b></li><li>C2: <b>7,5</b></li><li>A3: <b>4.6.27</b></li><li>B3: <b>3-Seen-Weg</b></li><li>C3: <b>12,5 €</b></li></ol>",
+      { art: "lies", titel: "Dirks Bestellung", min: 2, bild: "bilder/bienen/bestellung.svg", alt: "Dirk schaut ratlos auf seine Bestellung: Zucker, 03. Mai",
+        text: [
+          "Der Zucker war für das Wahlfach Forscher an unserer Schule. Dort züchten sie daraus bunte Zuckerkristalle.",
+          "Dirk hat nichts falsch abgelesen. Er hat nur einen <b>Punkt</b> statt eines <b>Kommas</b> getippt. Excel will immer helfen und rät, was du meinst: Mit Punkt sieht 3.5 aus wie ein Datum.",
+          "Heute lernst du, was Excel aus deinen Eingaben macht und wie du das steuerst.",
+        ],
+        hilfe: [
+          "Bei uns trennt ein Komma die Nachkommastellen. Punkte gehören zum Datum: 3.5. ist der 3. Mai.",
+        ],
+      },
+      { art: "excel", titel: "Beobachte genau", min: 5, info: "Tippe alles genau so ein, wie es dasteht. Schau dann, was in der Zelle erscheint.", datei: "IT-1-6-06", loesung: "<ol><li>A2: <b>12/3/27</b></li><li>B2: <b>Zucker</b></li><li>C2: <b>7,5</b></li><li>A3: <b>4.6.27</b></li><li>B3: <b>3-Liter-Eimer</b></li><li>C3: <b>12,5 €</b></li><li>In A5 steht jetzt <b>03. Mai</b>. Excel hat ein Datum erkannt.</li></ol>",
         text: [
           "Lade die Datei herunter und öffne sie in Excel. Klicke auf „Bearbeitung aktivieren“, falls oben ein gelber Balken erscheint. Öffne dann das Blatt <b>Beobachte genau</b>. Kommst du nicht weiter, hilft dir das gelbe Blatt „Hilfe“ ganz rechts.",
-          "<ol><li>A2: 12/3/27</li><li>B2: Tierpark</li><li>C2: 7,5</li><li>A3: 4.6.27</li><li>B3: 3-Seen-Weg</li><li>C3: 12,50 €</li></ol>",
+          "<ol><li>A2: 12/3/27</li><li>B2: Zucker</li><li>C2: 7,5</li><li>A3: 4.6.27</li><li>B3: 3-Liter-Eimer</li><li>C3: 12,50 €</li><li>A5: 3.5 (mit Punkt, wie Dirk)</li></ol>",
         ],
         hilfe: [
           "Tippe Schrägstriche und Punkte genau so ab. Drücke nach jeder Eingabe Enter.",
         ],
       },
-      { art: "blatt", titel: "Was ist passiert?", min: 4, loesung: "<p>a) Dort steht 12.03.2027. Excel hat ein Datum erkannt und einheitlich angezeigt.</p><p>b) 12,50 €: Man sieht die Einheit und immer zwei Stellen für die Cent.</p><p>c) Text steht links, Zahlen und Datum stehen rechts.</p>", blatt: 1,
+      { art: "blatt", titel: "Was ist passiert?", min: 4, loesung: "<p>a) Dort steht 12.03.2027. Excel hat ein Datum erkannt und einheitlich angezeigt.</p><p>b) 12,50 €: Man sieht die Einheit und immer zwei Stellen für die Cent.</p><p>c) Text steht links, Zahlen und Datum stehen rechts.</p>", blatt: 1,
         text: [
           "Beantworte die drei Fragen auf deinem Arbeitsblatt.",
         ],
@@ -494,11 +559,11 @@ THEMEN.i16.kapitel = [
       { art: "lies", titel: "Inhalt und Anzeige sind zweierlei", min: 3,
         text: [
           "In jeder Zelle steckt ein <b>Wert</b>. Wie er aussieht, bestimmt der <b>Datentyp</b>. In Excel heißt er auch Zahlenformat.",
-          "Aus dem Wert 7,5 wird mit dem Datentyp <b>Währung</b> 7,50 €, mit <b>Prozent</b> 750 % und mit <b>Zahl</b> 7,50. Der Wert selbst bleibt immer gleich.",
+          "Aus dem Wert 7,5 wird mit dem Datentyp <b>Währung</b> 7,50 €, mit <b>Prozent</b> 750 % und mit <b>Zahl</b> 7,50. Der Wert selbst bleibt immer gleich.",
           "Tippst du etwas ein, wählt Excel einen Datentyp aus. Meistens passt er, manchmal nicht.",
         ],
         hilfe: [
-          "Die Zahl in der Zelle bleibt gleich. Der Datentyp ändert nur, wie sie aussieht: 7,5 oder 7,50 €.",
+          "Die Zahl in der Zelle bleibt gleich. Der Datentyp ändert nur, wie sie aussieht: 7,5 oder 7,50 €.",
         ],
       },
       { art: "luecke", titel: "Was ist ein Datentyp?", min: 5, info: "Setze hier die Wörter ein. Wenn alles stimmt, überträgst du sie auf dein Arbeitsblatt.", text: "Zellen haben nicht nur Schrift, Farbe und Rahmen, sondern auch einen [[Datentyp]]. Er legt fest, wie ein Wert [[angezeigt]] wird. Geldbeträge bekommen den Typ [[Währung]], ein Tag im Kalender den Typ [[Datum]]. Der [[Wert]] in der Zelle ändert sich dabei nicht.", blatt: 2 },
@@ -530,7 +595,7 @@ THEMEN.i16.kapitel = [
           "Rechtsklick auf die Zelle, dann „Zellen formatieren“. Dort findest du alle Datentypen.",
         ],
       },
-      { art: "blatt", titel: "Alle Datentypen im Überblick", min: 9, loesung: "<p>Standard, Zahl, Währung, Buchhaltung, Datum, Uhrzeit, Prozent, Bruch, Wissenschaft, Text, Sonderformat, Benutzerdefiniert</p><p>Beispiele für 0,5: Prozent 50 %, Bruch 1/2, Uhrzeit 12:00.</p>", blatt: 3,
+      { art: "blatt", titel: "Alle Datentypen im Überblick", min: 8, loesung: "<p>Standard, Zahl, Währung, Buchhaltung, Datum, Uhrzeit, Prozent, Bruch, Wissenschaft, Text, Sonderformat, Benutzerdefiniert</p><p>Beispiele für 0,5: Prozent 50 %, Bruch 1/2, Uhrzeit 12:00.</p>", blatt: 3,
         text: [
           "Tippe in Excel in einige Zellen die Zahl 0,5. Öffne mit Rechtsklick „Zellen formatieren“.",
           "Schreib alle Datentypen auf dein Arbeitsblatt. Klicke jeden an, schau auf die Vorschau und notiere ein Beispiel.",
@@ -540,27 +605,36 @@ THEMEN.i16.kapitel = [
           "Die Vorschau oben im Fenster zeigt dir gleich ein Beispiel.",
         ],
       },
-      { art: "ordnen", titel: "Welcher Datentyp passt?", min: 3, gruppen: ["Zahl", "Währung", "Datum", "Text"],
-        dinge: [
-          ["Eintrittspreis", 1],
-          ["Geburtstag", 2],
-          ["Anzahl der Tore", 0],
-          ["Telefonnummer", 3],
-          ["Vorname", 3],
-          ["Taschengeld", 1],
-        ],
+      { art: "spiel", titel: "Etiketten kleben", min: 4, info: "Jedes Glas braucht das richtige Etikett. Welcher Datentyp passt?", wort: "Sortiere", name: "fliessband",
+        daten: {
+          frage: "Welcher Datentyp passt?",
+          kisten: ["Zahl", "Währung", "Datum", "Text"],
+          farben: ["#1d7ca1", "#3aa01e", "#a5140d", "#8a5a33"],
+          dinge: [
+            ["Preis für ein Glas Honig", 1, "", "Geld bekommt immer Währung."],
+            ["Tag der nächsten Honigernte", 2, "", "Mit einem Datum kann Excel sogar rechnen."],
+            ["Anzahl der Waben", 0, "", "Zählen und rechnen: Das ist eine Zahl."],
+            ["Telefonnummer von Bruno", 3, "", "Als Zahl würde die Null am Anfang verschwinden."],
+            ["Name der neuen Azubiene", 3, "", "Buchstaben sind immer Text."],
+            ["Emsis Lohn im Mai", 1, "", "Auch Lohn ist Geld."],
+            ["Gewicht des Bienenkastens", 0, "", "Die Einheit hängst du im nächsten Kapitel an."],
+            ["Geburtstag der Königin", 2, "", "Honigunde feiert zweimal im Jahr. Man muss es ihr lassen."],
+          ],
+          ende: "Alle Gläser sind beschriftet. Dirk hat sich aus Versehen „Text“ auf die Stirn geklebt.",
+        },
       },
       { art: "aufgaben", titel: "Teste dich", min: 3,
         aufgaben: [
-          ["In der Zelle steht 0,25. Du wählst Prozent. Was siehst du?", "25 %~25", "0,25 ist dasselbe wie 25 Hundertstel, also 25 %."],
-          ["Warum speichert man Telefonnummern als Text?", ["*Sonst verschwindet die Null am Anfang", "Text ist kleiner", "Zahlen kann man nicht drucken"], "Als Zahl würde aus 089 123 die 89 123."],
+          ["In der Zelle steht 0,25. Du wählst Prozent. Was siehst du?", "25 %~25", "0,25 ist dasselbe wie 25 Hundertstel, also 25 %."],
+          ["Warum speichert man Telefonnummern als Text?", ["*Sonst verschwindet die Null am Anfang", "Text ist kleiner", "Zahlen kann man nicht drucken"], "Als Zahl würde aus 089 123 die 89 123."],
           ["Du änderst den Datentyp von Zahl auf Währung. Was passiert mit dem Wert?", ["Er wird gerundet", "*Er bleibt gleich", "Er wird gelöscht"], "Nur die Anzeige ändert sich."],
         ],
       },
-      { art: "lies", titel: "Warum wird aus 3.5 der 3. Mai?", zusatz: "Für Schnelle",
+      { art: "lies", titel: "Excel zählt Tage", zusatz: "Für Schnelle",
         text: [
-          "Bei uns trennt ein <b>Komma</b> die Nachkommastellen. Der Punkt gehört zum Datum. Tippst du 3.5, denkt Excel an den 3. Mai.",
-          "Intern zählt Excel die Tage seit Anfang 1900. Tippe ein Datum ein und stell den Datentyp auf „Zahl“: Aus dem 1.1.2027 wird 46388. Deshalb kann Excel mit Tagen rechnen. Probier es aus: Wie viele Tage bist du alt?",
+          "Intern zählt Excel die Tage seit Anfang 1900. Tippe ein Datum ein und stell den Datentyp auf „Zahl“: Aus dem 1.1.2027 wird 46388.",
+          "Deshalb kann Excel mit Tagen rechnen. Probier es aus: Wie viele Tage bist du alt?",
+          "Dirks 3. Mai war für Excel also auch nur eine Zahl. Zum Bestellen von Zucker war sie leider viel zu groß.",
         ],
       },
       { art: "excel", titel: "Profi: Wie viele Tage noch?", info: "Excel kann mit einem Datum rechnen.", datei: "IT-1-6-06", loesung: "<ol><li>B3: <b>=B2-B1</b></li><li>B4: <b>=B3/7</b></li><li>Tippe das Datum mit Jahr ein, zum Beispiel 9.10.2027.</li></ol>", kontrolle: {"frage": "Kontrollzahl: Was steht in B4?", "code": "15"}, zusatz: "Für Schnelle", noch: true,
@@ -578,8 +652,8 @@ THEMEN.i16.kapitel = [
   // ---------- 7: Zellen formatieren ----------
   {
     titel: "Zellen formatieren", bild: "bilder/informatik/i16-7.svg", info: "Eigene Einheiten und saubere Zahlen",
-    arbeitsblatt: "IT-1-6-07", material: "Computer mit Excel und Tablet mit Stift",
-    start: "12 Stück, 3,50 kg, 80 km/h: Excel kennt diese Einheiten nicht. Du bringst sie ihm bei.",
+    arbeitsblatt: "IT-1-6-07", figur: "bilder/bienen/honigunde.svg", material: "Computer mit Excel und Tablet mit Stift",
+    start: "250 Milligramm, 21 Tage, 40 000 Bienen: Excel kennt diese Einheiten nicht. Du bringst sie ihm bei. Dafür muss sogar die Königin auf die Waage.",
     schritte: [
       { art: "memo", titel: "Datentypen wiederholen", min: 4,
         paare: [
@@ -593,56 +667,56 @@ THEMEN.i16.kapitel = [
       },
       { art: "lies", titel: "Eine eigene Einheit anhängen", min: 3,
         text: [
-          "Schreibst du „12 Stück“ in eine Zelle, ist das für Excel ein <b>Text</b>. Damit kann es nicht rechnen.",
+          "Schreibst du „12 Gläser“ in eine Zelle, ist das für Excel ein <b>Text</b>. Damit kann es nicht rechnen.",
           "Besser: Schreib nur die Zahl 12 und lass Excel die Einheit anhängen. Rechtsklick, „Zellen formatieren“, <b>„Benutzerdefiniert“</b>. Bei „Typ“ gibst du einen Code ein:",
-          "<div class=\"tabelle\"><table><thead><tr><th>Code</th><th>aus 12 wird</th></tr></thead><tbody><tr><td>0 \"Stück\"</td><td>12 Stück</td></tr><tr><td>0,00 \"kg\"</td><td>12,00 kg</td></tr></tbody></table></div>",
+          "<div class=\"tabelle\"><table><thead><tr><th>Code</th><th>aus 12 wird</th></tr></thead><tbody><tr><td>0 \"Gläser\"</td><td>12 Gläser</td></tr><tr><td>0,00 \"kg\"</td><td>12,00 kg</td></tr></tbody></table></div>",
           "Die Nullen legen fest, wie viele Stellen erscheinen. Die Einheit steht in <b>Anführungszeichen</b>.",
         ],
         hilfe: [
-          "Schreib nur die Zahl in die Zelle. Die Einheit hängt Excel an, wenn du ihm den Code gibst: 0 \"Stück\".",
+          "Schreib nur die Zahl in die Zelle. Die Einheit hängt Excel an, wenn du ihm den Code gibst: 0 \"Gläser\".",
         ],
       },
       { art: "paare", titel: "Welcher Code gehört dazu?", min: 3,
         paare: [
-          ["5 Punkte", "0 \"Punkte\""],
+          ["5 Bienen", "0 \"Bienen\""],
           ["5,0 km", "0,0 \"km\""],
           ["5,00 Liter", "0,00 \"Liter\""],
           ["5 %", "0 %"],
           ["5,00 €", "0,00 €"],
         ],
       },
-      { art: "excel", titel: "Einheiten anhängen", min: 5, info: "Rechtsklick, „Zellen formatieren“, „Benutzerdefiniert“. Gib den Code bei „Typ“ ein.", datei: "IT-1-6-07", loesung: "<ol><li>B2 bis B4 markieren. Rechtsklick, „Zellen formatieren“, „Benutzerdefiniert“, Typ: <b>0 \"Jahre\"</b></li><li>C2 bis C4 markieren. Rechtsklick, „Zellen formatieren“, „Benutzerdefiniert“, Typ: <b>0 \"kg\"</b></li><li>D2 bis D4 markieren. Rechtsklick, „Zellen formatieren“, „Benutzerdefiniert“, Typ: <b>0 \"km/h\"</b></li></ol>",
+      { art: "excel", titel: "Einheiten anhängen", min: 5, info: "Rechtsklick, „Zellen formatieren“, „Benutzerdefiniert“. Gib den Code bei „Typ“ ein.", datei: "IT-1-6-07", loesung: "<ol><li>B2 bis B4 markieren. Rechtsklick, „Zellen formatieren“, „Benutzerdefiniert“, Typ: <b>0 \"Tage\"</b></li><li>C2 bis C4 markieren. Rechtsklick, „Zellen formatieren“, „Benutzerdefiniert“, Typ: <b>0 \"mg\"</b></li><li>D2 bis D4 markieren. Rechtsklick, „Zellen formatieren“, „Benutzerdefiniert“, Typ: <b>0 \"Bienen\"</b></li></ol>",
         text: [
           "Lade die Datei herunter und öffne sie in Excel. Klicke auf „Bearbeitung aktivieren“, falls oben ein gelber Balken erscheint. Öffne dann das Blatt <b>Einheiten anhängen</b>. Kommst du nicht weiter, hilft dir das gelbe Blatt „Hilfe“ ganz rechts.",
-          "<ol><li>Hänge an das Alter die Einheit „Jahre“ an.</li><li>Hänge an das Gewicht „kg“ an.</li><li>Hänge an das Tempo „km/h“ an.</li></ol>",
+          "<ol><li>Hänge an Spalte B die Einheit „Tage“ an.</li><li>Hänge an das Gewicht „mg“ an.</li><li>Hänge an die Anzahl „Bienen“ an.</li></ol>",
         ],
         hilfe: [
           "Markiere B2 bis B4, dann Rechtsklick und „Zellen formatieren“.",
-          "Links ganz unten steht „Benutzerdefiniert“. Lösche, was bei „Typ“ steht, und tippe 0 \"Jahre\".",
+          "Links ganz unten steht „Benutzerdefiniert“. Lösche, was bei „Typ“ steht, und tippe 0 \"Tage\".",
           "Die Anführungszeichen findest du über der Taste 2.",
         ],
       },
-      { art: "excel", titel: "Übung: Tierheim", min: 10, datei: "IT-1-6-07", loesung: "<p>B: Datum. C: 0,0 \"kg\". D: Währung. E: 0 \"Portionen\". Bello kam am 17.03.2026, Rocky am 01.06.2026.</p>", noch: true,
+      { art: "excel", titel: "Übung: Bienenvölker", min: 10, datei: "IT-1-6-07", loesung: "<p>B: Datum. C: 0,0 \"kg\". D: Währung. E: 0 \"Waben\". Das Volk Linde kam am 17.03.2026, Löwenzahn am 01.06.2026.</p>", noch: true,
         text: [
-          "Wechsle in deiner Excel-Datei zum Blatt <b>Tierheim</b>.",
-          "<ol><li>Zeige Spalte B als Datum an.</li><li>Hänge in Spalte C die Einheit „kg“ mit einer Nachkommastelle an.</li><li>Zeige Spalte D als Währung an.</li><li>Hänge in Spalte E „Portionen“ ohne Nachkommastelle an.</li><li>Verbinde den Titel A1 bis E1 und gestalte die Tabelle.</li></ol>",
+          "Wechsle in deiner Excel-Datei zum Blatt <b>Bienenvölker</b>.",
+          "<ol><li>Zeige Spalte B als Datum an.</li><li>Hänge in Spalte C die Einheit „kg“ mit einer Nachkommastelle an.</li><li>Zeige Spalte D als Währung an.</li><li>Hänge in Spalte E „Waben“ ohne Nachkommastelle an.</li><li>Verbinde den Titel A1 bis E1 und gestalte die Tabelle.</li></ol>",
         ],
         hilfe: [
           "Bearbeite immer nur eine Spalte und markiere nur die Zahlen, nicht die Überschrift.",
           "Eine Nachkommastelle heißt 0,0. Keine Nachkommastelle heißt 0.",
         ],
       },
-      { art: "excel", titel: "Übung: Rekorde", min: 10, datei: "IT-1-6-07", loesung: "<p>B: 0,00 \"m\". C: 0,0 \"s\". D: 0 \"m\". E: Prozent. Der Durchschnitt bekommt dieselbe Einheit, also m.</p>", noch: true,
+      { art: "excel", titel: "Übung: Bienen-Olympiade", min: 10, datei: "IT-1-6-07", loesung: "<p>B: 0,00 \"km\". C: 0,0 \"s\". D: 0 \"mg\". E: Prozent. Der Durchschnitt bekommt dieselbe Einheit, also km.</p>", figur: "bilder/bienen/emsi.svg", noch: true,
         text: [
-          "Wechsle in deiner Excel-Datei zum Blatt <b>Rekorde</b>.",
-          "<ol><li>Stell in Spalte B, C und D die Einheit aus der Überschrift ein und lösche sie dann aus der Überschrift.</li><li>In Spalte E steht ein Anteil. Zeige ihn in Prozent an.</li><li>Rechne in B8 den Durchschnitt nicht selbst aus. Schreib nur auf, welche Einheit er bekommt.</li></ol>",
+          "Wechsle in deiner Excel-Datei zum Blatt <b>Olympiade</b>.",
+          "<ol><li>Stell in Spalte B, C und D die Einheit aus der Überschrift ein und lösche sie dann aus der Überschrift.</li><li>In Spalte E steht ein Anteil. Zeige ihn in Prozent an.</li><li>Stell dir vor, jemand rechnet den Durchschnitt der Weitflüge aus. Welche Einheit bekommt er? Schreib sie in B9.</li></ol>",
         ],
         hilfe: [
           "Zähle bei den Weiten die Stellen hinter dem Komma: 4,62 braucht 0,00.",
           "Für den Anteil genügt der Datentyp „Prozent“.",
         ],
       },
-      { art: "blatt", titel: "Fehler verstehen", min: 5, loesung: "<ul><li>######### : Die Spalte ist zu schmal für die Zahl. Zieh sie breiter.</li><li>03. Mai: Es wurde ein Punkt statt eines Kommas getippt. Format auf Standard stellen und 3,5 neu eintippen.</li><li>12 Stück links: Excel sieht einen Text. Nur 12 eintippen und die Einheit über das Format anhängen.</li><li>007: Die Zelle ist als Zahl formatiert. Erst den Datentyp Text wählen, dann tippen.</li></ul>", blatt: 1,
+      { art: "blatt", titel: "Fehler verstehen", min: 5, loesung: "<ul><li>######### : Die Spalte ist zu schmal für die Zahl. Zieh sie breiter.</li><li>03. Mai: Es wurde ein Punkt statt eines Kommas getippt. Format auf Standard stellen und 3,5 neu eintippen.</li><li>12 Gläser links: Excel sieht einen Text. Nur 12 eintippen und die Einheit über das Format anhängen.</li><li>007: Die Zelle ist als Zahl formatiert. Erst den Datentyp Text wählen, dann tippen.</li></ul>", blatt: 1,
         text: [
           "Auf dem Arbeitsblatt stehen vier typische Pannen. Schreib zu jeder den Grund und die Lösung auf.",
         ],
@@ -653,7 +727,7 @@ THEMEN.i16.kapitel = [
       },
       { art: "aufgaben", titel: "Teste dich", min: 4,
         aufgaben: [
-          ["In B2 steht 8 mit dem Format 0 \"Punkte\". Welchen Wert hat die Zelle wirklich?", "8", "Die Einheit gehört nur zur Anzeige."],
+          ["In B2 steht 8 mit dem Format 0 \"Bienen\". Welchen Wert hat die Zelle wirklich?", "8", "Die Einheit gehört nur zur Anzeige."],
           ["Welcher Code zeigt 3 als 3,0 Liter an?", ["0 \"Liter\"", "*0,0 \"Liter\"", "0,00 \"Liter\""], "Eine Null hinter dem Komma bedeutet eine Nachkommastelle."],
           ["Mit welchem Eintrag kann Excel weiterrechnen?", ["*250 mit dem Format 0 \"g\"", "250 g als Text getippt"], "Nur der erste Eintrag ist eine Zahl."],
           ["Eine Zelle zeigt lauter Rauten #####. Was hilft?", ["Zelle löschen", "*Spalte breiter machen", "Excel neu starten"], "Die Zahl passt nicht in die Spalte."],
@@ -672,8 +746,8 @@ THEMEN.i16.kapitel = [
   // ---------- 8: Formeln ----------
   {
     titel: "Formeln", bild: "bilder/informatik/i16-8.svg", info: "Excel rechnen lassen",
-    arbeitsblatt: "IT-1-6-08", material: "Computer mit Excel und Tablet mit Stift",
-    start: "Bis jetzt war Excel nur eine schöne Liste. Ab heute rechnet es für dich, und zwar schneller als jeder Taschenrechner.",
+    arbeitsblatt: "IT-1-6-08", figur: "bilder/bienen/bruno.svg", material: "Computer mit Excel und Tablet mit Stift",
+    start: "Bär Bruno steht am Honigstand und will zwölf Gläser. Was macht das? Bis jetzt war Excel nur ein hübsches Regal. Ab heute rechnet es, und zwar schneller als jeder Taschenrechner.",
     schritte: [
       { art: "excel", titel: "Mit und ohne Gleichheitszeichen", min: 6, info: "Tippe alles genau so ein. Schreib auf dein Arbeitsblatt, was danach in den Zellen steht.", datei: "IT-1-6-08", loesung: "<ol><li>A1: <b>6</b></li><li>A2: <b>3</b></li><li>A3: <b>6+3</b></li><li>C1: <b>=6+3</b></li><li>C2: <b>=6*3</b></li><li>C3: <b>=A1+A2</b></li><li>C4: <b>=A1/A2</b></li></ol>", kontrolle: {"frage": "Kontrollzahl: Was steht in C4?", "code": "2"}, blatt: 1,
         text: [
@@ -695,7 +769,7 @@ THEMEN.i16.kapitel = [
           ["hoch", "^"],
         ],
       },
-      { art: "blatt", titel: "Rechne wie Excel", min: 5, kontrolle: {"frage": "Kontrollzahl (Summe der vier Ergebnisse)", "code": "51"}, loesung: "<p>Fläche 20, Umfang 18, Rest 6, Hälfte 7. Zusammen 51. Kinokarten: =7*B1</p>", blatt: 3,
+      { art: "blatt", titel: "Rechne wie Excel", min: 5, kontrolle: {"frage": "Kontrollzahl (Summe der vier Ergebnisse)", "code": "51"}, loesung: "<p>Fläche 20, Umfang 18, Rest 6, Hälfte 7. Zusammen 51. Brunos Honig: =12*B1</p>", blatt: 3,
         text: [
           "Auf dem Arbeitsblatt stehen zwei kleine Tabellen mit Formeln. Trage ein, welche Werte Excel anzeigt.",
           "Zähle deine vier Ergebnisse zusammen. Das ist deine Kontrollzahl.",
@@ -725,10 +799,10 @@ THEMEN.i16.kapitel = [
           "Tippe =, klicke eine Zelle an, tippe das Rechenzeichen, klicke die nächste Zelle an, drücke Enter.",
         ],
       },
-      { art: "excel", titel: "Kiosk: Formeln durch Anklicken", min: 4, info: "Tippe nur =, * und +. Klicke die Zellen an.", datei: "IT-1-6-08", loesung: "<ol><li>D2: <b>=B2*C2</b></li><li>D3: <b>=B3*C3</b></li><li>D4: <b>=B4*C4</b></li><li>D5: <b>=D2+D3+D4</b></li></ol>", kontrolle: {"frage": "Kontrollzahl: Was steht in D5?", "code": "33,8"}, noch: true,
+      { art: "excel", titel: "Bruno kauft ein", min: 4, info: "Tippe nur =, * und +. Klicke die Zellen an.", datei: "IT-1-6-08", loesung: "<ol><li>D2: <b>=B2*C2</b></li><li>D3: <b>=B3*C3</b></li><li>D4: <b>=B4*C4</b></li><li>D5: <b>=D2+D3+D4</b></li></ol>", kontrolle: {"frage": "Kontrollzahl: Was steht in D5?", "code": "99"}, noch: true,
         text: [
-          "Wechsle in deiner Excel-Datei zum Blatt <b>Kiosk Formeln durch Anklicken</b>.",
-          "<ol><li>D2: Kosten der Brezeln</li><li>D3: Kosten für den Saft</li><li>D4: Kosten der Müslis</li><li>D5: alles zusammen</li></ol>",
+          "Wechsle in deiner Excel-Datei zum Blatt <b>Bruno kauft ein</b>.",
+          "<ol><li>D2: Kosten für den Honig</li><li>D3: Kosten für die Kerzen</li><li>D4: Kosten für die Honigbrote</li><li>D5: alles zusammen</li></ol>",
         ],
         hilfe: [
           "Kosten sind Preis mal Anzahl.",
@@ -736,13 +810,13 @@ THEMEN.i16.kapitel = [
           "So fangen die Formeln an:<ul><li>D2: =B2*<i class=\"loch\"></i></li><li>D3: =B3*<i class=\"loch\"></i></li><li>D4: =B4*<i class=\"loch\"></i></li><li>D5: =D2+D3+<i class=\"loch\"></i></li></ul>",
         ],
       },
-      { art: "excel", titel: "In Excel: Kino und Taschengeld", min: 14, datei: "IT-1-6-08", loesung: "<ul><li>D4:D7: <b>=B4*C4</b> (nach unten oder rechts ziehen)</li><li>D9: <b>=D4+D5+D6+D7</b></li></ul><p>Taschengeld: E4 =B4+C4-D4. Garten: D4 =B4*C4 und E4 =2*B4+2*C4.</p>", kontrolle: {"frage": "Kontrollzahl: Was steht auf dem Blatt „Kino“ in D9? (ohne €)", "code": "220,3"}, noch: true,
+      { art: "excel", titel: "In Excel: Honigstand und Taschengeld", min: 14, datei: "IT-1-6-08", loesung: "<ul><li>D4:D7: <b>=B4*C4</b> (nach unten oder rechts ziehen)</li><li>D9: <b>=D4+D5+D6+D7</b></li></ul><p>Taschengeld: E4 =B4+C4-D4. Garten: D4 =B4*C4 und E4 =2*B4+2*C4.</p>", kontrolle: {"frage": "Kontrollzahl: Was steht auf dem Blatt „Honigstand“ in D9? (ohne €)", "code": "214,6"}, noch: true,
         text: [
-          "Wechsle in deiner Excel-Datei zum Blatt <b>Kino</b>.",
-          "<ol><li>Blatt „Kino“: Berechne in den gelben Zellen die Kosten jeder Zeile und die Summe. Richtige Zellen werden grün.</li><li>Blatt „Taschengeld“: Berechne für jeden Monat, was übrig bleibt.</li><li>Blatt „Garten“: Berechne Flächen und Umfänge.</li><li>Ändere danach einen Preis und beobachte, was passiert.</li></ol>",
+          "Wechsle in deiner Excel-Datei zum Blatt <b>Honigstand</b>.",
+          "<ol><li>Blatt „Honigstand“: Berechne in den gelben Zellen die Einnahme jeder Zeile und die Summe. Richtige Zellen werden grün.</li><li>Blatt „Taschengeld“: Berechne für jeden Monat, was übrig bleibt.</li><li>Blatt „Garten“: Berechne Flächen und Umfänge.</li><li>Ändere danach einen Preis und beobachte, was passiert.</li></ol>",
         ],
         hilfe: [
-          "Überlege zuerst mit echten Zahlen: 14 Karten zu 8,50 €. Welche Rechnung ist das?",
+          "Überlege zuerst mit echten Zahlen: 14 Gläser zu 7 €. Welche Rechnung ist das?",
           "Schreib die Formel nur in die erste gelbe Zelle und zieh sie nach unten.",
           "So fangen die Formeln an:<ul><li>D4: =B4*<i class=\"loch\"></i></li><li>D9: =D4+D5+D6+<i class=\"loch\"></i></li></ul>",
         ],
@@ -751,7 +825,7 @@ THEMEN.i16.kapitel = [
         aufgaben: [
           ["Welche Eingabe rechnet Excel aus?", ["A1+A2", "*=A1+A2", "Summe A1 A2"], "Ohne Gleichheitszeichen ist es nur Text."],
           ["A1 ist 10, A2 ist 4. Was ergibt =A1-A2*2?", "2", "Punkt vor Strich: 4 · 2 = 8, dann 10 − 8 = 2."],
-          ["Warum schreibt man =B2*C2 und nicht =0,9*12?", ["Es sieht besser aus", "*Bei neuen Werten stimmt das Ergebnis automatisch"], "Die Formel holt sich immer den aktuellen Inhalt der Zellen."],
+          ["Warum schreibt man =B2*C2 und nicht =7*12?", ["Es sieht besser aus", "*Bei neuen Werten stimmt das Ergebnis automatisch"], "Die Formel holt sich immer den aktuellen Inhalt der Zellen."],
         ],
       },
       { art: "excel", titel: "Der Kassenbon", info: "Hier brauchst du mehrere Rechenarten.", datei: "IT-1-6-08", loesung: "<ol><li>B4: <b>=B2-B3</b></li><li>B6: <b>=B5-B4</b></li><li>B7: <b>=B4/4</b></li></ol>", kontrolle: {"frage": "Kontrollzahl: Was steht in B7?", "code": "3,35"}, zusatz: "Für Schnelle", noch: true,
@@ -766,73 +840,136 @@ THEMEN.i16.kapitel = [
     ],
   },
 
-  // ---------- 9: Wiederholung ----------
+  // ---------- 9: Rechenwege planen ----------
   {
-    titel: "Wiederholung", bild: "bilder/informatik/i16-9.svg", info: "Alles bis zu den Formeln",
-    arbeitsblatt: "IT-1-6-09", material: "Computer mit Excel und Tablet mit Stift",
-    start: "Halbzeit! Heute findest du heraus, was schon sitzt und was du noch einmal üben solltest.",
+    titel: "Rechenwege planen", bild: "bilder/informatik/i16-9.svg", info: "Modelle: Datenfluss und Struktogramm",
+    arbeitsblatt: "IT-1-6-09", figur: "bilder/bienen/baubiene.svg", material: "Computer mit Excel und Tablet mit Stift",
+    start: "Halbzeit! Und schon wird es kniffliger: Bruno hat einen Gutschein, und Emsi will wissen, wie viel Nektar sie am Tag schafft. Wer hier sofort lostippt, verrechnet sich. Baubienen machen zuerst einen Plan.",
     schritte: [
-      { art: "memo", titel: "Begriffe", min: 4,
+      { art: "memo", titel: "Weißt du es noch?", min: 4,
         paare: [
           ["B7", "Adresse einer Zelle"],
           ["=A1*2", "Formel"],
           ["19,90 €", "Währung"],
-          ["0 \"Stück\"", "eigenes Format"],
+          ["0 \"Gläser\"", "eigenes Format"],
           ["Ausfüllkästchen", "setzt Reihen fort"],
           ["Namenfeld", "zeigt die Adresse"],
         ],
       },
-      { art: "excel", titel: "Gestalten und ausfüllen", min: 6, datei: "IT-1-6-09", loesung: "<ol><li>A1 bis B1 markieren. Auf „Start“ wählst du „Verbinden und zentrieren“ und „Fett“ (F).</li><li>A3: Montag. Am Ausfüllkästchen bis A7 ziehen.</li><li>B3: 10, darunter 15. Beide Zellen markieren und am Ausfüllkästchen bis B7 ziehen.</li><li>A2 bis B7 markieren. Auf „Start“ wählst du „Alle Rahmenlinien“.</li></ol>",
+      { art: "lies", titel: "Erst denken, dann tippen", min: 3, bild: "bilder/bienen/formelbau.svg", alt: "Datenflussdiagramm: B2 und C2 fließen in ein Oval mit mal, heraus kommt D2. Daneben die Formel =B2*C2",
         text: [
-          "Lade die Datei herunter und öffne sie in Excel. Klicke auf „Bearbeitung aktivieren“, falls oben ein gelber Balken erscheint. Öffne dann das Blatt <b>Gestalten und ausfüllen</b>. Kommst du nicht weiter, hilft dir das gelbe Blatt „Hilfe“ ganz rechts.",
-          "<ol><li>Titel verbinden und fett machen</li><li>A3 bis A7: Wochentage ausfüllen</li><li>B3 bis B7: jeden Tag 5 Bahnen mehr</li><li>Rahmen um A2 bis B7</li></ol>",
+          "Ein <b>Modell</b> zeigt nur, was für die Lösung wichtig ist. Brunos Lieblingsfarbe gehört nicht dazu. Für Rechnungen nimmt man gern ein <b>Datenflussdiagramm</b>:",
+          "<ul><li><b>Rechteck:</b> ein Wert, der hineinkommt oder herauskommt</li><li><b>Oval:</b> ein Rechenschritt</li><li><b>Pfeil:</b> Hier fließen die Daten weiter.</li></ul>",
+          "Liest du das Diagramm von oben nach unten, wird daraus die Formel.",
         ],
         hilfe: [
-          "Für die Bahnen stehen schon zwei Startwerte da. Markiere beide und zieh.",
+          "Rechteck: eine Zahl, die du kennst oder suchst. Oval: was du damit rechnest. Pfeil: wohin es weitergeht.",
         ],
       },
-      { art: "blatt", titel: "Dein Wiederholungsblatt", min: 11, loesung: "<ul><li>1: a) Namenfeld, b) Bearbeitungsleiste</li><li>2: a) automatisch ausfüllen, b) Spaltenbreite ändern</li><li>3: Währung, Prozent, Datum</li><li>4: =B1*C1, =B2*C2, =B2-B1, =C1+C2</li><li>5: 12, 16, 20 und Fr, Sa, So und 40, 35, 30</li></ul>", blatt: 1,
+      { art: "spiel", titel: "Honigfluss", min: 8, info: "Bau aus dem Text ein Datenflussdiagramm. Dann fließt der Honig, und du findest die Formel.", wort: "Baue", name: "fluss",
+        daten: {
+          aufgaben: [
+            {
+              t: "Bruno kauft <b>12 Gläser</b> Honig. Ein Glas kostet <b>7 €</b>. Was muss er bezahlen?",
+              ein: [["Preis", "B2", "7 €"], ["Anzahl", "B3", "12"]],
+              ops: ["mal"],
+              aus: ["Kosten", "B4", "84 €"],
+              zuviel: ["plus", "Brunos Alter"],
+              formeln: ["=B2*B3", "=B2+B3", "B2*B3"],
+            },
+            {
+              t: "Im Regal stehen <b>34 Gläser</b>. Am Sommerfest werden <b>19</b> verkauft. Wie viele bleiben übrig?",
+              ein: [["Vorrat", "B2", "34"], ["verkauft", "B3", "19"]],
+              ops: ["minus"],
+              aus: ["Rest", "B4", "15"],
+              zuviel: ["plus", "mal"],
+              fest: true,
+              formeln: ["=B2-B3", "=B3-B2", "=B2+B3"],
+            },
+            {
+              t: "Vier Völker sammeln zusammen <b>96 kg</b> Honig. Wie viel ist das im Schnitt je Volk?",
+              ein: [["Ernte", "B2", "96 kg"], ["Völker", "B3", "4"]],
+              ops: ["geteilt"],
+              aus: ["je Volk", "B4", "24 kg"],
+              zuviel: ["mal", "minus"],
+              fest: true,
+              formeln: ["=B2/B3", "=B3/B2", "=B2:B3"],
+            },
+            {
+              t: "Bruno kauft wieder <b>12 Gläser</b> zu je <b>7 €</b>. Heute hat er einen <b>Gutschein über 10 €</b>.",
+              ein: [["Preis", "B2", "7 €"], ["Anzahl", "B3", "12"], ["Gutschein", "B4", "10 €"]],
+              ops: ["mal", "minus"],
+              aus: ["zu zahlen", "B5", "74 €"],
+              zuviel: ["plus"],
+              formeln: ["=B2*B3-B4", "=B2*(B3-B4)", "=B2+B3-B4"],
+              danach: "Erst mal, dann minus. Punkt vor Strich passt hier genau.",
+            },
+            {
+              t: "Emsi fliegt vormittags <b>8-mal</b> und nachmittags <b>6-mal</b>. Jeder Flug bringt <b>40 mg</b> Nektar. Wie viel ist das am ganzen Tag?",
+              ein: [["vormittags", "B2", "8"], ["nachmittags", "B3", "6"], ["je Flug", "B4", "40 mg"]],
+              ops: ["plus", "mal"],
+              aus: ["Nektar", "B5", "560 mg"],
+              zuviel: ["minus"],
+              formeln: ["=(B2+B3)*B4", "=B2+B3*B4", "=B2*B3*B4"],
+            },
+          ],
+          ende: "Erst der Plan, dann die Formel. So machen es Profis.",
+        },
+      },
+      { art: "blatt", titel: "Zeichne den Plan", min: 7, kontrolle: {"frage": "Kontrollzahl (Summe beider Ergebnisse)", "code": "32"}, loesung: "<p>a) 6 und 2 fließen in „mal“. Das Ergebnis und die 20 fließen in „minus“: 20 − 6 · 2 = 8 €.</p><p>b) Alle drei Werte fließen in „plus“, dann kommt „geteilt durch 3“: (24 + 31 + 17) : 3 = 24.</p>", blatt: 1,
         text: [
-          "Bearbeite das Arbeitsblatt alleine und ohne Hilfe.",
-          "Vergleiche danach mit der Lösung und verbessere in einer anderen Farbe.",
+          "Auf dem Arbeitsblatt stehen zwei Aufgaben. Zeichne zu jeder ein Datenflussdiagramm: Rechtecke für Werte, Ovale für Rechenschritte.",
+          "Schreib dann eine Formel mit Zahlen auf und rechne. Die Summe beider Ergebnisse ist deine Kontrollzahl.",
         ],
         hilfe: [
-          "Frage 1: Die Adresse steht links oben, die Formel rechts daneben.",
-          "Frage 4: In B steht der Preis, in C die Anzahl. Kosten sind Preis mal Anzahl.",
-          "Frage 5: Schau auf den Abstand zwischen den ersten zwei Werten.",
+          "Unterstreiche im Text alle Zahlen. Jede kommt in ein Rechteck.",
+          "Zu a): Rechne zuerst aus, was die Schläuche kosten. Zieh das dann vom Geld ab.",
+          "Zu b): Durchschnitt heißt: alles zusammenzählen, dann durch die Anzahl teilen.",
         ],
       },
-      { art: "finde", titel: "Welche Eingaben sind falsch?", min: 4, info: "Die Preise stehen in B2 bis B4, die Mengen in C2 bis C4.",
-        teile: [
-          ["=B2*C2", ""],
-          ["B3*C3", "Das Gleichheitszeichen fehlt."],
-          ["=B4xC4", "Mal schreibt man in Excel mit einem Stern: *"],
-          ["=(B2+B3)/2", ""],
-          ["=2B+C3", "Eine Adresse beginnt mit dem Buchstaben: B2"],
-          ["=B2:C2", "Der Doppelpunkt teilt nicht. Geteilt schreibt man mit /."],
-          ["=C2+C3+C4", ""],
-        ],
-      },
-      { art: "excel", titel: "Klassenkasse", min: 7, info: "Rechne mit Formeln. Klicke die Zellen an.", datei: "IT-1-6-09", loesung: "<ol><li>D2: <b>=B2*C2</b>, dann am Ausfüllkästchen bis D4 ziehen</li><li>D5: <b>=D2+D3+D4</b></li><li>D7: <b>=D5-D6</b></li></ol>", kontrolle: {"frage": "Kontrollzahl: Was steht in D7?", "code": "86,5"}, noch: true,
+      { art: "excel", titel: "Vom Plan zur Formel", min: 6, info: "Jetzt kommen deine beiden Pläne in die Tabelle.", datei: "IT-1-6-09", loesung: "<ol><li>B5: <b>=B4-B2*B3</b></li><li>Ohne Klammer würde nur die letzte Zahl geteilt. B9: <b>=(B6+B7+B8)/3</b></li></ol>", kontrolle: {"frage": "Kontrollzahl: Was steht in B9?", "code": "24"},
         text: [
-          "Wechsle in deiner Excel-Datei zum Blatt <b>Klassenkasse</b>.",
-          "<ol><li>D2 bis D4: Einnahme jeder Sorte</li><li>D5: alle Einnahmen</li><li>D7: Gewinn nach Abzug der Zutaten</li></ol>",
+          "Lade die Datei herunter und öffne sie in Excel. Klicke auf „Bearbeitung aktivieren“, falls oben ein gelber Balken erscheint. Öffne dann das Blatt <b>Vom Plan zur Formel</b>. Kommst du nicht weiter, hilft dir das gelbe Blatt „Hilfe“ ganz rechts.",
+          "<ol><li>B5: Wie viel Geld bleibt übrig?</li><li>B9: Durchschnitt der drei Klassen</li></ol>",
         ],
         hilfe: [
-          "Einnahme ist Preis mal Anzahl. Gewinn ist Summe minus Zutaten.",
-          "So fangen die Formeln an:<ul><li>D2: =B2*<i class=\"loch\"></i></li><li>D5: =D2+D3+<i class=\"loch\"></i></li><li>D7: =D5-<i class=\"loch\"></i></li></ul>",
+          "Lies deinen Plan von oben nach unten und klicke dabei die Zellen an.",
+          "Rechne zuerst plus, dann geteilt? Dann brauchst du eine Klammer.",
+          "So fangen die Formeln an:<ul><li>B5: =B4-B2*<i class=\"loch\"></i></li><li>B9: =(<i class=\"loch\"></i>+B7+B8)/3</li></ul>",
         ],
       },
-      { art: "aufgaben", titel: "Quiz", min: 5,
+      { art: "lies", titel: "Drei Modelle für eine Aufgabe", min: 2,
+        text: [
+          "Es gibt nicht nur ein Modell. Welches passt, hängt davon ab, was du zeigen willst:",
+          "<ul><li><b>Datenflussdiagramm:</b> Woher kommen die Werte, und was passiert mit ihnen?</li><li><b>Struktogramm:</b> Was mache ich zuerst, was danach? Die Schritte stehen untereinander wie in einem Rezept.</li><li><b>Aktivitätsdiagramm:</b> Schritte mit Pfeilen, von einem Startpunkt bis zu einem Endpunkt.</li></ul>",
+        ],
+        hilfe: [
+          "Datenfluss: Was kommt woher? Struktogramm: Kästen untereinander, von oben nach unten. Aktivitätsdiagramm: Kästen mit Pfeilen, Start und Ende.",
+        ],
+      },
+      { art: "paare", titel: "Welches Modell ist das?", min: 2, bilder: true,
+        paare: [
+          ["<img style=\"width:100%;max-width:200px\" src=\"bilder/bienen/modell-fluss.svg\" alt=\"Preis und Anzahl fließen in mal, heraus kommen die Kosten\">", "Datenflussdiagramm"],
+          ["<img style=\"width:100%;max-width:200px\" src=\"bilder/bienen/modell-struktogramm.svg\" alt=\"Vier Kästen direkt untereinander\">", "Struktogramm"],
+          ["<img style=\"width:100%;max-width:200px\" src=\"bilder/bienen/modell-aktivitaet.svg\" alt=\"Startpunkt, drei Schritte mit Pfeilen, Endpunkt\">", "Aktivitätsdiagramm"],
+        ],
+      },
+      { art: "spiel", titel: "Struktogramm sortieren", min: 4, info: "Bruno bezahlt mit seinem Gutschein und einem 100-Euro-Schein. Bring die Schritte in die richtige Reihenfolge.", wort: "Ordne", name: "reihe",
+        daten: {
+          stapel: true,
+          dinge: ["Preis, Anzahl und Gutschein eingeben", "Kosten = Preis mal Anzahl", "zu zahlen = Kosten minus Gutschein", "Rückgeld = 100 € minus zu zahlen", "Rückgeld anzeigen"],
+          fertig: "So gestapelt sind die fünf Kästen ein fertiges Struktogramm.",
+        },
+      },
+      { art: "aufgaben", titel: "Teste dich", min: 4,
         aufgaben: [
-          ["Welche Adresse hat die Zelle zwei Spalten rechts von B4?", "D4", "B, C, D: zwei Schritte nach rechts."],
-          ["Welche Formel berechnet den Mittelwert von A1 und A2?", ["=A1+A2/2", "*=(A1+A2)/2"], "Ohne Klammer würde nur A2 geteilt."],
-          ["Startwerte 12 und 9. Welche Zahl steht in der vierten Zelle?", "3", "12, 9, 6, 3."],
-          ["In A1 steht 4, in B1 =A1*5. Du änderst A1 in 6. Was zeigt B1?", "30", "6 · 5 = 30, die Formel rechnet sofort neu."],
-          ["Eine Zelle zeigt 40 %. Welcher Wert steckt darin?", "0,4", "40 % sind 40 Hundertstel."],
+          ["Was kommt im Datenflussdiagramm in ein Oval?", ["ein Preis", "*ein Rechenschritt", "das Ergebnis"], "Werte und Ergebnisse stehen in Rechtecken."],
+          ["In B2 steht der Preis, in B3 die Anzahl, in B4 ein Gutschein. Welche Formel stimmt?", ["=B2*(B3-B4)", "*=B2*B3-B4", "=B4-B2*B3"], "Erst mal, dann den Gutschein abziehen."],
+          ["Welche Formel berechnet den Durchschnitt von A1 und A2?", ["=A1+A2/2", "*=(A1+A2)/2"], "Ohne Klammer würde nur A2 geteilt."],
+          ["Wozu ist ein Modell gut?", ["*Es zeigt nur das Wichtige und hilft beim Planen", "Es sieht hübsch aus", "Excel rechnet damit schneller"], "Mit einem Plan im Kopf tippst du die richtige Formel."],
         ],
       },
-      { art: "blatt", titel: "Wie sicher bist du?", min: 5, blatt: 2,
+      { art: "blatt", titel: "Halbzeit: Wie sicher bist du?", min: 4, blatt: 2,
         text: [
           "Kreuze auf dem Arbeitsblatt an, wie sicher du dich fühlst.",
           "Geh dann zu dem Kapitel zurück, das du noch üben möchtest.",
@@ -856,13 +993,13 @@ THEMEN.i16.kapitel = [
   // ---------- 10: Die Funktion SUMME ----------
   {
     titel: "Die Funktion SUMME", bild: "bilder/informatik/i16-10.svg", info: "Viele Zahlen auf einmal addieren",
-    arbeitsblatt: "IT-1-6-10", material: "Computer mit Excel und Tablet mit Stift",
-    start: "=B2+B3+B4+B5+B6+B7+B8 … Das geht auch kürzer. Viel kürzer.",
+    arbeitsblatt: "IT-1-6-10", figur: "bilder/bienen/emsi.svg", material: "Computer mit Excel und Tablet mit Stift",
+    start: "=B2+B3+B4+B5+B6+B7+B8 … Emsi hat schon Blasen an allen sechs Füßen. Das geht auch kürzer. Viel kürzer. Summ, summ, SUMME!",
     schritte: [
-      { art: "excel", titel: "Der mühsame Weg", min: 4, info: "Addiere die sechs Werte mit Pluszeichen.", datei: "IT-1-6-10", loesung: "<ol><li>B8: <b>=B2+B3+B4+B5+B6+B7</b></li></ol>", kontrolle: {"frage": "Kontrollzahl: Was steht in B8?", "code": "319"},
+      { art: "excel", titel: "Der mühsame Weg", min: 4, info: "Addiere die sechs Werte mit Pluszeichen.", datei: "IT-1-6-10", loesung: "<ol><li>B8: <b>=B2+B3+B4+B5+B6+B7</b></li></ol>", kontrolle: {"frage": "Kontrollzahl: Was steht in B8?", "code": "3190"},
         text: [
           "Lade die Datei herunter und öffne sie in Excel. Klicke auf „Bearbeitung aktivieren“, falls oben ein gelber Balken erscheint. Öffne dann das Blatt <b>Der mühsame Weg</b>. Kommst du nicht weiter, hilft dir das gelbe Blatt „Hilfe“ ganz rechts.",
-          "<ol><li>B8: Addiere alle Flaschen aus B2 bis B7.</li></ol>",
+          "<ol><li>B8: Addiere den Honig aus B2 bis B7.</li></ol>",
         ],
         hilfe: [
           "Beginne mit =, klicke B2 an, tippe +, klicke B3 an und so weiter bis B7.",
@@ -871,7 +1008,7 @@ THEMEN.i16.kapitel = [
       },
       { art: "lies", titel: "Funktionen sind fertige Helfer", min: 3,
         text: [
-          "Für häufige Rechnungen hat Excel <b>Funktionen</b> eingebaut. Die bekannteste heißt <b>SUMME</b>. Statt vieler Pluszeichen schreibst du:",
+          "Für häufige Rechnungen hat Excel <b>Funktionen</b> eingebaut. Die bekannteste ist das Lieblingswort aller Bienen: <b>SUMME</b>. Statt vieler Pluszeichen schreibst du:",
           "<p class=\"gross-text\"><b>=SUMME(B2:B7)</b></p>",
           "Zuerst das Gleichheitszeichen, dann der Name, dann runde Klammern. In den Klammern stehen die <b>Argumente</b>: Damit soll die Funktion rechnen.",
           "Der <b>Doppelpunkt</b> bedeutet „bis“: alle Zellen von B2 bis B7. Das <b>Semikolon</b> trennt einzelne Zellen: =SUMME(B2;B5;B7) addiert nur diese drei.",
@@ -881,18 +1018,25 @@ THEMEN.i16.kapitel = [
         ],
       },
       { art: "luecke", titel: "So ist eine Funktion aufgebaut", min: 5, info: "Setze hier die Wörter ein. Wenn alles stimmt, überträgst du sie auf dein Arbeitsblatt.", text: "Eine Funktion beginnt wie jede Formel mit einem [[Gleichheitszeichen]]. Danach kommen der [[Name]] der Funktion und runde [[Klammern]]. Darin stehen die [[Argumente]]. Ein [[Doppelpunkt]] zwischen zwei Adressen bedeutet „bis“. Einzelne Zellen trennt man mit einem [[Semikolon]].", stopp: "Besprecht den Lückentext in der Klasse.", blatt: 1 },
-      { art: "paare", titel: "Welche Zellen sind gemeint?", min: 3,
-        paare: [
-          ["=SUMME(A1:A4)", "A1, A2, A3 und A4"],
-          ["=SUMME(A1;A4)", "nur A1 und A4"],
-          ["=SUMME(A1:C1)", "A1, B1 und C1"],
-          ["=SUMME(A1:B2)", "A1, B1, A2 und B2"],
-        ],
+      { art: "spiel", titel: "Emsi sammelt", min: 5, info: "Emsi leert nur die Zellen, die in der Klammer stehen. Zeig ihr, welche das sind.", wort: "Sammle", name: "wiese",
+        daten: {
+          sp: 5,
+          ze: 5,
+          werte: [[4, 6, 3, 5, 2], [7, 1, 8, 2, 6], [3, 9, 2, 4, 1], [5, 2, 6, 3, 8], [1, 7, 4, 9, 5]],
+          runden: [
+            { art: "formel", ziel: "B2:B4", t: "=SUMME(B2:B4)" },
+            { art: "formel", ziel: "A1:D1", t: "=SUMME(A1:D1)" },
+            { art: "formel", ziel: "A5;C5;E5", t: "=SUMME(A5;C5;E5)" },
+            { art: "formel", ziel: "C2:D3", t: "=SUMME(C2:D3)" },
+            { art: "formel", ziel: "A2:A4;E1", t: "=SUMME(A2:A4;E1)" },
+          ],
+          ende: "Der Korb ist voll.",
+        },
       },
-      { art: "excel", titel: "Kürzer geht es nicht", min: 5, info: "Tippe =SUMME( und zieh dann mit der Maus über die Zellen. Schließe mit einer Klammer.", datei: "IT-1-6-10", loesung: "<ol><li>B5: <b>=SUMME(B2:B4)</b>, dann am Ausfüllkästchen bis C5 ziehen</li><li>D2: <b>=SUMME(B2:C2)</b>, dann am Ausfüllkästchen bis D4 ziehen</li><li>D5: <b>=SUMME(D2:D4)</b></li></ol>", kontrolle: {"frage": "Kontrollzahl: Was steht in D5?", "code": "45"}, noch: true,
+      { art: "excel", titel: "Kürzer geht es nicht", min: 5, info: "Tippe =SUMME( und zieh dann mit der Maus über die Zellen. Schließe mit einer Klammer.", datei: "IT-1-6-10", loesung: "<ol><li>B5: <b>=SUMME(B2:B4)</b>, dann am Ausfüllkästchen bis C5 ziehen</li><li>D2: <b>=SUMME(B2:C2)</b>, dann am Ausfüllkästchen bis D4 ziehen</li><li>D5: <b>=SUMME(D2:D4)</b></li></ol>", kontrolle: {"frage": "Kontrollzahl: Was steht in D5?", "code": "36"}, noch: true,
         text: [
           "Wechsle in deiner Excel-Datei zum Blatt <b>Kürzer geht es nicht</b>.",
-          "<ol><li>B5 und C5: Tore jeder Runde</li><li>D2 bis D4: Tore jeder Person</li><li>D5: alle Tore</li></ol>",
+          "<ol><li>B5 und C5: Flüge am Vormittag und am Nachmittag</li><li>D2 bis D4: Flüge von jeder und jedem</li><li>D5: alle Flüge</li></ol>",
         ],
         hilfe: [
           "Tippe =SUMME( und zieh mit gedrückter Maustaste über die Zahlen. Dann ) und Enter.",
@@ -944,10 +1088,10 @@ THEMEN.i16.kapitel = [
   // ---------- 11: Weitere Funktionen ----------
   {
     titel: "Weitere Funktionen", bild: "bilder/informatik/i16-11.svg", info: "ANZAHL, MITTELWERT, MIN und MAX",
-    arbeitsblatt: "IT-1-6-11", material: "Computer mit Excel und Tablet mit Stift",
-    start: "Wer hat am weitesten geworfen? Wie viel Schlaf bekommst du im Durchschnitt? Vier kleine Funktionen kennen die Antwort.",
+    arbeitsblatt: "IT-1-6-11", figur: "bilder/bienen/larve.svg", material: "Computer mit Excel und Tablet mit Stift",
+    start: "Wer ist im Stock am schwersten? Wie viel schläft Dirk im Durchschnitt? Vier kleine Funktionen kennen die Antwort. Die kleinste heißt MIN und fühlt sich ganz groß.",
     schritte: [
-      { art: "excel", titel: "Drei Funktionen im Vergleich", min: 5, info: "Achte darauf, was mit den leeren Zellen passiert.", datei: "IT-1-6-11", loesung: "<ol><li>D2: <b>=SUMME(B2:B6)</b></li><li>D3: <b>=ANZAHL(B2:B6)</b></li><li>D4: <b>=MITTELWERT(B2:B6)</b></li></ol>", kontrolle: {"frage": "Kontrollzahl: Was steht in D4?", "code": "7,5"},
+      { art: "excel", titel: "Drei Funktionen im Vergleich", min: 5, info: "Am Mittwoch hat Dirk nichts eingetragen. Er hat verschlafen. Achte darauf, was mit der leeren Zelle passiert.", datei: "IT-1-6-11", loesung: "<ol><li>D2: <b>=SUMME(B2:B6)</b></li><li>D3: <b>=ANZAHL(B2:B6)</b></li><li>D4: <b>=MITTELWERT(B2:B6)</b></li></ol>", kontrolle: {"frage": "Kontrollzahl: Was steht in D4?", "code": "17,5"}, figur: "bilder/bienen/dirk-schlaeft.svg",
         text: [
           "Lade die Datei herunter und öffne sie in Excel. Klicke auf „Bearbeitung aktivieren“, falls oben ein gelber Balken erscheint. Öffne dann das Blatt <b>Drei Funktionen im Vergleich</b>. Kommst du nicht weiter, hilft dir das gelbe Blatt „Hilfe“ ganz rechts.",
           "<ol><li>D2: Summe der Stunden</li><li>D3: =ANZAHL(B2:B6)</li><li>D4: =MITTELWERT(B2:B6)</li></ol>",
@@ -958,7 +1102,7 @@ THEMEN.i16.kapitel = [
         ],
       },
       { art: "luecke", titel: "Merke dir die Funktionen", min: 4, info: "Setze hier die Wörter ein. Wenn alles stimmt, überträgst du sie auf dein Arbeitsblatt.", text: "Die Funktion [[SUMME]] addiert alle Werte. [[ANZAHL]] zählt, in wie vielen Zellen eine Zahl steht. [[MITTELWERT]] berechnet den [[Durchschnitt]]. Leere Zellen werden dabei [[übersprungen]].", blatt: 1 },
-      { art: "excel", titel: "Der kleinste und der größte Wert", min: 4, info: "Auch negative Zahlen sind dabei.", datei: "IT-1-6-11", loesung: "<ol><li>D2: <b>=MIN(B2:B8)</b></li><li>D3: <b>=MAX(B2:B8)</b></li><li>D4: <b>=D3-D2</b></li></ol>", kontrolle: {"frage": "Kontrollzahl: Was steht in D4?", "code": "11"}, noch: true,
+      { art: "excel", titel: "Der kleinste und der größte Wert", min: 4, info: "Eine Januarwoche auf dem Schuldach. Auch negative Zahlen sind dabei.", datei: "IT-1-6-11", loesung: "<ol><li>D2: <b>=MIN(B2:B8)</b></li><li>D3: <b>=MAX(B2:B8)</b></li><li>D4: <b>=D3-D2</b></li></ol>", kontrolle: {"frage": "Kontrollzahl: Was steht in D4?", "code": "11"}, figur: "bilder/bienen/helga.svg", noch: true,
         text: [
           "Wechsle in deiner Excel-Datei zum Blatt <b>Temperaturen</b>.",
           "<ol><li>D2: kleinster Wert mit MIN</li><li>D3: größter Wert mit MAX</li><li>D4: Unterschied zwischen beiden</li></ol>",
@@ -968,13 +1112,67 @@ THEMEN.i16.kapitel = [
           "So fangen die Formeln an:<ul><li>D2: =MIN(B2:<i class=\"loch\"></i>)</li><li>D3: =MAX(B2:<i class=\"loch\"></i>)</li><li>D4: =D3-<i class=\"loch\"></i></li></ul>",
         ],
       },
-      { art: "paare", titel: "Welche Funktion hilft?", min: 3,
-        paare: [
-          ["Wie viele haben abgegeben?", "ANZAHL"],
-          ["Wie weit war der beste Wurf?", "MAX"],
-          ["Welche Zeit war die schnellste?", "MIN"],
-          ["Wie viel Geld ist es insgesamt?", "SUMME"],
-          ["Welche Note ist der Durchschnitt?", "MITTELWERT"],
+      { art: "spiel", titel: "Wen fragst du?", min: 5, info: "Fünf Fragen aus dem Stock. Welche Funktion kennt die Antwort?", wort: "Berate", name: "beratung",
+        daten: {
+          frage: "Welche Funktion hilft?",
+          wahl: ["SUMME", "ANZAHL", "MITTEL&shy;WERT", "MIN", "MAX"],
+          kunden: [
+            {
+              bild: "bilder/bienen/honigunde.svg",
+              name: "Honi&shy;gunde",
+              t: "„Wie viel Honig haben alle Völker zusammen geerntet?“",
+              richtig: 0,
+              nein: "Hier soll alles zusammengezählt werden.",
+              gruende: ["SUMME addiert alle Werte im Bereich.", "SUMME zählt, wie viele Völker es gibt.", "SUMME sucht das beste Volk."],
+              grund: 0,
+              warum: "Summ, summ, SUMME!",
+            },
+            {
+              bild: "bilder/bienen/dirk.svg",
+              name: "Dirk",
+              t: "„Wie viele Bienen haben heute ihre Arbeitszeit eingetragen?“",
+              richtig: 1,
+              nein: "Gefragt ist nicht, wie lange sie gearbeitet haben, sondern wie viele etwas eingetragen haben.",
+              gruende: ["ANZAHL addiert die Stunden.", "ANZAHL zählt die Zellen, in denen eine Zahl steht.", "ANZAHL findet die längste Schicht."],
+              grund: 1,
+              warum: "Dirks Zelle ist leer. Also zählt er nicht mit. Das merkt sonst keiner.",
+            },
+            {
+              bild: "bilder/bienen/bruno.svg",
+              name: "Bruno",
+              t: "„Welches Glas ist am billigsten?“",
+              richtig: 3,
+              nein: "Billig heißt: möglichst wenig Geld.",
+              gruende: ["MIN liefert den kleinsten Wert.", "MIN liefert die kürzeste Formel.", "MIN steht für Mindesthaltbarkeit."],
+              grund: 0,
+              warum: "Genau. Bruno kauft trotzdem alle.",
+            },
+            {
+              bild: "bilder/bienen/helga.svg",
+              name: "Helga",
+              t: "„Wie warm war es am wärmsten Tag? Ich will den Schal ausziehen.“",
+              richtig: 4,
+              nein: "Gesucht ist die höchste Temperatur der Woche.",
+              gruende: ["MAX rechnet den Durchschnitt aus.", "MAX addiert alle Temperaturen.", "MAX liefert den größten Wert."],
+              grund: 2,
+              warum: "4 Grad. Der Schal bleibt an.",
+            },
+            {
+              bild: "bilder/bienen/emsi.svg",
+              name: "Emsi",
+              t: "„Wie viele Flüge mache ich im Durchschnitt am Tag?“",
+              richtig: 2,
+              nein: "Durchschnitt heißt: Alles wird gerecht auf die Tage verteilt.",
+              gruende: ["MITTELWERT nimmt den Wert aus der Mitte der Tabelle.", "MITTELWERT teilt die Summe durch die Anzahl.", "MITTELWERT zählt nur Mittwoche."],
+              grund: 1,
+              warum: "Summe geteilt durch Anzahl. Excel macht beides auf einmal.",
+            },
+          ],
+          ende: "Alle Fragen sind beantwortet. MIN ist stolz wie nie.",
+        },
+        hilfe: [
+          "Achte auf das wichtigste Wort der Frage: „zusammen“, „wie viele“, „im Durchschnitt“, „am billigsten“ oder „am wärmsten“.",
+          "Zusammen: SUMME. Wie viele? ANZAHL. Durchschnitt: MITTELWERT. Kleinster Wert: MIN. Größter Wert: MAX.",
         ],
       },
       { art: "blatt", titel: "Rechne ohne Excel", min: 6, kontrolle: {"frage": "Kontrollzahl (Summe der fünf Ergebnisse)", "code": "29,2"}, loesung: "<p>Summe 16, Anzahl 5, Mittelwert 16 : 5 = 3,2, Minimum 0, Maximum 5. Zusammen 29,2.</p><p>Die leere Zelle zählt nicht mit, die 0 schon. Sie drückt den Durchschnitt nach unten.</p>", blatt: 2,
@@ -987,10 +1185,10 @@ THEMEN.i16.kapitel = [
           "Mittelwert: Summe geteilt durch Anzahl.",
         ],
       },
-      { art: "excel", titel: "In Excel: Sporttag", min: 16, datei: "IT-1-6-11", loesung: "<ul><li>B11:D11: <b>=ANZAHL(B4:B9)</b> (nach unten oder rechts ziehen)</li><li>B12:D12: <b>=SUMME(B4:B9)</b> (nach unten oder rechts ziehen)</li><li>B13:D13: <b>=MITTELWERT(B4:B9)</b> (nach unten oder rechts ziehen)</li><li>B14:D14: <b>=MIN(B4:B9)</b> (nach unten oder rechts ziehen)</li><li>B15:D15: <b>=MAX(B4:B9)</b> (nach unten oder rechts ziehen)</li></ul><p>Bücherei: B11 =MITTELWERT(B4:B9), B12 =MAX(B4:B9), B13 =MIN(B4:B9). Wetter: E4 =MIN(B4:D4), F4 =MAX(B4:D4), G4 =MITTELWERT(B4:D4).</p>", kontrolle: {"frage": "Kontrollzahl: Mittelwert der Liegestütze (D13)", "code": "21,8"}, noch: true,
+      { art: "excel", titel: "In Excel: Sporttag", min: 16, datei: "IT-1-6-11", loesung: "<ul><li>B11:D11: <b>=ANZAHL(B4:B9)</b> (nach unten oder rechts ziehen)</li><li>B12:D12: <b>=SUMME(B4:B9)</b> (nach unten oder rechts ziehen)</li><li>B13:D13: <b>=MITTELWERT(B4:B9)</b> (nach unten oder rechts ziehen)</li><li>B14:D14: <b>=MIN(B4:B9)</b> (nach unten oder rechts ziehen)</li><li>B15:D15: <b>=MAX(B4:B9)</b> (nach unten oder rechts ziehen)</li></ul><p>Bibliothek: B11 =MITTELWERT(B4:B9), B12 =MAX(B4:B9), B13 =MIN(B4:B9). Wetter: E4 =MIN(B4:D4), F4 =MAX(B4:D4), G4 =MITTELWERT(B4:D4).</p>", kontrolle: {"frage": "Kontrollzahl: Mittelwert der Liegestütze (D13)", "code": "21,8"}, noch: true,
         text: [
           "Wechsle in deiner Excel-Datei zum Blatt <b>Sporttag</b>.",
-          "<ol><li>Blatt „Sporttag“: Berechne für jede Disziplin die fünf Kennzahlen.</li><li>Blatt „Bücherei“: Finde den Mittelwert, das dickste und das dünnste Buch.</li><li>Blatt „Wetter“: Berechne die Werte für jeden Monat in Spalte E bis G.</li><li>Zieh fertige Formeln nach rechts oder unten weiter.</li></ol>",
+          "<ol><li>Blatt „Sporttag“: Berechne für jede Disziplin die fünf Kennzahlen.</li><li>Blatt „Bibliothek“: Finde den Mittelwert, das dickste und das dünnste Buch.</li><li>Blatt „Wetter“: Berechne die Werte für jeden Monat in Spalte E bis G.</li><li>Zieh fertige Formeln nach rechts oder unten weiter.</li></ol>",
         ],
         hilfe: [
           "Schreib nur Spalte B fertig. Markiere dann B11 bis B15 und zieh nach rechts.",
@@ -1021,8 +1219,8 @@ THEMEN.i16.kapitel = [
   // ---------- 12: Diagramme ----------
   {
     titel: "Diagramme", bild: "bilder/informatik/i16-12.svg", info: "Zahlen sichtbar machen",
-    arbeitsblatt: "IT-1-6-12", material: "Computer mit Excel und Tablet mit Stift",
-    start: "Eine Tabelle mit hundert Zahlen liest niemand gern. Ein gutes Diagramm versteht man in drei Sekunden.",
+    arbeitsblatt: "IT-1-6-12", figur: "bilder/bienen/ammenbiene.svg", material: "Computer mit Excel und Tablet mit Stift",
+    start: "Eine Tabelle mit hundert Zahlen liest niemand gern, auch keine Königin. Ein gutes Diagramm versteht man in drei Sekunden. Ab heute hängen sie im ganzen Stock.",
     schritte: [
       { art: "paare", titel: "Kennst du diese Diagramme?", min: 3, bilder: true,
         paare: [
@@ -1035,8 +1233,8 @@ THEMEN.i16.kapitel = [
       { art: "lies", titel: "Welches Diagramm wofür?", min: 2,
         text: [
           "<b>Säulen und Balken</b> vergleichen Werte miteinander. Balken passen gut, wenn die Beschriftungen lang sind.",
-          "Eine <b>Linie</b> zeigt, wie sich etwas im Lauf der Zeit verändert.",
-          "Ein <b>Kreis</b> zeigt Anteile an einem Ganzen. Er eignet sich nur, wenn alle Teile zusammen 100 % ergeben.",
+          "Eine <b>Linie</b> zeigt, wie sich etwas im Lauf der Zeit verändert. Im Sommer leben zum Beispiel rund 40 000 Bienen in einem Volk, im Winter nur noch etwa 10 000.",
+          "Ein <b>Kreis</b> zeigt Anteile an einem Ganzen. Er eignet sich nur, wenn alle Teile zusammen 100 % ergeben.",
         ],
         hilfe: [
           "Vergleichen: Säulen. Verlauf über die Zeit: Linie. Teile vom Ganzen: Kreis.",
@@ -1044,11 +1242,11 @@ THEMEN.i16.kapitel = [
       },
       { art: "ordnen", titel: "Such das passende Diagramm aus", min: 3, gruppen: ["Säulen", "Linie", "Kreis"],
         dinge: [
-          ["Temperatur von Montag bis Sonntag", 1],
-          ["Tore der fünf besten Spielerinnen", 0],
-          ["So verbringst du 24 Stunden am Tag", 2],
+          ["Zahl der Bienen von Januar bis Dezember", 1],
+          ["Honigernte von fünf Völkern", 0],
+          ["So verbringt Dirk seine 24 Stunden", 2],
           ["Einwohner von vier Städten", 0],
-          ["Deine Schuhgröße in den letzten zehn Jahren", 1],
+          ["Temperatur von Montag bis Sonntag", 1],
           ["Anteile der Stimmen bei der Klassensprecherwahl", 2],
         ],
       },
@@ -1072,7 +1270,7 @@ THEMEN.i16.kapitel = [
           ["6", "Legende"],
         ],
       },
-      { art: "excel", titel: "Dein erstes Diagramm", min: 4, info: "Markiere immer Beschriftungen und Zahlen zusammen.", datei: "IT-1-6-12", loesung: "<ol><li>A2 bis B6 markieren, „Einfügen“, Säulendiagramm.</li><li>Diagramm anklicken, Registerkarte „Diagrammentwurf“, „Diagrammtyp ändern“, „Kreis“.</li></ol><img src=\"bilder/informatik/i16-dia-tiere.svg\" alt=\"Haustiere in der 8a\" style=\"width:100%;max-width:320px;display:block\"><p>Beide sind möglich. Die Säulen zeigen Unterschiede genauer, der Kreis zeigt die Anteile an der Klasse.</p>",
+      { art: "excel", titel: "Dein erstes Diagramm", min: 4, info: "Markiere immer Beschriftungen und Zahlen zusammen.", datei: "IT-1-6-12", loesung: "<ol><li>A2 bis B6 markieren, „Einfügen“, Säulendiagramm.</li><li>Diagramm anklicken, Registerkarte „Diagrammentwurf“, „Diagrammtyp ändern“, „Kreis“.</li></ol><img src=\"bilder/informatik/i16-dia-sorten.svg\" alt=\"Lieblingshonig in der 8a\" style=\"width:100%;max-width:320px;display:block\"><p>Beide sind möglich. Die Säulen zeigen Unterschiede genauer, der Kreis zeigt die Anteile an der Klasse.</p>",
         text: [
           "Lade die Datei herunter und öffne sie in Excel. Klicke auf „Bearbeitung aktivieren“, falls oben ein gelber Balken erscheint. Öffne dann das Blatt <b>Dein erstes Diagramm</b>. Kommst du nicht weiter, hilft dir das gelbe Blatt „Hilfe“ ganz rechts.",
           "<ol><li>Markiere A2 bis B6 und füge ein Säulendiagramm ein.</li><li>Klicke auf das Diagramm und wähle „Diagrammtyp ändern“: Kreisdiagramm. Welches ist hier besser?</li></ol>",
@@ -1092,10 +1290,10 @@ THEMEN.i16.kapitel = [
           "Legende löschen: anklicken und Entf drücken.",
         ],
       },
-      { art: "excel", titel: "In Excel: Linie und Kreis", min: 8, datei: "IT-1-6-12", loesung: "<p>Klima:<img src=\"bilder/informatik/i16-dia-klima.svg\" alt=\"Temperaturen in München\" style=\"width:100%;max-width:320px;display:block\"> Tag: Schlafen macht 38 % aus.</p>", noch: true,
+      { art: "excel", titel: "In Excel: Linie und Kreis", min: 8, datei: "IT-1-6-12", loesung: "<p>Klima:<img src=\"bilder/informatik/i16-dia-klima.svg\" alt=\"Temperaturen in München\" style=\"width:100%;max-width:320px;display:block\"> Von Mai bis Oktober sind es im Mittel 10 °C oder mehr. Dirks Tag: Schlafen macht 58 % aus.</p>", noch: true,
         text: [
           "Wechsle in deiner Excel-Datei zum Blatt <b>Klima</b>.",
-          "<ol><li>Blatt „Klima“: Erstelle ein Liniendiagramm mit den Temperaturen von München.</li><li>Gib beiden Achsen einen Titel: „Monat“ und „Temperatur in °C“.</li><li>Blatt „Tag“: Erstelle ein Kreisdiagramm und zeige die Prozentwerte an.</li></ol>",
+          "<ol><li>Blatt „Klima“: Erstelle ein Liniendiagramm mit den Temperaturen von München.</li><li>Gib beiden Achsen einen Titel: „Monat“ und „Temperatur in °C“.</li><li>Honigbienen fliegen erst ab etwa 10 °C aus. Lies ab: In welchen Monaten ist es im Mittel warm genug?</li><li>Blatt „Dirks Tag“: Erstelle ein Kreisdiagramm und zeige die Prozentwerte an.</li></ol>",
         ],
         hilfe: [
           "Achsentitel schaltest du über das Plus neben dem Diagramm ein.",
@@ -1116,10 +1314,13 @@ THEMEN.i16.kapitel = [
           "Suche im Internet ein Diagramm, dessen Achse nicht bei 0 beginnt. Was will es vermutlich zeigen?",
         ],
       },
-      { art: "excel", titel: "Profi: Zwei Klassen vergleichen", info: "Ein Diagramm mit zwei Datenreihen", datei: "IT-1-6-12", loesung: "<ol><li>„Einfügen“, Säulendiagramm. Jede Klasse bekommt eine eigene Farbe.</li><li>Die Legende zeigt, welche Farbe zu welcher Klasse gehört. Hier brauchst du sie.</li><li>Registerkarte „Diagrammentwurf“. Vorher standen die Klassen nebeneinander, jetzt die Fächer einer Klasse.</li></ol>", zusatz: "Für Schnelle", noch: true,
+      { art: "excel", titel: "Profi: Unsere Schule wächst", info: "Echte Zahlen der Georg-Büchner-Realschule aus zwei Schuljahren", datei: "IT-1-6-12", loesung: "<ol><li>B4: <b>=SUMME(B2:B3)</b>, dann am Ausfüllkästchen bis C4 ziehen</li><li>„Einfügen“, Säulendiagramm. Jedes Schuljahr bekommt eine eigene Farbe.</li><li>Die Legende zeigt, welche Farbe zu welchem Schuljahr gehört. Quellen: Schulflyer 2025/26 und realschulebayern.de, November 2026.</li><li>Registerkarte „Diagrammentwurf“. Jetzt stehen Mädchen und Jungen eines Schuljahrs nebeneinander.</li></ol>", kontrolle: {"frage": "Kontrollzahl: Was steht in C4?", "code": "681"}, zusatz: "Für Schnelle", noch: true,
         text: [
-          "Wechsle in deiner Excel-Datei zum Blatt <b>Profi Zwei Klassen vergleichen</b>.",
-          "<ol><li>Markiere A1 bis C5 und füge ein Säulendiagramm ein.</li><li>Gib den Titel „Lieblingsfächer“ ein und prüfe die Legende.</li><li>Klicke auf „Zeile/Spalte wechseln“. Was vergleicht das Diagramm jetzt?</li></ol>",
+          "Wechsle in deiner Excel-Datei zum Blatt <b>Profi Unsere Schule wächst</b>.",
+          "<ol><li>B4 und C4: alle zusammen</li><li>Markiere A1 bis C3 und füge ein Säulendiagramm ein.</li><li>Gib einen Titel ein und prüfe die Legende. Warum brauchst du sie hier?</li><li>Klicke auf „Zeile/Spalte wechseln“. Was vergleicht das Diagramm jetzt?</li></ol>",
+        ],
+        hilfe: [
+          "So fangen die Formeln an:<ul><li>B4: =SUMME(B2:<i class=\"loch\"></i>)</li></ul>",
         ],
       },
     ],
@@ -1128,10 +1329,10 @@ THEMEN.i16.kapitel = [
   // ---------- 13: Gemischte Übungen ----------
   {
     titel: "Gemischte Übungen", bild: "bilder/informatik/i16-13.svg", info: "Formate, Formeln, Funktionen",
-    arbeitsblatt: "IT-1-6-13", material: "Computer mit Excel und Tablet mit Stift",
-    start: "Heute gibt es nichts Neues. Du zeigst, was du schon kannst, und findest sogar Fehler in fremden Tabellen.",
+    arbeitsblatt: "IT-1-6-13", figur: "bilder/bienen/wachbiene.svg", material: "Computer mit Excel und Tablet mit Stift",
+    start: "Honigunde war eine Woche im Urlaub, und Dirk hat sie vertreten. Seitdem klebt der Thron, und in den Tabellen steckt der Wurm. Du bist jetzt Wächterbiene: Lass keinen Fehler in den Stock!",
     schritte: [
-      { art: "excel", titel: "Aufwärmen", min: 5, info: "Von allem etwas.", datei: "IT-1-6-13", loesung: "<ol><li>B6: <b>=SUMME(B2:B5)</b></li><li>B7: <b>=MITTELWERT(B2:B5)</b></li><li>B8: <b>=MAX(B2:B5)</b></li></ol>", kontrolle: {"frage": "Kontrollzahl: Was steht in B8?", "code": "160"},
+      { art: "excel", titel: "Aufwärmen", min: 5, info: "Kartenabend im Stock. Von allem etwas.", datei: "IT-1-6-13", loesung: "<ol><li>B6: <b>=SUMME(B2:B5)</b></li><li>B7: <b>=MITTELWERT(B2:B5)</b></li><li>B8: <b>=MAX(B2:B5)</b></li></ol>", kontrolle: {"frage": "Kontrollzahl: Was steht in B8?", "code": "160"},
         text: [
           "Lade die Datei herunter und öffne sie in Excel. Klicke auf „Bearbeitung aktivieren“, falls oben ein gelber Balken erscheint. Öffne dann das Blatt <b>Aufwärmen</b>. Kommst du nicht weiter, hilft dir das gelbe Blatt „Hilfe“ ganz rechts.",
           "<ol><li>B6: Summe</li><li>B7: Mittelwert</li><li>B8: bester Wert</li></ol>",
@@ -1152,13 +1353,13 @@ THEMEN.i16.kapitel = [
           "So fangen die Formeln an:<ul><li>E4: =C4-<i class=\"loch\"></i></li><li>D9: =SUMME(D4:<i class=\"loch\"></i>)</li><li>D10: =MITTELWERT(D4:<i class=\"loch\"></i>)</li><li>D11: =MAX(D4:<i class=\"loch\"></i>)</li></ul>",
         ],
       },
-      { art: "excel", titel: "Blatt 2: Grillfest", min: 7, datei: "IT-1-6-13", loesung: "<ul><li>D4:D8: <b>=B4*C4</b> (nach unten oder rechts ziehen)</li><li>D10: <b>=SUMME(D4:D8)</b></li><li>D11: <b>=D10/C11</b></li></ul>", kontrolle: {"frage": "Kontrollzahl: Gesamtkosten in D10 (ohne €)", "code": "93,35"}, noch: true,
+      { art: "excel", titel: "Blatt 2: Fahrradwerkstatt", min: 7, datei: "IT-1-6-13", loesung: "<ul><li>D4:D8: <b>=B4*C4</b> (nach unten oder rechts ziehen)</li><li>D10: <b>=SUMME(D4:D8)</b></li><li>D11: <b>=D10/C11</b></li></ul><p>Die Preise sind erfunden.</p>", kontrolle: {"frage": "Kontrollzahl: Gesamtkosten in D10 (ohne €)", "code": "133,35"}, noch: true,
         text: [
-          "Wechsle in deiner Excel-Datei zum Blatt <b>Grillfest</b>.",
-          "<ol><li>Berechne für jede Ware die Kosten.</li><li>Berechne die Gesamtkosten in D10.</li><li>Es kommen 24 Gäste. Berechne in D11 die Kosten pro Gast.</li><li>Zeige alle Beträge als Währung an.</li></ol>",
+          "Wechsle in deiner Excel-Datei zum Blatt <b>Fahrradwerkstatt</b>.",
+          "<ol><li>In unserer Fahrradwerkstatt ist die Reparatur kostenlos, bezahlt wird nur das Material. Berechne für jede Ware die Kosten.</li><li>Berechne die Gesamtkosten in D10.</li><li>Das Material reicht für 12 Fahrräder. Berechne in D11 die Kosten pro Fahrrad.</li><li>Zeige alle Beträge als Währung an.</li></ol>",
         ],
         hilfe: [
-          "Kosten sind Preis mal Menge. Pro Gast heißt: durch 24 teilen. Die 24 steht in C11.",
+          "Kosten sind Preis mal Menge. Pro Fahrrad heißt: durch 12 teilen. Die 12 steht in C11.",
           "So fangen die Formeln an:<ul><li>D4: =B4*<i class=\"loch\"></i></li><li>D10: =SUMME(D4:<i class=\"loch\"></i>)</li><li>D11: =D10/<i class=\"loch\"></i></li></ul>",
         ],
       },
@@ -1173,10 +1374,10 @@ THEMEN.i16.kapitel = [
           "So fangen die Formeln an:<ul><li>B9: =SUMME(B4:<i class=\"loch\"></i>)</li><li>C4: =B4/<i class=\"loch\"></i></li><li>C5: =B5/<i class=\"loch\"></i></li><li>C6: =B6/<i class=\"loch\"></i></li><li>C7: =B7/<i class=\"loch\"></i></li></ul>",
         ],
       },
-      { art: "excel", titel: "Blatt 4: Fehlersuche", min: 7, datei: "IT-1-6-13", loesung: "<ul><li>D4:D7: <b>=B4*C4</b> (nach unten oder rechts ziehen)</li><li>D9: <b>=SUMME(D4:D7)</b></li><li>D10: <b>=MITTELWERT(D4:D7)</b></li><li>D11: <b>=MAX(D4:D7)</b></li></ul><p>D4 war plus statt mal, D5 nahm die falsche Menge, D7 rechnete mit fester Zahl, die Summe vergaß Zeile 7, der Mittelwert teilte durch 3 statt 4, und statt MAX stand dort MIN.</p>", kontrolle: {"frage": "Kontrollzahl: verbesserte Summe in D9 (ohne €)", "code": "151,7"}, noch: true,
+      { art: "excel", titel: "Blatt 4: Dirks Fehler", min: 7, datei: "IT-1-6-13", loesung: "<ul><li>D4:D7: <b>=B4*C4</b> (nach unten oder rechts ziehen)</li><li>D9: <b>=SUMME(D4:D7)</b></li><li>D10: <b>=MITTELWERT(D4:D7)</b></li><li>D11: <b>=MAX(D4:D7)</b></li></ul><p>D4 war plus statt mal, D5 nahm die falsche Menge, D7 rechnete mit fester Zahl, die Summe vergaß Zeile 7, der Mittelwert teilte durch 3 statt 4, und statt MAX stand dort MIN.</p>", kontrolle: {"frage": "Kontrollzahl: verbesserte Summe in D9 (ohne €)", "code": "151,7"}, figur: "bilder/bienen/dirk.svg", noch: true,
         text: [
           "Wechsle in deiner Excel-Datei zum Blatt <b>Fehlersuche</b>.",
-          "<ol><li>In den roten Zellen stehen Formeln mit Fehlern. Finde und verbessere sie. Richtige Zellen werden grün.</li><li>Tipp: Klicke die Zelle an und schau in die Bearbeitungsleiste.</li></ol>",
+          "<ol><li>Dirk hat gerechnet, und in den roten Zellen stehen seine Fehler. Finde und verbessere sie. Richtige Zellen werden grün.</li><li>Tipp: Klicke die Zelle an und schau in die Bearbeitungsleiste.</li></ol>",
         ],
         hilfe: [
           "Vergleiche jede Formel mit der Zeile darüber. Eine Formel ist von Anfang an richtig.",
@@ -1187,7 +1388,7 @@ THEMEN.i16.kapitel = [
       { art: "aufgaben", titel: "Fehlermeldungen und Formeln", min: 6,
         aufgaben: [
           ["Welche Formel zählt, wie viele Zellen in A1 bis A20 eine Zahl enthalten?", ["=SUMME(A1:A20)", "*=ANZAHL(A1:A20)", "=ZAHL(A1:A20)"], "ANZAHL zählt, SUMME addiert."],
-          ["B1 enthält 80 und C1 enthält 200. Welcher Anteil in Prozent ist =B1/C1?", "40 %~40", "80 : 200 = 0,4 = 40 %."],
+          ["B1 enthält 80 und C1 enthält 200. Welcher Anteil in Prozent ist =B1/C1?", "40 %~40", "80 : 200 = 0,4 = 40 %."],
           ["Eine Zelle zeigt #DIV/0!. Was ist passiert?", ["*Es wurde durch 0 oder eine leere Zelle geteilt", "Die Spalte ist zu schmal", "Die Formel ist zu lang"], "Teilen durch 0 geht auch in Excel nicht."],
           ["Eine Zelle zeigt #NAME?. Woran liegt das meistens?", ["*Der Name der Funktion ist falsch geschrieben", "Die Datei hat keinen Namen"], "Zum Beispiel =SUME(A1:A5)."],
         ],
@@ -1201,10 +1402,21 @@ THEMEN.i16.kapitel = [
           "Nimm das Blatt, bei dem du am längsten gebraucht hast.",
         ],
       },
+      { art: "finde", titel: "Dirks Schmierzettel", info: "Die Preise stehen in B2 bis B4, die Mengen in C2 bis C4. Klicke auf alles, was nicht funktioniert.", zusatz: "Für Schnelle", figur: "bilder/bienen/dirk.svg",
+        teile: [
+          ["=B2*C2", ""],
+          ["B3*C3", "Das Gleichheitszeichen fehlt."],
+          ["=B4xC4", "Mal schreibt man in Excel mit einem Stern: *"],
+          ["=(B2+B3)/2", ""],
+          ["=2B+C3", "Eine Adresse beginnt mit dem Buchstaben: B2"],
+          ["=B2:C2", "Der Doppelpunkt teilt nicht. Geteilt schreibt man mit /."],
+          ["=C2+C3+C4", ""],
+        ],
+      },
       { art: "auftrag", titel: "Baue eine Fehlertabelle", zusatz: "Für Schnelle",
         liste: [
           "Erstelle eine kleine Tabelle mit fünf Formeln.",
-          "Baue in drei davon absichtlich Fehler ein.",
+          "Baue in drei davon absichtlich Fehler ein, so wie Dirk.",
           "Tausche mit jemandem, der auch schon fertig ist.",
         ],
       },
@@ -1223,26 +1435,41 @@ THEMEN.i16.kapitel = [
   // ---------- 14: Relative Zellbezüge ----------
   {
     titel: "Relative Zellbezüge", bild: "bilder/informatik/i16-14.svg", info: "Formeln kopieren",
-    arbeitsblatt: "IT-1-6-14", material: "Computer mit Excel und Tablet mit Stift",
-    start: "Eine Formel schreiben, zwanzigmal benutzen: Heute lernst du den wichtigsten Trick der ganzen Tabellenkalkulation.",
+    arbeitsblatt: "IT-1-6-14", figur: "bilder/bienen/emsi.svg", material: "Computer mit Excel und Tablet mit Stift",
+    start: "Findet Emsi eine gute Wiese, tanzt sie den anderen den Weg dorthin vor: so weit, in diese Richtung. Genau so merkt sich Excel eine Formel. Heute lernst du den wichtigsten Trick der ganzen Tabellenkalkulation.",
     schritte: [
-      { art: "excel", titel: "Was weißt du noch?", min: 4, info: "Verwende für jede Zelle eine andere Funktion.", datei: "IT-1-6-14", loesung: "<ol><li>B3: <b>=SUMME(A1:C1)</b></li><li>B4: <b>=MITTELWERT(A1:C1)</b></li><li>B5: <b>=ANZAHL(A1:C1)</b></li><li>B6: <b>=MIN(A1:C1)</b></li></ol>", kontrolle: {"frage": "Kontrollzahl: Was steht in B6?", "code": "2"},
+      { art: "lies", titel: "Der Schwänzeltanz", min: 3, bild: "bilder/bienen/tanz.svg", alt: "Emsi tanzt neben einer Tabelle. Von der Zelle mit dem Fragezeichen zeigen zwei Pfeile nach links",
         text: [
-          "Lade die Datei herunter und öffne sie in Excel. Klicke auf „Bearbeitung aktivieren“, falls oben ein gelber Balken erscheint. Öffne dann das Blatt <b>Was weißt du noch</b>. Kommst du nicht weiter, hilft dir das gelbe Blatt „Hilfe“ ganz rechts.",
-          "<ol><li>B3: Summe der drei Zahlen</li><li>B4: Durchschnitt</li><li>B5: Anzahl</li><li>B6: kleinster Wert</li></ol>",
+          "Bienen sagen einander keine Adresse. Sie tanzen, <b>in welche Richtung</b> und <b>wie weit</b> es geht. Entschlüsselt hat das Karl von Frisch, Professor in München. Dafür bekam er 1973 den Nobelpreis.",
+          "Auch Excel merkt sich eine Formel als Weg. Steht in C2 die Formel <b>=A2*B2</b>, heißt das: „zwei nach links mal eins nach links“.",
+          "Kopierst du sie eine Zeile tiefer, bleibt der Weg gleich. Nur die Adressen sind neu: <b>=A3*B3</b>.",
         ],
         hilfe: [
-          "Der Bereich ist immer A1:C1. Du brauchst SUMME, MITTELWERT, ANZAHL und MIN.",
-          "So fangen die Formeln an:<ul><li>B3: =SUMME(A1:<i class=\"loch\"></i>)</li><li>B4: =MITTELWERT(A1:<i class=\"loch\"></i>)</li><li>B5: =ANZAHL(A1:<i class=\"loch\"></i>)</li><li>B6: =MIN(A1:<i class=\"loch\"></i>)</li></ul>",
+          "Eine kopierte Formel merkt sich nicht „A2“, sondern „zwei Zellen weiter links“. Eine Zeile tiefer ist das eben A3.",
         ],
       },
-      { art: "excel", titel: "Eine Formel für alle", min: 5, info: "Schreib die Formel nur in D2. Zieh dann am Ausfüllkästchen nach unten und klicke danach jede Zelle an.", datei: "IT-1-6-14", loesung: "<ol><li>D2: <b>=B2+C2</b>, dann am Ausfüllkästchen bis D5 ziehen</li></ol>", kontrolle: {"frage": "Kontrollzahl: Was steht in D5?", "code": "318"}, noch: true,
+      { art: "spiel", titel: "Emsi tanzt vor", min: 6, info: "Emsi tanzt in jeder Zelle denselben Tanz. Worauf zeigt sie, und welche Formel steht dann dort?", wort: "Tanze", name: "tanz",
+        daten: {
+          sp: 5,
+          ze: 6,
+          werte: { A1: "6", B1: "3", D1: "2", A2: "4", B2: "7", D2: "5", A3: "8", B3: "2", D3: "9", A4: "5", B4: "6", D4: "1", A5: "3", B5: "4", D5: "7" },
+          runden: [
+            { von: "C1", nach: "C3", formel: "=A1*B1", sonst: ["=A1*B1", "=A3*B1"] },
+            { von: "C2", nach: "C5", formel: "=B2-A2", sonst: ["=B2-A2", "=B5-A2"] },
+            { von: "C1", nach: "C4", formel: "=B1+D1", sonst: ["=B4+D1", "=B1+D1"] },
+            { von: "C2", nach: "C5", formel: "=A2+B1", sonst: ["=A5+B5", "=A5+B1"] },
+            { von: "B6", nach: "D6", formel: "=SUMME(B3:B5)", sonst: ["=SUMME(B3:B5)", "=SUMME(B3:D5)"] },
+          ],
+          ende: "Der ganze Schwarm tanzt mit.",
+        },
+      },
+      { art: "excel", titel: "Eine Formel für alle", min: 5, info: "Schreib die Formel nur in D2. Zieh dann am Ausfüllkästchen nach unten und klicke danach jede Zelle an.", datei: "IT-1-6-14", loesung: "<ol><li>D2: <b>=B2+C2</b>, dann am Ausfüllkästchen bis D5 ziehen</li></ol>", kontrolle: {"frage": "Kontrollzahl: Was steht in D5?", "code": "17"},
         text: [
-          "Wechsle in deiner Excel-Datei zum Blatt <b>Eine Formel für alle</b>.",
-          "<ol><li>D2: Miete plus Heizung, dann bis D5 ziehen</li></ol>",
+          "Lade die Datei herunter und öffne sie in Excel. Klicke auf „Bearbeitung aktivieren“, falls oben ein gelber Balken erscheint. Öffne dann das Blatt <b>Eine Formel für alle</b>. Kommst du nicht weiter, hilft dir das gelbe Blatt „Hilfe“ ganz rechts.",
+          "<ol><li>D2: Ernte im Mai plus Ernte im Juli, dann bis D5 ziehen</li></ol>",
         ],
         hilfe: [
-          "Schreib in D2: Miete plus Heizung. Dann unten rechts am Kästchen ziehen.",
+          "Schreib in D2: Mai plus Juli. Dann unten rechts am Kästchen ziehen.",
           "Klicke danach D3 an und lies die Formel oben in der Bearbeitungsleiste.",
           "So fangen die Formeln an:<ul><li>D2: =B2+<i class=\"loch\"></i></li></ul>",
         ],
@@ -1257,32 +1484,24 @@ THEMEN.i16.kapitel = [
         ],
       },
       { art: "luecke", titel: "Relative Zellbezüge", min: 4, info: "Setze hier die Wörter ein. Wenn alles stimmt, überträgst du sie auf dein Arbeitsblatt.", text: "Kopiert man eine Formel nach unten, erhöht sich die [[Zeilennummer]] in jeder Adresse um eins. Kopiert man sie nach rechts, rückt der [[Spaltenbuchstabe]] weiter. Die Adressen [[wandern]] also mit. Man nennt sie deshalb [[relative]] Zellbezüge.", stopp: "Vergleicht den Lückentext in der Klasse.", blatt: 2 },
-      { art: "tabelle", titel: "Welche Formel entsteht?", min: 4, info: "In C4 steht =A2+B3*2. Sie wird kopiert. Trage die neue Formel ein.", kopf: ["kopiert nach", "neue Formel"], breit: true,
-        zeilen: [
-          ["C5", "[[=A3+B4*2]]"],
-          ["C6", "[[=A4+B5*2]]"],
-          ["D4", "[[=B2+C3*2]]"],
-          ["D5", "[[=B3+C4*2]]"],
-        ],
-      },
-      { art: "excel", titel: "Nach rechts und nach unten", min: 5, info: "Zwei Formeln genügen für alle gelben Zellen.", datei: "IT-1-6-14", loesung: "<ol><li>E2: <b>=SUMME(B2:D2)</b>, dann am Ausfüllkästchen bis E5 ziehen</li><li>B5: <b>=SUMME(B2:B4)</b>, dann am Ausfüllkästchen bis D5 ziehen</li></ol>", kontrolle: {"frage": "Kontrollzahl: Was steht in D5?", "code": "11"}, noch: true,
+      { art: "excel", titel: "Nach rechts und nach unten", min: 5, info: "Zwei Formeln genügen für alle gelben Zellen.", datei: "IT-1-6-14", loesung: "<ol><li>E2: <b>=SUMME(B2:D2)</b>, dann am Ausfüllkästchen bis E5 ziehen</li><li>B5: <b>=SUMME(B2:B4)</b>, dann am Ausfüllkästchen bis D5 ziehen</li></ol>", kontrolle: {"frage": "Kontrollzahl: Was steht in D5?", "code": "30"}, noch: true,
         text: [
           "Wechsle in deiner Excel-Datei zum Blatt <b>Nach rechts und nach unten</b>.",
-          "<ol><li>E2: Tore von Lina, dann bis E5 ziehen</li><li>B5: Tore im September, dann bis D5 ziehen</li></ol>",
+          "<ol><li>E2: Emsis Flüge, dann bis E5 ziehen</li><li>B5: Flüge am Montag, dann bis D5 ziehen</li></ol>",
         ],
         hilfe: [
           "Eine Zeile zusammenzählen: B2 bis D2. Eine Spalte zusammenzählen: B2 bis B4.",
           "So fangen die Formeln an:<ul><li>E2: =SUMME(B2:<i class=\"loch\"></i>)</li><li>B5: =SUMME(B2:<i class=\"loch\"></i>)</li></ul>",
         ],
       },
-      { art: "excel", titel: "In Excel: Schmuckladen", min: 12, datei: "IT-1-6-14", loesung: "<ul><li>E4:E8: <b>=C4*D4</b> (nach unten oder rechts ziehen)</li><li>C10: <b>=SUMME(C4:C8)</b></li><li>E10: <b>=SUMME(E4:E8)</b></li></ul><p>Die Summe der Einzelpreise sagt nichts aus, weil jede Ware verschieden oft bestellt wurde. Kilometer: D4 =C4-B4 nach unten, B9 bis D9 mit SUMME.</p>", kontrolle: {"frage": "Kontrollzahl: Gesamtpreis in E10 (ohne €)", "code": "764,1"}, noch: true,
+      { art: "excel", titel: "In Excel: Brunos Großbestellung", min: 12, datei: "IT-1-6-14", loesung: "<ul><li>E4:E8: <b>=C4*D4</b> (nach unten oder rechts ziehen)</li><li>C10: <b>=SUMME(C4:C8)</b></li><li>E10: <b>=SUMME(E4:E8)</b></li></ul><p>Die Summe der Einzelpreise sagt nichts aus, weil jede Ware verschieden oft bestellt wurde. Flugbuch: D4 =C4-B4 nach unten, D9 =SUMME(D4:D7).</p>", kontrolle: {"frage": "Kontrollzahl: Gesamtpreis in E10 (ohne €)", "code": "243,4"}, figur: "bilder/bienen/bruno.svg", noch: true,
         text: [
-          "Wechsle in deiner Excel-Datei zum Blatt <b>Schmuckladen</b>.",
-          "<ol><li>Berechne in E4 den Gesamtpreis und zieh die Formel nach unten.</li><li>Berechne in C10 die Summe und zieh sie nach rechts bis E10.</li><li>Lösche dann die Summe in D10 wieder. Warum ist sie sinnlos?</li><li>Blatt „Kilometer“: Berechne die gefahrenen Kilometer und die Summen mit so wenig Formeln wie möglich.</li></ol>",
+          "Wechsle in deiner Excel-Datei zum Blatt <b>Bestellung</b>.",
+          "<ol><li>Berechne in E4 den Gesamtpreis und zieh die Formel nach unten.</li><li>Berechne in C10 die Summe und zieh sie nach rechts bis E10.</li><li>Lösche dann die Summe in D10 wieder. Warum ist sie sinnlos?</li><li>Blatt „Flugbuch“: Berechne Emsis Kilometer und die Summe mit so wenig Formeln wie möglich.</li></ol>",
         ],
         hilfe: [
           "Gesamtpreis ist Anzahl mal Einzelpreis.",
-          "Kilometer: Stand am Abend minus Stand am Morgen.",
+          "Geflogene Kilometer: Zähler am Abend minus Zähler am Morgen.",
           "So fangen die Formeln an:<ul><li>E4: =C4*<i class=\"loch\"></i></li><li>C10: =SUMME(C4:<i class=\"loch\"></i>)</li><li>E10: =SUMME(E4:<i class=\"loch\"></i>)</li></ul>",
         ],
       },
@@ -1306,84 +1525,147 @@ THEMEN.i16.kapitel = [
     ],
   },
 
-  // ---------- 15: Training: Tabellen ----------
+  // ---------- 15: Prozente und Mehrwertsteuer ----------
   {
-    titel: "Training: Tabellen", bild: "bilder/informatik/i16-15.svg", info: "Vier Tabellen im Alltag",
-    arbeitsblatt: "IT-1-6-15", material: "Computer mit Excel und Tablet mit Stift",
-    start: "Übung macht schnell. Vier Tabellen warten auf dich, jede ein bisschen anders.",
+    titel: "Prozente und Mehrwertsteuer", bild: "bilder/informatik/i16-15.svg", info: "Rechnen mit Prozentwerten",
+    arbeitsblatt: "IT-1-6-15", figur: "bilder/bienen/honigunde.svg", material: "Computer mit Excel und Tablet mit Stift",
+    start: "Ein Brief vom Finanzamt! Königin Honigunde wird blass unter den Streifen. Auf Honig kommen 7 Prozent Mehrwertsteuer, auf Kerzen 19. Wer rechnet das alles aus? Excel natürlich. Und du.",
     schritte: [
-      { art: "memo", titel: "Fehlermeldungen und Zeichen", min: 4,
-        paare: [
-          ["#DIV/0!", "durch 0 geteilt"],
-          ["#NAME?", "Funktion falsch geschrieben"],
-          ["#####", "Spalte zu schmal"],
-          ["#WERT!", "mit Text gerechnet"],
-          ["#BEZUG!", "Zelle gibt es nicht mehr"],
-          ["Alt und =", "Summe einfügen"],
+      { art: "aufgaben", titel: "Prozente im Kopf", min: 2,
+        aufgaben: [
+          ["Wie viel sind 10 % von 50 €?", "5~5 €", "Ein Zehntel von 50 sind 5."],
+          ["Wie viel sind 50 % von 84?", "42", "50 % sind die Hälfte."],
+          ["Welche Dezimalzahl ist 7 %?", ["0,7", "*0,07", "7,0"], "7 Hundertstel sind 0,07."],
         ],
       },
-      { art: "excel", titel: "Blatt 1: Eisdiele", min: 8, datei: "IT-1-6-15", loesung: "<ul><li>D4:D8: <b>=B4*C4</b> (nach unten oder rechts ziehen)</li><li>D10: <b>=SUMME(D4:D8)</b></li><li>D11: <b>=MITTELWERT(D4:D8)</b></li><li>D12: <b>=MAX(D4:D8)</b></li></ul>", kontrolle: {"frage": "Kontrollzahl: Summe in D10 (ohne €)", "code": "1300,9"}, blatt: 1,
+      { art: "lies", titel: "Prozent heißt Hundertstel", min: 3,
         text: [
-          "Lade die Datei herunter und öffne sie in Excel. Klicke auf „Bearbeitung aktivieren“, falls oben ein gelber Balken erscheint. Öffne dann das Blatt <b>Eisdiele</b>. Kommst du nicht weiter, hilft dir das gelbe Blatt „Hilfe“ ganz rechts.",
-          "<ol><li>Berechne die Einnahmen jeder Sorte.</li><li>Berechne Summe, Mittelwert und den besten Wert.</li><li>Schreib jede Formel nur einmal und zieh sie weiter.</li></ol>",
+          "<b>7 %</b> sind 7 Hundertstel, also <b>0,07</b>. Tippst du 7 % in eine Zelle, merkt sich Excel 0,07 und zeigt 7 % an.",
+          "Deshalb kannst du mit Prozenten einfach malnehmen: <b>Grundwert mal Prozentsatz</b> ergibt den Prozentwert.",
+          "Ein Beispiel: In B2 steht 84 €, in B3 steht 10 %. Dann ergibt <b>=B2*B3</b> genau 8,40 €. Tippst du nur 10 statt 10 %, kommen 840 € heraus. Das wäre ein sehr teurer Rabatt.",
         ],
         hilfe: [
-          "Einnahme ist Kugeln mal Preis. Unten brauchst du SUMME, MITTELWERT und MAX.",
-          "So fangen die Formeln an:<ul><li>D4: =B4*<i class=\"loch\"></i></li><li>D10: =SUMME(D4:<i class=\"loch\"></i>)</li><li>D11: =MITTELWERT(D4:<i class=\"loch\"></i>)</li><li>D12: =MAX(D4:<i class=\"loch\"></i>)</li></ul>",
+          "19 % sind 0,19. 7 % sind 0,07. Willst du 7 % von einem Preis wissen, nimmst du den Preis mal 0,07 oder mal 7 %.",
         ],
       },
-      { art: "excel", titel: "Blatt 2: Fußballtabelle", min: 8, datei: "IT-1-6-15", loesung: "<ul><li>G4:G8: <b>=SUMME(B4:D4)</b> (nach unten oder rechts ziehen)</li><li>H4:H8: <b>=B4*3+C4</b> (nach unten oder rechts ziehen)</li><li>I4:I8: <b>=E4-F4</b> (nach unten oder rechts ziehen)</li></ul><p>Alle Klassen haben 8 Spiele. Die 8b führt mit 18 Punkten.</p>", kontrolle: {"frage": "Kontrollzahl: Punkte der 8b", "code": "18"}, noch: true,
+      { art: "excel", titel: "Dreimal Prozent", min: 4, info: "Grundwert mal Prozentsatz. Eine Formel genügt.", datei: "IT-1-6-15", loesung: "<ol><li>D2: <b>=B2*C2</b>, dann am Ausfüllkästchen bis D4 ziehen</li></ol>", kontrolle: {"frage": "Kontrollzahl: Was steht in D4?", "code": "6"}, figur: "bilder/bienen/bruno.svg",
+        text: [
+          "Lade die Datei herunter und öffne sie in Excel. Klicke auf „Bearbeitung aktivieren“, falls oben ein gelber Balken erscheint. Öffne dann das Blatt <b>Dreimal Prozent</b>. Kommst du nicht weiter, hilft dir das gelbe Blatt „Hilfe“ ganz rechts.",
+          "<ol><li>D2 bis D4: Grundwert mal Prozentsatz</li></ol>",
+        ],
+        hilfe: [
+          "Beginne in D2 mit =. Klicke die 84 € an, tippe * und klicke die 10 % an.",
+          "Zieh die Formel danach bis D4.",
+          "So fangen die Formeln an:<ul><li>D2: =B2*<i class=\"loch\"></i></li></ul>",
+        ],
+      },
+      { art: "lies", titel: "Netto, brutto und das Finanzamt", min: 2, bild: "bilder/bienen/steuer.svg", alt: "Ein Glas Honig für 6 Euro plus 7 Prozent Steuer ergibt 6,42 Euro",
+        text: [
+          "Auf fast alles, was man kauft, kommt die <b>Mehrwertsteuer</b>. Der Laden gibt sie an das Finanzamt weiter.",
+          "<b>Netto</b> ist der Preis ohne Steuer, <b>brutto</b> der Preis mit Steuer. Im Laden steht der Bruttopreis auf dem Schild.",
+          "Für das meiste gelten <b>19 %</b>. Für viele Lebensmittel, für Bücher und einiges mehr sind es nur <b>7 %</b>.",
+        ],
+        hilfe: [
+          "Netto: ohne Steuer. Brutto: mit Steuer. Eselsbrücke: Brutto ist der größere Brocken.",
+        ],
+      },
+      { art: "spiel", titel: "7 oder 19 Prozent?", min: 4, info: "Was glaubst du: Welcher Steuersatz gilt? Manches ist wirklich seltsam.", wort: "Rate", name: "fliessband",
+        daten: {
+          frage: "Welcher Steuersatz gilt?",
+          kisten: ["7 %", "19 %"],
+          farben: ["#3aa01e", "#a5140d"],
+          dinge: [
+            ["Glas Honig", 0, "", "Honig ist ein Lebensmittel."],
+            ["Kerze aus Bienenwachs", 1, "", "Kerzen kann man nicht essen. Bruno hat es versucht."],
+            ["Buch über Bienen", 0, "", "Für Bücher gilt der kleine Satz."],
+            ["Kopfhörer", 1, "", "Elektronik hat den normalen Satz."],
+            ["Apfel", 0, "", "Obst ist ein Lebensmittel."],
+            ["Apfelsaft", 1, "", "Für die meisten Getränke gelten 19 %. Der Apfel ist also billiger, solange man ihn nicht auspresst."],
+            ["Milch", 0, "", "Milch ist eine der Ausnahmen bei den Getränken."],
+            ["Turnschuhe", 1, "", "Kleidung und Schuhe haben den normalen Satz."],
+          ],
+          ende: "Beim Apfel wird es verrückt: ganz 7 %, als Saft 19 %.",
+        },
+      },
+      { art: "spiel", titel: "Rechenwege mit Prozent", min: 5, info: "Erst der Plan, dann die Formel. Das kennst du schon.", wort: "Baue", name: "fluss",
+        daten: {
+          aufgaben: [
+            {
+              t: "Ein Glas Honig kostet netto <b>6 €</b>, also ohne Steuer. Dazu kommen <b>7 %</b> Mehrwertsteuer. Wie viel Euro sind das?",
+              ein: [["Nettopreis", "B2", "6 €"], ["Steuersatz", "B3", "7 %"]],
+              ops: ["mal"],
+              aus: ["Steuer", "B4", "0,42 €"],
+              zuviel: ["plus", "minus"],
+              formeln: ["=B2*B3", "=B2+B3", "=B2/B3"],
+            },
+            {
+              t: "Die Steuer kommt zum Nettopreis dazu. Was steht am Ende auf dem Preisschild?",
+              ein: [["Nettopreis", "B2", "6 €"], ["Steuer", "B4", "0,42 €"]],
+              ops: ["plus"],
+              aus: ["Bruttopreis", "B5", "6,42 €"],
+              zuviel: ["mal", "Steuersatz"],
+              formeln: ["=B2+B4", "=B2*B4", "=B4-B2"],
+            },
+            {
+              t: "Bruno ist Stammkunde und bekommt <b>10 % Rabatt</b> auf seine Rechnung von <b>84 €</b>. Wie viel spart er?",
+              ein: [["Rechnung", "B2", "84 €"], ["Rabatt", "B3", "10 %"]],
+              ops: ["mal"],
+              aus: ["Ersparnis", "B4", "8,40 €"],
+              zuviel: ["geteilt", "minus"],
+              formeln: ["=B2*B3", "=B2-B3", "=B3/B2"],
+            },
+          ],
+          ende: "Prozente sind auch nur Zahlen.",
+        },
+      },
+      { art: "excel", titel: "Blatt 1: Preisliste", min: 8, datei: "IT-1-6-15", loesung: "<ul><li>D4:D8: <b>=B4*C4</b> (nach unten oder rechts ziehen)</li><li>E4:E8: <b>=B4+D4</b> (nach unten oder rechts ziehen)</li></ul><p>Schöne Preise sind zum Beispiel 7 €, 4 €, 4,50 €, 9,50 € und 13 €.</p>", kontrolle: {"frage": "Kontrollzahl: Was kostet die große Kerze brutto? (ohne €)", "code": "9,52"}, blatt: 1, noch: true,
+        text: [
+          "Wechsle in deiner Excel-Datei zum Blatt <b>Preisliste</b>.",
+          "<ol><li>Berechne die Steuer in D4 bis D8: netto mal Steuersatz.</li><li>Berechne den Bruttopreis in E4 bis E8: netto plus Steuer.</li><li>Honigunde möchte „schöne“ Preise. Welche Preise würdest du auf die Schilder schreiben?</li></ol>",
+        ],
+        hilfe: [
+          "Steuer: netto mal Steuersatz. Brutto: netto plus Steuer.",
+          "Schreib beide Formeln nur in Zeile 4 und zieh sie dann nach unten.",
+          "So fangen die Formeln an:<ul><li>D4: =B4*<i class=\"loch\"></i></li><li>E4: =B4+<i class=\"loch\"></i></li></ul>",
+        ],
+      },
+      { art: "excel", titel: "Blatt 2: Rabatt", min: 7, datei: "IT-1-6-15", loesung: "<ul><li>D4:D7: <b>=B4*C4</b> (nach unten oder rechts ziehen)</li><li>E4:E7: <b>=B4-D4</b> (nach unten oder rechts ziehen)</li></ul><p>Mit 25 % Rabatt kostet das Buch 9,60 €.</p>", kontrolle: {"frage": "Kontrollzahl: Was kostet die große Kerze mit Rabatt? (ohne €)", "code": "7,6"}, figur: "bilder/bienen/bruno-froh.svg", noch: true,
+        text: [
+          "Wechsle in deiner Excel-Datei zum Blatt <b>Rabatt</b>.",
+          "<ol><li>Beim Sommerfest gibt es Rabatt. Berechne die Ersparnis in D4 bis D7: alter Preis mal Rabatt.</li><li>Berechne den neuen Preis in E4 bis E7: alter Preis minus Ersparnis.</li><li>Ändere den Rabatt für das Bienenbuch auf 25 %. Was kostet es jetzt?</li></ol>",
+        ],
+        hilfe: [
+          "Ersparnis: alter Preis mal Rabatt. Neuer Preis: alter Preis minus Ersparnis.",
+          "10 % von 7 € sind 0,70 €. Kommt das in D4 heraus?",
+          "So fangen die Formeln an:<ul><li>D4: =B4*<i class=\"loch\"></i></li><li>E4: =B4-<i class=\"loch\"></i></li></ul>",
+        ],
+      },
+      { art: "excel", titel: "Blatt 3: Unsere Schule", min: 5, datei: "IT-1-6-15", loesung: "<ul><li>B7: <b>=SUMME(B4:B5)</b></li><li>C4: <b>=B4/B7</b></li><li>C5: <b>=B5/B7</b></li></ul><p>41 % sind Mädchen, 59 % sind Jungen. Quelle: realschulebayern.de, Stand November 2026.</p>", kontrolle: {"frage": "Kontrollzahl: Was steht in B7?", "code": "681"}, noch: true,
+        text: [
+          "Wechsle in deiner Excel-Datei zum Blatt <b>Unsere Schule</b>.",
+          "<ol><li>Das sind echte Zahlen der Georg-Büchner-Realschule. Berechne in B7, wie viele es zusammen sind.</li><li>Berechne in C4 und C5 den Anteil: Teil geteilt durch das Ganze. Zeige ihn in Prozent.</li></ol>",
+        ],
+        hilfe: [
+          "In B7 zählst du Mädchen und Jungen zusammen.",
+          "Anteil: Mädchen geteilt durch alle. Danach den Datentyp „Prozent“ wählen.",
+          "So fangen die Formeln an:<ul><li>B7: =SUMME(B4:<i class=\"loch\"></i>)</li><li>C4: =B4/<i class=\"loch\"></i></li><li>C5: =B5/<i class=\"loch\"></i></li></ul>",
+        ],
+      },
+      { art: "aufgaben", titel: "Teste dich", min: 4,
+        aufgaben: [
+          ["In A1 steht 200 €, in B1 steht 19 %. Was ergibt =A1*B1?", "38~38 €", "200 · 0,19 = 38 €."],
+          ["Ein Buch kostet netto 10 €. Was kostet es brutto bei 7 %?", "10,70~10,7~10,70 €", "0,70 € Steuer kommen dazu."],
+          ["Welche Formel berechnet den Anteil von B4 an der Summe in B9?", ["=B9/B4", "*=B4/B9", "=B4*B9"], "Teil geteilt durch das Ganze."],
+          ["Ein Glas kostet 8 € und wird um 25 % billiger. Was kostet es dann?", "6~6 €", "25 % von 8 € sind 2 €. 8 − 2 = 6."],
+        ],
+      },
+      { art: "excel", titel: "Schulliga", datei: "IT-1-6-15", loesung: "<ul><li>G4:G8: <b>=SUMME(B4:D4)</b> (nach unten oder rechts ziehen)</li><li>H4:H8: <b>=B4*3+C4</b> (nach unten oder rechts ziehen)</li><li>I4:I8: <b>=E4-F4</b> (nach unten oder rechts ziehen)</li></ul><p>Alle Klassen haben 8 Spiele. Die 8b führt mit 18 Punkten.</p>", kontrolle: {"frage": "Kontrollzahl: Punkte der 8b", "code": "18"}, zusatz: "Für Schnelle", noch: true,
         text: [
           "Wechsle in deiner Excel-Datei zum Blatt <b>Fußball</b>.",
-          "<ol><li>Punkte: 3 für jeden Sieg, 1 für jedes Unentschieden.</li><li>Tordifferenz: Tore minus Gegentore.</li><li>Spiele: Siege, Unentschieden und Niederlagen zusammen.</li></ol>",
+          "<ol><li>Punkte: 3 für jeden Sieg, 1 für jedes Unentschieden. Spiele: alle drei zusammen. Differenz: Tore minus Gegentore.</li><li>Markiere A3 bis I8, wähle „Daten“, „Sortieren“ und sortiere nach Punkten, größte zuerst.</li><li>Zwei Klassen mit gleichen Punkten? Füge die Differenz als zweite Ebene hinzu.</li></ol>",
         ],
         hilfe: [
-          "Punkte: Siege mal 3 plus Unentschieden.",
-          "Differenz: Tore minus Gegentore.",
           "So fangen die Formeln an:<ul><li>G4: =SUMME(B4:<i class=\"loch\"></i>)</li><li>H4: =B4*3+<i class=\"loch\"></i></li><li>I4: =E4-<i class=\"loch\"></i></li></ul>",
-        ],
-      },
-      { art: "excel", titel: "Blatt 3: Handyzeit", min: 8, datei: "IT-1-6-15", loesung: "<ul><li>F4:F10: <b>=SUMME(B4:E4)</b> (nach unten oder rechts ziehen)</li><li>G4:G10: <b>=F4/60</b> (nach unten oder rechts ziehen)</li><li>B11:F11: <b>=MITTELWERT(B4:B10)</b> (nach unten oder rechts ziehen)</li></ul>", kontrolle: {"frage": "Kontrollzahl: Summe am Samstag (F9)", "code": "213"}, noch: true,
-        text: [
-          "Wechsle in deiner Excel-Datei zum Blatt <b>Handyzeit</b>.",
-          "<ol><li>Berechne für jeden Tag die Summe der Minuten.</li><li>Berechne in Zeile 11 für jede App den Mittelwert.</li><li>Rechne in G4 bis G10 die Summe in Stunden um (geteilt durch 60, zwei Nachkommastellen).</li></ol>",
-        ],
-        hilfe: [
-          "Summe von Chat bis Musik, also B4 bis E4. Eine Stunde hat 60 Minuten.",
-          "So fangen die Formeln an:<ul><li>F4: =SUMME(B4:<i class=\"loch\"></i>)</li><li>G4: =<i class=\"loch\"></i>/60</li><li>B11: =MITTELWERT(B4:<i class=\"loch\"></i>)</li></ul>",
-        ],
-      },
-      { art: "excel", titel: "Blatt 4: Kinderturnen", min: 8, datei: "IT-1-6-15", loesung: "<ul><li>B14: <b>=ANZAHL(C4:C12)</b></li><li>B15: <b>=SUMME(C4:C12)</b></li><li>B16: <b>=MITTELWERT(B4:B12)</b></li></ul>", kontrolle: {"frage": "Kontrollzahl: Einnahmen in B15 (ohne €)", "code": "72"}, noch: true,
-        text: [
-          "Wechsle in deiner Excel-Datei zum Blatt <b>Kinderturnen</b>.",
-          "<ol><li>Zähle in B14, wie viele Kinder bezahlt haben.</li><li>Berechne in B15 die Einnahmen.</li><li>Berechne in B16 das Durchschnittsalter mit einer Nachkommastelle.</li><li>Gestalte die Tabelle und setze Rahmen.</li></ol>",
-        ],
-        hilfe: [
-          "Wer bezahlt hat, bei dem steht in Spalte C eine Zahl. ANZAHL zählt genau diese Zellen.",
-          "So fangen die Formeln an:<ul><li>B14: =ANZAHL(C4:<i class=\"loch\"></i>)</li><li>B15: =SUMME(C4:<i class=\"loch\"></i>)</li><li>B16: =MITTELWERT(B4:<i class=\"loch\"></i>)</li></ul>",
-        ],
-      },
-      { art: "aufgaben", titel: "Kurz geprüft", min: 4,
-        aufgaben: [
-          ["Welche Formel vergibt 3 Punkte pro Sieg (B4) und 1 Punkt pro Unentschieden (C4)?", ["=B4+C4*3", "*=B4*3+C4", "=(B4+C4)*3"], "Nur die Siege werden mal 3 genommen."],
-          ["45 Minuten stehen in A1. Was ergibt =A1/60?", "0,75", "45 : 60 = 0,75 Stunden."],
-          ["Warum zählt ANZAHL leere Zellen nicht mit?", ["*Weil dort keine Zahl steht", "Weil sie weiß sind"], "Praktisch, um zu sehen, wer schon bezahlt hat."],
-        ],
-      },
-      { art: "blatt", titel: "Rückblick", min: 3,
-        text: [
-          "Fülle das Protokoll auf dem Arbeitsblatt fertig aus.",
-          "Welche Tabelle ging am schnellsten? Woran lag das?",
-        ],
-        hilfe: [
-          "Satzanfänge: „Am schnellsten ging …, weil …“, „Beim nächsten Mal achte ich auf …“",
-        ],
-      },
-      { art: "auftrag", titel: "Sortieren", zusatz: "Für Schnelle",
-        liste: [
-          "Öffne noch einmal das Blatt „Fußball“ und markiere A3 bis I8.",
-          "Wähle „Daten“, „Sortieren“ und sortiere nach Punkten, größte zuerst.",
-          "Zwei Klassen mit gleichen Punkten? Füge die Tordifferenz als zweite Ebene hinzu.",
         ],
       },
       { art: "excel", titel: "Profi: Notenschnitt", info: "So rechnet deine Lehrkraft den Durchschnitt einer Arbeit aus.", datei: "IT-1-6-15", loesung: "<ol><li>C2: <b>=A2*B2</b>, dann am Ausfüllkästchen bis C7 ziehen</li><li>B8: <b>=SUMME(B2:B7)</b>, dann am Ausfüllkästchen bis C8 ziehen</li><li>B9: <b>=C8/B8</b></li></ol>", kontrolle: {"frage": "Kontrollzahl: Was steht in B9?", "code": "2,84"}, zusatz: "Für Schnelle", noch: true,
@@ -1401,17 +1683,10 @@ THEMEN.i16.kapitel = [
   // ---------- 16: Absolute Zellbezüge ----------
   {
     titel: "Absolute Zellbezüge", bild: "bilder/informatik/i16-16.svg", info: "Das Dollarzeichen",
-    arbeitsblatt: "IT-1-6-16", material: "Computer mit Excel und Tablet mit Stift",
-    start: "Manchmal soll eine Adresse beim Kopieren gerade nicht mitwandern. Dann nagelst du sie fest: mit einem Dollarzeichen.",
+    arbeitsblatt: "IT-1-6-16", figur: "bilder/bienen/emsi.svg", material: "Computer mit Excel und Tablet mit Stift",
+    start: "Wackelt im Stock etwas, kleben die Bienen es fest. Ihr Klebstoff heißt Propolis, ein Harz von Baumknospen. Auch in Excel soll eine Adresse manchmal auf keinen Fall mitwandern. Dort sieht der Klebstoff so aus: $",
     schritte: [
-      { art: "tabelle", titel: "Weißt du es noch?", min: 3, info: "Die Formel wird kopiert. Wie heißt sie dann?", kopf: ["Formel", "steht in", "kopiert nach", "neue Formel"], breit: true,
-        zeilen: [
-          ["=A2+B2", "C2", "C3", "[[=A3+B3]]"],
-          ["=C5-C6", "C7", "D7", "[[=D5-D6]]"],
-          ["=SUMME(B2:B8)", "B9", "C9", "[[=SUMME(C2:C8)]]"],
-        ],
-      },
-      { art: "excel", titel: "Hier geht etwas schief", min: 4, info: "Eine Karte kostet 7 Euro. Schreib in C4 die Formel =B4*B1 und zieh sie bis C6. Schau dir die Ergebnisse an.", datei: "IT-1-6-16", loesung: "<ol><li>C4: <b>=B4*B1</b>, dann am Ausfüllkästchen bis C6 ziehen</li><li>In C5 steht <b>=B5*B2</b>, aber B2 ist leer. In C6 steht <b>=B6*B3</b>, und in B3 steht ein Text. Deshalb erscheint #WERT!.</li></ol>",
+      { art: "excel", titel: "Hier geht etwas schief", min: 4, info: "Ein Glas kostet 7 Euro. Schreib in C4 die Formel =B4*B1 und zieh sie bis C6. Schau dir die Ergebnisse an.", datei: "IT-1-6-16", loesung: "<ol><li>C4: <b>=B4*B1</b>, dann am Ausfüllkästchen bis C6 ziehen</li><li>In C5 steht <b>=B5*B2</b>, aber B2 ist leer. In C6 steht <b>=B6*B3</b>, und in B3 steht ein Text. Deshalb erscheint #WERT!.</li></ol>",
         text: [
           "Lade die Datei herunter und öffne sie in Excel. Klicke auf „Bearbeitung aktivieren“, falls oben ein gelber Balken erscheint. Öffne dann das Blatt <b>Hier geht etwas schief</b>. Kommst du nicht weiter, hilft dir das gelbe Blatt „Hilfe“ ganz rechts.",
           "<ol><li>Schreib in C4 =B4*B1 und zieh die Formel bis C6.</li><li>Klicke auf C5 und C6. Welche Zellen benutzt die Formel dort?</li></ol>",
@@ -1420,36 +1695,93 @@ THEMEN.i16.kapitel = [
           "Mach alles genau wie beschrieben, auch wenn es falsch aussieht. Das ist Absicht.",
         ],
       },
-      { art: "lies", titel: "Festnageln mit $", min: 3,
+      { art: "lies", titel: "Festkleben mit $", min: 3, bild: "bilder/bienen/propolis.svg", alt: "Emsi klebt die Adresse B1 fest. In den Zeilen darunter steht immer $B$1",
         text: [
           "Beim Ziehen wird aus =B4*B1 in der nächsten Zeile =B5*<b>B2</b>. In B2 steht aber nichts. Der Preis ist weg!",
-          "Die Lösung: Ein <b>Dollarzeichen</b> vor Buchstabe und Zahl hält die Adresse fest. Aus B1 wird <b>$B$1</b>. Diese Adresse bleibt beim Kopieren immer gleich. Das ist ein <b>absoluter Zellbezug</b>.",
+          "Die Lösung: Ein <b>Dollarzeichen</b> vor Buchstabe und Zahl klebt die Adresse fest. Aus B1 wird <b>$B$1</b>. Sie bleibt beim Kopieren immer gleich. Das ist ein <b>absoluter Zellbezug</b>.",
           "Tipp: Klicke in der Formel auf die Adresse und drücke <b>F4</b>. Excel setzt die Dollarzeichen für dich.",
         ],
         hilfe: [
-          "Ein Dollarzeichen ist wie ein Nagel. $B$1 bleibt beim Ziehen immer B1.",
+          "Ein Dollarzeichen ist wie Klebstoff. $B$1 bleibt beim Ziehen immer B1.",
         ],
       },
-      { art: "excel", titel: "Jetzt richtig", min: 5, info: "Der Preis steht in B1. Halte ihn mit $B$1 fest.", datei: "IT-1-6-16", loesung: "<ol><li>C4: <b>=B4*$B$1</b>, dann am Ausfüllkästchen bis C6 ziehen</li><li>Der ermäßigte Preis ist $B$1-$B$2. Setze eine Klammer. D4: <b>=B4*($B$1-$B$2)</b>, dann am Ausfüllkästchen bis D6 ziehen</li></ol>", kontrolle: {"frage": "Kontrollzahl: Was steht in D6?", "code": "132"}, noch: true,
+      { art: "spiel", titel: "Was muss kleben?", min: 5, info: "Zieh die Formel und schau, was herauskommt. Kleb nur fest, was wirklich nicht wandern darf.", wort: "Klebe", name: "kleben",
+        daten: {
+          runden: [
+            {
+              t: "Ein Glas kostet <b>7 €</b>. Der Preis steht nur einmal da, in B1. Was zahlt jeder?",
+              sp: 3,
+              ze: 6,
+              werte: { A1: "Preis", B1: "7 €", A3: "Kunde", B3: "Gläser", C3: "Kosten", A4: "Bruno", B4: "24", A5: "Helga", B5: "3", A6: "Kiosk", B6: "12" },
+              ziel: "C4:C6",
+              formel: ["B4", "*", "B1"],
+              soll: [0, 1],
+              einheit: " €",
+              danach: "B1 klebt fest, B4 wandert mit.",
+            },
+            {
+              t: "Wie viel Prozent vom Honig kommt aus welchem Volk? Die Summe steht in B5.",
+              sp: 3,
+              ze: 5,
+              werte: { A1: "Volk", B1: "kg", C1: "Anteil", A2: "Linde", B2: "20", A3: "Klee", B3: "12", A4: "Apfel", B4: "8", A5: "Summe", B5: "40" },
+              ziel: "C2:C4",
+              formel: ["B2", "/", "B5"],
+              soll: [0, 1],
+              prozent: true,
+              danach: "Zusammen sind es 100 %.",
+            },
+            {
+              t: "Hier hat jede Ware ihren eigenen Preis. Was muss kleben?",
+              sp: 4,
+              ze: 4,
+              werte: {
+                A1: "Ware",
+                B1: "Preis",
+                C1: "Stück",
+                D1: "Kosten",
+                A2: "Honig",
+                B2: "7 €",
+                C2: "12",
+                A3: "Kerze",
+                B3: "4 €",
+                C3: "9",
+                A4: "Seife",
+                B4: "3 €",
+                C4: "5",
+              },
+              ziel: "D2:D4",
+              formel: ["B2", "*", "C2"],
+              soll: [0, 0],
+              einheit: " €",
+              danach: "Stimmt, nichts! Nicht jede Formel braucht ein Dollarzeichen.",
+            },
+            {
+              t: "Emsi bekommt <b>2 g Honig je Stunde</b>. Diesmal ziehst du nach rechts.",
+              sp: 4,
+              ze: 5,
+              werte: { A1: "je Stunde", B1: "2", A3: "Tag", B3: "Mo", C3: "Di", D3: "Mi", A4: "Stunden", B4: "6", C4: "8", D4: "5", A5: "Lohn" },
+              ziel: "B5:D5",
+              formel: ["B4", "*", "B1"],
+              soll: [0, 1],
+              einheit: " g",
+            },
+          ],
+          ende: "Sitzt, klebt und hat Honig.",
+        },
+      },
+      { art: "excel", titel: "Jetzt richtig", min: 5, info: "Der Preis steht in B1. Kleb ihn mit $B$1 fest.", datei: "IT-1-6-16", loesung: "<ol><li>C4: <b>=B4*$B$1</b>, dann am Ausfüllkästchen bis C6 ziehen</li><li>Der ermäßigte Preis ist $B$1-$B$2. Setze eine Klammer. D4: <b>=B4*($B$1-$B$2)</b>, dann am Ausfüllkästchen bis D6 ziehen</li></ol>", kontrolle: {"frage": "Kontrollzahl: Was steht in D6?", "code": "132"}, noch: true,
         text: [
           "Wechsle in deiner Excel-Datei zum Blatt <b>Jetzt richtig</b>.",
-          "<ol><li>C4 bis C6: Karten mal Preis</li><li>D4 bis D6: Karten mal ermäßigter Preis</li></ol>",
+          "<ol><li>C4 bis C6: Gläser mal Preis</li><li>D4 bis D6: Gläser mal ermäßigter Preis</li></ol>",
         ],
         hilfe: [
           "Klicke in der Formel auf B1 und drücke F4. Dann erscheinen die Dollarzeichen.",
-          "In der Mitte steht der Preis minus Rabatt in Klammern.",
+          "In der Klammer steht der Preis minus Rabatt.",
           "So fangen die Formeln an:<ul><li>C4: =B4*<i class=\"loch\"></i></li><li>D4: =B4*($B$1-<i class=\"loch\"></i>)</li></ul>",
         ],
       },
       { art: "luecke", titel: "Das bewirkt das Dollarzeichen", min: 4, info: "Setze hier die Wörter ein. Wenn alles stimmt, überträgst du sie auf dein Arbeitsblatt.", text: "Ein Dollarzeichen vor dem Buchstaben hält die [[Spalte]] fest. Ein Dollarzeichen vor der Zahl hält die [[Zeile]] fest. Stehen beide davor, zum Beispiel $B$6, ändert sich beim Kopieren [[nichts]]. Das nennt man [[absoluten]] Zellbezug.", stopp: "Vergleicht den Lückentext in der Klasse.", blatt: 1 },
-      { art: "tabelle", titel: "Mit und ohne Dollar", min: 4, info: "Die Formel steht in D2. Wie heißt sie nach dem Kopieren?", kopf: ["Formel in D2", "nach D3", "nach E2"], breit: true,
-        zeilen: [
-          ["=A2*$B$1", "[[=A3*$B$1]]", "[[=B2*$B$1]]"],
-          ["=$A2+B2", "[[=$A3+B3]]", "[[=$A2+C2]]"],
-          ["=A$1+C2", "[[=A$1+C3]]", "[[=B$1+D2]]"],
-        ],
-      },
-      { art: "blatt", titel: "Klassenfahrt planen", min: 5, kontrolle: {"frage": "Kontrollzahl: Ergebnis in C6 (ohne €)", "code": "156"}, loesung: "<p>a) =B4*$B$1</p><p>b) =B6*$B$1, also 6 · 26 = 156 €</p><p>c) In C5 stünde =B5*B2. B2 ist leer, das Ergebnis wäre 0.</p>", blatt: 2,
+      { art: "blatt", titel: "Klassenfahrt planen", min: 5, kontrolle: {"frage": "Kontrollzahl: Ergebnis in C6 (ohne €)", "code": "156"}, loesung: "<p>a) =B4*$B$1</p><p>b) =B6*$B$1, also 6 · 26 = 156 €</p><p>c) In C5 stünde =B5*B2. B2 ist leer, das Ergebnis wäre 0.</p>", blatt: 2,
         text: [
           "Bearbeite die Aufgabe zur Klassenfahrt auf dem Arbeitsblatt.",
           "Die Kontrollzahl ist das Ergebnis in C6.",
@@ -1459,10 +1791,10 @@ THEMEN.i16.kapitel = [
           "Die Anzahl steht immer in B1. Diese Adresse darf nicht wandern.",
         ],
       },
-      { art: "excel", titel: "In Excel: Umrechnen und Lohn", min: 13, datei: "IT-1-6-16", loesung: "<ul><li>B11:C11: <b>=SUMME(B6:B10)</b> (nach unten oder rechts ziehen)</li><li>C6:C10: <b>=B6*$B$3</b> (nach unten oder rechts ziehen)</li></ul><p>Ferienjob: B6 =B5*$B$3 nach rechts ziehen, B8 =SUMME(B6:F6). Anteile: C4 =B4/$B$9 nach unten ziehen.</p>", kontrolle: {"frage": "Kontrollzahl: Summe in C11 beim Kurs 0,95 (ohne CHF)", "code": "51,3"}, noch: true,
+      { art: "excel", titel: "In Excel: Umrechnen und Lohn", min: 13, datei: "IT-1-6-16", loesung: "<ul><li>B11:C11: <b>=SUMME(B6:B10)</b> (nach unten oder rechts ziehen)</li><li>C6:C10: <b>=B6*$B$3</b> (nach unten oder rechts ziehen)</li></ul><p>Ferienjob: B6 =B5*$B$3 nach rechts ziehen, B8 =SUMME(B6:F6). Anteile: C4 =B4/$B$9 nach unten ziehen.</p>", kontrolle: {"frage": "Kontrollzahl: Summe in C11 beim Kurs 0,95 (ohne CHF)", "code": "51,3"}, figur: "bilder/bienen/bruno.svg", noch: true,
         text: [
           "Wechsle in deiner Excel-Datei zum Blatt <b>Umrechnung</b>.",
-          "<ol><li>Blatt „Umrechnung“: Rechne alle Preise in Schweizer Franken um. Der Kurs steht in B3. Benutze nur eine Formel und zieh sie.</li><li>Ändere den Kurs auf 1,10. Was passiert?</li><li>Blatt „Ferienjob“: Berechne den Tageslohn in Zeile 6 mit einer Formel nach rechts und den Wochenlohn in B8.</li><li>Blatt „Anteile“: Berechne, wie viel Prozent jede Ausgabe ausmacht.</li></ol>",
+          "<ol><li>Blatt „Umrechnung“: Bruno fährt in die Schweiz. Rechne alle Preise in Schweizer Franken um. Der Kurs steht in B3. Benutze nur eine Formel und zieh sie.</li><li>Ändere den Kurs auf 1,10. Was passiert?</li><li>Blatt „Ferienjob“: Berechne den Tageslohn in Zeile 6 mit einer Formel nach rechts und den Wochenlohn in B8.</li><li>Blatt „Anteile“: Berechne, wie viel Prozent jede Ausgabe ausmacht.</li></ol>",
         ],
         hilfe: [
           "Frag dich bei jeder Formel: Welche Zahl gilt für alle Zeilen? Diese Adresse bekommt Dollarzeichen.",
@@ -1477,7 +1809,14 @@ THEMEN.i16.kapitel = [
           ["Wann brauchst du einen absoluten Bezug?", ["Immer beim Addieren", "*Wenn alle Zeilen denselben Wert aus einer Zelle benutzen", "Wenn Geld vorkommt"], "Das Dollarzeichen hat nichts mit der Währung zu tun."],
         ],
       },
-      { art: "excel", titel: "Das kleine Einmaleins", info: "Eine einzige Formel füllt die ganze Tabelle. Zieh sie erst nach rechts, dann nach unten.", datei: "IT-1-6-16", loesung: "<ol><li>Halte bei der ersten Zahl die Spalte fest und bei der zweiten die Zeile. B2: <b>=$A2*B$1</b>, dann erst nach rechts bis F2 und danach nach unten bis F6 ziehen</li></ol>", kontrolle: {"frage": "Kontrollzahl: Was steht in F6?", "code": "25"}, zusatz: "Für Schnelle", noch: true,
+      { art: "tabelle", titel: "Halb festgeklebt", info: "Die Formel steht in D2. Wie heißt sie nach dem Kopieren?", kopf: ["Formel in D2", "nach D3", "nach E2"], breit: true, zusatz: "Für Schnelle",
+        zeilen: [
+          ["=A2*$B$1", "[[=A3*$B$1]]", "[[=B2*$B$1]]"],
+          ["=$A2+B2", "[[=$A3+B3]]", "[[=$A2+C2]]"],
+          ["=A$1+C2", "[[=A$1+C3]]", "[[=B$1+D2]]"],
+        ],
+      },
+      { art: "excel", titel: "Das kleine Einmaleins", info: "Eine einzige Formel füllt die ganze Tabelle. Zieh sie erst nach rechts, dann nach unten.", datei: "IT-1-6-16", loesung: "<ol><li>Kleb bei der ersten Zahl nur die Spalte fest und bei der zweiten nur die Zeile. B2: <b>=$A2*B$1</b>, dann erst nach rechts bis F2 und danach nach unten bis F6 ziehen</li></ol>", kontrolle: {"frage": "Kontrollzahl: Was steht in F6?", "code": "25"}, zusatz: "Für Schnelle", noch: true,
         text: [
           "Wechsle in deiner Excel-Datei zum Blatt <b>Das kleine Einmaleins</b>.",
           "<ol><li>Schreib in B2 eine Formel, die du überallhin kopieren kannst.</li></ol>",
@@ -1492,10 +1831,10 @@ THEMEN.i16.kapitel = [
   // ---------- 17: Großes Projekt: Sommerfest ----------
   {
     titel: "Großes Projekt: Sommerfest", bild: "bilder/informatik/i16-17.svg", info: "Alles in einer Tabelle",
-    arbeitsblatt: "IT-1-6-17", material: "Computer mit Excel und Tablet mit Stift",
-    start: "Das Sommerfest ist vorbei, die Kasse ist voll. Aber welcher Stand hat sich gelohnt? Die SMV braucht deine Auswertung.",
+    arbeitsblatt: "IT-1-6-17", figur: "bilder/bienen/bruno-froh.svg", material: "Computer mit Excel und Tablet mit Stift",
+    start: "Das Sommerfest ist vorbei, die Kasse ist voll und ein bisschen klebrig. Bruno war elfmal am Honigstand. Aber welcher Stand hat sich wirklich gelohnt? Die SMV braucht deine Auswertung.",
     schritte: [
-      { art: "lies", titel: "Der Auftrag der SMV", min: 2,
+      { art: "lies", titel: "Der Auftrag der SMV", min: 2, bild: "bilder/informatik/i16-17.svg", alt: "Bruno kauft am Honigstand ein", neben: true,
         text: [
           "Sechs Stände haben beim Sommerfest Geld eingenommen. Die Zahlen liegen schon in einer Excel-Datei, aber niemand hat sie ausgewertet.",
           "Du gestaltest die Tabelle, rechnest aus, was übrig bleibt, und zeigst das Ergebnis in einem Diagramm.",
@@ -1517,7 +1856,7 @@ THEMEN.i16.kapitel = [
       },
       { art: "excel", titel: "Teil 2: Rechnen", min: 13, kontrolle: {"frage": "Kontrollzahl: Gesamtgewinn in E11 (ohne €)", "code": "1474,5"}, loesung: "<ul><li>E4: <b>=C4-D4</b></li><li>B11: <b>=SUMME(B4:B9)</b>, B12: <b>=MITTELWERT(B4:B9)</b>, B13: <b>=MAX(B4:B9)</b>, alle nach rechts bis E</li><li>F4: <b>=E4/B4</b></li><li>G4: <b>=E4/$E$11</b></li></ul>",
         text: [
-          "<ol><li>Gewinn in E4 bis E9: Einnahmen minus Ausgaben.</li><li>Zeile 11 bis 13: Summe, Mittelwert und größter Wert für Spalte B bis E. Schreib jede Formel einmal und zieh nach rechts.</li><li>Gewinn pro Helfer in F4 bis F9.</li><li>Anteil am Gesamtgewinn in G4 bis G9. Nagle die Summe mit $ fest.</li></ol>",
+          "<ol><li>Gewinn in E4 bis E9: Einnahmen minus Ausgaben.</li><li>Zeile 11 bis 13: Summe, Mittelwert und größter Wert für Spalte B bis E. Schreib jede Formel einmal und zieh nach rechts.</li><li>Gewinn pro Helfer in F4 bis F9.</li><li>Anteil am Gesamtgewinn in G4 bis G9. Kleb die Summe mit $ fest.</li></ol>",
         ],
         hilfe: [
           "Gewinn ist, was nach den Ausgaben übrig bleibt.",
@@ -1525,7 +1864,7 @@ THEMEN.i16.kapitel = [
           "So fangen die Formeln an:<ul><li>E4: =C4-<i class=\"loch\"></i></li><li>F4: =E4/<i class=\"loch\"></i></li><li>G4: =E4/<i class=\"loch\"></i></li><li>B11: =SUMME(B4:<i class=\"loch\"></i>)</li><li>B12: =MITTELWERT(B4:<i class=\"loch\"></i>)</li></ul>",
         ],
       },
-      { art: "excel", titel: "Teil 3: Zeigen", min: 10, loesung: "<p>So ähnlich sieht dein Diagramm aus:</p><img src=\"bilder/informatik/i16-dia-fest.svg\" alt=\"Gewinn der Stände\" style=\"width:100%;max-width:320px;display:block\"><p>Der Kuchenstand bringt den größten Gewinn, obwohl der Grill mehr eingenommen hat.</p>",
+      { art: "excel", titel: "Teil 3: Zeigen", min: 10, loesung: "<p>So ähnlich sieht dein Diagramm aus:</p><img src=\"bilder/informatik/i16-dia-fest.svg\" alt=\"Gewinn der Stände\" style=\"width:100%;max-width:320px;display:block\"><p>Der Kuchenstand bringt den größten Gewinn, obwohl der Honigstand mehr eingenommen hat. Sag es Honigunde schonend.</p>", figur: "bilder/bienen/honigunde-froh.svg",
         text: [
           "<ol><li>Markiere A4 bis A9, halte Strg und markiere E4 bis E9. Füge ein Säulendiagramm ein.</li><li>Titel: „Gewinn der Stände“. Schalte die Datenbeschriftung ein, lösche die Legende.</li><li>Benenne das Blatt in „Auswertung Sommerfest“ um.</li><li>Schreib auf das Arbeitsblatt, was du der SMV rätst. Speichere die Datei in deinem IT-Ordner.</li></ol>",
         ],
@@ -1545,7 +1884,7 @@ THEMEN.i16.kapitel = [
       },
       { art: "aufgaben", titel: "Teste dich", min: 4,
         aufgaben: [
-          ["Warum hat der Grill weniger Gewinn als der Kuchenstand?", ["*Er hatte viel höhere Ausgaben", "Er hatte weniger Helfer", "Er hat weniger eingenommen"], "642,50 € Einnahmen, aber 318 € Ausgaben."],
+          ["Warum hat der Honigstand weniger Gewinn als der Kuchenstand?", ["*Er hatte viel höhere Ausgaben", "Er hatte weniger Helfer", "Er hat weniger eingenommen"], "642,50 € Einnahmen, aber 318 € Ausgaben."],
           ["Welche Formel darfst du nach unten ziehen, um Anteile zu berechnen?", ["=E4/E11", "*=E4/$E$11", "=$E$4/E11"], "Nur die Summe bleibt fest."],
           ["Welcher Wert entsteht, wenn du alle Anteile addierst?", "100 %~1~100", "Alle Teile zusammen sind das Ganze."],
         ],
@@ -1557,10 +1896,10 @@ THEMEN.i16.kapitel = [
           "Sortiere die Tabelle nach Gewinn.",
         ],
       },
-      { art: "excel", titel: "Profi: Das nächste Sommerfest", info: "Die SMV hofft auf mehr Einnahmen.", datei: "IT-1-6-17", loesung: "<ol><li>100 % plus 10 % sind 1 + B1. C4: <b>=B4*(1+$B$1)</b>, dann am Ausfüllkästchen bis C6 ziehen</li><li>B7: <b>=SUMME(B4:B6)</b>, dann am Ausfüllkästchen bis C7 ziehen</li><li>Nur B1 ändern. Alle Ergebnisse passen sich an.</li></ol>", kontrolle: {"frage": "Kontrollzahl: Was steht in C7?", "code": "1001"}, zusatz: "Für Schnelle", noch: true,
+      { art: "excel", titel: "Profi: Das nächste Sommerfest", info: "Die SMV hofft auf mehr Einnahmen.", datei: "IT-1-6-17", loesung: "<ol><li>100 % plus 10 % sind 1 + B1. C4: <b>=B4*(1+$B$1)</b>, dann am Ausfüllkästchen bis C6 ziehen</li><li>B7: <b>=SUMME(B4:B6)</b>, dann am Ausfüllkästchen bis C7 ziehen</li><li>Nur B1 ändern. Alle Ergebnisse passen sich an.</li></ol>", kontrolle: {"frage": "Kontrollzahl: Was steht in C7?", "code": "1001"}, zusatz: "Für Schnelle", noch: true,
         text: [
           "Wechsle in deiner Excel-Datei zum Blatt <b>Profi Das nächste Sommerfest</b>.",
-          "<ol><li>C4 bis C6: Gewinn mit der Steigerung aus B1</li><li>B7 und C7: Summen</li><li>Ändere die Steigerung auf 25 %.</li></ol>",
+          "<ol><li>C4 bis C6: Gewinn mit der Steigerung aus B1</li><li>B7 und C7: Summen</li><li>Ändere die Steigerung auf 25 %.</li></ol>",
         ],
         hilfe: [
           "So fangen die Formeln an:<ul><li>C4: =B4*(1+<i class=\"loch\"></i>)</li><li>B7: =SUMME(B4:<i class=\"loch\"></i>)</li></ul>",
@@ -1569,49 +1908,100 @@ THEMEN.i16.kapitel = [
     ],
   },
 
-  // ---------- 18: Diagramme üben ----------
+  // ---------- 18: Diagramme prüfen ----------
   {
-    titel: "Diagramme üben", bild: "bilder/informatik/i16-18.svg", info: "Lesen, erstellen, verbessern",
-    arbeitsblatt: "IT-1-6-18", material: "Computer mit Excel und Tablet mit Stift",
-    start: "Wer Diagramme lesen kann, lässt sich nicht so leicht täuschen. Wer sie bauen kann, überzeugt andere.",
+    titel: "Diagramme prüfen", bild: "bilder/informatik/i16-18.svg", info: "Lesen, erstellen, Tricks erkennen",
+    arbeitsblatt: "IT-1-6-18", figur: "bilder/bienen/wilma.svg", material: "Computer mit Excel und Tablet mit Stift",
+    start: "Gegenüber eröffnet Wespe Wilma die Wespen-GmbH. Ihre Plakate machen Eindruck: Rekord! Nur bergauf! Alle zufrieden! Eine Wächterbiene wie du schaut da lieber ganz genau hin.",
     schritte: [
       { art: "aufgaben", titel: "Ein Diagramm lesen", min: 4,
         aufgaben: [
-          ["An welchem Tag hat es am meisten geregnet?<img src=\"bilder/informatik/i16-dia-regen.svg\" alt=\"Regen in mm\" style=\"width:100%;max-width:360px;display:block\">", ["Dienstag", "*Freitag", "Donnerstag"], "Die höchste Säule steht bei Freitag: 15 mm."],
+          ["Bei Regen fliegt keine Biene. An welchem Tag hat es am meisten geregnet?<img src=\"bilder/informatik/i16-dia-regen.svg\" alt=\"Regen in mm\" style=\"width:100%;max-width:360px;display:block\">", ["Dienstag", "*Freitag", "Donnerstag"], "Die höchste Säule steht bei Freitag: 15 mm."],
           ["Wie viel Millimeter Regen fielen von Montag bis Mittwoch zusammen?<img src=\"bilder/informatik/i16-dia-regen.svg\" alt=\"Regen in mm\" style=\"width:100%;max-width:360px;display:block\">", "16", "4 + 12 + 0 = 16."],
           ["An wie vielen Tagen blieb es trocken?<img src=\"bilder/informatik/i16-dia-regen.svg\" alt=\"Regen in mm\" style=\"width:100%;max-width:360px;display:block\">", "2", "Am Mittwoch und am Sonntag gibt es keine Säule."],
         ],
       },
-      { art: "excel", titel: "Das passende Diagramm", min: 5, info: "Welche Art zeigt am besten, wie sich etwas entwickelt?", datei: "IT-1-6-18", loesung: "<ol><li>A2 bis B7 markieren, „Einfügen“, Liniendiagramm.</li><li>Klicke auf den Titel im Diagramm, markiere den Text und tippe den neuen.</li></ol><img src=\"bilder/informatik/i16-dia-blume.svg\" alt=\"So wächst die Sonnenblume\" style=\"width:100%;max-width:320px;display:block\">",
+      { art: "spiel", titel: "Wilmas Plakate", min: 6, info: "Vier Plakate, vier Tricks. Mach die Diagramme ehrlich und finde heraus, wie Wilma schummelt.", wort: "Entlarve", name: "tafel",
+        daten: {
+          stationen: [
+            {
+              art: "achse",
+              titel: "Wespenhonig: Rekord im Juli!",
+              sagt: "„Schau hin! Im Juli ist unser Verkauf explodiert!“",
+              werte: [["Mai", 96], ["Juni", 97], ["Juli", 99]],
+              max: 100,
+              start: 95,
+              wahl: ["Die Achse beginnt nicht bei 0.", "Die Säulen sind zu gelb.", "Die Monate sind vertauscht."],
+              tipp: "die Zahlen links an der Achse",
+              danach: "In Wahrheit waren es nur 3 Gläser mehr.",
+            },
+            {
+              art: "ausschnitt",
+              titel: "Bei uns geht es nur bergauf!",
+              sagt: "„Unsere Kurve kennt nur eine Richtung: nach oben!“",
+              werte: [
+                ["Jan", 80],
+                ["Feb", 74],
+                ["Mrz", 66],
+                ["Apr", 58],
+                ["Mai", 49],
+                ["Jun", 40],
+                ["Jul", 44],
+                ["Aug", 50],
+                ["Sep", 41],
+                ["Okt", 33],
+                ["Nov", 27],
+                ["Dez", 20],
+              ],
+              von: 5,
+              bis: 7,
+              max: 100,
+              wahl: ["Sie zeigt nur drei gute Monate.", "Eine Linie passt hier nicht.", "Die Kurve ist zu dick."],
+              tipp: "die Monate unten",
+              danach: "Über das ganze Jahr ging es steil bergab.",
+            },
+            {
+              art: "bilder",
+              titel: "Doppelt so viel Honig!",
+              sagt: "„Das rechte Glas sagt doch alles, oder?“",
+              werte: [["2025", 10], ["2026", 20]],
+              wahl: ["Das Glas ist doppelt so hoch und doppelt so breit.", "20 ist nicht das Doppelte von 10.", "Gläser darf man nicht zeichnen."],
+              tipp: "die Größe der Gläser",
+              danach: "Es wirkt viermal so groß, dabei ist es nur doppelt so viel.",
+            },
+            {
+              art: "klein",
+              titel: "100 % sind zufrieden!",
+              sagt: "„Alle lieben unseren Honig. Wirklich alle!“",
+              n: "2 Schwestern",
+              wahl: ["Sie hat fast niemanden gefragt.", "100 % ist falsch berechnet.", "Der Kreis ist zu rund."],
+              tipp: "wer gefragt wurde",
+              danach: "",
+            },
+          ],
+          ende: "Vier Tricks, und du kennst sie alle. Übrigens: Wespen machen gar keinen Honig!",
+        },
+      },
+      { art: "lies", titel: "Vier Fragen an jedes Diagramm", min: 3, figur: "bilder/bienen/wachbiene.svg",
         text: [
-          "Lade die Datei herunter und öffne sie in Excel. Klicke auf „Bearbeitung aktivieren“, falls oben ein gelber Balken erscheint. Öffne dann das Blatt <b>Das passende Diagramm</b>. Kommst du nicht weiter, hilft dir das gelbe Blatt „Hilfe“ ganz rechts.",
-          "<ol><li>Zeige, wie die Sonnenblume wächst. Markiere A2 bis B7.</li><li>Gib dem Diagramm den Titel „So wächst die Sonnenblume“.</li></ol>",
+          "Ein Diagramm kann stimmen und trotzdem täuschen. Diese Fragen helfen dir, egal ob in der Werbung, in den Nachrichten oder in Referaten:",
+          "<ol><li><b>Achse:</b> Beginnt sie bei 0? Wenn nicht, wirken kleine Unterschiede riesig.</li><li><b>Zeitraum:</b> Wird alles gezeigt oder nur ein günstiges Stück?</li><li><b>Darstellung:</b> Passt die Art? Sind Bilder gleich groß gezeichnet?</li><li><b>Quelle:</b> Wer hat gezählt? Wie viele wurden gefragt?</li></ol>",
         ],
         hilfe: [
-          "Etwas entwickelt sich über Wochen. Welche Art passt zur Zeit? Schau in Kapitel 12 nach.",
+          "Schau zuerst auf die Zahlen an der Achse. Fängt sie bei 0 an? Dann schau, wer gefragt wurde und welcher Zeitraum zu sehen ist.",
         ],
       },
-      { art: "excel", titel: "Blatt 1: Mensa", min: 8, datei: "IT-1-6-18", loesung: "<p>Die langen Namen haben neben Balken mehr Platz.<img src=\"bilder/informatik/i16-dia-mensa.svg\" alt=\"Lieblingsessen in der Mensa\" style=\"width:100%;max-width:320px;display:block\"></p>", kontrolle: {"frage": "Kontrollzahl: Wie viele Stimmen gab es insgesamt?", "code": "284"}, noch: true,
+      { art: "excel", titel: "Blatt 1: Zwei Linien", min: 8, datei: "IT-1-6-18", loesung: "<p>Bei zwei Linien erklärt nur die Legende, welche Farbe wozu gehört. Die Zahlen sind erfunden. Tipp: Zeigt Excel auch die Jahre als Linie, markiere nur B3 bis C9 und füge die Jahre über „Daten auswählen“ ein.</p>", kontrolle: {"frage": "Kontrollzahl: In welchem Jahr treffen sich die Linien?", "code": "2023"},
         text: [
-          "Wechsle in deiner Excel-Datei zum Blatt <b>Mensa</b>.",
-          "<ol><li>Erstelle ein Balkendiagramm. Warum passt es hier besser als Säulen?</li><li>Gib ihm den Titel „Lieblingsessen in der Mensa“.</li><li>Zeige die Werte an den Balken an und ändere die Farbe.</li></ol>",
-        ],
-        hilfe: [
-          "Balken findest du bei „Einfügen“ im selben Symbol wie die Säulen.",
-          "Farbe ändern: Doppelklick auf einen Balken, dann „Füllung“.",
-        ],
-      },
-      { art: "excel", titel: "Blatt 2: Zwei Linien", min: 8, datei: "IT-1-6-18", loesung: "<p>Bei zwei Linien erklärt nur die Legende, welche Farbe wozu gehört. Die Zahlen sind erfunden. Tipp: Zeigt Excel auch die Jahre als Linie, markiere nur B3 bis C9 und füge die Jahre über „Daten auswählen“ ein.</p>", kontrolle: {"frage": "Kontrollzahl: In welchem Jahr treffen sich die Linien?", "code": "2023"}, noch: true,
-        text: [
-          "Wechsle in deiner Excel-Datei zum Blatt <b>Streaming</b>.",
-          "<ol><li>Erstelle ein Liniendiagramm mit beiden Spalten.</li><li>Schalte die Legende ein. Warum ist sie hier nötig?</li><li>Ändere die Farben der Linien und gib der senkrechten Achse den Titel „Stunden“.</li></ol>",
+          "Lade die Datei herunter und öffne sie in Excel. Klicke auf „Bearbeitung aktivieren“, falls oben ein gelber Balken erscheint. Öffne dann das Blatt <b>Zwei Linien</b>. Kommst du nicht weiter, hilft dir das gelbe Blatt „Hilfe“ ganz rechts.",
+          "<ol><li>Erstelle ein Liniendiagramm mit beiden Spalten.</li><li>Schalte die Legende ein. Warum ist sie hier nötig?</li><li>Ändere die Farben der Linien und gib der senkrechten Achse den Titel „Gläser in Hundert“.</li></ol>",
         ],
         hilfe: [
           "Markiere zuerst nur B3 bis C9 und füge die Linien ein.",
           "Die Jahre ergänzt du über „Daten auswählen“, „Bearbeiten“, A4 bis A9.",
         ],
       },
-      { art: "excel", titel: "Blatt 3: Taschengeld", min: 8, datei: "IT-1-6-18", loesung: "<ul><li>B9: <b>=SUMME(B4:B8)</b></li><li>C4:C8: <b>=B4/$B$9</b> (nach unten oder rechts ziehen)</li></ul><p><img src=\"bilder/informatik/i16-dia-geld.svg\" alt=\"Mein Taschengeld\" style=\"width:100%;max-width:320px;display:block\"></p>", kontrolle: {"frage": "Kontrollzahl: Summe in B9 (ohne €)", "code": "30"}, noch: true,
+      { art: "excel", titel: "Blatt 2: Brunos Taschengeld", min: 8, datei: "IT-1-6-18", loesung: "<ul><li>B9: <b>=SUMME(B4:B8)</b></li><li>C4:C8: <b>=B4/$B$9</b> (nach unten oder rechts ziehen)</li></ul><p><img src=\"bilder/informatik/i16-dia-geld.svg\" alt=\"Brunos Taschengeld\" style=\"width:100%;max-width:320px;display:block\"></p>", kontrolle: {"frage": "Kontrollzahl: Summe in B9 (ohne €)", "code": "30"}, figur: "bilder/bienen/bruno.svg", noch: true,
         text: [
           "Wechsle in deiner Excel-Datei zum Blatt <b>Taschengeld</b>.",
           "<ol><li>Berechne die Summe und die Anteile in Prozent.</li><li>Erstelle ein Kreisdiagramm aus A3 bis B8 und zeige die Prozentwerte.</li><li>Zieh das größte Stück mit der Maus ein wenig heraus.</li></ol>",
@@ -1621,7 +2011,16 @@ THEMEN.i16.kapitel = [
           "So fangen die Formeln an:<ul><li>B9: =SUMME(B4:<i class=\"loch\"></i>)</li><li>C4: =B4/<i class=\"loch\"></i></li></ul>",
         ],
       },
-      { art: "blatt", titel: "Diagramm-Doktor", min: 6, loesung: "<ul><li>Temperaturen sind keine Anteile. Besser: Liniendiagramm.</li><li>Niemand weiß, worum es geht. Titel und Einheiten ergänzen.</li><li>Die Unterschiede wirken riesig, obwohl sie winzig sind. Achse bei 0 beginnen lassen oder deutlich darauf hinweisen.</li><li>Zu unübersichtlich. Kleine Teile zu „Sonstiges“ zusammenfassen oder Balken nehmen.</li></ul>", blatt: 1,
+      { art: "excel", titel: "Das passende Diagramm", min: 5, info: "Welche Art zeigt am besten, wie sich etwas entwickelt?", datei: "IT-1-6-18", loesung: "<ol><li>A2 bis B7 markieren, „Einfügen“, Liniendiagramm.</li><li>Klicke auf den Titel im Diagramm, markiere den Text und tippe den neuen.</li></ol><img src=\"bilder/informatik/i16-dia-blume.svg\" alt=\"So wächst die Sonnenblume\" style=\"width:100%;max-width:320px;display:block\">", noch: true,
+        text: [
+          "Wechsle in deiner Excel-Datei zum Blatt <b>Das passende Diagramm</b>.",
+          "<ol><li>Zeige, wie die Sonnenblume wächst. Markiere A2 bis B7.</li><li>Gib dem Diagramm den Titel „So wächst die Sonnenblume“.</li></ol>",
+        ],
+        hilfe: [
+          "Etwas entwickelt sich über Wochen. Welche Art passt zur Zeit? Schau in Kapitel 12 nach.",
+        ],
+      },
+      { art: "blatt", titel: "Diagramm-Doktor", min: 6, loesung: "<ul><li>Temperaturen sind keine Anteile. Besser: Liniendiagramm.</li><li>Niemand weiß, worum es geht. Titel und Einheiten ergänzen.</li><li>Die Unterschiede wirken riesig, obwohl sie winzig sind. Achse bei 0 beginnen lassen oder deutlich darauf hinweisen.</li><li>Zu unübersichtlich. Kleine Teile zu „Sonstiges“ zusammenfassen oder Balken nehmen.</li></ul>", blatt: 1, figur: "bilder/bienen/wachbiene.svg",
         text: [
           "Auf dem Arbeitsblatt stehen vier misslungene Diagramme. Beschreibe das Problem und schlage eine Verbesserung vor.",
         ],
@@ -1629,18 +2028,24 @@ THEMEN.i16.kapitel = [
           "Frag dich: Passt die Art? Gibt es einen Titel? Beginnt die Achse bei 0? Sind es zu viele Teile?",
         ],
       },
-      { art: "aufgaben", titel: "Teste dich", min: 4,
+      { art: "aufgaben", titel: "Teste dich", min: 4, figur: "bilder/bienen/wachbiene.svg",
         aufgaben: [
           ["Welche Angabe gehört unbedingt zu einem Diagramm?", ["ein Bild im Hintergrund", "*ein Titel", "mindestens fünf Farben"], "Ohne Titel versteht man die Zahlen nicht."],
-          ["In einem Kreisdiagramm ist ein Stück genau ein Viertel. Wie viel Prozent sind das?", "25 %~25", "Ein Viertel von 100 % sind 25 %."],
+          ["„90 % empfehlen uns weiter“, steht auf einem Plakat. Was fragst du zuerst?", ["*Wie viele Leute wurden gefragt?", "Welche Farbe hat das Plakat?", "Warum nicht 100 %?"], "9 von 10 Leuten sind auch 90 %, sagen aber wenig aus."],
           ["Du willst zwei Klassen in vier Fächern vergleichen. Was passt?", ["*Säulendiagramm mit zwei Farben", "Kreisdiagramm", "Liniendiagramm"], "Je Fach stehen zwei Säulen nebeneinander."],
         ],
       },
-      { art: "auftrag", titel: "Eigene Umfrage", zusatz: "Für Schnelle",
+      { art: "excel", titel: "Lange Namen", datei: "IT-1-6-18", loesung: "<p>Die langen Namen haben neben Balken mehr Platz.<img src=\"bilder/informatik/i16-dia-mensa.svg\" alt=\"Lieblingsessen in der Mensa\" style=\"width:100%;max-width:320px;display:block\"></p>", kontrolle: {"frage": "Kontrollzahl: Wie viele Stimmen gab es insgesamt?", "code": "284"}, zusatz: "Für Schnelle", noch: true,
+        text: [
+          "Wechsle in deiner Excel-Datei zum Blatt <b>Mensa</b>.",
+          "<ol><li>Erstelle ein Balkendiagramm. Warum passt es hier besser als Säulen?</li><li>Gib ihm den Titel „Lieblingsessen in der Mensa“.</li><li>Zeige die Werte an den Balken an und ändere die Farbe.</li></ol>",
+        ],
+      },
+      { art: "auftrag", titel: "Dein eigenes Schummelplakat", zusatz: "Für Schnelle",
         liste: [
-          "Denk dir eine Frage mit vier Antworten aus.",
-          "Befrage leise mindestens zehn Personen und trage die Stimmen in Excel ein.",
-          "Wähle ein passendes Diagramm und gestalte es.",
+          "Denk dir eine Frage mit vier Antworten aus und befrage leise mindestens zehn Personen.",
+          "Mach ein ehrliches Diagramm und eines, das trickst wie bei Wilma.",
+          "Zeig beide deiner Nachbarin oder deinem Nachbarn. Findet sie oder er den Trick?",
         ],
       },
     ],
@@ -1649,13 +2054,13 @@ THEMEN.i16.kapitel = [
   // ---------- 19: Alles üben 1: Spendenlauf ----------
   {
     titel: "Alles üben 1: Spendenlauf", bild: "bilder/informatik/i16-19.svg", info: "Mit fester Datei",
-    arbeitsblatt: "IT-1-6-19", material: "Computer mit Excel und Tablet mit Stift",
-    start: "Acht Läuferinnen und Läufer, viele Runden, ein guter Zweck. Wie viel Geld kommt zusammen?",
+    arbeitsblatt: "IT-1-6-19", figur: "bilder/bienen/helga.svg", material: "Computer mit Excel und Tablet mit Stift",
+    start: "Acht Läuferinnen und Läufer, viele Runden, ein guter Zweck: Von dem Geld soll neben dem Apfelbaum eine Blumenwiese wachsen. Emsi und Helga feuern an. Dirk hält die Uhr. Schlafend.",
     schritte: [
-      { art: "lies", titel: "Darum geht es", min: 2,
+      { art: "lies", titel: "Darum geht es", min: 2, bild: "bilder/informatik/i16-19.svg", alt: "Emsi, Helga und Dirk laufen auf einer Bahn", neben: true,
         text: [
-          "Die Schule läuft für ein Tierheim. Für jede Runde spenden die Familien einen festen Betrag. Der Betrag und die Länge der Runde stehen oben in der Tabelle.",
-          "Nutze Formeln, die man kopieren kann. Überlege bei jeder Formel: Soll die Adresse mitwandern oder brauchst du ein Dollarzeichen?",
+          "Stell dir vor, die Schule läuft für eine Blumenwiese. Für jede Runde spenden die Familien einen festen Betrag. Der Betrag und die Länge der Runde stehen oben in der Tabelle.",
+          "Nutze Formeln, die man kopieren kann. Überlege bei jeder Formel: Soll die Adresse mitwandern oder muss sie kleben?",
         ],
         hilfe: [
           "Jede Runde bringt Geld. Du rechnest aus, wie viel zusammenkommt.",
@@ -1671,9 +2076,9 @@ THEMEN.i16.kapitel = [
           "Einheiten: 0,0 \"km\" und 0 \"Runden\".",
         ],
       },
-      { art: "excel", titel: "Teil 2: Rechnen", min: 13, kontrolle: {"frage": "Kontrollzahl: Summe der Spenden bei 1,50 € (ohne €)", "code": "246"}, loesung: "<ul><li>D7: <b>=C7*$B$4</b></li><li>E7: <b>=C7*$B$3</b></li><li>C16: <b>=SUMME(C7:C14)</b>, C17: <b>=MITTELWERT(C7:C14)</b>, C18: <b>=MAX(C7:C14)</b>, nach rechts bis E</li><li>Bei 2 € pro Runde kommen 328 € zusammen.</li></ul>",
+      { art: "excel", titel: "Teil 2: Rechnen", min: 13, kontrolle: {"frage": "Kontrollzahl: Summe der Spenden bei 1,50 € (ohne €)", "code": "246"}, loesung: "<ul><li>D7: <b>=C7*$B$4</b></li><li>E7: <b>=C7*$B$3</b></li><li>C16: <b>=SUMME(C7:C14)</b>, C17: <b>=MITTELWERT(C7:C14)</b>, C18: <b>=MAX(C7:C14)</b>, nach rechts bis E</li><li>Bei 2 € pro Runde kommen 328 € zusammen.</li></ul>", figur: "bilder/bienen/emsi.svg",
         text: [
-          "<ol><li>Kilometer: Runden mal Länge einer Runde. Eine Formel für alle Zeilen.</li><li>Spende: Runden mal Betrag pro Runde.</li><li>Summe, Mittelwert und Rekord für Runden, Kilometer und Spende.</li><li>Ändere den Betrag pro Runde auf 2 € und notiere die neue Summe. Stell danach wieder 1,50 € ein.</li></ol>",
+          "<ol><li>Kilometer: Runden mal Länge einer Runde. Eine Formel für alle Zeilen.</li><li>Spende: Runden mal Betrag pro Runde.</li><li>Summe, Mittelwert und Rekord für Runden, Kilometer und Spende.</li><li>Ändere den Betrag pro Runde auf 2 € und notiere die neue Summe. Stell danach wieder 1,50 € ein.</li></ol>",
         ],
         hilfe: [
           "Kilometer: Runden mal B4. Spende: Runden mal B3.",
@@ -1681,7 +2086,7 @@ THEMEN.i16.kapitel = [
           "So fangen die Formeln an:<ul><li>D7: =C7*<i class=\"loch\"></i></li><li>E7: =C7*<i class=\"loch\"></i></li><li>C16: =SUMME(C7:<i class=\"loch\"></i>)</li><li>C17: =MITTELWERT(C7:<i class=\"loch\"></i>)</li><li>C18: =MAX(C7:<i class=\"loch\"></i>)</li></ul>",
         ],
       },
-      { art: "excel", titel: "Teil 3: Diagramm und Bericht", min: 12, loesung: "<img src=\"bilder/informatik/i16-dia-lauf.svg\" alt=\"Runden beim Spendenlauf\" style=\"width:100%;max-width:320px;display:block\"><p>Zum Beispiel: Acht Kinder liefen zusammen 164 Runden. Im Schnitt schaffte jedes 20,5 Runden. Den Rekord hält Dario mit 27 Runden.</p>",
+      { art: "excel", titel: "Teil 3: Diagramm und Bericht", min: 12, loesung: "<img src=\"bilder/informatik/i16-dia-lauf.svg\" alt=\"Runden beim Spendenlauf\" style=\"width:100%;max-width:320px;display:block\"><p>Zum Beispiel: Acht Kinder liefen zusammen 164 Runden. Im Schnitt schaffte jedes 20,5 Runden. Den Rekord hält Dario mit 27 Runden.</p>", figur: "bilder/bienen/dirk-schlaeft.svg",
         text: [
           "<ol><li>Erstelle ein Säulendiagramm mit den Namen und den Runden.</li><li>Titel: „Runden beim Spendenlauf“, mit Datenbeschriftung, ohne Legende.</li><li>Schreib auf das Arbeitsblatt drei Sätze für die Schülerzeitung. Nenne Summe, Mittelwert und Rekord.</li><li>Speichere die Datei in deinem IT-Ordner.</li></ol>",
         ],
@@ -1701,7 +2106,7 @@ THEMEN.i16.kapitel = [
       { art: "aufgaben", titel: "Teste dich", min: 4,
         aufgaben: [
           ["In E7 steht =C7*$B$3. Welche Formel steht in E14?", "=C14*$B$3", "Nur C7 wandert mit."],
-          ["Darios Freund läuft auch 27 Runden. Wie viele Kilometer sind das?", "10,8", "27 · 0,4 = 10,8 km."],
+          ["Darios Freund läuft auch 27 Runden. Wie viele Kilometer sind das?", "10,8", "27 · 0,4 = 10,8 km."],
           ["Der Betrag pro Runde ändert sich. Wie viele Zellen musst du ändern?", "1", "Nur B3. Alle Formeln benutzen diese Zelle."],
         ],
       },
@@ -1712,7 +2117,7 @@ THEMEN.i16.kapitel = [
           "Zeige das Ergebnis in einem Kreisdiagramm.",
         ],
       },
-      { art: "excel", titel: "Profi: Wie schnell waren sie?", info: "Aus Kilometern und Minuten wird Tempo.", datei: "IT-1-6-19", loesung: "<ol><li>Teile durch die Minuten und nimm mal 60. D2: <b>=B2/C2*60</b>, dann am Ausfüllkästchen bis D4 ziehen</li><li>D5: <b>=MITTELWERT(D2:D4)</b></li></ol>", kontrolle: {"frage": "Kontrollzahl: Was steht in D5?", "code": "9"}, zusatz: "Für Schnelle", noch: true,
+      { art: "excel", titel: "Profi: Wie schnell waren sie?", info: "Aus Kilometern und Minuten wird Tempo. Zum Vergleich: Eine Biene fliegt etwa 28 km in der Stunde.", datei: "IT-1-6-19", loesung: "<ol><li>Teile durch die Minuten und nimm mal 60. D2: <b>=B2/C2*60</b>, dann am Ausfüllkästchen bis D4 ziehen</li><li>D5: <b>=MITTELWERT(D2:D4)</b></li></ol>", kontrolle: {"frage": "Kontrollzahl: Was steht in D5?", "code": "9"}, zusatz: "Für Schnelle", noch: true,
         text: [
           "Wechsle in deiner Excel-Datei zum Blatt <b>Profi Wie schnell waren sie</b>.",
           "<ol><li>D2 bis D4: Tempo in km pro Stunde</li><li>D5: durchschnittliches Tempo</li></ol>",
@@ -1727,10 +2132,10 @@ THEMEN.i16.kapitel = [
   // ---------- 20: Alles üben 2: Klassenfahrt ----------
   {
     titel: "Alles üben 2: Klassenfahrt", bild: "bilder/informatik/i16-20.svg", info: "Kosten planen",
-    arbeitsblatt: "IT-1-6-20", material: "Computer mit Excel und Tablet mit Stift",
-    start: "Regensburg ruft! Bevor es losgeht, will die Schulleitung wissen, was die Fahrt kostet.",
+    arbeitsblatt: "IT-1-6-20", figur: "bilder/bienen/bruno.svg", material: "Computer mit Excel und Tablet mit Stift",
+    start: "Regensburg ruft! Bruno hat schon die Koffer gepackt, alle drei voller Honig. Bevor es losgeht, will die Schulleitung aber wissen, was die Fahrt kostet.",
     schritte: [
-      { art: "lies", titel: "Darum geht es", min: 2,
+      { art: "lies", titel: "Darum geht es", min: 2, bild: "bilder/informatik/i16-20.svg", alt: "Ein gelber Bus mit der Aufschrift Bienen-AG vor den Türmen von Regensburg", neben: true,
         text: [
           "Deine Klasse fährt zwei Tage nach Regensburg. Du planst die Kosten: pro Kind und für die ganze Klasse. Vom Förderverein gibt es einen Zuschuss.",
           "Die Zahl der Kinder und der Zuschuss stehen oben. Wenn jemand krank wird, änderst du nur eine Zelle.",
@@ -1758,7 +2163,7 @@ THEMEN.i16.kapitel = [
           "So fangen die Formeln an:<ul><li>C7: =B7*<i class=\"loch\"></i></li><li>D7: =B7/<i class=\"loch\"></i></li><li>B14: =SUMME(B7:<i class=\"loch\"></i>)</li><li>C14: =SUMME(C7:<i class=\"loch\"></i>)</li><li>B15: =B14-<i class=\"loch\"></i></li></ul>",
         ],
       },
-      { art: "excel", titel: "Teil 3: Diagramm und Elternbrief", min: 12, loesung: "<img src=\"bilder/informatik/i16-dia-fahrt.svg\" alt=\"Kosten pro Kind\" style=\"width:100%;max-width:320px;display:block\"><p>Nach dem Zuschuss: 27 Kinder 2122,20 €, 25 Kinder 1965,00 €, 30 Kinder 2358,00 €.</p>",
+      { art: "excel", titel: "Teil 3: Diagramm und Elternbrief", min: 12, loesung: "<img src=\"bilder/informatik/i16-dia-fahrt.svg\" alt=\"Kosten pro Kind\" style=\"width:100%;max-width:320px;display:block\"><p>Nach dem Zuschuss: 27 Kinder 2122,20 €, 25 Kinder 1965,00 €, 30 Kinder 2358,00 €.</p>",
         text: [
           "<ol><li>Erstelle ein Kreisdiagramm mit den Preisen pro Kind. Zeige die Prozentwerte an.</li><li>Probiere aus, wie sich die Kosten bei 25 und bei 30 Kindern ändern. Trag die Werte auf dem Arbeitsblatt ein.</li><li>Schreib den kurzen Elternbrief auf das Arbeitsblatt.</li><li>Speichere die Datei in deinem IT-Ordner.</li></ol>",
         ],
@@ -1770,7 +2175,7 @@ THEMEN.i16.kapitel = [
       { art: "check", titel: "Kontrolle", min: 3,
         liste: [
           "Alle gelben Zellen sind grün.",
-          "Die Anteile ergeben zusammen 100 %.",
+          "Die Anteile ergeben zusammen 100 %.",
           "Mein Brief nennt Preis, Leistungen und Zuschuss.",
           "Die Datei ist gespeichert.",
         ],
@@ -1779,7 +2184,7 @@ THEMEN.i16.kapitel = [
         aufgaben: [
           ["Ein Kind wird krank. Welche Zelle änderst du?", "B3", "Alle Kosten der Klasse rechnen mit dieser Zelle."],
           ["Warum steht in C7 =B7*$B$3 und nicht =B7*B3?", ["*Damit B3 beim Ziehen gleich bleibt", "Weil es um Geld geht"], "Ohne $ würde in C8 mit B4 gerechnet."],
-          ["58,50 € von 93,60 € sind für die Jugendherberge. Wie viel Prozent sind das ungefähr?", ["*63 %", "36 %", "58 %"], "58,5 : 93,6 = 0,625, gerundet 63 %."],
+          ["58,50 € von 93,60 € sind für die Jugendherberge. Wie viel Prozent sind das ungefähr?", ["*63 %", "36 %", "58 %"], "58,5 : 93,6 = 0,625, gerundet 63 %."],
         ],
       },
       { art: "auftrag", titel: "Ein zweites Angebot", zusatz: "Für Schnelle",
@@ -1789,7 +2194,7 @@ THEMEN.i16.kapitel = [
           "Vergleiche beide Fahrten in einem Säulendiagramm.",
         ],
       },
-      { art: "excel", titel: "Profi: Bus oder Bahn?", info: "Die Bahn kostet pro Kind, der Bus kostet immer gleich viel.", datei: "IT-1-6-20", loesung: "<ol><li>B5: <b>=A5*$B$1</b>, dann am Ausfüllkästchen bis B9 ziehen</li><li>C5: <b>=$B$2/A5</b>, dann am Ausfüllkästchen bis C9 ziehen</li><li>Bei 40 Kindern kostet beides 12 € pro Kind. Fahren mehr Kinder mit, ist der Bus günstiger.</li></ol>", kontrolle: {"frage": "Kontrollzahl: Was steht in C9?", "code": "8"}, zusatz: "Für Schnelle", noch: true,
+      { art: "excel", titel: "Profi: Bus oder Bahn?", info: "Die Bahn kostet pro Kind, der Bus kostet immer gleich viel.", datei: "IT-1-6-20", loesung: "<ol><li>B5: <b>=A5*$B$1</b>, dann am Ausfüllkästchen bis B9 ziehen</li><li>C5: <b>=$B$2/A5</b>, dann am Ausfüllkästchen bis C9 ziehen</li><li>Bei 40 Kindern kostet beides 12 € pro Kind. Fahren mehr Kinder mit, ist der Bus günstiger.</li></ol>", kontrolle: {"frage": "Kontrollzahl: Was steht in C9?", "code": "8"}, zusatz: "Für Schnelle", noch: true,
         text: [
           "Wechsle in deiner Excel-Datei zum Blatt <b>Profi Bus oder Bahn</b>.",
           "<ol><li>B5 bis B9: Kosten der Bahn für alle Kinder</li><li>C5 bis C9: Kosten des Busses pro Kind</li><li>Ab wie vielen Kindern ist der Bus günstiger?</li></ol>",
@@ -1804,13 +2209,13 @@ THEMEN.i16.kapitel = [
   // ---------- 21: Alles üben 3: Deine Schülerfirma ----------
   {
     titel: "Alles üben 3: Deine Schülerfirma", bild: "bilder/informatik/i16-21.svg", info: "Vom leeren Blatt zur Auswertung",
-    arbeitsblatt: "IT-1-6-21", material: "Computer mit Excel und Tablet mit Stift",
-    start: "Zum Abschluss gibt es keine fertige Datei. Du gründest eine Schülerfirma und baust die Tabelle ganz allein.",
+    arbeitsblatt: "IT-1-6-21", figur: "bilder/bienen/sammelbiene.svg", material: "Computer mit Excel und Tablet mit Stift",
+    start: "Dein letzter Tag als Azubiene. Echte Arbeiterinnen fliegen nach ungefähr 21 Tagen zum ersten Mal hinaus, um zu sammeln. Du auch: Heute gründest du deine eigene Firma und baust die Tabelle ganz allein.",
     schritte: [
-      { art: "lies", titel: "Deine Firma", min: 2,
+      { art: "lies", titel: "Deine Firma", min: 2, bild: "bilder/bienen/ausflug.svg", alt: "Eine Sammelbiene fliegt über eine Wiese, hinten sieht man die Türme von München",
         text: [
           "Deine Schülerfirma verkauft einen Monat lang <b>fünf Produkte</b>, zum Beispiel selbst gemachte Kerzen, Lesezeichen oder Schlüsselanhänger. Du denkst dir alles aus: Name, Produkte, Preise und Verkaufszahlen.",
-          "Am Ende soll man in deiner Tabelle sehen, welches Produkt sich lohnt.",
+          "Am Ende soll man in deiner Tabelle sehen, welches Produkt sich lohnt. Emsi fliegt ein Stück mit, rechnen musst du selbst.",
         ],
         hilfe: [
           "Du erfindest eine kleine Firma mit fünf Produkten und rechnest aus, welches sich lohnt.",
@@ -1822,7 +2227,7 @@ THEMEN.i16.kapitel = [
           "Skizziere die Tabelle auf dem Arbeitsblatt und markiere, wo Formeln stehen sollen.",
         ],
         hilfe: [
-          "Ideen für Produkte: Armbänder, Kekse, Karten, Schlüsselanhänger, Buttons.",
+          "Ideen für Produkte: Kerzen, Lesezeichen, Karten, Schlüsselanhänger, Buttons.",
           "Diese Überschriften brauchst du mindestens: Produkt, Herstellung, Preis, Stück, Einnahmen, Gewinn.",
         ],
       },
@@ -1837,7 +2242,7 @@ THEMEN.i16.kapitel = [
       },
       { art: "excel", titel: "Teil 2: Rechnen", min: 12, loesung: "<p>Mit Überschriften in Zeile 3 und Produkten in Zeile 4 bis 8:</p><ul><li>F4: <b>=D4*E4</b></li><li>G4: <b>=(D4-C4)*E4</b></li><li>G10: <b>=SUMME(G4:G8)</b>, dann MITTELWERT, MIN und MAX</li><li>Spende in H4, wenn der Prozentsatz in B2 steht: <b>=G4*$B$2</b></li></ul>",
         text: [
-          "<ol><li>Einnahmen: Verkaufspreis mal Stück.</li><li>Gewinn: Verkaufspreis minus Herstellung, dann mal Stück.</li><li>Darunter: Summe, Mittelwert, kleinster und größter Gewinn.</li><li>Zusätzliche Zelle oben: „Spende in Prozent“, zum Beispiel 10 %. Berechne für jedes Produkt, wie viel vom Gewinn ihr spendet. Hier brauchst du ein Dollarzeichen.</li></ol>",
+          "<ol><li>Einnahmen: Verkaufspreis mal Stück.</li><li>Gewinn: Verkaufspreis minus Herstellung, dann mal Stück.</li><li>Darunter: Summe, Mittelwert, kleinster und größter Gewinn.</li><li>Zusätzliche Zelle oben: „Spende in Prozent“, zum Beispiel 10 %. Berechne für jedes Produkt, wie viel vom Gewinn ihr spendet. Hier muss eine Adresse kleben.</li></ol>",
         ],
         hilfe: [
           "Einnahmen: Preis mal Stück. Probiere es zuerst mit einem Produkt im Kopf.",
@@ -1857,14 +2262,15 @@ THEMEN.i16.kapitel = [
           "Ich finde jede Zelle über ihre Adresse.",
           "Ich gestalte übersichtliche Tabellen.",
           "Ich fülle Reihen automatisch aus.",
-          "Ich rechne mit Formeln und Funktionen.",
+          "Ich plane Rechenwege mit einem Modell.",
+          "Ich rechne mit Formeln, Funktionen und Prozenten.",
           "Ich weiß, wann ich ein Dollarzeichen brauche.",
-          "Ich wähle ein passendes Diagramm.",
+          "Ich wähle ein passendes Diagramm und erkenne Tricks.",
         ],
       },
       { art: "aufgaben", titel: "Teste dich", min: 2,
         aufgaben: [
-          ["Ein Produkt kostet dich 2 € und du verkaufst es für 5 €. Wie viel Gewinn bringen 20 Stück?", "60", "(5 − 2) · 20 = 60 €."],
+          ["Ein Produkt kostet dich 2 € und du verkaufst es für 5 €. Wie viel Gewinn bringen 20 Stück?", "60", "(5 − 2) · 20 = 60 €."],
           ["Welche Formel berechnet das?", ["=5-2*20", "*=(5-2)*20"], "Die Klammer sorgt dafür, dass zuerst der Gewinn pro Stück berechnet wird."],
         ],
       },

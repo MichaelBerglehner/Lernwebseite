@@ -258,6 +258,181 @@ async ([name, d]) => {
         }
       });
     },
+    // ---------- 1.6 ----------
+    async wiese(d) {
+      const SP = "ABCDEFGHIJ";
+      const b = z => q(`[data-z="${z}"]`);
+      const alle = r =>
+        r.split(";").flatMap(t => {
+          const [x, y = x] = t.split(":");
+          const L = [];
+          for (let z = +x.slice(1); z <= +y.slice(1); z++)
+            for (let s = SP.indexOf(x[0]); s <= SP.indexOf(y[0]); s++) L.push(SP[s] + z);
+          return L;
+        });
+      for (const [i, r] of d.runden.entries()) {
+        await wann(() => q(".w16-wi").dataset.i == i);
+        if (r.art == "klick") {
+          klick(b(r.ziel == "A1" ? "B1" : "A1"));
+          satz();
+          klick(b(r.ziel));
+        } else if (r.art == "lies") {
+          klick(q(`[data-a="${r.sonst[0]}"]`));
+          satz();
+          klick(q(`[data-a="${r.ziel}"]`));
+        } else if (r.art == "bereich") {
+          const [x, y] = r.ziel.split(":");
+          klick(b(x));
+          satz();
+          klick(b(x));
+          satz();
+          await wann(() => !q(".w16-bl .nein"));
+          klick(b(y)); // auch von hinten nach vorn
+          klick(b(x));
+        } else {
+          klick(q(".w16-sammeln"));
+          satz();
+          const falsch = ["E1", "A1", "C4"].find(z => !alle(r.ziel).includes(z));
+          klick(b(falsch));
+          satz();
+          klick(q(".w16-sammeln"));
+          satz();
+          klick(b(falsch));
+          alle(r.ziel).forEach(z => klick(b(z)));
+          klick(q(".w16-sammeln"));
+        }
+        satz();
+        weiter();
+      }
+    },
+    async ziehen(d) {
+      const b = z => q(`[data-z="${z}"]`);
+      for (const [i, a] of d.aufgaben.entries()) {
+        await wann(() => q(".w16-zi").dataset.i == i);
+        if (a.zeig == 2) {
+          klick(b(0));
+          klick(q(".w16-zi-griff"));
+          satz();
+          weiter();
+        }
+        klick(b(0));
+        satz();
+        if (a.zeig == 2) {
+          klick(b(1));
+          satz();
+        }
+        klick(q(".w16-zi-griff"));
+        satz();
+        weiter();
+      }
+    },
+    async fluss(d) {
+      const karte = t => A(".w16-fl-karten button").find(x => x.textContent == t && !x.disabled);
+      for (const [i, a] of d.aufgaben.entries()) {
+        await wann(() => q(".w16-fl").dataset.i == i);
+        klick(karte(a.aus[0]));
+        satz();
+        klick(karte(a.ops[0]));
+        satz();
+        (a.zuviel || []).forEach(t => {
+          klick(karte(t));
+          satz();
+        });
+        if (a.fest) {
+          klick(karte(a.ein[1][0]));
+          satz();
+        }
+        const weg = a.ops.length == 2 ? [0, 1, "o0", 2, "o1"] : a.fest ? [0, 1, "o0"] : [1, 0, "o0"];
+        for (const x of [...weg, "aus"]) {
+          klick(karte(x == "aus" ? a.aus[0] : typeof x == "string" ? a.ops[+x[1]] : a.ein[x][0]));
+          satz();
+        }
+        await wann(() => q(".w16-fl").dataset.p == "formel");
+        satz();
+        for (const f of [...a.formeln.slice(1), a.formeln[0]]) {
+          klick(karte(f));
+          satz();
+        }
+        weiter();
+      }
+    },
+    async tanz(d) {
+      const b = z => q(`[data-z="${z}"]`);
+      for (const [i, r] of d.runden.entries()) {
+        await wann(() => q(".w16-ta").dataset.i == i);
+        satz();
+        weiter();
+        satz();
+        klick(b("E1"));
+        satz();
+        const [x, y] = [r.neu, r.neu.match(/[A-J]\d+/g)];
+        const Z = x.includes(":")
+          ? Array.from(
+              { length: +y[1].slice(1) - +y[0].slice(1) + 1 },
+              (_, j) => y[0][0] + (+y[0].slice(1) + j),
+            )
+          : y;
+        for (const z of Z) {
+          klick(b(z));
+          satz();
+        }
+        for (const f of [...r.sonst, r.neu]) {
+          klick(A(".w16-ta-mehr button").find(k => k.textContent == f));
+          satz();
+        }
+        weiter();
+      }
+    },
+    async kleben(d) {
+      const zieh = () => {
+        klick(q(".w16-kl-zieh"));
+        satz();
+      };
+      for (const [i, r] of d.runden.entries()) {
+        await wann(() => q(".w16-kl").dataset.i == i);
+        const b = n => q(`.w16-kl-formel [data-n="${n}"]`);
+        if (r.soll.some(Boolean)) {
+          if (!i) {
+            klick(b(1)); // geht beim ersten Mal noch nicht
+            satz();
+          }
+          zieh();
+          klick(b(0));
+          satz();
+          zieh();
+          for (let n = 0; n < 3; n++) klick(b(0));
+        } else {
+          klick(b(0));
+          zieh();
+          for (let n = 0; n < 3; n++) klick(b(0));
+        }
+        r.soll.forEach((s, n) => s && klick(b(n)));
+        zieh();
+        weiter();
+      }
+    },
+    async tafel(d) {
+      for (const [i, s] of d.stationen.entries()) {
+        await wann(() => q(".w16-pl").dataset.i == i);
+        satz();
+        const r = q(".w16-pl-regler input");
+        if (r) {
+          for (const v of [50, 0]) {
+            r.value = v;
+            r.dispatchEvent(new Event("input"));
+            satz();
+          }
+        } else {
+          klick(q(".w16-pl-regler button"));
+          satz();
+        }
+        for (const t of [...s.wahl.slice(1), s.wahl[0]]) {
+          klick(A(".w16-pl-frage button").find(x => x.textContent == t));
+          satz();
+        }
+        weiter();
+      }
+    },
   };
   if (!LOESER[name]) throw new Error("Kein Lösungsweg für " + name);
   await LOESER[name](d);

@@ -9,7 +9,7 @@
 | `modul-1-3.js` | Einführung in die Textverarbeitung (Studio GBR), 14 Kacheln |
 | `modul-1-4.js` | Informationsaustausch (Die Vogelpost), 16 Kacheln |
 | `modul-1-5.js` | Einführung in die Bildbearbeitung (Die Pixakothek), 14 Kacheln |
-| `modul-1-6.js` | Einführung in die Tabellenkalkulation, 21 Kacheln |
+| `modul-1-6.js` | Einführung in die Tabellenkalkulation (Die Bienen-AG), 21 Kacheln |
 | `modul-1-7.js` | Informationsbeschaffung und -präsentation (Linie 1.7), 14 Kacheln |
 | `modul-1-8.js` | Grundlagen elektronischer Datenverarbeitung (Café Kabelsalat), 14 Kacheln |
 | `modul-1-9.js` | Digitale Medien (Der digitale Dschungel), 14 Kacheln |
@@ -80,6 +80,7 @@ Bei jedem Schritt möglich:
 - `info`: Satz in der farbigen Spalte links
 - `zusatz`: `"Für Schnelle"` oder `"Hausaufgabe"`
 - `zeichen`: anderes Bild neben dem Namen, zum Beispiel `"ardubot"`
+- `figur`: Tier in der farbigen Spalte links, zum Beispiel `"bilder/bienen/bruno.svg"`. Steht `figur` bei der Kachel, gilt es für alle Schritte ohne eigenes Bild. Ist links kein Platz, erscheint es nicht.
 
 ## Aufgaben in der Blockwerkstatt ändern
 

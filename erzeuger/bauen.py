@@ -4,7 +4,7 @@ baue("1.4", "Informationsaustausch", K, "vogelpost")
 
 nr, name  Nummer und Name des Moduls
 K         Liste der Kacheln aus modul-….py. Steht in einem Schritt ab, kommt er auf das Arbeitsblatt.
-ordner    Ordner in bilder/, in dem das Tier für den Kopf des Arbeitsblatts liegt (d["tier"])
+ordner    Ordner in bilder/ mit dem Tier der Kachel (d["tier"]). Es steht auf dem Arbeitsblatt und links neben den Aufgaben.
 notiz     Überschrift über dem Kästchenpapier, das den Rest der letzten Seite füllt
 """
 
@@ -36,7 +36,38 @@ FUSS = (
 )
 
 
-def inhalte(nr, K):
+EINHEIT = re.compile(r"(?<=\d) (?=(?:[€%]|°C|[kcm]?m\b|[km]?g\b|Uhr\b|\d{3}\b))")
+FLIESSTEXT = {
+    "text",
+    "info",
+    "start",
+    "stopp",
+    "liste",
+    "hilfe",
+    "loesung",
+    "ende",
+    "frage",
+    "t",
+    "danach",
+    "warum",
+    "nein",
+}
+
+
+def zusammen(wert, schluessel=""):
+    """Setzt in Fließtexten ein festes Leerzeichen zwischen Zahl und Einheit, damit „6 €“ nie getrennt wird."""
+    if isinstance(wert, str):
+        return EINHEIT.sub("\u00a0", wert) if schluessel in FLIESSTEXT else wert
+    if isinstance(wert, dict):
+        return {k: zusammen(w, k) for k, w in wert.items()}
+    if schluessel == "aufgaben" and isinstance(wert[0], (list, tuple)):  # Frage und Erklärung, nicht die Lösung
+        return [[zusammen(w, "text" if i in (0, 2) else "") for i, w in enumerate(a)] for a in wert]
+    if isinstance(wert, (list, tuple)):
+        return [zusammen(w, schluessel) for w in wert]
+    return wert
+
+
+def inhalte(nr, K, ordner):
     """inhalte/informatik/modul-….js. Der Kommentar am Anfang der Datei bleibt stehen."""
     import json
 
@@ -45,8 +76,9 @@ def inhalte(nr, K):
     for d in K:
         o += "  {\n    " + ", ".join(f"{x}: {j(d[x])}" for x in ("titel", "bild", "info")) + ",\n    "
         o += f'arbeitsblatt: {j(d["arbeitsblatt"])}, ' if "arbeitsblatt" in d else ""
-        o += f'material: {j(d["material"])},\n    start: {j(d["start"])},\n    schritte: [\n'
-        o += "".join(schritt_text({a: b for a, b in s.items() if a != "ab"}) for s in d["schritte"])
+        o += f'figur: {j(f"bilder/{ordner}/{d["tier"]}.svg")}, '
+        o += f'material: {j(d["material"])},\n    start: {j(zusammen(d["start"], "start"))},\n    schritte: [\n'
+        o += "".join(schritt_text(zusammen({a: b for a, b in s.items() if a != "ab"})) for s in d["schritte"])
         o += "    ],\n  },\n"
     modul(nr.replace(".", "-"), o)
 
@@ -119,7 +151,7 @@ def arbeitsblatt(g, nr, name, i, d, ordner, notiz):
 
 def baue(nr, name, K, ordner, notiz="Platz für Notizen"):
     """Mit Zahlen hinter dem Aufruf werden nur diese Arbeitsblätter gedruckt, mit 0 gar keines."""
-    inhalte(nr, K)
+    inhalte(nr, K, ordner)
     nur = [int(a) for a in sys.argv[1:] if a.isdigit()]
     seiten = {}
     with sync_playwright() as p:

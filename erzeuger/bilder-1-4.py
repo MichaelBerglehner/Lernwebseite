@@ -997,7 +997,7 @@ VOGEL = {
     "eule-zu": lambda: eule(75, 158, 1.08, False),
     "eule-leer": lambda: eule(75, 158, 1.08, leer=True),
     "erpel": lambda: erpel(75, 158, 1.08),
-    "pfau": lambda: pfau(75, 158, 0.67, weit=50),
+    "pfau": lambda: pfau(75, 158, 0.62, weit=50),
     "pfau-vorn": lambda: pfau(75, 158, 1.2, rad=False),
     "nachtigall": lambda: nachtigall(70, 158, 1.2, kopfhoerer=True),
     "adler": lambda: adler(75, 158, 1.04, headset=True),
@@ -1108,16 +1108,16 @@ def _():
     return b
 
 
-@teil("urkunde", 420, 150)
+@teil("urkunde", 452, 150)
 def _():
-    b = L("M-6 136H426", 5)
+    b = L("M-6 136H458", 5)
     for f, x, k in (
-        (hahn, 46, 0.62),
-        (taube, 118, 0.74),
-        (pinguin, 192, 0.66),
-        (eule, 258, 0.68),
-        (erpel, 324, 0.66),
-        (spatz, 386, 0.76),
+        (hahn, 64, 0.62),
+        (taube, 136, 0.74),
+        (pinguin, 210, 0.66),
+        (eule, 276, 0.68),
+        (erpel, 342, 0.66),
+        (spatz, 404, 0.76),
     ):
         b += f(x, 134, k)
     return b
