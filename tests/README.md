@@ -36,7 +36,7 @@ node tests/test-antworten.js
 Vergleich mit einer früheren Fassung:
 
 ```
-git worktree add /tmp/frueher f6e7bfa
+git worktree add /tmp/frueher c5b7064
 python3 tests/vorher-nachher.py /tmp/frueher .
 ```
 
