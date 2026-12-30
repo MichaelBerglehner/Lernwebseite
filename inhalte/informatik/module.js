@@ -48,19 +48,7 @@ i17: {
 },
 i18: {
   nr: "1.8", titel: "Grundlagen elektronischer Datenverarbeitung", bild: "bilder/informatik/i18.svg", rahmen: "Café Kabelsalat", info: "EVA-Prinzip, Aufbau des Computers, Dateien", zeichen: "EVA",
-  merke: [
-    "EVA-Prinzip: Eingabe, Verarbeitung, Ausgabe.",
-    "Der Prozessor (CPU) rechnet und steuert. Der Arbeitsspeicher (RAM) ist schnell, verliert aber ohne Strom seinen Inhalt.",
-    "Das Betriebssystem verwaltet Geräte, Programme und Dateien.",
-    "Sichere wichtige Dateien zusätzlich an einem anderen Ort (Backup).",
-  ],
-  beispiel: ["Du tippst einen Text und druckst ihn", "Eingabe: Tastatur", "Verarbeitung: Prozessor", "Ausgabe: Drucker"],
-  aufgaben: [
-    ["Was ist ein Ausgabegerät?", ["Tastatur", "*Drucker", "Maus"], "Der Drucker gibt Daten aus, Tastatur und Maus geben sie ein."],
-    ["Welcher Speicher verliert seinen Inhalt, wenn der Strom weg ist?", ["*Arbeitsspeicher", "Festplatte", "USB-Stick"], "Darum speicherst du deine Arbeit regelmäßig als Datei."],
-    ["Was ist ein Betriebssystem?", ["Word", "*Linux", "Google"], "Linux, Windows, macOS, Android und iOS sind Betriebssysteme."],
-  ],
-  videos: [],
+  // Die Kacheln stehen in modul-1-8.js.
 },
 i19: {
   nr: "1.9", titel: "Digitale Medien", bild: "bilder/informatik/i19.svg", rahmen: "Digitaler Dschungel", info: "Sicherheit, Rechte, bewusster Umgang", zeichen: "****",
