@@ -3,6 +3,7 @@
    wird erst geladen, wenn man sie braucht.
 
    PYFARBEN(Text)     Liste mit einem HTML-Stück je Zeile
+   PYFARBEN.luecke(Text)   [Zeile, von, bis] der ersten Lücke im Programm, null: alle gefüllt. Texte und Kommentare zählen nicht
    In den Inhalten:   <code class="pyc">print("Hallo")</code> oder <pre class="code pyc">…</pre> */
 const PYFARBEN = (() => {
   const esc = t => t.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
@@ -69,6 +70,14 @@ const PYFARBEN = (() => {
   }
 
   const farben = text => bunt(text).split("\n");
+  farben.luecke = text => {
+    for (const m of text.matchAll(TEIL)) {
+      if (!m[4]) continue;
+      const davor = text.slice(0, m.index).split("\n");
+      return [davor.length, davor.at(-1).length, davor.at(-1).length + m[4].length];
+    }
+    return null;
+  };
   farben.in = w =>
     w.querySelectorAll("code.pyc,pre.pyc").forEach(e => {
       if (e.dataset.bunt) return;

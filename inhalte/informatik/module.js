@@ -145,7 +145,7 @@ i251: {
   videos: [],
 },
 i261: {
-  nr: "2.6.1", titel: "Modellieren und Codieren von Algorithmen", bild: "bilder/informatik/i261.svg", info: "Struktogramm, Variablen, Schleifen", zeichen: "<img class=\"weiss\" src=\"bilder/python-logo.png\" alt=\"\">",
+  nr: "2.6.1", titel: "Modellieren und Codieren von Algorithmen", bild: "bilder/informatik/i261.svg", rahmen: "Pythia versteht dich", info: "Struktogramm, Variablen, Schleifen", zeichen: "<img class=\"weiss\" src=\"bilder/python-logo.png\" alt=\"\">",
   merke: [
     "Variablen speichern Werte, die sich ändern können.",
     "Zählschleife: feste Anzahl. Bedingte Schleife: solange eine Bedingung gilt.",

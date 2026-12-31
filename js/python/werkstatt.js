@@ -482,9 +482,10 @@ const PYWERKSTATT = (() => {
       const text = quelle();
       const t = T();
       clearTimeout(uhr);
+      if (document.documentElement.classList.contains("tastatur")) document.activeElement?.blur(); // Tastatur zu
       E.sauber();
       if (!/^\s*[^\s#]/m.test(text))
-        return sagt("Hier steht noch nichts, was ich tun könnte. Schreib rechts dein Programm.", "acht");
+        return sagt("Hier steht noch nichts, was ich tun könnte. Schreib zuerst dein Programm.", "acht");
       leeren();
       ohneSpeicher();
       Z = text.split("\n");
@@ -493,7 +494,7 @@ const PYWERKSTATT = (() => {
         baum = PY.lies(text);
       } catch (e) {
         if (!(e instanceof PY.Fehler)) throw e;
-        return zeigFehler(e);
+        return offen(text) || zeigFehler(e);
       }
       if (frei && reiter == "aufgabe") zeigReiter("lauf");
       // Ohne feste Aufgabe richtet sich die Bühne nach dem Programm: import turtle holt Hilde
@@ -523,6 +524,13 @@ const PYWERKSTATT = (() => {
         eigeneKarte: t.eigeneKarte || frei || s.frei,
         start: t.starts?.[0],
       });
+    }
+
+    // Solange im Programm eine Lücke offen ist, führt jede andere Meldung in die Irre
+    function offen(text) {
+      const l = PYFARBEN.luecke(text);
+      if (l) zeigFehler({ code: "luecke", zeile: l[0], s: l[1], e: l[2] });
+      return !!l;
     }
 
     // Ein Fehler: unten wie im echten Python, bei Pythia auf Deutsch
@@ -585,6 +593,7 @@ const PYWERKSTATT = (() => {
     function pruefe() {
       const t = T();
       const text = quelle();
+      if (offen(text)) return;
       const H = PY.hinweise(PY.lies(text));
       E.marke(
         H.map(h => h.zeile),

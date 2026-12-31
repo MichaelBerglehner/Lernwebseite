@@ -402,3 +402,27 @@ const SCHREIBEN = (() => {
     return E;
   };
 })();
+
+/* Tablet quer: Die Bildschirmtastatur verdeckt die untere Hälfte. Solange sie offen ist, rückt das Nötige in den freien
+   Teil (Klasse tastatur, siehe python.css): links die Aufgabe, rechts das Programm mit der Zeichenleiste. */
+{
+  const sicht = window.visualViewport;
+  const wurzel = document.documentElement;
+  const richte = () => {
+    const f = document.activeElement;
+    const tippt =
+      f?.matches("textarea, input:not([type=checkbox], [type=range])") && f.closest(".pyw, .pyp-bau");
+    const verdeckt = wurzel.clientHeight - sicht.height * sicht.scale;
+    const auf = !!tippt && verdeckt > 140 && matchMedia("(min-width: 900px) and (min-height: 520px)").matches;
+    wurzel.classList.toggle("tastatur", auf);
+    wurzel.classList.toggle("eingabe", auf && !!f.closest(".pyw-aus"));
+    if (!auf) return;
+    wurzel.style.setProperty("--frei", Math.round(sicht.height) + "px");
+    wurzel.style.setProperty("--oben", Math.round(sicht.offsetTop) + "px");
+    scrollTo(0, 0);
+  };
+  if (sicht) {
+    ["resize", "scroll"].forEach(n => sicht.addEventListener(n, richte));
+    ["focusin", "focusout"].forEach(n => document.addEventListener(n, () => setTimeout(richte, 50)));
+  }
+}

@@ -234,6 +234,12 @@ def python(s, wo, x, k, n):
             s.js(setz, T["anfang"])
             starte(s, list(ein) + ["1"] * 9)
             pr(f"{hier}: Anfang reicht nicht", not s.l(".pyw-stufen .ok").count() > i, s.l(".pyw-blase").inner_text())
+            if s.js(f"!!PYFARBEN.luecke({json.dumps(T['anfang'])})"):
+                pr(
+                    f"{hier}: Pythia zeigt zuerst auf die Lücke",
+                    "Lücke" in s.l(".pyw-blase").inner_text(),
+                    s.l(".pyw-blase").inner_text(),
+                )
             s.bild(f"{k}-{n}-{i + 1}-anfang")
         s.js(setz, T["loesung"])
         lage = starte(s, ein)

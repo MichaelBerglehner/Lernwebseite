@@ -737,9 +737,10 @@ def knoten(x, y, k=1, farbe="#fff", dick=5):
 # ================= Titelbilder =================
 @titel("i246")
 def _():
-    b = isar(210)
-    b += ast_mit(112, 206, 0.98, 2, arm="huefte", mund="zu", blick=(1, -0.2))
-    return b + gluehbirne(292, 74, 0.72, w=12)
+    """Auf der Klassenseite verdeckt die Überschrift oben zwei Zeilen: Edi fliegt darunter"""
+    b = isar(210) + L("M44 150H74M30 172H66M46 194H72", 4.4, "#fff")
+    b += Gr("translate(152 160) rotate(-7) scale(1.06)", edifliegt(False))
+    return b + gluehbirne(338, 74, 0.62, w=10)
 
 
 def zugnase(x, y, k=1):

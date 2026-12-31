@@ -1059,10 +1059,11 @@ gruen = lambda *K: "".join(blatt_(x, y, w, k) for x, y, w, k in K)
 
 @titel("i261")
 def _():
-    """Auf der Klassenseite steht die Überschrift in drei Zeilen: Links oben bleibt deshalb leer"""
-    b = W("#bfe3f2") + BODEN() + gruen((376, 210, 18, 1.5), (358, 214, -12, 1.1))
-    b += schirm(16, 166, 186, 76, [[("while", CW), ("hunger > 0:", CN)], [("    fuettern()", CN)]], 14.5)
-    return b + pythia(296, 243, 0.84, "redet", (0.8, 0.5), hals=74, schwanz="zeigt", spiegel=True)
+    """Auf der Klassenseite steht die Überschrift in drei Zeilen, links unten ein Schild: Dazwischen und rechts ist Platz"""
+    b = W("#bfe3f2") + BODEN(y=196) + gruen((378, 200, 18, 1.5), (360, 204, -12, 1.1))
+    b += r(16, 163, 190, 38, "#13232c", 9, 4.6) + txt(30, 187, "while", 16, CW, anchor=0)
+    b += txt(36 + laenge("while", 16), 187, "hunger > 0:", 16, CN, anchor=0)
+    return b + pythia(300, 218, 0.74, "redet", (0.8, 0.5), hals=74, schwanz="zeigt", spiegel=True)
 
 
 @titel("i261-1")

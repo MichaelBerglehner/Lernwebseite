@@ -388,6 +388,36 @@ def seite(br, url):
     pr("Editor: Rückgängig bis zum Anfang", text(g).strip() == "" or "for" in text(g), repr(text(g)))
     g.close()
 
+    # Tablet quer: Die Bildschirmtastatur verdeckt die untere Hälfte. Nachgestellt, einen echten Versuch ersetzt das nicht
+    k = br.new_context(viewport={"width": 1180, "height": 740}, has_touch=True, is_mobile=True)
+    g = k.new_page()
+    g.on("pageerror", lambda e: F.append(str(e)))
+    sicht = """f => { Object.defineProperty(visualViewport, "height", { configurable: true, get: () => f });
+      visualViewport.dispatchEvent(new Event("resize")) }"""
+    unten = lambda x: g.locator(x).evaluate("e => e.getBoundingClientRect().bottom")
+    for wo in ("pythonwerkstatt.html", "informatik.html#9-i-i261-5/4"):
+        g.goto(url + wo)
+        S = "" if "python" in wo else ".folie:not([hidden]) "
+        g.wait_for_selector(S + ".pyw-start")
+        g.tap(S + ".pye textarea")
+        g.evaluate(sicht, 340)
+        g.wait_for_timeout(200)
+        lage = [round(unten(S + x)) for x in (".pye-tasten", ".pyw-knoepfe", ".pye-rolle")]
+        pr(
+            f"Tastatur in {wo}: alles Nötige ist zu sehen",
+            max(lage) <= 340 and g.locator(S + ".pye-rolle").bounding_box()["height"] > 180,
+            lage,
+        )
+        g.tap(S + ".pyw-start")
+        g.wait_for_timeout(100)
+        pr(
+            f"Tastatur in {wo}: geht beim Start zu",
+            not g.evaluate("document.documentElement.classList.contains('tastatur')")
+            or "Lücke" in g.inner_text(S + ".pyw-blase"),
+        )
+        g.evaluate(sicht, 740)
+    k.close()
+
     # Alle Bildschirme
     for b, h_ in ((1920, 1080), (1366, 768), (1180, 740), (1024, 690), (820, 1106), (390, 664)):
         g = neu()

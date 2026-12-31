@@ -1843,6 +1843,50 @@ code.pyc i,
   }
 }
 
+/* ---------- Tablet quer mit Bildschirmtastatur ----------
+   Die Tastatur verdeckt die untere Hälfte. Solange getippt wird, bleibt nur das Nötige im freien Teil: links die Aufgabe
+   mit dem Startknopf, rechts das Programm mit der Zeichenleiste. Die Klassen setzt schreiben.js. */
+.tastatur :is(.folien, .frei-bauen) {
+  height: var(--frei);
+  min-height: 0;
+  margin-top: var(--oben, 0);
+  overflow: hidden;
+}
+
+.tastatur :is(.folien, .frei-bauen) > :is(header, footer),
+.tastatur .f-pywerk .seite,
+.tastatur .folien :is(.pfeil, .vor),
+.tastatur :is(.pyw-pythia, .pyw-speicher, .pyw-tipp),
+.tastatur:not(.eingabe) .pyw-tafel,
+.tastatur.eingabe .pyw-blatt,
+.tastatur.eingabe .pye-tasten {
+  display: none;
+}
+
+.tastatur .folien main:has(.f-pywerk:not([hidden])),
+.tastatur .frei-bauen main {
+  grid-template-columns: minmax(0, 1fr);
+  padding: 0;
+}
+
+.tastatur .stapel {
+  grid-column: 1;
+}
+
+.tastatur :is(.folie, .bf-feld) {
+  border-width: 0 0 3px;
+  border-radius: 0;
+}
+
+.tastatur:not(.eingabe) .pyw-blatt:not([hidden]) {
+  flex: 1 1 0;
+  max-height: none;
+}
+
+.tastatur .pyw-knoepfe {
+  flex-wrap: nowrap;
+}
+
 /* ---------- Handy und Tablet hochkant ---------- */
 @media not all and (min-width: 900px) and (min-height: 520px) {
   .f-pywerk .seite > div {

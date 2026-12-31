@@ -92,7 +92,7 @@ Pythia versteht echtes Python, aber ohne Installation und ohne Internet: Alles h
 | `pythia.js` | alles, was Pythia sagt: Erklärungen zu Fehlern, ein Satz zu jedem Schritt, die Käfersammlung |
 | `plan.js` | macht aus einem Programm ein Struktogramm, einen Programmablaufplan oder Pseudocode und umgekehrt |
 | `planer.js` | Struktogramme aus Bausteinen zusammensetzen |
-| `schreiben.js` | der Editor mit Zeilennummern, Farben, Haltepunkten und Tasten fürs Tablet |
+| `schreiben.js` | der Editor mit Zeilennummern, Farben, Haltepunkten und Zeichenleiste fürs Tablet. Öffnet sich dort die Bildschirmtastatur, rückt alles Nötige in den freien Teil |
 | `buehne.js` | Hilde (Schildkröte), Happs (Futterroboter auf einer Karte) und Bärbels Terrarium |
 | `pruefen.js` | vergleicht ein Programm mit der Musterlösung. Oben stehen alle Angaben, zum Beispiel `muss: ["fuer"]` für eine for-Schleife |
 | `spickzettel.js` | die Karten im Spickzettel. Danach `erzeuger/blaetter-2-6-1.py` starten, dann stimmt auch das PDF |
@@ -261,5 +261,5 @@ Die Produktakte funktioniert wie die Projektmappe aus Modul 2.8.5, nur gehört s
 ## Gut zu wissen
 
 - Die Seiten laden die Dateien in einer festen Reihenfolge, sie steht unten in jeder HTML-Datei.
-- Hinter jedem Namen steht dort eine Versionsnummer, zum Beispiel `?v=72`. Zählt man sie überall hoch, holen sich alle Browser sofort die neue Fassung. Ohne das dauert es bis zu zehn Minuten.
+- Hinter jedem Namen steht dort eine Versionsnummer, zum Beispiel `?v=73`. Zählt man sie überall hoch, holen sich alle Browser sofort die neue Fassung. Ohne das dauert es bis zu zehn Minuten.
 - Nichts wird verschickt. Auf dem Gerät speichern nur der Tippberg (Spielstand), die Linie 1.7 (Stempel), der Ardubot-Führerschein (Felder, Sterne, Programme), das Studio GBR (Aufträge, Tempo, Sterne), die Pixakothek (Bilder, Spuren), das Café Kabelsalat (Teile, Farben), die Vogelpost, die Bienen-AG, der Dschungel, die Murmelbahn, das Murmelrennen, das Erfinderwerk und der Bau (Stunden), die Reptilienstation und die Python-Werkstatt (Sterne, Käfer, Programme, Projekt) und das Üben für die Mathematikprüfung (Fahnen) etwas, und auch das nur, wenn man das Häkchen dafür setzt. Mit dem Häkchen merkt sich `lernen/lernstand.js` auch angefangene Stunden. Steckt ein Modul in einem Lernpaket, geht der Stand an den ByCS-Kurs, und auf dem Gerät bleibt nichts. Videos von YouTube laden erst nach einem Klick.
