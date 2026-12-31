@@ -1,0 +1,2345 @@
+/* Python-Werkstatt (js/python): Editor, Ausgabe, Gedächtnis, Struktogramm und Ablaufplan */
+
+/* ---------- Struktogramm und Programmablaufplan (plan.js) ---------- */
+.pyplan {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+.pyplan text {
+  fill: var(--ink);
+}
+
+.pyplan rect,
+.pyplan path {
+  stroke: var(--ink);
+  stroke-width: 2;
+  stroke-linejoin: round;
+}
+
+.pyplan .pyp rect,
+.pyplan .pyp > path:not([fill]) {
+  fill: #fff;
+}
+
+.pyplan .pyp-wenn > rect,
+.pyplan .pyp-wenn > path:not([fill]) {
+  fill: #fff1a8;
+}
+
+.pyplan .pyp-mal > path:not([fill]),
+.pyplan .pyp-solange > path:not([fill]) {
+  fill: #cfe8f8;
+}
+
+.pyplan-ablauf .pyp-ein > path,
+.pyplan-ablauf .pyp-aus > path {
+  fill: #dff3cf;
+}
+
+.pyplan .pyp-ruf > rect {
+  fill: #eadcf7;
+}
+
+.pyplan .pyp-ruf > path {
+  fill: none;
+}
+
+.pyplan-ablauf .pyp-raus > rect {
+  fill: #ffe0d6;
+}
+
+.pyplan .pyp-leer rect {
+  fill: #f3f5f6;
+}
+
+.pyplan .pyp-ende rect {
+  fill: #d9dee1;
+}
+
+.pyplan .pyp-rand,
+.pyplan .pyp-weg {
+  fill: none;
+  pointer-events: none;
+}
+
+.pyplan .pyp-rand {
+  stroke-width: 3;
+}
+
+.pyplan .pyp-pfeil {
+  marker-end: url(#pyp-spitze);
+}
+
+.pyplan marker path {
+  fill: var(--ink);
+  stroke: none;
+}
+
+.pyplan .pyp-j {
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.pyplan .pyp-titel {
+  font-weight: 700;
+}
+
+/* Dieser Teil ist gerade dran */
+.pyplan .pyp.z-jetzt > rect,
+.pyplan .pyp.z-jetzt > path:not([fill]) {
+  fill: #ffd21f;
+}
+
+/* ---------- Python-Text im Kleinen: Farben wie in IDLE (farben.js) ---------- */
+code.pyc,
+pre.pyc,
+.pye {
+  --code: Tippschrift, "DejaVu Mono", Menlo, monospace;
+}
+
+code.pyc {
+  padding: 1px 6px;
+  border-radius: 6px;
+  background: #eef3f6;
+  font: 1em / 1.4 var(--code);
+  white-space: nowrap;
+}
+
+pre.pyc {
+  margin: 8px 0;
+  padding: 10px 14px;
+  overflow: auto;
+  border: 2.5px solid var(--ink);
+  border-radius: 10px;
+  background: #fff;
+  color: var(--ink);
+  font: 1em / 1.5 var(--code);
+  white-space: pre;
+}
+
+pre.pyc i,
+code.pyc i,
+.pye-farben i {
+  display: inline;
+  margin: 0;
+  padding: 0;
+  font-style: normal;
+}
+
+.pyc-w {
+  color: #b34700;
+  font-weight: 700;
+}
+
+.pyc-s {
+  color: #13702b;
+}
+
+.pyc-f {
+  color: #7a1fa2;
+}
+
+.pyc-d {
+  color: #1447c0;
+  font-weight: 700;
+}
+
+.pyc-k {
+  color: #b3261e;
+}
+
+.pyc-z {
+  color: #0b5c8a;
+}
+
+.pyc-l {
+  border-radius: 4px;
+  background: #ffe14d;
+  box-shadow: 0 0 0 2px #d9a400;
+}
+
+/* ---------- Editor (schreiben.js) ---------- */
+.pye {
+  --pf: 16.5px;
+  --lh: calc(var(--pf) * 1.55);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  background: #fff;
+}
+
+.pye-rolle {
+  position: relative;
+  display: flex;
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+
+.pye-nummern {
+  position: sticky;
+  z-index: 2;
+  left: 0;
+  flex: none;
+  min-height: 100%;
+  height: max-content;
+  padding: 8px 0 16px;
+  border-right: 2px solid #c6d3da;
+  background: #eaf1f5;
+}
+
+.inhalt .pye-nummern button,
+.pye-nummern button {
+  position: relative;
+  display: block;
+  width: calc(var(--stellen, 1) * 1ch + 30px);
+  min-height: 0;
+  height: var(--lh);
+  margin: 0;
+  padding: 0 7px 0 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  color: #55707d;
+  font: 400 calc(var(--pf) * 0.88) / var(--lh) var(--code);
+  text-align: right;
+  cursor: pointer;
+}
+
+.pye-nummern button::before {
+  content: "";
+  position: absolute;
+  left: 5px;
+  top: 50%;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  transform: translateY(-50%);
+}
+
+.pye-nummern button:hover::before {
+  background: #e8a39a;
+}
+
+.pye-nummern .z-halt::before,
+.pye-nummern .z-halt:hover::before {
+  background: #d3271a;
+}
+
+.inhalt .pye-nummern .z-jetzt,
+.pye-nummern .z-jetzt {
+  background: #ffd21f;
+  color: var(--ink);
+  font-weight: 700;
+}
+
+.pye-nummern .z-fehler {
+  background: #f7b5ab;
+  color: var(--ink);
+  font-weight: 700;
+}
+
+.pye-nummern .z-hinweis:not(.z-halt)::before {
+  content: "!";
+  background: #ffb03a;
+  color: var(--ink);
+  font:
+    700 11px/12px Poppins,
+    sans-serif;
+  text-align: center;
+}
+
+.pye-flaeche {
+  position: relative;
+  flex: 1;
+  min-height: 100%;
+}
+
+.pye-farben,
+.pye-flaeche textarea {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 8px 0 16px 9px;
+  border: 0;
+  font: 400 var(--pf) / var(--lh) var(--code);
+  font-variant-ligatures: none;
+  letter-spacing: 0;
+  tab-size: 4;
+  white-space: pre;
+}
+
+.pye-farben {
+  min-width: 100%;
+  color: var(--ink);
+}
+
+.pye-farben > div {
+  position: relative;
+  height: var(--lh);
+  margin-left: -9px;
+  padding-left: 9px;
+}
+
+.pye-farben .z-jetzt {
+  background: #ffe98a;
+}
+
+.pye-farben .z-fehler {
+  background: #ffe3dd;
+}
+
+.pye-farben u {
+  position: absolute;
+  bottom: 1px;
+  height: 4px;
+  margin-left: 9px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='4'%3E%3Cpath d='M0 3.200l2-2.400 2 2.400 2-2.400 2 2.400' fill='none' stroke='%23d3271a' stroke-width='1.500'/%3E%3C/svg%3E")
+    repeat-x;
+}
+
+.pye-farben .z-fehler {
+  position: relative;
+}
+
+.pye-farben .z-fehler u {
+  left: 0;
+}
+
+/* Fette Schlüsselwörter dürfen nicht breiter sein als dünne. Sonst passt die Schreibstelle nicht */
+.pye-farben .pyc-w,
+.pye-farben .pyc-d {
+  font-weight: 400;
+  -webkit-text-stroke: 0.55px currentColor;
+}
+
+.inhalt .pye-flaeche textarea,
+.pye-flaeche textarea {
+  position: absolute;
+  z-index: 1;
+  left: 0;
+  top: 0;
+  min-height: 100%;
+  overflow: hidden;
+  resize: none;
+  background: none;
+  color: transparent;
+  caret-color: var(--ink);
+  outline: 0;
+  border-radius: 0;
+}
+
+.pye-flaeche textarea::selection {
+  background: #7fbdf080;
+  color: transparent;
+}
+
+.pye:focus-within {
+  box-shadow: inset 0 0 0 2px #2f7fc1;
+}
+
+.pye.fest textarea {
+  caret-color: transparent;
+}
+
+.pye-paar {
+  position: absolute;
+  width: 1ch;
+  height: var(--lh);
+  margin: 8px 0 0 9px;
+  border-radius: 3px;
+  background: #9fd0f28c;
+  font: 400 var(--pf) / var(--lh) var(--code);
+  pointer-events: none;
+}
+
+.pye-mass {
+  position: absolute;
+  visibility: hidden;
+  width: 10ch;
+  height: 0;
+  font: 400 var(--pf) / 1 var(--code);
+}
+
+.pyw[data-schrift="1"] .pye {
+  --pf: 20px;
+}
+
+.pyw[data-schrift="2"] .pye {
+  --pf: 25px;
+}
+
+/* Zeichen, die man auf der Bildschirmtastatur lange sucht */
+.pye-tasten {
+  display: none;
+  flex: none;
+  gap: 4px;
+  overflow-x: auto;
+  padding: 5px 6px;
+  border-top: 2px solid #c6d3da;
+  background: #eaf1f5;
+}
+
+@media (hover: none), (pointer: coarse) {
+  .pye-tasten {
+    display: flex;
+  }
+}
+
+.fest .pye-tasten {
+  display: none;
+}
+
+.inhalt .pye-tasten button,
+.pye-tasten button {
+  flex: none;
+  min-width: 38px;
+  min-height: 38px;
+  padding: 0 6px;
+  border: 2px solid var(--ink);
+  border-radius: 8px;
+  background: #fff;
+  color: var(--ink);
+  font: 700 17px/1 var(--code);
+  touch-action: manipulation;
+}
+
+.pye-tasten button:active {
+  background: #ffe14d;
+}
+
+/* ---------- Werkstatt (werkstatt.js) ---------- */
+.f-pywerk {
+  --ton: #9fd0f2;
+}
+
+.pyw {
+  --nacht: #13232c;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  font-size: 16px;
+  line-height: 1.42;
+}
+
+.pyw p {
+  max-width: none;
+}
+
+.pyw-warten {
+  padding: 40px 24px;
+}
+
+.pyw svg {
+  flex: none;
+}
+
+.pyw-links {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  min-height: 0;
+  padding: 0 12px 12px;
+}
+
+/* Aufgabe, Plan und Spickzettel wie Reiter an einer Mappe */
+.pyw-reiter {
+  display: flex;
+  gap: 4px;
+  margin: 0 -12px;
+  padding: 7px 12px 0;
+  border-bottom: 2.5px solid var(--ink);
+  background: #d9ebf7;
+}
+
+.inhalt .pyw-reiter button,
+.pyw-reiter button {
+  min-height: 36px;
+  margin-bottom: -2.5px;
+  padding: 3px 14px;
+  border: 2.5px solid transparent;
+  border-bottom-color: var(--ink);
+  border-radius: 10px 10px 0 0;
+  background: none;
+  color: var(--ink);
+  font-size: 15px;
+}
+
+.inhalt .pyw-reiter [aria-selected="true"],
+.pyw-reiter [aria-selected="true"] {
+  border-color: var(--ink);
+  border-bottom-color: #fff;
+  background: #fff;
+}
+
+.pyw-blatt {
+  min-height: 0;
+}
+
+.pyw-blatt[data-r="aufgabe"] {
+  display: grid;
+  gap: 9px;
+  padding-bottom: 3px;
+  overflow: auto;
+}
+
+.pyw-blatt[hidden] {
+  display: none;
+}
+
+.pyw-text {
+  display: grid;
+  gap: 7px;
+  font-size: 16.5px;
+}
+
+.pyw-text ul,
+.pyw-text ol {
+  margin: 0;
+  padding-left: 22px;
+}
+
+.pyw-text pre.pyc {
+  margin: 0;
+  padding: 6px 12px;
+  font-size: 15px;
+}
+
+/* Der Ablaufplan steht neben dem Text, das Struktogramm darunter */
+.pyw-text:has(> .pyw-vorlage.neben) {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+  align-items: center;
+}
+
+.pyw-vorlage .pyplan {
+  max-width: 88%;
+}
+
+.pyw-vorlage.neben .pyplan {
+  max-width: 100%;
+}
+
+.pyw-vorlage {
+  overflow: auto;
+}
+
+.pyw-beispiel small {
+  display: block;
+  margin-bottom: 3px;
+  font-weight: 700;
+  font-size: 13.5px;
+}
+
+/* Ein Lauf der Musterlösung. Was jemand eintippt, ist gelb */
+.pyw-muster {
+  margin: 0;
+  padding: 7px 12px;
+  overflow: auto;
+  border-radius: 9px;
+  background: var(--nacht, #13232c);
+  color: #f3f7f8;
+  font:
+    14.5px/1.45 Tippschrift,
+    "DejaVu Mono",
+    Menlo,
+    monospace;
+  white-space: pre-wrap;
+}
+
+.pyw-muster i {
+  color: #ffd95a;
+  font-style: normal;
+}
+
+/* Was wird geprüft? */
+.pyw-ziele {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 16px;
+  font-size: 15px;
+}
+
+.pyw-ziele[hidden] {
+  display: none;
+}
+
+.pyw-ziele ul {
+  display: contents;
+  list-style: none;
+}
+
+.pyw-ziele li {
+  position: relative;
+  min-height: 24px;
+  padding-left: 29px;
+  line-height: 1.4;
+}
+
+.pyw-ziele li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 1px;
+  width: 19px;
+  height: 19px;
+  border: 2.5px solid var(--ink);
+  border-radius: 6px;
+  background: #fff;
+}
+
+.pyw-ziele .p-ja::before {
+  background: #8fd06a
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2311181b' stroke-width='4.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 13l5 5 9-11'/%3E%3C/svg%3E")
+    center/16px no-repeat;
+}
+
+.pyw-ziele .p-nein::before {
+  background: #ffc2b5
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2311181b' stroke-width='4.5' stroke-linecap='round'%3E%3Cpath d='M6 6l12 12M18 6L6 18'/%3E%3C/svg%3E")
+    center/14px no-repeat;
+}
+
+.pyw-proben {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.pyw-proben span {
+  font-weight: 700;
+}
+
+.inhalt .pyw-proben button,
+.pyw-proben button {
+  min-height: 30px;
+  min-width: 36px;
+  padding: 1px 10px;
+  border: 2.5px solid var(--ink);
+  border-radius: 99px;
+  background: #fff;
+  color: var(--ink);
+  font-size: 14.5px;
+}
+
+.inhalt .pyw-proben .p-ja {
+  background: #8fd06a;
+}
+
+.inhalt .pyw-proben .p-nein {
+  background: #ffc2b5;
+}
+
+/* ---------- Bühne und Ausgabe ---------- */
+.pyw-tafel {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 0;
+  gap: 8px;
+  min-height: 90px;
+}
+
+.pyw-konsole {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+  border: 3px solid var(--ink);
+  border-radius: 12px;
+  background: var(--nacht);
+  overflow: hidden;
+}
+
+.pyw-aus {
+  flex: 1;
+  min-height: 62px;
+  padding: 8px 12px;
+  overflow: auto;
+  color: #f3f7f8;
+  font:
+    15.5px/1.45 Tippschrift,
+    "DejaVu Mono",
+    Menlo,
+    monospace;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  outline: 0;
+}
+
+.pyw-aus:empty::before {
+  content: "Hier erscheint die Ausgabe.";
+  color: #8fa7b3;
+}
+
+/* Beispiel, bis das erste Mal gestartet wird */
+.pyw-vorschau {
+  white-space: normal;
+}
+
+.pyw-vorschau > b {
+  color: #8fa7b3;
+  font:
+    600 14px/1.4 Poppins,
+    sans-serif;
+}
+
+.pyw-vorschau .pyw-muster {
+  padding: 2px 0 0;
+  background: none;
+  opacity: 0.72;
+}
+
+.pyw-aus .ein {
+  color: #ffd95a;
+}
+
+.pyw-aus .err {
+  color: #ffa796;
+  font-size: 0.93em;
+}
+
+.pyw-aus form {
+  display: inline-flex;
+  gap: 6px;
+  vertical-align: middle;
+}
+
+.inhalt .pyw-aus input,
+.pyw-aus input {
+  width: min(210px, 44vw);
+  min-height: 34px;
+  padding: 2px 8px;
+  border: 2px solid #ffd95a;
+  border-radius: 7px;
+  background: #0b1318;
+  color: #ffd95a;
+  font: inherit;
+}
+
+.inhalt .pyw-aus form button,
+.pyw-aus form button {
+  min-height: 34px;
+  padding: 2px 12px;
+  border: 0;
+  border-radius: 7px;
+  background: #ffd95a;
+  color: var(--ink);
+  font-size: 14.5px;
+}
+
+.mit-buehne .pyw-buehne {
+  flex: 1 1 0;
+}
+
+.mit-buehne .pyw-konsole {
+  flex: 0 0 auto;
+  max-height: 34%;
+}
+
+.mit-buehne:not(.ausgabe) .pyw-konsole {
+  display: none;
+}
+
+.pyw-karten {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.inhalt .pyw-karten button,
+.pyw-karten button {
+  width: 32px;
+  min-height: 32px;
+  padding: 0;
+  border: 2.5px solid var(--ink);
+  border-radius: 50%;
+  background: #fff;
+  color: var(--ink);
+  font-size: 14px;
+}
+
+.inhalt .pyw-karten .p-ja {
+  background: #8fd06a;
+}
+
+.inhalt .pyw-karten .p-nein {
+  background: #ffc2b5;
+}
+
+.inhalt .pyw-karten [aria-pressed="true"] {
+  box-shadow: 0 0 0 3px #2f7fc1;
+}
+
+.pyw-karten[hidden],
+.pyw-buehne[hidden] {
+  display: none;
+}
+
+.pyb {
+  position: relative;
+  min-height: 0;
+  overflow: hidden;
+  border: 3px solid var(--ink);
+  border-radius: 12px;
+  background: #fff;
+}
+
+.pyb-hilde canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.pyb-tiere img {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 40px;
+  height: 40px;
+  pointer-events: none;
+}
+
+.pyb-werk {
+  position: absolute;
+  right: 6px;
+  bottom: 6px;
+  display: flex;
+  gap: 5px;
+}
+
+.inhalt .pyb-werk button,
+.pyb-werk button {
+  min-height: 28px;
+  padding: 1px 9px;
+  border: 2px solid var(--ink);
+  border-radius: 8px;
+  background: #ffffffd9;
+  color: var(--ink);
+  font-size: 12.5px;
+}
+
+.pyb-werk [aria-pressed="true"] {
+  background: #ffe14d;
+}
+
+.pyb-happs {
+  display: grid;
+  place-items: center;
+  background: #24473a;
+}
+
+.pyb-happs svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-height: 52vh;
+}
+
+.pyb-feld {
+  fill: #e8d7ad;
+  stroke: #cdb885;
+  stroke-width: 1.5;
+}
+
+.pyb-feld.b {
+  fill: #e0cd9d;
+}
+
+.pyb-feld.stein {
+  fill: #7ea564;
+  stroke: #6b9153;
+}
+
+.pyb-spur {
+  fill: none;
+  stroke: #2f7fc1;
+  stroke-width: 5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 1 11;
+}
+
+.pyb-satt,
+.satt .pyb-hunger {
+  display: none;
+}
+
+.satt .pyb-satt {
+  display: inline;
+}
+
+.pyb-robo.stoss image {
+  animation: pyb-wackel 0.35s;
+}
+
+@keyframes pyb-wackel {
+  25% {
+    transform: rotate(-9deg);
+  }
+  75% {
+    transform: rotate(9deg);
+  }
+}
+
+.pyb-waerme {
+  display: grid;
+  grid-template-columns: minmax(130px, 38%) minmax(0, 1fr);
+  align-items: stretch;
+}
+
+.pyb-waerme > svg {
+  width: 100%;
+  height: 100%;
+  padding: 4px;
+}
+
+.pyb-waerme text {
+  font:
+    600 14px Poppins,
+    sans-serif;
+  fill: var(--ink);
+}
+
+.pyb-box {
+  position: relative;
+  display: grid;
+  align-items: end;
+  justify-items: center;
+  overflow: hidden;
+  border-right: 3px solid var(--ink);
+  background: linear-gradient(#24506b, #3d7796 60%, #d9b36c 60%, #c99e52);
+}
+
+.an > .pyb-box {
+  background: linear-gradient(#ffb95a, #ffe2a0 60%, #ecc77d 60%, #dcb260);
+}
+
+.pyb-baerbel {
+  width: 88%;
+  max-height: 58%;
+  object-fit: contain;
+  margin-bottom: 8%;
+}
+
+.pyb-lampe {
+  position: absolute;
+  top: 0;
+  width: 46%;
+  max-height: 44%;
+  object-fit: contain;
+  object-position: top;
+}
+
+.pyb-grad {
+  position: absolute;
+  left: 7px;
+  bottom: 6px;
+  padding: 0 8px;
+  border: 2px solid var(--ink);
+  border-radius: 8px;
+  background: #fff;
+  font-size: 15px;
+}
+
+.pyb-gut {
+  fill: #bfe8a6;
+}
+
+.pyb-linie {
+  stroke: #b8c6cd;
+  stroke-width: 1;
+}
+
+.pyb-kurve {
+  fill: none;
+  stroke: #d3271a;
+  stroke-width: 3;
+  stroke-linejoin: round;
+}
+
+.pyb-an {
+  stroke: #f39a1f;
+  stroke-width: 6;
+}
+
+.pyb-jetzt {
+  fill: #d3271a;
+  stroke: var(--ink);
+  stroke-width: 2;
+}
+
+/* ---------- Knöpfe ---------- */
+.pyw-knoepfe {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.inhalt .pyw-knoepfe button,
+.pyw-knoepfe button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  min-height: 46px;
+  padding: 4px 12px 4px 8px;
+  border: 2.5px solid var(--ink);
+  background: #fff;
+  color: var(--ink);
+  font-size: 16px;
+}
+
+.pyw-knoepfe button[hidden] {
+  display: none !important;
+}
+
+.pyw-knoepfe svg,
+.pyw-werk svg,
+.pyw-planwahl svg {
+  width: 24px;
+  height: 24px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.pyw .v {
+  fill: currentColor;
+}
+
+.inhalt .pyw-knoepfe .pyw-start,
+.pyw-knoepfe .pyw-start {
+  min-width: 112px;
+  background: var(--fach);
+  color: #fff;
+}
+
+.inhalt .pyw-knoepfe .pyw-start.stopp,
+.pyw-knoepfe .pyw-start.stopp {
+  background: #c62314;
+}
+
+.inhalt .pyw-knoepfe button:disabled,
+.pyw-knoepfe button:disabled {
+  opacity: 0.42;
+  cursor: default;
+}
+
+.inhalt .pyw-knoepfe .pyw-stopp {
+  width: 46px;
+  padding: 0;
+  color: #c62314;
+}
+
+.pyw-tempo {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-left: auto;
+}
+
+.pyw-tempo svg {
+  width: 32px;
+  stroke-width: 1.6;
+}
+
+.pyw-tempo .hell {
+  stroke: #fff;
+  fill: none;
+}
+
+.pyw-tempo .voll {
+  fill: #fff;
+  stroke: none;
+}
+
+.pyw-tempo input {
+  width: 74px;
+  accent-color: var(--fach);
+}
+
+/* ---------- Rechte Seite ---------- */
+.pyw-rechts {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  border-top: 3px solid var(--ink);
+}
+
+.pyw-kopf {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 8px 0 0;
+  border-bottom: 2.5px solid var(--ink);
+  background: #d9ebf7;
+}
+
+.pyw-datei {
+  align-self: stretch;
+  display: grid;
+  place-items: center;
+  max-width: 40%;
+  padding: 0 16px;
+  overflow: hidden;
+  border-right: 2.5px solid var(--ink);
+  background: #fff;
+  font-size: 15px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.pyw-werk {
+  display: flex;
+  gap: 4px;
+  margin-left: auto;
+}
+
+.inhalt .pyw-werk button,
+.pyw-werk button {
+  display: grid;
+  place-items: center;
+  min-width: 40px;
+  min-height: 40px;
+  padding: 0 6px;
+  border: 2px solid transparent;
+  background: none;
+  color: var(--ink);
+}
+
+.pyw-werk button[hidden] {
+  display: none !important;
+}
+
+.inhalt .pyw-werk button:hover:not(:disabled),
+.pyw-werk button:hover:not(:disabled) {
+  border-color: var(--ink);
+}
+
+.inhalt .pyw-werk button:disabled,
+.pyw-werk button:disabled {
+  opacity: 0.3;
+  cursor: default;
+}
+
+.pyw-editor {
+  flex: 1;
+  min-height: 210px;
+}
+
+.pyw-editor[hidden],
+.pyw-puzzle[hidden] {
+  display: none;
+}
+
+/* Gedächtnis: jede Variable eine Schublade mit Namen */
+.pyw-speicher {
+  display: flex;
+  flex-wrap: wrap;
+  flex: none;
+  gap: 7px;
+  max-height: 128px;
+  padding: 8px 10px;
+  overflow: auto;
+  border-top: 2.5px solid var(--ink);
+  background: #f2f7fa;
+  position: relative;
+}
+
+.pyw-speicher[hidden] {
+  display: none;
+}
+
+.pyw-var {
+  display: grid;
+  grid-template-columns: auto auto;
+  align-items: center;
+  max-width: 100%;
+  overflow: hidden;
+  border: 2.5px solid var(--ink);
+  border-radius: 10px;
+  background: #fff;
+}
+
+.pyw-var b {
+  grid-row: 1 / 3;
+  align-self: stretch;
+  display: grid;
+  place-items: center;
+  padding: 2px 10px;
+  border-right: 2.5px solid var(--ink);
+  background: #ffd84a;
+  font-size: 15px;
+}
+
+.pyw-var > i,
+.pyw-zellen {
+  min-width: 40px;
+  padding: 3px 10px 0;
+  font:
+    700 16px/1.25 Tippschrift,
+    "DejaVu Mono",
+    Menlo,
+    monospace;
+  font-style: normal;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.pyw-var small {
+  padding: 0 10px 2px;
+  color: #45606d;
+  font-size: 11.5px;
+  text-align: center;
+}
+
+.pyw-var.neu,
+.pyw-var.anders {
+  box-shadow: 0 0 0 3px #f39a1f;
+}
+
+.pyw-var.anders > i,
+.pyw-var.anders .pyw-zellen {
+  background: #fff3c4;
+}
+
+.pyw-zellen {
+  display: flex;
+  overflow: auto;
+  padding-inline: 6px;
+}
+
+.pyw-zellen i {
+  position: relative;
+  min-width: 30px;
+  padding: 12px 8px 1px;
+  border: 1.5px solid #9fb3bd;
+  border-left-width: 0;
+  background: #fff;
+  font-style: normal;
+}
+
+.pyw-zellen i:first-child {
+  border-left-width: 1.5px;
+}
+
+.pyw-zellen sub {
+  position: absolute;
+  inset: 0 0 auto;
+  background: #dcebf4;
+  color: #2f5f7c;
+  font:
+    700 10px/12px Poppins,
+    sans-serif;
+}
+
+.pyw-speicher em {
+  color: #55707d;
+  font-size: 14px;
+}
+
+.pyw-rahmen {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 8px;
+  border: 2.5px dashed #2f7fc1;
+  border-radius: 12px;
+}
+
+.pyw-rahmen.oben {
+  background: #dcebf4;
+}
+
+.pyw-rahmen > small {
+  font-weight: 700;
+}
+
+.pyw-tipp .tippfeld {
+  max-height: 210px;
+  margin: 0;
+  overflow: auto;
+  border-radius: 0;
+  border-width: 2.5px 0 0;
+}
+
+.pyw-tipp pre.pyc {
+  font-size: 15px;
+}
+
+/* Pythia mit Sprechblase */
+.pyw-pythia {
+  display: grid;
+  grid-template-columns: 78px minmax(0, 1fr);
+  align-items: center;
+  gap: 14px;
+  flex: none;
+  min-height: 88px;
+  padding: 7px 12px 7px 8px;
+  border-top: 2.5px solid var(--ink);
+  background: #cfe5f5;
+}
+
+.pyw-pythia img {
+  width: 78px;
+  height: 74px;
+  object-fit: contain;
+}
+
+.pyw-blase {
+  position: relative;
+  max-height: 178px;
+  padding: 8px 14px;
+  overflow: auto;
+  border: 2.5px solid var(--ink);
+  border-radius: 14px;
+  background: #fff;
+  font-size: 15.5px;
+  line-height: 1.42;
+}
+
+.pyw-blase.gut {
+  background: #d5f2bd;
+}
+
+.pyw-blase.fehler {
+  background: #ffe3dd;
+}
+
+.pyw-blase.acht {
+  background: #fff1c9;
+}
+
+.pyw-blase code {
+  padding: 1px 5px;
+  border-radius: 5px;
+  background: #13232c14;
+  font:
+    700 0.96em/1.3 Tippschrift,
+    "DejaVu Mono",
+    Menlo,
+    monospace;
+  overflow-wrap: anywhere;
+}
+
+.pyw-blase small {
+  display: block;
+  margin-top: 2px;
+  color: #7c2a20;
+  font:
+    13.5px/1.35 Tippschrift,
+    "DejaVu Mono",
+    Menlo,
+    monospace;
+}
+
+.pyw-blase .pyw-muster {
+  margin-top: 6px;
+}
+
+.pyw-kaefer {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.pyw-kaefer img {
+  width: 34px;
+  height: 34px;
+}
+
+.pyw-nebenbei {
+  display: block;
+  margin-top: 4px;
+}
+
+.inhalt .pyw-blase > button,
+.pyw-blase > button {
+  min-height: 38px;
+  margin-left: 6px;
+  padding: 3px 14px;
+  font-size: 15px;
+}
+
+/* ---------- Plan und Spickzettel ---------- */
+.pyw-planwahl {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 7px;
+  font-size: 14px;
+}
+
+.inhalt .pyw-planwahl button,
+.pyw-planwahl button {
+  min-height: 34px;
+  padding: 2px 11px;
+  border: 2.5px solid var(--ink);
+  background: #fff;
+  color: var(--ink);
+  font-size: 14px;
+}
+
+.inhalt .pyw-planwahl [aria-pressed="true"],
+.pyw-planwahl [aria-pressed="true"] {
+  background: #ffe14d;
+}
+
+.pyw-planwahl label {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.inhalt .pyw-planwahl .pyw-planbild {
+  min-width: 38px;
+  margin-left: auto;
+  padding: 0 5px;
+  border-color: transparent;
+}
+
+.pyw-planwahl button:disabled {
+  opacity: 0.3;
+}
+
+.pyw-planbox {
+  padding: 2px 4px 8px;
+  overflow: auto;
+  outline: 0;
+}
+
+.pyw-planbox .pyplan {
+  max-width: none;
+}
+
+.pyw-planbox [data-z] {
+  cursor: pointer;
+}
+
+.pyw-planhinweis,
+.pyw-klein {
+  color: #45606d;
+  font-size: 14px;
+}
+
+.pyw-pseudo {
+  margin: 0;
+  font:
+    15px/1.5 Tippschrift,
+    "DejaVu Mono",
+    Menlo,
+    monospace;
+  white-space: pre-wrap;
+}
+
+.pys {
+  display: grid;
+  gap: 10px;
+  margin: 0 0 10px;
+  padding: 0;
+  list-style: none;
+  font-size: 15px;
+}
+
+.pyw-blatt h3 {
+  margin: 4px 0 7px;
+  font-size: 16px;
+}
+
+.inhalt .pys-code,
+.pys-code {
+  display: block;
+  width: 100%;
+  min-height: 0;
+  margin: 2px 0;
+  padding: 0;
+  border: 0;
+  border-radius: 10px;
+  background: none;
+  text-align: left;
+}
+
+.pys-code pre.pyc {
+  display: block;
+  margin: 0;
+  text-align: left;
+  font-size: 14.5px;
+  font-weight: 400;
+}
+
+.pys-code:hover pre.pyc {
+  background: #fff8d6;
+}
+
+/* ---------- Vorhersage ---------- */
+.pyw-vorher {
+  display: grid;
+  gap: 6px;
+}
+
+.pyw-vorher[hidden] {
+  display: none;
+}
+
+.pyw-vorher label[hidden] {
+  display: none;
+}
+
+.inhalt .pyw-vorher textarea,
+.pyw-vorher textarea {
+  display: block;
+  width: 100%;
+  margin-top: 5px;
+  padding: 7px 11px;
+  border: 2.5px solid var(--ink);
+  border-radius: 10px;
+  font:
+    16px/1.45 Tippschrift,
+    "DejaVu Mono",
+    Menlo,
+    monospace;
+  resize: none;
+}
+
+.pyw-vergleich {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14.5px;
+}
+
+.pyw-vergleich td {
+  padding: 3px 9px;
+  border: 2px solid var(--ink);
+  font:
+    15px/1.4 Tippschrift,
+    "DejaVu Mono",
+    Menlo,
+    monospace;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.pyw-vergleich th {
+  padding: 2px 9px;
+  text-align: left;
+}
+
+.pyw-vergleich .p-ja td:first-child {
+  background: #d5f2bd;
+}
+
+.pyw-vergleich .p-nein td:first-child {
+  background: #ffd3c9;
+}
+
+/* ---------- Puzzle ---------- */
+.pyz {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+}
+
+.pyz-ort {
+  display: flex;
+  flex-direction: column;
+  min-height: 180px;
+  padding: 9px 10px;
+}
+
+.pyz-her {
+  border-left: 2.5px dashed #7d95a1;
+  background: #eaf1f5;
+}
+
+.pyz ol {
+  flex: 1;
+  margin: 6px 0 0;
+  padding: 0 0 40px;
+  list-style: none;
+  counter-reset: zeile;
+}
+
+.pyz li,
+.pyz-geist {
+  margin: 0 0 5px;
+  padding: 5px 9px;
+  overflow: hidden;
+  border: 2.5px solid var(--ink);
+  border-radius: 9px;
+  background: #fff;
+  cursor: grab;
+  touch-action: none;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.pyz-her li {
+  touch-action: pan-y;
+}
+
+.pyz code {
+  padding: 0;
+  background: none;
+  font:
+    15px/1.45 Tippschrift,
+    "DejaVu Mono",
+    Menlo,
+    monospace;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.pyz code i {
+  font-style: normal;
+}
+
+.pyz .p-ja {
+  background: #d5f2bd;
+}
+
+.pyz .p-nein {
+  background: #ffd3c9;
+}
+
+.pyz .pyz-luecke {
+  border-style: dashed;
+  background: #ffffff80;
+}
+
+.pyz-hin ol:empty::before {
+  content: "Klick rechts eine Zeile an oder zieh sie hierher.";
+  color: #55707d;
+  font-size: 15px;
+}
+
+.pyz-geist {
+  position: fixed;
+  z-index: 99;
+  left: 0;
+  top: 0;
+  margin: 0;
+  box-shadow: 5px 6px 0 #0003;
+  list-style: none;
+  pointer-events: none;
+}
+
+/* ---------- Sterne in der Kopfzeile ---------- */
+.pyw-stufen {
+  display: flex;
+  gap: 6px;
+}
+
+.seite .pyw-stufen button,
+.pyw-stufen button {
+  min-height: 36px;
+  padding: 0 11px;
+  border: 2.5px solid var(--ink);
+  border-radius: 99px;
+  background: #fff;
+  color: #8b969b;
+  font-size: 16px;
+  letter-spacing: 1px;
+  white-space: nowrap;
+}
+
+.seite .pyw-stufen .ok,
+.pyw-stufen .ok {
+  background: #ffe14d;
+  color: var(--ink);
+}
+
+.seite .pyw-stufen [aria-pressed="true"],
+.pyw-stufen [aria-pressed="true"] {
+  box-shadow: 0 0 0 3px var(--ink);
+  color: var(--ink);
+}
+
+/* ---------- Computer und Tablet quer: alles passt auf einen Bildschirm ---------- */
+@media (min-width: 900px) and (min-height: 520px) {
+  .f-pywerk {
+    flex-direction: column;
+  }
+  .f-pywerk .seite {
+    width: auto;
+    min-width: 0;
+    max-width: none;
+    border-right: 0;
+    border-bottom: 3px solid var(--ink);
+    overflow: visible;
+  }
+  .f-pywerk .seite > div {
+    flex-direction: row;
+    align-items: center;
+    gap: 18px;
+    min-height: 0;
+    padding: 6px 16px;
+    zoom: 1 !important;
+  }
+  .f-pywerk .was {
+    flex-direction: row;
+    align-items: center;
+  }
+  .f-pywerk .was b {
+    display: none;
+  }
+  .f-pywerk .zchn {
+    width: 42px;
+    height: 42px;
+  }
+  .f-pywerk .seite h2 {
+    font-size: 23px;
+  }
+  .f-pywerk .marke {
+    align-self: center;
+  }
+  .f-pywerk .begleiter {
+    display: none;
+  }
+  .f-pywerk .fuss {
+    flex-direction: row-reverse;
+    align-items: center;
+    gap: 18px;
+    margin: 0 0 0 auto;
+    line-height: 1.25;
+    white-space: nowrap;
+  }
+  .f-pywerk .feld {
+    overflow: hidden;
+  }
+  .f-pywerk .feld > .inhalt {
+    height: 100%;
+    max-width: none;
+    margin: 0;
+    padding: 0;
+    zoom: 1 !important;
+  }
+  .folien main:has(.f-pywerk:not([hidden])) {
+    grid-template-columns: 62px minmax(0, 1fr) 92px;
+    padding-inline: max(8px, calc((100vw - 1640px) / 2));
+  }
+  .folien main:has(.f-pywerk:not([hidden])) .vor {
+    font-size: 14px;
+  }
+  .pyw {
+    grid-template-columns: minmax(330px, 41%) minmax(0, 1fr);
+    height: 100%;
+  }
+  .pyw-links {
+    border-right: 3px solid var(--ink);
+  }
+  .pyw-rechts {
+    border-top: 0;
+  }
+  .pyw-editor {
+    min-height: 0;
+  }
+  /* Der Aufgabentext nimmt sich, was er braucht. Der Rest gehört der Ausgabe */
+  .pyw-blatt[data-r="aufgabe"] {
+    flex: 0 1 auto;
+    max-height: 68%;
+  }
+  .pyw-blatt[data-r="plan"],
+  .pyw-blatt[data-r="spick"] {
+    display: flex;
+    flex-direction: column;
+    flex: 2.2 1 0;
+  }
+  .pyw-blatt[data-r="spick"] {
+    display: block;
+    overflow: auto;
+  }
+  .pyw-blatt[hidden] {
+    display: none;
+  }
+  .pyw-planbox {
+    flex: 1;
+    min-height: 0;
+  }
+}
+
+@media (min-width: 900px) and (min-height: 520px) and (max-height: 660px) {
+  .pyw-links {
+    gap: 7px;
+    padding-bottom: 9px;
+  }
+  .pyw-text {
+    font-size: 15.5px;
+    line-height: 1.36;
+  }
+  .inhalt .pyw-knoepfe button {
+    min-height: 40px;
+  }
+  .pyw-tafel {
+    min-height: 72px;
+  }
+  .pyw-pythia {
+    min-height: 74px;
+    grid-template-columns: 64px minmax(0, 1fr);
+  }
+  .pyw-pythia img {
+    width: 64px;
+    height: 60px;
+  }
+  .pyw-blase {
+    max-height: 128px;
+    padding: 6px 12px;
+    font-size: 14.5px;
+  }
+  .pyw-speicher {
+    max-height: 88px;
+    padding: 6px 9px;
+  }
+  .pye {
+    --pf: 15.5px;
+  }
+}
+
+@media (min-width: 900px) and (min-height: 520px) and (max-width: 1150px) {
+  .f-pywerk .fuss p {
+    display: none;
+  }
+  .pyw-schritt span {
+    display: none;
+  }
+  .inhalt .pyw-reiter button {
+    padding: 3px 10px;
+  }
+  /* Start, Schritt und Tempo in eine Zeile, damit die Bühne größer bleibt */
+  .pyw-knoepfe {
+    gap: 6px;
+  }
+  .inhalt .pyw-knoepfe .pyw-start {
+    padding-inline: 12px;
+  }
+  .pyw-tempo {
+    gap: 2px;
+  }
+  .pyw-tempo svg {
+    width: 25px;
+  }
+  .pyw-tempo input {
+    width: 58px;
+  }
+  .pyp-lager {
+    gap: 6px;
+  }
+  .inhalt .pyp-stein {
+    padding-block: 3px;
+  }
+}
+
+/* ---------- Handy und Tablet hochkant ---------- */
+@media not all and (min-width: 900px) and (min-height: 520px) {
+  .f-pywerk .seite > div {
+    display: flex;
+    flex-flow: row wrap;
+    gap: 8px 14px;
+    align-items: center;
+    padding: 10px 16px;
+  }
+  .f-pywerk .was b,
+  .f-pywerk .begleiter {
+    display: none;
+  }
+  .f-pywerk .zchn {
+    width: 34px;
+    height: 34px;
+  }
+  .f-pywerk .seite h2 {
+    margin: 0;
+    font-size: 21px;
+  }
+  .f-pywerk .fuss {
+    display: flex;
+    flex-direction: row-reverse;
+    gap: 14px;
+    align-items: center;
+    margin: 0 0 0 auto;
+  }
+  .f-pywerk .feld > .inhalt {
+    padding: 0;
+  }
+  .pyw-blatt[data-r="plan"] .pyw-planbox,
+  .pyw-blatt[data-r="spick"] {
+    max-height: 52vh;
+    overflow: auto;
+  }
+  .pyw-tafel {
+    flex: none;
+    min-height: 0;
+  }
+  .mit-buehne .pyw-buehne {
+    flex: none;
+  }
+  .pyw-buehne {
+    height: 300px;
+  }
+  .pyb-waerme {
+    height: 230px;
+  }
+  .pyw-aus {
+    min-height: 130px;
+  }
+  .pyw-aus {
+    max-height: 240px;
+  }
+  .pyw-editor {
+    height: 340px;
+    flex: none;
+  }
+
+  /* Hier steht alles untereinander: Tipp, Aufgabe, Bühne, Pythias Antwort, Programm. So sieht man die Antwort,
+     ohne nach dem Start zu rollen */
+  .pyw {
+    display: flex;
+    flex-direction: column;
+  }
+  .pyw-rechts {
+    display: contents;
+  }
+  .pyw-links {
+    order: 1;
+  }
+  .pyw-pythia {
+    order: 2;
+    position: relative;
+  }
+  .pyw-kopf {
+    order: 3;
+    border-top: 2.5px solid var(--ink);
+  }
+  .pyw-editor,
+  .pyw-puzzle {
+    order: 4;
+  }
+  .pyw-speicher {
+    order: 5;
+  }
+  .pyw-tipp .tippfeld {
+    border-width: 0 0 2.5px;
+  }
+}
+
+/* Tablet hochkant: Der Editor nimmt, was übrig bleibt */
+@media (min-width: 700px) and (max-width: 899px) and (min-height: 900px) {
+  .pyw-editor {
+    height: 220px;
+    height: clamp(180px, calc(100dvh - 850px), 420px);
+  }
+  .pyw-buehne {
+    height: 280px;
+  }
+}
+
+@media (max-width: 620px) {
+  .pyz {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .pyz-her {
+    border-left: 0;
+    border-top: 2.5px dashed #7d95a1;
+  }
+  .pyw-datei {
+    display: none;
+  }
+}
+
+/* ---------- Planer: Struktogramme selbst bauen ---------- */
+.pyp-bau {
+  display: grid;
+  font-size: 16px;
+  line-height: 1.42;
+}
+
+.pyp-links {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  min-height: 0;
+  padding: 14px;
+}
+
+.pyp-text {
+  display: grid;
+  gap: 7px;
+  font-size: 16.5px;
+}
+
+.pyp-lager {
+  display: flex;
+  flex-wrap: wrap;
+  align-content: flex-start;
+  gap: 9px;
+}
+
+.inhalt .pyp-stein,
+.pyp-stein,
+.pyp-geist {
+  min-height: 42px;
+  max-width: 100%;
+  padding: 6px 13px;
+  border: 2.5px solid var(--ink);
+  border-radius: 9px;
+  background: #fff;
+  color: var(--ink);
+  font:
+    700 15.5px/1.3 Poppins,
+    sans-serif;
+  text-align: left;
+  cursor: grab;
+  touch-action: none;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.inhalt .pyp-s-wenn,
+.pyp-s-wenn {
+  background: #fff1a8;
+}
+
+.inhalt .pyp-s-mal,
+.inhalt .pyp-s-solange,
+.pyp-s-mal,
+.pyp-s-solange {
+  background: #cfe8f8;
+}
+
+.inhalt .pyp-s-ein,
+.inhalt .pyp-s-aus,
+.pyp-s-ein,
+.pyp-s-aus {
+  background: #dff3cf;
+}
+
+.inhalt .pyp-s-ruf,
+.pyp-s-ruf {
+  background: #eadcf7;
+}
+
+.inhalt .pyp-stein.an {
+  box-shadow: 0 0 0 4px #f39a1f;
+}
+
+.pyp-geist {
+  position: fixed;
+  z-index: 99;
+  left: 0;
+  top: 0;
+  max-width: 300px;
+  box-shadow: 5px 6px 0 #0003;
+  pointer-events: none;
+}
+
+.pyp-rechts {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  border-top: 3px solid var(--ink);
+}
+
+.pyp-werk {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 6px 10px;
+  border-bottom: 2.5px solid var(--ink);
+  background: #d9ebf7;
+}
+
+.inhalt .pyp-werk button {
+  min-height: 38px;
+  padding: 2px 13px;
+  border: 2.5px solid var(--ink);
+  background: #fff;
+  color: var(--ink);
+  font-size: 15px;
+}
+
+.inhalt .pyp-werk [aria-pressed="true"] {
+  background: #ffe14d;
+}
+
+.inhalt .pyp-werk .pyp-zurueck,
+.inhalt .pyp-werk .pyp-bild {
+  padding: 0 7px;
+  border-color: transparent;
+  background: none;
+}
+
+.pyp-werk .pyp-zurueck {
+  margin-left: auto;
+}
+
+.pyp-werk button:disabled {
+  opacity: 0.3;
+}
+
+.pyp-werk svg {
+  width: 24px;
+  height: 24px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.pyp-feld {
+  position: relative;
+  flex: 1;
+  min-height: 220px;
+  padding: 16px;
+  overflow: auto;
+  background: #f7fafb;
+}
+
+.pyp-feld .pyplan {
+  max-width: none;
+}
+
+.pyp-feld .pyp {
+  cursor: grab;
+  touch-action: none;
+}
+
+.pyp-feld .gewaehlt > rect,
+.pyp-feld .gewaehlt > path:not([fill]) {
+  stroke: #d97b00;
+  stroke-width: 4;
+}
+
+.pyp-feld .p-falsch > rect,
+.pyp-feld .p-falsch > path:not([fill]) {
+  fill: #ffc2b5;
+}
+
+.pyp-luecke rect {
+  fill: transparent;
+  stroke: none;
+}
+
+.pyplan .pyp-luecke path,
+.pyplan .pyp-luecke circle {
+  opacity: 0;
+  stroke: #2f7fc1;
+  stroke-width: 3;
+  fill: #fff;
+  pointer-events: none;
+}
+
+.pyp-luecke {
+  pointer-events: none;
+}
+
+.bewaffnet .pyp-luecke,
+.zieht .pyp-luecke {
+  pointer-events: auto;
+  cursor: pointer;
+}
+
+.bewaffnet .pyplan .pyp-luecke circle,
+.bewaffnet .pyplan .pyp-luecke path:last-child {
+  opacity: 1;
+}
+
+.bewaffnet .pyplan .pyp-luecke:hover path,
+.pyplan .pyp-luecke.nah path,
+.pyplan .pyp-luecke.nah circle {
+  opacity: 1;
+}
+
+.pyplan .pyp-luecke.nah rect,
+.bewaffnet .pyplan .pyp-luecke:hover rect {
+  fill: #7fbdf055;
+}
+
+.pyp-wahl,
+.pyp-unten {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 14px;
+  padding: 8px 12px;
+  border-top: 2.5px solid var(--ink);
+}
+
+.pyp-wahl {
+  background: #fff1c9;
+}
+
+/* Knöpfe unter dem Plan. In den Stunden kommt das Aussehen aus folien.css, in der freien Werkstatt von hier */
+.py-frei :is(.pyp-weiter, .pyp-loesch) {
+  min-height: 44px;
+  padding: 5px 18px;
+  border: 2.5px solid var(--fach);
+  border-radius: 11px;
+  background: #fff;
+  color: var(--fach);
+  font:
+    700 16px Poppins,
+    sans-serif;
+  cursor: pointer;
+}
+
+.py-frei .pyp-wahl input {
+  padding: 4px 10px;
+  border: 2.5px solid var(--ink);
+  border-radius: 9px;
+  font:
+    16px Poppins,
+    sans-serif;
+}
+
+.pyp-wahl[hidden] {
+  display: none;
+}
+
+.pyp-wahl label {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 8px;
+}
+
+.inhalt .pyp-wahl input {
+  flex: 1;
+  min-width: 160px;
+  min-height: 40px;
+}
+
+.pyp-wahl .pyp-loesch {
+  margin-left: auto;
+}
+
+@media (min-width: 900px) and (min-height: 520px) {
+  .pyp-bau {
+    grid-template-columns: minmax(300px, 38%) minmax(0, 1fr);
+    height: 100%;
+  }
+  .pyp-links {
+    overflow: auto;
+    border-right: 3px solid var(--ink);
+  }
+  .pyp-rechts {
+    border-top: 0;
+  }
+  .pyp-feld {
+    min-height: 0;
+  }
+}
+
+/* ---------- Seite pythonwerkstatt.html ---------- */
+.py-frei .bf-feld {
+  display: grid;
+}
+
+.py-frei .bf-feld[hidden] {
+  display: none;
+}
+
+@media (min-width: 900px) and (min-height: 520px) {
+  .py-frei .bf-feld,
+  .py-frei .bf-feld > :is(.pyw, .pyp-bau) {
+    min-height: 0;
+  }
+}
+
+@media (max-width: 480px) {
+  .inhalt .pyw-reiter button,
+  .pyw-reiter button {
+    padding-inline: 7px;
+    font-size: 13.5px;
+    white-space: nowrap;
+  }
+}
+
+/* Bei den Beispielen braucht es noch keine Ausgabe */
+.pyw.frei[data-reiter="aufgabe"] .pyw-tafel {
+  display: none;
+}
+
+.pyw.frei .pyw-blatt[data-r="aufgabe"] {
+  flex: 1 1 auto;
+  max-height: none;
+  align-content: start;
+}
+
+.pyf {
+  display: grid;
+  gap: 9px;
+}
+
+.pyf p {
+  margin: 0;
+}
+
+.pyf-gruppe,
+.pyf-leiste {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 7px;
+}
+
+.pyf-gruppe b {
+  flex: 1 0 100%;
+  font-size: 14.5px;
+}
+
+.inhalt .pyf button {
+  min-height: 36px;
+  padding: 3px 12px;
+  border: 2.5px solid var(--ink);
+  border-radius: 99px;
+  background: #fff;
+  color: var(--ink);
+  font-size: 15px;
+}
+
+.inhalt .pyf button:hover {
+  background: #fff1a8;
+}
+
+.pyf-leiste {
+  padding-bottom: 9px;
+  border-bottom: 2px solid #cfdbe1;
+}
+
+.inhalt .pyf-leiste button {
+  border-radius: 9px;
+}
+
+.pyf-leiste label {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 14.5px;
+}
+
+.pyw-blase input[readonly] {
+  width: 100%;
+  margin-top: 5px;
+  padding: 5px 8px;
+  border: 2px solid var(--ink);
+  border-radius: 7px;
+  font:
+    14px Tippschrift,
+    "DejaVu Mono",
+    Menlo,
+    monospace;
+}

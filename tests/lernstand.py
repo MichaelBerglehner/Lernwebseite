@@ -6,6 +6,7 @@ Dazu alle Module, wenig Speicherplatz, Vorschau, Störungen und das Packen.
 
 python3 tests/lernstand.py            alles
 python3 tests/lernstand.py bilder     dazu Bilder in /tmp/w/lernstand
+python3 tests/lernstand.py i261       am Ende nur dieses Modul statt aller
 """
 
 import json
@@ -427,6 +428,14 @@ CODE = """async was=>{
   location.hash=kl+'-'+was;return aus}"""
 
 
+PROGRAMME = """()=>{const prog={},sterne={};THEMEN.i261.kapitel.forEach(k=>k.schritte.forEach((s,i)=>{
+  if(s.art=='python'&&!s.frei){s.stufen.forEach((t,j)=>prog[k.titel+i+'.'+j]=t.loesung||t.anfang||'print(1)');sterne[k.titel+i]=s.stufen.length}}));
+  prog.projekt='# Mein Projekt\\n'+Array.from({length:60},(_,i)=>'print("Zeile '+i*i*7919%9973+'")').join('\\n');prog.mappe=JSON.stringify({name:'Projekt',tests:[['5','gut','gut']]});
+  localStorage.setItem('python261',JSON.stringify({sterne,kaefer:{klammerlaus:3,wertwurm:1},prog}))}"""
+DARIN = """()=>{const d=JSON.parse(localStorage.getItem('python261')||'{}');
+  const P=Object.keys(d.prog||{}).sort();return [P.length>9?P.length:P.join(),Object.values(d.sterne||{}).reduce((a,b)=>a+b,0),Object.keys(d.kaefer||{}).length]}"""
+
+
 def alle_module(b):
     print("\n--- alle Module, auch mit wenig Platz")
     s = b.new_page()
@@ -437,7 +446,7 @@ def alle_module(b):
         sorted(MODULE),
     )
     s.close()
-    for was in MODULE:
+    for was in [m for m in MODULE if len(sys.argv) < 2 or sys.argv[1] in ("bilder", m)]:
         s = neu(b)
         paket, web = oeffne(s, was, "?platz=4096")
         n = web.locator(".themen li").count()
@@ -446,6 +455,8 @@ def alle_module(b):
             web.evaluate(
                 "localStorage.setItem('ardubot12',JSON.stringify({feld:Array(14).fill(2),ohren:1,farbe:1,sterne:BLOCKSTAND.sterne,prog:BLOCKSTAND.prog}))"
             )
+        if was == "i261":  # alle Musterlösungen, dazu ein eigenes Projekt mit Projektmappe
+            web.evaluate(PROGRAMME)
         s.wait_for_timeout(900)
         d = s.evaluate(DB)
         code = web.evaluate(CODE, was)
@@ -464,6 +475,24 @@ def alle_module(b):
             (n > 5, ok, 0 < l <= 4096, gleich, merkt, code),
             (True,) * 5 + ([],),
         )
+        if was == "i261":
+            pruef(
+                "i261: wenig Platz, das Projekt bleibt, die Übungen fallen weg",
+                web.evaluate(DARIN),
+                ["mappe,projekt", 111, 2],
+            )
+            web.evaluate(PROGRAMME)
+            s.wait_for_timeout(900)
+            d = s.evaluate(DB)
+            s.context.close()
+            s = neu(b, d)
+            paket, web = oeffne(s, was)
+            l = len(d["cmi.suspend_data"])
+            pruef(
+                f"i261: genug Platz, alle Programme sind wieder da ({l} Zeichen)",
+                (web.evaluate(DARIN), l < 60000),
+                ([113, 111, 2], True),
+            )
         s.context.close()
 
 

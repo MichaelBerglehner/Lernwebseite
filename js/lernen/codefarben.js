@@ -44,7 +44,9 @@ const CODEFARBEN = (() => {
               ? werte(" " + t).slice(1)
               : null;
 
-  return w =>
+  return w => {
+    // Python-Text färbt js/python/farben.js
+    if (typeof PYFARBEN != "undefined") PYFARBEN.in(w);
     w.querySelectorAll("code:not(.funk),pre.code").forEach(c => {
       if (c.dataset.bunt) return;
       c.dataset.bunt = 1;
@@ -62,4 +64,5 @@ const CODEFARBEN = (() => {
         k.replaceWith(x.content);
       }
     });
+  };
 })();

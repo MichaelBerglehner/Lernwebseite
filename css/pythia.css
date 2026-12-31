@@ -1,0 +1,1246 @@
+/* Pythia versteht dich: Übersicht und Spiele von Modul 2.6.1. Das gemeinsame Gerüst (Code, letzte Seite, Urkunde) steht in
+   geschichten.css, die Python-Werkstatt in python.css. Alle Klassen beginnen mit g6-. */
+
+.p6 {
+  --hell: #e5f2fb;
+  --rand: #23659d;
+}
+
+/* ---------- Übersicht: links das Programm, rechts die Terrarien ---------- */
+.g6-buehne {
+  display: grid;
+  grid-template-columns: minmax(290px, 31%) minmax(0, 1fr);
+  background: #16242d;
+  color: #f3f7f8;
+}
+
+.g6-links {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: 16px 0 16px 16px;
+}
+
+.g6-datei {
+  align-self: flex-start;
+  margin: 0;
+  padding: 4px 16px;
+  border: 3px solid var(--ink);
+  border-bottom: 0;
+  border-radius: 10px 10px 0 0;
+  background: #fff;
+  color: var(--ink);
+  font-weight: 700;
+  font-size: 15px;
+}
+
+.g6-station {
+  flex: 1;
+  margin: 0;
+  padding: 7px 0;
+  overflow: auto;
+  list-style: none;
+  counter-reset: z;
+  border: 3px solid var(--ink);
+  border-radius: 0 12px 12px 12px;
+  background: #fff;
+  color: var(--ink);
+  font:
+    14px/1.35 Tippschrift,
+    "DejaVu Mono",
+    Menlo,
+    monospace;
+}
+
+.g6-station li {
+  position: relative;
+  min-height: 25px;
+  padding: 3px 10px 3px 40px;
+  counter-increment: z;
+  overflow-wrap: anywhere;
+}
+
+.g6-station li::before {
+  content: counter(z);
+  position: absolute;
+  left: 0;
+  width: 28px;
+  color: #55707d;
+  text-align: right;
+}
+
+.g6-station i {
+  font-style: normal;
+}
+
+.g6-station .leer {
+  border-radius: 0;
+  background: none;
+  color: #7a6a68;
+  font-size: inherit;
+}
+
+.g6-station .dran {
+  background: #ffe14d;
+}
+
+.p6 .g6-los {
+  align-self: stretch;
+  margin-top: 12px;
+  border: 3px solid var(--ink);
+  border-radius: 99px;
+  background: #ffd84a;
+  color: var(--ink);
+  font-size: 18px;
+}
+
+.p6 .g6-los:disabled {
+  opacity: 0.7;
+}
+
+.g6-rechts {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+  padding: 16px;
+}
+
+.g6-regal {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.g6-regal a {
+  position: relative;
+  display: block;
+  border-radius: 10px;
+  outline: 0;
+  text-decoration: none;
+}
+
+.g6-glas {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  border: 3px solid #0a1115;
+  border-radius: 8px;
+}
+
+.g6-glas img {
+  display: block;
+  width: 100%;
+  height: auto;
+  filter: brightness(0.2) saturate(0.5);
+  transition: filter 0.6s;
+}
+
+.g6-regal .da img {
+  filter: none;
+}
+
+.g6-regal .hier .g6-glas {
+  border-color: #ffd84a;
+}
+
+.g6-regal a:is(:hover, :focus-visible) .g6-glas {
+  border-color: #fff;
+}
+
+.g6-regal a:not(.da):hover img {
+  filter: brightness(0.42) saturate(0.6);
+}
+
+/* Im Dunkeln leuchten nur die Augen */
+.g6-augen {
+  position: absolute;
+  left: calc(50% - 21px);
+  top: 42%;
+  width: 42px;
+  height: 17px;
+  background:
+    radial-gradient(circle at 9px 8.5px, #111 2.5px, #ffe98a 3px 7.5px, #0000 8px),
+    radial-gradient(circle at 33px 8.5px, #111 2.5px, #ffe98a 3px 7.5px, #0000 8px);
+}
+
+.g6-regal a:nth-child(3n) .g6-augen {
+  left: 28%;
+  top: 50%;
+}
+
+.g6-regal a:nth-child(4n + 1) .g6-augen {
+  left: 52%;
+  top: 34%;
+}
+
+.g6-regal .da .g6-augen {
+  display: none;
+}
+
+.g6-regal b {
+  position: absolute;
+  left: -5px;
+  top: -7px;
+  display: grid;
+  place-items: center;
+  width: 29px;
+  height: 29px;
+  border: 3px solid var(--ink);
+  border-radius: 50%;
+  background: #fff;
+  color: var(--ink);
+  font-size: 14px;
+}
+
+.g6-regal .da b {
+  background: #6bbf3a;
+}
+
+.g6-regal .hier b {
+  background: #ffd84a;
+}
+
+.g6-regal .dran .g6-glas {
+  border-color: #ffd84a;
+  box-shadow: 0 0 0 4px #ffd84a;
+}
+
+.p6 .g6-ruf {
+  align-self: flex-start;
+  min-height: 25px;
+  margin: auto 0 0;
+  padding: 7px 16px;
+  border: 3px solid var(--ink);
+  border-radius: 14px;
+  background: #fff;
+  color: var(--ink);
+  font-size: 16px;
+  line-height: 1.35;
+}
+
+.p6 .g6-ruf:empty {
+  visibility: hidden;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .g6-augen {
+    animation: g6-blinzeln 5.3s infinite;
+  }
+  .g6-regal a:nth-child(2n) .g6-augen {
+    animation-duration: 7.1s;
+    animation-delay: -2s;
+  }
+  .g6-regal a:nth-child(3n) .g6-augen {
+    animation-duration: 6.3s;
+    animation-delay: -4s;
+  }
+  .g6-regal .dran {
+    animation: g6-huepf 0.5s;
+  }
+}
+
+@keyframes g6-blinzeln {
+  0%,
+  93%,
+  100% {
+    transform: none;
+  }
+  96% {
+    transform: scaleY(0.08);
+  }
+}
+
+@keyframes g6-huepf {
+  40% {
+    transform: translateY(-7px) scale(1.03);
+  }
+}
+
+/* Käfersammlung */
+.g6-sammlung h4 {
+  margin: 0 0 4px;
+  font-size: 19px;
+}
+
+.g6-glaeser {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(max(40px, 11%), 48px));
+  gap: 6px;
+  margin: 10px 0 6px;
+}
+
+.p6 .ziele {
+  margin-top: 12px;
+}
+
+.p6 .g6-glaeser button {
+  min-height: 48px;
+  padding: 3px;
+  border: 2.5px solid var(--ink);
+  border-radius: 10px;
+  background: #eef3f6;
+}
+
+.p6 .g6-glaeser .da {
+  background: #fff3c4;
+  cursor: pointer;
+}
+
+.g6-glaeser button:not(.da) img {
+  filter: brightness(0);
+  opacity: 0.2;
+}
+
+.g6-glaeser img {
+  display: block;
+  width: 100%;
+}
+
+.g6-steckbrief {
+  margin: 0;
+  font-size: 15.5px;
+}
+
+.g6-steckbrief:empty {
+  display: none;
+}
+
+.p6 .g6-sterne {
+  margin: 8px 0;
+}
+
+.p6.ge-ende figure img {
+  border-radius: 10px;
+}
+
+/* ---------- Spiele ---------- */
+.p61 h4 {
+  margin: 0 0 8px;
+  font-size: 17px;
+}
+
+.g6-auftrag {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 14px;
+}
+
+.g6-auftrag img {
+  width: 96px;
+  height: 78px;
+  object-fit: contain;
+}
+
+.g6-auftrag p {
+  margin: 0;
+  font-size: 1.1em;
+}
+
+.g6-zwei {
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1fr);
+  gap: 20px;
+}
+
+.g6-karten {
+  display: grid;
+  gap: 8px;
+}
+
+.inhalt .g6-karten button,
+.inhalt .g6-liste button {
+  width: 100%;
+  min-height: 44px;
+  padding: 6px 14px;
+  border: 2.5px solid var(--ink);
+  border-radius: 10px;
+  background: #fff;
+  color: var(--ink);
+  font-size: 16px;
+  text-align: left;
+}
+
+.inhalt .g6-karten button:hover:not(:disabled) {
+  background: #ffe98a;
+}
+
+.inhalt .g6-karten button:disabled {
+  opacity: 0.25;
+}
+
+.g6-liste {
+  display: grid;
+  gap: 6px;
+  min-height: 96px;
+  margin: 0;
+  padding: 10px 10px 10px 40px;
+  border: 2.5px dashed #7d95a1;
+  border-radius: 12px;
+  background: #f2f7fa;
+}
+
+.g6-liste li {
+  font-weight: 700;
+}
+
+.inhalt .g6-liste button {
+  min-height: 38px;
+  padding: 3px 12px;
+}
+
+.g6-liste small {
+  display: block;
+  padding: 1px 4px;
+  font-size: 14px;
+  font-weight: 400;
+}
+
+.inhalt .g6-liste .gut button {
+  background: #d5f2bd;
+}
+
+.inhalt .g6-liste .falsch button {
+  background: #ffc9bd;
+}
+
+.g6-knopf {
+  margin: 10px 0 0;
+}
+
+/* Bildfunk */
+.g6-funk {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  gap: 24px;
+  align-items: center;
+}
+
+.g6-funk ol {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding-left: 24px;
+}
+
+.g6-schirm {
+  display: grid;
+  justify-items: center;
+  gap: 10px;
+}
+
+.g6-schirm svg {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  max-height: 280px;
+  border: 3px solid var(--ink);
+  border-radius: 14px;
+  background: #fff;
+}
+
+.g6-schirm :is(circle, rect, path) {
+  stroke: var(--ink);
+  stroke-width: 4;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+
+.g6-schirm path:not([fill]) {
+  fill: none;
+}
+
+.g6-schirm.zu svg {
+  background: repeating-linear-gradient(45deg, #2b3a43 0 14px, #34454f 14px 28px);
+}
+
+.g6-schirm.zu svg > * {
+  visibility: hidden;
+}
+
+/* Leon und die Typen */
+.g6-leon,
+.g6-tuer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 26px;
+  margin-bottom: 16px;
+  padding: 12px 18px;
+  border: 3px solid var(--ink);
+  border-radius: 16px;
+  background: #e2f1d8;
+}
+
+.g6-leon img {
+  width: min(46%, 300px);
+}
+
+.g6-wert {
+  display: grid;
+  place-items: center;
+  min-width: 150px;
+}
+
+.g6-wert code.pyc {
+  padding: 8px 20px;
+  border: 3px solid var(--ink);
+  border-radius: 14px;
+  background: #fff;
+  font-size: 1.6em;
+}
+
+.inhalt .g6-arten button {
+  flex: 1 1 130px;
+  display: grid;
+  line-height: 1.2;
+}
+
+.g6-arten small {
+  font-weight: 400;
+}
+
+.inhalt .g6-arten .t-int:not(:disabled) {
+  background: #bfe0fa;
+}
+
+.inhalt .g6-arten .t-float:not(:disabled) {
+  background: #ffd3b0;
+}
+
+.inhalt .g6-arten .t-str:not(:disabled) {
+  background: #cdeeb4;
+}
+
+.inhalt .g6-arten .t-bool:not(:disabled) {
+  background: #ffeb9c;
+}
+
+/* Otto an der Tür */
+.g6-tuer {
+  background: #dfe6ea;
+}
+
+.g6-tuer > img {
+  width: 128px;
+  height: 142px;
+  object-fit: contain;
+}
+
+.g6-tuer p {
+  margin: 0 0 9px;
+}
+
+.g6-tuer .g6-wert {
+  place-items: start;
+}
+
+.g6-tuer .g6-wert code.pyc {
+  font-size: 1.25em;
+}
+
+.g6-werte {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+  min-height: 46px;
+  margin-top: 11px;
+}
+
+.g6-werte .pyw-var > i {
+  grid-row: 1 / 3;
+  padding: 7px 14px;
+  font-size: 18px;
+}
+
+/* Froschsteine */
+.g6-teich {
+  display: grid;
+  grid-template-columns: repeat(21, minmax(0, 1fr));
+  gap: 3px;
+  padding: 14px 10px;
+  border: 3px solid var(--ink);
+  border-radius: 16px;
+  background: #8ed0ec;
+}
+
+.g6-teich span {
+  position: relative;
+  display: grid;
+  align-content: end;
+  height: 82px;
+  text-align: center;
+}
+
+.g6-teich b {
+  padding: 3px 0;
+  border: 2.5px solid var(--ink);
+  border-radius: 45% 45% 40% 40%;
+  background: #c3cdd3;
+  font-size: 14px;
+}
+
+.g6-teich .an b {
+  background: #ffd21f;
+}
+
+.g6-teich img {
+  width: 128%;
+  margin: 0 -14% -5px;
+}
+
+.g6-range {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 16px;
+  font-size: 1.25em;
+}
+
+.g6-range > code {
+  padding: 0;
+  background: none;
+  font:
+    700 1em Tippschrift,
+    "DejaVu Mono",
+    Menlo,
+    monospace;
+}
+
+.g6-dreh {
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+}
+
+.g6-dreh b {
+  min-width: 58px;
+  padding: 2px 8px;
+  border: 3px solid var(--ink);
+  border-radius: 10px;
+  background: #fff;
+  text-align: center;
+}
+
+.g6-dreh small {
+  font-size: 13px;
+}
+
+.inhalt .g6-dreh button {
+  width: 58px;
+  min-height: 38px;
+  padding: 0;
+  border: 2.5px solid var(--ink);
+  background: #fff;
+  color: var(--ink);
+  font-size: 22px;
+  line-height: 1;
+}
+
+/* Käferjagd */
+.g6-jagd {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 200px;
+  gap: 20px;
+  align-items: center;
+}
+
+.g6-code {
+  margin: 10px 0 0;
+  padding: 6px 0;
+  overflow: auto;
+  list-style: none;
+  counter-reset: z;
+  border: 3px solid var(--ink);
+  border-radius: 12px;
+  background: #fff;
+}
+
+.g6-code li {
+  counter-increment: z;
+}
+
+.g6-code span {
+  display: block;
+  padding: 2px 10px 2px 0;
+  font:
+    400 15px/1.5 Tippschrift,
+    "DejaVu Mono",
+    Menlo,
+    monospace;
+  white-space: pre;
+}
+
+.inhalt .g6-code button {
+  display: block;
+  width: 100%;
+  min-height: 34px;
+  padding: 3px 12px 3px 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  color: var(--ink);
+  font:
+    400 17px/1.5 Tippschrift,
+    "DejaVu Mono",
+    Menlo,
+    monospace;
+  text-align: left;
+  white-space: pre;
+}
+
+.g6-code button::before,
+.g6-code span::before {
+  content: counter(z);
+  display: inline-block;
+  width: 34px;
+  margin-right: 12px;
+  color: #55707d;
+  text-align: right;
+}
+
+.g6-code button i,
+.g6-code span i {
+  font-style: normal;
+}
+
+.inhalt .g6-code button:hover:not(:disabled) {
+  background: #fff3c4;
+}
+
+.inhalt .g6-code .g6-weg {
+  opacity: 0.5;
+}
+
+.inhalt .g6-code .fund {
+  background: #ffc9bd;
+}
+
+/* Die schwarze Kiste */
+.g6-kiste {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  gap: 24px;
+}
+
+.g6-regel ul {
+  margin: 0 0 12px;
+  padding-left: 1.2em;
+}
+
+.g6-box {
+  position: relative;
+  display: grid;
+  place-items: center;
+  height: 120px;
+  max-width: 250px;
+  margin: 26px auto 0;
+  border: 4px solid var(--ink);
+  border-radius: 10px;
+  background: #26323a;
+}
+
+.g6-box i {
+  position: absolute;
+  top: -18px;
+  left: 6%;
+  width: 88%;
+  height: 22px;
+  border: 4px solid var(--ink);
+  border-radius: 8px;
+  background: #3b4b55;
+}
+
+.g6-box b {
+  color: #ffd23f;
+  font-size: 58px;
+  line-height: 1;
+}
+
+.inhalt .g6-kiste table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.inhalt .g6-kiste :is(th, td) {
+  padding: 5px 9px;
+  border: 2px solid #b9c9d1;
+  text-align: left;
+}
+
+.g6-kiste th {
+  background: #e4f0f5;
+}
+
+.g6-kiste .fund td {
+  background: #ffc9bd;
+  font-weight: 700;
+}
+
+.g6-test {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.inhalt .g6-test :is(input, select) {
+  min-width: 0;
+  height: 46px;
+  padding: 4px 10px;
+  border: 3px solid var(--ink);
+  border-radius: 10px;
+  background: #fff;
+  color: var(--ink);
+  font: inherit;
+}
+
+.inhalt .g6-test input {
+  flex: 1 1 90px;
+  width: 90px;
+}
+
+.inhalt .g6-test select {
+  flex: 1.4 1 120px;
+}
+
+.g6-fang {
+  text-align: center;
+}
+
+.g6-fang img {
+  width: 118px;
+  height: 128px;
+  object-fit: contain;
+}
+
+.g6-arten3 {
+  display: grid;
+  gap: 9px;
+}
+
+.inhalt .g6-arten3 button {
+  border: 2.5px solid var(--ink);
+  background: #fff;
+  color: var(--ink);
+}
+
+/* Projekte */
+.g6-markt {
+  display: grid;
+  grid-template-columns: minmax(230px, 0.8fr) minmax(0, 1fr);
+  gap: 26px;
+}
+
+.g6-projekte {
+  display: grid;
+  gap: 7px;
+  align-content: start;
+}
+
+.inhalt .g6-projekte button {
+  display: grid;
+  grid-template-columns: 56px minmax(0, 1fr);
+  align-items: center;
+  gap: 0 10px;
+  min-height: 54px;
+  padding: 4px 8px 4px 6px;
+  border: 3px solid var(--ink);
+  border-radius: 14px;
+  background: #fff;
+  color: var(--ink);
+  font-size: 16px;
+  line-height: 1.2;
+  text-align: left;
+}
+
+.inhalt .g6-projekte [aria-pressed="true"] {
+  background: #ffe98a;
+}
+
+.g6-projekte img {
+  grid-row: 1 / 3;
+  width: 56px;
+  height: 42px;
+  object-fit: contain;
+}
+
+.g6-projekte b {
+  align-self: end;
+  hyphens: auto;
+}
+
+.g6-projekte small {
+  color: #a86a00;
+}
+
+.g6-projekt {
+  align-self: center;
+}
+
+.g6-projekt h4 {
+  margin: 0 0 8px;
+  font-size: 1.2em;
+}
+
+.g6-projekt p {
+  margin: 0 0 10px;
+}
+
+.g6-projekt > img {
+  display: block;
+  width: 150px;
+  height: 190px;
+  margin: 0 auto 12px;
+  object-fit: contain;
+}
+
+.g6-projekt > img + p {
+  text-align: center;
+}
+
+@container spiel (max-width: 560px) {
+  .g6-zwei,
+  .g6-funk,
+  .g6-jagd,
+  .g6-kiste,
+  .g6-markt {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .g6-teich {
+    grid-template-columns: repeat(11, minmax(0, 1fr));
+  }
+  .g6-leon {
+    flex-direction: column;
+  }
+}
+
+@media (max-width: 1000px) {
+  .g6-buehne {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .g6-links {
+    padding: 14px 14px 0;
+  }
+  .g6-station {
+    max-height: 250px;
+  }
+}
+
+@media (max-width: 620px) {
+  .g6-regal {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+  }
+}
+
+/* Projektmappe */
+.g6-mappe label {
+  display: block;
+}
+
+.inhalt .g6-mappe :is(input[type="text"], textarea) {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  margin-top: 4px;
+  padding: 8px 11px;
+  border: 3px solid var(--ink);
+  border-radius: 10px;
+  background: #fff;
+  color: var(--ink);
+  font: inherit;
+  font-weight: 400;
+  resize: none;
+}
+
+.g6-titel {
+  max-width: 620px;
+}
+
+.g6-eva {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 26px;
+  margin: 16px 0;
+}
+
+.g6-eva label {
+  position: relative;
+  padding: 10px 12px 12px;
+  border: 3px solid var(--ink);
+  border-radius: 14px;
+  background: #dff3cf;
+}
+
+.g6-eva label:nth-child(2) {
+  background: #cfe8f8;
+}
+
+.g6-eva label:nth-child(3) {
+  background: #fff1a8;
+}
+
+.g6-eva label + label::before {
+  content: "";
+  position: absolute;
+  top: calc(50% - 11px);
+  left: -24px;
+  border: 11px solid transparent;
+  border-left: 15px solid var(--ink);
+  border-right: 0;
+}
+
+.g6-eva span {
+  display: block;
+  min-height: 2.6em;
+  font-weight: 400;
+  font-size: 0.88em;
+  line-height: 1.3;
+}
+
+.inhalt .g6-tests table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.inhalt .g6-tests th {
+  padding: 4px 6px;
+  text-align: left;
+}
+
+.inhalt .g6-tests td {
+  padding: 3px 4px 3px 0;
+}
+
+.g6-ok {
+  width: 104px;
+  white-space: nowrap;
+}
+
+.inhalt .g6-ok button {
+  width: 46px;
+  height: 46px;
+  margin: 0 4px 0 0;
+  padding: 0;
+  border: 3px solid var(--ink);
+  border-radius: 10px;
+  background: #fff;
+  color: var(--ink);
+  font-size: 21px;
+}
+
+.inhalt .g6-ok [aria-pressed="true"] {
+  background: #a5dc8b;
+}
+
+.inhalt .g6-ok [aria-pressed="true"]:last-child {
+  background: #ffb3a1;
+}
+
+.g6-abgabe {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 236px;
+  gap: 24px;
+}
+
+.g6-wege {
+  display: grid;
+  gap: 12px;
+  align-content: start;
+}
+
+.g6-wege small {
+  display: block;
+  margin-top: 4px;
+  font-weight: 400;
+  font-size: 0.78em;
+  line-height: 1.3;
+}
+
+.g6-abgabe .g6-blatt {
+  max-height: min(56vh, 560px);
+  overflow: auto;
+  border: 3px solid var(--ink);
+  border-radius: 6px;
+  box-shadow: 6px 6px 0 #cfdbe1;
+}
+
+.g6-blatt {
+  box-sizing: border-box;
+  padding: 22px 26px;
+  background: #fff;
+  color: #11181b;
+  font-size: 15px;
+  line-height: 1.45;
+}
+
+.g6-blatt h1 {
+  margin: 0;
+  font-size: 26px;
+  line-height: 1.2;
+}
+
+.g6-blatt h2 {
+  margin: 20px 0 8px;
+  border-bottom: 2px solid #11181b;
+  font-size: 18px;
+  break-after: avoid;
+}
+
+.g6-blatt p {
+  margin: 3px 0 0;
+}
+
+.g6-blatt table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.g6-blatt :is(th, td) {
+  padding: 5px 9px;
+  border: 1px solid #8fa3ad;
+  text-align: left;
+  vertical-align: top;
+}
+
+.g6-blatt th {
+  background: #e4f0f5;
+}
+
+.g6-blatt .g6-plan {
+  display: block;
+  max-width: min(100%, 480px);
+  max-height: 780px;
+}
+
+.g6-blatt .code {
+  margin: 0;
+  padding: 8px 8px 8px 3.2em;
+  border: 1px solid #8fa3ad;
+  font:
+    400 13.5px/1.5 Tippschrift,
+    "DejaVu Mono",
+    Menlo,
+    monospace;
+}
+
+.g6-blatt .code span {
+  white-space: pre-wrap;
+}
+
+.g6-blatt i {
+  font-style: normal;
+}
+
+.li-dialog.g6-druck {
+  width: min(860px, 94vw);
+}
+
+.g6-druck .ziele {
+  margin: 0 0 14px;
+}
+
+@media print {
+  .li-dialog.g6-druck {
+    width: 100%;
+    max-width: none;
+    height: auto;
+    max-height: none;
+    margin: 0;
+    padding: 0;
+    overflow: visible;
+  }
+  .g6-druck .g6-blatt {
+    padding: 0;
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+}
+
+@container spiel (max-width: 700px) {
+  .g6-eva {
+    gap: 20px;
+    margin: 12px 0;
+  }
+  .g6-eva label {
+    padding: 8px;
+  }
+  .g6-eva label + label::before {
+    left: -20px;
+  }
+  .g6-abgabe {
+    grid-template-columns: minmax(0, 1fr) 190px;
+    gap: 16px;
+  }
+}
+
+@container spiel (max-width: 480px) {
+  .g6-eva,
+  .g6-abgabe {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .g6-eva label + label::before {
+    top: -25px;
+    left: calc(50% - 11px);
+    border: 11px solid transparent;
+    border-top: 15px solid var(--ink);
+    border-bottom: 0;
+  }
+  .g6-eva span {
+    min-height: 0;
+  }
+}
+
+/* Pläne und Programme nebeneinander in den Texten */
+.g6-plaene {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px 34px;
+  margin: 14px 0;
+}
+
+.g6-plaene > * {
+  flex: 1 1 280px;
+  min-width: 0;
+  margin: 0;
+}
+
+.g6-plaene figcaption {
+  margin-top: 6px;
+  font-size: 0.88em;
+  line-height: 1.35;
+  text-align: center;
+}
+
+.g6-plaene .py-plan {
+  display: grid;
+  justify-items: center;
+}
+
+.g6-plaene .pyplan-ablauf {
+  max-height: 50vh;
+}
+
+/* Lange Programmzeilen dürfen in der schmalen Spalte umbrechen */
+.seite code.pyc,
+.tippfeld code.pyc {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+/* Tablet im Querformat: Bild etwas kleiner, damit der Text daneben passt und die Seite nicht schrumpft */
+@media (min-width: 900px) and (max-width: 1140px) {
+  .mit-bild:has(> :is([src*="bilder/python/"], [src*="figuren/happs"])) {
+    grid-template-columns: minmax(0, 0.62fr) minmax(0, 1fr);
+    gap: 14px 20px;
+  }
+  .mit-bild:has(> :is([src*="bilder/python/"], [src*="figuren/happs"])) pre.pyc {
+    padding-inline: 10px;
+    font-size: 14.5px;
+  }
+}

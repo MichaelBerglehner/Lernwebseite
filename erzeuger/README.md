@@ -39,6 +39,8 @@ Mit diesen Programmen hat Claude die Bilder, Arbeitsblätter, Excel-Dateien und 
 | `planungsblaetter-2-4-2.py` | Planungsblätter für Anhänger und Bahnteil in Originalgröße als PDF |
 | `bilder-2-4-6.py` | Modul 2.4.6: Edi, sein Erfinderwerk mit Fließband, Szenen und Titelbilder. Braucht `bilder-2-8-5.py` als Baukasten. Mit Namen dahinter nur diese Bilder. |
 | `excel-2-4-6.py` | Kalkulation als Excel-Datei in Modul 2.4.6 |
+| `bilder-2-6-1.py` | Modul 2.6.1: Pythia, Hilde, Leon und die anderen Tiere der Reptilienstation, Käfer, Terrarien, Szenen und Titelbilder. Braucht `bilder-2-4-6.py` als Baukasten. Mit Namen dahinter nur diese Bilder. |
+| `blaetter-2-6-1.py` | Pythias Spickzettel und das Planungsblatt fürs Projekt als PDF. Der Spickzettel liest `js/python/spickzettel.js`. Bricht ab, wenn etwas nicht auf die Seite passt. |
 | `bilder-2-8-5.py` | Modul 2.8.5: die vier Erdmännchen, der Bau mit seinen Kammern, Aufträge, Szenen und Titelbilder. Braucht `bilder-2-4-2.py` als Baukasten. Mit Namen dahinter nur diese Bilder. |
 | `vorlagen-2-8-5.py` | Vorlagen für Word, Excel und PowerPoint in Modul 2.8.5 |
 | `blaetter-2-8-5.py` | Aushänge für die Auftragsbörse und Entwurfsblätter als PDF. Die Texte kommen aus `inhalte/informatik/auftraege-2-8-5.js`. Bricht ab, wenn etwas nicht auf die Seite passt. |

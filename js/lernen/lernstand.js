@@ -37,7 +37,21 @@ const LERNSTAND = (() => {
     murmelbahn241: "{}",
     filomena242: "{}",
     edi246: "{}",
+    pythia261: "{}",
+    python261: "{}",
     bau285: "{}",
+  };
+  // Eigene Programme brauchen viel Platz. Wo nur 4096 Zeichen erlaubt sind, bleiben sie weg, bis auf das Projekt aus 2.6.1
+  const KNAPP = {
+    ardubot12: d => ({ ...d, prog: {} }),
+    python261: d => ({
+      ...d,
+      prog: Object.fromEntries(
+        Object.entries(d.prog || {}).filter(([k]) =>
+          ["mappe", "projekt", "projektwahl", "plan:projekt"].includes(k),
+        ),
+      ),
+    }),
   };
 
   /* ---------- Klein packen (LZW), damit viel in den Speicher der Lernplattform passt ---------- */
@@ -240,11 +254,12 @@ const LERNSTAND = (() => {
     if (!L.bericht) return;
     clearTimeout(uhr);
     const voll = packe(JSON.stringify(lager));
-    // Manche Lernplattformen speichern nur 4096 Zeichen. Dann bleiben die eigenen Programme aus 1.2 weg.
+    // Manche Lernplattformen speichern nur 4096 Zeichen
     let knapp = "";
-    if (lager.ardubot12 && voll.length > 4000) {
-      const d = JSON.parse(lager.ardubot12);
-      knapp = packe(JSON.stringify({ ...lager, ardubot12: JSON.stringify({ ...d, prog: {} }) }));
+    if (voll.length > 4000) {
+      const K = { ...lager };
+      Object.entries(KNAPP).forEach(([k, f]) => K[k] && (K[k] = JSON.stringify(f(JSON.parse(K[k])))));
+      knapp = packe(JSON.stringify(K));
     }
     // Auch nach dem Neuladen soll alles da sein
     paket.stand = voll;

@@ -17,6 +17,9 @@
 | `modul-2-4-2.js` | Grundlagen des Computer Aided Design mit Onshape (Filomena spinnt), 14 Kacheln |
 | `modul-2-4-6.js` | Produktentwicklung (Edi erfindet), 14 Kacheln |
 | `kundschaft-2-4-6.js` | die Kundschaft zur Auswahl in Modul 2.4.6, Edis Klemmast und die sechs Bauhilfen für Onshape |
+| `modul-2-6-1.js` | Modellieren und Codieren von Algorithmen mit Python (Pythia versteht dich), 14 Kacheln |
+| `projekte-2-6-1.js` | die sieben Projekte zur Auswahl in Modul 2.6.1: Beschreibung, Eingabe, Verarbeitung, Ausgabe, Grundgerüst |
+| `beispiele-2-6-1.js` | die 14 Beispiele auf der Seite „Python-Werkstatt“ |
 | `modul-2-8-1.js` | Computergrafik, 14 Kacheln |
 | `modul-2-8-4.js` | Webdesign, 14 Kacheln und die Probeprüfung |
 | `modul-2-8-5.js` | IT-Projekt (Vier im Bau), 14 Kacheln |
@@ -69,6 +72,8 @@ Die Zeiten bei `min` ergeben zusammen etwa 45 Minuten. Zusätzliches für Schnel
 | `video` | Link zu einem Film auf YouTube | `url`, `quelle`, `text`, `fragen` |
 | `film` | Film von YouTube direkt auf der Seite | `filme: [["Name", "Nummer aus dem YouTube-Link", "2:10"]]`, `von` |
 | `bloecke` | Aufgabe in der Blockwerkstatt | `welt`, `bloecke` und `stufen`, siehe unten |
+| `python` | Aufgabe in der Python-Werkstatt | `stufen`, siehe unten |
+| `planer` | Struktogramm zusammensetzen | `loesung` als Python-Programm, dazu `text` und auf Wunsch `falsch` |
 | `tippen` | Level zum Tippen | `level`, `runden`, `ziel`, siehe unten |
 | `probetest` | Übung für den Tipptest | `level`, `text`, `minuten` |
 | `powerpoint` | Aufträge in PowerPoint mit Folien-Check | `auftraege`, dazu `bild`, `dateien` und `infotext`, siehe unten |
@@ -113,6 +118,32 @@ Bei jedem Schritt möglich:
 - `thema`: `garten`, `park`, `hoehle`, `strasse`, `stadt`, `strand`, `wald` oder `tierpark`.
 
 `node tests/bloecke.js` rechnet alle Musterlösungen nach. Alle weiteren Angaben erklären [`aufgabe.js`](../../js/bloecke/aufgabe.js) und die vier Dateien `welt-….js` daneben.
+
+## Aufgaben in der Python-Werkstatt ändern
+
+```js
+{ art: "python", titel: "Vom Plan zum Programm", min: 11,
+  stufen: [
+    { text: "Frag nach der Temperatur. Unter 28 Grad soll die Lampe an sein.", plan: "struktogramm",
+      anfang: `temperatur = int(input("Wie warm ist es? "))\nif temperatur ___ 28:\n    print("Lampe an")`,
+      loesung: `temperatur = int(input("Wie warm ist es? "))\nif temperatur < 28:\n    print("Lampe an")`,
+      proben: [["25"], ["31"], ["28"]], muss: ["wenn"],
+      hilfe: ["Erster Tipp", "Zweiter Tipp"] },
+  ],
+},
+```
+
+- `stufen`: bis zu drei, von leicht (★) bis schwer (★★★).
+- `anfang`: Dieses Programm steht schon da. `___` ist eine Lücke zum Anklicken.
+- `loesung`: die Musterlösung. Damit wird verglichen, sie erscheint auch im letzten Tipp. Jeder andere Weg, der dasselbe ausgibt, gilt genauso.
+- `proben`: Damit wird das Programm beim Prüfen gestartet, jede eckige Klammer ist ein Lauf mit seinen Eingaben. Nimm immer auch einen Wert genau an der Grenze.
+- `muss`: Was vorkommen muss, zum Beispiel `"wenn"`, `"sonst"`, `"fuer"` für eine for-Schleife oder `"solange"` für eine while-Schleife.
+- `plan`: Zeigt den Plan der Musterlösung, als `"struktogramm"` oder `"ablauf"`.
+- `modus`: `"vorhersage"` (erst aufschreiben, was herauskommt) oder `"puzzle"` (Zeilen sortieren).
+
+Zeilen eines Programms trennst du mit `\n` oder schreibst sie zwischen zwei Zeichen `` ` `` einfach untereinander. Alle weiteren Angaben stehen oben in [`aufgabe.js`](../../js/python/aufgabe.js) und [`pruefen.js`](../../js/python/pruefen.js).
+
+`python3 tests/modul-2-6-1.py texte` rechnet alle Musterlösungen nach und meldet, wenn der Anfang schon als Lösung durchgeht. Das dauert nur Sekunden.
 
 ## Level zum Tippen ändern
 

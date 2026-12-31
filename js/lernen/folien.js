@@ -89,9 +89,12 @@ const FOLIEN = (() => {
     mappe:
       '<path d="M8 4h26q4 0 4 4v32q0 4-4 4H8z"/><path class="v" d="M8 4h8v40H8zM38 11h6v8h-6zM38 24h6v8h-6z"/><path d="M22 14h10M22 22h10"/>',
     team: '<circle class="v" cx="24" cy="13" r="7"/><path class="v" d="M12 41V34q0-10 12-10t12 10v7z"/><circle cx="8" cy="20" r="4.5"/><circle cx="40" cy="20" r="4.5"/><path d="M3 41v-6q0-6 6-7M45 41v-6q0-6-6-7" fill="none"/>',
+    plan: '<rect x="6" y="4" width="36" height="40" rx="3"/><path class="v" d="M6 15h36v12H6z"/><path d="M6 15l18 12 18-12M24 27v17" fill="none"/>',
     bauen:
       '<path d="M31 5l12 12M37 11L23 25" fill="none"/><path class="v" d="M17 19l12 12-9 9q-4 4-12 4 0-8 0-12z"/><path d="M14 34l5-5" fill="none"/>',
   };
+
+  ZEICHEN.pywerk = ZEICHEN.python;
 
   const PFEIL = '<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 24h30M25 10l14 14-14 14"/></svg>';
   const SCHLOSS =

@@ -18,6 +18,8 @@ Zu Modul 2.4.1 gibt es Zeichenblätter für das Zeichenbrett. **Immer in Origina
 
 Zu Modul 2.4.2 gibt es zwei Planungsblätter: `IT-2-4-2-12.pdf` für den Anhänger und `IT-2-4-2-13.pdf` für das Bahnteil, mit Papiermurmeln zum Ausschneiden. Auch sie werden **in Originalgröße** gedruckt, der Strich unten ist 50 mm lang.
 
+Zu Modul 2.6.1 gibt es Pythias Spickzettel `IT-2-6-1-spickzettel.pdf`: zwei Seiten mit allen Befehlen, auf der dritten stehen Pläne und Fehlermeldungen. Für das eigene Programm in den Stunden 13 und 14 gibt es das Planungsblatt `IT-2-6-1-projekt.pdf` mit Plan und Testprotokoll. Beides geht auf der Webseite auch digital.
+
 Zu Modul 2.8.5 gibt es `IT-2-8-5-auftraege.pdf` mit neun Aushängen für die Auftragsbörse in Stunde 2 und `IT-2-8-5-entwurf.pdf` mit sechs Entwurfsblättern für Stunde 4: Skizze, Storyboard, Spielplan, Wegeplan, Seitenaufteilung und Rätselkette. Jedes Team braucht nur das Blatt, das zu seinem Projekt passt.
 
 **Eigenes Blatt verwenden:** PDF mit demselben Namen hier hochladen. Link und QR-Code bleiben dann gleich.

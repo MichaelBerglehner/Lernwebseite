@@ -38,8 +38,9 @@ Die Seiten selbst liegen hier oben:
 | [`informatik.html`](informatik.html) | Informatik |
 | [`spiele.html`](spiele.html) | Lernspiele |
 | [`pruefungen.html`](pruefungen.html) | Abschlussprüfungen |
-| [`werkstatt.html`](werkstatt.html) | Blockwerkstatt, Vektorwerkstatt, Pixelwerkstatt und Webwerkstatt zum freien Arbeiten |
+| [`werkstatt.html`](werkstatt.html) | Blockwerkstatt, Python-Werkstatt, Vektorwerkstatt, Pixelwerkstatt und Webwerkstatt zum freien Arbeiten |
 | [`blockwerkstatt.html`](blockwerkstatt.html) | Blockwerkstatt ohne Aufgabe: Ardubot, Strand, Disco und Schnecke |
+| [`pythonwerkstatt.html`](pythonwerkstatt.html) | Python-Werkstatt ohne Aufgabe: 14 Beispiele zum Umbauen, eigene Programme als Link verschicken, Struktogramme zeichnen |
 | [`ardubot.html`](ardubot.html) | Ardubots vorbereiten, testen und einstellen. Für Lehrkräfte, der Link steht in Modul 1.2 unter den Kacheln. |
 | [`murmelbahn.html`](murmelbahn.html) | Murmelbahn vorbereiten: Zeichenblätter, Lösungen und Teile für den 3D-Drucker. Für Lehrkräfte, der Link steht in Modul 2.4.1 über den Kacheln. |
 | [`murmelrennen.html`](murmelrennen.html) | Murmelrennen vorbereiten: Konten bei Onshape, Planungsblätter, Druckdateien und Aufbau der Klassenbahn. Für Lehrkräfte, der Link steht in Modul 2.4.2 über den Kacheln. |
@@ -67,7 +68,11 @@ Die Seiten selbst liegen hier oben:
 | Verdächtige und Spuren in Modul 1.5 | [`js/bilder/pixakothek.js`](js/bilder/pixakothek.js): ganz oben `LEUTE` und `SPUREN` |
 | Tiere und Nachrichten in Modul 1.9 | [`js/geschichten/dschungel.js`](js/geschichten/dschungel.js): ganz oben `TIERE` |
 | Bienen und Zettel am Schwarzen Brett in Modul 1.6 | [`js/geschichten/bienen.js`](js/geschichten/bienen.js): ganz oben `KACHELN` und `BERUFE` |
-| Tier links neben den Aufgaben (Module 1.1 bis 1.9, 2.4.1, 2.4.2, 2.4.6 und 2.8.5) | [`inhalte/informatik/`](inhalte/informatik): bei der Kachel oder beim Schritt hinter `figur`. Die Tiere liegen in [`bilder/figuren/`](bilder/figuren). |
+| Aufgaben in der Python-Werkstatt (Modul 2.6.1) | [`inhalte/informatik/modul-2-6-1.js`](inhalte/informatik/modul-2-6-1.js): nach `stufen` suchen. Wie eine Aufgabe aufgebaut ist, steht in der [Anleitung daneben](inhalte/informatik). |
+| Projekte zur Auswahl und Beispiele in der Python-Werkstatt | [`projekte-2-6-1.js`](inhalte/informatik/projekte-2-6-1.js) und [`beispiele-2-6-1.js`](inhalte/informatik/beispiele-2-6-1.js) |
+| Pythias Erklärungen zu den Fehlermeldungen | [`js/python/pythia.js`](js/python/pythia.js): nach dem Wortlaut suchen |
+| Terrarien und die Zeilen in station.py (Modul 2.6.1) | [`js/geschichten/pythia.js`](js/geschichten/pythia.js): ganz oben `TERRARIEN` |
+| Tier links neben den Aufgaben (Module 1.1 bis 1.9, 2.4.1, 2.4.2, 2.4.6, 2.6.1 und 2.8.5) | [`inhalte/informatik/`](inhalte/informatik): bei der Kachel oder beim Schritt hinter `figur`. Die Tiere liegen in [`bilder/figuren/`](bilder/figuren). |
 | Link zur Webseite der Schule | [`index.html`](index.html): nach `gbr.m-bildung.de` suchen, die Adresse kommt dreimal vor |
 | Vögel und Nachricht in Modul 1.4 | [`js/geschichten/vogelpost.js`](js/geschichten/vogelpost.js): ganz oben `NACHRICHT` und `VOEGEL` |
 | Spiele, Dateien und Programme in Modul 1.8 | [`inhalte/informatik/modul-1-8.js`](inhalte/informatik/modul-1-8.js): nach `daten` suchen |
