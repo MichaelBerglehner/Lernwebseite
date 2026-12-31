@@ -6,26 +6,32 @@
 <title>§TITEL§</title>
 <style>
 html,body{height:100%;margin:0}
-body{display:flex;flex-direction:column;background:#fff;color:#11181b;font:15px/1.3 Poppins,"Trebuchet MS",sans-serif}
-iframe{flex:1;width:100%;min-height:0;border:0;display:block}
-.leiste{display:flex;align-items:center;gap:6px 14px;padding:4px 12px;border-bottom:3px solid #11181b;background:#eaf6d8}
-.leiste p{margin:0;flex:1;font-weight:600}
+body{display:flex;flex-direction:column;background:#ded7c8;color:#11181b;font:16px/1.4 Poppins,"Trebuchet MS",sans-serif}
+[hidden]{display:none!important}
+.leiste{display:flex;flex-wrap:wrap;align-items:center;gap:6px 16px;padding:6px 14px;border-bottom:3px solid #11181b;background:#eaf6d8;font-weight:600}
+.leiste p{margin:0;flex:1 1 240px}
 .leiste.nein{background:#ffd9d2}
 .leiste.leer{background:#fff3b8}
-button{font:inherit;font-weight:700;color:#11181b;background:#fff;border:2px solid #11181b;border-radius:99px;padding:2px 14px;cursor:pointer}
+main{position:relative;flex:1;min-height:0}
+main>*{position:absolute;inset:0;width:100%;height:100%;box-sizing:border-box;border:0}
+.mitte{display:grid;place-content:center;justify-items:center;gap:16px;margin:0;padding:24px;text-align:center;font-size:19px}
+.mitte p{max-width:32em;margin:0}
+button{font:inherit;font-weight:700;color:#11181b;background:#fff;border:2px solid #11181b;border-radius:99px;padding:4px 16px;cursor:pointer}
+.mitte button{padding:10px 24px;background:#d9f2c4}
 button:focus-visible{outline:3px solid #1d7ca1;outline-offset:2px}
-.hilfe{max-width:34em;margin:auto;padding:24px;text-align:center;font-size:18px}
-.hilfe button{font-size:18px;padding:8px 22px;background:#d9f2c4}
-[hidden]{display:none!important}
 </style>
 </head>
 <body>
-<div class="leiste"><p role="status">Die Lernwebseite wird geöffnet …</p><button type="button" id="voll">Ganzer Bildschirm</button></div>
-<div class="hilfe" id="hilfe" hidden><p>Die Lernwebseite lässt sich hier nicht anzeigen.</p><p><button type="button" id="fenster">In einem neuen Fenster öffnen</button></p><p>Lass diese Seite so lange offen. Nur dann wird dein Stand gespeichert.</p></div>
+<div class="leiste" hidden><button type="button" id="kurs">← Zum Kurs</button><p role="status"></p></div>
+<main>
+<div class="mitte" id="warte"><p>Das Modul wird geöffnet …</p></div>
+<div class="mitte" id="hilfe" hidden><p>Die Lernwebseite lässt sich hier nicht anzeigen.</p><button type="button" id="fenster">In einem neuen Fenster öffnen</button><p>Lass diese Seite so lange offen. Nur dann wird dein Stand gespeichert.</p></div>
+</main>
 <script>
 /* Dieses Lernpaket öffnet ein Modul der Lernwebseite und speichert den Stand in der Lernplattform (SCORM 1.2).
    Die Aufgaben kommen immer frisch von der Webseite. Ändert sich dort etwas, muss das Paket nicht neu hochgeladen
-   werden. Den Namen des Kindes bekommt die Webseite nicht. Gebaut von erzeuger/lernpakete.py */
+   werden. Auch das Aussehen bestimmt die Webseite: Das Paket füllt nur das ganze Fenster und meldet ihr, ob
+   gespeichert wurde. Den Namen des Kindes bekommt die Webseite nicht. Gebaut von erzeuger/lernpakete.py */
 (function () {
   "use strict";
   var SEITE = "§SEITE§";
@@ -33,13 +39,72 @@ button:focus-visible{outline:3px solid #1d7ca1;outline-offset:2px}
   var WAS = "§WAS§";
   var WEB = new URL(SEITE).origin;
   var q = function (s) { return document.querySelector(s); };
-  var leiste = q(".leiste");
 
-  function zeig(text, art) {
-    q(".leiste p").textContent = text;
-    leiste.className = "leiste" + (art ? " " + art : "");
+  /* ---------- Das ganze Fenster füllen ---------- */
+  // Sonst steckt die Webseite klein zwischen den Leisten des Kurses. Der Kurs bleibt darunter, wie er ist. Meldungen
+  // der Lernplattform (modal) kommen weiter nach vorn.
+  var DECKE = "html.lw-voll,html.lw-voll body{overflow:hidden!important}" +
+    "html.lw-voll body *{visibility:hidden!important}" +
+    "html.lw-voll .lw-um{transform:none!important;translate:none!important;rotate:none!important;scale:none!important;" +
+    "filter:none!important;backdrop-filter:none!important;perspective:none!important;contain:none!important;" +
+    "container-type:normal!important;will-change:auto!important;clip-path:none!important;mask:none!important;opacity:1!important}" +
+    "html.lw-voll .lw-rahmen{visibility:visible!important;display:block!important;position:fixed!important;inset:0!important;" +
+    "width:100%!important;height:100%!important;min-width:0!important;min-height:0!important;max-width:none!important;" +
+    "max-height:none!important;margin:0!important;padding:0!important;border:0!important;border-radius:0!important;" +
+    "transform:none!important;opacity:1!important;z-index:1045!important;background:#ded7c8!important}" +
+    "html.lw-voll .modal.show,html.lw-voll .modal.show *{visibility:visible!important}";
+  var platz = null; // der Rahmen, in dem dieses Paket im Kurs steckt
+  try { platz = window.frameElement; } catch (e) { /* fremdes Fenster */ }
+  var kursfenster = platz ? platz.ownerDocument.defaultView : null;
+
+  function fuelle(an) {
+    if (!platz) return;
+    try {
+      var d = platz.ownerDocument;
+      if (an && !d.getElementById("lw-decke")) {
+        var s = d.createElement("style");
+        s.id = "lw-decke";
+        s.textContent = DECKE;
+        d.head.append(s);
+      }
+      platz.classList.toggle("lw-rahmen", an);
+      for (var e = platz.parentElement; e; e = e.parentElement) e.classList.toggle("lw-um", an);
+      d.documentElement.classList.toggle("lw-voll", an);
+    } catch (x) { /* dann bleibt es bei der Ansicht im Kurs */ }
   }
 
+  // Wohin führt „Zum Kurs“? Am besten dahin, wohin auch „Aktivität beenden“ führt.
+  function kursadresse(w) {
+    var hier = w.location.origin + "/";
+    var links = function (wo) {
+      return [].slice.call(w.document.querySelectorAll(wo)).map(function (a) { return a.href; }).filter(function (h) {
+        return h.indexOf(hier) == 0 && /\/course\/(view|section)\.php\?/.test(h);
+      });
+    };
+    var L = links("#region-main a[href],[role=main] a[href]");
+    if (L.length) return L[0];
+    L = links(".breadcrumb a[href]");
+    if (L.length) return L[L.length - 1];
+    try {
+      var c = w.M.cfg;
+      if (c.courseId > 1) return c.wwwroot + "/course/view.php?id=" + c.courseId;
+    } catch (e) { /* unbekannte Lernplattform */ }
+    return "";
+  }
+
+  function zumKurs() {
+    ende();
+    if (extra) extra.close();
+    var ziel = "";
+    try {
+      if (/[?&]display=popup/.test(kursfenster.location.search)) return kursfenster.close();
+      ziel = kursadresse(kursfenster);
+    } catch (e) { /* fremdes Fenster */ }
+    if (ziel) kursfenster.location.href = ziel;
+    else fuelle(false);
+  }
+
+  /* ---------- Speichern ---------- */
   // Die Lernplattform stellt ihren Speicher als „API“ in einem Fenster weiter oben bereit
   function suche(w) {
     for (var i = 0; w && i < 20; i++) {
@@ -66,10 +131,6 @@ button:focus-visible{outline:3px solid #1d7ca1;outline-offset:2px}
     if (an) setz("cmi.core.lesson_status", "incomplete");
   }
 
-  var RUHE = !A
-    ? "Ohne ByCS wird dein Stand hier nicht gespeichert."
-    : an ? "Dein Stand wird in ByCS gespeichert." : "Vorschau: Hier wird nichts gespeichert.";
-
   var neu = null; // was noch zu speichern ist
   var uhr = 0;
   function sichere() {
@@ -87,34 +148,68 @@ button:focus-visible{outline:3px solid #1d7ca1;outline-offset:2px}
     try { ok = ja(A.LMSCommit("")) && ok; } catch (e) { ok = false; }
     if (ok) {
       var t = new Date();
-      zeig("✓ Dein Stand ist in ByCS gespeichert, " + t.getHours() + ":" + ("0" + t.getMinutes()).slice(-2) + " Uhr.");
+      melde("gut", t.getHours() + ":" + ("0" + t.getMinutes()).slice(-2));
     } else {
       neu = neu || d;
       uhr = setTimeout(sichere, 15000);
-      zeig("Das Speichern hat nicht geklappt. Prüfe die Internetverbindung, gleich kommt ein neuer Versuch.", "nein");
+      melde("nein", "");
     }
   }
 
+  var zu = false;
+  function ende() {
+    if (zu || !A) return;
+    sichere();
+    zu = true;
+    an = false;
+    try { A.LMSFinish(""); } catch (e) { /* schon geschlossen */ }
+  }
+
+  /* ---------- Die Webseite ---------- */
+  var art = !A ? "ohne" : an ? "an" : "vorschau";
   // Der alte Stand geht im Namen des Fensters mit, dann ist er sofort da
-  var name = "lernstand:" + JSON.stringify({ von: location.origin, was: WAS, stand: stand });
+  var name = "lernstand:" + JSON.stringify({ von: location.origin, was: WAS, stand: stand, art: art });
   var rahmen = document.createElement("iframe");
   rahmen.name = name;
   rahmen.title = document.title;
   rahmen.allow = "fullscreen; clipboard-write; serial; usb";
   rahmen.src = SEITE + WO;
-  document.body.append(rahmen);
-  var extra = null;
+  var extra = null; // Fenster mit der Webseite, falls der Rahmen nicht geht
+  var da = false; // Die Webseite hat sich gemeldet
+  var lage = [art, ""];
 
-  var da = false;
+  // Die Webseite zeigt selbst an, ob gespeichert ist. Die Leiste hier braucht man nur, wenn sie sich nicht meldet.
+  var TEXT = {
+    an: "Dein Stand wird in ByCS gespeichert.",
+    gut: "✓ Dein Stand ist in ByCS gespeichert, ZEIT Uhr.",
+    nein: "Das Speichern hat nicht geklappt. Prüfe die Internetverbindung, gleich kommt ein neuer Versuch.",
+    vorschau: "Vorschau: Hier wird nichts gespeichert.",
+    ohne: "Ohne ByCS wird dein Stand hier nicht gespeichert."
+  };
+  function melde(was, zeit) {
+    lage = [was, zeit];
+    q(".leiste p").textContent = TEXT[was].replace("ZEIT", zeit);
+    q(".leiste").className = "leiste" + (was == "nein" ? " nein" : was == "vorschau" || was == "ohne" ? " leer" : "");
+    var w = extra || rahmen.contentWindow;
+    if (da && w) w.postMessage({ lernstand: 1, lage: was, zeit: zeit }, WEB);
+  }
+  melde(art, "");
+
+  fuelle(true);
+  q("main").append(rahmen);
+
   addEventListener("message", function (e) {
     var d = e.data;
     if (e.origin != WEB || !d || d.lernstand != 1 || d.was != WAS) return;
-    if (e.source != rahmen.contentWindow && e.source != extra) return;
-    if (!da) {
+    if (!e.source || (e.source != rahmen.contentWindow && e.source != extra)) return;
+    if (d.da || !da) {
       da = true;
-      zeig(RUHE, an ? "" : "leer");
-      q("#hilfe").hidden = true;
+      q("#warte").hidden = true;
+      q("#hilfe").hidden = !extra;
+      q(".leiste").hidden = !!d.selbst && !extra;
+      melde(lage[0], lage[1]);
     }
+    if (d.kurs) return zumKurs();
     if (typeof d.voll == "string") {
       neu = d;
       clearTimeout(uhr);
@@ -125,34 +220,30 @@ button:focus-visible{outline:3px solid #1d7ca1;outline-offset:2px}
   setTimeout(function () {
     if (da) return;
     rahmen.hidden = true;
+    q("#warte").hidden = true;
     q("#hilfe").hidden = false;
-    zeig("Die Lernwebseite antwortet nicht.", "nein");
+    q(".leiste").hidden = false;
+    q(".leiste").className = "leiste nein";
+    q(".leiste p").textContent = "Die Lernwebseite antwortet nicht.";
   }, 12000);
   q("#fenster").onclick = function () {
     rahmen.remove(); // Er heißt genauso. Sonst ginge die Webseite wieder dort auf statt in einem neuen Fenster.
+    da = false;
     extra = open(SEITE + WO, name);
   };
-
-  var voll = q("#voll");
-  voll.hidden = !document.fullscreenEnabled;
-  voll.onclick = function () {
-    if (document.fullscreenElement) document.exitFullscreen();
-    else document.documentElement.requestFullscreen();
-  };
-  document.addEventListener("fullscreenchange", function () {
-    voll.textContent = document.fullscreenElement ? "Zurück" : "Ganzer Bildschirm";
-  });
+  q("#kurs").onclick = zumKurs;
 
   // Vor dem Schließen noch einmal speichern
   document.addEventListener("visibilitychange", function () {
     if (document.visibilityState == "hidden") sichere();
   });
-  var zu = false;
   addEventListener("pagehide", function () {
-    if (zu || !A) return;
-    zu = true;
-    sichere();
-    try { A.LMSFinish(""); } catch (e) { /* schon geschlossen */ }
+    ende();
+    fuelle(false);
+  });
+  // Kommt der Browser mit „Zurück“ hierher, ist der Speicher schon geschlossen: ganz neu öffnen
+  addEventListener("pageshow", function (e) {
+    if (e.persisted) (kursfenster || window).location.reload();
   });
 })();
 </script>

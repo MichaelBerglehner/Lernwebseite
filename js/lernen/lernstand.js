@@ -10,6 +10,8 @@
                 Schulcomputer nichts zurück.
 
    Wer dahintersteckt, erfährt die Webseite nicht. Den Namen kennt nur ByCS.
+   In ByCS füllt die Webseite das ganze Fenster. Die Kopfzeile bekommt einen Weg zurück zum Kurs und zeigt, ob
+   gespeichert ist.
 
    geloest             je Kachel ein Set mit den gelösten Aufgaben, zum Beispiel geloest["i14.3"]
    oeffne(key, F)      Kachel öffnen, F sind ihre Seiten. Holt den alten Stand
@@ -169,11 +171,61 @@ const LERNSTAND = (() => {
       true,
     );
     addEventListener("pagehide", schick);
-    addEventListener("load", () => sende({ da: true }));
+    addEventListener("load", () => sende({ da: true, selbst: !!paket.art }));
+    kopfzeile();
   }
 
   function sende(d) {
     ueber.postMessage({ lernstand: 1, was: paket.was, ...d }, paket.von == "null" ? "*" : paket.von);
+  }
+
+  /* Kopfzeile in ByCS: „Zum Kurs“ und die Meldung, ob gespeichert ist. Den Namen des Moduls setzt lernen.js ein.
+     Die allerersten Lernpakete (31.12.2026) kennen art noch nicht. Sie zeigen die Meldung selbst an. */
+  function kopfzeile() {
+    const [zurueck, logo] = document.querySelectorAll("header .oben a");
+    logo.removeAttribute("href"); // Die Titelseite gehört nicht zum Kurs
+    logo.removeAttribute("aria-label");
+    const zeile = document.querySelector("header p");
+    zeile.textContent = "";
+    if (!paket.art) {
+      zurueck.hidden = true;
+      return;
+    }
+    zurueck.textContent = "← Zum Kurs";
+    zurueck.onclick = e => {
+      e.preventDefault();
+      schick();
+      sende({ kurs: true });
+    };
+    const unten = document.createElement("span"); // In einer Stunde steht die Meldung ganz unten
+    document.querySelector("footer").prepend(unten);
+    const alarm = document.createElement("p");
+    alarm.className = "bycs-alarm";
+    alarm.setAttribute("role", "alert");
+    document.body.append(alarm);
+    const TEXT = {
+      an: "Dein Stand wird in ByCS gespeichert.",
+      gut: "✓ Dein Stand ist in ByCS gespeichert, ZEIT Uhr.",
+      nein: "Dein Stand ist noch nicht gespeichert.",
+      vorschau: "Vorschau: Hier wird nichts gespeichert.",
+      ohne: "Ohne ByCS wird dein Stand hier nicht gespeichert.",
+    };
+    const zeig = (lage, zeit) => {
+      if (!(lage in TEXT)) return;
+      [zeile, unten].forEach(e => {
+        e.className = "bycs-stand " + lage;
+        e.textContent = TEXT[lage].replace("ZEIT", String(zeit));
+      });
+      alarm.textContent =
+        lage == "nein"
+          ? "Das Speichern hat nicht geklappt. Prüfe die Internetverbindung, gleich kommt ein neuer Versuch."
+          : "";
+    };
+    zeig(paket.art);
+    addEventListener("message", e => {
+      if (e.source == ueber && (paket.von == "null" || e.origin == paket.von) && e.data?.lernstand == 1)
+        zeig(e.data.lage, e.data.zeit);
+    });
   }
 
   let uhr = 0;

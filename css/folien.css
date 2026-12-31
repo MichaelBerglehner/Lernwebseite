@@ -1489,17 +1489,76 @@ summary {
 }
 
 /* ---------- In ByCS: Das Modul steht allein im Lernpaket ---------- */
-.bycs body:not(.folien) > header,
+.bycs .klassen,
 .bycs body > .hinweis,
 .bycs .zur,
-.bycs .folien .oben > a,
+.bycs #inhalt > :is(.nr, .zeile),
 .bycs :is(.li-merk, .tk-merk, .pm-merk) {
   display: none;
 }
 
+/* Kopfzeile mit dem Namen des Moduls, dem Weg zurück zum Kurs und der Meldung, ob gespeichert ist */
+.bycs header > h1 {
+  font-size: clamp(26px, 3.6vw, 42px);
+}
+
+.bycs header > p {
+  margin: 4px 0 16px;
+}
+
+.bycs-stand {
+  font-weight: 600;
+}
+
+.bycs-stand:is(.vorschau, .ohne, .nein) {
+  width: fit-content;
+  padding: 2px 14px;
+  border-radius: 99px;
+  background: #ffd21f;
+  color: var(--ink);
+}
+
+footer .bycs-stand {
+  display: inline-block;
+  margin: 0 12px;
+  color: #fff;
+}
+
+.folien footer .bycs-stand {
+  margin-block: 4px;
+}
+
+.bycs-alarm {
+  position: fixed;
+  z-index: 60;
+  left: 50%;
+  bottom: 40px;
+  transform: translateX(-50%);
+  width: max-content;
+  max-width: calc(100vw - 24px);
+  padding: 10px 20px;
+  background: #ffd9d2;
+  border: 3px solid var(--nein);
+  border-radius: 14px;
+  font-weight: 700;
+}
+
+.bycs-alarm:empty {
+  display: none;
+}
+
+@media (min-width: 900px) and (min-height: 520px) {
+  .folien footer .bycs-stand {
+    margin-block: 0;
+    color: var(--ink);
+  }
+}
+
 /* Codes zum Aufschreiben braucht dort niemand. Einen alten Code kann man noch eingeben. */
-.bycs :is(.ge-code, .st-code, .pk-code, .ks-code):has(label b),
-.bycs .tk-code,
+.bycs :is(.ge-code, .st-code, .pk-code, .ks-code, .fs-code):has(label b),
+.bycs .tk-stand,
+.bycs .tk-stand ~ :is(.tk-eingabe, .tk-klein, .quelle),
+.bycs .tk-start:has(.tk-eingabe),
 .bycs p:has(> :is(.ge-zeichen, .st-zeichen, .pk-zeichen, .ks-zeichen, .fs-zeichen)) {
   display: none;
 }

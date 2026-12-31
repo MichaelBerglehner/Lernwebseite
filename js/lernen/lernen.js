@@ -278,6 +278,32 @@
     addEventListener(n, () => LERNSTAND.merke(location.hash.split("/")[1] || "start")),
   );
 
+  // In ByCS schreibt niemand Codes auf. Sätze darüber lauten dort anders. Wer sie in inhalte/ ändert, ändert sie
+  // auch hier. tests/lernstand.py findet, was fehlt.
+  const IN_BYCS = [
+    [", Zettel für deinen Code", ""],
+    [", dein Code", ""],
+    [
+      "Am Ende der Stunde siehst du deinen <b>Code</b>. Schreib ihn in deinen Gipfelpass. Mit dem Code spielst du beim nächsten Mal an jedem Computer weiter.",
+      "Deine Sterne merkt sich ByCS. Beim nächsten Mal spielst du an jedem Computer weiter.",
+    ],
+    ["Gib auf der Bergkarte deinen Code ein.", "Öffne den Tippberg in deinem ByCS-Kurs."],
+    ["Gib deinen Code ein und", "Öffne den Tippberg in deinem ByCS-Kurs und"],
+  ];
+  const anders = satz =>
+    typeof satz == "string" ? IN_BYCS.reduce((t, [alt, neu]) => t.replace(alt, neu), satz) : satz;
+  if (LERNSTAND.paket) {
+    const modul = THEMEN[LERNSTAND.paket.was];
+    if (modul) $("header h1").textContent = `${modul.nr} ${modul.titel}`;
+    modul?.kapitel?.forEach(k => {
+      k.material = anders(k.material);
+      k.schritte.forEach(s => {
+        if (Array.isArray(s.text)) s.text = s.text.map(anders);
+        if (Array.isArray(s.liste)) s.liste = s.liste.map(anders);
+      });
+    });
+  }
+
   // Für die Lehrkraft in ByCS: Wie viel Prozent sind geschafft? Eine geschaffte Stunde zählt ganz, eine angefangene
   // nach ihren gelösten Aufgaben. „Für Schnelle“ und Kacheln ohne Aufgaben zählen nicht mit.
   LERNSTAND.bericht = () => {

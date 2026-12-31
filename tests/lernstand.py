@@ -22,11 +22,18 @@ from seite import *
 AUS = "/tmp/w/lernstand/"
 FEHLER = []
 
-# So ähnlich sieht der Player von Moodle aus: Die Seite hat ein Objekt API, darunter steckt das Lernpaket. Gespeichert
-# wird im Browser unter "db". PLATZ ist die Länge, die für cmi.suspend_data erlaubt ist.
-PLAYER = """<!DOCTYPE html><meta charset="utf-8"><title>Lernplattform</title>
-<style>body{margin:0;font-family:sans-serif}header{height:56px;background:#eee;padding:10px 16px;box-sizing:border-box}iframe{width:100%;height:calc(100vh - 60px);min-height:680px;border:0}</style>
-<header>Kurs 8a: Lernpaket</header>
+# So ähnlich sieht der Player von Moodle aus: Die Seite hat ein Objekt API, und das Lernpaket steckt in einer schmalen
+# Spalte zwischen festen Leisten. Gespeichert wird im Browser unter "db". PLATZ ist die Länge, die für cmi.suspend_data
+# erlaubt ist.
+PLAYER = """<!DOCTYPE html><html><head><meta charset="utf-8"><title>Lernplattform</title>
+<style>body{margin:0;font:16px sans-serif}*{box-sizing:border-box}
+.navbar{position:fixed;inset:0 0 auto;height:60px;padding:18px;background:#eee;z-index:1030}
+.drawer{position:fixed;left:0;top:60px;bottom:0;width:285px;padding:18px;background:#e4e4e4;z-index:1020}
+#page{position:relative;z-index:1;margin:60px 0 0 285px;height:calc(100vh - 60px);overflow:auto;transform:translateX(0)}
+.main-inner{max-width:830px;margin:20px auto;padding:0 20px;filter:drop-shadow(0 0 1px #aaa)}
+#scorm_object{width:100%;height:600px;border:1px solid #888}
+.chat{position:fixed;right:16px;bottom:16px;z-index:99999;padding:14px}
+.modal{display:none;position:fixed;inset:200px;z-index:1055;background:#fff}.modal.show{display:block}</style>
 <script>
 const P=new URLSearchParams(location.search),PLATZ=+(P.get('platz')||64000);
 const db=JSON.parse(localStorage.getItem('db')||'{}'),S={...db};
@@ -44,7 +51,13 @@ if(!P.get('ohne'))window.API={
  LMSCommit(x){if(!an)return 'false';if(P.get('kaputt')||window.STOERUNG){PROTOKOLL.push('commit scheitert');return 'false'}sichern();PROTOKOLL.push('commit');return 'true'},
  LMSFinish(x){if(!an)return 'false';if(!S['cmi.core.lesson_status'])S['cmi.core.lesson_status']='completed';sichern();an=false;PROTOKOLL.push('ende');return 'true'},
  LMSGetLastError(){return String(fehler)},LMSGetErrorString(){return ''},LMSGetDiagnostic(){return ''}};
-</script><iframe id="scorm_object" src="PAKET" allowfullscreen allow="fullscreen"></iframe>"""
+if(!P.get('unbekannt'))window.M={cfg:{wwwroot:location.origin,courseId:77}};
+</script></head><body class="course-77">
+<nav class="navbar">Lernplattform <a href="/course/view.php?id=12">Anderer Kurs</a></nav><div class="drawer">Kursinhalt</div>
+<div id="page"><div class="main-inner"><ol class="breadcrumb"><li><a href="/course/view.php?id=77">Kurs 8a</a></li></ol><div id="region-main"><div role="main">
+<a class="btn" href="/course/view.php?id=77#section-3">Aktivität beenden</a><div id="scorm_content"><iframe id="scorm_object" src="PAKET"></iframe></div></div></div></div></div>
+<button class="chat">Chat</button><div class="modal"><button>Sitzung verlängern</button></div>
+<script>if(P.get('unbekannt'))document.querySelectorAll('a').forEach(a=>a.remove())</script></body></html>"""
 
 
 def pruef(name, ist, soll=True):
@@ -59,6 +72,7 @@ def neu(b, db=None, breite=1366, hoehe=768):
     k = b.new_context(viewport={"width": breite, "height": hoehe})
     s = k.new_page()
     s.on("pageerror", lambda e: FEHLER.append(str(e)) or print("FEHLER  ", e))
+    k.route("**/course/view.php*", lambda r: r.fulfill(body="<h1>Kurs 8a</h1>", content_type="text/html"))
     if db is not None:
         s.goto(PLATTFORM + "leer.html")
         s.evaluate("d=>localStorage.setItem('db',JSON.stringify(d))", db)
@@ -69,7 +83,7 @@ def oeffne(s, was, zusatz=""):
     """Lernpaket im Player öffnen. Zurück kommen der Rahmen des Pakets und der Rahmen der Webseite."""
     s.goto(PLATTFORM + f"{was}.html{zusatz}")
     paket = s.frame_locator("#scorm_object")
-    paket.locator(".leiste").wait_for()
+    paket.locator("main iframe").wait_for()
     for _ in range(100):
         web = next((f for f in s.frames if f.url.startswith(WEB)), None)
         if web and web.evaluate("document.readyState=='complete' && !!document.querySelector('#inhalt>*')"):
@@ -80,6 +94,14 @@ def oeffne(s, was, zusatz=""):
 
 
 DB = "JSON.parse(localStorage.getItem('db')||'{}')"
+STEHT = {
+    "an": "Dein Stand wird in ByCS gespeichert.",
+    "vorschau": "Vorschau: Hier wird nichts gespeichert.",
+    "ohne": "Ohne ByCS wird dein Stand hier nicht gespeichert.",
+}
+# Liegt das Lernpaket in allen Ecken und in der Mitte ganz oben, auch über den festen Leisten und dem Chat-Knopf?
+DECKT = """[[4,4],[innerWidth-4,4],[60,innerHeight-60],[innerWidth-40,innerHeight-30],[innerWidth/2,innerHeight/2]]
+  .map(([x,y])=>document.elementFromPoint(x,y)?.id=='scorm_object')"""
 LOESE = """async wieviele=>{ // löst Aufgaben, die man mit „Lösung zeigen“ füllen kann, und zählt sie
   const w=t=>new Promise(r=>setTimeout(r,t)); let n=0;
   for(let i=0;i<60&&n<wieviele;i++){
@@ -163,14 +185,22 @@ def im_kurs(b):
     print("\n--- im Lernpaket")
     s = neu(b)
     paket, web = oeffne(s, "i14")
-    pruef("Leiste", paket.locator(".leiste p").inner_text(), "Dein Stand wird in ByCS gespeichert.")
+    pruef("Meldung in der Kopfzeile", web.locator("header .bycs-stand").inner_text(), STEHT["an"])
+    pruef("die Leiste des Pakets braucht man nicht", paket.locator(".leiste").is_visible(), False)
     pruef(
         "nur das Modul ist zu sehen",
         web.evaluate(
-            "[...document.querySelectorAll('header,.zur,.li-merk,footer')].filter(e=>e.offsetHeight).map(e=>e.localName)"
+            "[[...document.querySelectorAll('.klassen,.zur,.li-merk,.hinweis,#inhalt>.nr')].filter(e=>e.offsetHeight).length,document.querySelector('header h1').innerText,document.querySelector('.oben a').innerText]"
         ),
-        ["footer"],
+        [0, "1.4 Informationsaustausch", "← Zum Kurs"],
     )
+    pruef("das Modul füllt das ganze Fenster", s.evaluate(DECKT), [True] * 5)
+    s.evaluate("document.querySelector('.modal').classList.add('show')")
+    pruef(
+        "Meldungen der Lernplattform kommen nach vorn",
+        s.evaluate("!!document.elementFromPoint(innerWidth/2,innerHeight/2).closest('.modal')"),
+    )
+    s.evaluate("document.querySelector('.modal').classList.remove('show')")
     pruef("alter Code lässt sich eingeben", web.locator(".ge-code").is_visible())
     if "bilder" in sys.argv:
         s.screenshot(path=AUS + "1-uebersicht.png")
@@ -178,13 +208,13 @@ def im_kurs(b):
     s.wait_for_timeout(200)
     pruef(
         "Kopfzeile einer Stunde ohne Weg nach draußen",
-        web.evaluate("[...document.querySelectorAll('.oben>a')].filter(e=>e.offsetHeight).length"),
+        web.evaluate("[...document.querySelectorAll('.oben>a[href]')].filter(e=>e.offsetHeight).length"),
         0,
     )
     web.evaluate(LOESE, 2)
     s.wait_for_timeout(1100)
     d = s.evaluate(DB)
-    pruef("Leiste meldet das Speichern", "ist in ByCS gespeichert" in paket.locator(".leiste p").inner_text())
+    pruef("Fußzeile meldet das Speichern", "ist in ByCS gespeichert" in web.locator("footer .bycs-stand").inner_text())
     if "bilder" in sys.argv:
         s.screenshot(path=AUS + "2-stunde.png")
     von = web.evaluate("STUNDE.anzahl({schritte:THEMEN.i14.kapitel[0].schritte.filter(s=>!s.zusatz)})")
@@ -255,13 +285,13 @@ def im_kurs(b):
         "()=>{VOGELPOST.S.fertig.fill(false,1);localStorage.setItem('vogelpost14',JSON.stringify(VOGELPOST.S))}"
     )
     s.wait_for_timeout(900)
-    pruef("Störung wird gemeldet", "nicht geklappt" in paket.locator(".leiste.nein p").inner_text())
+    pruef("Störung wird gemeldet", "nicht geklappt" in web.locator(".bycs-alarm").inner_text())
     s.evaluate("window.STOERUNG=false")
     s.wait_for_timeout(15200)
     pruef(
         "danach klappt es von selbst",
-        (s.evaluate(DB)["cmi.core.score.raw"], paket.locator(".leiste.nein").count()),
-        (str(round(100 / N)), 0),
+        (s.evaluate(DB)["cmi.core.score.raw"], web.locator(".bycs-alarm").is_visible()),
+        (str(round(100 / N)), False),
     )
     # Links nach draußen: neuer Tab, das Modul bleibt stehen
     with s.context.expect_page() as n:
@@ -271,6 +301,16 @@ def im_kurs(b):
         (n.value.url.endswith("datenschutz.html"), "informatik.html" in web.url),
         (True, True),
     )
+    # Zurück zum Kurs, gleich nach einer gelösten Aufgabe
+    web.evaluate("location.hash='8-i-i14-3'")
+    s.wait_for_timeout(200)
+    web.evaluate(LOESE, 1)
+    web.evaluate("()=>{location.hash='8-i-i14'}")
+    s.wait_for_timeout(100)
+    with s.expect_navigation():
+        web.click("header .oben a")
+    pruef("„Zum Kurs“ führt dahin, wo das Modul liegt", s.url, PLATTFORM + "course/view.php?id=77#section-3")
+    pruef("und vorher wird gespeichert", "Angefangen: 3 (1 von" in s.evaluate(DB)["cmi.core.lesson_location"])
     s.context.close()
 
 
@@ -278,12 +318,35 @@ def sonderfaelle(b):
     print("\n--- Sonderfälle")
     s = neu(b)
     paket, web = oeffne(s, "i14", "?vorschau=1")
-    pruef("Vorschau", paket.locator(".leiste.leer p").inner_text(), "Vorschau: Hier wird nichts gespeichert.")
+    pruef("Vorschau", web.locator("header .bycs-stand").inner_text(), STEHT["vorschau"])
     paket, web = oeffne(s, "i14", "?ohne=1")
+    pruef("ohne Lernplattform", web.locator("header .bycs-stand").inner_text(), STEHT["ohne"])
+    # Eine Lernplattform, die ganz anders aussieht: „Zum Kurs“ deckt sie wieder auf
+    paket, web = oeffne(s, "i14", "?unbekannt=1")
+    pruef("füllt auch dort das ganze Fenster", s.evaluate(DECKT), [True] * 5)
+    web.click("header .oben a")
+    s.wait_for_timeout(300)
     pruef(
-        "ohne Lernplattform",
-        paket.locator(".leiste.leer p").inner_text(),
-        "Ohne ByCS wird dein Stand hier nicht gespeichert.",
+        "„Zum Kurs“ ohne bekannte Adresse zeigt wieder die Lernplattform",
+        s.evaluate(
+            "[document.querySelector('#scorm_object').offsetHeight,getComputedStyle(document.querySelector('.navbar')).visibility]"
+        ),
+        [600, "visible"],
+    )
+    # Die ersten Lernpakete: Name ohne „art“. Sie haben ihre eigene Leiste, die Webseite zeigt nur den Namen des Moduls.
+    s.goto(PLATTFORM + "leer.html")
+    s.evaluate(
+        "a=>{const f=document.createElement('iframe');f.name='lernstand:'+JSON.stringify({von:location.origin,was:'i14',stand:''});f.style='width:1000px;height:600px';f.src=a;document.body.append(f)}",
+        WEB + "informatik.html#8-i-i14",
+    )
+    s.wait_for_timeout(900)
+    web = next(f for f in s.frames if f.url.startswith(WEB))
+    pruef(
+        "die ersten Lernpakete gehen weiter",
+        web.evaluate(
+            "[document.querySelector('header h1').innerText,[...document.querySelectorAll('.oben a[href],.bycs-stand')].filter(e=>e.offsetHeight).length]"
+        ),
+        ["1.4 Informationsaustausch", 0],
     )
     s.evaluate(
         "localStorage.setItem('db',JSON.stringify({'cmi.suspend_data':'L1.kaputt!','cmi.core.lesson_status':'incomplete'}))"
@@ -327,9 +390,19 @@ def sonderfaelle(b):
     s.wait_for_timeout(1000)
     pruef(
         "im neuen Fenster wird auch gespeichert",
-        s.evaluate(DB).get("cmi.core.lesson_location", "")[:13],
-        "Angefangen: 1",
+        (
+            s.evaluate(DB).get("cmi.core.lesson_location", "")[:13],
+            "gespeichert, " in f.locator("footer .bycs-stand").inner_text(),
+            paket.locator("#hilfe").is_visible(),
+        ),
+        ("Angefangen: 1", True, True),
     )
+    f.evaluate("()=>{location.hash='8-i-i14'}")
+    f.wait_for_timeout(100)
+    with s.expect_navigation():
+        f.click("header .oben a")
+    s.wait_for_timeout(200)
+    pruef("„Zum Kurs“ schließt das neue Fenster", (f.is_closed(), "course/view.php" in s.url), (True, True))
     s.context.close()
 
 
@@ -340,6 +413,18 @@ VOLL = """was=>{ // so voll wie möglich
   if(was=='i11')for(let e=1;e<15;e++)for(let i=1;i<6;i++)TIPPSTAND.setze(e+'-'+i,{sterne:3,tempo:60+(e*37+i*11)%90,genau:85+(e*i)%15,blitz:true});
   if(was=='i12'){T.kapitel.forEach(c=>c.schritte.forEach((s,i)=>s.stufen?.forEach((_,j)=>{BLOCKSTAND.sterne[c.titel+i]=3;BLOCKSTAND.prog[c.titel+i+'.'+j]=('wenn ziel erreicht '+c.titel+j+i+' schritt links rechts ').repeat(5+j)})))}
   LERNSTAND.merke('start')}"""
+
+
+# Von einem Code zum Aufschreiben darf in ByCS nirgends die Rede sein. Nur ein alter lässt sich eingeben, solange noch
+# nichts gelöst ist. In 2.8.4 ist mit „Code“ HTML gemeint.
+CODE = """async was=>{
+  const w=t=>new Promise(r=>setTimeout(r,t)),kl=location.hash.slice(1).split('-'+was)[0],aus=[];
+  if(was!='i284')THEMEN[was].kapitel.forEach(k=>[k.material,...k.schritte.flatMap(s=>[s.text,s.liste].flat())]
+    .forEach(t=>{if(typeof t=='string'&&/(dein|deinen) (<b>)?Code/i.test(t))aus.push(t)}));
+  for(const h of ['','-1/ende','-2']){location.hash=kl+'-'+was+h;await w(250);
+    const t=document.querySelector('#inhalt').innerText.replace(/(Schon angefangen|Du warst schon da)\\? Gib deinen Code ein/,'')
+      .match(/.{0,30}((dein|deinen) Code|Spielstand als Datei|Alles löschen|eigenen Gerät).{0,30}/i);if(t)aus.push(h+': '+t[0])}
+  location.hash=kl+'-'+was;return aus}"""
 
 
 def alle_module(b):
@@ -363,8 +448,9 @@ def alle_module(b):
             )
         s.wait_for_timeout(900)
         d = s.evaluate(DB)
+        code = web.evaluate(CODE, was)
         l = len(d.get("cmi.suspend_data", ""))
-        ok = "gespeichert, " in paket.locator(".leiste p").inner_text()
+        ok = "gespeichert, " in web.evaluate("document.querySelector('.bycs-stand').textContent")
         s.context.close()
         s = neu(b, d)
         paket, web = oeffne(s, was)
@@ -375,8 +461,8 @@ def alle_module(b):
         merkt = web.evaluate("was=>THEMEN[was].extras?.merkt?.()??true", was)
         pruef(
             f"{was}: {n} Kacheln, {l} Zeichen, {d.get('cmi.core.score.raw')} Prozent",
-            (n > 5, ok, 0 < l <= 4096, gleich, merkt),
-            (True,) * 5,
+            (n > 5, ok, 0 < l <= 4096, gleich, merkt, code),
+            (True,) * 5 + ([],),
         )
         s.context.close()
 

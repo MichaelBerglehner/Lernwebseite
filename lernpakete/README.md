@@ -2,7 +2,7 @@
 
 Mit einem Lernpaket läuft ein Modul dieser Webseite in einem Kurs der ByCS-Lernplattform. ByCS merkt sich dann bei jedem Kind, wie weit es ist. Das Kind macht an jedem Computer und Tablet dort weiter, wo es aufgehört hat.
 
-**Bitte zuerst in einem leeren Kurs ausprobieren.** Bisher (31.12.2026) sind die Pakete nur mit einer nachgebauten Lernplattform getestet.
+Das Speichern hat Herr Berglehner am 31.12.2026 in ByCS ausprobiert, es klappt. Seitdem füllen die Pakete das ganze Fenster. Das ist bisher nur mit einer nachgebauten Lernplattform getestet.
 
 ## In einen Kurs legen
 
@@ -31,9 +31,9 @@ Mit einem Lernpaket läuft ein Modul dieser Webseite in einem Kurs der ByCS-Lern
 
 ## Was sieht die Klasse?
 
-Das Modul sieht aus wie auf der Webseite. Darüber steht eine schmale Leiste:
+Das Modul füllt das ganze Fenster und sieht aus wie auf der Webseite. Oben links führt **← Zum Kurs** wieder zurück. Unter der Überschrift und in jeder Stunde ganz unten steht, ob alles gespeichert ist:
 
-| In der Leiste steht | Das bedeutet |
+| Dort steht | Das bedeutet |
 | --- | --- |
 | Dein Stand wird in ByCS gespeichert. | Alles ist bereit. |
 | ✓ Dein Stand ist in ByCS gespeichert, 10:24 Uhr. | Erscheint kurz nach jeder gelösten Aufgabe und jeder neuen Seite. |
