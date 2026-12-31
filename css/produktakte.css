@@ -1,0 +1,1042 @@
+/* Produktakte in Modul 2.4.6 (js/produkt/blaetter.js). Felder, Leiste, Fotos und das große Fenster sehen aus wie in der
+   Projektmappe, das steht in projektmappe.css (Klassen pm-). Hier steht nur, was es nur in der Akte gibt (Klassen pa-).
+   Die gespeicherte Datei und das Plakat haben ihr eigenes Aussehen, es steht in js/produkt/ausdruck.js. */
+.pa .pm-leiste {
+  background: #7fdcee;
+}
+
+/* Das große Fenster ist türkis statt gelb. So verwechselt niemand Produktakte und Projektmappe. */
+.pm-dialog.pa-dialog {
+  background: #f8fdfe;
+}
+
+.pm-dialog.pa-dialog > header {
+  background: #7fdcee;
+}
+
+.pm-dialog.pa-dialog header .pm-leiste {
+  background: none;
+}
+
+.pa-dialog .pm-reiter {
+  background: #cdeef4;
+}
+
+.inhalt.pa-dialog .pm-reiter [aria-current] {
+  background: #f8fdfe;
+}
+
+@media (min-width: 761px) {
+  .pm-dialog.pa-dialog {
+    grid-template-columns: 192px minmax(0, 1fr);
+  }
+
+  .pa-dialog .pm-reiter {
+    gap: 2px;
+    padding-block: 8px;
+  }
+
+  .inhalt.pa-dialog .pm-reiter button {
+    min-height: 36px;
+    font-size: 15px;
+  }
+}
+
+.pa fieldset {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.pa legend {
+  margin-bottom: 5px;
+  padding: 0;
+  font-weight: 700;
+  font-size: 15.5px;
+}
+
+.pa legend small,
+.pa h4 small {
+  color: #59656b;
+  font-weight: 500;
+  font-size: 14px;
+}
+
+.pa-einheit {
+  position: relative;
+  display: block;
+}
+
+.inhalt .pa .pa-einheit input {
+  padding-right: 40px;
+}
+
+.pa-einheit i {
+  position: absolute;
+  top: 50%;
+  right: 11px;
+  color: #59656b;
+  font-style: normal;
+  font-size: 14.5px;
+  transform: translateY(-50%);
+}
+
+.pa-leer {
+  padding: 12px 16px;
+  border-radius: 10px;
+  background: #e9f7fa;
+}
+
+.pa-breit {
+  overflow-x: auto;
+}
+
+/* ---------- Firma ---------- */
+.pa-firma {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 210px;
+  gap: 18px 26px;
+  align-items: center;
+}
+
+.pa-firma .pm-l {
+  margin-top: 9px;
+}
+
+.pa-firma .pm-kopfzeile .pm-l {
+  margin-top: 0;
+}
+
+.pa-schild {
+  display: grid;
+  gap: 8px;
+  justify-items: center;
+  padding: 16px 12px 12px;
+  border: 3px solid var(--ink);
+  border-radius: 14px;
+  background: var(--h);
+  text-align: center;
+}
+
+.pa-schild b {
+  max-width: 100%;
+  font-size: 19px;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+
+.pa-farben label,
+.pa-zeichen label,
+.pa-wahl label {
+  display: inline-block;
+  margin: 0 5px 5px 0;
+  cursor: pointer;
+}
+
+.pa-farben input,
+.pa-zeichen input,
+.pa-wahl input {
+  position: absolute;
+  opacity: 0;
+}
+
+.pa-farben span {
+  display: block;
+  padding: 6px 14px 6px 34px;
+  border: 2.5px solid #8b969b;
+  border-radius: 99px;
+  background: radial-gradient(circle at 18px 50%, var(--f) 9px, #fff 9.6px);
+  font-weight: 700;
+  font-size: 15px;
+}
+
+.pa-zeichen svg {
+  display: block;
+  width: 50px;
+  height: 50px;
+  padding: 5px;
+  border: 2.5px solid #8b969b;
+  border-radius: 11px;
+  background: #fff;
+  fill: var(--ink);
+}
+
+.pa :is(.pa-farben, .pa-wahl) input:checked + span,
+.pa-zeichen input:checked + svg {
+  border-color: var(--ink);
+  background-color: #ffe98a;
+  box-shadow: 0 3px 0 var(--ink);
+}
+
+.pa-farben input:checked + span {
+  background: radial-gradient(circle at 18px 50%, var(--f) 9px, #ffe98a 9.6px);
+}
+
+.pa :is(.pa-farben, .pa-wahl, .pa-zeichen) input:focus-visible + * {
+  outline: 3px solid var(--fach);
+  outline-offset: 2px;
+}
+
+/* ---------- Idee ---------- */
+.pa-grenzen {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0 24px;
+  padding: 8px 16px 5px !important;
+  border-radius: 12px;
+  background: #e9f7fa;
+}
+
+.pa-grenzen .pm-haken {
+  font-weight: 500;
+}
+
+.pa-grenzen legend {
+  float: left;
+  width: 100%;
+  grid-column: 1 / -1;
+}
+
+/* ---------- Lastenheft ---------- */
+.pa-lasttisch {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 208px;
+  gap: 14px 20px;
+  align-items: start;
+}
+
+.pa-lasttisch section + section {
+  margin-top: 12px;
+}
+
+.pa-spalten {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 0.8fr);
+  gap: 8px;
+  margin: 0 34px 2px 42px;
+  color: #59656b;
+  font-weight: 600;
+  font-size: 14px;
+}
+
+.pa-last,
+.pa-masse ul,
+.pa-variablen,
+.pa-schritte,
+.pa-test,
+.pa-aendern,
+.pa-preis ul,
+.pa-daten,
+.pa-lage {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pa-last li {
+  display: grid;
+  grid-template-columns: 34px minmax(0, 1fr) minmax(0, 0.8fr) 26px;
+  gap: 8px;
+  align-items: center;
+}
+
+.pa-last li + li,
+.pa-aendern li + li,
+.pa-variablen li + li,
+.pa-schritte li + li {
+  margin-top: 5px;
+}
+
+.pa-last li > b,
+.pa-test li > b {
+  display: grid;
+  place-content: center;
+  width: 34px;
+  height: 30px;
+  border: 2.5px solid var(--ink);
+  border-radius: 8px;
+  background: #ffd1c9;
+  font-size: 14px;
+}
+
+.pa-last.kann li > b {
+  background: #cfe8f4;
+}
+
+.inhalt .pa .pa-last .pm-weg,
+.inhalt .pa .pa-aendern .pm-weg,
+.inhalt .pa .pa-schritte .pm-weg {
+  width: 26px;
+}
+
+.pa-masse {
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: #e9f7fa;
+}
+
+.pa .pa-masse h4 {
+  flex-wrap: wrap;
+  gap: 4px 10px;
+}
+
+.pa-masse li {
+  display: grid;
+  gap: 4px;
+}
+
+.pa-masse li + li {
+  margin-top: 9px;
+}
+
+.pa-masse .pa-einheit {
+  width: 112px;
+}
+
+/* ---------- Teilaufgaben, Bewertungsmatrix ---------- */
+.pa-kasten,
+.pa-matrix {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 5px;
+}
+
+.pa-kasten :is(th, td),
+.pa-matrix :is(th, td) {
+  padding: 0;
+  border: 0;
+  background: none;
+  text-align: left;
+  vertical-align: middle;
+}
+
+.pa-kasten thead th,
+.pa-matrix thead th {
+  padding: 0 4px;
+  font-size: 14.5px;
+  line-height: 1.25;
+}
+
+.pa-kasten td:last-child,
+.pa-matrix td:last-child {
+  width: 30px;
+}
+
+.pa-kasten tbody th {
+  width: 27%;
+}
+
+.pa-zahl {
+  min-height: 1.5em;
+  margin: 8px 0 0;
+}
+
+.pa-matrix thead th:nth-child(n + 3) {
+  width: 17%;
+  overflow-wrap: anywhere;
+}
+
+.pa-matrix thead i,
+.pa-wege h4 i {
+  display: inline-grid;
+  place-content: center;
+  width: 27px;
+  height: 27px;
+  margin-right: 6px;
+  border: 2.5px solid var(--ink);
+  border-radius: 50%;
+  background: #ffd21f;
+  font-style: normal;
+  font-weight: 700;
+  font-size: 14px;
+}
+
+.pa-matrix tbody td:nth-child(2) {
+  width: 88px;
+}
+
+.pa-matrix tfoot th {
+  text-align: right;
+}
+
+.pa-matrix tfoot td {
+  padding: 5px 10px;
+  border: 2.5px solid #c5ced3;
+  border-radius: 10px;
+  font-size: 18px;
+}
+
+.pa-matrix tfoot td:last-child {
+  border: 0;
+}
+
+.pa-matrix tfoot .vorn {
+  border-color: var(--ink);
+  background: #bfe8a8;
+}
+
+.pa-entscheid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 18px;
+  align-items: center;
+}
+
+.inhalt .pa .pa-entscheid .pm-dazu {
+  margin-top: 0;
+}
+
+.pa-entscheid .pm-auto {
+  flex: 1 1 260px;
+}
+
+.pa-wahl {
+  display: flex;
+  align-items: center;
+}
+
+.pa-wahl legend {
+  float: left;
+  margin: 0 10px 0 0;
+}
+
+.pa-wahl label {
+  margin: 0 5px 0 0;
+}
+
+.pa-wahl span {
+  display: grid;
+  place-content: center;
+  width: 44px;
+  height: 42px;
+  border: 2.5px solid #8b969b;
+  border-radius: 10px;
+  background: #fff;
+  font-weight: 700;
+  font-size: 18px;
+}
+
+/* ---------- Drei Wege ---------- */
+.pa-wege {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.pa-wege section {
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  gap: 9px;
+  padding: 11px;
+  border: 2.5px solid #c5ced3;
+  border-radius: 12px;
+}
+
+.pa .pa-wege h4 {
+  display: flex;
+  align-items: center;
+  margin: 0;
+}
+
+.pa-foto {
+  position: relative;
+  margin: 0;
+}
+
+.pa-foto img {
+  display: block;
+  width: 100%;
+  height: 158px;
+  border: 2.5px solid var(--ink);
+  border-radius: 10px;
+  background: #fff;
+  object-fit: contain;
+}
+
+.inhalt .pa .pa-foto .pm-weg {
+  position: absolute;
+  top: 5px;
+  right: 5px;
+  width: 30px;
+  min-height: 30px;
+  border: 2px solid var(--ink);
+  border-radius: 50%;
+  background: #fff;
+  color: var(--ink);
+}
+
+.pa-wege .pm-foto-dazu {
+  flex-direction: column;
+  justify-content: center;
+  min-height: 158px;
+  text-align: center;
+}
+
+/* ---------- Bauplan ---------- */
+.pa-plan {
+  display: grid;
+  gap: 16px;
+}
+
+.pa-variablen li {
+  display: grid;
+  grid-template-columns: 16px minmax(0, 0.7fr) 108px minmax(0, 1.4fr);
+  gap: 6px;
+  align-items: center;
+}
+
+.pa-variablen li > span:first-child {
+  color: #1763c6;
+  font-weight: 700;
+  font-size: 18px;
+}
+
+.pa-schritte li {
+  display: grid;
+  grid-template-columns: 22px 176px minmax(0, 1fr) 26px;
+  gap: 7px;
+  align-items: center;
+}
+
+.pa .pa-dokument {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 12px;
+  align-items: center;
+  margin: 0;
+}
+
+/* ---------- Version 1 und 2 ---------- */
+.pa-modell {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+  gap: 14px 24px;
+  align-items: start;
+}
+
+.pa-3d {
+  --hoch: min(268px, calc(100vh - 385px));
+}
+
+.pa-datei {
+  margin-top: 10px;
+}
+
+.pa-datei small {
+  display: inline;
+  margin-left: 7px;
+}
+
+.pa-modell p {
+  margin: 0 0 9px;
+}
+
+.pa-modell .pa-bank {
+  margin: 8px 0 0;
+}
+
+.inhalt .pa .pa-bank button {
+  min-height: 36px;
+  padding: 3px 12px;
+  font-size: 15px;
+}
+
+.pa-daten {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+  margin-bottom: 9px;
+}
+
+.pa-daten li {
+  padding: 6px 11px;
+  border-radius: 9px;
+  background: #e9f7fa;
+  font-size: 15px;
+}
+
+.pa-daten small {
+  color: #59656b;
+  white-space: nowrap;
+}
+
+.pa-gut {
+  color: var(--ok);
+  font-weight: 700;
+}
+
+.pa-nicht {
+  margin: 0 0 9px;
+  padding: 8px 12px 8px 30px;
+  border-radius: 10px;
+  background: #fdeaea;
+  font-size: 15px;
+  line-height: 1.4;
+}
+
+.pa-tipp {
+  padding: 7px 12px;
+  border-radius: 10px;
+  background: #fff3b8;
+  font-size: 15px;
+}
+
+.pa-druck {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.pa-druck .pm-l,
+.pa-druck .pm-l + .pm-l {
+  margin: 0;
+}
+
+.pa-druck + .pm-l {
+  margin-top: 9px;
+}
+
+.pa-speichern {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+  align-items: center;
+  margin-top: 10px !important;
+}
+
+.pa-speichern small {
+  color: #59656b;
+  overflow-wrap: anywhere;
+}
+
+.pa-zeichnung {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 128px;
+  gap: 0 12px;
+  align-items: center;
+  margin-top: 10px;
+}
+
+.pa-zeichnung > :is(.pa-foto, .pm-foto-dazu) {
+  grid-area: 1 / 2 / 3 / 3;
+}
+
+.pa-zeichnung .pa-foto img {
+  height: 68px;
+}
+
+/* ---------- Kalkulation ---------- */
+.pa-preis {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px 30px;
+}
+
+.pa-preis li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 130px;
+  gap: 10px;
+  align-items: center;
+  padding: 4px 0;
+}
+
+.pa-preis li > :is(label, span:first-child) {
+  font-weight: 600;
+  font-size: 16px;
+  line-height: 1.3;
+}
+
+.pa-preis .summe > span:first-child {
+  font-weight: 700;
+}
+
+.pa-preis .summe input {
+  background: #fff7d1;
+}
+
+.pa-preis small {
+  font-weight: 500;
+}
+
+/* ---------- Test und Abnahme ---------- */
+.pa-test li {
+  display: grid;
+  grid-template-columns: 34px minmax(0, 1fr) auto minmax(0, 1fr);
+  gap: 10px;
+  align-items: center;
+  padding: 5px 0;
+}
+
+.pa-test li + li {
+  border-top: 1.5px solid #dfe5e8;
+}
+
+.pa-test :is(strong, small) {
+  display: block;
+  line-height: 1.3;
+}
+
+.pa-test strong {
+  font-size: 15.5px;
+}
+
+.pa-test small {
+  color: #59656b;
+  font-size: 13.5px;
+}
+
+.pa-urteil {
+  display: inline-flex;
+  gap: 4px;
+}
+
+.inhalt .pa .pa-urteil button {
+  width: 40px;
+  min-height: 38px;
+  padding: 0;
+  border: 2.5px solid #b4bfc4;
+  background: #fff;
+  color: #59656b;
+  font-weight: 700;
+  font-size: 18px;
+}
+
+.inhalt .pa .pa-urteil [aria-pressed="true"] {
+  border-color: var(--ink);
+  color: var(--ink);
+}
+
+.inhalt .pa .pa-urteil .ja[aria-pressed="true"] {
+  background: #9fdb82;
+}
+
+.inhalt .pa .pa-urteil .teils[aria-pressed="true"] {
+  background: #ffd95a;
+}
+
+.inhalt .pa .pa-urteil .nein[aria-pressed="true"] {
+  background: #ff9d8f;
+}
+
+.pa-fremd {
+  display: grid;
+  grid-template-columns: 200px minmax(0, 1fr);
+  gap: 16px;
+  align-items: center;
+  margin-top: 12px;
+}
+
+.pa-fremd section {
+  display: grid;
+  grid-template-columns: 0.7fr 1fr 1fr;
+  gap: 4px 8px;
+}
+
+.pa-fremd h4 {
+  grid-column: 1 / -1;
+}
+
+.pa-fremd .pa-foto img {
+  height: 108px;
+}
+
+.pa-abnahme {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 260px;
+  gap: 14px 24px;
+  align-items: center;
+}
+
+.pa-test.kurz li {
+  grid-template-columns: 34px minmax(0, 1fr) auto;
+}
+
+.pa-abnahme .pa-foto img {
+  height: 200px;
+}
+
+.pa-aendern li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 20px minmax(0, 1fr) 26px;
+  gap: 8px;
+  align-items: center;
+}
+
+.pa-aendern i {
+  font-style: normal;
+  font-weight: 700;
+  font-size: 20px;
+}
+
+.pa-spalten.drei {
+  grid-template-columns: 1fr 1fr;
+  gap: 46px;
+  margin: 0 34px 4px 4px;
+}
+
+/* ---------- Werbefotos, Werbung, Rückblick ---------- */
+.pa-galerie {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.pa-galerie .pa-foto img {
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+
+.pa-galerie .pm-foto-dazu {
+  justify-content: center;
+  aspect-ratio: 4 / 3;
+}
+
+.pa-foto.ist-film {
+  width: 210px;
+}
+
+.pa-vorteile input + input {
+  margin-top: 6px;
+}
+
+.pa-vorteile + .pm-l,
+.pa-werbepreis {
+  margin-top: 11px;
+}
+
+.pa-rueck {
+  display: grid;
+  gap: 10px;
+}
+
+.pa-rueck .pm-l + .pm-l {
+  margin-top: 0;
+}
+
+/* ---------- Überblick ---------- */
+.pa-kopf {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: 18px;
+  align-items: center;
+}
+
+.pa-kopf h3 {
+  margin: 0;
+  font-size: 26px;
+  line-height: 1.2;
+}
+
+.pa-kopf p {
+  margin: 2px 0 0;
+}
+
+.pa-kopf > img {
+  width: 150px;
+  border: 2.5px solid var(--ink);
+  border-radius: 10px;
+}
+
+.pa-lage {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(168px, 1fr));
+  gap: 8px;
+}
+
+.inhalt .pa-lage button {
+  width: 100%;
+  border: 2.5px solid #b4bfc4;
+  background: #fff;
+  color: var(--ink);
+  text-align: left;
+}
+
+.inhalt .pa-lage .ja button {
+  border-color: var(--ok);
+  background: #d8f3c6;
+}
+
+.pa-lage .ja button::before {
+  content: "✓ ";
+}
+
+/* ---------- Es zählt der Platz, den das Blatt wirklich hat ---------- */
+@container pm (min-width: 820px) {
+  .pa-firma > div:first-child {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 4px 20px;
+    align-items: end;
+  }
+
+  .pa-firma > div:first-child .pm-kopfzeile {
+    grid-column: 1 / -1;
+  }
+
+  .pa-grenzen {
+    grid-template-columns: 1fr 1fr 1fr;
+  }
+
+  .pa-plan {
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1fr);
+    gap: 14px 30px;
+  }
+
+  .pa-dokument {
+    grid-column: 1 / -1;
+  }
+}
+
+@container pm (max-width: 640px) {
+  .pa-lasttisch {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .pa-masse {
+    padding: 8px 14px 10px;
+  }
+
+  .pa-masse ul {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px 16px;
+  }
+
+  .pa-masse li {
+    grid-template-columns: minmax(0, 1fr) 92px;
+  }
+
+  .pa-masse li + li {
+    margin: 0;
+  }
+
+  .pa-masse .pa-einheit {
+    width: auto;
+  }
+
+  .inhalt .pa .pa-last .pm-auto textarea,
+  .pa-last .pm-auto::after {
+    min-height: 36px;
+    padding: 4px 9px;
+  }
+
+  .inhalt .pa-3d .m3d-blicke button {
+    padding: 2px 8px;
+    font-size: 14px;
+  }
+
+  .pa-farben label,
+  .pa-zeichen label {
+    margin: 0 3px 4px 0;
+  }
+
+  .pa-farben span {
+    padding: 5px 11px 5px 31px;
+  }
+
+  .pa-zeichen svg {
+    width: 43px;
+    height: 43px;
+  }
+}
+
+@container pm (max-width: 570px) {
+  .pa-firma,
+  .pa-modell,
+  .pa-preis,
+  .pa-abnahme,
+  .pa-grenzen {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .pa-schild {
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: center;
+    justify-items: start;
+    padding: 10px 14px;
+    text-align: left;
+  }
+
+  .pa-schild svg {
+    width: 56px;
+    height: 56px;
+  }
+
+  .pa-test li {
+    grid-template-columns: 34px minmax(0, 1fr) auto;
+  }
+
+  .pa-test li > .pm-auto {
+    grid-column: 1 / -1;
+  }
+
+  .pa-fremd section {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@container pm (max-width: 480px) {
+  .pa-wege,
+  .pa-galerie {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .pa-kasten,
+  .pa-matrix {
+    min-width: 560px;
+  }
+
+  .pa-spalten {
+    display: none;
+  }
+
+  .pa-masse ul {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .pa-last li {
+    grid-template-columns: 34px minmax(0, 1fr) 26px;
+  }
+
+  .pa-last li > .pm-auto:nth-of-type(2) {
+    grid-column: 2;
+  }
+
+  .pa-fremd {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .pa-aendern li {
+    grid-template-columns: minmax(0, 1fr) 26px;
+  }
+
+  .pa-aendern i {
+    display: none;
+  }
+
+  .pa-variablen li {
+    grid-template-columns: 16px minmax(0, 1fr) 96px;
+  }
+
+  .pa-variablen li > input:last-child {
+    grid-column: 2 / -1;
+  }
+
+  .pa-schritte li {
+    grid-template-columns: 22px minmax(0, 1fr) 26px;
+  }
+
+  .pa-schritte li > input[type="text"] {
+    grid-area: 2 / 2;
+  }
+
+  .pa-kopf {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+
+  .pa-kopf > img {
+    display: none;
+  }
+}

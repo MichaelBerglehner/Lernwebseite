@@ -126,19 +126,8 @@ i242: {
   // Die Kacheln stehen in modul-2-4-2.js.
 },
 i246: {
-  nr: "2.4.6", titel: "Produktentwicklung", bild: "bilder/informatik/i246.svg", info: "Von der Idee zum gedruckten 3D-Modell", zeichen: "Idee",
-  merke: [
-    "Phasen: Aufgabe klären, Ideen sammeln, entwerfen, ausarbeiten, testen und verbessern.",
-    "Ein Prototyp ist ein erstes Muster, mit dem man das Produkt ausprobiert.",
-    "Rapid Prototyping: Ein 3D-Drucker baut das Modell schnell Schicht für Schicht auf.",
-  ],
-  beispiel: ["Handyhalter entwickeln", "Anforderung: Handy steht schräg und fest", "Entwurf als 3D-Modell", "Drucken, ausprobieren, verbessern"],
-  aufgaben: [
-    ["Wie heißt ein erstes Muster zum Ausprobieren?", "Prototyp", "Am Prototyp erkennst du Fehler, bevor viele Stücke hergestellt werden."],
-    ["Wie baut ein 3D-Drucker ein Modell auf?", ["*Schicht für Schicht", "aus einem Block gefräst", "in einem Guss"], "Schicht auf Schicht wächst das Modell in die Höhe."],
-    ["Ein Modell ist 20 mm hoch, jede Schicht 0,2 mm. Wie viele Schichten sind es?", "100", "20 : 0,2 = 100."],
-  ],
-  videos: [],
+  nr: "2.4.6", titel: "Produktentwicklung", bild: "bilder/informatik/i246.svg", rahmen: "Edi erfindet", info: "Von der Idee zum gedruckten Produkt", zeichen: "Idee",
+  // Die Kacheln stehen in modul-2-4-6.js, Kundschaft und Bauhilfen in kundschaft-2-4-6.js.
 },
 i251: {
   nr: "2.5.1", titel: "Datennetze I", bild: "bilder/informatik/i251.svg", info: "IP-Adresse, Router, Dienste", zeichen: "192.168.0.1",

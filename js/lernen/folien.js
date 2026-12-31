@@ -81,6 +81,7 @@ const FOLIEN = (() => {
     programm:
       '<rect x="4" y="5" width="40" height="29" rx="4"/><path d="M16 43h16M24 34v9"/><path class="v" d="M20 12l13 7-6 1.6 3.6 6-3 1.8-3.6-6-4 4.4z"/>',
     abfrage: '<path class="v" d="M5 6h38L29 23v18l-10-5V23z"/>',
+    bild: '<path d="M5 13h9l4-6h12l4 6h9v27H5z"/><circle class="v" cx="24" cy="26" r="8.5"/><path d="M36 19h2"/>',
     punkte:
       '<path d="M24 4l6 13 14 2-10 10 3 14-13-7-13 7 3-14L4 19l14-2z"/><path class="v" d="M24 14l3 7 7 1-5 5 1 7-6-4-6 4 1-7-5-5 7-1z"/>',
     links:

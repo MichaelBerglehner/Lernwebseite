@@ -1,9 +1,9 @@
 """Die Geschichten in den Modulen 1.4 (Vogelpost), 1.6 (Bienen-AG), 1.9 (Dschungel), 2.4.1 (Murmelbahn),
-2.4.2 (Filomena spinnt) und 2.8.5 (Vier im Bau): spielt alle Spiele durch, zuerst mit Fehlern, dann richtig. Danach sind
-Übersicht, Code, Merken und Urkunde dran. Die Spiele der Module 2.4.1, 2.4.2 und 2.8.5 prüfen modul-2-4-1.py,
-modul-2-4-2.py und modul-2-8-5.py, hier ist nur ihre Übersicht dran.
+2.4.2 (Filomena spinnt), 2.4.6 (Edi erfindet) und 2.8.5 (Vier im Bau): spielt alle Spiele durch, zuerst mit Fehlern, dann
+richtig. Danach sind Übersicht, Code, Merken und Urkunde dran. Die Spiele der Module, die mit 2 anfangen, prüfen
+modul-2-4-1.py, modul-2-4-2.py, modul-2-4-6.py und modul-2-8-5.py, hier ist nur ihre Übersicht dran.
 
-python3 tests/geschichten.py               alle sechs
+python3 tests/geschichten.py               alle sieben
 python3 tests/geschichten.py 1.4           nur dieses Modul
 python3 tests/geschichten.py 1.4 5 11      nur die Spiele in Kachel 5 und 11
 python3 tests/geschichten.py 1.4 uebersicht
@@ -25,10 +25,12 @@ MODULE = {
     "1.9": ("i19", "DSCHUNGEL", "dschungel19", ".dj-weg .da"),
     "2.4.1": ("i241", "MURMELBAHN", "murmelbahn241", ".mb-szene a.da"),
     "2.4.2": ("i242", "FILOMENA", "filomena242", ".fo-szene a.da"),
+    "2.4.6": ("i246", "EDI", "edi246", ".ei-szene a.da"),
     "2.8.5": ("i285", "BAU", "bau285", ".vb-szene a.da"),
 }
 DA = [m for m in MODULE if os.path.exists(SEITE + f"js/geschichten/{MODULE[m][1].lower()}.js")]
 WELCHE = [m for m in WAS if m in MODULE] or DA
+KLASSE = {"i246": "9-i"}  # alle anderen Module gibt es in Klasse 8, Zweig I
 KACHELN = [int(x) for x in WAS if x.isdigit()]
 AUS = "/tmp/w/geschichten/"
 FEHLER = []
@@ -86,11 +88,11 @@ AUS_18 = (
 def spiele(b, modul):
     kurz = MODULE[modul][0]
     s = neue_seite(b)
-    s.goto(BASIS + "informatik.html#8-i-" + kurz)
+    s.goto(BASIS + f"informatik.html#{KLASSE.get(kurz, '8-i')}-{kurz}")
     s.wait_for_timeout(400)
     n = s.evaluate(f"THEMEN.{kurz}.kapitel.length")
     for k in KACHELN or range(1, n + 1):
-        s.goto(BASIS + f"informatik.html#8-i-{kurz}-{k}")
+        s.goto(BASIS + f"informatik.html#{KLASSE.get(kurz, '8-i')}-{kurz}-{k}")
         s.wait_for_timeout(200)
         s.evaluate(
             f"void (window.LOESE17={loeser('loese-1-7.js')}, window.LOESE18={loeser('loese-1-8.js')}, window.LOESE={loeser('loese-geschichten.js')}, window.BERATUNG={BERATUNG}, window.TEST17={{}})"
@@ -99,7 +101,7 @@ def spiele(b, modul):
             f"THEMEN.{kurz}.kapitel[{k - 1}].schritte.map((x,i)=>[i+1,x.art,x.name,x.titel]).filter(x=>x[1]=='spiel')"
         )
         for nr, _, name, titel in S:
-            s.evaluate(f"location.hash='8-i-{kurz}-{k}/{nr}'")
+            s.evaluate(f"location.hash='{KLASSE.get(kurz, "8-i")}-{kurz}-{k}/{nr}'")
             s.wait_for_timeout(150)
             d = f"THEMEN.{kurz}.kapitel[{k - 1}].schritte[{nr - 1}]"
             wo = f"{modul} {k}/{nr} {name}: {titel}"
@@ -139,7 +141,8 @@ CODES = """N=>{const G=eval(N),S=G.S,merk=[...S.fertig],Z='BCDFGHJKLMNPQRSTVWXYZ
 def uebersicht(b, modul):
     kurz, name, ort, platz = MODULE[modul]
     s = neue_seite(b, 1366, 760)
-    U = BASIS + "informatik.html#8-i-" + kurz
+    wo = f"{KLASSE.get(kurz, '8-i')}-{kurz}"
+    U = BASIS + "informatik.html#" + wo
     s.goto(U)
     s.evaluate("localStorage.clear()")
     s.reload()
@@ -154,23 +157,23 @@ def uebersicht(b, modul):
     def stand(F):
         s.evaluate(f"F=>{{{name}.S.fertig={name}.S.fertig.map((_,i)=>F.includes(i+1))}}", F)
         geh("#7-i15")
-        geh("#8-i-" + kurz)
+        geh(f"#{wo}")
 
     pruef(f"{modul}: Am Anfang ist nichts geschafft", [da(), s.locator(".ge-druck").count()], [0, 0])
     pruef(f"{modul}: Zu jeder Kachel gibt es ein Bild", s.locator(".themen img").count(), n)
 
     # Kachel 1: alles lösen, was sich auf der Seite prüfen lässt
-    geh(f"#8-i-{kurz}-1/ende")
+    geh(f"#{wo}-1/ende")
     pruef(f"{modul}: Zu wenig gelöst", "Aufgaben" in s.inner_text(".folie:not([hidden]) .ge-ende"))
     stand([1])
     pruef(f"{modul}: Kachel 1 geschafft", [da(), s.locator(".themen small").count()], [1, 1])
-    geh(f"#8-i-{kurz}-1/ende")
+    geh(f"#{wo}-1/ende")
     code = s.evaluate(name + ".code()")
     ende = s.inner_text(".folie:not([hidden]) .ge-ende")
     pruef(f"{modul}: Letzte Seite zeigt den Code", code in ende and "undefined" not in ende)
     for k in range(1, n + 1):
         s.evaluate(f"{name}.S.fertig[{k - 1}]=true")
-        geh(f"#8-i-{kurz}-{k}/ende")
+        geh(f"#{wo}-{k}/ende")
         t = s.inner_text(".folie:not([hidden]) .ge-ende")
         if "undefined" in t or len(t) < 60:
             pruef(f"{modul}: Letzte Seite von Kachel {k}", t)
@@ -228,7 +231,7 @@ BASIS = server()
 with sync_playwright() as p:
     b = p.chromium.launch(channel="chrome", args=["--no-sandbox", "--autoplay-policy=no-user-gesture-required"])
     for m in WELCHE:
-        if "uebersicht" not in WAS and m not in ("2.4.1", "2.4.2", "2.8.5"):
+        if "uebersicht" not in WAS and m[0] == "1":
             spiele(b, m)
         if not KACHELN:
             uebersicht(b, m)

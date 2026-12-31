@@ -11,10 +11,11 @@ Diese Dateien machen aus den Inhalten die fertigen Seiten. Oben in jeder Datei s
 | `textverarbeitung/` | Modul 1.3: Aufträge in Word mit Word-Check, Schaukasten und Tempokurve über den Kacheln |
 | `bilder/` | Modul 1.5: die Pixakothek mit Museumssaal und Ermittlungsakte über den Kacheln |
 | `rechner/` | Modul 1.8: das Café Kabelsalat mit dem eigenen PC über den Kacheln, Modellrechner, Dateimanager |
-| `geschichten/` | Module 1.4, 1.6, 1.9, 2.4.1, 2.4.2 und 2.8.5: die Vogelpost, die Bienen-AG, der digitale Dschungel, die Murmelbahn, das Murmelrennen und der Bau der Erdmännchen über den Kacheln |
+| `geschichten/` | Module 1.4, 1.6, 1.9, 2.4.1, 2.4.2, 2.4.6 und 2.8.5: die Vogelpost, die Bienen-AG, der digitale Dschungel, die Murmelbahn, das Murmelrennen, das Erfinderwerk und der Bau der Erdmännchen über den Kacheln |
 | `zeichnen/` | Modul 2.4.1: rechnet eckige Körper aus und zeichnet Raumbilder, Ansichten und Dreitafelbilder |
 | `projekt/` | Modul 2.8.5: die Projektmappe mit allen Blättern und das Prägewerk für den 3D-Drucker |
-| `modell/` | Modul 2.4.2: baut 3D-Modelle wie in Onshape, zeigt sie zum Drehen, liest STL-Dateien und vergleicht sie mit dem Auftrag |
+| `produkt/` | Modul 2.4.6: die Produktakte mit allen Blättern und das Plakat |
+| `modell/` | Module 2.4.2 und 2.4.6: baut 3D-Modelle wie in Onshape, zeigt sie zum Drehen, liest STL-Dateien, vergleicht sie mit dem Auftrag und macht Werbefotos davon |
 | `werkzeuge/` | kleine Werkzeuge in den Kacheln, zum Beispiel Morse-Übersetzer oder Box-Modell, eine Datei je Modul |
 | `pruefungen/` | Seite „Abschlussprüfungen“ mit Lösungsvideos und besonderen Aufgaben im Training |
 | `spiele/` | die acht Lernspiele, eine Datei je Spiel |
@@ -132,11 +133,12 @@ Diese Dateien machen aus den Inhalten die fertigen Seiten. Oben in jeder Datei s
 | `dschungel.js` | Modul 1.9: die 14 Stationen mit den Augen im Dunkeln und die Nachrichten auf Flos Handy |
 | `murmelbahn.js` | Modul 2.4.1: die Bahn aus 14 Teilen, erst als Bauplan, dann aus Holz, „Murmel los!“, Burgis Bautagebuch und der Meisterbrief |
 | `filomena.js` | Modul 2.4.2: die Rennstrecke am Olympiaberg mit 14 Teilen, „Rennen starten“ mit vier Murmeln, Filomenas Spinnbuch und das Faden-Diplom |
+| `edi.js` | Modul 2.4.6: das Erfinderwerk mit 14 Stationen am Fließband, „Band läuft!“ mit dem Einfall, der zum Produkt wird, der Stand des eigenen Produkts und das Erfinderpatent |
 | `bau.js` | Modul 2.8.5: der Bau mit 14 Kammern, „Wachwechsel!“ mit vier Erdmännchen, die Tafel mit dem eigenen Projekt und die Urkunde |
 
-**Zeichen leichter oder schwerer verdienen:** In `geschichte.js` steht `GENUG = 0.7`. So viel muss man in einer Stunde lösen, damit sie zählt. Ab wann es die Urkunde gibt, steht in `vogelpost.js`, `bienen.js` und `dschungel.js` bei `urkunde` hinter `ab`, in `murmelbahn.js`, `filomena.js` und `bau.js` bei `AB`.
+**Zeichen leichter oder schwerer verdienen:** In `geschichte.js` steht `GENUG = 0.7`. So viel muss man in einer Stunde lösen, damit sie zählt. Ab wann es die Urkunde gibt, steht in `vogelpost.js`, `bienen.js` und `dschungel.js` bei `urkunde` hinter `ab`, in `murmelbahn.js`, `filomena.js`, `edi.js` und `bau.js` bei `AB`.
 
-**Was ein Tier am Ende sagt:** In `vogelpost.js` bei `VOEGEL`, in `bienen.js` bei `KACHELN`, in `dschungel.js` bei `TIERE`, in `murmelbahn.js` und `filomena.js` bei `TEILE`, in `bau.js` bei `KAMMERN`. Dort stehen auch die Zettel am Schwarzen Brett, die Nachrichten an Flo, das Bautagebuch und das Spinnbuch.
+**Was ein Tier am Ende sagt:** In `vogelpost.js` bei `VOEGEL`, in `bienen.js` bei `KACHELN`, in `dschungel.js` bei `TIERE`, in `murmelbahn.js` und `filomena.js` bei `TEILE`, in `edi.js` bei `STATIONEN`, in `bau.js` bei `KAMMERN`. Dort stehen auch die Zettel am Schwarzen Brett, die Nachrichten an Flo, das Bautagebuch und das Spinnbuch.
 
 ## zeichnen
 
@@ -163,6 +165,16 @@ Diese Dateien machen aus den Inhalten die fertigen Seiten. Oben in jeder Datei s
 
 **Ein Blatt ändern:** In `blaetter.js` steht zu jedem Blatt, welche Felder es hat (`html`), wann es fertig ist (`fertig`) und welcher Satz sagt, was noch fehlt (`fehlt`). Kommt ein neues Feld dazu, gehört es auch in `mappe.js` zu `leer()` und `sauber()`, sonst fehlt es nach dem Öffnen, und in `ausdruck.js`, damit es in der Abgabe steht.
 
+## produkt
+
+| Datei | Aufgabe |
+| --- | --- |
+| `akte.js` | die Daten der Produktakte: ändern, als Datei speichern, wieder öffnen, auf Wunsch im Browser merken, 3D-Modelle klein packen |
+| `blaetter.js` | die 16 Blätter von der Firma bis zur Messe und das große Fenster mit den Reitern |
+| `ausdruck.js` | macht aus der Akte eine HTML-Datei zum Abgeben und Drucken, dazu die drei Vorlagen für das Plakat |
+
+Die Produktakte funktioniert wie die Projektmappe aus Modul 2.8.5, nur gehört sie einer einzelnen Person. **Ein Blatt ändern** geht deshalb genauso, wie es oben bei `projekt` steht. Die Prüfung auf bösartige Eingaben heißt hier `sauber()` in `akte.js`.
+
 ## modell
 
 | Datei | Aufgabe |
@@ -173,6 +185,7 @@ Diese Dateien machen aus den Inhalten die fertigen Seiten. Oben in jeder Datei s
 | `stl.js` | liest STL- und 3MF-Dateien und schreibt STL |
 | `pruefen.js` | der Modell-Check: vergleicht Volumen oder Modell mit dem Auftrag und sagt, ob man etwas drucken kann |
 | `werkbank.js` | „Ohne Konto bauen“: ein ganz kleines CAD-Programm für alle, die kein Konto bei Onshape haben |
+| `fotostudio.js` | Werbefotos und Rundum-Film in Modul 2.4.6: verfolgt Lichtstrahlen, mit Lampen, Material und Hintergrund zur Wahl, speichert PNG und GIF |
 
 **Neues Teil:** Ein Bauplan ist eine Liste von Schritten, so wie die Feature-Liste in Onshape. Ein Quader 60 × 30 × 40 heißt `[{ tu: "austragen", auf: "oben", form: { rechteck: [0, 0, 60, 30] }, tiefe: 40 }]`. Oben in `bauen.js` steht, was alles möglich ist. Bild, Lösung und Modell-Check entstehen daraus von selbst.
 
@@ -219,5 +232,5 @@ Diese Dateien machen aus den Inhalten die fertigen Seiten. Oben in jeder Datei s
 ## Gut zu wissen
 
 - Die Seiten laden die Dateien in einer festen Reihenfolge, sie steht unten in jeder HTML-Datei.
-- Hinter jedem Namen steht dort eine Versionsnummer, zum Beispiel `?v=70`. Zählt man sie überall hoch, holen sich alle Browser sofort die neue Fassung. Ohne das dauert es bis zu zehn Minuten.
+- Hinter jedem Namen steht dort eine Versionsnummer, zum Beispiel `?v=71`. Zählt man sie überall hoch, holen sich alle Browser sofort die neue Fassung. Ohne das dauert es bis zu zehn Minuten.
 - Nichts wird verschickt. Auf dem Gerät speichern nur der Tippberg (Spielstand), die Linie 1.7 (Stempel), der Ardubot-Führerschein (Felder, Sterne, Programme), das Studio GBR (Aufträge, Tempo, Sterne), die Pixakothek (Bilder, Spuren), das Café Kabelsalat (Teile, Farben), die Vogelpost, die Bienen-AG, der Dschungel, die Murmelbahn und das Murmelrennen (Stunden) und das Üben für die Mathematikprüfung (Fahnen) etwas, und auch das nur, wenn man das Häkchen dafür setzt. Mit dem Häkchen merkt sich `lernen/lernstand.js` auch angefangene Stunden. Steckt ein Modul in einem Lernpaket, geht der Stand an den ByCS-Kurs, und auf dem Gerät bleibt nichts. Videos von YouTube laden erst nach einem Klick.

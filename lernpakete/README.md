@@ -2,7 +2,7 @@
 
 Mit einem Lernpaket läuft ein Modul dieser Webseite in einem Kurs der ByCS-Lernplattform. ByCS merkt sich dann bei jedem Kind, wie weit es ist. Das Kind macht an jedem Computer und Tablet dort weiter, wo es aufgehört hat.
 
-Das Speichern hat Herr Berglehner am 31.12.2026 in ByCS ausprobiert, es klappt. Seitdem füllen die Pakete das ganze Fenster. Das ist bisher nur mit einer nachgebauten Lernplattform getestet.
+Herr Berglehner hat ein Paket am 31.12.2026 am Computer in ByCS ausprobiert: Das Speichern klappt, und das Modul füllt das ganze Fenster. Ein Versuch mit dem Tablet fehlt noch.
 
 ## In einen Kurs legen
 
@@ -26,6 +26,7 @@ Das Speichern hat Herr Berglehner am 31.12.2026 in ByCS ausprobiert, es klappt. 
 | 8 I, IIIb | 2.4.1 Grundlagen des Technischen Zeichnens | [Murmelbahn](https://www.herrberglehner.de/lernpakete/lernpaket-2-4-1-murmelbahn.zip) |
 | 8 I, IIIb | 2.4.2 Grundlagen des Computer Aided Design | [Filomena spinnt](https://www.herrberglehner.de/lernpakete/lernpaket-2-4-2-filomena-spinnt.zip) |
 | 8 | 2.8.5 IT-Projekt | [Vier im Bau](https://www.herrberglehner.de/lernpakete/lernpaket-2-8-5-vier-im-bau.zip) |
+| 9 I | 2.4.6 Produktentwicklung | [Edi erfindet](https://www.herrberglehner.de/lernpakete/lernpaket-2-4-6-edi-erfindet.zip) |
 | 9 I | 2.8.4 Webdesign | [Webdesign](https://www.herrberglehner.de/lernpakete/lernpaket-2-8-4-webdesign.zip) |
 | 10 IIIb | 2.8.1 Computergrafik | [Grafik](https://www.herrberglehner.de/lernpakete/lernpaket-2-8-1-grafik.zip) |
 
@@ -53,7 +54,7 @@ Jede Kachel zählt gleich viel. Eine geschaffte Stunde zählt ganz, eine angefan
 ## Was wird gespeichert?
 
 - **Ja:** geschaffte Stunden, gelöste Aufgaben, die letzte Seite und was es im Modul zu sammeln gibt, zum Beispiel Stempel, Sterne, Tempo oder die Programme für den Ardubot
-- **Nein:** Texte in den Antwortfeldern, Dateien aus Word, Excel und PowerPoint, Bilder und Webseiten aus den Werkstätten, eigene Bilder für den Museumssaal (1.5) und die Projektmappe (2.8.5). Solche Dateien speichern die Kinder wie bisher selbst.
+- **Nein:** Texte in den Antwortfeldern, Dateien aus Word, Excel und PowerPoint, Bilder und Webseiten aus den Werkstätten, eigene Bilder für den Museumssaal (1.5), die Produktakte (2.4.6) und die Projektmappe (2.8.5). Solche Dateien speichern die Kinder wie bisher selbst.
 
 ## Gut zu wissen
 

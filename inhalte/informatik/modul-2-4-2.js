@@ -17,7 +17,7 @@
     Skizze: "skizze", "Linear austragen": "austragen", Rotieren: "rotieren", Ausformung: "ausformung", Ebene: "ebene", Verrundung: "verrunden", Fase: "fase", Spiegeln: "spiegeln",
     Text: "text", Linie: "linie", "Ecken-Rechteck": "rechteck", Mittelpunktrechteck: "mittelrechteck", Mittelpunktkreis: "kreis", "3-Punkt-Bogen": "bogen", Vieleck: "vieleck", Punkt: "punkt", Wandung: "wandung",
     Bemaßung: "mass", Trimmen: "trimmen", "grüner Haken": "haken", "grünen Haken": "haken", Waage: "waage", Ansichtswürfel: "wuerfel", "Aussehen bearbeiten …": "aussehen",
-    "Material zuweisen …": "material", "Exportieren …": "export", "Zeichnung erstellen von …": "zeichnung",
+    Variable: "variable", Muster: "muster", "Version erstellen": "version", "Material zuweisen …": "material", "Exportieren …": "export", "Zeichnung erstellen von …": "zeichnung",
   };
 
   // Maße: masse(60, 30, 40) misst Breite, Tiefe und Höhe eines Körpers, dessen Ecke links vorne unten bei (x, y, 0) liegt
@@ -223,6 +223,8 @@
     : Array.isArray(w) ? w.map(fest)
     : w && typeof w == "object" ? Object.fromEntries(Object.entries(w).map(([k, v]) => [k, fest(v)]))
     : w;
+  // Modul 2.4.6 arbeitet auch mit Onshape und benutzt dieselben Schilder
+  Object.assign(THEMEN.i242, { satz, fest });
   // Wo schneidet eine waagrechte Linie in der Höhe z das Profil? Antwort: Abstände von der Achse, der kleinste zuerst
   const schnitt = (P, z) => P.flatMap((a, i) => {
     const b = P[(i + 1) % P.length];

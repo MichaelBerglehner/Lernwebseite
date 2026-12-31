@@ -113,7 +113,11 @@
 
 .b5-ziele.n6 {
   --n: 6;
-  gap: 10px;
+  gap: 8px;
+}
+
+.inhalt .b5-ziele.n6 button {
+  padding: 10px 4px 11px;
 }
 
 .inhalt .b5-ziele button {
@@ -160,7 +164,7 @@
 }
 
 .b5-ziele.n6 b {
-  font-size: 15.5px;
+  font-size: 14.8px;
 }
 
 .b5-ziele.n6 img {
@@ -1283,7 +1287,7 @@
 /* ---------- Suchbild ---------- */
 .b5-suchbild {
   position: relative;
-  max-width: 860px;
+  max-width: min(860px, calc((100vh - 125px) * 1.76));
   margin: 0 auto;
   overflow: hidden;
   border: var(--rand);

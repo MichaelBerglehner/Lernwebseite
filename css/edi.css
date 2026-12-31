@@ -1,0 +1,185 @@
+/* Edi erfindet: Übersicht von Modul 2.4.6. Das gemeinsame Gerüst (Code, letzte Seite, Urkunde) steht in geschichten.css,
+   die Tafel mit dem eigenen Produkt und die Seite für Lehrkräfte benutzen Klassen aus bau.css (vb- und pb-),
+   die Spiele stehen in edi-werkzeuge.css, die Produktakte in produktakte.css. Alle Klassen beginnen mit ei-. */
+
+.ei {
+  --hell: #e2f4f7;
+  --rand: #0d8fa8;
+}
+
+.ei-buehne {
+  position: relative;
+  background: #e9c9a6;
+}
+
+.ei-szene {
+  overflow: auto hidden;
+}
+
+.ei-szene svg {
+  display: block;
+  width: 100%;
+  min-width: 880px;
+  height: auto;
+}
+
+.ei-szene a {
+  outline: 0;
+}
+
+.ei-weg {
+  fill: none;
+}
+
+.ei-vorn,
+.ei-vogel,
+.ei-ding,
+.ei-fahne {
+  pointer-events: none;
+}
+
+.ei-szene a:is(:hover, :focus-visible) .werk {
+  filter: drop-shadow(0 0 5px #fff) drop-shadow(0 0 5px #fff);
+}
+
+.ei-szene .nr circle {
+  fill: #fff;
+  stroke: var(--ink);
+  stroke-width: 3;
+}
+
+.ei-szene .nr text {
+  fill: var(--ink);
+  font:
+    700 16px Poppins,
+    sans-serif;
+  text-anchor: middle;
+}
+
+.ei-szene .da .nr circle {
+  fill: #6bbf3a;
+}
+
+.ei-szene .hier .nr circle {
+  fill: #ffe14d;
+}
+
+/* Edi: sitzt oder fliegt */
+.ei-vogel .f1,
+.ei-vogel .f2,
+.ei-vogel.fliegt .sitzt {
+  display: none;
+}
+
+.ei-vogel.fliegt .f1 {
+  display: inline;
+}
+
+.ei .ei-los {
+  position: absolute;
+  top: 46.2%;
+  right: 12%;
+  border: 3px solid var(--ink);
+  border-radius: 99px;
+  background: #3aa01e;
+  box-shadow: 0 4px 0 var(--ink);
+}
+
+.ei .ei-los:active {
+  box-shadow: none;
+  transform: translateY(4px);
+}
+
+.ei .ei-los:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+.ei .ei-ruf {
+  position: absolute;
+  top: 46.2%;
+  left: 2%;
+  width: max-content;
+  max-width: 72%;
+  margin: 0;
+  padding: 7px 16px;
+  border: 3px solid var(--ink);
+  border-radius: 14px;
+  background: #fff;
+  font-size: 16px;
+  line-height: 1.35;
+}
+
+.ei .ei-ruf:empty {
+  display: none;
+}
+
+.ei .vb-lehrkraft {
+  margin: 10px 0 0;
+  font-size: 14px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .ei-szene .hier .nr circle {
+    animation: ei-puls 1.8s ease-in-out infinite;
+  }
+
+  .ei-ding.plopp image {
+    animation: ei-plopp 0.42s ease-out;
+    transform-box: fill-box;
+    transform-origin: 50% 100%;
+  }
+
+  .ei-vogel.fliegt .f1 {
+    animation: ei-fluegel 0.24s steps(1) infinite;
+  }
+
+  .ei-vogel.fliegt .f2 {
+    display: inline;
+    animation: ei-fluegel 0.24s steps(1) infinite reverse;
+  }
+}
+
+@keyframes ei-puls {
+  50% {
+    r: 18px;
+  }
+}
+
+@keyframes ei-plopp {
+  0% {
+    transform: scale(0.3);
+  }
+
+  60% {
+    transform: scale(1.3);
+  }
+}
+
+@keyframes ei-fluegel {
+  0% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0;
+  }
+}
+
+@media (max-width: 900px) {
+  .ei .ei-ruf {
+    position: static;
+    width: auto;
+    max-width: none;
+    margin: 0;
+    border-width: 3px 0 0;
+    border-radius: 0;
+  }
+}
+
+@media (max-width: 620px) {
+  .ei .ei-los {
+    position: static;
+    margin: 12px 14px;
+  }
+}

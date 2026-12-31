@@ -177,7 +177,6 @@
   border-radius: 7px;
   background: #fff;
   font-weight: 700;
-  white-space: nowrap;
 }
 
 .cmd::before {

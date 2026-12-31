@@ -22,7 +22,8 @@ const LERNSTAND = (() => {
   const KOPF = "lernstand:";
   const ORT = "lernstand"; // unter diesem Namen merkt sich der Browser angefangene Stunden
   // Namen, unter denen sich die Module etwas merken, und ein leerer Anfang. Damit merken sie sich in ByCS immer
-  // alles, auch ohne Häkchen. Die Projektmappe aus 2.8.5 fehlt hier: Mit Fotos ist sie zu groß für ByCS.
+  // alles, auch ohne Häkchen. Projektmappe (2.8.5) und Produktakte (2.4.6) fehlen hier: Mit Fotos
+  // sind sie zu groß für ByCS.
   const LEER = {
     tippberg: "{}",
     ardubot12: "{}",
@@ -35,6 +36,7 @@ const LERNSTAND = (() => {
     dschungel19: "{}",
     murmelbahn241: "{}",
     filomena242: "{}",
+    edi246: "{}",
     bau285: "{}",
   };
 

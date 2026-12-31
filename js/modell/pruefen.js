@@ -9,6 +9,7 @@
    PRUEFEN.druck(ist, regeln)        Kann man das drucken? → [{ ok, text }], dazu .ueberhang (Flächen in der Luft)
        regeln: { hoechstens: [60, 40, 10], mindestens: 1.2, loch: 4, rand: 2, teile: 1, gramm: true }
    PRUEFEN.hoehen(flaechen, n, x0, y0, seite)  Höhenkarte von oben, n × n Felder
+   PRUEFEN.wand(flaechen)            Dicke der dünnsten Wand in mm
    PRUEFEN.faden(mm3)                → { gramm, meter } Filament aus PLA, 1,75 mm dick */
 const PRUEFEN = (() => {
   const zoll = 25.4 ** 3;
@@ -556,5 +557,58 @@ const PRUEFEN = (() => {
     return Object.assign(A, { ueberhang: U, faden: faden(V), volumen: V, masse: m });
   }
 
-  return { vergleich, volumen, druck, hoehen, faden, ueberhang, lesarten, komma, wert };
+  /* Wie dünn ist die dünnste Wand? Von vielen Stellen der Oberfläche geht es senkrecht nach innen bis zur anderen Seite.
+     Es zählen nur Stellen, an denen sich zwei Flächen gegenüberliegen. Ergebnis in mm, ohne Wand: Infinity */
+  function wand(F, proben = 260) {
+    const D = [];
+    let summe = 0;
+    for (const f of F)
+      for (let i = 2; i < f.p.length; i++) {
+        const [a, b, c] = [f.p[0], f.p[i - 1], f.p[i]];
+        const [u, v] = [b, c].map(p => p.map((x, j) => x - a[j]));
+        const n = [u[1] * v[2] - u[2] * v[1], u[2] * v[0] - u[0] * v[2], u[0] * v[1] - u[1] * v[0]];
+        const l = Math.hypot(...n);
+        if (l < 1e-9) continue;
+        summe += l;
+        D.push({ a, u, v, n: n.map(x => x / l), bis: summe });
+      }
+    // Immer dieselben Stellen, damit derselbe Körper dasselbe Ergebnis hat
+    let z = 7;
+    const zufall = () => (z = (z * 16807) % 2147483647) / 2147483647;
+    const L = [];
+    for (let k = 0; k < proben; k++) {
+      const s = zufall() * summe;
+      let [von, bis] = [0, D.length - 1];
+      while (von < bis) {
+        const m = (von + bis) >> 1;
+        if (D[m].bis < s) von = m + 1;
+        else bis = m;
+      }
+      const d = D[von];
+      let [p, q] = [zufall(), zufall()];
+      if (p + q > 1) [p, q] = [1 - p, 1 - q];
+      const o = d.a.map((x, j) => x + d.u[j] * p + d.v[j] * q - d.n[j] * 1e-3);
+      const r = d.n.map(x => -x);
+      let [best, gegen] = [Infinity, 0];
+      for (const e of D) {
+        const w = e.n[0] * r[0] + e.n[1] * r[1] + e.n[2] * r[2];
+        if (Math.abs(w) < 1e-6) continue;
+        const t = ((e.a[0] - o[0]) * e.n[0] + (e.a[1] - o[1]) * e.n[1] + (e.a[2] - o[2]) * e.n[2]) / w;
+        if (t < 1e-4 || t >= best) continue;
+        // Liegt der Punkt im Dreieck?
+        const h = [0, 1, 2].map(j => o[j] + r[j] * t - e.a[j]);
+        const mal = (x, y) => x[0] * y[0] + x[1] * y[1] + x[2] * y[2];
+        const [uu, uv, vv, hu, hv] = [mal(e.u, e.u), mal(e.u, e.v), mal(e.v, e.v), mal(h, e.u), mal(h, e.v)];
+        const det = uu * vv - uv * uv;
+        const x = (vv * hu - uv * hv) / det;
+        const y = (uu * hv - uv * hu) / det;
+        if (x >= -1e-6 && y >= -1e-6 && x + y <= 1 + 1e-6) [best, gegen] = [t, w];
+      }
+      if (gegen > 0.85) L.push(best);
+    }
+    L.sort((a, b) => a - b);
+    return L[Math.floor(L.length * 0.02)] ?? Infinity;
+  }
+
+  return { vergleich, volumen, druck, hoehen, faden, ueberhang, wand, lesarten, komma, wert };
 })();

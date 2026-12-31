@@ -1,0 +1,1315 @@
+/* Aussehen der Spiele und Werkzeuge in Modul 2.4.6 (js/werkzeuge/werkzeuge-2-4-6.js).
+   Die gemeinsamen Teile stehen in spielkasten.css, die 3D-Fenster in filomena-werkzeuge.css, die Produktakte in
+   produktakte.css. Alle Klassen beginnen mit e6-. Jedes Spiel richtet sich nach dem Platz, den es wirklich hat
+   (@container spiel). */
+.e46 {
+  position: relative;
+}
+
+.e46 h4 {
+  margin: 0 0 8px;
+  font-size: 17px;
+  line-height: 1.3;
+}
+
+.e46 :is(ul, ol) {
+  margin: 0;
+}
+
+.e46 fieldset {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.e6-knoepfe {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 10px;
+  align-items: center;
+  margin: 0;
+}
+
+.e6-knoepfe a.laden {
+  padding: 7px 15px;
+  font-size: 16px;
+}
+
+.e6-blase {
+  position: relative;
+  margin: 0;
+  padding: 12px 17px;
+  border: var(--rand);
+  border-radius: 14px;
+  background: #fff;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.e6-auftrag {
+  margin: 0 0 12px;
+  padding: 11px 17px;
+  border: var(--rand);
+  border-radius: 14px;
+  background: #fff7d1;
+  font-size: 18px;
+  line-height: 1.4;
+}
+
+.e46 .zug {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 4px 14px;
+  align-items: center;
+  font-weight: 700;
+}
+
+.e46 input[type="range"] {
+  width: 100%;
+  height: 30px;
+  accent-color: var(--fach);
+  cursor: pointer;
+}
+
+.e46 .e6-haken {
+  padding: 0;
+  list-style: none;
+}
+
+.e46 .e6-haken .pm-haken {
+  display: flex;
+  gap: 11px;
+  align-items: flex-start;
+  padding: 5px 0;
+  font-weight: 500;
+  font-size: 17px;
+  line-height: 1.4;
+  cursor: pointer;
+}
+
+.e46 .e6-haken input {
+  flex: none;
+  width: 22px;
+  height: 22px;
+  margin: 1px 0 0;
+  accent-color: var(--fach);
+}
+
+.e46 dl {
+  margin: 0;
+}
+
+.e46 dl > div {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 12px;
+  align-items: baseline;
+  padding: 6px 0;
+  border-bottom: 2px solid #dfe5e8;
+}
+
+.e46 dt {
+  font-weight: 600;
+}
+
+.e46 dd {
+  margin: 0;
+  font-weight: 700;
+  font-size: 20px;
+}
+
+.e46 dd small {
+  margin-left: 6px;
+  font-weight: 500;
+  font-size: 14px;
+}
+
+/* ---------- Kundschaft ---------- */
+.e6-kunden {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.inhalt .e6-kunden button {
+  display: grid;
+  gap: 0;
+  align-content: start;
+  justify-items: center;
+  padding: 4px 6px 6px;
+  border: var(--rand);
+  border-bottom: 9px solid var(--f);
+  border-radius: 13px;
+  background: #fff;
+  color: var(--ink);
+  line-height: 1.25;
+}
+
+.e6-kunden img {
+  height: 48px;
+  max-width: 100%;
+  object-fit: contain;
+}
+
+.e6-kunden b {
+  font-size: 16px;
+}
+
+.e6-kunden small {
+  font-weight: 500;
+  font-size: 13.5px;
+}
+
+.inhalt .e6-kunden button:hover {
+  background: #fff3b8;
+}
+
+.inhalt .e6-kunden [aria-pressed="true"] {
+  background: #ffe98a;
+  outline: 3px solid var(--ink);
+}
+
+.e6-kunde {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr) minmax(0, 0.9fr);
+  gap: 14px 24px;
+  align-items: start;
+  margin-top: 13px;
+  padding: 11px 18px;
+  border-radius: 14px;
+  background: #e9f7fa;
+}
+
+.e6-kunde[hidden] {
+  display: none;
+}
+
+.e6-kunde ul {
+  padding-left: 20px;
+}
+
+.e6-kunde p + button {
+  margin-top: 10px;
+}
+
+/* ---------- Ideenautomat ---------- */
+.e6-automat {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 18px;
+  align-items: center;
+  padding: 20px;
+  border: var(--rand);
+  border-radius: 20px;
+  background: #d3261b;
+  box-shadow: inset 0 -12px 0 #a5140d;
+}
+
+.e6-walzen {
+  display: grid;
+  grid-template-columns: 0.8fr 1fr 1.25fr;
+  gap: 10px;
+}
+
+.e6-walzen > div {
+  overflow: hidden;
+  border: var(--rand);
+  border-radius: 12px;
+  background: #fff;
+  text-align: center;
+}
+
+.e6-walzen p {
+  display: grid;
+  place-content: center;
+  min-height: 88px;
+  margin: 0;
+  padding: 8px;
+  background: linear-gradient(#0002, #0000 24% 76%, #0002);
+  font-weight: 700;
+  font-size: 18px;
+  line-height: 1.3;
+}
+
+.dreht .e6-walzen p {
+  color: #59656b;
+}
+
+.e6-walzen label {
+  display: block;
+  padding: 5px;
+  border-top: 2.5px solid var(--ink);
+  background: #ffe98a;
+  font-weight: 600;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.inhalt .e6-automat .hebel {
+  min-height: 100px;
+  border: var(--rand);
+  border-radius: 14px;
+  background: #ffd21f;
+  color: var(--ink);
+}
+
+.e6-gemerkt {
+  min-height: 26px;
+  margin-top: 14px !important;
+  font-weight: 600;
+}
+
+/* ---------- Messschieber ---------- */
+.e6-schieber svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.e6-schieber .ganz {
+  max-height: 190px;
+}
+
+.e6-schieber path,
+.e6-schieber rect,
+.e6-schieber ellipse {
+  stroke: var(--ink);
+  stroke-width: 3;
+  stroke-linejoin: round;
+}
+
+.e6-schieber .metall {
+  fill: #dfe5e8;
+}
+
+.e6-schieber .schieb {
+  fill: #ffd21f;
+}
+
+.e6-schieber .ding {
+  fill: #7fd0ee;
+}
+
+.e6-schieber .skala path {
+  stroke-width: inherit;
+  stroke-linecap: butt;
+}
+
+.e6-schieber text {
+  fill: var(--ink);
+  font:
+    700 13px Poppins,
+    sans-serif;
+  text-anchor: middle;
+}
+
+.e6-schieber .nah text {
+  font-size: 19px;
+}
+
+.e6-schieber .skala .hell {
+  stroke: #d3261b;
+  stroke-width: 6px;
+}
+
+.e6-schieber .null {
+  stroke: #d3261b;
+  stroke-width: 3;
+  stroke-dasharray: 6 5;
+}
+
+.e6-schieber .zug {
+  margin: 6px 0 14px;
+}
+
+.e6-lupe {
+  overflow: hidden;
+  border: var(--rand);
+  border-radius: 14px;
+  background: #fff;
+}
+
+.e6-lupe .nah {
+  border-bottom: 3px solid var(--ink);
+}
+
+.e6-lupe form {
+  justify-content: space-between;
+  padding: 10px 14px;
+}
+
+.e6-lupe label {
+  font-weight: 700;
+}
+
+.e6-lupe .was {
+  display: inline-block;
+  min-width: 150px;
+}
+
+.inhalt .e6-lupe input {
+  width: 118px;
+}
+
+/* ---------- Lösungskasten ---------- */
+.e6-kasten {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  gap: 22px;
+  align-items: center;
+}
+
+.e6-kasten table {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: separate;
+  border-spacing: 6px;
+}
+
+.e6-kasten :is(th, td) {
+  padding: 0;
+  border: 0;
+  background: none;
+  vertical-align: middle;
+}
+
+.e6-kasten th {
+  width: 22%;
+  font-size: 15.5px;
+  line-height: 1.25;
+  text-align: left;
+}
+
+.inhalt .e6-kasten td button {
+  display: grid;
+  width: 100%;
+  gap: 2px;
+  justify-items: center;
+  padding: 7px 4px;
+  border: 2.5px solid #b4bfc4;
+  border-radius: 11px;
+  background: #fff;
+  color: var(--ink);
+  font-size: 14.5px;
+  line-height: 1.2;
+}
+
+.e6-kasten td img {
+  width: 82px;
+  max-width: 100%;
+}
+
+.inhalt .e6-kasten td [aria-pressed="true"] {
+  border-color: var(--ink);
+  background: #ffe98a;
+  box-shadow: 0 3px 0 var(--ink);
+}
+
+.e6-bild {
+  position: relative;
+  overflow: hidden;
+  border: var(--rand);
+  border-radius: 14px;
+  aspect-ratio: 3 / 2;
+}
+
+.e6-bild img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+}
+
+.e6-ergebnis ul {
+  margin-top: 10px;
+  padding: 0;
+  list-style: none;
+}
+
+.e6-ergebnis li {
+  padding: 4px 10px;
+  border-radius: 8px;
+  line-height: 1.35;
+}
+
+.e6-ergebnis li + li {
+  margin-top: 4px;
+}
+
+.e6-ergebnis li.ja {
+  background: #d8f3c6;
+}
+
+.e6-ergebnis li.nein {
+  background: #fbd8d3;
+}
+
+.e6-zahl {
+  margin-top: 12px;
+  font-weight: 700;
+}
+
+.inhalt .e6-zahl input {
+  width: 92px;
+}
+
+/* ---------- Kurven ---------- */
+.e6-kurve {
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+  gap: 18px 26px;
+  align-items: center;
+}
+
+.e6-kurve svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.e6-kurve input[type="range"] {
+  width: 89%;
+  margin-left: 10%;
+}
+
+.e6-kurve .netz path {
+  stroke: #dfe5e8;
+  stroke-width: 1.6;
+}
+
+.e6-kurve text {
+  fill: var(--ink);
+  font:
+    600 14px Poppins,
+    sans-serif;
+  text-anchor: middle;
+}
+
+.e6-kurve text.y {
+  text-anchor: end;
+}
+
+.e6-kurve .achse path {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 3;
+}
+
+.e6-kurve .achse text {
+  font-weight: 700;
+}
+
+.e6-kurve .linie {
+  fill: none;
+  stroke-width: 4.5;
+  stroke-linejoin: round;
+}
+
+.e6-kurve .stelle path {
+  stroke: #5d6b73;
+  stroke-width: 2.4;
+  stroke-dasharray: 6 5;
+}
+
+.e6-kurve .stelle circle {
+  stroke: var(--ink);
+  stroke-width: 3;
+}
+
+.e6-kurve dl > div[style] {
+  border-left: 9px solid var(--f);
+  padding-left: 10px;
+}
+
+.e6-kurve dd {
+  line-height: 1.15;
+  text-align: right;
+}
+
+.e6-kurve dd small {
+  display: block;
+  margin: 0;
+}
+
+.e6-kurve form {
+  display: block;
+  margin-top: 16px;
+}
+
+.e6-kurve .frage {
+  margin: 0 0 9px;
+  font-size: 18px;
+  line-height: 1.4;
+}
+
+.e6-kurve .e6-antwort {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 10px;
+  align-items: center;
+  font-weight: 700;
+}
+
+.inhalt .e6-kurve .e6-antwort input {
+  width: 130px;
+}
+
+.inhalt .e6-kurve .sp-wahl button {
+  font-size: 16px;
+  text-align: left;
+}
+
+/* ---------- Passungen ---------- */
+.e6-passung {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  gap: 24px;
+  align-items: center;
+}
+
+.e6-passung svg {
+  display: block;
+  width: 100%;
+  border: var(--rand);
+  border-radius: 14px;
+  background: #eaf6fb;
+}
+
+.e6-passung .platte {
+  fill: #35a7d8;
+  stroke: var(--ink);
+  stroke-width: 4;
+  stroke-linejoin: round;
+}
+
+.e6-passung .schraff {
+  fill: none;
+  stroke: #1d7ca1;
+  stroke-width: 2.4;
+}
+
+.e6-passung .bolzen {
+  fill: #f58a2c;
+  stroke: var(--ink);
+  stroke-width: 4;
+}
+
+.e6-passung text {
+  fill: var(--ink);
+  font:
+    700 19px Poppins,
+    sans-serif;
+  text-anchor: middle;
+}
+
+.e6-passung .zug input {
+  grid-column: 1 / -1;
+}
+
+.e6-passung .rechnung {
+  margin: 8px 0 14px;
+}
+
+/* ---------- Bauhilfen ---------- */
+.e6-hilfe {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  gap: 14px 24px;
+  align-items: start;
+}
+
+.e6-hilfe nav {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.inhalt .e6-hilfe nav button {
+  display: grid;
+  gap: 1px;
+  justify-items: center;
+  padding: 5px 4px 6px;
+  border: 2.5px solid #b4bfc4;
+  background: #fff;
+  color: var(--ink);
+  font-size: 15px;
+}
+
+.inhalt .e6-hilfe nav [aria-pressed="true"] {
+  border-color: var(--ink);
+  background: #ffe98a;
+  box-shadow: 0 3px 0 var(--ink);
+}
+
+.e6-hilfe nav img {
+  height: 52px;
+  max-width: 100%;
+}
+
+.e6-3d {
+  --hoch: 318px;
+}
+
+.e6-weg p {
+  margin: 0 0 10px;
+}
+
+.e6-weg ul {
+  margin-bottom: 14px;
+  padding-left: 22px;
+}
+
+.e6-dialog {
+  width: min(1040px, 96vw);
+  max-width: none;
+  max-height: 94vh;
+  padding: 0;
+  border: 3px solid var(--ink);
+  border-radius: 18px;
+}
+
+.e6-dialog::backdrop {
+  background: #11181baa;
+}
+
+.e6-dialog > header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 16px;
+  border-bottom: 3px solid var(--ink);
+  background: #7fdcee;
+}
+
+.e6-dialog h3 {
+  margin: 0;
+  font-size: 20px;
+}
+
+.inhalt.e6-dialog .zu {
+  width: 42px;
+  min-height: 42px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  font-size: 28px;
+  line-height: 1;
+}
+
+.e6-dialog > .spk {
+  padding: 16px 20px 20px;
+}
+
+/* ---------- Bauzeit und Messe ---------- */
+.e6-bauzeit,
+.e6-messe {
+  display: grid;
+  grid-template-columns: 230px minmax(0, 1fr);
+  gap: 16px 34px;
+  align-items: center;
+}
+
+.e6-ring {
+  margin: 0 auto 12px;
+}
+
+:is(.e6-bauzeit, .e6-messe) > div:first-child .e6-knoepfe {
+  justify-content: center;
+}
+
+.e6-liste ul.e6-haken {
+  margin-bottom: 14px;
+}
+
+.e6-liste details {
+  margin-top: 14px;
+}
+
+.e6-liste summary {
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.e6-liste details ul {
+  margin-top: 6px;
+  padding-left: 22px;
+}
+
+.e6-liste p + .e6-knoepfe {
+  margin-top: 12px;
+}
+
+.inhalt .e6-liste .bank {
+  display: inline-block;
+  width: auto;
+  min-height: 32px;
+  margin-left: 4px;
+  padding: 1px 11px;
+  font-size: 14.5px;
+}
+
+.e6-dran {
+  margin: 0 0 12px;
+  text-align: center;
+}
+
+.e6-messe ol {
+  display: grid;
+  gap: 8px;
+  margin-top: 12px;
+  padding: 0;
+  list-style: none;
+}
+
+.e6-messe li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 92px minmax(0, 1.5fr);
+  gap: 8px;
+}
+
+.inhalt .e6-messe input {
+  width: 100%;
+  min-height: 44px;
+  padding: 4px 11px;
+  font-size: 16px;
+}
+
+.e6-messe .summe {
+  margin: 12px 0 0;
+  padding: 6px 13px;
+  border-radius: 10px;
+  background: #fff3b8;
+  font-weight: 700;
+}
+
+.e6-messe .summe.ja {
+  background: #e4f5da;
+  color: var(--ok);
+}
+
+.e6-messe .summe.nein {
+  background: #fdeaea;
+  color: var(--nein);
+}
+
+/* ---------- Lage auf der Druckplatte ---------- */
+.e6-lagen {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.inhalt .e6-lagen button {
+  position: relative;
+  padding: 0;
+  overflow: hidden;
+  border: var(--rand);
+  border-radius: 14px;
+  background: #eaf6fb;
+  color: var(--ink);
+}
+
+.inhalt .e6-lagen button:hover:not(:disabled) {
+  background: #fff3b8;
+}
+
+.e6-lagen canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.e6-lagen b {
+  position: absolute;
+  top: 8px;
+  left: 10px;
+  display: grid;
+  place-content: center;
+  width: 34px;
+  height: 34px;
+  border: 2.5px solid var(--ink);
+  border-radius: 50%;
+  background: #fff;
+}
+
+.inhalt .e6-lagen .ja {
+  background: #d8f3c6;
+}
+
+.inhalt .e6-lagen .nein {
+  background: #eceff0;
+  opacity: 0.6;
+}
+
+/* ---------- Druckprogramm ---------- */
+.e6-slicer {
+  display: grid;
+  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1fr) minmax(0, 0.95fr);
+  gap: 16px 28px;
+  align-items: center;
+}
+
+.e6-slicer svg {
+  display: block;
+  width: 100%;
+}
+
+.e6-slicer .grund {
+  fill: #fff3e3;
+  stroke: var(--ink);
+  stroke-width: 4;
+}
+
+.e6-slicer .wand rect {
+  fill: none;
+  stroke: #ee7a1a;
+  stroke-width: 6;
+}
+
+.e6-slicer .fuell {
+  fill: none;
+  stroke: #f7b071;
+  stroke-width: 4;
+}
+
+.e6-regler {
+  display: grid;
+  gap: 14px;
+}
+
+.e6-regler label {
+  font-weight: 600;
+}
+
+.e6-regler b {
+  float: right;
+}
+
+.e6-slicer dd {
+  font-size: 17px;
+}
+
+.e46 .e6-auftraege {
+  display: grid;
+  gap: 7px;
+  margin-top: 16px;
+  padding: 0;
+  list-style: none;
+}
+
+.e6-auftraege li {
+  padding: 7px 14px 7px 42px;
+  border: 2.5px solid #c5ced3;
+  border-radius: 11px;
+  background: radial-gradient(circle at 22px 50%, #fff 7px, var(--ink) 7.6px 9.4px, transparent 10px);
+}
+
+.e6-auftraege .ja {
+  border-color: var(--ok);
+  background: radial-gradient(circle at 22px 50%, #3aa01e 7px, var(--ink) 7.6px 9.4px, transparent 10px)
+    #e4f5da;
+}
+
+/* ---------- Druckfehler ---------- */
+.e6-fall {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+  gap: 26px;
+  align-items: center;
+}
+
+.e6-fall figure {
+  margin: 0;
+}
+
+.e6-fall img {
+  display: block;
+  width: 100%;
+  border: var(--rand);
+  border-radius: 14px;
+}
+
+.e6-fall figcaption {
+  margin-top: 8px;
+  font-weight: 700;
+  text-align: center;
+}
+
+.e6-fall .senkrecht {
+  flex-direction: column;
+}
+
+.inhalt .e6-fall .sp-wahl button {
+  font-size: 17px;
+  text-align: left;
+}
+
+/* ---------- Fotostudio ---------- */
+.e6-studio {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+  gap: 14px 24px;
+  align-items: start;
+}
+
+.e6-buehne {
+  position: relative;
+  overflow: hidden;
+  border: var(--rand);
+  border-radius: 14px;
+  background: #f3f9fc;
+  aspect-ratio: 4 / 3;
+}
+
+.e6-buehne > .e6-3d {
+  --hoch: 100%;
+
+  height: 100%;
+}
+
+.e6-buehne > .e6-3d[hidden] {
+  display: none;
+}
+
+.e6-buehne .m3d-feld {
+  border: 0;
+  border-radius: 0;
+}
+
+.e6-buehne > :is(canvas, img) {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.e6-buehne > :is(canvas, img)[hidden] {
+  display: none;
+}
+
+.e6-buehne .lauf {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  left: 12px;
+  height: 14px;
+  margin: 0;
+  overflow: hidden;
+  border: 2.5px solid var(--ink);
+  border-radius: 99px;
+  background: #fff;
+}
+
+.e6-buehne .lauf[hidden] {
+  display: none;
+}
+
+.e6-buehne .lauf i {
+  display: block;
+  height: 100%;
+  background: #3aa01e;
+}
+
+.e6-knoepfe.unter {
+  justify-content: center;
+  margin-top: 11px;
+}
+
+.e6-knoepfe [hidden] {
+  display: none;
+}
+
+.e6-studio .zug,
+.e6-studio .datei {
+  margin-top: 10px;
+}
+
+.e6-studio .datei small {
+  display: inline;
+  margin-left: 7px;
+}
+
+.e6-wahl {
+  display: grid;
+  gap: 9px;
+}
+
+.e6-wahl legend {
+  float: left;
+  width: 100%;
+  margin-bottom: 4px;
+  font-weight: 700;
+  font-size: 15px;
+}
+
+.inhalt .e6-wahl fieldset button {
+  min-height: 36px;
+  margin: 0 5px 5px 0;
+  padding: 3px 12px;
+  border: 2.5px solid #b4bfc4;
+  background: #fff;
+  color: var(--ink);
+  font-size: 14.5px;
+}
+
+.inhalt .e6-wahl fieldset [aria-pressed="true"] {
+  border-color: var(--ink);
+  background: #ffe98a;
+  box-shadow: 0 3px 0 var(--ink);
+}
+
+.inhalt .e6-wahl fieldset button.farbe {
+  width: 32px;
+  min-height: 32px;
+  padding: 0;
+  border-radius: 50%;
+  background: var(--f);
+}
+
+.inhalt .e6-wahl fieldset button.farbe[aria-pressed="true"] {
+  outline: 3px solid var(--ink);
+  outline-offset: 2px;
+  box-shadow: none;
+}
+
+.e6-wahl .pm-l {
+  display: grid;
+  gap: 2px;
+  font-weight: 700;
+  font-size: 15px;
+}
+
+.inhalt .e6-wahl :is(.pm-l, .drei) input {
+  width: 100%;
+  min-height: 36px;
+  padding: 2px 10px;
+  font-size: 16px;
+}
+
+.e6-wahl .drei input + input {
+  margin-top: 5px;
+}
+
+/* ---------- Plakat ---------- */
+.e6-plakat {
+  display: grid;
+  grid-template-columns: minmax(0, 0.82fr) minmax(0, 1fr);
+  gap: 24px;
+  align-items: start;
+}
+
+.e6-blatt {
+  position: relative;
+  overflow: hidden;
+  border: var(--rand);
+  background: #fff;
+  box-shadow: 0 5px 0 #0002;
+  aspect-ratio: 210 / 297;
+}
+
+.e6-blatt iframe {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 793.7px;
+  height: 1122.5px;
+  border: 0;
+  transform-origin: 0 0;
+  pointer-events: none;
+}
+
+.inhalt .e6-wahl fieldset button.bild {
+  width: 74px;
+  padding: 0;
+  overflow: hidden;
+  border-radius: 9px;
+}
+
+.e6-wahl .bild img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+
+/* ---------- Abgabe ---------- */
+.e6-abgabe {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px 34px;
+}
+
+.e6-abgabe .fehlt {
+  display: grid;
+  gap: 7px;
+  margin-top: 8px;
+  padding: 0;
+  list-style: none;
+}
+
+.e6-abgabe .fehlt li {
+  display: grid;
+  grid-template-columns: 132px minmax(0, 1fr);
+  gap: 10px;
+  align-items: center;
+  line-height: 1.3;
+}
+
+.inhalt .e6-abgabe .fehlt button {
+  min-height: 36px;
+  padding: 3px 9px;
+  font-size: 14.5px;
+}
+
+.e6-abgabe .e6-haken + p {
+  margin-top: 14px;
+}
+
+/* ---------- Breite Seiten sind oft niedrig, schmale brauchen kleinere Knöpfe ---------- */
+@container spiel (min-width: 820px) {
+  /* 100vh: Auf niedrigen Bildschirmen wird die Bühne kleiner, damit nichts rollt */
+  .e6-studio {
+    grid-template-columns: min(480px, calc((100vh - 310px) * 1.34)) minmax(0, 1fr);
+    gap: 14px 34px;
+  }
+
+  .e6-plakat {
+    grid-template-columns: min(330px, calc((100vh - 280px) * 0.9)) minmax(0, 1fr);
+    gap: 34px;
+  }
+
+  .e6-schieber {
+    max-width: min(860px, calc((100vh - 250px) * 2.35));
+    margin: 0 auto;
+  }
+}
+
+/* Die Teilaufgabe steht über ihren drei Lösungen statt links daneben */
+@container spiel (max-width: 760px) {
+  .e6-kasten :is(table, tbody) {
+    display: block;
+  }
+
+  .e6-kasten tr {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 3px 6px;
+    margin-bottom: 9px;
+  }
+
+  .e6-kasten th {
+    grid-column: 1 / -1;
+    width: auto;
+  }
+
+  .e6-kasten td {
+    display: grid;
+  }
+
+  .inhalt .e6-kasten td button {
+    align-content: center;
+  }
+}
+
+@container spiel (max-width: 640px) {
+  .e6-kunden img {
+    height: 44px;
+  }
+
+  .inhalt .e6-kunden button {
+    padding: 5px 4px 6px;
+  }
+
+  .e6-studio {
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+    gap: 14px 18px;
+  }
+
+  .inhalt .e6-wahl fieldset button {
+    min-height: 33px;
+    margin: 0 4px 4px 0;
+    padding: 2px 9px;
+    font-size: 14px;
+  }
+
+  .inhalt .e6-wahl fieldset button.farbe {
+    width: 29px;
+    min-height: 29px;
+    padding: 0;
+  }
+
+  .inhalt .e6-wahl fieldset button.bild {
+    padding: 0;
+  }
+
+  .e6-slicer dt,
+  .e6-kasten th {
+    font-size: 15px;
+  }
+}
+
+@container spiel (max-width: 570px) {
+  .e6-kunden {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .e6-kunde,
+  .e6-kasten,
+  .e6-kurve,
+  .e6-passung,
+  .e6-slicer,
+  .e6-fall,
+  .e6-studio,
+  .e6-hilfe,
+  .e6-abgabe {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .e6-hilfe nav {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .e6-slicer svg {
+    max-width: 300px;
+    margin: 0 auto;
+  }
+}
+
+@container spiel (max-width: 480px) {
+  .e6-automat,
+  .e6-walzen,
+  .e6-bauzeit,
+  .e6-messe,
+  .e6-plakat {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .e6-ring {
+    max-width: 180px;
+  }
+
+  .e6-walzen p {
+    min-height: 54px;
+  }
+
+  .inhalt .e6-automat .hebel {
+    min-height: 54px;
+  }
+
+  .e6-messe li {
+    grid-template-columns: minmax(0, 1fr) 92px;
+  }
+
+  .e6-messe li input:last-child {
+    grid-column: 1 / -1;
+  }
+
+  .e6-lagen {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .e6-schieber .ganz {
+    display: none;
+  }
+}

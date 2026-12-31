@@ -121,7 +121,7 @@ const W42 = (() => {
   /* ---------- Knopf und Ablagefeld für eine Datei aus Onshape ---------- */
   function dateifeld(el, nimm, text = "Dein Modell öffnen") {
     el.classList.add("f42-datei");
-    el.innerHTML = `<label><input type="file" aria-label="${text}"><b>${text}</b><small>oder STL-Datei hierher ziehen</small></label>`;
+    el.innerHTML = `<label><input type="file" aria-label="${text}"><b>${text}</b><small>oder ${/Datei/.test(text) ? "" : "STL-Datei "}hierher ziehen</small></label>`;
     const ein = el.querySelector("input");
     const lies = async d => {
       if (!d) return;

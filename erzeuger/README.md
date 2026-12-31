@@ -34,9 +34,11 @@ Mit diesen Programmen hat Claude die Bilder, Arbeitsblätter, Excel-Dateien und 
 | `zeichnungen-2-4-1.js` | Modul 2.4.1: alle technischen Zeichnungen. Die Maße stehen in `inhalte/informatik/modul-2-4-1.js` bei `TEILE`. |
 | `bilder-2-4-1.py` | Modul 2.4.1: Burgi, Mauritz, Konrad, Szenen und Titelbilder. Braucht `bilder-1-8.py` als Baukasten. |
 | `zeichenblaetter-2-4-1.py`, `zeichenblaetter-2-4-1.js` | Zeichenblätter und Lösungen in Originalgröße als PDF. Vorher muss `zeichnungen-2-4-1.js` laufen. |
-| `druckteile-2-4-1.py`, `druckteile-2-4-2.py` | Teile für den 3D-Drucker (3MF und STL). Prüfen jedes Netz auf Lücken. `druckdatei.py` enthält die Helfer. |
+| `druckteile-2-4-1.py`, `druckteile-2-4-2.py`, `druckteile-2-4-6.py` | Teile für den 3D-Drucker (3MF und STL). Prüfen jedes Netz auf Lücken. `druckdatei.py` enthält die Helfer. |
 | `bilder-2-4-2.py` | Modul 2.4.2: Filomena, 3D-Modelle, Szenen und Titelbilder. Braucht `bilder-2-4-1.py` als Baukasten. Mit Namen dahinter nur diese Bilder, `befehle` und `koerper` sind die kleinen Zeichen und Modelle. |
 | `planungsblaetter-2-4-2.py` | Planungsblätter für Anhänger und Bahnteil in Originalgröße als PDF |
+| `bilder-2-4-6.py` | Modul 2.4.6: Edi, sein Erfinderwerk mit Fließband, Szenen und Titelbilder. Braucht `bilder-2-8-5.py` als Baukasten. Mit Namen dahinter nur diese Bilder. |
+| `excel-2-4-6.py` | Kalkulation als Excel-Datei in Modul 2.4.6 |
 | `bilder-2-8-5.py` | Modul 2.8.5: die vier Erdmännchen, der Bau mit seinen Kammern, Aufträge, Szenen und Titelbilder. Braucht `bilder-2-4-2.py` als Baukasten. Mit Namen dahinter nur diese Bilder. |
 | `vorlagen-2-8-5.py` | Vorlagen für Word, Excel und PowerPoint in Modul 2.8.5 |
 | `blaetter-2-8-5.py` | Aushänge für die Auftragsbörse und Entwurfsblätter als PDF. Die Texte kommen aus `inhalte/informatik/auftraege-2-8-5.js`. Bricht ab, wenn etwas nicht auf die Seite passt. |

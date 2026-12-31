@@ -15,11 +15,11 @@ Jeder Ordner hat eine eigene kurze Anleitung. Sie erscheint, wenn du ihn anklick
 | [`inhalte/`](inhalte) | **Texte, Aufgaben, Termine und Videos.** Hier änderst du am häufigsten etwas. |
 | [`bilder/`](bilder) | Bilder der Kacheln, Zeichnungen und Fotos |
 | [`arbeitsblaetter/`](arbeitsblaetter) | Arbeitsblätter als PDF, dazu die QR-Codes |
-| `excel/` | Excel-Dateien zum Herunterladen. Modul 1.6: Gelbe Zellen werden grün, wenn das Ergebnis stimmt. Unter den Aufgaben steht das Tier der Kachel. Modul 2.8.5: Preisrechner, Turnierplan und Auswertung einer Umfrage als Vorlage. |
+| `excel/` | Excel-Dateien zum Herunterladen. Modul 1.6: Gelbe Zellen werden grün, wenn das Ergebnis stimmt. Unter den Aufgaben steht das Tier der Kachel. Modul 2.4.6: Was kostet Edis Klemmast, was kostet das eigene Produkt? Richtige Formeln werden auch hier grün. Modul 2.8.5: Preisrechner, Turnierplan und Auswertung einer Umfrage als Vorlage. |
 | [`word/`](word) | Word-Dateien zum Herunterladen (Module 1.1, 1.3 und 2.8.5) |
 | [`powerpoint/`](powerpoint) | PowerPoint-Dateien zum Herunterladen (Module 1.7 und 2.8.5) |
 | [`uebung/`](uebung) | Probeprüfung zu Modul 2.8.4 und Dateien für das Training zur IT-Prüfung |
-| [`druckteile/`](druckteile) | Teile aus den Modulen 2.4.1 und 2.4.2 für den 3D-Drucker |
+| [`druckteile/`](druckteile) | Teile aus den Modulen 2.4.1, 2.4.2 und 2.4.6 für den 3D-Drucker |
 | [`lernpakete/`](lernpakete) | Module für die ByCS-Lernplattform. Dort speichert ByCS bei jedem Kind, wie weit es ist. |
 | `medien/` | Ton und Film für Modul 2.8.4, beide selbst erzeugt |
 | [`arduino/`](arduino) | Grundprogramm für den Ardubot (Modul 1.2) |
@@ -43,6 +43,7 @@ Die Seiten selbst liegen hier oben:
 | [`ardubot.html`](ardubot.html) | Ardubots vorbereiten, testen und einstellen. Für Lehrkräfte, der Link steht in Modul 1.2 unter den Kacheln. |
 | [`murmelbahn.html`](murmelbahn.html) | Murmelbahn vorbereiten: Zeichenblätter, Lösungen und Teile für den 3D-Drucker. Für Lehrkräfte, der Link steht in Modul 2.4.1 über den Kacheln. |
 | [`murmelrennen.html`](murmelrennen.html) | Murmelrennen vorbereiten: Konten bei Onshape, Planungsblätter, Druckdateien und Aufbau der Klassenbahn. Für Lehrkräfte, der Link steht in Modul 2.4.2 über den Kacheln. |
+| [`produktentwicklung.html`](produktentwicklung.html) | Produktentwicklung vorbereiten: Ablauf der 14 Stunden, zwei Drucktermine, Dateien für den 3D-Drucker, Bewertung, Erfindermesse. Für Lehrkräfte, der Link steht in Modul 2.4.6 über den Kacheln. |
 | [`projektbau.html`](projektbau.html) | IT-Projekt vorbereiten: Ablauf der 14 Stunden, Aufträge und Vorlagen, Druckfristen für den 3D-Drucker, Bewertung. Für Lehrkräfte, der Link steht in Modul 2.8.5 über den Kacheln. |
 | [`tipptest.html`](tipptest.html) | Tipptest erstellen, im Browser oder in Word schreiben und auswerten. Für Lehrkräfte, der Link steht in den Modulen 1.1 und 1.3 unter den Kacheln. |
 | [`test.html`](test.html) | Öffnet am Tablet einen Leistungsnachweis, den du verteilt hast: www.herrberglehner.de/test. Hier steht kein Test, die Schüler wählen ihre heruntergeladene Datei aus. Die Seite ist nirgends verlinkt. |
@@ -66,7 +67,7 @@ Die Seiten selbst liegen hier oben:
 | Verdächtige und Spuren in Modul 1.5 | [`js/bilder/pixakothek.js`](js/bilder/pixakothek.js): ganz oben `LEUTE` und `SPUREN` |
 | Tiere und Nachrichten in Modul 1.9 | [`js/geschichten/dschungel.js`](js/geschichten/dschungel.js): ganz oben `TIERE` |
 | Bienen und Zettel am Schwarzen Brett in Modul 1.6 | [`js/geschichten/bienen.js`](js/geschichten/bienen.js): ganz oben `KACHELN` und `BERUFE` |
-| Tier links neben den Aufgaben (Module 1.1 bis 1.9, 2.4.1, 2.4.2 und 2.8.5) | [`inhalte/informatik/`](inhalte/informatik): bei der Kachel oder beim Schritt hinter `figur`. Die Tiere liegen in [`bilder/figuren/`](bilder/figuren). |
+| Tier links neben den Aufgaben (Module 1.1 bis 1.9, 2.4.1, 2.4.2, 2.4.6 und 2.8.5) | [`inhalte/informatik/`](inhalte/informatik): bei der Kachel oder beim Schritt hinter `figur`. Die Tiere liegen in [`bilder/figuren/`](bilder/figuren). |
 | Link zur Webseite der Schule | [`index.html`](index.html): nach `gbr.m-bildung.de` suchen, die Adresse kommt dreimal vor |
 | Vögel und Nachricht in Modul 1.4 | [`js/geschichten/vogelpost.js`](js/geschichten/vogelpost.js): ganz oben `NACHRICHT` und `VOEGEL` |
 | Spiele, Dateien und Programme in Modul 1.8 | [`inhalte/informatik/modul-1-8.js`](inhalte/informatik/modul-1-8.js): nach `daten` suchen |
@@ -75,6 +76,9 @@ Die Seiten selbst liegen hier oben:
 | Maße der Teile für das Zeichenbrett in Modul 2.4.1 | [`inhalte/informatik/modul-2-4-1.js`](inhalte/informatik/modul-2-4-1.js): ganz oben `TEILE`. Danach müssen auch Zeichenblätter, Lösungen und Druckteile neu erzeugt werden, das macht am besten Claude. |
 | Filomenas Spinnbuch und die Sätze am Ende jeder Stunde in Modul 2.4.2 | [`js/geschichten/filomena.js`](js/geschichten/filomena.js): ganz oben `TEILE` |
 | Aufträge für Onshape in Modul 2.4.2 | [`inhalte/informatik/modul-2-4-2.js`](inhalte/informatik/modul-2-4-2.js): Maße ganz oben bei `TEILE`, Texte bei `auftrag` und `schritte` |
+| Kundschaft, Edis Klemmast und die Bauhilfen in Modul 2.4.6 | [`inhalte/informatik/kundschaft-2-4-6.js`](inhalte/informatik/kundschaft-2-4-6.js). Nach neuen Maßen müssen auch die Druckteile neu erzeugt werden, das macht am besten Claude. |
+| Fragen und Blätter in der Produktakte (Modul 2.4.6) | [`js/produkt/blaetter.js`](js/produkt/blaetter.js) |
+| Stationen im Erfinderwerk und was Edi sagt (Modul 2.4.6) | [`js/geschichten/edi.js`](js/geschichten/edi.js): ganz oben `STATIONEN` |
 | Projekte zur Auswahl in Modul 2.8.5: Ziele, Pakete, Bauhilfe | [`inhalte/informatik/auftraege-2-8-5.js`](inhalte/informatik/auftraege-2-8-5.js). Die Aushänge als PDF ändern sich nicht von selbst mit, die erzeugt am besten Claude neu. |
 | Fragen und Blätter in der Projektmappe (Modul 2.8.5) | [`js/projekt/blaetter.js`](js/projekt/blaetter.js) |
 | Kammern im Bau und was die Erdmännchen sagen (Modul 2.8.5) | [`js/geschichten/bau.js`](js/geschichten/bau.js): ganz oben `KAMMERN` |

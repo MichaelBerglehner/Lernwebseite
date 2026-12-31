@@ -27,3 +27,16 @@ Im Ordner `murmelrennen` liegen die Teile aus Modul 2.4.2. Wie die Klasse daraus
 | `13-beispiel-….stl` | vier fertige Bahnteile: Schanzen, Trichter, Rampe und Pfosten |
 
 Auch diese Teile brauchen keine Stützen. Erzeugt werden sie mit `erzeuger/druckteile-2-4-2.py` aus den Bauplänen in `inhalte/informatik/modul-2-4-2.js`.
+
+## Modul 2.4.6
+
+Im Ordner `edi` liegen die Teile aus Modul 2.4.6. Wofür sie da sind, steht auf der Seite [Produktentwicklung vorbereiten](https://www.herrberglehner.de/produktentwicklung.html).
+
+| Datei | Inhalt |
+| --- | --- |
+| `passungslehre.3mf` | Klotz mit sechs Löchern und zwei Bolzen für Stunde 6. Die Ziffer neben dem Loch ist die Luft in Zehntelmillimetern. |
+| `musterkoffer.3mf` | Edis Klemmast in zwei Versionen und die sechs Grundformen, fertig verteilt auf 250 × 224 mm |
+| `klemmast-v1.stl`, `klemmast-v2.stl` | Edis Sitzplatz: Version 1 bricht, Version 2 hält |
+| `form-1-klammer.stl` und die anderen | jede Grundform einzeln: Klammer, Haken, Ständer, Becher, Drehteil, Schild |
+
+Alle Teile liegen schon richtig und brauchen keine Stützen. Erzeugt werden sie mit `erzeuger/druckteile-2-4-6.py` aus den Bauplänen in `inhalte/informatik/kundschaft-2-4-6.js`.

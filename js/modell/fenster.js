@@ -19,6 +19,7 @@
    });
    f.zeig({ … })     dieselben Angaben, ändert nur, was dabeisteht
    f.hin(dreh, kipp) dreht langsam zu einem Blick
+   f.lupe(x)         vergrößert, ohne x: aktuelle Vergrößerung
    f.film(fertig)    Filomena druckt das Modell, Schicht für Schicht */
 const FENSTER = (() => {
   const BLAU = "#35a7d8";
@@ -546,6 +547,11 @@ const FENSTER = (() => {
       neu: zeichne,
       get blick() {
         return blick;
+      },
+      // Vergrößerung abfragen oder setzen, 1 ist normal
+      lupe(x) {
+        if (x) ((lupe = klemm(x, 0.6, 4)), zeichne());
+        return lupe;
       },
       get modell() {
         return M;

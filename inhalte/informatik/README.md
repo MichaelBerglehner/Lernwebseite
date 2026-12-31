@@ -15,6 +15,8 @@
 | `modul-1-9.js` | Digitale Medien (Der digitale Dschungel), 14 Kacheln |
 | `modul-2-4-1.js` | Grundlagen des Technischen Zeichnens (Die Murmelbahn), 14 Kacheln |
 | `modul-2-4-2.js` | Grundlagen des Computer Aided Design mit Onshape (Filomena spinnt), 14 Kacheln |
+| `modul-2-4-6.js` | Produktentwicklung (Edi erfindet), 14 Kacheln |
+| `kundschaft-2-4-6.js` | die Kundschaft zur Auswahl in Modul 2.4.6, Edis Klemmast und die sechs Bauhilfen für Onshape |
 | `modul-2-8-1.js` | Computergrafik, 14 Kacheln |
 | `modul-2-8-4.js` | Webdesign, 14 Kacheln und die Probeprüfung |
 | `modul-2-8-5.js` | IT-Projekt (Vier im Bau), 14 Kacheln |

@@ -20,7 +20,7 @@
 | `kabelsalat.css` | Modul 1.8: Werkbank mit dem eigenen PC, Einschalten und Gesellenbrief |
 | `kabelsalat-werkzeuge.css` | Spiele in Modul 1.8 |
 | `kabelsalat-rechner.css` | Modellrechner, Dateimanager und Eingabeaufforderung in Modul 1.8 |
-| `geschichten.css` | Übersicht, Code und Urkunde in den Modulen 1.4, 1.6, 1.9, 2.4.1, 2.4.2 und 2.8.5 |
+| `geschichten.css` | Übersicht, Code und Urkunde in den Modulen 1.4, 1.6, 1.9, 2.4.1, 2.4.2, 2.4.6 und 2.8.5 |
 | `vogelpost.css` | Spiele in Modul 1.4 |
 | `bienen.css` | Spiele in Modul 1.6 |
 | `dschungel.css` | Spiele in Modul 1.9 |
@@ -28,7 +28,10 @@
 | `murmelbahn-werkzeuge.css` | Spiele und Zeichnungen in Modul 2.4.1 |
 | `filomena.css` | Modul 2.4.2: die Rennstrecke über den Kacheln |
 | `filomena-werkzeuge.css` | Modul 2.4.2: Fenster mit 3D-Modell, Spiele und Werkbank |
-| `bau.css` | Modul 2.8.5: der Bau der Erdmännchen über den Kacheln, dazu die Seite „IT-Projekt vorbereiten“ |
+| `edi.css` | Modul 2.4.6: Edis Erfinderwerk mit dem Fließband über den Kacheln |
+| `edi-werkzeuge.css` | Modul 2.4.6: Spiele, Bauzeit, Fotostudio, Plakat |
+| `produktakte.css` | Modul 2.4.6: die Blätter der Produktakte und das große Fenster |
+| `bau.css` | Modul 2.8.5: der Bau der Erdmännchen über den Kacheln, dazu die Seiten „IT-Projekt vorbereiten“ und „Produktentwicklung vorbereiten“ |
 | `bau-werkzeuge.css` | Spiele in Modul 2.8.5: Auftragsbörse, Zeitplan, Uhr, Bauzeit … |
 | `projektmappe.css` | Modul 2.8.5: die Blätter der Projektmappe und das große Fenster |
 | `praegewerk.css` | Modul 2.8.5: das Prägewerk |

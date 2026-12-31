@@ -137,6 +137,11 @@ const BAUEN = (() => {
 
   /* ---------- Fläche mit Löchern in Dreiecke zerlegen (Ohren abschneiden) ---------- */
   const seite = (a, b, c) => (b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0]);
+  // Liegt h von der Ecke p aus gesehen innen? a und c sind die Nachbarn von p
+  const innenwinkel = (a, p, c, h) => {
+    const [vor, nach] = [seite(a, p, h) > 1e-9, seite(p, c, h) > 1e-9];
+    return seite(a, p, c) > 0 ? vor && nach : vor || nach;
+  };
   function dreiecke({ aussen, innen }) {
     let P = aussen.map(s => s.a);
     // Jedes Loch wird mit einem Schnitt nach außen verbunden, von rechts nach links
@@ -150,7 +155,10 @@ const BAUEN = (() => {
       let nah = Infinity;
       P.forEach((p, j) => {
         const d = Math.hypot(p[0] - h[0], p[1] - h[1]);
-        if (d >= nah || p[0] < h[0] - NULL) return;
+        // Wirklich weiter rechts: Auf gleicher Höhe könnte der Schnitt an der Kante des Lochs selbst entlanglaufen
+        if (d >= nah || p[0] < h[0] + 1e-4) return;
+        // Wo schon ein Schnitt ankommt, gibt es dieselbe Ecke zweimal. Nur eine davon schaut zu diesem Loch.
+        if (!innenwinkel(P[(j + P.length - 1) % P.length], p, P[(j + 1) % P.length], h)) return;
         const frei = P.every((q, k) => {
           const r = P[(k + 1) % P.length];
           if (q == p || r == p || (q[0] == p[0] && q[1] == p[1]) || (r[0] == p[0] && r[1] == p[1]))
