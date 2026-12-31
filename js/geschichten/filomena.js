@@ -167,7 +167,7 @@ const FILOMENA = (() => {
     const link = ([t, i]) => {
       const [name, , , x, y, k] = t;
       const lage = da[i] ? "ist gedruckt" : i == hier ? "kommt als Nächstes" : "fehlt noch";
-      return `<a href="#${p}-i242-${i + 1}" class="${da[i] ? "da" : i == hier ? "hier" : ""}" aria-label="${i + 1}: ${K()[i].titel}. ${name}, ${lage}"><title>${i + 1}: ${K()[i].titel}</title><g class="teil">${bild(`strecke-${i + 1}`, x, y, k)}</g></a>`;
+      return `<a href="#${p}-i242-${i + 1}" class="${da[i] ? "da" : i == hier ? "hier" : ""}" aria-label="${i + 1}: ${K()[i].titel.replace(/([^!?])$/, "$1.")} ${name}, ${lage}"><title>${i + 1}: ${K()[i].titel}</title><g class="teil">${bild(`strecke-${i + 1}`, x, y, k)}</g></a>`;
     };
     // Die Nummern liegen über allen Teilen
     const nummer = ([, , , x, y], i) =>

@@ -576,7 +576,7 @@ const MURMELBAHN = (() => {
         !d && voll
           ? stamm(anfang(t[n].weg[0][0]), ende(t[n].weg[t[n].weg.length - (n == 7 ? 2 : 1)][0]))
           : "";
-      return `<a href="#${p}-i241-${n}" class="${d ? "da" : n - 1 == hier ? "hier" : ""}" aria-label="${n}: ${K()[n - 1].titel}. ${TEILE[n - 1][0]}, ${lage}"><title>${n}: ${K()[n - 1].titel}</title>${d ? t[n].holz : t[n].plan}${log}<g class="nr" transform="translate(${x} ${HOCH - y})"><circle r="14.500"/><text y="5.400">${n}</text></g></a>`;
+      return `<a href="#${p}-i241-${n}" class="${d ? "da" : n - 1 == hier ? "hier" : ""}" aria-label="${n}: ${K()[n - 1].titel.replace(/([^!?])$/, "$1.")} ${TEILE[n - 1][0]}, ${lage}"><title>${n}: ${K()[n - 1].titel}</title>${d ? t[n].holz : t[n].plan}${log}<g class="nr" transform="translate(${x} ${HOCH - y})"><circle r="14.500"/><text y="5.400">${n}</text></g></a>`;
     };
     return `<svg viewBox="0 0 1180 ${HOCH}" role="group" aria-label="Die Murmelbahn mit 14 Teilen"><image href="bilder/murmelbahn/landschaft.svg" width="1180" height="${HOCH}"/>${reihe.map(link).join("")}<g class="mb-burgi">${figur("figuren/burgi", 1080, HOCH - 52, 142)}</g><g class="mb-murmel" hidden><g><circle r="9.500" fill="#e8483b" stroke="#11181b" stroke-width="2.800"/><path d="M-7 4Q-2 -7 7 -4Q4 5 -7 4Z" fill="#ffd21f"/></g></g><g class="mb-vorn">${reihe.map(n => (da[n - 1] ? t[n].vorn : "")).join("")}</g><g class="mb-platsch"></g></svg>`;
   }
