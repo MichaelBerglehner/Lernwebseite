@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>§TITEL§</title>
+<style>
+html,body{height:100%;margin:0}
+body{display:flex;flex-direction:column;background:#fff;color:#11181b;font:15px/1.3 Poppins,"Trebuchet MS",sans-serif}
+iframe{flex:1;width:100%;min-height:0;border:0;display:block}
+.leiste{display:flex;align-items:center;gap:6px 14px;padding:4px 12px;border-bottom:3px solid #11181b;background:#eaf6d8}
+.leiste p{margin:0;flex:1;font-weight:600}
+.leiste.nein{background:#ffd9d2}
+.leiste.leer{background:#fff3b8}
+button{font:inherit;font-weight:700;color:#11181b;background:#fff;border:2px solid #11181b;border-radius:99px;padding:2px 14px;cursor:pointer}
+button:focus-visible{outline:3px solid #1d7ca1;outline-offset:2px}
+.hilfe{max-width:34em;margin:auto;padding:24px;text-align:center;font-size:18px}
+.hilfe button{font-size:18px;padding:8px 22px;background:#d9f2c4}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<div class="leiste"><p role="status">Die Lernwebseite wird geöffnet …</p><button type="button" id="voll">Ganzer Bildschirm</button></div>
+<div class="hilfe" id="hilfe" hidden><p>Die Lernwebseite lässt sich hier nicht anzeigen.</p><p><button type="button" id="fenster">In einem neuen Fenster öffnen</button></p><p>Lass diese Seite so lange offen. Nur dann wird dein Stand gespeichert.</p></div>
+<script>
+/* Dieses Lernpaket öffnet ein Modul der Lernwebseite und speichert den Stand in der Lernplattform (SCORM 1.2).
+   Die Aufgaben kommen immer frisch von der Webseite. Ändert sich dort etwas, muss das Paket nicht neu hochgeladen
+   werden. Den Namen des Kindes bekommt die Webseite nicht. Gebaut von erzeuger/lernpakete.py */
+(function () {
+  "use strict";
+  var SEITE = "§SEITE§";
+  var WO = "§WO§";
+  var WAS = "§WAS§";
+  var WEB = new URL(SEITE).origin;
+  var q = function (s) { return document.querySelector(s); };
+  var leiste = q(".leiste");
+
+  function zeig(text, art) {
+    q(".leiste p").textContent = text;
+    leiste.className = "leiste" + (art ? " " + art : "");
+  }
+
+  // Die Lernplattform stellt ihren Speicher als „API“ in einem Fenster weiter oben bereit
+  function suche(w) {
+    for (var i = 0; w && i < 20; i++) {
+      try { if (w.API) return w.API; } catch (e) { /* fremdes Fenster */ }
+      if (w.parent == w) break;
+      w = w.parent;
+    }
+    return null;
+  }
+  var A = suche(window);
+  try { A = A || suche(window.opener); } catch (e) { /* kein Fenster davor */ }
+
+  var ja = function (x) { return String(x) == "true"; };
+  var lies = function (k) { try { return String(A.LMSGetValue(k) || ""); } catch (e) { return ""; } };
+  var setz = function (k, v) { try { return ja(A.LMSSetValue(k, v)); } catch (e) { return false; } };
+
+  var an = false; // Speichern möglich?
+  var stand = "";
+  if (A) {
+    try { an = ja(A.LMSInitialize("")); } catch (e) { an = false; }
+    stand = lies("cmi.suspend_data");
+    if (lies("cmi.core.lesson_mode") == "browse" || lies("cmi.core.lesson_mode") == "review") an = false;
+    // Nie „abgeschlossen“ melden: Die Lernplattform würde danach nichts mehr speichern
+    if (an) setz("cmi.core.lesson_status", "incomplete");
+  }
+
+  var RUHE = !A
+    ? "Ohne ByCS wird dein Stand hier nicht gespeichert."
+    : an ? "Dein Stand wird in ByCS gespeichert." : "Vorschau: Hier wird nichts gespeichert.";
+
+  var neu = null; // was noch zu speichern ist
+  var uhr = 0;
+  function sichere() {
+    clearTimeout(uhr);
+    if (!an || !neu) return;
+    var d = neu;
+    neu = null;
+    var ok = setz("cmi.suspend_data", d.voll) || (d.knapp && setz("cmi.suspend_data", d.knapp));
+    setz("cmi.core.score.min", "0");
+    setz("cmi.core.score.max", "100");
+    setz("cmi.core.score.raw", String(d.prozent));
+    setz("cmi.core.lesson_location", String(d.text).slice(0, 250));
+    setz("cmi.core.lesson_status", "incomplete");
+    setz("cmi.core.exit", "suspend");
+    try { ok = ja(A.LMSCommit("")) && ok; } catch (e) { ok = false; }
+    if (ok) {
+      var t = new Date();
+      zeig("✓ Dein Stand ist in ByCS gespeichert, " + t.getHours() + ":" + ("0" + t.getMinutes()).slice(-2) + " Uhr.");
+    } else {
+      neu = neu || d;
+      uhr = setTimeout(sichere, 15000);
+      zeig("Das Speichern hat nicht geklappt. Prüfe die Internetverbindung, gleich kommt ein neuer Versuch.", "nein");
+    }
+  }
+
+  // Der alte Stand geht im Namen des Fensters mit, dann ist er sofort da
+  var name = "lernstand:" + JSON.stringify({ von: location.origin, was: WAS, stand: stand });
+  var rahmen = document.createElement("iframe");
+  rahmen.name = name;
+  rahmen.title = document.title;
+  rahmen.allow = "fullscreen; clipboard-write; serial; usb";
+  rahmen.src = SEITE + WO;
+  document.body.append(rahmen);
+  var extra = null;
+
+  var da = false;
+  addEventListener("message", function (e) {
+    var d = e.data;
+    if (e.origin != WEB || !d || d.lernstand != 1 || d.was != WAS) return;
+    if (e.source != rahmen.contentWindow && e.source != extra) return;
+    if (!da) {
+      da = true;
+      zeig(RUHE, an ? "" : "leer");
+      q("#hilfe").hidden = true;
+    }
+    if (typeof d.voll == "string") {
+      neu = d;
+      clearTimeout(uhr);
+      uhr = setTimeout(sichere, 400);
+    }
+  });
+
+  setTimeout(function () {
+    if (da) return;
+    rahmen.hidden = true;
+    q("#hilfe").hidden = false;
+    zeig("Die Lernwebseite antwortet nicht.", "nein");
+  }, 12000);
+  q("#fenster").onclick = function () {
+    rahmen.remove(); // Er heißt genauso. Sonst ginge die Webseite wieder dort auf statt in einem neuen Fenster.
+    extra = open(SEITE + WO, name);
+  };
+
+  var voll = q("#voll");
+  voll.hidden = !document.fullscreenEnabled;
+  voll.onclick = function () {
+    if (document.fullscreenElement) document.exitFullscreen();
+    else document.documentElement.requestFullscreen();
+  };
+  document.addEventListener("fullscreenchange", function () {
+    voll.textContent = document.fullscreenElement ? "Zurück" : "Ganzer Bildschirm";
+  });
+
+  // Vor dem Schließen noch einmal speichern
+  document.addEventListener("visibilitychange", function () {
+    if (document.visibilityState == "hidden") sichere();
+  });
+  var zu = false;
+  addEventListener("pagehide", function () {
+    if (zu || !A) return;
+    zu = true;
+    sichere();
+    try { A.LMSFinish(""); } catch (e) { /* schon geschlossen */ }
+  });
+})();
+</script>
+</body>
+</html>

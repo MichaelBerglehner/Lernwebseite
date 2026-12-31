@@ -4,7 +4,7 @@ Diese Dateien machen aus den Inhalten die fertigen Seiten. Oben in jeder Datei s
 
 | Ordner | Wofür? |
 | --- | --- |
-| `lernen/` | Kacheln, Aufgaben und Seitenansicht für Mathematik, Informatik und das Prüfungstraining |
+| `lernen/` | Kacheln, Aufgaben und Seitenansicht für Mathematik, Informatik und das Prüfungstraining. `lernstand.js` merkt sich angefangene Stunden, im Browser oder in ByCS |
 | `tippen/` | der Tippberg in Modul 1.1 und der Tipptest |
 | `bloecke/` | Modul 1.2: Blockwerkstatt mit Python-Ansicht, virtueller und echter Ardubot, Ardubot-Führerschein |
 | `praesentation/` | Modul 1.7: Aufträge in PowerPoint mit Folien-Check, Straßenbahnlinie über den Kacheln |
@@ -219,5 +219,5 @@ Diese Dateien machen aus den Inhalten die fertigen Seiten. Oben in jeder Datei s
 ## Gut zu wissen
 
 - Die Seiten laden die Dateien in einer festen Reihenfolge, sie steht unten in jeder HTML-Datei.
-- Hinter jedem Namen steht dort eine Versionsnummer, zum Beispiel `?v=68`. Zählt man sie überall hoch, holen sich alle Browser sofort die neue Fassung. Ohne das dauert es bis zu zehn Minuten.
-- Nichts wird verschickt. Auf dem Gerät speichern nur der Tippberg (Spielstand), die Linie 1.7 (Stempel), der Ardubot-Führerschein (Felder, Sterne, Programme), das Studio GBR (Aufträge, Tempo, Sterne), die Pixakothek (Bilder, Spuren), das Café Kabelsalat (Teile, Farben), die Vogelpost, die Bienen-AG, der Dschungel, die Murmelbahn und das Murmelrennen (Stunden) und das Üben für die Mathematikprüfung (Fahnen) etwas, und auch das nur, wenn man das Häkchen dafür setzt. Videos von YouTube laden erst nach einem Klick.
+- Hinter jedem Namen steht dort eine Versionsnummer, zum Beispiel `?v=69`. Zählt man sie überall hoch, holen sich alle Browser sofort die neue Fassung. Ohne das dauert es bis zu zehn Minuten.
+- Nichts wird verschickt. Auf dem Gerät speichern nur der Tippberg (Spielstand), die Linie 1.7 (Stempel), der Ardubot-Führerschein (Felder, Sterne, Programme), das Studio GBR (Aufträge, Tempo, Sterne), die Pixakothek (Bilder, Spuren), das Café Kabelsalat (Teile, Farben), die Vogelpost, die Bienen-AG, der Dschungel, die Murmelbahn und das Murmelrennen (Stunden) und das Üben für die Mathematikprüfung (Fahnen) etwas, und auch das nur, wenn man das Häkchen dafür setzt. Mit dem Häkchen merkt sich `lernen/lernstand.js` auch angefangene Stunden. Steckt ein Modul in einem Lernpaket, geht der Stand an den ByCS-Kurs, und auf dem Gerät bleibt nichts. Videos von YouTube laden erst nach einem Klick.

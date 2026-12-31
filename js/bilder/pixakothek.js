@@ -405,6 +405,7 @@ const PIXAKOTHEK = (() => {
     });
   }
 
-  THEMEN.i15.extras = { oben, kachel, schluss, an };
+  const fertig = n => S.fertig[n - 1];
+  THEMEN.i15.extras = { oben, kachel, schluss, an, fertig, merkt: () => merkt };
   return { LEUTE, SPUREN, karte, zettel, spur, raus, akte, haenge, code, lies, stand: () => S, drucken };
 })();

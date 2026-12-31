@@ -189,5 +189,5 @@
     });
   }
 
-  THEMEN.i17.extras = { oben, kachel, schluss, an };
+  THEMEN.i17.extras = { oben, kachel, schluss, an, fertig: n => da.has(n), merkt: () => merkt };
 }

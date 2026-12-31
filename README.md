@@ -20,6 +20,7 @@ Jeder Ordner hat eine eigene kurze Anleitung. Sie erscheint, wenn du ihn anklick
 | [`powerpoint/`](powerpoint) | PowerPoint-Dateien zum Herunterladen (Module 1.7 und 2.8.5) |
 | [`uebung/`](uebung) | Probeprüfung zu Modul 2.8.4 und Dateien für das Training zur IT-Prüfung |
 | [`druckteile/`](druckteile) | Teile aus den Modulen 2.4.1 und 2.4.2 für den 3D-Drucker |
+| [`lernpakete/`](lernpakete) | Module für die ByCS-Lernplattform. Dort speichert ByCS bei jedem Kind, wie weit es ist. |
 | `medien/` | Ton und Film für Modul 2.8.4, beide selbst erzeugt |
 | [`arduino/`](arduino) | Grundprogramm für den Ardubot (Modul 1.2) |
 | [`css/`](css) | Aussehen: Farben, Größen, Abstände |
@@ -55,6 +56,7 @@ Die Seiten selbst liegen hier oben:
 | --- | --- |
 | Neuer Prüfungstermin | [`inhalte/pruefungen/termine.js`](inhalte/pruefungen/termine.js) |
 | Neue Prüfung, neues Lösungsvideo | [`inhalte/pruefungen/videos.js`](inhalte/pruefungen/videos.js) |
+| Ein Modul in einen ByCS-Kurs legen | [`lernpakete/`](lernpakete): Anleitung und fertige Dateien |
 | Welches Modul kommt in welcher Klasse? | [`inhalte/informatik/klassen.js`](inhalte/informatik/klassen.js) |
 | Texte, Aufgaben und Tipps in Informatik | [`inhalte/informatik/`](inhalte/informatik), eine Datei je Modul |
 | Aufträge in PowerPoint und was der Folien-Check prüft | [`inhalte/informatik/modul-1-7.js`](inhalte/informatik/modul-1-7.js): nach `auftraege` suchen |

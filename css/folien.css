@@ -1446,3 +1446,60 @@ summary {
   background: #ffd7d3;
   text-decoration: line-through;
 }
+
+/* ---------- Weitermachen, wo man aufgehört hat (lernstand.js) ---------- */
+.schon-da {
+  display: grid;
+  justify-items: start;
+  gap: 8px;
+  padding: 10px 14px 12px;
+  background: #fff;
+  border: 3px solid var(--ink);
+  border-radius: 14px;
+}
+
+.schon-da button {
+  min-height: 44px;
+  padding: 6px 16px;
+  border: 0;
+  border-radius: 10px;
+  background: var(--fach);
+  color: #fff;
+  font:
+    700 16px/1.25 Poppins,
+    sans-serif;
+  text-align: left;
+  cursor: pointer;
+}
+
+.schon-da button:hover {
+  text-decoration: underline;
+}
+
+/* Angefangene Stunde auf der Übersicht, zum Beispiel „5 von 12 gelöst“ */
+.themen small.halb {
+  background: #fff;
+  color: #11181b;
+  border: 2px solid #11181b;
+}
+
+.marke.schon {
+  background: #d9f2c4;
+  color: #11181b;
+}
+
+/* ---------- In ByCS: Das Modul steht allein im Lernpaket ---------- */
+.bycs body:not(.folien) > header,
+.bycs body > .hinweis,
+.bycs .zur,
+.bycs .folien .oben > a,
+.bycs :is(.li-merk, .tk-merk, .pm-merk) {
+  display: none;
+}
+
+/* Codes zum Aufschreiben braucht dort niemand. Einen alten Code kann man noch eingeben. */
+.bycs :is(.ge-code, .st-code, .pk-code, .ks-code):has(label b),
+.bycs .tk-code,
+.bycs p:has(> :is(.ge-zeichen, .st-zeichen, .pk-zeichen, .ks-zeichen, .fs-zeichen)) {
+  display: none;
+}

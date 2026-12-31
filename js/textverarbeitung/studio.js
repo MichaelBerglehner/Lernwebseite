@@ -287,6 +287,7 @@ const STUDIO = (() => {
   const unten = () =>
     '<p class="tk-lehrkraft">Für Lehrkräfte: <a href="tipptest.html">Tipptest erstellen und auswerten</a>, im Browser oder in Word</p>';
 
-  THEMEN.i13.extras = { oben, unten, kachel, schluss, an };
+  const fertig = n => S.fertig[n - 1];
+  THEMEN.i13.extras = { oben, unten, kachel, schluss, an, fertig, merkt: () => merkt };
   return { tippen, tempo, lob, kurve, code, lies, stand: () => S, drucken, ZIEL };
 })();

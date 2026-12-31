@@ -418,7 +418,8 @@ const KABELSALAT = (() => {
     });
   }
 
-  THEMEN.i18.extras = { oben, kachel, schluss, an: aktiv };
+  const fertig = n => S.fertig[n - 1];
+  THEMEN.i18.extras = { oben, kachel, schluss, an: aktiv, fertig, merkt: () => merkt };
   // Klickwege wie {Datei > Konto} werden zu kleinen Knöpfen
   THEMEN.i18.kapitel = THEMEN.i18.kapitel.map(DATEICHECK.ueberall);
   return { TEILE, PLATZ, FARBEN, tower, male, code, lies, startplatz, drucken, stand: () => S };

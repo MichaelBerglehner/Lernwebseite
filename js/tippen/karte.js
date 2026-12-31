@@ -167,6 +167,6 @@ const TIPPBERG = (() => {
   const unten = () =>
     '<p class="tk-lehrkraft">Für Lehrkräfte: <a href="tipptest.html">Tipptest erstellen und auswerten</a></p>';
 
-  THEMEN.i11.extras = { oben, unten, start, kachel, schluss, an };
+  THEMEN.i11.extras = { oben, unten, start, kachel, schluss, an, fertig: S.geschafft, merkt: S.merkt };
   return { PUNKTE, esc, passwort, stand };
 })();

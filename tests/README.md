@@ -25,6 +25,7 @@ Diese Programme bedienen die Webseite automatisch und melden, wenn etwas nicht s
 | `modul-2-4-1.py` | alle Spiele in Modul 2.4.1 mit der Maus, die Rechnung mit den Körpern, die Murmelbahn mit verschieden vielen Teilen und die Dateien für den 3D-Drucker. Mit Zahlen dahinter nur diese Stunden, mit `1024x690` in dieser Bildschirmgröße. |
 | `modul-2-4-2.py` | alle Spiele in Modul 2.4.2 mit der Maus, Rauminhalt aller Teile, Modell-Check mit richtigen und falschen Dateien, Werkbank, Murmelrennen und Druckdateien. Mit Zahlen dahinter nur diese Stunden, mit `check`, `werkbank`, `rennen` oder `druck` nur dieser Teil. |
 | `modul-2-8-5.py` | Modul 2.8.5: Ein erfundenes Team arbeitet alle 14 Stunden durch, füllt seine Projektmappe aus, speichert und öffnet sie. Dazu beschädigte Dateien, der Ausdruck, alle Formen aus dem Prägewerk, Vorlagen und Links. Mit Zahlen dahinter nur diese Stunden, mit `mappe`, `praegewerk` oder `dateien` nur dieser Teil. |
+| `lernstand.py` | Merkt sich die Webseite angefangene Stunden nur mit Häkchen? Funktionieren die Lernpakete für ByCS? Dafür gibt es eine nachgebaute Lernplattform. Mit `bilder` dahinter entstehen Bilder. |
 | `geschichten.py` | alle Spiele in den Modulen 1.4, 1.6 und 1.9, zuerst mit Fehlern, dann richtig, dazu Übersicht, Code, Merken und Urkunde, auch in den Modulen 2.4.1, 2.4.2 und 2.8.5. Mit `1.4 bilder` dahinter gibt es Bilder von jedem Spiel (die Lösungswege stehen in `loese-geschichten.js`). |
 | `vektor-und-pixelwerkstatt.py` | alle Aufträge in Modul 2.8.1 |
 | `webwerkstatt.py` | alle Aufträge in Modul 2.8.4 |

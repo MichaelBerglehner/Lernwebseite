@@ -301,6 +301,7 @@ const FUEHRERSCHEIN = (() => {
     });
   }
 
-  THEMEN.i12.extras = { oben, unten, kachel, schluss, an };
+  const fertig = n => S.feld[n - 1] > 0;
+  THEMEN.i12.extras = { oben, unten, kachel, schluss, an, fertig, merkt: () => merkt };
   return { code, lies, stand: () => S, sterne, drucken };
 })();

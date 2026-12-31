@@ -13,6 +13,7 @@
    min, pdf, stopp, zusatz   links: Zeit, Arbeitsblatt, Hinweis zum Besprechen, „Für Schnelle“. pdfName ersetzt das
                              Wort Arbeitsblatt
    figur             Tier der Geschichte. Es steht links, wenn dort noch Platz ist
+   neben             eigenes HTML links unter der Überschrift. Ein Knopf mit data-zu="4" springt zur Seite 4
    kurz              Name in der Liste „Diese fehlen dir noch“
 
    bau() bekommt basis (Adresse), titel, zur [Adresse, Name], folien, danach [Adresse, Titel, Knopf] und
@@ -110,7 +111,7 @@ const FOLIEN = (() => {
 
   const seite =
     f => `<div class="seite"><div>${f.bild ? `<img class="titelbild" src="${f.bild}" alt="">` : f.art == "ende" ? GIPFEL : `<p class="was">${z(ZEICHEN[f.zeichen || (f.art == "film" ? "video" : f.art)] || ZEICHEN.lies)}<b>${f.name}</b></p>`}
-  <h2 tabindex="-1">${trenn(f.titel)}</h2>${f.zusatz ? `<p class="marke">${f.zusatz}</p>` : ""}${f.info ? `<p>${trenn(f.info)}</p>` : ""}${f.stopp ? `<p class="stopp"><b>Stopp!</b> ${f.stopp}</p>` : ""}${f.tipps?.length ? '<div class="tippfeld" role="status" hidden></div>' : ""}${f.figur ? `<div class="begleiter"><img src="${f.figur}" alt=""></div>` : ""}
+  <h2 tabindex="-1">${trenn(f.titel)}</h2>${f.neben || ""}${f.zusatz ? `<p class="marke">${f.zusatz}</p>` : ""}${f.info ? `<p>${trenn(f.info)}</p>` : ""}${f.stopp ? `<p class="stopp"><b>Stopp!</b> ${f.stopp}</p>` : ""}${f.tipps?.length ? '<div class="tippfeld" role="status" hidden></div>' : ""}${f.figur ? `<div class="begleiter"><img src="${f.figur}" alt=""></div>` : ""}
   <div class="fuss">${f.tipps?.length ? `<button type="button" class="hilfe">${f.art == "lies" ? "Einfach erklärt" : "Hilfe"}</button>` : ""}${A.wissen && f.art != "ende" ? '<button type="button" class="nachschlagen">Das hilft dir</button>' : ""}${f.pdf ? `<a href="arbeitsblaetter/${f.pdf}.pdf" target="_blank" rel="noopener">${f.pdfName || "Arbeitsblatt"} öffnen</a>` : ""}<p>${[f.zaehl ? `<b>${f.zaehl}</b>` : "", f.teil ? `Aufgabe ${f.teil} von ${f.von}` : "", f.min ? `etwa ${f.min} ${f.min == 1 ? "Minute" : "Minuten"}${f.von > 1 ? " für alle " + f.von : ""}` : ""].filter(Boolean).join("<br>")}</p></div></div></div>`;
 
   // Größe anpassen, damit jede Seite ohne Scrollen auf den Bildschirm passt
@@ -244,12 +245,18 @@ const FOLIEN = (() => {
     A.el = [...haupt.querySelectorAll(".folie")];
     if (typeof CODEFARBEN != "undefined") CODEFARBEN(haupt);
     A.folien.forEach((f, i) => hilfe(A.el[i], f));
+    // Schon beim letzten Mal gelöst: Die Felder sind wieder leer, aber die Aufgabe zählt
+    A.folien.forEach((f, i) => {
+      if (f.pruefbar && A.fertig.has(f.key))
+        A.el[i].querySelector("h2").insertAdjacentHTML("afterend", '<p class="marke schon">Schon gelöst</p>');
+    });
     haupt.querySelectorAll(".nachschlagen").forEach(b => (b.onclick = A.wissen));
     const ich = A;
     A.folien.forEach((f, i) =>
       f.aktiv?.(A.el[i].querySelector(".inhalt"), () => {
         if (ich.fertig.has(f.key)) return;
         ich.fertig.add(f.key);
+        dispatchEvent(new Event("geloest"));
         if (ich != A) return;
         lage();
         // Gemerkte Sterne zählen erst kurz nach dem Aufbau. Steht man schon am Gipfel, wird er neu gezeichnet.

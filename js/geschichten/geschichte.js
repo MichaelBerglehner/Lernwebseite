@@ -173,7 +173,7 @@ const GESCHICHTE = (() => {
       o.an?.(el, G);
     }
 
-    T.extras = { oben, kachel, schluss, an };
+    T.extras = { oben, kachel, schluss, an, fertig: n => S.fertig[n - 1], merkt: () => merkt };
     return G;
   };
 })();

@@ -3,6 +3,8 @@
    Die Inhalte stehen in inhalte/mathe und inhalte/informatik (THEMEN und KLASSEN).
    Ein Modul kann mit extras etwas Eigenes über den Kacheln, auf den Kacheln und am Ende zeigen (js/tippen/karte.js,
    js/praesentation/linie.js, js/bloecke/fuehrerschein.js, js/textverarbeitung/studio.js).
+   Wer schon weiter ist, findet seinen Stand wieder (lernstand.js): im Browser, solange die Seite offen ist, mit
+   Häkchen auch danach und in ByCS über ein Lernpaket.
    Adressen: mathe.html#8-ii = Klasse 8 im Zweig II, informatik.html#8-i-i14-3 = Modul 1.4, Kachel 3, dahinter
    /5 = Schritt 5 */
 {
@@ -45,18 +47,33 @@
       ? `<img class="foto" src="${esc(t.bild)}" alt="" loading="lazy">`
       : `<span class="zeichen f${i % 6}${lang(t.zeichen || "")}" aria-hidden="true">${t.zeichen || ""}</span>`;
 
-  const geloest = {};
-  let zweig = "i"; // Fortschritt gilt nur, solange die Seite offen ist
-  // Wie viele Aufgaben sind gelöst? Bei Modulen mit Kapiteln werden alle Kapitel gezählt.
-  const umfang = c => (c.schritte ? STUNDE.anzahl(c) : c.aufgaben.length);
+  const { geloest } = LERNSTAND;
+  let zweig = "i";
+  // Wie viele Seiten hat eine Kachel mit Start und Ende?
+  const seiten = c =>
+    2 + (c.schritte ? c.schritte.reduce((n, s) => n + (s.aufgaben?.length || 1), 0) : c.aufgaben.length);
 
+  // Aufgaben einer Kachel ohne „Für Schnelle“: [gelöst, alle]
+  const gezaehlt = (key, c) => {
+    const S = c.schritte;
+    const da = LERNSTAND.liste(key, seiten(c));
+    return S
+      ? [
+          da.filter(k => !S[parseInt(k)]?.zusatz).length,
+          STUNDE.anzahl({ schritte: S.filter(s => !s.zusatz) }),
+        ]
+      : [da.length, c.aufgaben.length];
+  };
+
+  // Aufgaben eines Moduls oder eines Lernbereichs. Bei Modulen mit Kapiteln werden alle Kapitel gezählt.
   const stand = (k, t) =>
     t.kapitel
-      ? t.kapitel.reduce(
-          ([n, g], c, i) => [n + (geloest[k + "." + (i + 1)]?.size || 0), g + umfang(c)],
-          [0, 0],
-        )
-      : [geloest[k]?.size || 0, t.aufgaben?.length];
+      ? t.kapitel
+          .map((c, i) => gezaehlt(k + "." + (i + 1), c))
+          .reduce(([n, g], [a, b]) => [n + a, g + b], [0, 0])
+      : t.aufgaben
+        ? gezaehlt(k, t)
+        : [0, 0];
 
   function kapitel(p, i) {
     const x = KLASSEN[p][i];
@@ -66,9 +83,14 @@
     haupt.innerHTML = `<a class="zur" href="#${p}">← Übersicht Klasse ${parseInt(p)}</a><p class="nr">Modul ${t.nr}</p><div class="zeile"><h2>${titel(x)}</h2></div>${e ? e.oben(p) : ""}
   <ul class="themen">${t.kapitel
     .map((c, j) => {
-      const n = geloest[m + "." + (j + 1)]?.size;
-      const schild = e ? e.kachel(j + 1) : n ? `${n} von ${umfang(c)} gelöst` : "";
-      return `<li><a href="#${p}-${m}-${j + 1}">${bild(c, j)}<h3><span>${c.ohne ? "" : j + 1 + ": "}${c.titel}</span></h3>${schild ? `<small>${schild}</small>` : ""}</a></li>`;
+      const [n, von] = gezaehlt(m + "." + (j + 1), c);
+      const schild = e?.kachel(j + 1);
+      const da = schild
+        ? `<small>${schild}</small>`
+        : n
+          ? `<small class="halb">${n} von ${von} gelöst</small>`
+          : "";
+      return `<li><a href="#${p}-${m}-${j + 1}">${bild(c, j)}<h3><span>${c.ohne ? "" : j + 1 + ": "}${c.titel}</span></h3>${da}</a></li>`;
     })
     .join("")}</ul>${e?.unten ? e.unten() : ""}`;
     // Nach dem Laden eines Spielstands die Übersicht neu zeichnen und die Meldung zeigen
@@ -190,6 +212,17 @@
     } else {
       F.splice(z, 0, e);
     }
+    // Wer schon einmal hier war, kann auf der ersten Seite dorthin springen, wo er aufgehört hat
+    const fertig = LERNSTAND.oeffne(key, F);
+    const w = F.findIndex(f => f.anker == fertig.seite);
+    if (w > 0 && F[w].art != "ende") {
+      const f = F[w];
+      const s = zaehle();
+      const wo = f.zusatz
+        ? `mit „${f.titel}“`
+        : "bei " + (f.kurz == "Offen" ? `Aufgabe ${w}` : f.kurz) + (f.teil > 1 ? `, Aufgabe ${f.teil}` : "");
+      F[0].neben = `<p class="schon-da">${s.geloest ? `<span><b>${s.geloest} von ${s.von}</b> gelöst</span>` : ""}<button type="button" data-zu="${w}">Weiter ${wo}</button></p>`;
+    }
     FOLIEN.bau(
       {
         basis: `#${p}-${m}${K ? "-" + (c + 1) : ""}`,
@@ -197,7 +230,7 @@
         zur: [`#${p}${K ? "-" + m : ""}`, K ? "Alle Kapitel" : "Klasse " + parseInt(p)],
         folien: F,
         danach,
-        fertig: (geloest[key] = geloest[key] || new Set()),
+        fertig,
         schluss: () =>
           (t.arbeitsblatt && !t.blattname ? "<p>Speichere jetzt dein Arbeitsblatt auf dem Tablet.</p>" : "") +
           (t.videos?.length
@@ -239,6 +272,44 @@
     }
     if (e) scrollTo(0, 0);
   }
+
+  // Gelöste Aufgaben und die letzte Seite merken
+  ["folie", "geloest"].forEach(n =>
+    addEventListener(n, () => LERNSTAND.merke(location.hash.split("/")[1] || "start")),
+  );
+
+  // Für die Lehrkraft in ByCS: Wie viel Prozent sind geschafft? Eine geschaffte Stunde zählt ganz, eine angefangene
+  // nach ihren gelösten Aufgaben. „Für Schnelle“ und Kacheln ohne Aufgaben zählen nicht mit.
+  LERNSTAND.bericht = () => {
+    const { was } = LERNSTAND.paket; // ein Modul oder in Mathe eine Klasse
+    const M = THEMEN[was];
+    const teile = (
+      M?.kapitel
+        ? M.kapitel.map((c, j) => [was + "." + (j + 1), c, M.extras?.fertig?.(j + 1)])
+        : (KLASSEN[was] || []).map(x => [id(x), THEMEN[id(x)]]).filter(([, t]) => t.aufgaben)
+    )
+      .map(([key, c, fertig], j) => {
+        const [n, von] = gezaehlt(key, c);
+        return {
+          nr: j + 1,
+          n,
+          von,
+          zaehlt: von > 0 || fertig != null,
+          ganz: !!fertig || (von > 0 && n >= von),
+        };
+      })
+      .filter(k => k.zaehlt);
+    const ganz = teile.filter(k => k.ganz).map(k => k.nr);
+    const halb = teile.filter(k => !k.ganz && k.n).map(k => `${k.nr} (${k.n} von ${k.von})`);
+    const summe = teile.reduce((s, k) => s + (k.ganz ? 1 : k.von ? k.n / k.von : 0), 0);
+    return {
+      prozent: teile.length ? Math.round((100 * summe) / teile.length) : 0,
+      text:
+        [ganz.length && "Geschafft: " + ganz.join(", "), halb.length && "Angefangen: " + halb.join(", ")]
+          .filter(Boolean)
+          .join(". ") || "Noch nichts geschafft",
+    };
+  };
 
   addEventListener("hashchange", zeige);
   zeige();
