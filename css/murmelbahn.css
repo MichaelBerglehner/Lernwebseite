@@ -198,7 +198,7 @@
   line-height: 1.45;
 }
 
-/* Seite murmelbahn.html für Lehrkräfte: Bild links, Text und Dateien rechts */
+/* Seiten murmelbahn.html und murmelrennen.html für Lehrkräfte: Bild links, Text und Dateien rechts */
 .mb-satz {
   display: grid;
   grid-template-columns: 330px minmax(0, 1fr);
@@ -206,6 +206,11 @@
   gap: 8px 30px;
   padding: 18px 0;
   border-top: 2px solid #c9cfd2;
+}
+
+.mb-satz.ohne-strich {
+  padding-top: 4px;
+  border-top: 0;
 }
 
 .mb-satz:last-child {

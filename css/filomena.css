@@ -1,0 +1,286 @@
+/* Filomena spinnt: Übersicht von Modul 2.4.2. Das gemeinsame Gerüst (Code, letzte Seite, Urkunde) steht in
+   geschichten.css, die Spiele in filomena-werkzeuge.css. Alle Klassen beginnen mit fo-. */
+
+.fo {
+  --hell: #fff1dc;
+  --rand: #c96a14;
+}
+
+.fo-buehne {
+  position: relative;
+  background: #cfeefc;
+}
+
+.fo-szene {
+  overflow: auto hidden;
+}
+
+.fo-szene svg {
+  display: block;
+  width: 100%;
+  min-width: 860px;
+  height: auto;
+}
+
+.fo-szene a {
+  outline: 0;
+}
+
+.fo-strecke {
+  fill: none;
+  stroke: #ffc81f;
+  stroke-width: 34;
+  stroke-linecap: butt;
+  opacity: 0.75;
+}
+
+/* Nummer an jedem Teil */
+.fo-szene .nr circle {
+  fill: #fff;
+  stroke: var(--ink);
+  stroke-width: 3;
+}
+
+.fo-szene .nr text {
+  fill: var(--ink);
+  font:
+    700 15px Poppins,
+    sans-serif;
+  text-anchor: middle;
+}
+
+.fo-szene .nr.da circle {
+  fill: #6bbf3a;
+}
+
+.fo-szene .nr.hier circle {
+  fill: #ffe14d;
+}
+
+.fo-szene a:is(:hover, :focus-visible) .teil {
+  filter: drop-shadow(0 0 5px #fff) drop-shadow(0 0 5px #fff);
+}
+
+/* Was noch nicht gedruckt ist, sieht man nur blass */
+.fo-szene a:not(.da) .teil {
+  filter: grayscale(1) brightness(1.5) contrast(0.75);
+  opacity: 0.5;
+}
+
+.fo-szene a:not(.da):is(:hover, :focus-visible, .hier) .teil {
+  opacity: 0.85;
+}
+
+.fo-murmeln,
+.fo-nummern,
+.fo-netz {
+  pointer-events: none;
+}
+
+/* Murmel aussuchen und losrollen */
+.fo-start {
+  position: absolute;
+  top: 14px;
+  right: 104px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.fo-start span {
+  display: flex;
+  gap: 6px;
+  padding: 5px 8px;
+  border: 3px solid var(--ink);
+  border-radius: 99px;
+  background: #fff;
+}
+
+.ge .fo-start [data-m] {
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  border: 3px solid var(--ink);
+  border-radius: 50%;
+  background: radial-gradient(circle at 34% 30%, #fff 0 13%, transparent 15%) var(--f);
+  cursor: pointer;
+}
+
+.ge .fo-start [aria-checked="true"] {
+  outline: 4px solid #ffe14d;
+  outline-offset: 0;
+  box-shadow: 0 0 0 6.5px var(--ink);
+}
+
+.fo .fo-los {
+  border: 3px solid var(--ink);
+  border-radius: 99px;
+  background: #3aa01e;
+  box-shadow: 0 4px 0 var(--ink);
+}
+
+.fo .fo-los:active {
+  box-shadow: none;
+  transform: translateY(4px);
+}
+
+.fo .fo-los:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+
+.fo .fo-ruf {
+  position: absolute;
+  bottom: 12px;
+  left: 50%;
+  width: max-content;
+  max-width: min(94%, 940px);
+  margin: 0;
+  padding: 7px 18px;
+  border: 3px solid var(--ink);
+  border-radius: 14px;
+  background: #fff;
+  font-weight: 700;
+  text-align: center;
+  transform: translateX(-50%);
+}
+
+.fo .fo-ruf:empty {
+  display: none;
+}
+
+.fo .fo-ruf.gut {
+  background: #d8f3c6;
+}
+
+.fo .ge-meldung + .ziele {
+  margin-top: 10px;
+}
+
+.fo-unten {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 0.95fr);
+  gap: 22px 30px;
+  align-items: center;
+  padding: 20px 24px 22px;
+  border-top: 3px solid var(--ink);
+}
+
+/* Spinnbuch: in der Ecke hängt ein Netz */
+.fo-buch {
+  padding: 12px 18px 14px;
+  border: 3px solid var(--ink);
+  border-radius: 12px;
+  background:
+    repeating-radial-gradient(circle at 100% 0, transparent 0 17px, #d9c7ad 17px 18.5px) no-repeat right top /
+      92px 92px,
+    #fffaf1;
+}
+
+.fo .fo-buch h4 {
+  margin: 0 0 8px;
+  color: #a5140d;
+  font-size: 17px;
+}
+
+.fo-buch ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.fo-buch li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.fo-buch li + li {
+  margin-top: 8px;
+}
+
+.fo-buch li b {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border: 2.5px solid var(--ink);
+  border-radius: 50%;
+  background: #6bbf3a;
+  font-size: 14px;
+}
+
+.fo .fo-buch p {
+  margin: 0;
+  font-size: 15.5px;
+  line-height: 1.45;
+}
+
+.fo .fo-buch .faden {
+  margin-top: 10px;
+  padding-top: 8px;
+  border-top: 2px dashed #d9c7ad;
+}
+
+.fo .fo-lehrkraft {
+  margin: 10px 0 0;
+  font-size: 14px;
+}
+
+/* Rot und blau geschriebene Wörter in den Texten */
+.blaul {
+  color: #1763e0;
+}
+
+.rotl {
+  color: #b3211a;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .fo-szene .nr.hier circle {
+    animation: fo-puls 1.8s ease-in-out infinite;
+  }
+
+  .fo-ring {
+    animation: fo-huepf 0.9s ease-in-out infinite;
+  }
+}
+
+@keyframes fo-puls {
+  50% {
+    r: 17.5px;
+  }
+}
+
+@keyframes fo-huepf {
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+@media (max-width: 1000px) {
+  .fo-unten {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 620px) {
+  .fo-start {
+    position: static;
+    flex-wrap: wrap;
+    margin: 12px 14px 0;
+  }
+
+  .fo .fo-ruf {
+    position: static;
+    width: auto;
+    max-width: none;
+    margin: 12px 14px 0;
+    transform: none;
+  }
+
+  .fo-unten {
+    padding: 16px 14px 18px;
+  }
+}

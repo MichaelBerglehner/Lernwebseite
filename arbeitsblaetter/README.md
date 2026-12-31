@@ -16,6 +16,8 @@ Zu Modul 1.8 gibt es die Rollenkarten `IT-1-8-rollenkarten.pdf` für das Rollens
 
 Zu Modul 2.4.1 gibt es Zeichenblätter für das Zeichenbrett. **Immer in Originalgröße drucken** („100 %“ oder „Tatsächliche Größe“), unten auf jedem Blatt steht ein Strich zum Nachmessen. `IT-2-4-1-alle.pdf` enthält alle Blätter, `IT-2-4-1-loesungen.pdf` die Lösungen an genau derselben Stelle auf dem Blatt. Kapitel 4 braucht kein Blatt.
 
+Zu Modul 2.4.2 gibt es zwei Planungsblätter: `IT-2-4-2-12.pdf` für den Anhänger und `IT-2-4-2-13.pdf` für das Bahnteil, mit Papiermurmeln zum Ausschneiden. Auch sie werden **in Originalgröße** gedruckt, der Strich unten ist 50 mm lang.
+
 **Eigenes Blatt verwenden:** PDF mit demselben Namen hier hochladen. Link und QR-Code bleiben dann gleich.
 
 Bitte die Namen und diesen Ordner nicht ändern. Sonst führen ausgedruckte QR-Codes ins Leere.

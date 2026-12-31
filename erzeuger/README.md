@@ -33,7 +33,9 @@ Mit diesen Programmen hat Claude die Bilder, Arbeitsblätter, Excel-Dateien und 
 | `zeichnungen-2-4-1.js` | Modul 2.4.1: alle technischen Zeichnungen. Die Maße stehen in `inhalte/informatik/modul-2-4-1.js` bei `TEILE`. |
 | `bilder-2-4-1.py` | Modul 2.4.1: Burgi, Mauritz, Konrad, Szenen und Titelbilder. Braucht `bilder-1-8.py` als Baukasten. |
 | `zeichenblaetter-2-4-1.py`, `zeichenblaetter-2-4-1.js` | Zeichenblätter und Lösungen in Originalgröße als PDF. Vorher muss `zeichnungen-2-4-1.js` laufen. |
-| `druckteile-2-4-1.py` | Teile für den 3D-Drucker (3MF und STL). Prüft jedes Netz auf Lücken. |
+| `druckteile-2-4-1.py`, `druckteile-2-4-2.py` | Teile für den 3D-Drucker (3MF und STL). Prüfen jedes Netz auf Lücken. `druckdatei.py` enthält die Helfer. |
+| `bilder-2-4-2.py` | Modul 2.4.2: Filomena, 3D-Modelle, Szenen und Titelbilder. Braucht `bilder-2-4-1.py` als Baukasten. Mit Namen dahinter nur diese Bilder, `befehle` und `koerper` sind die kleinen Zeichen und Modelle. |
+| `planungsblaetter-2-4-2.py` | Planungsblätter für Anhänger und Bahnteil in Originalgröße als PDF |
 | `bilder-1-7.py`, `muenchen.py` | Zeichnungen von München, Linie 1.7 und Bilder zum Einfügen in PowerPoint |
 | `powerpoint-1-7.py` | PowerPoint-Dateien in Modul 1.7 und die Bilder „So kann deine Folie aussehen“ |
 | `reiseheft-1-7.py` | Reiseheft als PDF |

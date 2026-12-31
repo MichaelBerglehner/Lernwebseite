@@ -1,8 +1,9 @@
-"""Die Geschichten in den Modulen 1.4 (Vogelpost), 1.6 (Bienen-AG), 1.9 (Dschungel) und 2.4.1 (Murmelbahn): spielt alle
-Spiele durch, zuerst mit Fehlern, dann richtig. Danach sind Übersicht, Code, Merken und Urkunde dran.
-Die Spiele von Modul 2.4.1 stehen in modul-2-4-1.py, hier wird nur seine Übersicht geprüft.
+"""Die Geschichten in den Modulen 1.4 (Vogelpost), 1.6 (Bienen-AG), 1.9 (Dschungel), 2.4.1 (Murmelbahn) und
+2.4.2 (Filomena spinnt): spielt alle Spiele durch, zuerst mit Fehlern, dann richtig. Danach sind Übersicht, Code, Merken
+und Urkunde dran. Die Spiele der Module 2.4.1 und 2.4.2 prüfen modul-2-4-1.py und modul-2-4-2.py, hier ist nur ihre
+Übersicht dran.
 
-python3 tests/geschichten.py               alle vier
+python3 tests/geschichten.py               alle fünf
 python3 tests/geschichten.py 1.4           nur dieses Modul
 python3 tests/geschichten.py 1.4 5 11      nur die Spiele in Kachel 5 und 11
 python3 tests/geschichten.py 1.4 uebersicht
@@ -23,6 +24,7 @@ MODULE = {
     "1.6": ("i16", "BIENEN", "bienen16", ".ba-wabe .da"),
     "1.9": ("i19", "DSCHUNGEL", "dschungel19", ".dj-weg .da"),
     "2.4.1": ("i241", "MURMELBAHN", "murmelbahn241", ".mb-szene a.da"),
+    "2.4.2": ("i242", "FILOMENA", "filomena242", ".fo-szene a.da"),
 }
 DA = [m for m in MODULE if os.path.exists(SEITE + f"js/geschichten/{MODULE[m][1].lower()}.js")]
 WELCHE = [m for m in WAS if m in MODULE] or DA
@@ -225,7 +227,7 @@ BASIS = server()
 with sync_playwright() as p:
     b = p.chromium.launch(channel="chrome", args=["--no-sandbox", "--autoplay-policy=no-user-gesture-required"])
     for m in WELCHE:
-        if "uebersicht" not in WAS and m != "2.4.1":
+        if "uebersicht" not in WAS and m not in ("2.4.1", "2.4.2"):
             spiele(b, m)
         if not KACHELN:
             uebersicht(b, m)

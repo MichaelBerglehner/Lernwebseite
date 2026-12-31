@@ -14,6 +14,7 @@
 | `modul-1-8.js` | Grundlagen elektronischer Datenverarbeitung (Café Kabelsalat), 14 Kacheln |
 | `modul-1-9.js` | Digitale Medien (Der digitale Dschungel), 14 Kacheln |
 | `modul-2-4-1.js` | Grundlagen des Technischen Zeichnens (Die Murmelbahn), 14 Kacheln |
+| `modul-2-4-2.js` | Grundlagen des Computer Aided Design mit Onshape (Filomena spinnt), 14 Kacheln |
 | `modul-2-8-1.js` | Computergrafik, 14 Kacheln |
 | `modul-2-8-4.js` | Webdesign, 14 Kacheln und die Probeprüfung |
 | `vorlagen-1-5.js` | Startbilder und Ziele für Modul 1.5 |
@@ -57,7 +58,7 @@ Die Zeiten bei `min` ergeben zusammen etwa 45 Minuten. Zusätzliches für Schnel
 | `memo` | Paare aufdecken | `paare: [["3₁₀", "11₂"]]` |
 | `schloesser` | Aufgaben, die nacheinander aufgehen | `aufgaben` wie oben, dazu `ende` |
 | `frei` | Schreibfelder | `felder: [["Frage", "Beispiel-Lösung"]]` |
-| `auftrag` | Liste mit Aufträgen | `liste: ["Erstens", "Zweitens"]` |
+| `auftrag` | Liste mit Aufträgen | `liste: ["Erstens", "Zweitens"]`, dazu auf Wunsch `text`, `bild` und `alt` |
 | `check` | Liste zum Abhaken | `liste: ["Die Datei ist gespeichert."]` |
 | `blatt` | Aufgabe auf dem Arbeitsblatt | `text`, dazu `loesung`, `bild` und `alt` |
 | `excel` | Aufgabe in Excel | `text`, `datei: "IT-1-6-01"`, `loesung`, dazu `kontrolle: {frage: "Kontrollzahl", code: "57"}` |
@@ -80,7 +81,7 @@ Bei jedem Schritt möglich:
 - `stopp`: Hinweis, etwas gemeinsam zu besprechen
 - `info`: Satz in der farbigen Spalte links
 - `zusatz`: `"Für Schnelle"` oder `"Hausaufgabe"`
-- `zeichen`: anderes Bild neben dem Namen, zum Beispiel `"ardubot"` oder `"brett"`
+- `zeichen`: anderes Bild neben dem Namen, zum Beispiel `"ardubot"`, `"brett"` oder `"onshape"`
 - `wort`: anderes Wort über der Überschrift, zum Beispiel `"Am Zeichenbrett"`
 - `figur`: Tier in der farbigen Spalte links, zum Beispiel `"bilder/bienen/bruno.svg"`. Steht `figur` bei der Kachel, gilt es für alle Schritte ohne eigenes Bild. Ist links kein Platz, erscheint es nicht.
 

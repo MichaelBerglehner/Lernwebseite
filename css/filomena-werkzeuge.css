@@ -1,0 +1,1630 @@
+/* Aussehen: 3D-Fenster und Spiele in Modul 2.4.2 (Filomena spinnt).
+   Programme: js/modell/ und js/werkzeuge/werkzeuge-2-4-2.js. Die gemeinsamen Teile stehen in spielkasten.css. */
+
+/* ---------- Fenster mit 3D-Modell (js/modell/fenster.js) ---------- */
+.m3d {
+  position: relative;
+  min-width: 0;
+}
+
+.m3d-feld {
+  position: relative;
+  height: var(--hoch, 330px);
+  overflow: hidden;
+  border: 3px solid var(--ink);
+  border-radius: 14px;
+  background:
+    linear-gradient(#fff9 0 0),
+    radial-gradient(circle, #c3d6df 1.4px, transparent 1.6px) 0 0 / 22px 22px,
+    #f3f9fc;
+}
+
+.m3d canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+  cursor: grab;
+}
+
+.m3d canvas:active {
+  cursor: grabbing;
+}
+
+.m3d canvas:not([tabindex]) {
+  cursor: default;
+}
+
+.m3d-wuerfel {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  width: 104px;
+  height: 104px;
+  overflow: visible;
+}
+
+.m3d-wuerfel[hidden] {
+  display: none;
+}
+
+.m3d-wuerfel path {
+  stroke: #56646c;
+  stroke-width: 1.6;
+  stroke-linejoin: round;
+}
+
+.m3d-wuerfel .seite {
+  cursor: pointer;
+}
+
+.m3d-wuerfel .seite:hover path {
+  fill: #ffe98a;
+}
+
+.m3d-wuerfel text {
+  fill: #33424b;
+  font:
+    700 12.5px Poppins,
+    sans-serif;
+  text-anchor: middle;
+  pointer-events: none;
+}
+
+.m3d-wuerfel text.a {
+  font-size: 12px;
+}
+
+.m3d-spinne {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 74px;
+  margin: -62px 0 0 -37px;
+  pointer-events: none;
+}
+
+.m3d-spinne[hidden] {
+  display: none;
+}
+
+.m3d-blicke {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.inhalt .m3d-blicke button {
+  min-height: 34px;
+  padding: 3px 10px;
+  border: 2.5px solid var(--ink);
+  border-radius: 9px;
+  background: #fff;
+  color: var(--ink);
+  font:
+    700 15px Poppins,
+    sans-serif;
+}
+
+.inhalt .m3d-blicke button:hover {
+  background: #ffe98a;
+}
+
+/* Kleines Modell vor dem Namen, zum Beispiel beim Zuordnen */
+.m3d-klein {
+  width: 78px;
+  height: 62px;
+  margin: 2px 12px 2px 0;
+  object-fit: contain;
+  vertical-align: middle;
+}
+
+/* ---------- Gemeinsame Teile der Spiele ---------- */
+.f42 [hidden] {
+  display: none !important;
+}
+
+.inhalt .f42 .weiter:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.f42-zwei {
+  display: grid;
+  grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr);
+  gap: 18px;
+  align-items: start;
+}
+
+.f42-rechts {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.f42-liste {
+  margin: 0;
+  padding-left: 1.25em;
+}
+
+.f42-liste li {
+  margin: 0 0 5px;
+}
+
+.f42-knoepfe {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.f42-zaehler {
+  margin: 0 0 4px;
+  color: #4f5c63;
+  font-weight: 700;
+}
+
+.f42 .f42-text {
+  margin: 0;
+}
+
+/* Befehle aus Onshape im Text: kleines Zeichen und Name */
+.cmd {
+  display: inline-block;
+  padding: 0 7px 0 4px;
+  border: 1.6px solid #8a9aa3;
+  border-radius: 7px;
+  background: #fff;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.cmd::before {
+  content: "";
+  display: inline-block;
+  width: 1.15em;
+  height: 1.15em;
+  margin-right: 5px;
+  background: var(--z) center / contain no-repeat;
+  vertical-align: -0.2em;
+}
+
+.cmd:not([style])::before {
+  display: none;
+}
+
+.cmd:not([style]) {
+  padding-left: 7px;
+}
+
+/* ---------- Aufgabe in Onshape: oben Bild und Auftrag, darunter der Modell-Check über die ganze Breite ---------- */
+.f42-auftragsbild {
+  --hoch: 286px;
+}
+
+.f42-rechts:has(> .f42-check) {
+  display: contents;
+}
+
+.f42-check {
+  display: grid;
+  grid-template-columns: auto auto minmax(0, 1fr);
+  grid-column: 1 / -1;
+  gap: 0 22px;
+  align-items: center;
+  padding: 9px 16px 11px;
+  border: 3px solid var(--ink);
+  border-radius: 14px;
+  background: #fff6d6;
+}
+
+/* Eigenes Modell: nur eine Datei, keine Zahl. Darunter steht eine Liste, deshalb wird das Bild etwas kleiner. */
+.f42-check.frei {
+  grid-template-columns: auto minmax(0, 1fr);
+}
+
+.f42-zwei:has(.f42-check.frei):has(+ .f42-ergebnis:not([hidden])) .f42-auftragsbild {
+  --hoch: 226px;
+}
+
+.f42-check h4 {
+  margin: 0;
+  font-size: 1.05em;
+}
+
+.f42-check form {
+  display: flex;
+  align-items: flex-end;
+  gap: 8px 12px;
+  margin: 0;
+}
+
+.f42-check form label {
+  display: grid;
+  gap: 2px;
+  font-weight: 700;
+  font-size: 0.92em;
+}
+
+.f42-check input[inputmode] {
+  width: 146px;
+  min-height: 42px;
+  padding: 2px 10px;
+  border: 2.5px solid var(--ink);
+  border-radius: 10px;
+  background: #fff;
+  font:
+    700 19px Poppins,
+    sans-serif;
+}
+
+.f42-datei label {
+  display: block;
+  padding: 8px 12px;
+  border: 2.5px dashed #6f7f88;
+  border-radius: 10px;
+  background: #fff;
+  cursor: pointer;
+}
+
+.f42-datei label:hover,
+.f42-datei.drauf label {
+  border-color: var(--ink);
+  background: #ffe98a;
+}
+
+.f42-datei input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+
+.f42-datei input:focus-visible ~ b {
+  outline: 3px solid var(--ink);
+  outline-offset: 3px;
+}
+
+.f42-datei small {
+  display: block;
+  color: #4f5c63;
+  font-size: 0.82em;
+}
+
+.f42-ergebnis {
+  margin-top: 12px;
+  padding: 9px 14px;
+  border: 3px solid var(--ink);
+  border-radius: 12px;
+  background: #fff;
+}
+
+.f42-ergebnis.ja {
+  background: #dff5d0;
+}
+
+.f42-ergebnis.nein {
+  background: #ffe6da;
+}
+
+.f42-ergebnis .rot {
+  color: #b3211a;
+}
+
+.f42-ergebnis .gruen {
+  color: #2c7a14;
+}
+
+.f42-punkte {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2px 18px;
+  margin: 6px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.f42-punkte.kurz {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.f42-punkte li::before {
+  content: "✓ ";
+  color: #2c7a14;
+  font-weight: 700;
+}
+
+.f42-punkte li.nicht::before {
+  content: "✗ ";
+  color: #b3211a;
+}
+
+/* ---------- Werkbank (js/modell/werkbank.js) ---------- */
+.wkb-dialog {
+  width: min(1240px, 96vw);
+  max-height: 98vh;
+  padding: 12px 18px 14px;
+  border: 4px solid var(--ink);
+  border-radius: 18px;
+  background: #eef6fa;
+}
+
+.wkb-dialog::backdrop {
+  background: #11181bb0;
+}
+
+.wkb-dialog header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 0 0 10px;
+  padding-block: 6px;
+}
+
+.wkb-dialog header img {
+  width: 76px;
+}
+
+.wkb-dialog header div {
+  flex: 1;
+}
+
+.wkb-dialog header h3,
+.wkb-dialog header p {
+  margin: 0;
+  max-width: none;
+}
+
+.wkb {
+  --rand: 3px solid var(--ink);
+  display: grid;
+  grid-template-columns: 236px minmax(0, 1fr) 236px;
+  gap: 14px;
+}
+
+.wkb-bild {
+  --hoch: min(430px, 56vh);
+}
+
+.wkb h4 {
+  margin: 0 0 8px;
+}
+
+.wkb-liste ol {
+  max-height: max(140px, 56vh - 130px);
+  margin: 0 0 8px;
+  padding: 0;
+  overflow: auto;
+  list-style: none;
+}
+
+.wkb-liste li {
+  display: flex;
+  margin: 0 0 5px;
+}
+
+.inhalt .wkb-liste li button {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 8px;
+  padding: 2px 8px;
+  border: 2.5px solid var(--ink);
+  border-radius: 10px;
+  background: #fff;
+  color: var(--ink);
+  font:
+    500 14px/1.22 Poppins,
+    sans-serif;
+  text-align: left;
+}
+
+.inhalt .wkb-liste li b {
+  display: block;
+}
+
+.inhalt .wkb-liste li.da button:first-child {
+  background: #ffe14d;
+}
+
+.inhalt .wkb-liste li .wkb-weg {
+  flex: none;
+  width: 34px;
+  margin-left: 5px;
+  justify-content: center;
+  font-size: 20px;
+}
+
+.wkb-liste img {
+  width: 26px;
+  height: 26px;
+}
+
+.wkb-dazu {
+  display: grid;
+  gap: 5px;
+}
+
+.inhalt .wkb-dazu button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 34px;
+  padding: 2px 10px;
+  border: 2.5px dashed #6f7f88;
+  border-radius: 10px;
+  background: #fff;
+  color: var(--ink);
+  font:
+    700 15px Poppins,
+    sans-serif;
+}
+
+.inhalt .wkb-dazu button:hover {
+  border-style: solid;
+  background: #ffe98a;
+}
+
+.wkb-werte {
+  display: grid;
+  align-content: start;
+  gap: 4px;
+  font-size: 0.93em;
+}
+
+.wkb .wkb-werte h4 {
+  margin-bottom: 2px;
+}
+
+.wkb-werte label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.wkb-werte label.lang {
+  display: grid;
+}
+
+.wkb-haken {
+  display: flex;
+  justify-content: space-between;
+}
+
+.wkb-werte .wkb-haken label {
+  gap: 5px;
+}
+
+.wkb-werte .wkb-haken input {
+  margin: 0;
+}
+
+.wkb-werte input[inputmode],
+.wkb-werte select,
+.wkb-werte textarea {
+  min-height: 30px;
+  padding: 0 8px;
+  border: 2.5px solid var(--ink);
+  border-radius: 8px;
+  background: #fff;
+  color: var(--ink);
+  font:
+    700 16px Poppins,
+    sans-serif;
+}
+
+.wkb-werte textarea {
+  height: 132px;
+  line-height: 1.4;
+}
+
+.wkb-werte input[inputmode] {
+  width: 74px;
+  margin-right: 5px;
+}
+
+.wkb-werte label > span {
+  white-space: nowrap;
+}
+
+.wkb-was {
+  display: flex;
+  gap: 3px;
+}
+
+.inhalt .wkb-was button {
+  flex: auto;
+  min-height: 34px;
+  padding: 2px 3px;
+  border: 2.5px solid var(--ink);
+  border-radius: 8px;
+  background: #fff;
+  color: var(--ink);
+  font:
+    700 13px Poppins,
+    sans-serif;
+}
+
+.inhalt .wkb-was button[aria-pressed="true"] {
+  background: #ffe14d;
+}
+
+.wkb-fuss {
+  display: flex;
+  grid-column: 1 / -1;
+  align-items: center;
+  gap: 10px;
+}
+
+.wkb-fuss .satz {
+  flex: 1;
+  max-width: none;
+  margin: 0;
+  font-weight: 700;
+}
+
+/* ---------- Kleine Skizzen und Profile ---------- */
+.f42-profil {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.f42-profil .flaeche {
+  fill: #b9cdd8;
+  stroke: var(--ink);
+  stroke-width: 3;
+  stroke-linejoin: round;
+}
+
+.f42-profil .achse {
+  fill: none;
+  stroke: #d3261b;
+  stroke-width: 2.6;
+  stroke-dasharray: 11 4 2.5 4;
+}
+
+.f42-profil .mass {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 1.3;
+}
+
+.f42-profil .mass .spitz {
+  fill: var(--ink);
+  stroke: none;
+}
+
+.f42-profil text {
+  fill: var(--ink);
+  stroke: none;
+  font:
+    700 14px Poppins,
+    sans-serif;
+  text-anchor: middle;
+}
+
+.f42 .f42-frage {
+  margin: 0 0 10px;
+  max-width: none;
+}
+
+.f42-gross {
+  --hoch: 372px;
+}
+
+/* ---------- Bedienfeld ---------- */
+.obf {
+  display: grid;
+  grid-template: auto auto 1fr auto / 204px 1fr;
+  overflow: hidden;
+  border: var(--rand);
+  border-radius: 14px;
+  background: #fff;
+}
+
+.obf img {
+  width: 25px;
+  height: 25px;
+  vertical-align: middle;
+}
+
+.inhalt .obf button,
+.obf .obf-stelle {
+  border: 2.5px solid transparent;
+  border-radius: 9px;
+  background: none;
+  color: var(--ink);
+  font:
+    500 15px/1.22 Poppins,
+    sans-serif;
+  text-align: left;
+  cursor: pointer;
+}
+
+.inhalt .obf button:hover,
+.obf .obf-stelle:hover:not(:has(:hover)) {
+  background: #ffe98a;
+}
+
+.inhalt .obf button.ja,
+.obf .obf-stelle.ja {
+  border-color: var(--ink);
+  background: #bfe8a8;
+}
+
+.inhalt .obf button.nein,
+.obf .obf-stelle.nein {
+  border-color: #c23a1c;
+}
+
+.obf-kopf {
+  grid-column: 1 / -1;
+  padding: 4px 8px;
+  border-bottom: 2px solid #b9c4ca;
+  background: #e8eef1;
+}
+
+.inhalt .obf-kopf button {
+  padding: 3px 12px;
+  font-weight: 700;
+}
+
+.obf-leiste {
+  display: flex;
+  grid-column: 1 / -1;
+  align-items: center;
+  gap: 3px;
+  padding: 4px 8px;
+  border-bottom: 2px solid #b9c4ca;
+}
+
+.inhalt .obf-leiste button {
+  padding: 4px 7px;
+}
+
+.obf-leiste button img:not(:only-child) {
+  margin-right: 6px;
+}
+
+.obf-leiste i {
+  align-self: stretch;
+  width: 2px;
+  margin: 2px 5px;
+  background: #d0d8dc;
+}
+
+.obf-leiste span img {
+  margin: 0 5px;
+  opacity: 0.55;
+}
+
+.obf-liste {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 4px 6px;
+  border-right: 2px solid #b9c4ca;
+}
+
+.obf-liste > .obf-stelle {
+  flex: 1;
+  padding: 3px 8px;
+}
+
+.obf-liste .obf-stelle .obf-stelle {
+  margin: 2px 0 3px;
+  padding: 2px 6px;
+  background: #f1f5f7;
+}
+
+.obf-liste small {
+  display: block;
+  padding-left: 10px;
+  font-size: 14px;
+}
+
+.obf-liste small img {
+  width: 18px;
+  height: 18px;
+  margin-right: 5px;
+}
+
+.obf-feld {
+  --hoch: 222px;
+  position: relative;
+}
+
+.obf-feld .m3d-feld {
+  border: 0;
+  border-radius: 0;
+}
+
+.obf-feld .m3d-wuerfel {
+  top: 12px;
+  right: 12px;
+}
+
+.inhalt .obf .obf-wuerfel {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  width: 116px;
+  height: 116px;
+}
+
+.inhalt .obf .obf-wuerfel:hover {
+  background: #ffe98a66;
+}
+
+.inhalt .obf .obf-wuerfel.ja {
+  background: #bfe8a866;
+}
+
+.inhalt .obf .obf-waage {
+  position: absolute;
+  right: 8px;
+  bottom: 8px;
+  padding: 4px 8px;
+  border-color: #b9c4ca;
+  background: #fff;
+}
+
+.obf-reiter {
+  grid-column: 1 / -1;
+  padding: 3px 8px;
+  border-top: 2px solid #b9c4ca;
+  background: #e8eef1;
+}
+
+.inhalt .obf-reiter button {
+  padding: 2px 12px;
+}
+
+.obf-reiter span {
+  margin-left: 18px;
+  color: #4f5c63;
+}
+
+/* ---------- Skizze bemaßen ---------- */
+.sk {
+  display: block;
+  width: 100%;
+  border: var(--rand);
+  border-radius: 14px;
+  background:
+    linear-gradient(#fff9 0 0),
+    radial-gradient(circle, #c3d6df 1.4px, transparent 1.6px) 0 0 / 22px 22px,
+    #f3f9fc;
+  touch-action: none;
+}
+
+.sk .achsen {
+  fill: none;
+  stroke: #b7c4cb;
+  stroke-width: 1.4;
+}
+
+.sk .flaeche {
+  fill: #46525c38;
+}
+
+.sk path[data-l] {
+  stroke-width: 6;
+  stroke-linecap: round;
+  cursor: move;
+}
+
+.sk .frei {
+  stroke: #1763e0;
+}
+
+.sk .fest {
+  stroke: var(--ink);
+  transition: stroke 0.25s;
+}
+
+.sk path.fest[data-l] {
+  cursor: default;
+}
+
+.sk circle {
+  fill: #fff;
+  stroke-width: 2.5;
+  pointer-events: none;
+}
+
+.sk circle.null {
+  fill: #ffd21f;
+  stroke: var(--ink);
+}
+
+.sk .mass {
+  cursor: pointer;
+  outline: none;
+}
+
+.sk .mass path {
+  fill: none;
+  stroke: #8a9aa3;
+  stroke-width: 1.8;
+  stroke-dasharray: 5 4;
+}
+
+.sk .mass .spitz {
+  fill: #8a9aa3;
+  stroke: none;
+}
+
+.sk .mass rect {
+  fill: #fff;
+  stroke: #8a9aa3;
+  stroke-width: 2;
+}
+
+.sk .mass text {
+  fill: #4f5c63;
+  font:
+    700 17px Poppins,
+    sans-serif;
+  text-anchor: middle;
+}
+
+.sk .mass:hover rect,
+.sk .mass:focus-visible rect {
+  fill: #ffe98a;
+  stroke: var(--ink);
+}
+
+.sk .mass.da path {
+  stroke: var(--ink);
+  stroke-dasharray: none;
+}
+
+.sk .mass.da .spitz {
+  fill: var(--ink);
+}
+
+.sk .mass.da rect {
+  stroke: transparent;
+}
+
+.sk .mass.da text {
+  fill: var(--ink);
+}
+
+.sk .mass.rot path {
+  stroke: #d3261b;
+}
+
+.sk .mass.rot rect {
+  fill: #ffd9d2;
+  stroke: #d3261b;
+}
+
+.sk .mass.rot text {
+  fill: #b3211a;
+}
+
+.sk.ganz .flaeche {
+  fill: #6bbf3a55;
+}
+
+/* ---------- Ebene, Profil und Tiefe ---------- */
+.f42-weg {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.f42-weg li {
+  padding: 3px 12px;
+  border: 2.5px solid #aebac0;
+  border-radius: 20px;
+  color: #4f5c63;
+  font-size: 0.92em;
+}
+
+.f42-weg li.da {
+  border-color: var(--ink);
+  background: #ffe14d;
+  color: var(--ink);
+  font-weight: 700;
+}
+
+.f42-weg li.ja {
+  border-color: var(--ink);
+  background: #bfe8a8;
+  color: var(--ink);
+}
+
+.f42-wahl.ebenen {
+  display: grid;
+  gap: 8px;
+}
+
+.f42-wahl.profile {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.inhalt .f42-wahl.ebenen button,
+.inhalt .f42-wahl.profile button {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 6px 12px;
+  border: var(--rand);
+  border-radius: 12px;
+  background: #fff;
+  color: var(--ink);
+  font:
+    500 17px Poppins,
+    sans-serif;
+}
+
+.inhalt .f42-wahl.profile button {
+  display: block;
+  padding: 4px;
+}
+
+.inhalt .f42-wahl.ebenen button:hover:not(:disabled),
+.inhalt .f42-wahl.profile button:hover:not(:disabled) {
+  background: #ffe98a;
+}
+
+.inhalt .f42-wahl button.nein {
+  opacity: 0.45;
+}
+
+.inhalt .f42-wahl button.ja {
+  background: #bfe8a8;
+}
+
+.f42-wahl.ebenen i {
+  width: 46px;
+  height: 34px;
+  border: 2.5px solid;
+  background: #1763c633;
+  color: #1763c6;
+  transform: skewX(-24deg) scaleY(0.72);
+}
+
+.f42-wahl.ebenen .e-vorn i {
+  background: #2f8f1733;
+  color: #2f8f17;
+  transform: none;
+}
+
+.f42-wahl.ebenen .e-rechts i {
+  background: #d3261b33;
+  color: #d3261b;
+  transform: skewY(-24deg) scaleX(0.7);
+}
+
+.f42-wahl.ebenen small {
+  color: #4f5c63;
+  font-size: 0.88em;
+}
+
+/* ---------- Regler ---------- */
+.f42-regler {
+  display: grid;
+  gap: 2px;
+}
+
+.f42-regler label,
+.f42 .f42-neigung {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 0 10px;
+  font-weight: 700;
+}
+
+.f42-regler input,
+.f42 .f42-neigung input {
+  grid-row: 2;
+  grid-column: 1 / -1;
+  width: 100%;
+  height: 27px;
+  accent-color: #1d7ca1;
+}
+
+.f42 .f42-werte {
+  margin: 0;
+}
+
+.f42-werte .rot {
+  color: #b3211a;
+}
+
+.f42-werte .gruen {
+  color: #2c7a14;
+}
+
+/* ---------- Feature-Liste ---------- */
+.f42-drei {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1.35fr;
+  gap: 14px;
+}
+
+.f42 figure {
+  margin: 0;
+}
+
+.f42 figcaption {
+  margin-top: 5px;
+  font-weight: 700;
+  font-size: 0.92em;
+  text-align: center;
+}
+
+.f42-drei .m3d {
+  --hoch: 250px;
+}
+
+.f42-bauliste {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.f42-bauliste li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 7px;
+  padding: 5px 8px;
+  border: 2.5px solid var(--ink);
+  border-radius: 11px;
+  background: #fff;
+}
+
+.f42-bauliste img {
+  width: 26px;
+}
+
+.f42-bauliste div {
+  flex: 1;
+}
+
+.f42-bauliste b {
+  display: block;
+  font-size: 0.95em;
+}
+
+.f42-bauliste .was,
+.inhalt .f42-bauliste .was {
+  display: inline-block;
+  min-width: 124px;
+  min-height: 0;
+  padding: 2px 8px;
+  border: 2.5px solid var(--ink);
+  border-radius: 9px;
+  background: #dfeaf0;
+  color: var(--ink);
+  font:
+    700 14px Poppins,
+    sans-serif;
+  text-align: center;
+}
+
+.inhalt .f42-bauliste .was.dazu {
+  background: #c9ecb2;
+}
+
+.inhalt .f42-bauliste .was.weg {
+  background: #ffc9c2;
+}
+
+.f42-bauliste .f42-hr {
+  display: flex;
+  gap: 3px;
+}
+
+.inhalt .f42-bauliste .f42-hr button {
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  border: 2.5px solid var(--ink);
+  border-radius: 8px;
+  background: #fff;
+  color: var(--ink);
+  font-size: 12px;
+}
+
+.inhalt .f42-bauliste .f42-hr button:disabled {
+  border-color: #c3ccd0;
+  color: #c3ccd0;
+}
+
+/* ---------- Drehbank ---------- */
+.f42-bank {
+  display: grid;
+  grid-template-columns: 212px minmax(0, 1fr) 268px;
+  align-items: start;
+  gap: 10px 14px;
+}
+
+.f42-bank .f42-rechts {
+  grid-row: 1 / 3;
+  grid-column: 3;
+}
+
+.bank {
+  width: 100%;
+  border: var(--rand);
+  border-radius: 14px;
+  background: #fff;
+  touch-action: none;
+}
+
+.bank .gitter {
+  fill: none;
+  stroke: #cfe0e8;
+  stroke-width: 1;
+}
+
+.bank text {
+  fill: #4f5c63;
+  font:
+    600 13px Poppins,
+    sans-serif;
+  text-anchor: middle;
+}
+
+.bank .flaeche {
+  fill: #ffd21f99;
+  stroke: var(--ink);
+  stroke-width: 3;
+  stroke-linejoin: round;
+}
+
+.bank .flaeche.rot {
+  fill: #f0655a66;
+  stroke: #d3261b;
+}
+
+.bank .achse {
+  fill: none;
+  stroke: #d3261b;
+  stroke-width: 2.6;
+  stroke-dasharray: 11 4 2.5 4;
+}
+
+.bank circle {
+  fill: #ffd21f;
+  stroke: var(--ink);
+  stroke-width: 2.6;
+  cursor: grab;
+}
+
+.bank circle.da {
+  fill: #ff9d2e;
+}
+
+.f42-bank .m3d {
+  --hoch: 370px;
+}
+
+.f42-punkte.eins {
+  grid-template-columns: 1fr;
+  margin: 0;
+}
+
+.f42 .f42-tabelle {
+  grid-column: 1 / 3;
+  max-width: none;
+  margin: 0;
+  font-size: 0.92em;
+}
+
+.f42-tabelle span {
+  margin-right: 5px;
+  white-space: nowrap;
+}
+
+/* Beim Ziehen soll keine Schrift markiert werden */
+.bank,
+.sk,
+.m3d {
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+/* ---------- Panne ---------- */
+.f42-paar {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.f42-paar .m3d {
+  --hoch: 260px;
+}
+
+.sp-wahl.hoch {
+  flex-direction: column;
+}
+
+.inhalt .sp-wahl.hoch button {
+  text-align: left;
+  font-weight: 600;
+  font-size: 17px;
+}
+
+/* ---------- Materialwaage ---------- */
+.waage {
+  display: block;
+  width: 100%;
+}
+
+.waage .fuss,
+.waage .schale {
+  fill: #d8a05c;
+  stroke: var(--ink);
+  stroke-width: 3;
+  stroke-linejoin: round;
+}
+
+.waage .schale {
+  fill: #ffd21f;
+}
+
+.waage .seil {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 1.8;
+}
+
+.waage .balken {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 9;
+  stroke-linecap: round;
+}
+
+.waage .knopf {
+  fill: #ffd21f;
+  stroke: var(--ink);
+  stroke-width: 3;
+}
+
+.waage text {
+  fill: var(--ink);
+  font:
+    700 18px Poppins,
+    sans-serif;
+  text-anchor: middle;
+}
+
+.f42-material {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 7px;
+}
+
+.inhalt .f42-material button {
+  display: grid;
+  grid-template-columns: 26px 1fr;
+  align-items: center;
+  gap: 0 9px;
+  padding: 6px 10px;
+  border: var(--rand);
+  border-radius: 11px;
+  background: #fff;
+  color: var(--ink);
+  font:
+    500 16px/1.25 Poppins,
+    sans-serif;
+  text-align: left;
+}
+
+.f42-material i {
+  grid-row: 1 / 3;
+  width: 26px;
+  height: 26px;
+  border: 2.5px solid var(--ink);
+  border-radius: 50%;
+}
+
+.f42-material small {
+  color: #4f5c63;
+  font-size: 0.82em;
+}
+
+.inhalt .f42-material button:hover:not(:disabled) {
+  background: #ffe98a;
+}
+
+.inhalt .f42-material button.ja {
+  background: #bfe8a8;
+}
+
+.inhalt .f42-material button.nein {
+  opacity: 0.45;
+}
+
+/* ---------- Testlauf ---------- */
+.bahn {
+  --hoch: 360px;
+}
+
+.bahn .murmel {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.f42-laeufe {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: lauf;
+}
+
+.f42-laeufe li {
+  counter-increment: lauf;
+}
+
+.f42-laeufe li::before {
+  content: counter(lauf) ". Lauf: ";
+  font-weight: 700;
+}
+
+.f42-laeufe li.nicht {
+  color: #b3211a;
+}
+
+/* ---------- Handy und Tablet hochkant: alles untereinander ---------- */
+@media (max-width: 899px), (max-height: 519px) {
+  @container spiel (max-width: 600px) {
+    .f42-zwei,
+    .f42-bank {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .f42-zwei,
+    .f42-gross,
+    .f42-bank .m3d {
+      --hoch: 270px;
+    }
+
+    .f42-paar .m3d,
+    .f42-drei .m3d {
+      --hoch: 190px;
+    }
+
+    .f42-drei {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .f42-drei .f42-rechts {
+      grid-column: 1 / -1;
+    }
+
+    .f42-bank .f42-rechts,
+    .f42-bank .f42-tabelle {
+      grid-row: auto;
+      grid-column: auto;
+    }
+
+    .bank {
+      max-width: 260px;
+      margin: 0 auto;
+    }
+
+    .bahn {
+      --hoch: 330px;
+    }
+
+    .f42-punkte {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .f42 .f42-check {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 8px;
+      padding: 11px 14px 13px;
+    }
+
+    .f42-check form {
+      flex-wrap: wrap;
+    }
+  }
+
+  /* Bedienfeld: Die Liste kommt unter das Bild */
+  @container spiel (max-width: 520px) {
+    .obf {
+      grid-template: auto auto auto auto auto / minmax(0, 1fr);
+    }
+
+    .obf-leiste {
+      flex-wrap: wrap;
+    }
+
+    .obf-liste {
+      grid-row: 4;
+      border-top: 2px solid #b9c4ca;
+      border-right: 0;
+    }
+  }
+
+  .wkb {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .wkb-bild {
+    --hoch: 240px;
+  }
+
+  .wkb-dazu {
+    display: flex;
+    flex-wrap: wrap;
+  }
+
+  .wkb-fuss {
+    flex-wrap: wrap;
+  }
+
+  .wkb-fuss .satz {
+    flex: 1 0 100%;
+  }
+
+  .wkb-dialog header img {
+    display: none;
+  }
+
+  .wkb-dialog header p {
+    font-size: 15px;
+    line-height: 1.35;
+  }
+
+  .inhalt.wkb-dialog header button {
+    padding: 8px 12px;
+    font-size: 15px;
+  }
+}
+
+@container spiel (max-width: 400px) {
+  .m3d-wuerfel {
+    width: 84px;
+    height: 84px;
+  }
+
+  .f42-material {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .f42-bauliste li {
+    flex-wrap: wrap;
+  }
+}
+
+/* ---------- Kleines Tablet im Querformat: Hier soll alles ohne Scrollen auf die Seite passen ---------- */
+@media (min-width: 900px) and (min-height: 520px) {
+  @container spiel (max-width: 640px) {
+    .f42-zwei {
+      gap: 12px 16px;
+    }
+
+    .f42-rechts {
+      gap: 9px;
+    }
+
+    .f42 .m3d-wuerfel {
+      width: 78px;
+      height: 78px;
+    }
+
+    .f42-gross {
+      --hoch: 330px;
+    }
+
+    /* Aufgabe in Onshape: Bild und Auftrag oben, Modell-Check in einer Zeile darunter */
+    .f42-zwei:has(.f42-check) {
+      grid-template-columns: minmax(0, 0.84fr) minmax(0, 1fr);
+    }
+
+    .f42 .f42-zwei .f42-auftragsbild {
+      --hoch: 220px;
+    }
+
+    .f42-check:not(.frei) {
+      grid-template-columns: auto minmax(0, 1fr);
+      gap: 0 18px;
+      align-items: end;
+      padding: 8px 14px 11px;
+    }
+
+    .f42-check:not(.frei) h4 {
+      grid-column: 1 / -1;
+      margin: 0 0 3px;
+    }
+
+    .inhalt .f42-auftragsbild .m3d-blicke button {
+      padding: 2px 8px;
+      font-size: 14px;
+    }
+
+    .inhalt .f42 .auftrag .f42-knoepfe button {
+      min-height: 38px;
+      padding: 4px 10px;
+      font-size: 14.5px;
+    }
+
+    .f42-ergebnis {
+      margin-top: 9px;
+      padding: 6px 12px;
+      font-size: 0.93em;
+    }
+
+    /* Regler und Drehbank */
+    .f42-regler {
+      gap: 2px;
+      font-size: 0.94em;
+    }
+
+    .f42 .f42-werte {
+      margin: 0;
+    }
+
+    .f42-regler input {
+      height: 24px;
+    }
+
+    .f42-bank {
+      grid-template-columns: 190px minmax(0, 1fr);
+      gap: 8px 14px;
+    }
+
+    .f42-bank .m3d {
+      --hoch: 290px;
+    }
+
+    .f42-bank .f42-rechts {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      grid-row: 2;
+      grid-column: 1 / -1;
+      gap: 0 16px;
+    }
+
+    .f42-bank .f42-knoepfe {
+      flex-direction: column;
+      margin: 0;
+    }
+
+    .f42-bank .f42-tabelle {
+      grid-column: 1 / -1;
+    }
+
+    /* Zwei Modelle nebeneinander, darunter Liste oder Antworten */
+    .f42-drei {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px 14px;
+    }
+
+    .f42-drei .f42-rechts {
+      grid-column: 1 / -1;
+    }
+
+    .f42-drei .m3d,
+    .f42-paar .m3d {
+      --hoch: 178px;
+    }
+
+    .f42-zwei.panne {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+}

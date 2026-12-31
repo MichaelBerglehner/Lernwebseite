@@ -11,8 +11,9 @@ Diese Dateien machen aus den Inhalten die fertigen Seiten. Oben in jeder Datei s
 | `textverarbeitung/` | Modul 1.3: Aufträge in Word mit Word-Check, Schaukasten und Tempokurve über den Kacheln |
 | `bilder/` | Modul 1.5: die Pixakothek mit Museumssaal und Ermittlungsakte über den Kacheln |
 | `rechner/` | Modul 1.8: das Café Kabelsalat mit dem eigenen PC über den Kacheln, Modellrechner, Dateimanager |
-| `geschichten/` | Module 1.4, 1.6, 1.9 und 2.4.1: die Vogelpost, die Bienen-AG, der digitale Dschungel und die Murmelbahn über den Kacheln |
+| `geschichten/` | Module 1.4, 1.6, 1.9, 2.4.1 und 2.4.2: die Vogelpost, die Bienen-AG, der digitale Dschungel, die Murmelbahn und das Murmelrennen über den Kacheln |
 | `zeichnen/` | Modul 2.4.1: rechnet eckige Körper aus und zeichnet Raumbilder, Ansichten und Dreitafelbilder |
+| `modell/` | Modul 2.4.2: baut 3D-Modelle wie in Onshape, zeigt sie zum Drehen, liest STL-Dateien und vergleicht sie mit dem Auftrag |
 | `werkzeuge/` | kleine Werkzeuge in den Kacheln, zum Beispiel Morse-Übersetzer oder Box-Modell, eine Datei je Modul |
 | `pruefungen/` | Seite „Abschlussprüfungen“ mit Lösungsvideos und besonderen Aufgaben im Training |
 | `spiele/` | die acht Lernspiele, eine Datei je Spiel |
@@ -129,10 +130,11 @@ Diese Dateien machen aus den Inhalten die fertigen Seiten. Oben in jeder Datei s
 | `bienen.js` | Modul 1.6: die Wabe mit 21 Zellen, der Dienstausweis, die Zettel am Schwarzen Brett und das Zeugnis |
 | `dschungel.js` | Modul 1.9: die 14 Stationen mit den Augen im Dunkeln und die Nachrichten auf Flos Handy |
 | `murmelbahn.js` | Modul 2.4.1: die Bahn aus 14 Teilen, erst als Bauplan, dann aus Holz, „Murmel los!“, Burgis Bautagebuch und der Meisterbrief |
+| `filomena.js` | Modul 2.4.2: die Rennstrecke am Olympiaberg mit 14 Teilen, „Rennen starten“ mit vier Murmeln, Filomenas Spinnbuch und das Faden-Diplom |
 
-**Zeichen leichter oder schwerer verdienen:** In `geschichte.js` steht `GENUG = 0.7`. So viel muss man in einer Stunde lösen, damit sie zählt. Ab wann es die Urkunde gibt, steht in `vogelpost.js`, `bienen.js` und `dschungel.js` bei `urkunde` hinter `ab`, in `murmelbahn.js` bei `AB`.
+**Zeichen leichter oder schwerer verdienen:** In `geschichte.js` steht `GENUG = 0.7`. So viel muss man in einer Stunde lösen, damit sie zählt. Ab wann es die Urkunde gibt, steht in `vogelpost.js`, `bienen.js` und `dschungel.js` bei `urkunde` hinter `ab`, in `murmelbahn.js` und `filomena.js` bei `AB`.
 
-**Was ein Tier am Ende sagt:** In `vogelpost.js` bei `VOEGEL`, in `bienen.js` bei `KACHELN`, in `dschungel.js` bei `TIERE`, in `murmelbahn.js` bei `TEILE`. Dort stehen auch die Zettel am Schwarzen Brett, die Nachrichten an Flo und das Bautagebuch.
+**Was ein Tier am Ende sagt:** In `vogelpost.js` bei `VOEGEL`, in `bienen.js` bei `KACHELN`, in `dschungel.js` bei `TIERE`, in `murmelbahn.js` und `filomena.js` bei `TEILE`. Dort stehen auch die Zettel am Schwarzen Brett, die Nachrichten an Flo, das Bautagebuch und das Spinnbuch.
 
 ## zeichnen
 
@@ -144,6 +146,19 @@ Diese Dateien machen aus den Inhalten die fertigen Seiten. Oben in jeder Datei s
 | `raster.js` | digitale Rasterskizze auf Karopapier oder Dreieckspapier, mit Prüfung |
 
 **Neuer Körper:** Ein Quader 60 × 40 × 30 (Breite, Höhe, Tiefe) mit einer Nut heißt in `modul-2-4-1.js` zum Beispiel `quader(60, 40, 30, nut(20, 20, 15))`. Oben in der Datei steht, welche Veränderungen es gibt. Alle Bilder und Lösungen rechnet die Webseite daraus selbst aus.
+
+## modell
+
+| Datei | Aufgabe |
+| --- | --- |
+| `bauen.js` | baut aus einem Bauplan ein 3D-Modell: Skizze, austragen, rotieren, ausformen, Material dazu oder weg |
+| `maler.js` | malt das Modell im Comicstil, ohne Grafikkarte |
+| `fenster.js` | das Fenster dazu: drehen, zoomen, Ansichtswürfel, Maße, Skizze und Ebenen, Druck-Film mit Filomena |
+| `stl.js` | liest STL- und 3MF-Dateien und schreibt STL |
+| `pruefen.js` | der Modell-Check: vergleicht Volumen oder Modell mit dem Auftrag und sagt, ob man etwas drucken kann |
+| `werkbank.js` | „Ohne Konto bauen“: ein ganz kleines CAD-Programm für alle, die kein Konto bei Onshape haben |
+
+**Neues Teil:** Ein Bauplan ist eine Liste von Schritten, so wie die Feature-Liste in Onshape. Ein Quader 60 × 30 × 40 heißt `[{ tu: "austragen", auf: "oben", form: { rechteck: [0, 0, 60, 30] }, tiefe: 40 }]`. Oben in `bauen.js` steht, was alles möglich ist. Bild, Lösung und Modell-Check entstehen daraus von selbst.
 
 ## pruefungen
 
@@ -188,5 +203,5 @@ Diese Dateien machen aus den Inhalten die fertigen Seiten. Oben in jeder Datei s
 ## Gut zu wissen
 
 - Die Seiten laden die Dateien in einer festen Reihenfolge, sie steht unten in jeder HTML-Datei.
-- Hinter jedem Namen steht dort eine Versionsnummer, zum Beispiel `?v=63`. Zählt man sie überall hoch, holen sich alle Browser sofort die neue Fassung. Ohne das dauert es bis zu zehn Minuten.
-- Nichts wird verschickt. Auf dem Gerät speichern nur der Tippberg (Spielstand), die Linie 1.7 (Stempel), der Ardubot-Führerschein (Felder, Sterne, Programme), das Studio GBR (Aufträge, Tempo, Sterne), die Pixakothek (Bilder, Spuren), das Café Kabelsalat (Teile, Farben), die Vogelpost, die Bienen-AG, der Dschungel und die Murmelbahn (Stunden) und das Üben für die Mathematikprüfung (Fahnen) etwas, und auch das nur, wenn man das Häkchen dafür setzt. Videos von YouTube laden erst nach einem Klick.
+- Hinter jedem Namen steht dort eine Versionsnummer, zum Beispiel `?v=64`. Zählt man sie überall hoch, holen sich alle Browser sofort die neue Fassung. Ohne das dauert es bis zu zehn Minuten.
+- Nichts wird verschickt. Auf dem Gerät speichern nur der Tippberg (Spielstand), die Linie 1.7 (Stempel), der Ardubot-Führerschein (Felder, Sterne, Programme), das Studio GBR (Aufträge, Tempo, Sterne), die Pixakothek (Bilder, Spuren), das Café Kabelsalat (Teile, Farben), die Vogelpost, die Bienen-AG, der Dschungel, die Murmelbahn und das Murmelrennen (Stunden) und das Üben für die Mathematikprüfung (Fahnen) etwas, und auch das nur, wenn man das Häkchen dafür setzt. Videos von YouTube laden erst nach einem Klick.

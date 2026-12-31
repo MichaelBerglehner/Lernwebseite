@@ -19,7 +19,7 @@ Jeder Ordner hat eine eigene kurze Anleitung. Sie erscheint, wenn du ihn anklick
 | [`word/`](word) | Word-Dateien zum Herunterladen (Module 1.1 und 1.3) |
 | [`powerpoint/`](powerpoint) | PowerPoint-Dateien zum Herunterladen (Modul 1.7) |
 | [`uebung/`](uebung) | Probeprüfung zu Modul 2.8.4 und Dateien für das Training zur IT-Prüfung |
-| [`druckteile/`](druckteile) | Teile aus Modul 2.4.1 für den 3D-Drucker |
+| [`druckteile/`](druckteile) | Teile aus den Modulen 2.4.1 und 2.4.2 für den 3D-Drucker |
 | `medien/` | Ton und Film für Modul 2.8.4, beide selbst erzeugt |
 | [`arduino/`](arduino) | Grundprogramm für den Ardubot (Modul 1.2) |
 | [`css/`](css) | Aussehen: Farben, Größen, Abstände |
@@ -41,6 +41,7 @@ Die Seiten selbst liegen hier oben:
 | [`blockwerkstatt.html`](blockwerkstatt.html) | Blockwerkstatt ohne Aufgabe: Ardubot, Strand, Disco und Schnecke |
 | [`ardubot.html`](ardubot.html) | Ardubots vorbereiten, testen und einstellen. Für Lehrkräfte, der Link steht in Modul 1.2 unter den Kacheln. |
 | [`murmelbahn.html`](murmelbahn.html) | Murmelbahn vorbereiten: Zeichenblätter, Lösungen und Teile für den 3D-Drucker. Für Lehrkräfte, der Link steht in Modul 2.4.1 über den Kacheln. |
+| [`murmelrennen.html`](murmelrennen.html) | Murmelrennen vorbereiten: Konten bei Onshape, Planungsblätter, Druckdateien und Aufbau der Klassenbahn. Für Lehrkräfte, der Link steht in Modul 2.4.2 über den Kacheln. |
 | [`tipptest.html`](tipptest.html) | Tipptest erstellen, im Browser oder in Word schreiben und auswerten. Für Lehrkräfte, der Link steht in den Modulen 1.1 und 1.3 unter den Kacheln. |
 | [`test.html`](test.html) | Öffnet am Tablet einen Leistungsnachweis, den du verteilt hast: www.herrberglehner.de/test. Hier steht kein Test, die Schüler wählen ihre heruntergeladene Datei aus. Die Seite ist nirgends verlinkt. |
 | [`impressum.html`](impressum.html), [`datenschutz.html`](datenschutz.html) | Impressum und Datenschutzerklärung |
@@ -62,13 +63,15 @@ Die Seiten selbst liegen hier oben:
 | Verdächtige und Spuren in Modul 1.5 | [`js/bilder/pixakothek.js`](js/bilder/pixakothek.js): ganz oben `LEUTE` und `SPUREN` |
 | Tiere und Nachrichten in Modul 1.9 | [`js/geschichten/dschungel.js`](js/geschichten/dschungel.js): ganz oben `TIERE` |
 | Bienen und Zettel am Schwarzen Brett in Modul 1.6 | [`js/geschichten/bienen.js`](js/geschichten/bienen.js): ganz oben `KACHELN` und `BERUFE` |
-| Tier links neben den Aufgaben (Module 1.1 bis 1.9 und 2.4.1) | [`inhalte/informatik/`](inhalte/informatik): bei der Kachel oder beim Schritt hinter `figur`. Die Tiere liegen in [`bilder/figuren/`](bilder/figuren). |
+| Tier links neben den Aufgaben (Module 1.1 bis 1.9, 2.4.1 und 2.4.2) | [`inhalte/informatik/`](inhalte/informatik): bei der Kachel oder beim Schritt hinter `figur`. Die Tiere liegen in [`bilder/figuren/`](bilder/figuren). |
 | Link zur Webseite der Schule | [`index.html`](index.html): nach `gbr.m-bildung.de` suchen, die Adresse kommt dreimal vor |
 | Vögel und Nachricht in Modul 1.4 | [`js/geschichten/vogelpost.js`](js/geschichten/vogelpost.js): ganz oben `NACHRICHT` und `VOEGEL` |
 | Spiele, Dateien und Programme in Modul 1.8 | [`inhalte/informatik/modul-1-8.js`](inhalte/informatik/modul-1-8.js): nach `daten` suchen |
 | Welches Teil gibt es nach welcher Stunde in Modul 1.8? | [`js/rechner/werkstatt.js`](js/rechner/werkstatt.js): ganz oben `TEILE` |
 | Burgis Bautagebuch und die Sätze am Ende jeder Stunde in Modul 2.4.1 | [`js/geschichten/murmelbahn.js`](js/geschichten/murmelbahn.js): ganz oben `TEILE` |
 | Maße der Teile für das Zeichenbrett in Modul 2.4.1 | [`inhalte/informatik/modul-2-4-1.js`](inhalte/informatik/modul-2-4-1.js): ganz oben `TEILE`. Danach müssen auch Zeichenblätter, Lösungen und Druckteile neu erzeugt werden, das macht am besten Claude. |
+| Filomenas Spinnbuch und die Sätze am Ende jeder Stunde in Modul 2.4.2 | [`js/geschichten/filomena.js`](js/geschichten/filomena.js): ganz oben `TEILE` |
+| Aufträge für Onshape in Modul 2.4.2 | [`inhalte/informatik/modul-2-4-2.js`](inhalte/informatik/modul-2-4-2.js): Maße ganz oben bei `TEILE`, Texte bei `auftrag` und `schritte` |
 | Schrift beim Tippen (Consolas oder Courier New) | [`css/grundlagen.css`](css/grundlagen.css): nach `--tippen` suchen |
 | Texte zum Abtippen im Tippberg | [`inhalte/informatik/modul-1-1.js`](inhalte/informatik/modul-1-1.js): nach `runden` suchen |
 | Hefteinträge und Aufgaben in Mathematik | [`inhalte/mathe/`](inhalte/mathe), eine Datei je Klasse |

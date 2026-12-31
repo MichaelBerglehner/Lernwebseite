@@ -23,7 +23,8 @@ Diese Programme bedienen die Webseite automatisch und melden, wenn etwas nicht s
 | `modul-1-7.py` | Folien-Check in Modul 1.7 mit fertigen und unfertigen PowerPoint-Dateien, alle Werkzeuge, Uhr, Stempel und Urkunde (die Lösungen stehen in `loese-1-7.js`) |
 | `modul-1-8.py` | alle Spiele in Modul 1.8, zuerst mit Fehlern, dann richtig, dazu Werkbank, Code, Einschalten und Gesellenbrief. Mit Zahlen dahinter nur diese Stunden (die Lösungswege stehen in `loese-1-8.js` und `loese-dateien.js`). |
 | `modul-2-4-1.py` | alle Spiele in Modul 2.4.1 mit der Maus, die Rechnung mit den Körpern, die Murmelbahn mit verschieden vielen Teilen und die Dateien für den 3D-Drucker. Mit Zahlen dahinter nur diese Stunden, mit `1024x690` in dieser Bildschirmgröße. |
-| `geschichten.py` | alle Spiele in den Modulen 1.4, 1.6 und 1.9, zuerst mit Fehlern, dann richtig, dazu Übersicht, Code, Merken und Urkunde, auch in Modul 2.4.1. Mit `1.4 bilder` dahinter gibt es Bilder von jedem Spiel (die Lösungswege stehen in `loese-geschichten.js`). |
+| `modul-2-4-2.py` | alle Spiele in Modul 2.4.2 mit der Maus, Rauminhalt aller Teile, Modell-Check mit richtigen und falschen Dateien, Werkbank, Murmelrennen und Druckdateien. Mit Zahlen dahinter nur diese Stunden, mit `check`, `werkbank`, `rennen` oder `druck` nur dieser Teil. |
+| `geschichten.py` | alle Spiele in den Modulen 1.4, 1.6 und 1.9, zuerst mit Fehlern, dann richtig, dazu Übersicht, Code, Merken und Urkunde, auch in den Modulen 2.4.1 und 2.4.2. Mit `1.4 bilder` dahinter gibt es Bilder von jedem Spiel (die Lösungswege stehen in `loese-geschichten.js`). |
 | `vektor-und-pixelwerkstatt.py` | alle Aufträge in Modul 2.8.1 |
 | `webwerkstatt.py` | alle Aufträge in Modul 2.8.4 |
 | `test-….js` | Rechenteile einzeln: Antworten, Excel-Formeln, Python, Netzwerk, Datenbankabfragen |

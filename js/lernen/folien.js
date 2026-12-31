@@ -74,6 +74,8 @@ const FOLIEN = (() => {
       '<path d="M6 6h9l4 5h9l4-5h10v14H32l-4 5h-9l-4-5H6z"/><path class="v" d="M6 24h9l4 5h9l4-5h10v14H32l-4 5h-9l-4-5H6z"/>',
     ardubot:
       '<path d="M7 44V27C7 12 14 4 24 4s17 8 17 23v17l-8-6H15z"/><circle class="v" cx="17" cy="22" r="4.5"/><circle class="v" cx="31" cy="22" r="4.5"/><path d="M17 31q7 5 14 0" fill="none"/>',
+    onshape:
+      '<path d="M6 15L24 6l18 9v18l-18 9L6 33z"/><path class="v" d="M6 15l18 9v18L6 33z"/><path d="M24 24l18-9" fill="none"/>',
     netz: '<path d="M24 14v10M12 34v-8h24v8"/><rect class="v" x="15" y="4" width="18" height="12" rx="3"/><rect class="v" x="3" y="32" width="18" height="12" rx="3"/><rect class="v" x="27" y="32" width="18" height="12" rx="3"/>',
     programm:
       '<rect x="4" y="5" width="40" height="29" rx="4"/><path d="M16 43h16M24 34v9"/><path class="v" d="M20 12l13 7-6 1.6 3.6 6-3 1.8-3.6-6-4 4.4z"/>',

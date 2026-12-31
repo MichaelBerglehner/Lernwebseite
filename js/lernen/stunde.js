@@ -217,7 +217,7 @@ const STUNDE = (() => {
     film: s =>
       `${absatz(s.text || [])}<div class="film${s.filme.length > 1 ? " mehrere" : ""}"><div class="film-bild"></div>${s.filme.length > 1 ? `<div class="film-wahl">${s.filme.map(([n, , l], i) => `<button type="button" aria-pressed="${!i}">${n}<small>${l}</small></button>`).join("")}</div>` : ""}</div><p class="quelle">Das Video startet nicht? <a target="_blank" rel="noopener">Direkt bei YouTube öffnen</a></p>`,
     auftrag: s =>
-      `${absatz(s.text || [])}${s.dateien ? `<p class="ziele">${s.dateien.map(([n, u]) => `<a class="laden" href="${u}"${/\.pdf$/.test(u) ? ' target="_blank" rel="noopener"' : " download"}>${n}</a>`).join("")}</p>` : ""}<ol>${s.liste.map(m => `<li>${m}</li>`).join("")}</ol>`,
+      `${s.bild ? `<div class="mit-bild"><img class="gross-bild" src="${s.bild}" alt="${s.alt || ""}"><div>` : ""}${absatz(s.text || [])}${s.dateien ? `<p class="ziele">${s.dateien.map(([n, u]) => `<a class="laden" href="${u}"${/\.pdf$/.test(u) ? ' target="_blank" rel="noopener"' : " download"}>${n}</a>`).join("")}</p>` : ""}<ol>${s.liste.map(m => `<li>${m}</li>`).join("")}</ol>${s.bild ? "</div></div>" : ""}`,
   };
 
   html.excel = html.blatt;

@@ -1,6 +1,6 @@
 /* Informatik: alle Module mit Nummer, Titel und Bild.
 
-   Zwölf Module haben eine eigene Datei mit allen Kacheln: 1.1 bis 1.9, 2.4.1, 2.8.1 und 2.8.4.
+   Dreizehn Module haben eine eigene Datei mit allen Kacheln: 1.1 bis 1.9, 2.4.1, 2.4.2, 2.8.1 und 2.8.4.
    Sie heißt zum Beispiel modul-1-4.js.
    Die anderen Module haben hier drei kurze Aufgaben, bis sie ausgebaut werden.
    In welcher Klasse ein Modul drankommt, steht in klassen.js.
@@ -122,19 +122,8 @@ i241: {
   // Die Kacheln stehen in modul-2-4-1.js.
 },
 i242: {
-  nr: "2.4.2", titel: "Grundlagen des Computer Aided Design", bild: "bilder/informatik/i242.svg", info: "Skizze, Extrusion, 3D-Körper", zeichen: "3D",
-  merke: [
-    "Aus einer 2D-Skizze entsteht durch Extrusion ein 3D-Körper.",
-    "Boolesche Operationen: vereinigen, abziehen, Schnittmenge.",
-    "In einer Baugruppe werden mehrere Bauteile zusammengesetzt.",
-  ],
-  beispiel: ["Platte mit Bohrung", "Rechteck zeichnen und extrudieren", "Zylinder abziehen"],
-  aufgaben: [
-    ["Wie heißt der Schritt von der Skizze zum Körper durch „Hochziehen“?", ["*Extrusion", "Bemaßung", "Rotation"], "Die Fläche wird in die Höhe gezogen."],
-    ["Wie entsteht eine Bohrung?", ["Zylinder vereinigen", "*Zylinder abziehen", "Zylinder kopieren"], "Das Material des Zylinders wird entfernt."],
-    ["Wie nennt man mehrere zusammengesetzte Bauteile?", "Baugruppe", "Bauteile bilden zusammen eine Baugruppe."],
-  ],
-  videos: [],
+  nr: "2.4.2", titel: "Grundlagen des Computer Aided Design", bild: "bilder/informatik/i242.svg", rahmen: "Filomena spinnt", info: "3D-Modelle in Onshape, 3D-Druck", zeichen: "3D",
+  // Die Kacheln stehen in modul-2-4-2.js.
 },
 i246: {
   nr: "2.4.6", titel: "Produktentwicklung", bild: "bilder/informatik/i246.svg", info: "Von der Idee zum gedruckten 3D-Modell", zeichen: "Idee",
