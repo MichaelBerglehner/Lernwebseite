@@ -11,6 +11,7 @@
      wuerfel     false: kein Ansichtswürfel. knoepfe: false: keine Knöpfe darunter
      platte      true: Druckplatte unter dem Modell
      fest        true: lässt sich nicht drehen
+     spinne      false: Filomenas Bild für den Druck-Film nicht laden
      blick0      Blick, für den die Größe ausgerechnet wird. Sonst zählt blick.
      tipp        ([x, y]) => … nach einem Klick ohne Drehen, bei der Eingabetaste kommt null
      danach      (ctx, P) => … malt etwas darüber, P rechnet einen Punkt im Raum in Bildpunkte um
@@ -77,7 +78,7 @@ const FENSTER = (() => {
     let M = null; // { flaechen, netz, g, mitte, R }
     let bisZ = null;
     el.classList.add("m3d");
-    el.innerHTML = `<div class="m3d-feld"><canvas tabindex="0" role="img" aria-label="${o.name || "3D-Modell"}. Mit den Pfeiltasten drehst du es."></canvas><svg class="m3d-wuerfel" viewBox="-52 -52 104 104" role="group" aria-label="Ansichtswürfel"></svg><img class="m3d-spinne" src="bilder/figuren/filomena-druckt.svg" alt="" hidden></div>${
+    el.innerHTML = `<div class="m3d-feld"><canvas tabindex="0" role="img" aria-label="${o.name || "3D-Modell"}. Mit den Pfeiltasten drehst du es."></canvas><svg class="m3d-wuerfel" viewBox="-52 -52 104 104" role="group" aria-label="Ansichtswürfel"></svg><img class="m3d-spinne"${o.spinne === false ? "" : ' src="bilder/figuren/filomena-druckt.svg"'} alt="" hidden></div>${
       o.knoepfe
         ? `<div class="m3d-blicke" role="group" aria-label="Ansicht">${[
             ["Vorn", 0, 0],

@@ -2,6 +2,7 @@
 
    PRUEFEN.vergleich(soll, ist, o)   Liegt das Modell anders da oder verschoben, wird es passend gedreht.
        → { gut, text: [Sätze], gemein, zuviel, fehlt }   die letzten drei sind Flächen zum Anzeigen
+       o: { volumen, fallen } wie unten, fest: true, wenn das Modell schon richtig liegt und nicht gedreht werden soll
    PRUEFEN.volumen(text, auftrag)    → { gut, text } für die Zahl aus Onshape.
        auftrag: { plan, volumen, fallen }  volumen: genauer Wert, wenn runde Teile dabei sind
                 fallen: [[Volumen oder Bauplan, Rat], …] typische Fehler
@@ -108,6 +109,16 @@ const PRUEFEN = (() => {
     return best;
   }
 
+  // Rauminhalt, in dem sich zwei Modelle unterscheiden, so wie sie gerade liegen
+  function ohneDrehen(A, B, m, R) {
+    const S = saeulen(B, m, 2, R);
+    const summe = saeulen(A, m, 2, R).reduce(
+      (s, a, i) => s + unterschied(a, S[i]).reduce((x, y) => x + y),
+      0,
+    );
+    return summe * ((2 * R) / N) ** 2;
+  }
+
   // Bei sehr feinen Modellen dauert die genaue Rechnung zu lange. Dann zeigen kleine Klötze, wo etwas nicht stimmt.
   function kloetze(G, S, m, R) {
     const [A, B] = [saeulen(G, m, 2, R), saeulen(S, m, 2, R)];
@@ -187,16 +198,20 @@ const PRUEFEN = (() => {
 
     // 2. In welcher Lage passt es am besten?
     const R = (Math.max(...ms, ...mi) / 2) * 1.0137;
-    const sollS = saeulen(soll.flaechen, mitteVon(gs), 2, R);
-    const istS = [0, 1, 2].map(a => saeulen(F, mitteVon(gi), a, R));
-    // saeulen() legt bei Achse 2 zuerst x, dann y ab. Das passt zu den Rasterpunkten in lage().
-    const L = lage(sollS, istS, R);
-    const neu = L.L.map(([a]) => mi[a]);
     const [cs, ci] = [mitteVon(gs), mitteVon(gi)];
+    // saeulen() legt bei Achse 2 zuerst x, dann y ab. Das passt zu den Rasterpunkten in lage().
+    const L = o.fest
+      ? { ...LAGEN[0], w: ohneDrehen(soll.flaechen, F, cs, R * 1.4) }
+      : lage(
+          saeulen(soll.flaechen, cs, 2, R),
+          [0, 1, 2].map(a => saeulen(F, ci, a, R)),
+          R,
+        );
+    const neu = L.L.map(([a]) => mi[a]);
     // Stimmt eine Länge nicht, liegt das Modell vielleicht links, rechts oder in der Mitte am besten an
-    const schieb = [0, 0, 0];
+    const schieb = o.fest ? ci.map((x, i) => x - cs[i]) : [0, 0, 0];
     const lagern = () => p => L.L.map(([a, v], i) => cs[i] + v * (p[a] - ci[a]) + schieb[i]);
-    if (!L.spiegel)
+    if (!L.spiegel && !o.fest)
       for (let i = 0; i < 3; i++) {
         const d = (neu[i] - ms[i]) / 2;
         if (Math.abs(d) < 0.02) continue;

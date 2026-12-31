@@ -7,6 +7,10 @@
      start      Bauplan, mit dem es losgeht. Ohne start ist die Werkbank leer.
      geschafft  wird aufgerufen, wenn das Modell zum Ziel passt. Bekommt { flaechen }.
      pruefe     (modell) → { ok, text } statt ziel, wenn es nur Regeln gibt
+     geaendert  (Schritte, modell) → … nach jeder Änderung. Die Schritte passen später wieder in liste
+     liste      Schritte statt start, um dort weiterzubauen
+     zeichen    (Befehl) → Adresse des Bildes, wenn die Werkbank nicht auf der Lernwebseite läuft
+     speichern  false: kein Knopf für die STL-Datei
    WERKBANK.auf(o)  öffnet die Werkbank in einem großen Fenster über der Seite */
 const WERKBANK = (() => {
   const EBENE = { oben: "Top (oben)", vorn: "Front (vorn)", rechts: "Right (rechts)" };
@@ -153,22 +157,26 @@ const WERKBANK = (() => {
   };
 
   function bank(el, o = {}) {
-    let L = felder(o.start || []);
+    let L = o.liste ? o.liste.map(s => ({ ...s })) : felder(o.start || []);
+    const zeichen = o.zeichen || (k => `bilder/filomena/befehle/${k}.svg`);
     let wahl = L.length - 1;
     let modell = { flaechen: [], teile: [] };
     el.classList.add("wkb");
     el.innerHTML = `<div class="wkb-liste"><h4>Feature-Liste</h4><ol></ol><div class="wkb-dazu">${Object.keys(
       TU,
     )
-      .map(
-        k =>
-          `<button type="button" data-tu="${k}"><img src="bilder/filomena/befehle/${k}.svg" alt="">${TU[k]}</button>`,
-      )
+      .map(k => `<button type="button" data-tu="${k}"><img src="${zeichen(k)}" alt="">${TU[k]}</button>`)
       .join(
         "",
-      )}</div></div><div class="wkb-bild"></div><form class="wkb-werte" autocomplete="off"></form><div class="wkb-fuss"><p class="satz" role="status">Wähle links einen Befehl. Der erste Körper entsteht.</p>${o.ziel || o.pruefe ? '<button type="button" class="pr">Prüfen</button>' : ""}<button type="button" class="hell stl">Als STL speichern</button></div>`;
+      )}</div></div><div class="wkb-bild"></div><form class="wkb-werte" autocomplete="off"></form><div class="wkb-fuss"><p class="satz" role="status">Wähle links einen Befehl. Der erste Körper entsteht.</p>${o.ziel || o.pruefe ? '<button type="button" class="pr">Prüfen</button>' : ""}${o.speichern === false ? "" : '<button type="button" class="hell stl">Als STL speichern</button>'}</div>`;
     const q = s => el.querySelector(s);
-    const f = FENSTER(q(".wkb-bild"), { modell, raum: LEER, ebene: "alle", name: "Dein Modell" });
+    const f = FENSTER(q(".wkb-bild"), {
+      modell,
+      raum: LEER,
+      ebene: "alle",
+      name: "Dein Modell",
+      spinne: !o.zeichen,
+    });
     const satz = (t, art = "") => {
       const s = q(".satz");
       s.className = "satz " + art;
@@ -178,7 +186,7 @@ const WERKBANK = (() => {
     function liste() {
       q("ol").innerHTML = L.map(
         (s, i) =>
-          `<li class="${i == wahl ? "da" : ""}"><button type="button" data-i="${i}"><img src="bilder/filomena/befehle/${s.tu}.svg" alt=""><span><b>${TU[s.tu]} ${i + 1}</b>${{ neu: "Neu:", dazu: "+", weg: "−" }[i ? s.was : "neu"]} ${FORM[s.form]}</span></button><button type="button" class="wkb-weg" data-weg="${i}" aria-label="${TU[s.tu]} ${i + 1} löschen">×</button></li>`,
+          `<li class="${i == wahl ? "da" : ""}"><button type="button" data-i="${i}"><img src="${zeichen(s.tu)}" alt=""><span><b>${TU[s.tu]} ${i + 1}</b>${{ neu: "Neu:", dazu: "+", weg: "−" }[i ? s.was : "neu"]} ${FORM[s.form]}</span></button><button type="button" class="wkb-weg" data-weg="${i}" aria-label="${TU[s.tu]} ${i + 1} löschen">×</button></li>`,
       ).join("");
       q("li.da")?.scrollIntoView({ block: "nearest" });
     }
@@ -233,6 +241,7 @@ const WERKBANK = (() => {
       if (i >= 0) return satz(`Schritt ${i + 1}: ${fehler[i]}`, "nein");
       try {
         modell = L.length ? BAUEN.baue(L.map(schritt)) : { flaechen: [], teile: [] };
+        o.geaendert?.(L, modell);
       } catch (e) {
         return satz("Aus diesen Werten kann Filomena nichts bauen. Kreuzen sich Linien?", "nein");
       }
