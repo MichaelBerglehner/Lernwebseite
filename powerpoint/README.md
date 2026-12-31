@@ -1,6 +1,6 @@
 # PowerPoint-Dateien
 
-Alle Dateien gehören zu Modul 1.7. Texte und Bilder sind selbst gemacht.
+Texte und Bilder sind selbst gemacht. Die ersten Dateien gehören zu Modul 1.7.
 
 | Datei | Wofür? |
 | --- | --- |
@@ -9,6 +9,8 @@ Alle Dateien gehören zu Modul 1.7. Texte und Bilder sind selbst gemacht.
 | `muenchen-6.pptx` | die fertige Präsentation nach Kachel 6. Sie ist auf der Webseite nicht verlinkt. |
 | `karls-katastrophe.pptx` | Kachel 4: misslungene Folien zum Verbessern |
 | `geruest-eigenes-thema.pptx` | Kachel 11: Gerüst für das eigene Thema, als Hilfe |
+| `IT-2-8-5-rundgang.pptx` | Modul 2.8.5: Gerüst für einen Rundgang zum Anklicken, Knöpfe und Links sind schon da |
+| `IT-2-8-5-quiz.pptx` | Modul 2.8.5: Gerüst für ein Quiz zum Anklicken |
 
 **Datei austauschen:** Eigene Datei mit demselben Namen hier hochladen. Danach am besten in der Kachel mit dem Folien-Check prüfen, ob noch alles passt.
 

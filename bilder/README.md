@@ -18,6 +18,7 @@
 | `bienen/` | Modul 1.6: die Tiere der Bienen-AG und Zeichnungen zu den Erklärungen. Alles ist selbst gezeichnet. |
 | `murmelbahn/` | Modul 2.4.1: technische Zeichnungen und Szenen aus dem Baubüro. Die Zeichnungen sind aus den Maßen der Teile berechnet, nicht von Hand gemalt. |
 | `filomena/` | Modul 2.4.2: Szenen am Olympiaberg, 3D-Modelle, Zeichen für die Befehle (`befehle/`). Alles ist selbst gezeichnet, ohne das Logo und die Zeichen von Onshape. |
+| `projekt/` | Modul 2.8.5: der Bau der Erdmännchen (`bau-grund.svg`, `kammer-1.svg` bis `kammer-14.svg`), Bilder zu den Aufträgen (`a-…`) und Zeichnungen zu den Erklärungen. Alles ist selbst gezeichnet. |
 | [`web/`](web) | Zeichnungen für eigene Webseiten der Schülerinnen und Schüler |
 | [`werkstatt/`](werkstatt) | Fotos und Skizzen zum Üben, mit Quellenangaben |
 | `schullogo.png` | Logo der Schule an der Turnhalle auf der Titelseite |

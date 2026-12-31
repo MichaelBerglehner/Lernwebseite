@@ -11,8 +11,9 @@ Diese Dateien machen aus den Inhalten die fertigen Seiten. Oben in jeder Datei s
 | `textverarbeitung/` | Modul 1.3: Aufträge in Word mit Word-Check, Schaukasten und Tempokurve über den Kacheln |
 | `bilder/` | Modul 1.5: die Pixakothek mit Museumssaal und Ermittlungsakte über den Kacheln |
 | `rechner/` | Modul 1.8: das Café Kabelsalat mit dem eigenen PC über den Kacheln, Modellrechner, Dateimanager |
-| `geschichten/` | Module 1.4, 1.6, 1.9, 2.4.1 und 2.4.2: die Vogelpost, die Bienen-AG, der digitale Dschungel, die Murmelbahn und das Murmelrennen über den Kacheln |
+| `geschichten/` | Module 1.4, 1.6, 1.9, 2.4.1, 2.4.2 und 2.8.5: die Vogelpost, die Bienen-AG, der digitale Dschungel, die Murmelbahn, das Murmelrennen und der Bau der Erdmännchen über den Kacheln |
 | `zeichnen/` | Modul 2.4.1: rechnet eckige Körper aus und zeichnet Raumbilder, Ansichten und Dreitafelbilder |
+| `projekt/` | Modul 2.8.5: die Projektmappe mit allen Blättern und das Prägewerk für den 3D-Drucker |
 | `modell/` | Modul 2.4.2: baut 3D-Modelle wie in Onshape, zeigt sie zum Drehen, liest STL-Dateien und vergleicht sie mit dem Auftrag |
 | `werkzeuge/` | kleine Werkzeuge in den Kacheln, zum Beispiel Morse-Übersetzer oder Box-Modell, eine Datei je Modul |
 | `pruefungen/` | Seite „Abschlussprüfungen“ mit Lösungsvideos und besonderen Aufgaben im Training |
@@ -131,10 +132,11 @@ Diese Dateien machen aus den Inhalten die fertigen Seiten. Oben in jeder Datei s
 | `dschungel.js` | Modul 1.9: die 14 Stationen mit den Augen im Dunkeln und die Nachrichten auf Flos Handy |
 | `murmelbahn.js` | Modul 2.4.1: die Bahn aus 14 Teilen, erst als Bauplan, dann aus Holz, „Murmel los!“, Burgis Bautagebuch und der Meisterbrief |
 | `filomena.js` | Modul 2.4.2: die Rennstrecke am Olympiaberg mit 14 Teilen, „Rennen starten“ mit vier Murmeln, Filomenas Spinnbuch und das Faden-Diplom |
+| `bau.js` | Modul 2.8.5: der Bau mit 14 Kammern, „Wachwechsel!“ mit vier Erdmännchen, die Tafel mit dem eigenen Projekt und die Urkunde |
 
-**Zeichen leichter oder schwerer verdienen:** In `geschichte.js` steht `GENUG = 0.7`. So viel muss man in einer Stunde lösen, damit sie zählt. Ab wann es die Urkunde gibt, steht in `vogelpost.js`, `bienen.js` und `dschungel.js` bei `urkunde` hinter `ab`, in `murmelbahn.js` und `filomena.js` bei `AB`.
+**Zeichen leichter oder schwerer verdienen:** In `geschichte.js` steht `GENUG = 0.7`. So viel muss man in einer Stunde lösen, damit sie zählt. Ab wann es die Urkunde gibt, steht in `vogelpost.js`, `bienen.js` und `dschungel.js` bei `urkunde` hinter `ab`, in `murmelbahn.js`, `filomena.js` und `bau.js` bei `AB`.
 
-**Was ein Tier am Ende sagt:** In `vogelpost.js` bei `VOEGEL`, in `bienen.js` bei `KACHELN`, in `dschungel.js` bei `TIERE`, in `murmelbahn.js` und `filomena.js` bei `TEILE`. Dort stehen auch die Zettel am Schwarzen Brett, die Nachrichten an Flo, das Bautagebuch und das Spinnbuch.
+**Was ein Tier am Ende sagt:** In `vogelpost.js` bei `VOEGEL`, in `bienen.js` bei `KACHELN`, in `dschungel.js` bei `TIERE`, in `murmelbahn.js` und `filomena.js` bei `TEILE`, in `bau.js` bei `KAMMERN`. Dort stehen auch die Zettel am Schwarzen Brett, die Nachrichten an Flo, das Bautagebuch und das Spinnbuch.
 
 ## zeichnen
 
@@ -146,6 +148,20 @@ Diese Dateien machen aus den Inhalten die fertigen Seiten. Oben in jeder Datei s
 | `raster.js` | digitale Rasterskizze auf Karopapier oder Dreieckspapier, mit Prüfung |
 
 **Neuer Körper:** Ein Quader 60 × 40 × 30 (Breite, Höhe, Tiefe) mit einer Nut heißt in `modul-2-4-1.js` zum Beispiel `quader(60, 40, 30, nut(20, 20, 15))`. Oben in der Datei steht, welche Veränderungen es gibt. Alle Bilder und Lösungen rechnet die Webseite daraus selbst aus.
+
+## projekt
+
+| Datei | Aufgabe |
+| --- | --- |
+| `mappe.js` | die Daten der Projektmappe: ändern, als Datei speichern, wieder öffnen, auf Wunsch im Browser merken |
+| `blaetter.js` | die 14 Blätter vom Team bis zum Rückblick und das große Fenster mit den Reitern |
+| `ausdruck.js` | macht aus der Mappe eine HTML-Datei zum Abgeben und Drucken, dazu das Standschild für die Messe |
+| `praegewerk.js` | aus einer Zeichnung oder einem Wort wird ein Anhänger, eine Medaille, eine Spielfigur, ein Stempel … |
+| `relief.js` | rechnet daraus einen geschlossenen Körper für den 3D-Drucker |
+
+**So kommt die Mappe von Stunde zu Stunde:** Das Team speichert sie als Datei. Das ist eine normale Webseite, die man ansehen und drucken kann. Ganz unten in der Datei stecken die Daten, deshalb lässt sie sich hier wieder öffnen. Nichts davon wird verschickt.
+
+**Ein Blatt ändern:** In `blaetter.js` steht zu jedem Blatt, welche Felder es hat (`html`), wann es fertig ist (`fertig`) und welcher Satz sagt, was noch fehlt (`fehlt`). Kommt ein neues Feld dazu, gehört es auch in `mappe.js` zu `leer()` und `sauber()`, sonst fehlt es nach dem Öffnen, und in `ausdruck.js`, damit es in der Abgabe steht.
 
 ## modell
 
@@ -203,5 +219,5 @@ Diese Dateien machen aus den Inhalten die fertigen Seiten. Oben in jeder Datei s
 ## Gut zu wissen
 
 - Die Seiten laden die Dateien in einer festen Reihenfolge, sie steht unten in jeder HTML-Datei.
-- Hinter jedem Namen steht dort eine Versionsnummer, zum Beispiel `?v=66`. Zählt man sie überall hoch, holen sich alle Browser sofort die neue Fassung. Ohne das dauert es bis zu zehn Minuten.
+- Hinter jedem Namen steht dort eine Versionsnummer, zum Beispiel `?v=67`. Zählt man sie überall hoch, holen sich alle Browser sofort die neue Fassung. Ohne das dauert es bis zu zehn Minuten.
 - Nichts wird verschickt. Auf dem Gerät speichern nur der Tippberg (Spielstand), die Linie 1.7 (Stempel), der Ardubot-Führerschein (Felder, Sterne, Programme), das Studio GBR (Aufträge, Tempo, Sterne), die Pixakothek (Bilder, Spuren), das Café Kabelsalat (Teile, Farben), die Vogelpost, die Bienen-AG, der Dschungel, die Murmelbahn und das Murmelrennen (Stunden) und das Üben für die Mathematikprüfung (Fahnen) etwas, und auch das nur, wenn man das Häkchen dafür setzt. Videos von YouTube laden erst nach einem Klick.

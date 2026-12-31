@@ -84,6 +84,11 @@ const FOLIEN = (() => {
       '<path d="M24 4l6 13 14 2-10 10 3 14-13-7-13 7 3-14L4 19l14-2z"/><path class="v" d="M24 14l3 7 7 1-5 5 1 7-6-4-6 4 1-7-5-5 7-1z"/>',
     links:
       '<rect x="5" y="11" width="32" height="32" rx="4"/><path class="v" d="M27 5h16v16l-6-6-13 13-4-4 13-13z"/>',
+    mappe:
+      '<path d="M8 4h26q4 0 4 4v32q0 4-4 4H8z"/><path class="v" d="M8 4h8v40H8zM38 11h6v8h-6zM38 24h6v8h-6z"/><path d="M22 14h10M22 22h10"/>',
+    team: '<circle class="v" cx="24" cy="13" r="7"/><path class="v" d="M12 41V34q0-10 12-10t12 10v7z"/><circle cx="8" cy="20" r="4.5"/><circle cx="40" cy="20" r="4.5"/><path d="M3 41v-6q0-6 6-7M45 41v-6q0-6-6-7" fill="none"/>',
+    bauen:
+      '<path d="M31 5l12 12M37 11L23 25" fill="none"/><path class="v" d="M17 19l12 12-9 9q-4 4-12 4 0-8 0-12z"/><path d="M14 34l5-5" fill="none"/>',
   };
 
   const PFEIL = '<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 24h30M25 10l14 14-14 14"/></svg>';
@@ -259,7 +264,9 @@ const FOLIEN = (() => {
         const v = haupt.querySelector(".vor");
         if (!v.disabled && A.n == i) {
           v.classList.add("neu");
-          if (A.el[i].contains(document.activeElement)) v.focus({ preventScroll: true });
+          // Mit der Eingabetaste geht es gleich weiter. Nur wer noch tippt, behält den Cursor in seinem Feld.
+          if (window.event?.type != "input" && A.el[i].contains(document.activeElement))
+            v.focus({ preventScroll: true });
         }
       }),
     );

@@ -36,6 +36,9 @@ Mit diesen Programmen hat Claude die Bilder, Arbeitsblätter, Excel-Dateien und 
 | `druckteile-2-4-1.py`, `druckteile-2-4-2.py` | Teile für den 3D-Drucker (3MF und STL). Prüfen jedes Netz auf Lücken. `druckdatei.py` enthält die Helfer. |
 | `bilder-2-4-2.py` | Modul 2.4.2: Filomena, 3D-Modelle, Szenen und Titelbilder. Braucht `bilder-2-4-1.py` als Baukasten. Mit Namen dahinter nur diese Bilder, `befehle` und `koerper` sind die kleinen Zeichen und Modelle. |
 | `planungsblaetter-2-4-2.py` | Planungsblätter für Anhänger und Bahnteil in Originalgröße als PDF |
+| `bilder-2-8-5.py` | Modul 2.8.5: die vier Erdmännchen, der Bau mit seinen Kammern, Aufträge, Szenen und Titelbilder. Braucht `bilder-2-4-2.py` als Baukasten. Mit Namen dahinter nur diese Bilder. |
+| `vorlagen-2-8-5.py` | Vorlagen für Word, Excel und PowerPoint in Modul 2.8.5 |
+| `blaetter-2-8-5.py` | Aushänge für die Auftragsbörse und Entwurfsblätter als PDF. Die Texte kommen aus `inhalte/informatik/auftraege-2-8-5.js`. Bricht ab, wenn etwas nicht auf die Seite passt. |
 | `bilder-1-7.py`, `muenchen.py` | Zeichnungen von München, Linie 1.7 und Bilder zum Einfügen in PowerPoint |
 | `powerpoint-1-7.py` | PowerPoint-Dateien in Modul 1.7 und die Bilder „So kann deine Folie aussehen“ |
 | `reiseheft-1-7.py` | Reiseheft als PDF |

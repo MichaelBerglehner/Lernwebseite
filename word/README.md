@@ -7,6 +7,7 @@ Texte und Bilder sind selbst gemacht. Namen, Preise und Termine sind ausgedacht.
 | `huettenregeln.docx`, `huettenregeln-2.docx`, `huettenbuch.docx`, `karls-bericht.docx` | Modul 1.1, Texterfassung |
 | `studio-01-helfer.docx` bis `studio-13-festprogramm.docx` | Modul 1.3: Startdatei zur Kachel mit dieser Nummer |
 | `studio-14-festprogramm.docx` | Modul 1.3, Kachel 14: So weit ist das Festprogramm nach Kachel 13. Wer gefehlt oder seine Datei verloren hat, macht damit weiter. |
+| `IT-2-8-5-spielanleitung.docx`, `IT-2-8-5-fragebogen.docx`, `IT-2-8-5-flyer.docx` | Modul 2.8.5: Vorlagen für die Projekte, mit Platzhaltern zum Überschreiben |
 
 In den Dateien zu Modul 1.3 stehen die drei Schulfarben in Word oben bei den Designfarben.
 

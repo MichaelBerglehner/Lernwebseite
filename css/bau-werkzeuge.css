@@ -1,0 +1,1930 @@
+/* Aussehen der Spiele und Werkzeuge in Modul 2.8.5 (js/werkzeuge/werkzeuge-2-8-5.js).
+   Die gemeinsamen Teile stehen in spielkasten.css, die Blätter der Projektmappe in projektmappe.css.
+   Alle Klassen beginnen mit b5-. Jedes Spiel richtet sich nach dem Platz, den es wirklich hat (@container spiel). */
+.b85 {
+  position: relative;
+}
+
+.b85 h3 {
+  margin: 0 0 8px;
+  font-size: 22px;
+  line-height: 1.25;
+}
+
+.b85 h4 {
+  margin: 0 0 8px;
+  font-size: 17px;
+  line-height: 1.3;
+}
+
+.b85 ul,
+.b85 ol {
+  margin: 0;
+}
+
+.b5-knopfzeile {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 10px;
+  align-items: center;
+}
+
+.b5-blase {
+  position: relative;
+  margin: 0;
+  padding: 11px 16px;
+  border: var(--rand);
+  border-radius: 14px;
+  background: #fff;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+/* Uhr als Ring */
+.b5-ring {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.b5-ring circle {
+  fill: #fff;
+  stroke: #dfe6e9;
+  stroke-width: 20;
+}
+
+.b5-ring circle.v {
+  fill: none;
+  stroke: #3aa01e;
+  transition: stroke-dasharray 0.3s linear;
+}
+
+.b5-ring circle.knapp {
+  stroke: #d3261b;
+}
+
+.b5-ring text {
+  fill: var(--ink);
+  font:
+    700 46px Poppins,
+    sans-serif;
+  text-anchor: middle;
+}
+
+.b5-ring text.k {
+  font-size: 17px;
+  font-weight: 600;
+}
+
+/* ---------- Karten nacheinander zuordnen ---------- */
+.b5-karte {
+  display: grid;
+  place-content: center;
+  min-height: 92px;
+  margin: 0 auto 18px;
+  padding: 12px 22px;
+  border: var(--rand);
+  border-radius: 16px;
+  background: #fff7d1;
+  box-shadow: 0 5px 0 var(--ink);
+  font-weight: 700;
+  font-size: 20px;
+  line-height: 1.4;
+  text-align: center;
+}
+
+.b5-karte.geschafft {
+  background: #d8f3c6;
+}
+
+.b5-ziele {
+  display: grid;
+  grid-template-columns: repeat(var(--n, 3), minmax(0, 1fr));
+  gap: 12px;
+}
+
+.b5-ziele.n2 {
+  --n: 2;
+}
+
+.b5-ziele.n4 {
+  --n: 4;
+}
+
+.b5-ziele.n6 {
+  --n: 6;
+  gap: 10px;
+}
+
+.inhalt .b5-ziele button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 4px;
+  padding: 10px 8px 11px;
+  border: var(--rand);
+  border-top: 9px solid var(--f);
+  border-radius: 14px;
+  background: #fff;
+  color: var(--ink);
+  font-size: 17px;
+  line-height: 1.25;
+}
+
+.inhalt .b5-ziele button:hover:not(:disabled) {
+  background: #fff3b8;
+}
+
+.inhalt .b5-ziele button.ja {
+  background: #bfe8a8;
+  opacity: 1;
+}
+
+.inhalt .b5-ziele button:disabled:not(.ja) {
+  opacity: 0.5;
+}
+
+.inhalt .b5-ziele button.nein {
+  background: #f7cfca;
+}
+
+.b5-ziele img {
+  height: 76px;
+  max-width: 100%;
+}
+
+.b5-ziele small {
+  font-weight: 500;
+  font-size: 14px;
+}
+
+.b5-ziele.n6 b {
+  font-size: 15.5px;
+}
+
+.b5-ziele.n6 img {
+  height: 62px;
+}
+
+/* Bild und Name nebeneinander beim Zuordnen von Entwürfen */
+.b5-paar {
+  display: grid;
+  grid-template-columns: 96px minmax(0, 1fr);
+  gap: 12px;
+  align-items: center;
+}
+
+.b5-paar img {
+  display: block;
+  width: 100%;
+}
+
+/* ---------- Auftragsbörse ---------- */
+.b5-brett {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 13px;
+  padding: 16px;
+  border: 5px solid #7a4a21;
+  border-radius: 12px;
+  outline: 3px solid var(--ink);
+  background: #e2b77f radial-gradient(circle, #cf9f63 1.6px, transparent 1.8px) 0 0 / 17px 19px;
+}
+
+.b5-brett article {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  padding: 7px 8px 6px;
+  border: 2.5px solid var(--ink);
+  border-radius: 6px;
+  background: #fff;
+  box-shadow: 0 3px 0 #0003;
+}
+
+.b5-brett article:nth-child(3n + 1) {
+  rotate: -0.8deg;
+}
+
+.b5-brett article:nth-child(3n) {
+  rotate: 0.7deg;
+}
+
+/* Reißzwecke */
+.b5-brett article::before {
+  content: "";
+  position: absolute;
+  top: -8px;
+  left: 50%;
+  z-index: 1;
+  width: 13px;
+  height: 13px;
+  border: 2.5px solid var(--ink);
+  border-radius: 50%;
+  background: #d3261b;
+}
+
+.b5-brett article.gelesen::before {
+  background: #6bbf3a;
+}
+
+.inhalt .b5-brett article > button[data-k] {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: 88px minmax(0, 1fr);
+  gap: 9px;
+  align-items: center;
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 4px;
+  background: none;
+  color: var(--ink);
+  font-size: 15.5px;
+  line-height: 1.25;
+  text-align: left;
+}
+
+.inhalt .b5-brett article > button[data-k]:hover b {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+}
+
+.b5-brett button[data-k] img {
+  display: block;
+  width: 100%;
+  border-radius: 5px;
+}
+
+.b5-brett article p {
+  display: flex;
+  gap: 9px;
+  align-items: center;
+  margin: 0;
+}
+
+/* Wie schwer ist der Auftrag? Ein bis drei gefüllte Balken */
+.b5-stufe {
+  display: inline-flex;
+  gap: 3px;
+  align-items: flex-end;
+}
+
+.b5-stufe i {
+  width: 8px;
+  height: 9px;
+  border: 2px solid var(--ink);
+  border-radius: 2px;
+  background: #fff;
+}
+
+.b5-stufe i:nth-child(2) {
+  height: 13px;
+}
+
+.b5-stufe i:nth-child(3) {
+  height: 17px;
+}
+
+.b5-stufe .v {
+  background: #ff9d2e;
+}
+
+.b5-3d {
+  padding: 1px 7px;
+  border: 2px solid var(--ink);
+  border-radius: 7px;
+  background: #8ed6f8;
+  font-weight: 700;
+  font-size: 13px;
+  line-height: 1.35;
+}
+
+.b5-3d.kann {
+  border-style: dashed;
+  background: #fff;
+}
+
+.inhalt .b5-stern {
+  min-height: 0;
+  padding: 0 7px;
+  border: 0;
+  background: none;
+  color: #cfd8dc;
+  font-size: 25px;
+  line-height: 1.2;
+  -webkit-text-stroke: 1.4px var(--ink);
+  paint-order: stroke;
+}
+
+.inhalt .b5-stern:hover,
+.inhalt .b5-stern.an {
+  background: none;
+  color: #ffc21a;
+}
+
+.b5-stern span {
+  color: var(--ink);
+  font-size: 17px;
+  vertical-align: 2px;
+  -webkit-text-stroke: 0;
+}
+
+.b5-auftrag {
+  display: grid;
+  grid-template-columns: 224px minmax(0, 1fr);
+  gap: 20px;
+  align-items: start;
+  margin-bottom: 14px;
+}
+
+.b5-brief {
+  padding: 10px;
+  border: var(--rand);
+  border-radius: 8px;
+  background: #fff7d1;
+  rotate: -0.8deg;
+}
+
+.b5-brief > img {
+  display: block;
+  width: 100%;
+  border: 2.5px solid var(--ink);
+  border-radius: 6px;
+}
+
+.b85 .b5-brief p {
+  margin: 10px 2px 0;
+  font-size: 15.5px;
+  line-height: 1.45;
+}
+
+.b85 .b5-von {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  font-weight: 700;
+}
+
+.b5-von img {
+  width: 48px;
+  height: 48px;
+  object-fit: contain;
+}
+
+.b5-auftrag h3 {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+  align-items: center;
+}
+
+.b85 .b5-auftrag > section:last-child > p {
+  margin: 0;
+  font-size: 15.5px;
+  line-height: 1.45;
+}
+
+.b85 .b5-auftrag > section:last-child > p + p {
+  margin-top: 5px;
+}
+
+.b5-mk {
+  display: grid;
+  grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr);
+  gap: 16px;
+  margin: 10px 0;
+}
+
+.b5-mk h4 {
+  margin-bottom: 3px;
+  font-size: 15.5px;
+}
+
+.b5-mk ul {
+  padding: 0;
+  list-style: none;
+}
+
+.b5-mk li {
+  position: relative;
+  padding-left: 22px;
+  font-size: 14.5px;
+  line-height: 1.4;
+}
+
+.b5-mk li + li {
+  margin-top: 3px;
+}
+
+.b5-mk li::before {
+  content: "";
+  position: absolute;
+  top: 4px;
+  left: 1px;
+  width: 12px;
+  height: 12px;
+  border: 2px solid var(--ink);
+  border-radius: 3px;
+  background: #6bbf3a;
+}
+
+.b5-mk .kann li::before {
+  border-radius: 50%;
+  background: #ffe14d;
+}
+
+/* ---------- Punktabfrage ---------- */
+.b85 .b5-dran {
+  margin: 0 0 14px;
+  font-size: 18px;
+}
+
+.b5-urnen {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.inhalt .b5-urnen button {
+  display: grid;
+  flex: 0 1 236px;
+  gap: 6px;
+  justify-items: center;
+  align-content: start;
+  padding: 11px;
+  border: var(--rand);
+  border-radius: 14px;
+  background: #fff;
+  color: var(--ink);
+  line-height: 1.3;
+}
+
+.inhalt .b5-urnen button:hover {
+  background: #fff3b8;
+}
+
+.inhalt .b5-urnen .sieger,
+.inhalt .b5-urnen .gewaehlt {
+  background: #d8f3c6;
+  box-shadow: 0 5px 0 var(--ink);
+}
+
+.inhalt .b5-urnen .raus {
+  opacity: 0.45;
+}
+
+.b5-urnen img {
+  width: 100%;
+  border: 2.5px solid var(--ink);
+  border-radius: 8px;
+}
+
+.b5-punkte {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  justify-content: center;
+  min-height: 28px;
+}
+
+.b5-punkte i {
+  width: 24px;
+  height: 24px;
+  border: 2.5px solid var(--ink);
+  border-radius: 50%;
+  background: var(--f);
+}
+
+/* ---------- Kundengespräch ---------- */
+.b5-gespraech {
+  display: grid;
+  grid-template-columns: 196px minmax(0, 1fr) 186px;
+  gap: 18px;
+  align-items: start;
+}
+
+.b5-kunde {
+  display: grid;
+  gap: 12px;
+}
+
+.b5-kunde .b5-blase {
+  min-height: 132px;
+  font-size: 16px;
+}
+
+.b5-kunde .b5-blase::after,
+.b5-lage .b5-blase::after,
+.b5-buehne .b5-blase::after {
+  content: "";
+  position: absolute;
+  width: 15px;
+  height: 15px;
+  border: 0 solid var(--ink);
+  background: #fff;
+}
+
+.b5-kunde .b5-blase::after {
+  bottom: -10px;
+  left: 74px;
+  border-width: 0 3px 3px 0;
+  rotate: 45deg;
+}
+
+.b5-kunde img {
+  justify-self: center;
+  height: 168px;
+  max-width: 100%;
+}
+
+.b85 .b5-rest {
+  margin: 0 0 9px;
+}
+
+.b5-fragen {
+  display: grid;
+  gap: 7px;
+}
+
+.inhalt .b5-fragen button {
+  min-height: 46px;
+  padding: 6px 13px;
+  border: 2.5px solid var(--ink);
+  border-radius: 11px;
+  background: #fff;
+  color: var(--ink);
+  font-weight: 600;
+  font-size: 15.5px;
+  line-height: 1.3;
+  text-align: left;
+}
+
+.inhalt .b5-fragen button:hover:not(:disabled) {
+  background: #fff3b8;
+}
+
+.inhalt .b5-fragen button:disabled {
+  background: #eceff0;
+  color: #5b676d;
+}
+
+.inhalt .b5-fragen .offen:disabled {
+  background: #d8f3c6;
+  color: var(--ink);
+}
+
+.inhalt .b5-fragen :is(.zu, .schieb):disabled {
+  background: #f9dcd8;
+  color: var(--ink);
+}
+
+.b5-merkzettel {
+  padding: 13px 14px 14px;
+  border: var(--rand);
+  border-radius: 4px;
+  background: #fff3a0;
+  rotate: 1deg;
+}
+
+.b5-merkzettel ul {
+  display: grid;
+  gap: 8px;
+  padding: 0;
+  list-style: none;
+}
+
+.b5-merkzettel li {
+  display: grid;
+  padding-bottom: 5px;
+  border-bottom: 2px dashed #b79a1f;
+  font-size: 15px;
+  line-height: 1.3;
+}
+
+.b5-merkzettel li:not(.da) span {
+  color: #7a6400;
+}
+
+/* ---------- Zeitplan ---------- */
+.b5-plan {
+  overflow: hidden;
+  border: var(--rand);
+  border-radius: 12px;
+  background: #fff;
+}
+
+.b5-kopf,
+.b5-zeile {
+  display: grid;
+  grid-template-columns: 112px repeat(var(--n), minmax(0, 1fr));
+}
+
+.b5-kopf {
+  border-bottom: 2.5px solid var(--ink);
+  background: #cfe8f4;
+}
+
+.b5-kopf span {
+  padding: 4px 6px;
+  font-weight: 700;
+  font-size: 14px;
+  text-align: center;
+}
+
+.b5-zeile {
+  align-items: stretch;
+}
+
+.b5-zeile + .b5-zeile {
+  border-top: 2px solid #aebbc1;
+}
+
+.b5-wer {
+  display: flex;
+  grid-row: 1;
+  gap: 7px;
+  align-items: center;
+  padding: 5px 7px;
+  font-weight: 700;
+  font-size: 15px;
+  line-height: 1.2;
+}
+
+.b5-wer img {
+  flex: none;
+  width: 38px;
+  height: 46px;
+  object-fit: contain;
+}
+
+.inhalt .b5-zelle {
+  grid-row: 1;
+  min-width: 0;
+  min-height: 62px;
+  padding: 0;
+  border: 0;
+  border-left: 2px dashed #c3ced3;
+  border-radius: 0;
+  background: none;
+}
+
+.inhalt .b5-zelle:hover:not(:disabled) {
+  background: #fff3b8;
+}
+
+.inhalt .b5-zelle.zu {
+  background: repeating-linear-gradient(45deg, #dfe5e8 0 8px, #f4f7f8 8px 16px);
+}
+
+.b5-liegt {
+  display: grid;
+  grid-row: 1;
+  z-index: 1;
+  min-width: 0;
+  padding: 5px;
+}
+
+.inhalt .b5-stein {
+  display: grid;
+  gap: 1px;
+  align-content: center;
+  min-width: 0;
+  min-height: 50px;
+  padding: 4px 11px;
+  border: 2.5px solid var(--ink);
+  border-radius: 9px;
+  background: #ffe9a8;
+  color: var(--ink);
+  font-size: 15px;
+  line-height: 1.2;
+  text-align: left;
+  touch-action: none;
+}
+
+.b5-stein b {
+  overflow-wrap: anywhere;
+}
+
+.b5-stein small {
+  font-weight: 500;
+  font-size: 12.5px;
+}
+
+.b5-stein i {
+  font-weight: 700;
+  font-size: 12.5px;
+  font-style: normal;
+}
+
+.b5-liegt .b5-stein small,
+.b5-liegt .b5-stein i {
+  display: none;
+}
+
+.inhalt .b5-liegt .b5-stein {
+  background: #cdeeb8;
+}
+
+.inhalt .b5-stein.nein {
+  background: #f7bdb6;
+}
+
+.inhalt .b5-stein.wahl {
+  outline: 4px solid #1d7ca1;
+  outline-offset: 1px;
+}
+
+.b5-vorrat {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: stretch;
+  min-height: 60px;
+  margin-top: 12px;
+}
+
+.b5-vorrat > span {
+  align-self: center;
+}
+
+/* ---------- Uhr mit Abschnitten, Teamrunde, Messe ---------- */
+.b5-uhrplatz,
+.b5-runde.reden,
+.b5-messe {
+  display: grid;
+  grid-template-columns: 224px minmax(0, 1fr);
+  gap: 28px;
+  align-items: center;
+}
+
+.b5-schritte ol {
+  display: grid;
+  gap: 5px;
+  padding: 0;
+  list-style: none;
+  counter-reset: s;
+}
+
+.b5-schritte li {
+  padding: 5px 14px 5px 11px;
+  border: 2.5px solid #b9c4c9;
+  border-radius: 10px;
+  background: #fff;
+  color: #5b676d;
+  font-size: 16.5px;
+  counter-increment: s;
+}
+
+.b5-schritte li::before {
+  content: counter(s) ".";
+  margin-right: 7px;
+  font-weight: 700;
+}
+
+.b5-schritte li.da {
+  border-color: var(--ink);
+  background: #ffe14d;
+  color: var(--ink);
+}
+
+.b5-schritte li.ok {
+  border-color: #3aa01e;
+  background: #e6f6dc;
+  color: var(--ink);
+}
+
+.b85 .b5-text {
+  margin: 13px 0;
+}
+
+.b5-dazu {
+  display: block;
+  width: 100%;
+  margin-top: 14px;
+  border: var(--rand);
+  border-radius: 12px;
+}
+
+.b5-uhrplatz.um .b5-blatt {
+  animation: b5-klingel 0.5s 3;
+}
+
+.b5-ergebnis {
+  margin-top: 14px;
+}
+
+.b5-ergebnis label {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  align-items: center;
+  font-weight: 700;
+}
+
+.b5-ergebnis input {
+  width: 92px;
+  min-height: 44px;
+}
+
+.b5-anwesend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.inhalt .b5-anwesend button {
+  display: grid;
+  min-width: 116px;
+  padding: 9px 16px;
+  border: var(--rand);
+  border-bottom-width: 7px;
+  border-bottom-color: var(--f);
+  border-radius: 13px;
+  background: var(--h);
+  color: var(--ink);
+  font-size: 18px;
+  line-height: 1.25;
+}
+
+.inhalt .b5-anwesend [aria-pressed="false"] {
+  background: #eceff0;
+  color: #5b676d;
+  text-decoration: line-through;
+}
+
+.b5-anwesend small {
+  font-weight: 500;
+  font-size: 14px;
+  text-decoration: none;
+}
+
+.b85 .b5-runde > p {
+  margin: 14px 0 0;
+}
+
+.b5-runde.reden > div:last-child {
+  padding: 16px 20px 18px;
+  border: var(--rand);
+  border-left: 11px solid var(--f);
+  border-radius: 14px;
+  background: var(--h);
+}
+
+.b5-runde.reden h3 {
+  font-size: 28px;
+}
+
+.b5-runde.reden ol {
+  padding-left: 24px;
+}
+
+.b5-runde.reden li,
+.b5-messe li {
+  font-size: 18px;
+  line-height: 1.45;
+}
+
+.b5-runde.reden li + li {
+  margin-top: 6px;
+}
+
+.b5-heute {
+  margin-top: 6px;
+  padding-left: 22px;
+}
+
+.b5-heute li {
+  margin-top: 5px;
+}
+
+.b5-heute small,
+.b5-pakete small {
+  color: #a5140d;
+  font-weight: 700;
+}
+
+.b85 .b5-messe p {
+  margin: 0 0 7px;
+  line-height: 1.8;
+}
+
+.b5-messe ul {
+  margin: 10px 0 16px;
+  padding-left: 22px;
+}
+
+/* ---------- Bauzeit ---------- */
+.b5-bau {
+  display: grid;
+  grid-template-columns: 176px minmax(0, 0.9fr) minmax(0, 1.12fr);
+  gap: 22px;
+  align-items: start;
+}
+
+.b5-links .b5-blatt {
+  width: 150px;
+  margin: 0 auto 8px;
+}
+
+.b5-links .b5-knopfzeile {
+  flex-wrap: nowrap;
+  gap: 6px;
+  justify-content: center;
+}
+
+.inhalt .b5-links .b5-knopfzeile button {
+  min-height: 42px;
+  padding: 5px 10px;
+  font-size: 15.5px;
+}
+
+.b5-paare {
+  margin-top: 11px;
+}
+
+.b85 .b5-paare p {
+  margin: 0 0 7px;
+  font-size: 15px;
+  line-height: 1.75;
+}
+
+.inhalt .b5-pakete .pm-stand {
+  width: 34px;
+  min-height: 34px;
+  margin: -1px 0 0 -3px;
+}
+
+.inhalt .b5-paare button,
+.inhalt .b5-pakete .plan {
+  min-height: 36px;
+  padding: 3px 13px;
+  font-size: 14.5px;
+}
+
+.b5-pakete ul {
+  display: grid;
+  gap: 7px;
+  margin-bottom: 11px;
+  padding: 0;
+  list-style: none;
+}
+
+.b5-pakete li {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 9px;
+  align-items: start;
+  padding: 6px 9px;
+  border: 2.5px solid var(--ink);
+  border-radius: 10px;
+  background: #fff;
+  font-size: 15px;
+  line-height: 1.4;
+}
+
+.b5-pakete li.s3 {
+  background: #e6f6dc;
+}
+
+.b85 .b5-pakete p {
+  margin: 0 0 10px;
+}
+
+.b5-klapp {
+  display: grid;
+  gap: 6px;
+}
+
+.b5-klapp details {
+  border: 2.5px solid var(--ink);
+  border-radius: 10px;
+  background: #fff;
+}
+
+.b5-klapp summary {
+  padding: 5px 12px;
+  color: var(--ink);
+  font-weight: 700;
+  font-size: 15.5px;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.b5-klapp summary {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.b5-klapp summary::-webkit-details-marker {
+  display: none;
+}
+
+.b5-klapp summary::after {
+  content: "+";
+  font-size: 20px;
+  line-height: 1.1;
+}
+
+.b5-klapp [open] > summary::after {
+  content: "−";
+}
+
+.b5-klapp summary:hover {
+  background: #fff3b8;
+  border-radius: 7px;
+}
+
+.b5-klapp details[open] {
+  background: #fff7d1;
+}
+
+.b5-klapp details > div {
+  padding: 0 12px 10px;
+}
+
+.b85 .b5-klapp p {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.45;
+}
+
+.b85 .b5-klapp .b5-wege {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.inhalt .b5-wege :is(button, .laden) {
+  min-height: 34px;
+  padding: 3px 11px;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.b5-hilfe.allein .b5-klapp {
+  gap: 8px;
+}
+
+.b5-hilfe.allein summary {
+  padding: 8px 14px;
+  font-size: 17px;
+}
+
+.b85 .b5-hilfe.allein p {
+  font-size: 16.5px;
+}
+
+.b5-wechsel {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  display: grid;
+  gap: 8px;
+  place-content: center;
+  justify-items: center;
+  border: var(--rand);
+  border-radius: 16px;
+  background: #ffe14df7;
+}
+
+.b5-wechsel[hidden] {
+  display: none;
+}
+
+.b5-wechsel b {
+  font-size: 46px;
+  line-height: 1.1;
+}
+
+.b5-wechsel span {
+  margin-bottom: 10px;
+  font-size: 20px;
+}
+
+.b5-sichern {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 26px;
+  margin-top: 14px;
+  padding: 10px 16px;
+  border: var(--rand);
+  border-radius: 12px;
+  background: #fff3b8;
+}
+
+.b5-sichern[hidden] {
+  display: none;
+}
+
+/* ---------- Prototyp ---------- */
+.b5-proto {
+  display: grid;
+  grid-template-columns: 210px minmax(0, 1fr);
+  gap: 26px;
+  align-items: start;
+}
+
+.b5-proto img {
+  width: 100%;
+  margin-bottom: 8px;
+  border: var(--rand);
+  border-radius: 12px;
+}
+
+.b5-proto ol {
+  padding-left: 24px;
+}
+
+.b5-proto li {
+  font-size: 18px;
+  line-height: 1.5;
+}
+
+.b5-proto li + li {
+  margin-top: 6px;
+}
+
+.b5-kurzuhr {
+  display: flex;
+  gap: 18px;
+  align-items: center;
+  margin-top: 16px;
+}
+
+.b5-kurzuhr .b5-blatt {
+  width: 138px;
+}
+
+/* ---------- Projektleitung ---------- */
+.b5-werte {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.b5-werte > div {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 2px 8px;
+  align-items: center;
+}
+
+.b5-werte b {
+  grid-column: 1 / -1;
+  font-size: 15.5px;
+}
+
+.b5-werte span {
+  height: 20px;
+  overflow: hidden;
+  border: 2.5px solid var(--ink);
+  border-radius: 99px;
+  background: #fff;
+}
+
+.b5-werte i {
+  display: block;
+  height: 100%;
+  background: #6bbf3a;
+  transition: width 0.5s;
+}
+
+.b5-werte .gelb i {
+  background: #ffc81f;
+}
+
+.b5-werte .rot i {
+  background: #e0402f;
+}
+
+.b5-werte small {
+  min-width: 26px;
+  font-weight: 700;
+  font-size: 15px;
+}
+
+.b5-werte .hoch {
+  color: #2a7714;
+}
+
+.b5-werte .tief {
+  color: #b3211a;
+}
+
+.b5-lage,
+.b5-buehne {
+  display: grid;
+  grid-template-columns: 116px minmax(0, 1fr);
+  gap: 22px;
+  align-items: center;
+  margin: 18px 0;
+}
+
+.b5-lage img,
+.b5-buehne img {
+  justify-self: center;
+  max-width: 100%;
+  max-height: 138px;
+}
+
+.b5-lage .b5-blase {
+  font-size: 18px;
+}
+
+.b5-lage .b5-blase::after,
+.b5-buehne .b5-blase::after {
+  top: calc(50% - 9px);
+  left: -10px;
+  border-width: 0 0 3px 3px;
+  rotate: 45deg;
+}
+
+.b5-wahl {
+  display: grid;
+  gap: 9px;
+}
+
+.inhalt .b5-wahl button {
+  min-height: 48px;
+  padding: 8px 16px;
+  border: 2.5px solid var(--ink);
+  border-radius: 12px;
+  background: #fff;
+  color: var(--ink);
+  font-weight: 600;
+  font-size: 16.5px;
+  line-height: 1.35;
+  text-align: left;
+}
+
+.inhalt .b5-wahl button:hover:not(:disabled) {
+  background: #fff3b8;
+}
+
+.inhalt .b5-wahl button:disabled {
+  color: #5b676d;
+}
+
+.inhalt .b5-wahl button.ja {
+  background: #cdeeb8;
+  color: var(--ink);
+}
+
+.inhalt .b5-wahl button.nein {
+  background: #f9d3cd;
+  color: var(--ink);
+}
+
+/* ---------- Suchbild ---------- */
+.b5-suchbild {
+  position: relative;
+  max-width: 860px;
+  margin: 0 auto;
+  overflow: hidden;
+  border: var(--rand);
+  border-radius: 14px;
+  cursor: crosshair;
+}
+
+.b5-suchbild img {
+  display: block;
+  width: 100%;
+}
+
+.b5-suchbild svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.b5-suchbild circle {
+  fill: none;
+  stroke: #d3261b;
+  stroke-width: 6;
+}
+
+.b5-suchbild .daneben {
+  fill: none;
+  stroke: #5b676d;
+  stroke-width: 5;
+  stroke-linecap: round;
+}
+
+/* ---------- Testlabor ---------- */
+.b5-labor {
+  display: grid;
+  grid-template-columns: 224px minmax(0, 1fr);
+  gap: 22px;
+  align-items: start;
+}
+
+.b5-geraet {
+  padding: 16px 9px 22px;
+  border: var(--rand);
+  border-radius: 26px;
+  background: #2c363c;
+}
+
+.b5-app {
+  display: grid;
+  gap: 8px;
+  justify-items: center;
+  align-content: start;
+  min-height: 356px;
+  padding: 14px 12px;
+  border-radius: 12px;
+  background: #fff;
+  text-align: center;
+}
+
+.b5-app h5 {
+  margin: 0;
+  font-size: 18px;
+  line-height: 1.25;
+}
+
+.b5-app img {
+  height: 122px;
+  max-width: 100%;
+}
+
+.b5-app > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  justify-content: center;
+}
+
+.b5-app ol {
+  padding-left: 22px;
+  font-size: 15px;
+  line-height: 1.45;
+  text-align: left;
+}
+
+.inhalt .b5-app button {
+  min-height: 40px;
+  padding: 4px 13px;
+  font-size: 15px;
+}
+
+.b85 .b5-app p {
+  margin: 0;
+}
+
+.b85 .b5-sek {
+  font-weight: 700;
+  font-size: 19px;
+}
+
+.b85 .b5-laut {
+  padding: 2px 9px;
+  border: 2.5px solid var(--ink);
+  border-radius: 9px;
+  background: #ffe14d;
+  font-weight: 700;
+  font-size: 15px;
+}
+
+.b5-faelle ol {
+  display: grid;
+  gap: 5px;
+  padding: 0;
+  list-style: none;
+  counter-reset: f;
+}
+
+.b5-faelle li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 10px;
+  align-items: center;
+  padding: 5px 8px 5px 11px;
+  border: 2.5px solid #aebbc1;
+  border-radius: 10px;
+  background: #fff;
+  counter-increment: f;
+}
+
+.b85 .b5-faelle p {
+  margin: 0;
+  font-weight: 600;
+  font-size: 14.5px;
+  line-height: 1.35;
+}
+
+.b5-faelle p::before {
+  content: counter(f) ". ";
+}
+
+.b5-faelle small {
+  font-weight: 500;
+  font-size: 14px;
+}
+
+.b5-faelle li.ja {
+  border-color: #3aa01e;
+  background: #eef9e6;
+}
+
+.b5-faelle li.nein {
+  border-color: #d3261b;
+  background: #fdeceb;
+}
+
+.b5-faelle span {
+  display: flex;
+  gap: 4px;
+}
+
+.inhalt .b5-faelle span button {
+  min-height: 34px;
+  padding: 2px 9px;
+  border: 2.5px solid var(--ink);
+  background: #fff;
+  color: var(--ink);
+  font-size: 14px;
+}
+
+.inhalt .b5-faelle [data-u="1"][aria-pressed="true"] {
+  background: #6bbf3a;
+}
+
+.inhalt .b5-faelle [data-u="0"][aria-pressed="true"] {
+  background: #ff9d8c;
+}
+
+.b5-grund {
+  display: block;
+  color: #a5140d;
+  font-style: normal;
+}
+
+/* ---------- Vorstellung ---------- */
+.b5-publikum {
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+}
+
+.b5-publikum span {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 78px;
+  height: 78px;
+  border: var(--rand);
+  border-radius: 50%;
+  background: #dfe5e8;
+}
+
+.b5-publikum span:not(.wach)::after {
+  content: "Zzz";
+  position: absolute;
+  top: -9px;
+  right: -3px;
+  padding: 0 5px;
+  border: 2px solid var(--ink);
+  border-radius: 8px;
+  background: #fff;
+  font-weight: 700;
+  font-size: 13px;
+}
+
+.b5-publikum .wach {
+  background: #ffe14d;
+}
+
+.b5-publikum img {
+  width: 58px;
+  height: 58px;
+  object-fit: contain;
+}
+
+.b5-publikum span:not(.wach) img {
+  filter: grayscale(1);
+  opacity: 0.6;
+}
+
+.b5-buehne {
+  margin: 14px 0 12px;
+}
+
+.b5-buehne .b5-blase {
+  font-size: 17px;
+}
+
+.b5-buehne img {
+  max-height: 118px;
+}
+
+.b5-rede {
+  display: grid;
+  gap: 5px;
+  padding: 14px 16px 14px 36px;
+  border: var(--rand);
+  border-radius: 14px;
+  background: #fff;
+}
+
+.b5-rede li {
+  font-size: 17px;
+  line-height: 1.4;
+}
+
+/* ---------- Abgabe und Standschild ---------- */
+.b5-abgabe {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 24px;
+  align-items: start;
+}
+
+.b5-abgabe section {
+  padding: 14px 18px 16px;
+  border: var(--rand);
+  border-radius: 14px;
+  background: #fff;
+}
+
+.b5-abgabe section:first-child {
+  background: #fff7d1;
+}
+
+.b5-abgabe ul {
+  display: grid;
+  gap: 6px;
+  padding: 0;
+  list-style: none;
+}
+
+.b5-abgabe .kurz {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.b5-abgabe .kurz span {
+  display: none;
+}
+
+.b85 .b5-abgabe p {
+  margin: 10px 0 0;
+  font-size: 15.5px;
+}
+
+.b5-abgabe ol {
+  display: grid;
+  gap: 10px;
+  padding-left: 22px;
+}
+
+.inhalt .b5-abgabe ul button {
+  min-height: 34px;
+  padding: 2px 11px;
+  font-size: 14.5px;
+}
+
+.b5-abgabe li span {
+  font-size: 15px;
+}
+
+.b5-abgabe .gut {
+  color: var(--ok);
+}
+
+.b5-schild {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 230px;
+  gap: 24px;
+  align-items: center;
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 26px 28px;
+  border: var(--rand);
+  border-radius: 10px;
+  background: #fff;
+  box-shadow: 0 8px 0 #0002;
+}
+
+.b5-schild h3 {
+  font-size: 34px;
+  line-height: 1.15;
+  overflow-wrap: anywhere;
+}
+
+.b85 .b5-schild p {
+  font-size: 19px;
+  line-height: 1.6;
+}
+
+.b5-schild img {
+  width: 100%;
+  max-height: 230px;
+  border-radius: 8px;
+  object-fit: contain;
+}
+
+/* ---------- Wenig Platz ---------- */
+@container spiel (max-width: 700px) {
+  .b5-ziele.n6 {
+    --n: 3;
+  }
+
+  .b5-ziele.n6 img {
+    height: 50px;
+  }
+
+  .b5-brett {
+    gap: 11px 9px;
+    padding: 13px 10px 10px;
+  }
+
+  .inhalt .b5-brett article > button[data-k] {
+    grid-template-columns: 1fr;
+    gap: 5px;
+    font-size: 14px;
+  }
+
+  .b5-brett button[data-k] img {
+    height: 66px;
+    object-fit: cover;
+  }
+
+  .b5-brett button[data-k] b {
+    min-height: 2.5em;
+  }
+
+  .b5-auftrag {
+    grid-template-columns: 168px minmax(0, 1fr);
+    gap: 15px;
+  }
+
+  .b5-mk {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+
+  .b5-gespraech {
+    grid-template-columns: 170px minmax(0, 1fr);
+  }
+
+  .b5-kunde img {
+    height: 116px;
+  }
+
+  .b5-merkzettel {
+    grid-column: 1 / -1;
+    rotate: none;
+  }
+
+  .b5-merkzettel ul {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .b5-urnen {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 11px;
+  }
+
+  .inhalt .b5-urnen button {
+    padding: 8px;
+    font-size: 14.5px;
+  }
+
+  .inhalt .b5-links .b5-knopfzeile button {
+    padding: 4px 7px;
+    font-size: 14.5px;
+    white-space: nowrap;
+  }
+
+  /* Zum Schluss wird gespeichert, da braucht niemand mehr die Bauhilfe */
+  .b5-bau.zuende .b5-rechts,
+  .b5-labor.geschafft .b5-geraet {
+    display: none;
+  }
+
+  .b5-labor.geschafft {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  /* Die Meldung darf wachsen, ohne dass sich das Bild verschiebt */
+  .b5-suchbild + .sp-fuss {
+    min-height: 88px;
+  }
+
+  .b5-uhrplatz,
+  .b5-runde.reden,
+  .b5-messe {
+    grid-template-columns: 172px minmax(0, 1fr);
+    gap: 20px;
+  }
+
+  .b5-bau {
+    grid-template-rows: auto 1fr;
+    grid-template-columns: 158px minmax(0, 1fr);
+    gap: 12px 18px;
+  }
+
+  .b5-links {
+    grid-row: 1 / 3;
+  }
+
+  .b5-pakete ul {
+    gap: 5px;
+    overflow: auto;
+    max-height: 166px;
+  }
+
+  .b5-pakete li br {
+    display: none;
+  }
+
+  .b5-pakete .pm-wer {
+    margin-left: 7px;
+  }
+
+  .b5-klapp {
+    gap: 4px;
+  }
+
+  .b5-klapp summary {
+    padding: 3px 11px;
+  }
+
+  .inhalt .b5-fragen button {
+    min-height: 40px;
+    padding: 4px 12px;
+    font-size: 15px;
+  }
+
+  .b5-kunde .b5-blase {
+    font-size: 15px;
+  }
+
+  .b5-kopf,
+  .b5-zeile {
+    grid-template-columns: 74px repeat(var(--n), minmax(0, 1fr));
+  }
+
+  .b5-kopf span {
+    font-size: 12.5px;
+  }
+
+  .b5-wer {
+    display: grid;
+    gap: 0;
+    justify-items: center;
+    padding: 3px;
+    font-size: 13px;
+  }
+
+  .b5-wer img {
+    height: 38px;
+  }
+
+  .inhalt .b5-stein {
+    padding: 4px 7px;
+    font-size: 13.5px;
+  }
+
+  .inhalt .b5-liegt .b5-stein {
+    padding: 3px 4px;
+    font-size: 12.5px;
+  }
+
+  .b5-labor {
+    grid-template-columns: 184px minmax(0, 1fr);
+    gap: 14px;
+  }
+
+  .b5-publikum span {
+    width: 62px;
+    height: 62px;
+  }
+
+  .b5-publikum img {
+    width: 46px;
+    height: 46px;
+  }
+
+  .b5-schild {
+    grid-template-columns: minmax(0, 1fr) 168px;
+    padding: 20px;
+  }
+
+  .b5-schild h3 {
+    font-size: 27px;
+  }
+}
+
+@container spiel (max-width: 480px) {
+  .b5-ziele {
+    --n: 1;
+  }
+
+  .b5-ziele.n4,
+  .b5-ziele.n6 {
+    --n: 2;
+  }
+
+  .b5-brett {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .b5-auftrag,
+  .b5-gespraech,
+  .b5-uhrplatz,
+  .b5-runde.reden,
+  .b5-messe,
+  .b5-bau,
+  .b5-proto,
+  .b5-labor,
+  .b5-abgabe,
+  .b5-schild {
+    grid-template-columns: 1fr;
+  }
+
+  .b5-merkzettel ul {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .b5-lage,
+  .b5-buehne {
+    grid-template-columns: 78px minmax(0, 1fr);
+    gap: 16px;
+  }
+
+  :is(.b5-uhrplatz, .b5-runde, .b5-messe) .b5-blatt {
+    width: 170px;
+    margin: 0 auto;
+  }
+
+  .b5-proto img,
+  .b5-schild img {
+    max-width: 220px;
+  }
+
+  .b5-publikum {
+    flex-wrap: wrap;
+  }
+}
+
+/* Niedriger Bildschirm: Die Liste der Pakete rollt für sich */
+@media (min-width: 761px) and (max-height: 660px) {
+  .folie .b5-pakete ul {
+    gap: 5px;
+    overflow: auto;
+    max-height: 330px;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .b5-karte.neu {
+    animation: b5-karte 0.25s ease-out;
+  }
+
+  .b5-publikum .wach img {
+    animation: b5-hopp 0.45s ease-out;
+  }
+
+  .b5-suchbild circle {
+    stroke-dasharray: 400;
+    animation: b5-kreis 0.5s ease-out;
+  }
+}
+
+@keyframes b5-karte {
+  from {
+    opacity: 0.2;
+    transform: translateX(26px);
+  }
+}
+
+@keyframes b5-hopp {
+  40% {
+    transform: translateY(-11px);
+  }
+}
+
+@keyframes b5-kreis {
+  from {
+    stroke-dashoffset: 400;
+  }
+}
+
+@keyframes b5-klingel {
+  25% {
+    transform: rotate(-7deg);
+  }
+
+  75% {
+    transform: rotate(7deg);
+  }
+}

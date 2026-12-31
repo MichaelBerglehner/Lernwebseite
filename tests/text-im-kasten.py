@@ -26,6 +26,8 @@ MISS = """() => {
     const n = texte.currentNode;
     const e = n.parentElement;
     if (!n.data.trim() || e.closest("svg, option, textarea, .dm-pfad")) continue;
+    // Zugeklappt sieht man nur die Überschrift
+    if (e.closest("details:not([open])") && !e.closest("summary")) continue;
     const s = getComputedStyle(e);
     if (s.visibility == "hidden" || s.opacity == "0") continue;
     const r = document.createRange();

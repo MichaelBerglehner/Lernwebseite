@@ -1,0 +1,366 @@
+/* Vier im Bau: Übersicht von Modul 2.8.5. Das gemeinsame Gerüst (Code, letzte Seite, Urkunde) steht in
+   geschichten.css, die Spiele in bau-werkzeuge.css, die Projektmappe in projektmappe.css.
+   Alle Klassen beginnen mit vb-. */
+
+.vb {
+  --hell: #f7ead2;
+  --rand: #9a6237;
+}
+
+.vb-buehne {
+  position: relative;
+  background: #9a6237;
+}
+
+.vb-szene {
+  overflow: auto hidden;
+}
+
+.vb-szene svg {
+  display: block;
+  width: 100%;
+  min-width: 860px;
+  height: auto;
+}
+
+.vb-szene a {
+  outline: 0;
+}
+
+/* Der Gang: schwarzer Rand, darauf der helle Sand */
+.vb-gang {
+  fill: none;
+  stroke: #dcb481;
+  stroke-width: 35;
+  stroke-linecap: butt;
+}
+
+.vb-gang.rand {
+  stroke: var(--ink);
+  stroke-width: 45;
+}
+
+/* Kammern, die es noch nicht gibt, sind nur angezeichnet */
+.vb-szene .leer {
+  fill: #7b4a26;
+  fill-opacity: 0.55;
+  stroke: #e9c698;
+  stroke-width: 3;
+  stroke-dasharray: 9 9;
+}
+
+.vb-szene a:is(:hover, :focus-visible) .leer {
+  fill-opacity: 1;
+  stroke: #fff;
+}
+
+.vb-szene .hier .leer {
+  fill: #b57a4a;
+  fill-opacity: 1;
+  stroke: #ffe14d;
+  stroke-width: 4.5;
+}
+
+.vb-szene a:is(:hover, :focus-visible) .kammer {
+  filter: drop-shadow(0 0 4px #fff) drop-shadow(0 0 4px #fff);
+}
+
+.vb-szene .nr circle {
+  fill: #fff;
+  stroke: var(--ink);
+  stroke-width: 3;
+}
+
+.vb-szene .nr text {
+  fill: var(--ink);
+  font:
+    700 15px Poppins,
+    sans-serif;
+  text-anchor: middle;
+}
+
+.vb-szene .da .nr circle {
+  fill: #6bbf3a;
+}
+
+.vb-szene .hier .nr circle {
+  fill: #ffe14d;
+}
+
+/* Die vier: stehen oder rennen */
+.vb-vier {
+  pointer-events: none;
+}
+
+.vb-tier .rennt,
+.vb-tier.laeuft .steht {
+  display: none;
+}
+
+.vb-tier.laeuft .rennt {
+  display: inline;
+}
+
+.vb-tier.laeuft.links > g {
+  transform: scaleX(-1);
+}
+
+.vb .vb-los {
+  position: absolute;
+  top: 12px;
+  right: 16.5%;
+  border: 3px solid var(--ink);
+  border-radius: 99px;
+  background: #3aa01e;
+  box-shadow: 0 4px 0 var(--ink);
+}
+
+.vb .vb-los:active {
+  box-shadow: none;
+  transform: translateY(4px);
+}
+
+.vb .vb-los:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+.vb .vb-ruf {
+  position: absolute;
+  top: 12px;
+  left: 34%;
+  width: max-content;
+  max-width: 33%;
+  margin: 0;
+  padding: 7px 16px;
+  border: 3px solid var(--ink);
+  border-radius: 14px;
+  background: #fff;
+  font-size: 16px;
+  line-height: 1.35;
+}
+
+.vb .vb-ruf:empty {
+  display: none;
+}
+
+.vb-unten {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 0.95fr);
+  gap: 22px 30px;
+  align-items: center;
+  padding: 20px 24px 22px;
+  border-top: 3px solid var(--ink);
+}
+
+/* Zettel mit dem Stand des eigenen Projekts, oben hält ihn eine Klammer */
+.vb-tafel {
+  position: relative;
+  margin-top: 8px;
+  padding: 18px 20px 14px;
+  border: 3px solid var(--ink);
+  border-radius: 12px;
+  background: #fff;
+}
+
+.vb-tafel::before {
+  content: "";
+  position: absolute;
+  top: -12px;
+  left: 50%;
+  width: 84px;
+  height: 20px;
+  border: 3px solid var(--ink);
+  border-radius: 7px;
+  background: #c3ccd1;
+  transform: translateX(-50%);
+}
+
+.vb-tafel h4 {
+  margin: 0 0 6px;
+  font-size: 18px;
+  line-height: 1.3;
+}
+
+.vb-tafel p {
+  max-width: none;
+  margin: 0;
+  font-size: 15.5px;
+  line-height: 1.45;
+}
+
+.vb-tafel p + p,
+.vb-tafel .pm-balken {
+  margin-top: 8px;
+}
+
+.vb-tafel .ziele {
+  margin-top: 12px;
+}
+
+.vb-tafel .ziele .laden {
+  padding: 8px 16px;
+  font-size: 15.5px;
+}
+
+.vb .vb-tafel .laden.hell {
+  background: #fff;
+  color: var(--fach);
+}
+
+.vb-meldung:empty {
+  display: none;
+}
+
+.vb .vb-lehrkraft {
+  margin: 10px 0 0;
+  font-size: 14px;
+}
+
+/* Auf der ersten Seite einer Stunde: schmal, die Knöpfe stehen rechts */
+.vb-start {
+  max-width: 720px;
+  margin-top: 24px;
+}
+
+.vb-tafel.kurz {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 2px 20px;
+  align-items: center;
+  padding: 14px 16px 12px 18px;
+}
+
+.vb-tafel.kurz h4 {
+  margin: 0;
+}
+
+.vb-tafel.kurz p {
+  margin: 0;
+}
+
+.vb-tafel.kurz .ziele {
+  grid-row: 1 / 3;
+  grid-column: 2;
+}
+
+.vb-tafel.kurz .vb-meldung {
+  grid-column: 1 / -1;
+}
+
+/* ---------- Seite für Lehrkräfte (projektbau.html) ---------- */
+.pb-satz {
+  display: grid;
+  grid-template-columns: 300px minmax(0, 1fr);
+  gap: 8px 30px;
+  align-items: center;
+}
+
+.pb-satz img {
+  display: block;
+  width: 100%;
+  max-height: 260px;
+}
+
+.pb-satz p + :is(p, ul) {
+  margin-top: 10px;
+}
+
+.pb-breit {
+  overflow-x: auto;
+}
+
+.pb-tabelle {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 15.5px;
+  line-height: 1.45;
+}
+
+.pb-tabelle :is(th, td) {
+  padding: 8px 12px;
+  border-top: 2px solid #c9cfd2;
+  text-align: left;
+  vertical-align: top;
+}
+
+.pb-tabelle thead th {
+  border-top: 0;
+  background: #e4f1dc;
+}
+
+.pb-tabelle td:first-child {
+  font-weight: 700;
+  text-align: center;
+}
+
+.pb-tabelle th img {
+  display: block;
+  width: 118px;
+  margin-bottom: 4px;
+  border-radius: 6px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .vb-szene .hier .nr circle {
+    animation: vb-puls 1.8s ease-in-out infinite;
+  }
+
+  .vb-tier.laeuft .rennt {
+    animation: vb-hopp 0.22s ease-in-out infinite alternate;
+  }
+}
+
+@keyframes vb-puls {
+  50% {
+    r: 17.5px;
+  }
+}
+
+@keyframes vb-hopp {
+  to {
+    transform: translateY(-6px);
+  }
+}
+
+@media (max-width: 1000px) {
+  .vb-unten {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 900px) {
+  .vb .vb-ruf {
+    position: static;
+    width: auto;
+    max-width: none;
+    margin: 0;
+    border-width: 3px 0 0;
+    border-radius: 0;
+  }
+}
+
+@media (max-width: 720px) {
+  .pb-satz {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .pb-satz img {
+    max-width: 260px;
+  }
+
+  .pb-tabelle {
+    min-width: 620px;
+  }
+}
+
+@media (max-width: 620px) {
+  .vb .vb-los {
+    position: static;
+    margin: 12px 14px;
+  }
+
+  .vb-unten {
+    padding: 16px 14px 18px;
+  }
+}

@@ -269,18 +269,7 @@ i284: {
   // Die Kacheln stehen in modul-2-8-4.js.
 },
 i285: {
-  nr: "2.8.5", titel: "IT-Projekt", bild: "bilder/informatik/i285.svg", info: "Planen, umsetzen, präsentieren", zeichen: "1 → 2 → 3",
-  merke: [
-    "Phasen: Ziel festlegen, planen, umsetzen, testen, präsentieren.",
-    "Meilensteine sind wichtige Zwischenziele mit Termin.",
-    "Aufgaben im Team klar verteilen und dokumentieren.",
-  ],
-  beispiel: ["Projekt „Klassen-Webseite“", "Meilenstein 1: Entwurf fertig", "Meilenstein 2: Seite getestet"],
-  aufgaben: [
-    ["Wie heißt ein wichtiges Zwischenziel mit Termin?", "Meilenstein", "Meilensteine zeigen, ob ihr im Plan liegt."],
-    ["Was kommt zuerst?", ["Testen", "Umsetzen", "*Ziel festlegen"], "Ohne klares Ziel kann man nicht planen."],
-    ["Warum testet man vor der Präsentation?", ["*um Fehler zu finden", "um Zeit zu füllen", "um neue Ziele zu setzen"], "So lassen sich Fehler noch rechtzeitig beheben."],
-  ],
-  videos: [],
+  nr: "2.8.5", titel: "IT-Projekt", bild: "bilder/informatik/i285.svg", rahmen: "Vier im Bau", info: "Im Team planen, bauen, testen und vorstellen", zeichen: "1 → 2 → 3",
+  // Die Kacheln stehen in modul-2-8-5.js, die Projekte zur Auswahl in auftraege-2-8-5.js.
 },
 };

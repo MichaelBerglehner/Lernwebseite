@@ -236,6 +236,7 @@ class Dokument:
 
     def tabelle(self, zeilen, breiten, hoehe=None, aussen=None, kopf=None, ausrichtung=None, linien="auto", **f):
         """zeilen: Listen mit Zellen. Eine Zelle ist ein Text oder (Text, {spannt, fuellung, vaus, runter, …})
+        Mehrere verschieden gestaltete Absätze in einer Zelle: ({"absaetze": [(Text, {Format}), …]}, {…})
         hoehe: für alle Zeilen oder eine Liste mit einer Höhe je Zeile"""
         rand = ""
         if aussen or linien != "auto":
@@ -267,7 +268,14 @@ class Dokument:
                 o = {k: v for k, v in o.items() if k != "fuellung"}
                 t += (
                     "</w:tcPr>"
-                    + "".join(absatz_xml(x, **o) for x in (inhalt.split("\n") if isinstance(inhalt, str) else [inhalt]))
+                    + "".join(
+                        absatz_xml(x, **{**o, **mehr})
+                        for x, mehr in (
+                            inhalt["absaetze"]
+                            if isinstance(inhalt, dict)
+                            else [(x, {}) for x in (inhalt.split("\n") if isinstance(inhalt, str) else [inhalt])]
+                        )
+                    )
                     + "</w:tc>"
                 )
                 sp += n

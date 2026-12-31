@@ -17,6 +17,8 @@
 | `modul-2-4-2.js` | Grundlagen des Computer Aided Design mit Onshape (Filomena spinnt), 14 Kacheln |
 | `modul-2-8-1.js` | Computergrafik, 14 Kacheln |
 | `modul-2-8-4.js` | Webdesign, 14 Kacheln und die Probeprüfung |
+| `modul-2-8-5.js` | IT-Projekt (Vier im Bau), 14 Kacheln |
+| `auftraege-2-8-5.js` | die neun Projekte zur Auswahl in Modul 2.8.5: Ziele, Pakete für den Plan, Bauhilfe und Vorlagen |
 | `vorlagen-1-5.js` | Startbilder und Ziele für Modul 1.5 |
 | `vorlagen-2-8-1.js` | Startbilder und Ziele für Vektorwerkstatt und Pixelwerkstatt |
 | `vorlagen-2-8-4.js` | Startseiten und Ziele für die Webwerkstatt, ganz unten die Bildersammlung |
