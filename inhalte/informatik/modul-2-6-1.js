@@ -32,15 +32,16 @@ THEMEN.i261.kapitel = [
         stopp: "Wann hat dich zuletzt jemand zu wörtlich genommen? Erzählt euch ein Beispiel.",
         hilfe: ["Computer raten nicht. Sie machen genau das, was im Programm steht: nicht mehr, nicht weniger und genau in dieser Reihenfolge."],
       },
-      { art: "spiel", titel: "Wörtlich!", min: 8, name: "pythia-woertlich", wort: "Gib Anweisungen", info: "Gib Pythia Anweisungen. Sie führt sie aus, eine nach der anderen. Mitdenken kann sie nicht." },
+      { art: "spiel", titel: "Wörtlich!", min: 8, name: "pythia-woertlich", wort: "Gib Anweisungen", info: "Sag Pythia Schritt für Schritt, was sie tun soll. Sie macht genau das, was in ihrer Liste steht. Mitdenken kann sie nicht." },
       { art: "ordnen", titel: "Algorithmus oder nicht?", min: 5, info: "Ein <b>Algorithmus</b> ist eine Anleitung, die Schritt für Schritt zum Ziel führt. Jeder Schritt ist eindeutig, und irgendwann ist Schluss.",
         gruppen: ["Algorithmus", "keiner"],
         dinge: [["Bauanleitung für ein Regal, Bild für Bild", 0], ["„Mach das Terrarium irgendwie schön.“", 1], ["U-Bahn: zwei Stationen fahren, dann umsteigen in die U3", 0], ["„Rühr um. Rühr um. Rühr um …“ ohne Ende", 1], ["Schriftlich dividieren", 0], ["„Gib so viel Futter, wie es sich richtig anfühlt.“", 1]],
         hilfe: ["Stell dir vor, Pythia bekommt den Zettel. Kann sie jeden Schritt ausführen, ohne nachzufragen? Und wird sie fertig?", "„Irgendwie“ und „richtig anfühlen“ sind für Pythia keine Anweisungen."],
       },
-      { art: "spiel", titel: "Bildfunk", min: 9, name: "pythia-funk", wort: "Zu zweit", zeichen: "team", info: "Jetzt seid ihr selbst Computer und Mensch: Einer beschreibt, einer zeichnet." },
+      { art: "spiel", titel: "Bildfunk", min: 9, name: "pythia-funk", wort: "Zu zweit", zeichen: "team", info: "Jetzt seid ihr selbst Mensch und Computer: Eine Person beschreibt ein geheimes Bild, die andere zeichnet es nach." },
       { art: "python", titel: "Dein erstes Programm", min: 11, stufen: [
-        { text: `Das ist Happs, der Futterroboter. Er kennt drei Befehle: ${c("vor()")}, ${c("links()")} und ${c("rechts()")}. In jeder Zeile steht einer. Bring ihn zur Ladestation!`,
+        { text: `Happs, der Futterroboter, soll zur Ladestation mit dem Blitz. Drück auf <b>Start</b> und schau, wie weit er kommt. Dann schreib die fehlenden Befehle in das Programm, jeden in eine eigene Zeile: ${c("vor()")}, ${c("links()")} oder ${c("rechts()")}.`,
+          sagt: "Das ist dein Programm. Drück auf Start, dann führe ich es aus, Zeile für Zeile.",
           buehne: "happs", karten: [["########", "#>...###", "####.###", "####..F#", "########"]],
           anfang: `from happs import *
 
@@ -58,7 +59,7 @@ vor()
 links()
 vor()
 vor()`,
-          hilfe: ["Drück zuerst auf Start und schau, wie weit Happs kommt. Dann ergänzt du die nächste Zeile.", `Rechts und links meint Happs aus seiner Sicht. Schau auf den gelben Schnabel. Bei ${c("rechts()")} dreht er sich nur, er fährt noch nicht.`],
+          hilfe: [`Klick im Programm unter das letzte ${c("vor()")} und tipp den nächsten Befehl. Nach jeder neuen Zeile kannst du wieder starten.`, `Rechts und links meint Happs aus seiner Sicht. Schau auf den gelben Schnabel. Bei ${c("rechts()")} dreht er sich nur, er fährt noch nicht.`],
         },
         { text: `Unterwegs hat jemand Hunger. Halt auf seinem Feld an und ruf ${c("fuettern()")} auf. Danach geht es zur Ladestation.`,
           buehne: "happs", karten: [["########", "#>.h####", "###..###", "####.F##", "########"]],
@@ -341,7 +342,7 @@ print(f"{tier} ist {alter} Jahre alt und wiegt {gewicht} kg.")`, muss: ["ftext"]
           hilfe: ["In den geschweiften Klammern steht der Name der Variable.", `${c("{alter}")} wird durch 5 ersetzt und ${c("{gewicht}")} durch 0.2.`],
         },
       ] },
-      { art: "spiel", titel: "Leons Typenfarben", min: 7, name: "pythia-typen", wort: "Ordne zu", zeichen: "ordnen", info: "Jeder Wert hat einen <b>Datentyp</b>. Leon zeigt ihn mit seiner Farbe. Hilf ihm, die richtige zu finden!",
+      { art: "spiel", titel: "Leons Typenfarben", min: 7, name: "pythia-typen", wort: "Ordne zu", zeichen: "ordnen", info: "Jeder Wert hat einen <b>Datentyp</b>. Klick auf den richtigen, dann färbt sich Leon.",
         daten: { werte: [['12', "int"], ['"12"', "str", "Anführungszeichen heißt: Es ist ein Text, auch wenn eine Zahl drinsteht."], ['3.5', "float"], ['"Kai"', "str"], ['True', "bool"], ['"True"', "str", "Mit Anführungszeichen ist es nur ein Wort."], ['-7', "int"], ['4.0', "float", "Der Punkt macht es zur Kommazahl, auch wenn dahinter eine 0 steht."], ['False', "bool"], ['0', "int"], ['""', "str", "Ein leerer Text ist auch ein Text."], ['"3.5"', "str", "Die Anführungszeichen entscheiden."]] },
       },
       { art: "ordnen", titel: "Darf die Schublade so heißen?", min: 4, info: "Namen bestehen aus Buchstaben, Ziffern und Unterstrichen. Vorne steht keine Ziffer. Feste Python-Wörter sind tabu.",
@@ -624,7 +625,7 @@ else:
         hilfe: ["Schau eine Seite zurück. Wo steht die Frage? Wo fängt es an?"],
       },
       { art: "planer", titel: "Bau den Plan", min: 8, wort: "Zeichne den Plan", zeichen: "plan", datei: "Bärbels Lampe",
-        text: "Zuerst wird gemessen. Ist es kälter als 28 Grad, geht die Lampe an und es kommt eine Meldung. Sonst geht sie aus. Am Ende steht immer „Fertig“.",
+        text: ["Zuerst wird gemessen. Ist es kälter als 28 Grad, geht die Lampe an und es kommt eine Meldung. Sonst geht sie aus. Am Ende steht immer „Fertig“.", "<p><b>Bau daraus ein Struktogramm!</b> Ein Baustein bleibt übrig.</p>"],
         loesung: `temperatur = int(input())
 if temperatur < 28:
     lampe_an()
@@ -1008,7 +1009,7 @@ end_fill()`, muss: ["fuer", ["ruf:end_fill", "gefüllt"]],
           hilfe: ["Zwei Umdrehungen sind 720 Grad, verteilt auf fünf Ecken.", "720 / 5 = 144"],
         },
       ] },
-      { art: "spiel", titel: "Froschsteine", min: 6, name: "pythia-range", wort: "Stell ein", info: `In ${c("range")} stehen Anfang, Ende und Schritt. Welche Zahlen kommen dann dran? Achtung: Das Ende selbst gehört nie dazu.`, daten: { runden: [[0, 7, 1], [3, 9, 1], [0, 13, 2], [5, 21, 5], [1, 20, 3]] } },
+      { art: "spiel", titel: "Froschsteine", min: 6, name: "pythia-range", wort: "Stell ein", info: `In ${c("range")} stehen Anfang, Ende und Schritt. Gelb sind die Zahlen, die ${c("i")} damit gerade trifft. Achtung: Das Ende selbst gehört nie dazu.`, daten: { runden: [[0, 7, 1], [3, 9, 1], [0, 13, 2], [5, 21, 5], [1, 20, 3]] } },
       { art: "python", titel: "Pythia zählt", min: 9, stufen: [
         { text: "Pythia soll von 1 bis 10 zählen, jede Zahl in einer eigenen Zeile. Danach sagt sie einmal <b>Fertig!</b>",
           anfang: `for i in range(10):
@@ -1263,7 +1264,7 @@ print("Eingeschlafen nach", schafe, "Schafen")`, muss: ["solange", "zufall"],
         },
       ] },
       { art: "planer", titel: "Ottos Tür", min: 6, wort: "Zeichne den Plan", zeichen: "plan", datei: "Ottos Tür",
-        text: "Otto fragt nach dem Passwort. Solange es falsch ist, sagt er „Falsch!“ und fragt noch einmal. Erst wenn es stimmt, geht die Tür auf.",
+        text: ["Otto fragt nach dem Passwort. Solange es falsch ist, sagt er „Falsch!“ und fragt noch einmal. Erst wenn es stimmt, geht die Tür auf.", "<p><b>Bau daraus ein Struktogramm!</b> Ein Baustein bleibt übrig.</p>"],
         loesung: `passwort = input()
 while passwort != "Schuppe":
     print("Falsch!")
@@ -1370,7 +1371,7 @@ while not am_ziel():
         },
       ] },
       { art: "planer", titel: "Der Plan für die Nacht", min: 7, wort: "Zeichne den Plan", zeichen: "plan", datei: "Nachtschicht",
-        text: "Happs fährt durch einen Gang und füttert alle, die Hunger haben. Am Ziel meldet er: Schicht zu Ende.",
+        text: ["Happs fährt durch einen Gang und füttert alle, die Hunger haben. Am Ziel meldet er: Schicht zu Ende.", "<p><b>Bau daraus ein Struktogramm!</b> Ein Baustein bleibt übrig.</p>"],
         loesung: `while not am_ziel():
     if hungrig():
         fuettern()
@@ -1584,9 +1585,9 @@ for i in range(1, zahl + 1):
           hilfe: ["Mit welcher Zahl fängt range an? Durch die darf man nicht teilen. Und kommt die Zahl selbst auch dran?", `Ein Teiler geht ohne Rest auf. Den Rest berechnet ${c("%")}, nicht ${c("/")}`],
         },
       ] },
-      { art: "spiel", titel: "Die schwarze Kiste", min: 7, name: "pythia-kiste", wort: "Teste", zeichen: "finde", info: "Jetzt testest du ein Programm, dessen Code du nicht sehen kannst. Schreib vorher auf, was herauskommen <b>soll</b>. So entsteht ein <b>Testprotokoll</b>.",
+      { art: "spiel", titel: "Die schwarze Kiste", min: 7, name: "pythia-kiste", wort: "Teste", zeichen: "finde", info: "In jeder Kiste steckt ein Programm mit einem Fehler. Den Code siehst du nicht. Tipp eine Zahl ein, wähl aus, was herauskommen <b>soll</b>, und teste, bis du den Fehler findest. So entsteht ein <b>Testprotokoll</b>.",
         daten: { runden: [
-          { frage: "Alter", wahl: ["Streichelzoo", "Rallye", "Führung"], regel: "<ul><li>unter 6 Jahren: Streichelzoo</li><li>von 6 bis 14: Rallye</li><li>ab 15: Führung</li></ul>",
+          { frage: "Alter", beispiel: 10, wahl: ["Streichelzoo", "Rallye", "Führung"], regel: "<ul><li>unter 6 Jahren: Streichelzoo</li><li>von 6 bis 14: Rallye</li><li>ab 15: Führung</li></ul>",
             programm: `alter = int(input())\nif alter < 6:\n    print("Streichelzoo")\nelif alter < 14:\n    print("Rallye")\nelse:\n    print("Führung")`,
             soll: `alter = int(input())\nif alter < 6:\n    print("Streichelzoo")\nelif alter < 15:\n    print("Rallye")\nelse:\n    print("Führung")`, zeile: 4, t: "Mit 14 darf man noch zur Rallye. Richtig wäre < 15." },
           { frage: "Grad", wahl: ["heizen", "warten", "lüften"], regel: "<ul><li>unter 28 Grad: heizen</li><li>28 bis 34 Grad: warten</li><li>über 34 Grad: lüften</li></ul>",

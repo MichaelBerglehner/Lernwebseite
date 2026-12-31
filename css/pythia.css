@@ -320,40 +320,131 @@
   font-size: 17px;
 }
 
-.g6-auftrag {
-  display: flex;
-  align-items: center;
-  gap: 16px;
-  margin-bottom: 14px;
+.inhalt .g6-auftrag {
+  margin: 0 0 10px;
+  font-size: 1.08em;
+  line-height: 1.35;
 }
 
-.g6-auftrag img {
-  width: 96px;
-  height: 78px;
-  object-fit: contain;
+/* Die Szene. Alle Bilder stehen mit ihrer Mitte bei left, Pythia gleitet von Ort zu Ort */
+.g6-szene {
+  --k: 1; /* so groß ist alles im Verhältnis zur Höhe */
+  position: relative;
+  aspect-ratio: 720 / 176;
+  max-height: 21vh; /* auf niedrigen Bildschirmen flacher, damit alles auf eine Seite passt */
+  width: 100%;
+  overflow: hidden;
+  border: 3px solid var(--ink);
+  border-radius: 14px;
 }
 
-.g6-auftrag p {
+.g6-szene svg {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: calc(100% * var(--k));
+}
+
+.g6-szene path {
+  vector-effect: non-scaling-stroke;
+}
+
+.g6-szene path:not([stroke]) {
+  stroke: var(--ink);
+}
+
+.g6-szene path:not([stroke-width]) {
+  stroke-width: 3.5;
+}
+
+.g6-szene img {
+  position: absolute;
+  bottom: calc(var(--y) * var(--k));
+  left: var(--x);
+  max-width: none;
+  width: auto;
+  height: calc(var(--h) * var(--k));
+  translate: -50%;
+}
+
+.g6-szene .oben {
+  top: 0;
+  bottom: auto;
+}
+
+.g6-szene .um {
+  scale: -1 1;
+}
+
+.g6-szene > span {
+  position: absolute;
+  bottom: 3px;
+  left: 10px;
+  color: #5b3f1d;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.g6-szene > span + span {
+  right: 10px;
+  left: auto;
+  color: #fff;
+}
+
+.inhalt .g6-sagt {
+  position: absolute;
+  top: 7px;
+  left: var(--links);
   margin: 0;
-  font-size: 1.1em;
+  padding: 4px 13px;
+  border: 2.5px solid var(--ink);
+  border-radius: 13px;
+  background: #fff;
+  font-size: 15.5px;
+  font-weight: 700;
+  line-height: 1.3;
+  white-space: nowrap;
+}
+
+/* der Zipfel zeigt auf Pythia */
+.g6-sagt::after {
+  content: "";
+  position: absolute;
+  top: calc(100% - 4.5px);
+  left: calc(var(--zipfel) - 2.5px);
+  width: 10px;
+  height: 10px;
+  translate: -50%;
+  rotate: 45deg;
+  border: solid var(--ink);
+  border-width: 0 2.5px 2.5px 0;
+  background: #fff;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .g6-szene img {
+    transition: left 0.7s ease-in-out;
+  }
 }
 
 .g6-zwei {
   display: grid;
   grid-template-columns: minmax(0, 0.85fr) minmax(0, 1fr);
   gap: 20px;
+  margin-top: 12px;
 }
 
 .g6-karten {
   display: grid;
-  gap: 8px;
+  gap: 6px;
 }
 
 .inhalt .g6-karten button,
 .inhalt .g6-liste button {
   width: 100%;
-  min-height: 44px;
-  padding: 6px 14px;
+  min-height: 37px;
+  padding: 3px 13px;
   border: 2.5px solid var(--ink);
   border-radius: 10px;
   background: #fff;
@@ -366,35 +457,64 @@
   background: #ffe98a;
 }
 
-.inhalt .g6-karten button:disabled {
+.inhalt .g6-karten .weg {
   opacity: 0.25;
 }
 
+/* Pythias Liste: nummerierte Plätze, der nächste leuchtet */
 .g6-liste {
   display: grid;
   gap: 6px;
-  min-height: 96px;
   margin: 0;
-  padding: 10px 10px 10px 40px;
-  border: 2.5px dashed #7d95a1;
-  border-radius: 12px;
-  background: #f2f7fa;
+  padding: 0;
+  list-style: none;
+  counter-reset: platz;
 }
 
 .g6-liste li {
+  display: grid;
+  grid-template-columns: 26px minmax(0, 1fr);
+  align-items: center;
+  margin: 0;
+  counter-increment: platz;
   font-weight: 700;
 }
 
-.inhalt .g6-liste button {
-  min-height: 38px;
-  padding: 3px 12px;
+.g6-liste li::before {
+  content: counter(platz);
 }
 
-.g6-liste small {
-  display: block;
-  padding: 1px 4px;
-  font-size: 14px;
-  font-weight: 400;
+.g6-liste span {
+  display: flex;
+  align-items: center;
+  min-height: 37px;
+  padding: 3px 13px;
+  border: 2.5px dashed #9fb2bc;
+  border-radius: 10px;
+  background: #f2f7fa;
+}
+
+.g6-liste .dran span {
+  border-color: var(--ink);
+  background: #fff1a8;
+}
+
+.inhalt .g6-liste button {
+  position: relative;
+  padding-right: 34px;
+}
+
+.inhalt .g6-liste button:not(:disabled)::after {
+  content: "×";
+  position: absolute;
+  top: 50%;
+  right: 12px;
+  font-size: 22px;
+  line-height: 0;
+}
+
+.inhalt .g6-liste button:hover:not(:disabled) {
+  background: #ffe3dd;
 }
 
 .inhalt .g6-liste .gut button {
@@ -405,8 +525,73 @@
   background: #ffc9bd;
 }
 
-.g6-knopf {
-  margin: 10px 0 0;
+@container spiel (max-width: 600px) {
+  .inhalt .g6-sagt {
+    padding: 3px 10px;
+    font-size: 13.5px;
+  }
+  .g6-zwei {
+    gap: 14px;
+  }
+  .inhalt :is(.g6-karten, .g6-liste) button,
+  .g6-liste span {
+    padding-left: 10px;
+    font-size: 15px;
+  }
+}
+
+@container spiel (max-width: 400px) {
+  .g6-zwei {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  /* Auf dem Handy spricht Pythia in einem eigenen Streifen über dem Bild */
+  .g6-szene {
+    --k: 0.7;
+    --streifen: 36px;
+    aspect-ratio: 720 / 350;
+    max-height: none;
+  }
+  .g6-szene .oben {
+    top: var(--streifen);
+  }
+  .g6-szene > span {
+    left: 6px;
+    font-size: 12px;
+  }
+  .inhalt .g6-sagt {
+    display: grid;
+    place-content: center;
+    top: 0;
+    right: 0;
+    left: 0;
+    height: var(--streifen);
+    padding: 0 8px;
+    border-width: 0 0 2.5px;
+    border-radius: 0;
+    font-size: 14px;
+    white-space: normal;
+    text-align: center;
+  }
+  .g6-sagt::after {
+    left: var(--x);
+  }
+}
+
+/* Meldungen mit zwei Zeilen sollen die Seite nicht springen lassen */
+.g6-zwei + .sp-fuss {
+  min-height: 62px;
+}
+
+.g6-zwei + .sp-fuss .satz {
+  flex-basis: 200px;
+}
+
+.p61 h4 .zurueck {
+  float: right;
+  min-height: 28px;
+  margin: -3px 0;
+  padding: 0 12px;
+  font-size: 14px;
 }
 
 /* Bildfunk */
@@ -428,6 +613,25 @@
   display: grid;
   justify-items: center;
   gap: 10px;
+}
+
+.g6-schirm .g6-geheim {
+  display: none;
+}
+
+.g6-schirm.zu .g6-geheim {
+  display: block;
+  grid-area: 1 / 1;
+  align-self: center;
+  z-index: 1;
+  padding: 6px 14px;
+  border: 2.5px solid var(--ink);
+  border-radius: 10px;
+  background: #ffe14d;
+}
+
+.g6-schirm svg {
+  grid-area: 1 / 1;
 }
 
 .g6-schirm svg {
@@ -903,7 +1107,6 @@
 }
 
 @container spiel (max-width: 560px) {
-  .g6-zwei,
   .g6-funk,
   .g6-jagd,
   .g6-kiste,

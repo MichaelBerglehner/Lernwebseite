@@ -311,37 +311,65 @@ def spiel(s, wo, x):
     d = x.get("daten", {})
     w = s.g.wait_for_timeout
     if n == "pythia-woertlich":
-        for r in range(3):
-            karten = s.l(".g6-karten button")
-            karten.first.click()
+        L = [
+            [
+                "Geh zum Eimer.",
+                "Mach den Deckel auf.",
+                "Nimm einen Fisch heraus.",
+                "Geh zu Kai.",
+                "Gib Kai den Fisch.",
+            ],
+            [
+                "Schalte den Strom aus.",
+                "Warte fünf Minuten.",
+                "Schraub die alte Birne heraus.",
+                "Schraub die neue Birne hinein.",
+                "Schalte den Strom ein.",
+            ],
+            ["Sperr die Tür auf.", "Mach die Tür auf.", "Geh hinaus.", "Mach die Tür zu.", "Sperr die Tür ab."],
+        ]
+        sag = lambda t: s.l(".g6-karten button").filter(has_text=t).click()
+        liste = lambda: [t.strip() for t in s.l(".g6-liste li").all_inner_texts()]
+
+        def los():
+            """Pythia arbeitet die Liste ab. Danach ist der Knopf wieder frei, nach einem Erfolg ist er weg"""
             s.l(".los").click()
-            w(100)
-            s.js(f"document.querySelector('{F} .leer').click()")
-            L = [
-                [
-                    "Geh zum Eimer.",
-                    "Mach den Deckel auf.",
-                    "Nimm einen Fisch heraus.",
-                    "Geh zu Kai.",
-                    "Gib ihm den Fisch.",
-                ],
-                [
-                    "Schalte den Strom aus.",
-                    "Warte fünf Minuten.",
-                    "Schraub die alte Birne heraus.",
-                    "Schraub die neue Birne hinein.",
-                    "Schalte den Strom ein.",
-                ],
-                ["Sperr die Tür auf.", "Mach die Tür auf.", "Geh hinaus.", "Mach die Tür zu.", "Sperr die Tür ab."],
-            ][r]
-            for t in L:
-                s.l(".g6-karten button").filter(has_text=t).click()
-            s.l(".los").click()
-            for _ in range(60):
-                if s.l(".satz.ja").count():
-                    break
+            for _ in range(150):
                 w(100)
-            pr(f"{wo}: Auftrag {r + 1}", s.l(".satz.ja").count() == 1, s.l(".satz").inner_text())
+                if not s.l(".los").count() or s.l(".los").is_enabled():
+                    return
+
+        for r in range(3):
+            da = 1 if r == 0 else 0  # im ersten Auftrag steht Schritt 1 schon da
+            hier = f"{wo}: Auftrag {r + 1}"
+            pr(f"{hier}, Anfang", liste()[:da] == L[r][:da] and "Was kommt jetzt?" in liste()[da], liste())
+            sag(L[r][4])
+            los()
+            pr(
+                f"{hier}, zu früh",
+                s.l(".satz.nein").count() == 1 and s.l(".g6-liste .falsch").count() == 1,
+                s.l(".satz").inner_text(),
+            )
+            s.l(".g6-liste .falsch button").click()
+            pr(f"{hier}, Platz wieder frei", "Was kommt jetzt?" in liste()[da], liste())
+            for t in L[r][da : da + 2]:
+                sag(t)
+            los()
+            pr(
+                f"{hier}, halbe Liste",
+                s.l(".g6-liste .gut").count() == da + 2 and not s.l(".satz.nein").count(),
+                s.l(".satz").inner_text(),
+            )
+            s.l(".zurueck").click()
+            pr(f"{hier}, geleert", s.l(".g6-liste button").count() == da)
+            for t in L[r][da:]:
+                sag(t)
+            los()
+            pr(hier, s.l(".satz.ja").count() == 1, s.l(".satz").inner_text())
+            fehlt = s.js(
+                f"[...document.querySelectorAll('{F} .g6-szene img')].filter(b=>!b.naturalWidth).map(b=>b.src)"
+            )
+            pr(f"{hier}, Bilder", not fehlt, fehlt)
             if r < 2:
                 s.l(".weiter").click()
     elif n == "pythia-funk":
@@ -401,6 +429,9 @@ def spiel(s, wo, x):
                 s.l("form select").select_option(w_),
                 s.l("form button").click(),
             )
+            if "beispiel" in R:
+                teste(R["beispiel"], soll(R["beispiel"]))
+                pr(f"{wo}: Beispiel steht schon da", "schon" in s.l(".satz").inner_text())
             falsch = next(a for a in R["wahl"] if a != soll(3))
             teste(3, falsch)
             pr(f"{wo}: Regel falsch gelesen", s.l(".satz.nein").count() == 1)

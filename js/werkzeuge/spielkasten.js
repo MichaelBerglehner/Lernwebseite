@@ -54,6 +54,9 @@ const SPIELKASTEN = (klasse, name, o) => {
           b.onclick = () => {
             b.remove();
             f();
+            // Auf dem Handy beginnt die nächste Runde sonst weiter oben, außerhalb des Bildschirms
+            if (el.getBoundingClientRect().top < 0)
+              el.scrollIntoView({ block: "start", behavior: ruhig() ? "auto" : "smooth" });
           };
           el.querySelector(".sp-fuss").append(b);
           passt();

@@ -1021,6 +1021,143 @@ TERRARIEN = {
 for _n, _f in TERRARIEN.items():
     merke(TEILE, f"terrarium-{_n}", 200, 150)(_f)
 
+
+# ================= „Wörtlich!“ in Stunde 1: Dinge, die Pythia benutzt =================
+# Die Szene dazu baut js/werkzeuge/werkzeuge-2-6-1.js (LAGEN) aus diesen Teilen zusammen
+@teil("wort-tuer", 92, 134)
+def _():
+    b = r(4, 4, 84, 128, "#b9874f", 6, 4.8) + r(18, 20, 56, 38, "#cfeefc", 6, 4) + L("M46 20V58M18 39H74", 3.4)
+    return b + r(18, 72, 56, 46, "#a37440", 5, 3.4) + ci(76, 66, 5, GELB_P, 3.4)
+
+
+def fisch(x, y, k=1, f="#ff9d5c"):
+    return Gr(
+        f"translate({x} {y}) scale({k})",
+        P("M22 0L38 -13V13Z", f, 4)
+        + ell(4, 0, 22, 12, f, 4.2)
+        + ci(-8, -3, 2.6, "#111", 0)
+        + L("M4 -9C10 -3 10 3 4 9", 3),
+    )
+
+
+def eimer_(offen):
+    b = ""
+    if offen:
+        b += Gr("translate(40 38) rotate(-64)", fisch(0, 0, 0.72)) + Gr(
+            "translate(66 36) rotate(-112)", fisch(0, 0, 0.72, "#ff9d5c")
+        )
+    b += P("M16 42H88L80 112Q78 118 72 118H32Q26 118 24 112Z", "#e8483b", 4.8) + P("M22 78H82L79 98H25Z", "#fff", 3.6)
+    b += txt(52, 94, "Fische", 14)
+    if offen:
+        return b + L("M16 43H88", 5) + Gr("translate(107 84) rotate(70)", ell(0, 0, 33, 7, "#b9281c", 4.4))
+    return b + ell(52, 40, 42, 9, "#b9281c", 4.6) + r(43, 24, 18, 9, "#b9281c", 4, 4)
+
+
+merke(TEILE, "wort-eimer-zu", 132, 122)(lambda: eimer_(False))
+merke(TEILE, "wort-eimer-auf", 132, 122)(lambda: eimer_(True))
+
+
+@teil("wort-fisch", 74, 40)
+def _():
+    return fisch(27, 20, 1)
+
+
+def wortlampe(wie):
+    """Bärbels Lampe beim Wechseln: flackert, heiss, kalt, leer, neu, an"""
+    if wie == "an":
+        return lampe(True)
+    b = L("M60 0V22", 7) + L("M60 0V22", 3, "#6f808a")
+    if wie == "flackert":
+        b += P("M34 62L16 112H104L86 62Z", "#fff3c0", 0, e='opacity=".75"')
+    b += P("M60 18C80 18 92 38 96 62H24C28 38 40 18 60 18Z", "#d5472f", 4.4)
+    b += ell(60, 62, 36, 8, "#fff3b8" if wie == "flackert" else "#dfe6ea", 4)
+    if wie == "leer":
+        return b + r(53, 60, 14, 12, "#8f9ba2", 3, 3.6)
+    farbe = {"flackert": "#f2b63c", "neu": "#eef7fb"}.get(wie, "#8b7a63")
+    b += ci(60, 68, 13, farbe, 4)
+    if wie == "flackert":
+        b += L("M84 74l9 5l-6 5l9 6M36 74l-9 5l6 5l-9 6", 4, "#d98a00")
+    if wie == "heiss":
+        b += "".join(L(f"M{x} 98q-5 -6 0 -12", 4, "#d3261b") for x in (46, 60, 74))
+    if wie == "neu":
+        b += L("M54 63q2 -4 6 -5", 3, "#fff")
+    return b
+
+
+for _n in ("flackert", "heiss", "kalt", "leer", "neu", "an"):
+    merke(TEILE, f"wort-lampe-{_n}", 120, 122)(lambda n=_n: wortlampe(n))
+
+for _n, _f, _y in (("an", "#6bbf3a", 22), ("aus", "#e8483b", 52)):
+    merke(TEILE, f"wort-schalter-{_n}", 64, 100)(
+        lambda n=_n, f=_f, y=_y: txt(32, 14, "Strom", 14)
+        + r(8, 20, 48, 74, "#f4f7f8", 8, 4.6)
+        + r(17, y + 6, 30, 32, f, 6, 4)
+        + txt(32, y + 28, n, 13, "#fff")
+    )
+
+
+def karton(voll):
+    b = P("M10 34L24 14H86L100 34Z", "#a5753d", 4.4)
+    if voll:
+        b += Gr(
+            "translate(55 24)",
+            r(-7, 6, 14, 12, "#8f9ba2", 3, 3.4) + ci(0, -4, 13, "#eef7fb", 4) + L("M-6 -9q2 -4 6 -5", 3, "#fff"),
+        )
+    return b + r(10, 34, 90, 46, "#d6a15f", 4, 4.6) + txt(55, 63, "neu" if voll else "leer", 17)
+
+
+merke(TEILE, "wort-karton-voll", 110, 84)(lambda: karton(True))
+merke(TEILE, "wort-karton-leer", 110, 84)(lambda: karton(False))
+
+
+@teil("wort-birne", 50, 60)
+def _():
+    return (
+        r(17, 36, 16, 18, "#8f9ba2", 3, 3.6)
+        + L("M17 43H33M17 49H33", 2.6)
+        + ci(25, 23, 17, "#8b7a63", 4.2)
+        + L("M18 26l5 -6l5 6l5 -6", 3)
+    )
+
+
+def haustuer(offen):
+    b = r(4, 4, 112, 150, "#8a6236", 6, 4.8)
+    if not offen:
+        b += r(16, 16, 88, 138, "#3aa01e", 4, 4.6) + r(30, 32, 60, 40, "#cfeefc", 5, 4) + ci(92, 92, 5.4, GELB_P, 3.6)
+        return b + txt(60, 128, "zu", 20, "#fff")
+    b += r(16, 16, 88, 138, "#1d2c44", 4, 4.6)
+    return (
+        b
+        + P("M16 16L44 30V146L16 154Z", "#2f8a17", 4.6)
+        + ci(38, 92, 4, GELB_P, 3.4)
+        + txt(74, 92, "offen", 17, "#fff")
+    )
+
+
+merke(TEILE, "wort-haustuer-zu", 120, 158)(lambda: haustuer(False))
+merke(TEILE, "wort-haustuer-auf", 120, 158)(lambda: haustuer(True))
+
+for _n, _f, _w in (
+    ("zu", "#e8483b", "M16 34V22a14 14 0 0 1 28 0V34"),
+    ("auf", "#6bbf3a", "M16 34V20a14 14 0 0 1 27 -5"),
+):
+    merke(TEILE, f"wort-schloss-{_n}", 60, 76)(
+        lambda f=_f, w=_w: L(w, 10)
+        + L(w, 4, "#c3cdd3")
+        + r(7, 32, 46, 38, f, 7, 4.6)
+        + ci(30, 48, 5, "#111", 0)
+        + L("M30 50V59", 5)
+    )
+
+
+@teil("wort-mond", 130, 70)
+def _():
+    b = P("M92 8A26 26 0 1 0 116 46A22 22 0 1 1 92 8Z", "#fff2b0", 4)
+    return b + "".join(
+        P(f"M{x} {y}l3 7l7 3l-7 3l-3 7l-3 -7l-7 -3l7 -3Z", "#fff2b0", 0) for x, y in ((22, 6), (48, 34), (14, 46))
+    )
+
+
 # ================= Titelbilder =================
 _schrift = TTFont("/usr/share/fonts/truetype/google-fonts/ofl/comicrelief/ComicRelief-Bold.ttf")
 
@@ -1222,13 +1359,6 @@ def _():
         W("#d9efc6")
         + P("M-6 190C60 178 130 196 200 188S330 180 398 190V262H-6Z", "#5fb4d9", 4.4)
         + gruen((372, 196, 12, 1.4))
-    )
-    fisch = lambda x, y, k=1, f="#ff9d5c": Gr(
-        f"translate({x} {y}) scale({k})",
-        P("M22 0L38 -13V13Z", f, 4)
-        + ell(4, 0, 22, 12, f, 4.2)
-        + ci(-8, -3, 2.6, "#111", 0)
-        + L("M4 -9C10 -3 10 3 4 9", 3),
     )
     b += kai(122, 234, 1.04, "auf")
     b += fisch(262, 100, 1) + fisch(318, 76, 0.86, GELB_P) + fisch(360, 112, 0.8, "#ff8fb0")

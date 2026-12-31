@@ -2,13 +2,14 @@
 
    Schritt { art: "spiel", name: "pythia-typen", daten: {...} }. Ein Spiel zählt als Aufgabe, wenn alles erledigt ist.
 
-   pythia-woertlich   Anweisungen in die richtige Reihenfolge bringen. Pythia führt sie genau so aus
+   pythia-woertlich   Anweisungen in die richtige Reihenfolge bringen. Pythia führt sie in einer Szene genau so aus
    pythia-funk        Partnerübung: ein Bild nur mit Worten beschreiben
    pythia-typen       Leon nimmt die Farbe des Datentyps an. werte: [[Text, "int" | "float" | "str" | "bool", Grund]]
    pythia-einlass     Ist die Bedingung True oder False? stufe: 1 (Vergleiche) oder 2 (mit and, or, not)
    pythia-range       Frösche auf Steinen: Welches range trifft genau diese Zahlen? runden: [[von, bis, Schritt]]
    pythia-kaefer      Fehler suchen. programme: [{ code, zeile, art: "syntax" | "laufzeit" | "logik", kaefer, t }]
    pythia-kiste       Testen ohne Code. runden: [{ frage, regel, wahl: [Ausgaben], programm, soll, zeile, t }]
+                      Mit beispiel: 10 steht dieser Test schon in der Tabelle
    pythia-mappe       Projektmappe. teil: "idee" (Eingabe, Verarbeitung, Ausgabe), "tests" (Testprotokoll)
                       oder "abgabe" (alles auf einem Blatt, drucken oder speichern)
    pythia-projekt     Projekt für die Stunden 13 und 14 wählen, siehe PROJEKTE in inhalte/informatik/projekte-2-6-1.js
@@ -17,217 +18,386 @@
 
 /* ---------- Wörtlich genommen ---------- */
 {
-  // Jede Karte: [Text, was schiefgeht ("" heißt: klappt), was sich ändert, was Pythia meldet]
+  /* Oben steht die Szene. Links liegen die Anweisungen, rechts füllt man Pythias Liste. Beim Start führt sie die Liste
+     Schritt für Schritt aus, und man sieht, was passiert.
+
+     wand     Farbe der Wand. grund: was davor ist, 720 × 180. Auf dem Handy wird es gestaucht, deshalb nichts Rundes
+     dinge    z => [[Name, Bild, x (Mitte), y (Abstand vom Boden), Höhe, "um" oder "oben"]], alles in Prozent der Szene.
+              "um" ist gespiegelt, "oben" hängt an der Decke
+     wo       Ort -> x von Pythia
+     blase    x => [von, bis]: Hier darf die Sprechblase stehen, ohne etwas Wichtiges zu verdecken
+     karten   [Text, z => was schiefgeht ("" heißt: klappt), z => was sich ändert, was Pythia sagt]
+     plaetze  so viele Schritte gehören in die Liste. vor: Dieser Schritt steht schon da */
   const LAGEN = [
     {
-      titel: "Kai soll einen Fisch bekommen.",
-      bild: "kai-hunger",
+      titel: "Pythia soll Kai einen Fisch bringen.",
+      wand: "#dff1ea",
+      grund:
+        '<path d="M0 47H720M0 94H720" stroke="#c6e2d7" stroke-width="2"/><path d="M-5 142H725V185H-5z" fill="#dcc79d"/><path d="M500 185C506 163 560 154 600 153S690 152 725 156V185z" fill="#7fc4e8"/>',
       start: { ort: "Tür", zu: true, fisch: false, satt: false },
+      wo: { Tür: 14, Eimer: 27, Kai: 66 },
+      blase: () => [11, 100],
+      dinge: z => [
+        ["tuer", "wort-tuer", 7, 21, 70],
+        ["eimer", z.zu ? "wort-eimer-zu" : "wort-eimer-auf", 41, 8, 46],
+        ["kai", z.satt ? "figuren/kai-satt" : "figuren/kai-hunger", 86, 9, 60, "um"],
+        ["fisch", z.fisch && !z.satt && "wort-fisch", z.ort == "Kai" ? 73 : 34, 40, 15],
+      ],
+      frage: "Zum Eimer gehen, klar. Und dann?",
+      hinweis: "Schritt 1 steht schon da. Klick an, was danach kommt.",
       fertig: z => z.satt,
       fehlt: "Fertig. Kai hat aber immer noch Hunger.",
+      lob: "Schnapp! Kai ist satt.",
+      plaetze: 5,
+      vor: 0,
       karten: [
         ["Geh zum Eimer.", () => "", z => (z.ort = "Eimer"), "Ich stehe am Eimer."],
         [
           "Mach den Deckel auf.",
           z => (z.ort != "Eimer" ? "Welchen Deckel? Hier ist keiner." : ""),
           z => (z.zu = false),
-          "Deckel ist offen. Puh, riecht das.",
+          "Deckel ist offen. Puh, riecht das!",
         ],
         [
           "Nimm einen Fisch heraus.",
           z =>
             z.ort != "Eimer"
-              ? "Ich greife in die Luft. Hier ist kein Eimer."
+              ? "Ich greife ins Leere. Wo ist der Eimer?"
               : z.zu
                 ? "Rums! Der Deckel ist noch zu."
                 : "",
           z => (z.fisch = true),
-          "Ich halte einen Fisch.",
+          "Ich habe einen Fisch.",
         ],
-        ["Geh zu Kai.", () => "", z => (z.ort = "Kai"), "Ich stehe bei Kai."],
+        ["Geh zu Kai.", () => "", z => (z.ort = "Kai"), "Ich stehe vor Kai."],
         [
-          "Gib ihm den Fisch.",
+          "Gib Kai den Fisch.",
           z =>
-            z.ort != "Kai"
-              ? "Ich halte dem Eimer einen Fisch hin. Er frisst nicht."
-              : !z.fisch
-                ? "Ich gebe Kai … nichts. Er schaut mich seltsam an."
+            !z.fisch
+              ? "Welchen Fisch? Ich habe keinen."
+              : z.ort != "Kai"
+                ? "Kai ist dort drüben. Er kommt nicht dran."
                 : "",
           z => (z.satt = true),
-          "Schnapp! Kai ist zufrieden.",
-        ],
-        [
-          "Gib ihm den Eimer.",
-          z => (z.ort == "Kai" ? "Erledigt. Kai hat jetzt einen Eimer auf dem Kopf." : "Wem denn?"),
-          () => {},
-          "",
+          "Schnapp! Kai ist satt.",
         ],
       ],
     },
     {
-      titel: "Bärbel braucht eine neue Glühbirne.",
-      bild: "baerbel-kalt",
-      start: { strom: true, heiss: true, alt: true, neu: false },
-      fertig: z => z.neu && z.strom,
+      titel: "Pythia soll die flackernde Birne wechseln.",
+      wand: "#fff0d2",
+      grund:
+        '<path d="M0 60H720" stroke="#f3dfb4" stroke-width="2"/><path d="M-5 142H725V185H-5z" fill="#ecc77d"/>',
+      start: { ort: "Karton", strom: true, heiss: true, birne: "alt" },
+      wo: { Schalter: 18, Karton: 41, Lampe: 60 },
+      blase: () => [10, 71],
+      dinge: z => [
+        ["schalter", z.strom ? "wort-schalter-an" : "wort-schalter-aus", 6, 30, 52],
+        ["karton", z.birne == "neu" ? "wort-karton-leer" : "wort-karton-voll", 30, 7, 34],
+        ["birne", z.birne != "alt" && "wort-birne", 48, 7, 24],
+        [
+          "lampe",
+          "wort-lampe-" +
+            (z.birne == "alt"
+              ? z.strom
+                ? "flackert"
+                : z.heiss
+                  ? "heiss"
+                  : "kalt"
+              : z.birne == "neu"
+                ? z.strom
+                  ? "an"
+                  : "neu"
+                : "leer"),
+          77,
+          39,
+          61,
+          "oben",
+        ],
+        ["baerbel", z.birne == "neu" && z.strom ? "baerbel-wohl" : "baerbel-kalt", 79, 3, 43],
+      ],
+      frage: "Die neue Birne ist da. Was zuerst?",
+      hinweis: "Klick an, was Pythia zuerst tun soll.",
+      fertig: z => z.birne == "neu" && z.strom,
       fehlt: "Fertig. Es ist aber noch dunkel und kalt.",
+      lob: "Es werde Licht!",
+      plaetze: 5,
       karten: [
         [
           "Schalte den Strom aus.",
           z => (z.strom ? "" : "Der Strom ist schon aus."),
-          z => (z.strom = false),
-          "Klack. Strom ist aus.",
+          z => ((z.ort = "Schalter"), (z.strom = false)),
+          "Klack. Der Strom ist aus.",
         ],
         [
           "Warte fünf Minuten.",
-          z => (z.strom ? "Ich warte. Die Lampe brennt weiter und wird heißer." : ""),
+          z => (z.strom ? "Ich warte. Die Birne wird nur noch heißer." : ""),
           z => (z.heiss = false),
-          "Tick, tack. Die Birne ist kalt.",
+          "Tick, tack. Jetzt ist die Birne kalt.",
         ],
         [
           "Schraub die alte Birne heraus.",
           z =>
-            z.strom
-              ? "Zapp! Jetzt stehen mir die Schuppen zu Berge."
-              : z.heiss
-                ? "Autsch! Die ist noch heiß."
-                : "",
-          z => (z.alt = false),
-          "Alte Birne ist draußen.",
+            z.strom ? "Zapp! Mir stehen die Schuppen zu Berge." : z.heiss ? "Autsch! Die ist noch heiß." : "",
+          z => ((z.ort = "Lampe"), (z.birne = "")),
+          "Die alte Birne ist draußen.",
+          "Lampe",
         ],
         [
           "Schraub die neue Birne hinein.",
-          z => (z.alt ? "Da steckt schon eine. Ich drücke fester. Knirsch." : ""),
-          z => (z.neu = true),
-          "Neue Birne sitzt.",
+          z => (z.birne == "alt" ? "Da steckt schon eine drin. Knirsch!" : ""),
+          z => ((z.ort = "Lampe"), (z.birne = "neu")),
+          "Die neue Birne sitzt.",
+          "Lampe",
         ],
         [
           "Schalte den Strom ein.",
           z =>
-            z.strom ? "Der Strom ist schon an." : !z.neu ? "Strom ist an. Leuchten kann aber nichts." : "",
-          z => (z.strom = true),
-          "Es werde Licht!",
+            z.strom
+              ? "Der Strom ist schon an."
+              : z.birne != "neu"
+                ? "Strom ist an. Nur Licht macht das keins."
+                : "",
+          z => ((z.ort = "Schalter"), (z.strom = true)),
+          "Klack. Es werde Licht!",
+          "Schalter",
         ],
       ],
     },
     {
-      titel: "Pythia soll das Haus verlassen und absperren.",
-      bild: "pythia",
-      start: { offen: false, gesperrt: true, drin: true, weg: false },
+      titel: "Pythia soll hinausgehen und absperren.",
+      wand: "linear-gradient(90deg, #ffe9c9 50%, #2a4266 50%)",
+      grund: '<path d="M-5 142H360V185H-5z" fill="#d9b98a"/><path d="M360 142H725V185H360z" fill="#4f7a4a"/>',
+      orte: ["drinnen", "draußen"],
+      start: { ort: "drinnen", offen: false, gesperrt: true, weg: false },
+      wo: { drinnen: 22, innen: 34, außen: 71 },
+      blase: x => (x < 50 ? [0, 43] : [57, 100]), // die Tür bleibt frei
+      dinge: z => [
+        ["mond", "wort-mond", 88, 60, 34, "oben"],
+        ["tuer", z.offen ? "wort-haustuer-auf" : "wort-haustuer-zu", 50, 14, 82],
+        ["schloss", z.gesperrt ? "wort-schloss-zu" : "wort-schloss-auf", 60.5, 38, 28],
+      ],
+      frage: "Abgesperrt! Was zuerst?",
+      hinweis: "Klick an, was Pythia zuerst tun soll. Eine Anweisung bleibt übrig.",
       fertig: z => z.weg,
-      fehlt: "Fertig. Abgesperrt ist aber nicht.",
+      fehlt: "Und wer sperrt jetzt ab?",
+      lob: "Klick. Feierabend!",
+      plaetze: 5,
       karten: [
         [
           "Sperr die Tür auf.",
           z => (z.gesperrt ? "" : "Sie ist schon aufgesperrt."),
-          z => (z.gesperrt = false),
+          z => ((z.ort = z.ort == "außen" ? "außen" : "innen"), (z.gesperrt = false)),
           "Klick. Aufgesperrt.",
         ],
         [
           "Mach die Tür auf.",
-          z =>
-            z.gesperrt ? "Ich ziehe und ziehe. Sie ist abgesperrt." : z.offen ? "Sie ist schon offen." : "",
-          z => (z.offen = true),
-          "Tür ist offen.",
+          z => (z.gesperrt ? "Geht nicht. Abgesperrt!" : z.offen ? "Sie ist schon offen." : ""),
+          z => ((z.ort = z.ort == "außen" ? "außen" : "innen"), (z.offen = true)),
+          "Die Tür ist offen.",
+          "innen",
         ],
         [
           "Geh hinaus.",
-          z => (z.offen ? "" : "Rums! Ich bin gegen die Tür gekrochen."),
-          z => (z.drin = false),
-          "Ich bin draußen. Frische Luft!",
+          z => (z.offen ? "" : "Rums! Die Tür ist noch zu."),
+          z => (z.ort = "außen"),
+          "Draußen. Frische Luft!",
+          "innen",
         ],
         [
           "Mach die Tür zu.",
-          z => (!z.offen ? "Sie ist schon zu." : z.drin ? "Tür ist zu. Und ich bin noch drinnen." : ""),
+          z => (!z.offen ? "Sie ist schon zu." : z.ort != "außen" ? "Zu. Aber ich bin drinnen!" : ""),
           z => (z.offen = false),
-          "Tür ist zu.",
+          "Die Tür ist zu.",
         ],
         [
           "Sperr die Tür ab.",
           z =>
-            z.offen
-              ? "Ich sperre ab. Die Tür steht aber weit offen."
-              : z.drin
-                ? "Abgesperrt. Von innen."
-                : "",
+            z.offen ? "Halt! Sie ist noch offen." : z.ort != "außen" ? "Klick. Und ich bin drinnen!" : "",
           z => ((z.gesperrt = true), (z.weg = true)),
-          "Klick. Abgesperrt. Feierabend!",
+          "Klick. Feierabend!",
         ],
+        ["Klopf an.", () => "Klopf, klopf. Ich warte …", () => {}, "", "innen"],
       ],
     },
   ];
+  const PAUSE = 1250; // Millisekunden je Schritt, damit man Pythias Satz lesen kann
+  const pfad = b => (b.includes("/") ? `bilder/${b}.svg` : PYSTAND.bild(b));
+
   SPIELKASTEN("p61", "pythia-woertlich", {
     titel: "Wörtlich genommen",
     tipps: () => [
-      "Stell dir vor, du machst es selbst. Was ist der allererste Handgriff?",
-      "Lies nach, was Pythia sagt. Beim ersten Problem hört sie auf. Genau dort stimmt die Reihenfolge nicht.",
+      "Klick an, was als Nächstes drankommt. Es wandert in Pythias Liste. Sind alle Plätze voll, drück auf „Los, Pythia!“.",
+      "Du musst nicht alles auf einmal wissen. Drück ruhig schon nach zwei Schritten auf „Los, Pythia!“ und schau, wie weit sie kommt.",
+      "Klappt ein Schritt nicht? Klick ihn in der Liste an. Dann ist sein Platz wieder frei, und du kannst etwas anderes einsetzen.",
     ],
     bau(el, d, gut, k) {
       let runde = 0;
-      let wahl = [];
       const zeig = () => {
         const L = LAGEN[runde];
         const M = L.misch || (L.misch = k.misch(L.karten.map((_, i) => i)));
-        el.innerHTML = `<div class="g6-auftrag"><img src="bilder/figuren/${L.bild}.svg" alt=""><p><b>Auftrag ${runde + 1}:</b> ${L.titel}</p></div><div class="g6-zwei"><div><h4>Anweisungen</h4><div class="g6-karten"></div></div><div><h4>Pythias Liste</h4><ol class="g6-liste"></ol><p class="g6-knopf"><button type="button" class="los">Ausführen</button> <button type="button" class="hell leer">Leeren</button></p></div></div>${k.fuss(LAGEN.length, "Klick die Anweisungen in der richtigen Reihenfolge an.")}`;
+        let P = []; // welche Karte liegt auf welchem Platz?
+        let laeuft = false;
+        const leer = () =>
+          (P = Array.from({ length: L.plaetze }, (_, n) => (n == 0 ? (L.vor ?? null) : null)));
+        const frei = () => P.indexOf(null);
+        leer();
+        el.innerHTML = `<p class="g6-auftrag"><b>Auftrag ${runde + 1} von ${LAGEN.length}:</b> ${L.titel}</p><div class="g6-szene" role="img" aria-label="Bild zum Auftrag" style="background:${L.wand}"><svg viewBox="0 0 720 180" preserveAspectRatio="none" aria-hidden="true">${L.grund}</svg>${(L.orte || []).map(o => `<span>${o}</span>`).join("")}</div><div class="g6-zwei"><div><h4>Das kannst du ihr sagen</h4><div class="g6-karten"></div></div><div><h4>Pythias Liste <button type="button" class="hell zurueck">leeren</button></h4><ol class="g6-liste"></ol></div></div>${k.fuss(LAGEN.length, L.hinweis)}`;
+        el.querySelector(".sp-fuss").insertAdjacentHTML(
+          "beforeend",
+          '<button type="button" class="los">Los, Pythia!</button>',
+        );
         k.stand(runde);
-        const male = (fehler = -1, bis = 99, meldung = []) => {
+        const S = el.querySelector(".g6-szene");
+        const ruf = Object.assign(document.createElement("p"), { className: "g6-sagt" });
+        ruf.setAttribute("aria-live", "polite");
+        S.append(ruf);
+
+        // Die Szene: Was sich bewegt, bleibt dasselbe Bild. So gleitet Pythia von einem Ort zum nächsten
+        const stelle = (name, bild, x, y, h, art = "") => {
+          let i = S.querySelector(`[data-n="${name}"]`);
+          if (!bild) return i?.remove();
+          if (!i) {
+            i = Object.assign(new Image(), { alt: "", draggable: false });
+            i.dataset.n = name;
+            S.insertBefore(i, ruf);
+          }
+          const src = pfad(bild);
+          if (i.getAttribute("src") != src) i.src = src;
+          i.className = art;
+          i.style.cssText = `--x:${x}%;--y:${y}%;--h:${h}%`;
+        };
+        const szene = (z, satz, miene = "", ort = z.ort) => {
+          L.dinge(z).forEach(D => stelle(...D));
+          const x = L.wo[ort];
+          stelle(
+            "pythia",
+            "figuren/pythia" + (miene && "-" + miene),
+            x,
+            6,
+            66,
+            miene == "stutzt" ? "wackel" : "",
+          );
+          ruf.innerHTML = `<span>${satz}</span>`;
+          rede(x);
+        };
+        // Die Sprechblase steht über Pythia, aber immer ganz im Bild und wenn möglich im freien Bereich
+        let mund = 0;
+        const rede = (x = mund) => {
+          mund = x;
+          const [W, w] = [S.clientWidth, ruf.offsetWidth];
+          if (!W) return;
+          const [von, bis] = L.blase(x).map(p => (p / 100) * W);
+          const passtHin = bis - von >= w + 12;
+          const [a, b] = passtHin ? [von + 6, bis - w - 6] : [8, W - w - 8];
+          const links = Math.max(a, Math.min((x / 100) * W - w / 2, b));
+          ruf.style.setProperty("--links", (links / W) * 100 + "%");
+          ruf.style.setProperty("--zipfel", Math.max(16, Math.min((x / 100) * W - links, w - 16)) + "px");
+          ruf.style.setProperty("--x", x + "%");
+        };
+        new ResizeObserver(() => rede()).observe(S);
+
+        const male = (stand = []) => {
           el.querySelector(".g6-karten").innerHTML = M.map(
             i =>
-              `<button type="button" data-i="${i}"${wahl.includes(i) ? " disabled" : ""}>${L.karten[i][0]}</button>`,
+              `<button type="button" data-i="${i}"${P.includes(i) || laeuft ? " disabled" : ""} class="${P.includes(i) ? "weg" : ""}">${L.karten[i][0]}</button>`,
           ).join("");
-          el.querySelector(".g6-liste").innerHTML = wahl
-            .map(
-              (i, n) =>
-                `<li class="${n == fehler ? "falsch" : n < bis && meldung[n] ? "gut" : ""}"><button type="button" data-n="${n}" title="Wieder wegnehmen">${L.karten[i][0]}</button>${meldung[n] ? `<small>${meldung[n]}</small>` : ""}</li>`,
-            )
-            .join("");
-          el.querySelector(".los").disabled = !wahl.length;
+          // Nach einem Fehler leuchtet kein Platz: Erst muss etwas aus der Liste heraus
+          const f = laeuft || stand.includes("falsch") ? -1 : frei();
+          el.querySelector(".g6-liste").innerHTML = P.map((i, n) =>
+            i == null
+              ? `<li class="${n == f ? "dran" : "frei"}"><span>${n == f ? "Was kommt jetzt?" : ""}</span></li>`
+              : `<li class="${stand[n] || ""}"><button type="button" data-n="${n}"${laeuft || (n == 0 && L.vor != null) ? " disabled" : ' title="Aus der Liste nehmen"'}>${L.karten[i][0]}</button></li>`,
+          ).join("");
+          el.querySelector(".los").disabled = laeuft;
+          el.querySelector(".zurueck").disabled = laeuft;
           k.passt();
         };
-        male();
+        const neu = () => {
+          szene({ ...L.start }, L.frage);
+          male();
+        };
+        neu();
+
         el.querySelector(".g6-karten").onclick = e => {
           const b = e.target.closest("button");
           if (!b) return;
-          wahl.push(+b.dataset.i);
-          k.melde("Weiter so. Und dann?");
-          male();
+          const f = frei();
+          if (f < 0)
+            return k.melde(
+              "Die Liste ist voll. Klick zuerst einen Schritt in der Liste an, dann wird sein Platz frei.",
+            );
+          P[f] = +b.dataset.i;
+          neu();
+          const n = P.filter(i => i == null).length;
+          k.melde(
+            n ? `Schritt ${f + 1} steht. Was kommt danach?` : "Die Liste ist voll. Drück auf „Los, Pythia!“.",
+          );
+          if (!n) el.querySelector(".los").focus({ preventScroll: true });
         };
         el.querySelector(".g6-liste").onclick = e => {
           const b = e.target.closest("button");
           if (!b) return;
-          wahl.splice(b.dataset.n, 1);
-          male();
+          P[b.dataset.n] = null;
+          neu();
+          k.melde(`Platz ${+b.dataset.n + 1} ist wieder frei. Was gehört hierhin?`);
         };
-        el.querySelector(".leer").onclick = () => {
-          wahl = [];
-          male();
+        el.querySelector(".zurueck").onclick = () => {
+          leer();
+          neu();
+          k.melde(L.hinweis);
         };
         el.querySelector(".los").onclick = () => {
           const z = { ...L.start };
-          const M = [];
-          for (let n = 0; n < wahl.length; n++) {
-            const [, prob, tut, sagt] = L.karten[wahl[n]];
+          const bis = frei() < 0 ? P.length : frei();
+          const stand = [];
+          if (!bis) return k.melde("Die Liste ist noch leer. Klick zuerst eine Anweisung an.");
+          laeuft = true;
+          S.scrollIntoView({ block: "nearest", behavior: k.ruhig() ? "auto" : "smooth" }); // auf dem Handy steht sie weiter oben
+          szene(z, "Ich lese deine Liste.", "redet");
+          male();
+          const ende = (t, art) => {
+            laeuft = false;
+            male(stand);
+            k.melde(t, art);
+          };
+          const schritt = n => {
+            if (!el.isConnected) return;
+            if (n == bis) {
+              if (L.fertig(z)) return geschafft();
+              szene(z, bis < P.length ? "Erledigt. Und jetzt?" : L.fehlt, bis < P.length ? "" : "stutzt");
+              return bis < P.length
+                ? ende(`Bis hierher klappt alles. Was kommt als Schritt ${bis + 1}?`)
+                : ende("Das Ziel ist noch nicht erreicht. Klick in der Liste an, was weg soll.", "nein");
+            }
+            const [, prob, tut, sagt, dort] = L.karten[P[n]];
             const w = prob(z);
             if (w) {
-              M[n] = w;
-              male(n, n, M);
-              return k.melde(`Pythia: „${w}“`, "nein");
+              stand[n] = "falsch";
+              szene(z, w, "stutzt", dort || z.ort);
+              return ende(`Schritt ${n + 1} klappt noch nicht. Klick in der Liste an, was weg soll.`, "nein");
             }
             tut(z);
-            M[n] = sagt;
-          }
-          male(-1, 99, M);
-          if (!L.fertig(z)) return k.melde(`Pythia: „${L.fehlt}“`, "nein");
-          runde++;
-          wahl = [];
-          k.stand(runde);
-          el.querySelectorAll(".g6-zwei button").forEach(b => (b.disabled = true));
-          if (runde < LAGEN.length) {
-            k.melde("Genau so! Jede Anweisung war eindeutig und kam zur richtigen Zeit.", "ja");
-            k.weiter("Nächster Auftrag", zeig);
-          } else {
+            stand[n] = "gut";
+            szene(z, sagt, "redet");
+            male(stand);
+            k.melde(`Pythia führt Schritt ${n + 1} aus.`);
+            setTimeout(() => schritt(n + 1), PAUSE);
+          };
+          const geschafft = () => {
+            szene(z, L.lob, "freut");
+            male(stand);
+            runde++;
+            k.stand(runde);
+            el.querySelector(".los").remove();
+            if (runde < LAGEN.length) {
+              k.melde("Geschafft! Jede Anweisung war eindeutig und kam zur richtigen Zeit.", "ja");
+              return k.weiter("Nächster Auftrag", zeig);
+            }
             k.melde("Drei Aufträge, keine Beulen. Du hast gerade Algorithmen gebaut!", "ja");
             gut();
-          }
+          };
+          setTimeout(() => schritt(0), PAUSE / 2);
         };
       };
       zeig();
@@ -272,17 +442,17 @@
       let runde = 0;
       const neu = () => {
         const b = bild();
-        el.innerHTML = `<div class="g6-funk"><div class="g6-schirm zu">${b}<button type="button" class="auf">Bild nur für ${runde ? "B" : "A"} zeigen</button></div><ol><li><b>${runde ? "B" : "A"}</b> sieht das Bild und beschreibt es. Zeigen gilt nicht.</li><li><b>${runde ? "A" : "B"}</b> schaut weg und zeichnet auf ein Blatt mit 12 Feldern. Nachfragen gilt auch nicht.</li><li>Erst am Ende vergleicht ihr.</li></ol></div>${k.fuss(2, `Runde ${runde + 1} von 2. Setzt euch Rücken an Rücken.`)}`;
+        el.innerHTML = `<div class="g6-funk"><div class="g6-schirm zu">${b}<b class="g6-geheim">Geheimes Bild, nur für ${runde ? "B" : "A"}</b><button type="button" class="auf">Bild aufdecken</button></div><ol><li>${runde ? "Jetzt tauscht ihr: <b>B</b> beschreibt, <b>A</b> zeichnet." : "Setzt euch <b>Rücken an Rücken</b>. Eine Person ist <b>A</b>, die andere <b>B</b>."}</li><li><b>${runde ? "B" : "A"}</b> deckt das Bild auf und beschreibt es nur mit Worten.</li><li><b>${runde ? "A" : "B"}</b> zeichnet auf Papier mit. Nicht schauen, nicht nachfragen!</li><li>Drückt auf „Wir sind fertig“ und vergleicht.</li></ol></div>${k.fuss(2, `Runde ${runde + 1} von 2`)}`;
         k.stand(runde);
         const s = el.querySelector(".g6-schirm");
         const knopf = s.querySelector("button");
         knopf.onclick = () => {
           if (s.classList.contains("zu")) {
             s.classList.replace("zu", "offen");
-            knopf.textContent = "Verstecken";
+            knopf.textContent = "Bild verstecken";
           } else {
             s.classList.replace("offen", "zu");
-            knopf.textContent = "Bild wieder zeigen";
+            knopf.textContent = "Bild wieder aufdecken";
           }
           k.passt();
         };
@@ -328,7 +498,7 @@ SPIELKASTEN("p61", "pythia-typen", {
         ([a, t]) =>
           `<button type="button" data-a="${a}" class="t-${a}"><b>${a}</b><small>${t}</small></button>`,
       )
-      .join("")}</div>${k.fuss(L.length, "Welche Farbe muss Leon annehmen?")}`;
+      .join("")}</div>${k.fuss(L.length, "Welchen Datentyp hat der Wert neben Leon? Klick ihn an.")}`;
     const bild = el.querySelector("img");
     const zeig = () => {
       versuch = 0;
@@ -436,7 +606,7 @@ SPIELKASTEN("p61", "pythia-typen", {
       let erste = 0;
       let jetzt = null;
       const F = Array.from({ length: N }, (_, n) => L[n % L.length]);
-      el.innerHTML = `<div class="g6-tuer"><img src="bilder/figuren/otto.svg" alt="Otto"><div><p>Otto lässt nur durch, wenn das hier True ist:</p><div class="g6-wert"></div><div class="g6-werte"></div></div></div><div class="sp-wahl g6-ja"><button type="button" data-w="1">True, rein</button><button type="button" data-w="0">False, draußen bleiben</button></div>${k.fuss(N, "Rein oder nicht?")}`;
+      el.innerHTML = `<div class="g6-tuer"><img src="bilder/figuren/otto.svg" alt="Otto"><div><p>Otto lässt nur durch, wenn das hier True ist:</p><div class="g6-wert"></div><div class="g6-werte"></div></div></div><div class="sp-wahl g6-ja"><button type="button" data-w="1">True, rein</button><button type="button" data-w="0">False, draußen bleiben</button></div>${k.fuss(N, "Setz die Werte in die Bedingung ein. Kommt True heraus oder False?")}`;
       const zeig = () => {
         const [t, neu, f] = F[i];
         const v = neu();
@@ -490,7 +660,7 @@ SPIELKASTEN("p61", "pythia-range", {
       if (s) for (let x = a; s > 0 ? x < b : x > b; x += s) if (L.push(x) > 60) break;
       return L;
     };
-    el.innerHTML = `<div class="g6-teich"></div><div class="g6-range"><code>for</code> <code>i</code> <code>in</code> <code>range(</code>${["Anfang", "Ende", "Schritt"].map((n, j) => `<span class="g6-dreh"><button type="button" data-j="${j}" data-d="1" aria-label="${n} größer">+</button><b data-w="${j}"></b><button type="button" data-j="${j}" data-d="-1" aria-label="${n} kleiner">−</button><small>${n}</small></span>`).join("<code>,</code>")}<code>):</code></div>${k.fuss(d.runden.length, "Stell range so ein, dass i genau auf den Fröschen landet.")}`;
+    el.innerHTML = `<div class="g6-teich"></div><div class="g6-range"><code>for</code> <code>i</code> <code>in</code> <code>range(</code>${["Anfang", "Ende", "Schritt"].map((n, j) => `<span class="g6-dreh"><button type="button" data-j="${j}" data-d="1" aria-label="${n} größer">+</button><b data-w="${j}"></b><button type="button" data-j="${j}" data-d="-1" aria-label="${n} kleiner">−</button><small>${n}</small></span>`).join("<code>,</code>")}<code>):</code></div>${k.fuss(d.runden.length, "Stell die drei Zahlen so ein, dass genau die Steine mit Frosch gelb sind.")}`;
     const teich = el.querySelector(".g6-teich");
     const zeig = () => {
       const soll = zahlen(d.runden[i]);
@@ -626,15 +796,22 @@ SPIELKASTEN("p61", "pythia-kiste", {
     const zeig = () => {
       const R = d.runden[i];
       const T = [];
-      el.innerHTML = `<div class="g6-kiste"><div class="g6-regel"><h4>So soll es sein</h4>${R.regel}<div class="g6-box" aria-hidden="true"><i></i><b>?</b></div></div><div><h4>Dein Testprotokoll</h4><table><thead><tr><th>${R.frage}</th><th>soll</th><th>ist</th></tr></thead><tbody></tbody></table><form class="g6-test"><input type="number" inputmode="numeric" min="0" aria-label="${R.frage}" placeholder="${R.frage}" required><select aria-label="Das soll herauskommen" required><option value="">soll …</option>${R.wahl.map(w => `<option>${w}</option>`).join("")}</select><button type="submit">Testen</button></form></div></div>${k.fuss(d.runden.length, "Der Code ist verdeckt. Findest du eine Eingabe, bei der etwas Falsches herauskommt?")}`;
+      el.innerHTML = `<div class="g6-kiste"><div class="g6-regel"><h4>So soll es sein</h4>${R.regel}<div class="g6-box" aria-hidden="true"><i></i><b>?</b></div></div><div><h4>Dein Testprotokoll</h4><table><thead><tr><th>${R.frage}</th><th>soll</th><th>ist</th></tr></thead><tbody></tbody></table><form class="g6-test"><input type="number" inputmode="numeric" min="0" aria-label="${R.frage}" placeholder="${R.frage}" required><select aria-label="Das soll herauskommen" required><option value="">soll …</option>${R.wahl.map(w => `<option>${w}</option>`).join("")}</select><button type="submit">Testen</button></form></div></div>${k.fuss(d.runden.length, i ? "Neue Kiste, neuer Fehler. Womit fängst du an?" : "In Zeile 1 steht ein Beispiel. Welches Alter testest du als Nächstes?")}`;
       k.stand(i);
+      if (R.beispiel != null) {
+        // Die erste Zeile zeigt, wie ein Test aufgeschrieben wird
+        const w = lauf(R.soll, R.beispiel);
+        el.querySelector("tbody").innerHTML =
+          `<tr><td>${R.beispiel}</td><td>${w}</td><td>${lauf(R.programm, R.beispiel)} ✓</td></tr>`;
+      }
       const [zahl, soll] = [el.querySelector("input"), el.querySelector("select")];
       const form = el.querySelector("form");
       form.onsubmit = e => {
         e.preventDefault();
         const x = parseInt(zahl.value, 10);
         if (Number.isNaN(x) || !soll.value) return;
-        if (T.includes(x)) return k.melde("Das hast du schon getestet. Nimm eine andere Zahl.", "nein");
+        if (T.includes(x) || x === R.beispiel)
+          return k.melde("Das hast du schon getestet. Nimm eine andere Zahl.", "nein");
         const richtig = lauf(R.soll, x);
         if (soll.value != richtig)
           return k.melde(
@@ -796,7 +973,7 @@ SPIELKASTEN("p61", "pythia-projekt", {
       const m = lies();
       const Z = m.tests.length ? m.tests : [{}, {}, {}, {}].map(() => ({ e: "", s: "", i: "", ok: null }));
       const zeig = () => {
-        el.innerHTML = `<div class="g6-mappe"><div class="g6-tests"><table><thead><tr><th>Eingabe</th><th>Das soll kommen</th><th>Das kam heraus</th><th>Okay?</th></tr></thead><tbody>${Z.map((t, n) => `<tr>${["e", "s", "i"].map((x, j) => `<td><input type="text" data-n="${n}" data-x="${x}" value="${esc(t[x])}" maxlength="120" autocomplete="off" aria-label="${["Eingabe", "Das soll kommen", "Das kam heraus"][j]}, Test ${n + 1}"></td>`).join("")}<td class="g6-ok"><button type="button" data-n="${n}" data-ok="1" aria-pressed="${t.ok === true}" aria-label="In Ordnung">✓</button><button type="button" data-n="${n}" data-ok="" aria-pressed="${t.ok === false}" aria-label="Fehler">✗</button></td></tr>`).join("")}</tbody></table></div><p><button type="button" class="hell g6-mehr">+ Noch ein Test</button></p></div>${k.fuss(0, "Schreib zuerst auf, was herauskommen soll. Erst danach wird getestet.")}`;
+        el.innerHTML = `<div class="g6-mappe"><div class="g6-tests"><table><thead><tr><th>Eingabe</th><th>Das soll kommen</th><th>Das kam heraus</th><th>Okay?</th></tr></thead><tbody>${Z.map((t, n) => `<tr>${["e", "s", "i"].map((x, j) => `<td><input type="text" data-n="${n}" data-x="${x}" value="${esc(t[x])}" maxlength="120" autocomplete="off" aria-label="${["Eingabe", "Das soll kommen", "Das kam heraus"][j]}, Test ${n + 1}"${n ? "" : ` placeholder="${["z. B. 14", "z. B. Rallye", "z. B. Führung"][j]}"`}></td>`).join("")}<td class="g6-ok"><button type="button" data-n="${n}" data-ok="1" aria-pressed="${t.ok === true}" aria-label="In Ordnung">✓</button><button type="button" data-n="${n}" data-ok="" aria-pressed="${t.ok === false}" aria-label="Fehler">✗</button></td></tr>`).join("")}</tbody></table></div><p><button type="button" class="hell g6-mehr">+ Noch ein Test</button></p></div>${k.fuss(0, "Schreib zuerst auf, was herauskommen soll. Erst danach wird getestet.")}`;
         const pruef = () => {
           const fertig = Z.filter(t => t.s.trim() && t.ok !== null).length;
           const kaputt = Z.filter(t => t.ok === false).length;
