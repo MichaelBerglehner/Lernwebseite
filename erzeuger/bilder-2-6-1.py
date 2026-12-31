@@ -1059,11 +1059,12 @@ gruen = lambda *K: "".join(blatt_(x, y, w, k) for x, y, w, k in K)
 
 @titel("i261")
 def _():
-    """Auf der Klassenseite steht die Überschrift in drei Zeilen, links unten ein Schild: Dazwischen und rechts ist Platz"""
+    """Auf der Klassenseite steht die Überschrift in zwei langen oder drei kurzen Zeilen, links unten ein Schild. Frei ist
+    nur, was rechts unter y = 118 oder links zwischen y = 160 und 202 liegt"""
     b = W("#bfe3f2") + BODEN(y=196) + gruen((378, 200, 18, 1.5), (360, 204, -12, 1.1))
     b += r(16, 163, 190, 38, "#13232c", 9, 4.6) + txt(30, 187, "while", 16, CW, anchor=0)
     b += txt(36 + laenge("while", 16), 187, "hunger > 0:", 16, CN, anchor=0)
-    return b + pythia(300, 218, 0.74, "redet", (0.8, 0.5), hals=74, schwanz="zeigt", spiegel=True)
+    return b + pythia(306, 248, 0.655, "redet", (0.8, 0.5), hals=62, schwanz="zeigt", spiegel=True)
 
 
 @titel("i261-1")
