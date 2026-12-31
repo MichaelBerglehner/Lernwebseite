@@ -1,9 +1,11 @@
-# Spielt alle Auftraege der Webwerkstatt (Modul 2.8.4) mit den Loesungen durch. Vorher einmal erzeuger/bau-2-8-4-ohne-pdf.py starten, es schreibt die Lösungen nach /tmp/w/l284.json.
-# Aufruf: python3 t284.py [Kapitel ...]
+# Spielt alle Aufträge der Webwerkstatt (Modul 2.8.4) mit den Lösungen aus loesungen-2-8-4.json durch. Dauert etwa fünf Minuten.
+# Aufruf: python3 tests/webwerkstatt.py [Kapitel ...]
+# In den Lösungen steht zu jedem Auftrag, was nacheinander zu tun ist: [Datei, alter Text, neuer Text], ["=Datei", ganzer Text],
+# ["+Datei", Text zum Anhängen] oder ["tat", "lupe:img"]. Alle Taten stehen unten in mach().
 from seite import *
 import json,sys,re
 from playwright.sync_api import sync_playwright
-U=server()+'informatik.html';L=json.load(open('/tmp/w/l284.json'));NUR=set(sys.argv[1:]);ok=0;schlecht=[];zeit=0
+U=server()+'informatik.html';L=json.load(open(SEITE+'tests/loesungen-2-8-4.json'));NUR=set(sys.argv[1:]);ok=0;schlecht=[];zeit=0
 with sync_playwright() as p:
     b=p.chromium.launch(executable_path='/usr/bin/google-chrome',args=['--no-sandbox','--autoplay-policy=no-user-gesture-required']);c=b.new_context(viewport={'width':1366,'height':650},accept_downloads=True);s=c.new_page()
     s.on('pageerror',lambda e:(schlecht.append('JS'),print('   JS',e)))
@@ -63,8 +65,9 @@ with sync_playwright() as p:
         else:raise Exception(x)
     s.goto(U);s.wait_for_timeout(300)
     for ort,loes in L.items():
-        k,i=map(int,ort.split('/'))
+        k,titel=ort.split(': ',1);k=int(k)
         if NUR and str(k) not in NUR:continue
+        i=s.evaluate("([k,t])=>THEMEN.i284.kapitel[k-1].schritte.findIndex(s=>s.titel==t)",[k,titel]);assert i>=0,ort
         s.goto('about:blank');s.goto(U+f'#9-i-i284-{k}/{i+1}');s.wait_for_timeout(350);titel=s.inner_text('.folie:not([hidden]) h2')
         s.click('.folie:not([hidden]) .auf');s.wait_for_selector('.ws-web');s.wait_for_timeout(900)
         A=s.evaluate("WERKSTATT.p().auftraege");eigen=s.evaluate("WERKSTATT.p().datei=='meine-seite'");print(f'{ort} {titel}: {len(A)}')

@@ -1,0 +1,250 @@
+{
+  "1: Bau eine fertige Seite um": [
+    [["index.html","<h1>Weltraum-AG","<h1>Raketen-AG"]],
+    [["index.html","im Physiksaal","in der Sternwarte"]],
+    [["tat","lupe:img"]],
+    [["style.css","#123a7a","#5a1f6b"]],
+    [["tat","geraet:handy"]]
+  ],
+  "1: Mach etwas kaputt": [
+    [["index.html","</h1>","<h1>"]],
+    [["index.html","AG<h1>","AG</h1>"]],
+    [["style.css","#ffe14d;","#ffe14d"]],
+    [["style.css","#ffe14d","#ffe14d;"]],
+    null
+  ],
+  "1: Mach die Seite zu deiner": [
+    [["style.css","#123a7a","#f4efe2"],["style.css","white","#222222"],["style.css","#ffe14d","tomato"]],
+    [["style.css","border-radius: 12px","border-radius: 50%"]],
+    [["index.html","  <h2>","  <p>Als Nächstes bauen wir einen Rover.</p>\n  <h2>"]]
+  ],
+  "2: Deine erste Seite": [
+    [["=index.html","<!DOCTYPE html>\n"]],
+    [["+index.html","<html lang=\"de\">\n</html>\n"]],
+    [["index.html","<html lang=\"de\">\n","<html lang=\"de\">\n<head>\n\n</head>\n<body>\n\n</body>\n"]],
+    [["index.html","<head>\n\n","<head>\n  <meta charset=\"utf-8\">\n  <title>Meine erste Seite</title>\n"]],
+    [["index.html","<body>\n\n","<body>\n  <h1>Hallo, ich bin Alex</h1>\n"]],
+    [["index.html","Alex</h1>\n","Alex</h1>\n  <p>Ich spiele seit drei Jahren Volleyball.</p>\n  <p>Am liebsten bin ich an der Isar.</p>\n"]],
+    [["index.html","  <p>Am","  <h2>Mein Lieblingsort</h2>\n  <p>Am"]],
+    [["index.html","  <h1>","  <!-- Meine erste Webseite -->\n  <h1>"]]
+  ],
+  "2: Erste Hilfe für eine Seite": [
+    [["index.html","Nachmittag<title>","Nachmittag</title>"],["index.html","Nachmittag</h2>","Nachmittag</h1>"],["index.html","Halle.<p>","Halle.</p>"],["index.html","Mitmachen</h2","Mitmachen</h2>"],["index.html","Fragen?<h2/>","Fragen?</h2>"],["index.html","  p>Frag","  <p>Frag"]],
+    null
+  ],
+  "3: Die Sternennacht": [
+    [["index.html","<p>Sternennacht an der Schule</p>","<h1>Sternennacht an der Schule</h1>"],["index.html","<p>Das nimmst du mit</p>","<h2>Das nimmst du mit</h2>"],["index.html","<p>So läuft der Abend ab</p>","<h2>So läuft der Abend ab</h2>"]],
+    [["index.html","<p>Taschenlampe, Decke, warme Jacke</p>","<ul>\n    <li>Taschenlampe</li>\n    <li>Decke</li>\n    <li>warme Jacke</li>\n  </ul>"]],
+    [["index.html","<p>Begrüßung, Teleskope aufbauen, Planeten suchen, Sternschnuppen zählen</p>","<ol>\n    <li>Begrüßung</li>\n    <li>Teleskope aufbauen</li>\n    <li>Planeten suchen</li>\n    <li>Sternschnuppen zählen</li>\n  </ol>"]],
+    [["index.html","19 Uhr","<strong>19 Uhr</strong>"]],
+    [["index.html","uns nur","uns <em>nur</em>"]],
+    [["index.html","Park, Stern","Park<br>Stern"],["index.html","5, 80000","5<br>80000"]]
+  ],
+  "3: Räume die Seite auf": [
+    [["index.html","  <h1>Sternennacht an der Schule</h1>","  <header>\n    <h1>Sternennacht an der Schule</h1>\n  </header>"]],
+    [["index.html","  </header>\n","  </header>\n  <main>\n"],["index.html","Himmel.</p>\n","Himmel.</p>\n  </main>\n  <footer>\n"],["index.html","Musterstadt</p>\n","Musterstadt</p>\n  </footer>\n"]],
+    [["index.html","  <h2>Das nimmst","  <section>\n  <h2>Das nimmst"],["index.html","  </ul>\n","  </ul>\n  </section>\n"],["index.html","  <h2>So läuft","  <section>\n  <h2>So läuft"],["index.html","  </ol>\n","  </ol>\n  </section>\n"]],
+    [["tat","aufraeumen"]],
+    [["tat","vorlesen"]]
+  ],
+  "3: Dein Rezept": [
+    [["index.html","  <h1>Überschrift</h1>\n","  <h1>Butterbrot</h1>\n  <ul>\n    <li>Brot</li>\n    <li>Butter</li>\n    <li>Schnittlauch</li>\n  </ul>\n  <ol>\n    <li>Brot schneiden</li>\n    <li>Butter verstreichen</li>\n    <li>Schnittlauch darauf</li>\n  </ol>\n"]],
+    [["index.html","<li>Butter</li>","<li>Belag\n      <ul>\n        <li>Butter</li>\n        <li>Käse</li>\n      </ul>\n    </li>"]]
+  ],
+  "4: Leg den Grundstein": [
+    [["beispiel",4,"index.html"]],
+    [["beispiel",4,"index.html"]],
+    [["beispiel",4,"index.html"]],
+    [["beispiel",4,"index.html"]],
+    [["beispiel",4,"index.html"]],
+    [["tat","speichern"]]
+  ],
+  "5: Drei Seiten, ein Menü": [
+    [["index.html","Lerne unser Team kennen","<a href=\"team.html\">Lerne unser Team kennen</a>"]],
+    [["tat","klick:a[href=\"team.html\"]"],["team.html","</ul>\n","</ul>\n    <p><a href=\"index.html\">Zurück zur Startseite</a></p>\n"]],
+    [["index.html","    <h1>Weltraum-AG</h1>\n","    <h1>Weltraum-AG</h1>\n    <nav>\n      <ul>\n        <li><a href=\"index.html\">Start</a></li>\n        <li><a href=\"team.html\">Team</a></li>\n        <li><a href=\"raketen.html\">Raketen</a></li>\n      </ul>\n    </nav>\n"]],
+    [["team.html","</h1>\n","</h1>\n    <nav>\n      <ul>\n        <li><a href=\"index.html\">Start</a></li>\n        <li><a href=\"team.html\">Team</a></li>\n        <li><a href=\"raketen.html\">Raketen</a></li>\n      </ul>\n    </nav>\n"],["raketen.html","</h1>\n","</h1>\n    <nav>\n      <ul>\n        <li><a href=\"index.html\">Start</a></li>\n        <li><a href=\"team.html\">Team</a></li>\n        <li><a href=\"raketen.html\">Raketen</a></li>\n      </ul>\n    </nav>\n"]],
+    [["raketen.html","mit.</p>\n","mit.</p>\n    <p><a href=\"https://www.esa.int\">Mehr bei der Europäischen Weltraumorganisation ESA</a></p>\n"]],
+    [["raketen.html","<h2>Die Ariane 6","<h2 id=\"ariane\">Die Ariane 6"],["raketen.html","Vorbild.</p>\n","Vorbild.</p>\n    <p><a href=\"#ariane\">Direkt zur Ariane 6</a></p>\n"],["tat","klick:a[href=\"#ariane\"]"]]
+  ],
+  "5: Deine Webseite: drei Seiten": [
+    [["tat","oeffnen"]],
+    [["beispiel",5,"rezepte.html"],["beispiel",5,"kontakt.html"]],
+    [["beispiel",5,"rezepte.html"],["beispiel",5,"kontakt.html"]],
+    [["beispiel",5,"index.html"]],
+    [["tat","speichern"]]
+  ],
+  "5: Ein Abenteuer aus Links": [
+    [["tat","klick:a[href=\"labor.html\"]"],["tat","klick:a[href=\"maschine.html\"]"]],
+    [["=schrank.html","<!DOCTYPE html>\n<html lang=\"de\">\n<head>\n  <meta charset=\"utf-8\">\n  <title>Schrank</title>\n  <link rel=\"stylesheet\" href=\"style.css\">\n</head>\n<body>\n  <h1>Hinter dem Schrank</h1>\n  <p>Es ist nur der Putzroboter.</p>\n  <p><a href=\"maschine.html\">Weiter</a></p>\n</body>\n</html>\n"],["labor.html","  <ul>\n","  <ul>\n    <li><a href=\"schrank.html\">Du schaust hinter den Schrank</a></li>\n"]],
+    [["=ende.html","<!DOCTYPE html>\n<html lang=\"de\">\n<head>\n  <meta charset=\"utf-8\">\n  <title>Ende</title>\n  <link rel=\"stylesheet\" href=\"style.css\">\n</head>\n<body>\n  <h1>Die Tür klemmt</h1>\n  <p>Du musst bis morgen warten.</p>\n  <p><a href=\"index.html\">Noch einmal spielen</a></p>\n</body>\n</html>\n"],["schleuse.html","  <ul>\n","  <ul>\n    <li><a href=\"ende.html\">Du rüttelst an der Tür</a></li>\n"]]
+  ],
+  "6: Ein Raketenstart zum Anhören": [
+    [["index.html","Scheinwerfer.</p>\n","Scheinwerfer.</p>\n    <img src=\"bilder/rakete.jpg\" alt=\"Beleuchtete Rakete auf der Startrampe bei Nacht\">\n"]],
+    [["index.html","Galaxie.</p>\n","Galaxie.</p>\n    <figure>\n      <img src=\"bilder/weltall.jpg\" alt=\"Viele bunte Galaxien vor schwarzem Himmel\">\n      <figcaption>Foto: NASA/ESA</figcaption>\n    </figure>\n"]],
+    [["index.html","eins, los!</p>\n","eins, los!</p>\n    <audio src=\"medien/countdown.mp3\" controls></audio>\n"],["tat","spiel:audio"]],
+    [["index.html","Start vor.</p>\n","Start vor.</p>\n    <video src=\"medien/start.mp4\" controls width=\"480\"></video>\n"]],
+    [["index.html","rakete.jpg","rakette.jpg"],["warte"],["index.html","rakette.jpg","rakete.jpg"]]
+  ],
+  "6: Deine Webseite: Bilder": [
+    [["tat","oeffnen"]],
+    [["beispiel",6,"bilder/kuchen.svg"],["beispiel",6,"bilder/pizza.svg"]],
+    [["beispiel",6,"index.html"],["beispiel",6,"rezepte.html"]],
+    [["beispiel",6,"index.html"]],
+    [["tat","speichern"]]
+  ],
+  "6: Ein Symbol für den Tab": [
+    [["index.html","  <title>","  <link rel=\"icon\" href=\"bilder/saturn.svg\">\n  <title>"]],
+    [["index.html","<video ","<video poster=\"bilder/rakete.jpg\" "]],
+    null
+  ],
+  "7: Planeten im Vergleich": [
+    [["index.html","Tage.</p>\n</body>","Tage.</p>\n  <table>\n    <tr>\n      <th>Planet</th>\n      <th>Durchmesser</th>\n      <th>Umlaufzeit</th>\n    </tr>\n  </table>\n</body>"]],
+    [["index.html","  </table>\n","    <tr>\n      <td>Erde</td>\n      <td>12 756 km</td>\n      <td>365 Tage</td>\n    </tr>\n    <tr>\n      <td>Mars</td>\n      <td>6 792 km</td>\n      <td>687 Tage</td>\n    </tr>\n    <tr>\n      <td>Jupiter</td>\n      <td>142 984 km</td>\n      <td>4 331 Tage</td>\n    </tr>\n  </table>\n"]],
+    [["index.html","<td>Erde</td>","<th>Erde</th>"],["index.html","<td>Mars</td>","<th>Mars</th>"],["index.html","<td>Jupiter</td>","<th>Jupiter</th>"]],
+    [["index.html","  <table>\n","  <table>\n    <caption>Drei Planeten im Vergleich</caption>\n"]],
+    [["index.html","  </table>","    <tr>\n      <td colspan=\"3\">Quelle: NASA</td>\n    </tr>\n  </table>"]]
+  ],
+  "7: Deine Webseite: eine Tabelle": [
+    [["tat","oeffnen"]],
+    [["beispiel",7,"rezepte.html"]],
+    [["beispiel",7,"rezepte.html"]],
+    [["tat","speichern"]]
+  ],
+  "7: Stundenplan mit Doppelstunde": [
+    [["index.html","<td>Sport</td>","<td rowspan=\"2\">Sport</td>"],["index.html","      <td>Sport</td>\n",""]],
+    [["index.html","  </table>","    <tr>\n      <td colspan=\"4\">Pause</td>\n    </tr>\n  </table>"]],
+    [["index.html","  </table>","    <tr>\n      <th>3</th>\n      <td>Musik</td>\n      <td>Physik</td>\n      <td>Kunst</td>\n    </tr>\n  </table>"]]
+  ],
+  "8: Anmeldung zur Sternennacht": [
+    [["index.html","  <form>\n","  <form>\n    <label for=\"vorname\">Vorname</label>\n    <input type=\"text\" id=\"vorname\" name=\"vorname\">\n"]],
+    [["index.html","    <button>","    <label for=\"mail\">E-Mail</label>\n    <input type=\"email\" id=\"mail\" name=\"mail\">\n    <label for=\"gaeste\">Wie viele kommt ihr?</label>\n    <input type=\"number\" id=\"gaeste\" name=\"gaeste\" min=\"1\" max=\"5\">\n    <button>"]],
+    [["index.html","    <button>","    <label for=\"essen\">Was möchtest du trinken?</label>\n    <select id=\"essen\" name=\"essen\">\n      <option>Tee</option>\n      <option>Kakao</option>\n      <option>Wasser</option>\n    </select>\n    <button>"]],
+    [["index.html","    <button>","    <label><input type=\"checkbox\" name=\"fernglas\"> Ich bringe ein Fernglas mit</label>\n    <button>"]],
+    [["index.html","name=\"vorname\">","name=\"vorname\" required>"],["index.html","name=\"mail\">","name=\"mail\" required>"]],
+    [["tat","absenden"]]
+  ],
+  "8: Deine Webseite: Mitmachen": [
+    [["tat","oeffnen"]],
+    [["beispiel",8,"kontakt.html"]],
+    [["beispiel",8,"kontakt.html"],["tat","absenden:kontakt.html"]],
+    [["tat","speichern"]]
+  ],
+  "8: Ein Planeten-Quiz": [
+    [["tat","absenden"]],
+    [["index.html","    <button>","    <fieldset>\n      <legend>Frage 2</legend>\n      <label><input type=\"radio\" name=\"frage2\" value=\"Mars\"> Mars</label>\n      <label><input type=\"radio\" name=\"frage2\" value=\"Venus\"> Venus</label>\n      <label><input type=\"radio\" name=\"frage2\" value=\"Erde\"> Erde</label>\n    </fieldset>\n    <fieldset>\n      <legend>Frage 3</legend>\n      <label><input type=\"radio\" name=\"frage3\" value=\"Mars\"> Mars</label>\n      <label><input type=\"radio\" name=\"frage3\" value=\"Venus\"> Venus</label>\n      <label><input type=\"radio\" name=\"frage3\" value=\"Erde\"> Erde</label>\n    </fieldset>\n    <button>"]],
+    [["index.html","    <button>","    <details>\n      <summary>Lösung 2</summary>\n      <p>Mars</p>\n    </details>\n    <details>\n      <summary>Lösung 3</summary>\n      <p>Venus</p>\n    </details>\n    <button>"]]
+  ],
+  "9: Farbe für die Weltraum-AG": [
+    [["=style.css",""],["=style.css","/* Farben der Weltraum-AG */\n"]],
+    [["index.html","  <title>","  <link rel=\"stylesheet\" href=\"style.css\">\n  <title>"]],
+    [["=style.css","/* Farben der Weltraum-AG */\nbody {\n  background-color: #123a7a;\n  color: white;\n}\n"]],
+    [["+style.css","\nh1 {\n  color: #ffe14d;\n  font-size: 44px;\n}\n"]],
+    [["style.css","  color: white;\n","  color: white;\n  font-family: Verdana, sans-serif;\n  line-height: 1.6;\n"]],
+    [["+style.css","\na {\n  color: skyblue;\n}\n"]],
+    [["team.html","  <title>","  <link rel=\"stylesheet\" href=\"style.css\">\n  <title>"],["raketen.html","  <title>","  <link rel=\"stylesheet\" href=\"style.css\">\n  <title>"]]
+  ],
+  "9: Deine Webseite: Stilvorlage": [
+    [["tat","oeffnen"]],
+    [["beispiel",9,"index.html"],["beispiel",9,"rezepte.html"],["beispiel",9,"kontakt.html"],["beispiel",9,"style.css"]],
+    [["beispiel",9,"style.css"]],
+    [["beispiel",9,"style.css"]],
+    [["tat","speichern"]]
+  ],
+  "9: Zwei Gesichter": [
+    [["=tag.css","body {\n  background-color: #f4efe2;\n  color: #222222;\n  font-family: Georgia, serif;\n}\n\nh1 {\n  color: #a3262a;\n}\n"]],
+    [["index.html","href=\"style.css\"","href=\"tag.css\""]]
+  ],
+  "10: Termine und ein Menü": [
+    [["index.html","<p>Mittwoch, 14","<p class=\"termin\">Mittwoch, 14"],["index.html","<p>Freitag, 19","<p class=\"termin\">Freitag, 19"]],
+    [["+style.css","\n.termin {\n  background-color: #ffe14d;\n  color: #123a7a;\n}\n"]],
+    [["+style.css","\nnav a {\n  color: white;\n  text-decoration: none;\n}\n"]],
+    [["+style.css","\nnav a:hover {\n  color: #ffe14d;\n}\n"]],
+    [["+style.css","\nh1, h2 {\n  font-family: Georgia, serif;\n}\n"]]
+  ],
+  "10: Deine Webseite: ein eigener Stil": [
+    [["tat","oeffnen"]],
+    [["beispiel",10,"index.html"],["beispiel",10,"kontakt.html"],["beispiel",10,"style.css"]],
+    [["beispiel",10,"style.css"]],
+    [["tat","speichern"]]
+  ],
+  "10: Selektoren für Profis": [
+    [["+style.css","\ntr:nth-child(even) {\n  background-color: #dbe8fb;\n}\n"]],
+    [["+style.css","\ntd:first-child {\n  font-weight: bold;\n}\n"]],
+    [["+style.css","\na[href^=\"https\"] {\n  color: #a3262a;\n}\n"]]
+  ],
+  "11: Karten für drei Planeten": [
+    [["style.css","  color: #123a7a;\n","  color: #123a7a;\n  padding: 20px;\n"]],
+    [["style.css","  padding: 20px;\n","  padding: 20px;\n  border: 4px solid #ffe14d;\n"]],
+    [["style.css","solid #ffe14d;\n","solid #ffe14d;\n  border-radius: 16px;\n  margin-bottom: 24px;\n"]],
+    [["+style.css","\nmain {\n  max-width: 700px;\n}\n"]],
+    [["style.css","  max-width: 700px;\n","  max-width: 700px;\n  margin: 0 auto;\n"]]
+  ],
+  "11: Deine Webseite: Luft und Ordnung": [
+    [["tat","oeffnen"]],
+    [["beispiel",11,"style.css"],["beispiel",11,"rezepte.html"]],
+    [["beispiel",11,"style.css"]],
+    [["tat","speichern"]]
+  ],
+  "11: Zeichnen mit Boxen": [
+    [["style.css","  height: 200px;\n","  height: 200px;\n  border-radius: 50%;\n"]],
+    [["style.css","  border-radius: 50%;\n","  border-radius: 50%;\n  border: 6px solid #ffd21f;\n  box-shadow: 0 0 40px #ff8a5c;\n"]],
+    [["index.html","<div class=\"planet\"></div>","<div class=\"planet\"></div>\n    <div class=\"mond\"></div>"],["+style.css","\n.mond {\n  background-color: #e8edf5;\n  width: 60px;\n  height: 60px;\n  border-radius: 50%;\n  margin-left: 260px;\n}\n"]],
+    null
+  ],
+  "12: Menü in eine Reihe, Karten ins Raster": [
+    [["+style.css","\nnav ul {\n  display: flex;\n  gap: 24px;\n  list-style: none;\n}\n"]],
+    [["+style.css","\nheader {\n  display: flex;\n  justify-content: space-between;\n  align-items: center;\n}\n"]],
+    [["+style.css","\n.karten {\n  display: grid;\n  grid-template-columns: 1fr 1fr 1fr;\n  gap: 20px;\n}\n"]],
+    [["+style.css","\n.karte img {\n  width: 100%;\n}\n"]],
+    null
+  ],
+  "12: Deine Webseite: Layout": [
+    [["tat","oeffnen"]],
+    [["beispiel",12,"style.css"]],
+    [["beispiel",12,"rezepte.html"],["beispiel",12,"style.css"]],
+    [["tat","speichern"]]
+  ],
+  "12: Eine Bildergalerie": [
+    [["+style.css","\n.galerie {\n  display: grid;\n  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));\n  gap: 16px;\n}\n"]],
+    [["+style.css","\n.galerie img {\n  width: 100%;\n  border-radius: 12px;\n}\n"]],
+    [["tat","geraet:handy"],["tat","geraet:tablet"],["tat","geraet:monitor"]]
+  ],
+  "13: Die Seite lernt Handy": [
+    [["tat","geraet:handy"]],
+    [["index.html","  <title>","  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n  <title>"]],
+    [["+style.css","\nimg {\n  max-width: 100%;\n}\n"]],
+    [["+style.css","\n@media (max-width: 600px) {\n  .karten {\n    grid-template-columns: 1fr;\n  }\n}\n"]],
+    [["style.css","    grid-template-columns: 1fr;\n  }\n","    grid-template-columns: 1fr;\n  }\n\n  header {\n    display: block;\n  }\n"]],
+    [["tat","geraet:tablet"],["tat","geraet:monitor"],["tat","geraet:handy"]]
+  ],
+  "13: Deine Webseite: Handy-Check": [
+    [["tat","oeffnen"]],
+    [["beispiel",13,"index.html"],["beispiel",13,"rezepte.html"],["beispiel",13,"kontakt.html"]],
+    [["beispiel",13,"style.css"],["tat","geraet:handy"]],
+    [["beispiel",13,"style.css"]],
+    [["tat","speichern"]]
+  ],
+  "13: Stufe für Stufe": [
+    [["style.css","\n@media","\n@media (max-width: 900px) {\n  .karten {\n    grid-template-columns: 1fr 1fr;\n  }\n}\n\n@media"]],
+    [["+style.css","\n@media print {\n  body {\n    background-color: white;\n    color: black;\n  }\n}\n"]]
+  ],
+  "14: Der Seitentest": [
+    [["tat","oeffnen"]],
+    [["tat","testen"]],
+    [["beispiel",14,"*"]],
+    [["tat","vorlesen"]],
+    [["tat","speichern"]]
+  ],
+  "14: Letzter Schliff": [
+    [["tat","oeffnen"]],
+    null,
+    [["tat","speichern"]]
+  ],
+  "14: Probelauf: Bau die Seite nach": [
+    [["ziel","probe","index.html"]],
+    [["ziel","probe","index.html"]],
+    [["ziel","probe","index.html"]],
+    [["ziel","probe","style.css"]]
+  ]
+}

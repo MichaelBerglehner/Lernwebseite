@@ -72,7 +72,9 @@ Die Seiten selbst liegen hier oben:
 | Projekte zur Auswahl und Beispiele in der Python-Werkstatt | [`projekte-2-6-1.js`](inhalte/informatik/projekte-2-6-1.js) und [`beispiele-2-6-1.js`](inhalte/informatik/beispiele-2-6-1.js) |
 | Pythias Erklärungen zu den Fehlermeldungen | [`js/python/pythia.js`](js/python/pythia.js): nach dem Wortlaut suchen |
 | Terrarien und die Zeilen in station.py (Modul 2.6.1) | [`js/geschichten/pythia.js`](js/geschichten/pythia.js): ganz oben `TERRARIEN` |
-| Tier links neben den Aufgaben (Module 1.1 bis 1.9, 2.4.1, 2.4.2, 2.4.6, 2.6.1 und 2.8.5) | [`inhalte/informatik/`](inhalte/informatik): bei der Kachel oder beim Schritt hinter `figur`. Die Tiere liegen in [`bilder/figuren/`](bilder/figuren). |
+| Webseite, Wünsche der Mäuse und Flughöhen in Modul 2.8.4 | [`js/geschichten/justina.js`](js/geschichten/justina.js): ganz oben `HOEHE`, `NEU` und `CREW`, darunter `seite` und `stil` |
+| Spiele mit den Mäusen in Modul 2.8.4 | [`inhalte/informatik/modul-2-8-4.js`](inhalte/informatik/modul-2-8-4.js): nach `justina-` suchen. Was hinter `daten` stehen kann, steht oben in [`werkzeuge-2-8-4.js`](js/werkzeuge/werkzeuge-2-8-4.js) |
+| Tier links neben den Aufgaben (Module 1.1 bis 1.9, 2.4.1, 2.4.2, 2.4.6, 2.6.1, 2.8.4 und 2.8.5) | [`inhalte/informatik/`](inhalte/informatik): bei der Kachel oder beim Schritt hinter `figur`. Die Tiere liegen in [`bilder/figuren/`](bilder/figuren). |
 | Link zur Webseite der Schule | [`index.html`](index.html): nach `gbr.m-bildung.de` suchen, die Adresse kommt dreimal vor |
 | Vögel und Nachricht in Modul 1.4 | [`js/geschichten/vogelpost.js`](js/geschichten/vogelpost.js): ganz oben `NACHRICHT` und `VOEGEL` |
 | Spiele, Dateien und Programme in Modul 1.8 | [`inhalte/informatik/modul-1-8.js`](inhalte/informatik/modul-1-8.js): nach `daten` suchen |

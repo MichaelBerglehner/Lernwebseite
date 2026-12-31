@@ -1,0 +1,1433 @@
+/* Spiele von Modul 2.8.4 (js/werkzeuge/werkzeuge-2-8-4.js) und Karten in den Texten. Bausteine: spielkasten.css
+   Alle Klassen beginnen mit jw-. Jedes Spiel richtet sich nach seinem Platz (@container spiel), Regeln dafür stehen unten. */
+
+.jw {
+  --tinte: #1c2a5e;
+  --kaese: #ffd23f;
+  --mono: Tippschrift, "DejaVu Mono", Menlo, Consolas, monospace;
+}
+
+/* ---------- Maus mit Sprechblase ---------- */
+.jw-ruf {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 20px;
+  align-items: center;
+  margin-bottom: 14px;
+}
+
+.jw-ruf > img {
+  width: auto;
+  height: 104px;
+}
+
+.jw-blase {
+  position: relative;
+  display: flow-root;
+  align-content: center;
+  box-sizing: border-box;
+  min-height: 82px;
+  padding: 10px 20px;
+  border: var(--rand);
+  border-radius: 16px;
+  background: #fff;
+  font-size: 19px;
+  line-height: 1.42;
+}
+
+.jw-blase::before {
+  content: "";
+  position: absolute;
+  top: calc(50% - 9px);
+  left: -11px;
+  width: 16px;
+  height: 16px;
+  rotate: 45deg;
+  border: solid var(--ink);
+  border-width: 0 0 3px 3px;
+  background: #fff;
+}
+
+.jw-blase small {
+  display: block;
+  font-size: 16px;
+}
+
+.jw-blase .jw-karte {
+  display: block;
+  font-size: 25px;
+  line-height: 1.3;
+}
+
+.jw code {
+  font-family: var(--mono);
+}
+
+/* ---------- Datei mit Code und kleiner Browser ---------- */
+.jw-datei,
+.jw-browser {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  overflow: hidden;
+  border: var(--rand);
+  border-radius: 14px;
+  background: #fff;
+}
+
+.jw-datei > b {
+  padding: 4px 16px;
+  background: var(--tinte);
+  color: #fff;
+  font: 700 15px/1.6 var(--mono);
+}
+
+.inhalt .jw pre {
+  flex: 1;
+  margin: 0;
+  padding: 14px 16px;
+  border: 0;
+  border-radius: 0;
+  background: #fff;
+  color: #4a565c;
+  font: 700 18px/1.75 var(--mono);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.inhalt .jw pre.lang {
+  padding-block: 10px;
+  font-size: 16.5px;
+  line-height: 1.55;
+}
+
+.jw-leiste {
+  display: flex;
+  padding: 6px 10px 0;
+  background: #aab6bc;
+}
+
+.jw-leiste span {
+  overflow: hidden;
+  max-width: 100%;
+  padding: 3px 16px;
+  border-radius: 9px 9px 0 0;
+  background: #fff;
+  font-size: 14.5px;
+  font-weight: 700;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.jw-leiste .an {
+  background: #ffc400;
+}
+
+.jw-seite {
+  flex: 1;
+  min-height: 150px;
+}
+
+.jw-browser.hoch .jw-seite {
+  flex: none;
+  height: min(296px, 41vh);
+}
+
+/* ---------- Code-Lupe ---------- */
+.jw-lupe {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  gap: 14px;
+}
+
+.jw-lupe.allein {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.inhalt .jw .jw-teil {
+  display: inline;
+  min-height: 0;
+  margin: 0;
+  padding: 1px 5px;
+  border: 0;
+  border-radius: 6px;
+  background: #fff0a3;
+  box-shadow: 0 3px 0 #dba400;
+  color: var(--ink);
+  font: inherit;
+  text-align: left;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+}
+
+.inhalt .jw .jw-teil:hover {
+  background: #ffe15c;
+}
+
+.inhalt .jw .jw-teil.da {
+  background: #e3f3d9;
+  box-shadow: 0 3px 0 #6bbf3a;
+}
+
+.inhalt .jw .jw-teil.an {
+  background: #ffc400;
+  box-shadow: 0 3px 0 var(--ink);
+}
+
+.inhalt .jw .jw-teil.nein {
+  background: #f9d3cf;
+  box-shadow: 0 3px 0 #a5140d;
+}
+
+.inhalt .jw .jw-teil.ja {
+  background: #8fd06a;
+  box-shadow: 0 3px 0 var(--ink);
+}
+
+/* ---------- Paare ---------- */
+.jw-paare {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+  gap: 0 110px;
+}
+
+.jw-paare svg {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  fill: none;
+  stroke-linecap: round;
+  pointer-events: none;
+}
+
+.jw-paare > div {
+  display: grid;
+  grid-auto-rows: 1fr;
+  gap: 9px;
+}
+
+.inhalt .jw-paare button {
+  min-width: 0;
+  min-height: 50px;
+  padding: 6px 16px;
+  border: var(--rand);
+  border-radius: 12px;
+  background: #fff;
+  color: var(--ink);
+  font:
+    700 17.5px/1.3 Poppins,
+    sans-serif;
+  text-align: left;
+}
+
+.inhalt .jw-paare button:hover:not(:disabled) {
+  background: #fff0a3;
+}
+
+.inhalt .jw-paare button[aria-pressed="true"] {
+  background: var(--kaese);
+}
+
+.inhalt .jw-paare button.ja {
+  background: #dcf1cf;
+  opacity: 1;
+}
+
+/* ---------- Sortieren ---------- */
+.jw-gruppen {
+  display: grid;
+  grid-template-columns: repeat(var(--n), minmax(0, 1fr));
+  gap: 14px;
+}
+
+.jw-gruppe {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  overflow: hidden;
+  border: var(--rand);
+  border-radius: 16px;
+  background: #eef3f5;
+}
+
+.inhalt .jw-gruppe button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  width: 100%;
+  min-height: 96px;
+  padding: 8px 12px;
+  border: 0;
+  border-bottom: var(--rand);
+  border-radius: 0;
+  background: #fff0a3;
+  color: var(--ink);
+  font:
+    400 16px/1.35 Poppins,
+    sans-serif;
+  text-align: left;
+}
+
+.jw-gruppe button b {
+  display: block;
+  font-size: 21px;
+}
+
+.jw-gruppe button small {
+  display: block;
+  font-size: 15.5px;
+}
+
+.jw-gruppe button img {
+  flex: none;
+  width: auto;
+  max-width: 40%;
+  height: 84px;
+}
+
+.inhalt .viele .jw-gruppe button {
+  flex-direction: column;
+  gap: 4px;
+  min-height: 158px;
+  padding: 8px 4px;
+  text-align: center;
+}
+
+.viele .jw-gruppe button b {
+  font-size: 17.5px;
+  hyphens: manual;
+}
+
+.viele .jw-gruppe button img {
+  max-width: 100%;
+}
+
+.jw .viele .jw-gruppe ul {
+  min-height: 64px;
+  padding: 7px;
+}
+
+.jw .viele .jw-gruppe li {
+  padding: 3px 7px;
+  font-size: 14px;
+}
+
+/* Punkte oder Nummern als Bild */
+.jw-mal {
+  padding: 4px 14px;
+  border: 2.5px solid var(--ink);
+  border-radius: 9px;
+  background: #fff;
+  font: 700 18px/1.25 var(--mono);
+}
+
+.jw-mal.gitter {
+  display: grid;
+  grid-template-columns: repeat(2, 30px);
+  padding: 0;
+  overflow: hidden;
+}
+
+.jw-mal.gitter i {
+  height: 21px;
+  border: 1.5px solid var(--ink);
+}
+
+.jw-mal.gitter i:nth-child(-n + 2) {
+  background: var(--kaese);
+}
+
+.inhalt .jw-gruppe button:hover:not(:disabled, .ja) {
+  background: #ffe15c;
+}
+
+.inhalt .jw-gruppe button.ja {
+  background: #bfe8a8;
+}
+
+.inhalt .jw-gruppe button:disabled {
+  opacity: 1;
+}
+
+.inhalt .jw-gruppe button.nein {
+  background: #f3dcd9;
+  color: #6e4a47;
+}
+
+.jw .jw-gruppe ul {
+  flex: 1;
+  min-height: 92px;
+  margin: 0;
+  padding: 10px;
+  list-style: none;
+}
+
+.jw .jw-gruppe li {
+  margin: 0 0 6px;
+  padding: 3px 11px;
+  border: 2px solid var(--ink);
+  border-radius: 9px;
+  background: #fff;
+  font-size: 15.5px;
+  line-height: 1.35;
+}
+
+/* ---------- Regel-Duell ---------- */
+.jw-duell {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 14px;
+}
+
+.jw-regeln {
+  display: grid;
+  gap: 10px;
+  padding: 12px;
+}
+
+.inhalt .jw-regeln button {
+  position: relative;
+  width: 100%;
+  padding: 6px 14px 8px;
+  border: var(--rand);
+  border-radius: 12px;
+  background: #fff0a3;
+  color: var(--ink);
+  text-align: left;
+}
+
+.inhalt .jw-regeln button:hover:not(:disabled) {
+  background: #ffe15c;
+}
+
+.jw-regeln small {
+  position: absolute;
+  top: 6px;
+  right: 14px;
+  color: #4a565c;
+  font-size: 14px;
+  font-weight: 400;
+}
+
+.jw-regeln code {
+  font: 700 18px/1.45 var(--mono);
+  white-space: pre-wrap;
+}
+
+.jw-regeln i {
+  font-style: normal;
+}
+
+.jw-regeln i::before {
+  content: "";
+  display: inline-block;
+  width: 15px;
+  height: 15px;
+  margin-right: 5px;
+  border: 2px solid var(--ink);
+  border-radius: 4px;
+  background: var(--f);
+  vertical-align: -2px;
+}
+
+.inhalt .jw-regeln button.sieger {
+  background: #bfe8a8;
+  opacity: 1;
+}
+
+.inhalt .jw-regeln button.raus {
+  background: #eceff0;
+  color: #69757b;
+  opacity: 1;
+}
+
+.jw-regeln .raus code {
+  text-decoration: line-through;
+}
+
+.jw-ziel {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  gap: 14px;
+  min-width: 0;
+}
+
+.jw-duell .jw-seite {
+  min-height: 96px;
+}
+
+/* ---------- Schichten ---------- */
+.jw-knoepfe {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.inhalt .jw-knoepfe button {
+  min-height: 46px;
+  padding: 5px 20px;
+  border: var(--rand);
+  border-radius: 12px;
+  background: #fff0a3;
+  color: var(--ink);
+  font:
+    700 17px Poppins,
+    sans-serif;
+}
+
+.inhalt .jw-knoepfe button.da {
+  background: #dcf1cf;
+}
+
+.inhalt .jw-knoepfe button[aria-pressed="true"] {
+  background: var(--kaese);
+}
+
+/* ---------- Suche mit Stoppuhr ---------- */
+.jw-suche {
+  display: grid;
+  min-height: 236px;
+  align-content: center;
+}
+
+.inhalt .jw .jw-start {
+  justify-self: center;
+  min-height: 78px;
+  padding: 0 54px;
+  border: 4px solid var(--ink);
+  border-radius: 20px;
+  background: var(--kaese);
+  color: var(--ink);
+  font-size: 28px;
+}
+
+.jw .jw-uhr {
+  position: absolute;
+  top: 50%;
+  right: 18px;
+  translate: 0 -50%;
+  padding: 2px 12px;
+  border-radius: 9px;
+  background: #22303b;
+  color: var(--kaese);
+  font: 700 20px/1.6 var(--mono);
+}
+
+.jw-text {
+  padding: 14px 20px;
+  border: var(--rand);
+  border-radius: 14px;
+  background: #fff;
+  font-size: 16.5px;
+}
+
+.jw-text p {
+  margin: 0;
+  line-height: 1.7;
+}
+
+.jw-text.ordnung {
+  display: grid;
+  grid-template-columns: 1.25fr 1fr 1.2fr;
+  gap: 20px;
+}
+
+.jw .jw-text h3 {
+  margin: 0 0 6px;
+  color: var(--tinte);
+  font-size: 20px;
+}
+
+.jw .jw-text ul {
+  margin: 0;
+  padding-left: 20px;
+}
+
+.jw .jw-text li {
+  margin-bottom: 6px;
+}
+
+.inhalt .jw .jw-stelle {
+  display: inline;
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 5px;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.inhalt .jw .jw-stelle:hover {
+  background: #ffe98a;
+}
+
+.inhalt .jw .jw-stelle.nein {
+  background: #f9d3cf;
+}
+
+.inhalt .jw .jw-stelle.ja {
+  background: #8fd06a;
+}
+
+.jw-balken p {
+  display: grid;
+  grid-template-columns: 130px minmax(0, 1fr) 80px;
+  gap: 14px;
+  align-items: center;
+  margin: 0 0 14px;
+  font-size: 18px;
+}
+
+.jw-balken i {
+  height: 42px;
+  border: var(--rand);
+  border-radius: 10px;
+  background: #aab6bc;
+}
+
+.jw-balken p + p i {
+  background: var(--kaese);
+}
+
+/* ---------- Kontrast ---------- */
+.jw-kontrast {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  gap: 20px;
+  align-items: center;
+}
+
+.jw-probe {
+  padding: 28px 24px;
+  border: 4px solid var(--ink);
+  border-radius: 18px;
+  font-size: 19px;
+}
+
+.jw-probe b {
+  display: block;
+  font-size: 27px;
+  line-height: 1.25;
+}
+
+.jw .jw-probe p {
+  margin: 10px 0 0;
+}
+
+.jw-probe.unscharf > * {
+  filter: blur(2.6px);
+}
+
+.jw .haken {
+  display: flex;
+  gap: 9px;
+  align-items: center;
+  margin-top: 12px;
+  font-size: 16.5px;
+}
+
+.jw .haken input {
+  width: 22px;
+  height: 22px;
+}
+
+.jw-farben {
+  margin-bottom: 12px;
+}
+
+.jw-farben > b {
+  display: block;
+  margin-bottom: 4px;
+}
+
+.jw-farben > span {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 5px;
+}
+
+.inhalt .jw-farben button {
+  aspect-ratio: 1;
+  min-width: 0;
+  min-height: 0;
+  padding: 0;
+  border: 2.5px solid var(--ink);
+  border-radius: 9px;
+}
+
+.inhalt .jw-farben button[aria-pressed="true"] {
+  box-shadow:
+    0 0 0 2.5px #fff,
+    0 0 0 5.5px var(--ink);
+}
+
+.jw-farben.fest button:not([aria-pressed="true"]) {
+  opacity: 0.22;
+}
+
+.inhalt .jw-farben button:disabled[aria-pressed="true"] {
+  opacity: 1;
+}
+
+.jw-mess {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 4px 10px;
+}
+
+.jw-mess output {
+  grid-column: 1 / -1;
+  color: #a5140d;
+  font: 700 28px/1.3 var(--mono);
+}
+
+.jw-mess.reicht output {
+  color: #2c7d15;
+}
+
+.jw-mess > i {
+  position: relative;
+  grid-column: 1 / -1;
+  height: 24px;
+  overflow: hidden;
+  border: var(--rand);
+  border-radius: 9px;
+  background: #fff;
+}
+
+.jw-mess > i::after {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 49.4%;
+  border-left: 3px dashed var(--ink);
+}
+
+.jw-mess u {
+  display: block;
+  height: 100%;
+  background: #e0685f;
+}
+
+.jw-mess.reicht u {
+  background: #7fc75a;
+}
+
+.jw-mess small {
+  font-size: 15px;
+}
+
+/* ---------- Wege ---------- */
+.jw-wege {
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1fr);
+  gap: 20px;
+}
+
+.jw .jw-baum {
+  margin: 0;
+  padding: 8px 14px;
+  border: var(--rand);
+  border-radius: 14px;
+  background: #fff;
+  list-style: none;
+}
+
+.jw .jw-baum li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 31px;
+  margin: 0;
+  font: 700 16px var(--mono);
+}
+
+.jw-baum li::before {
+  content: "";
+  flex: none;
+  width: 14px;
+  height: 18px;
+  border: 2.5px solid var(--ink);
+  border-radius: 3px;
+  background: #fff;
+}
+
+.jw-baum .ordner::before {
+  width: 21px;
+  height: 15px;
+  border-radius: 3px 6px 3px 3px;
+  background: var(--kaese);
+}
+
+.jw .jw-baum .e1 {
+  padding-left: 28px;
+}
+
+.jw .jw-baum .e2 {
+  padding-left: 60px;
+}
+
+.jw-baum .hier span,
+.jw-baum .ziel span {
+  padding: 0 8px;
+  border-radius: 7px;
+  background: #cfe9fb;
+}
+
+.jw-baum .ziel span {
+  background: #fff0a3;
+}
+
+.jw .jw-baum img {
+  width: auto;
+  height: 38px;
+}
+
+.jw-pfad {
+  padding: 10px 16px;
+  border: var(--rand);
+  border-radius: 12px;
+  background: #fff;
+  font: 700 20px/1.4 var(--mono);
+  overflow-wrap: anywhere;
+}
+
+.jw-pfad u {
+  color: #1a56a0;
+  text-decoration: none;
+}
+
+.jw-pfad.ja {
+  background: #dcf1cf;
+}
+
+.jw-teile {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+  margin: 14px 0;
+}
+
+.inhalt .jw-teile button {
+  min-height: 46px;
+  padding: 4px 14px;
+  border: var(--rand);
+  border-radius: 11px;
+  background: #fff0a3;
+  color: var(--ink);
+  font: 700 17px var(--mono);
+}
+
+.inhalt .jw-teile button:hover:not(:disabled) {
+  background: #ffe15c;
+}
+
+.jw-klein {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.inhalt .jw-klein button {
+  min-height: 42px;
+  padding: 3px 16px;
+  border: 2.5px solid var(--ink);
+  border-radius: 11px;
+  background: #fff;
+  color: var(--ink);
+  font-size: 16px;
+}
+
+/* ---------- Farben mischen, Regler ---------- */
+.jw-mischen {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+  gap: 24px;
+  align-items: center;
+}
+
+.jw-zwei {
+  display: flex;
+  justify-content: center;
+  gap: 18px;
+}
+
+.jw .jw-eimer {
+  width: min(180px, 48%);
+  margin: 0;
+  text-align: center;
+}
+
+.jw-eimer svg {
+  display: block;
+  width: 100%;
+}
+
+.jw-eimer .farbe {
+  fill: var(--f, #000);
+}
+
+.jw-eimer figcaption {
+  font-weight: 700;
+  font-size: 17px;
+}
+
+.jw .jw-code {
+  margin: 0 0 8px;
+  font: 700 38px/1.2 var(--mono);
+  letter-spacing: 0.04em;
+}
+
+.jw .r0 {
+  --r: #c8102e;
+}
+
+.jw .r1 {
+  --r: #2c7d15;
+}
+
+.jw .r2 {
+  --r: #1a56c0;
+}
+
+.jw-code b {
+  color: var(--r);
+}
+
+.jw .jw-regler {
+  display: grid;
+  grid-template-columns: 108px minmax(0, 1fr) 72px;
+  gap: 14px;
+  align-items: center;
+  min-height: 54px;
+  font-size: 18px;
+}
+
+.jw-regler input {
+  width: 100%;
+  height: 34px;
+  accent-color: var(--r, #1c2a5e);
+}
+
+.jw-regler b {
+  color: var(--r, inherit);
+}
+
+.jw-regler small {
+  display: block;
+  font-size: 14.5px;
+  font-weight: 400;
+}
+
+.jw-regler output {
+  font: 700 18px var(--mono);
+  text-align: right;
+}
+
+.jw-regler.breit {
+  grid-template-columns: 140px minmax(0, 1fr) 90px;
+  min-height: 46px;
+}
+
+/* ---------- Radar ---------- */
+.jw-radar {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  gap: 20px;
+}
+
+.jw-schirm {
+  padding: 14px 18px;
+  border: 4px solid var(--ink);
+  border-radius: 18px;
+  background: #0f1c3f;
+  color: #fff;
+  font-size: 15.5px;
+}
+
+.jw-radar form {
+  display: flex;
+  align-items: flex-end;
+  gap: 10px;
+  margin: 0 0 12px;
+}
+
+.jw-radar label {
+  flex: 1;
+  min-width: 0;
+  font-weight: 700;
+}
+
+.jw-radar input {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  height: 52px;
+  padding: 4px 14px;
+  border: var(--rand);
+  border-radius: 12px;
+  background: #fff;
+  font: 700 21px var(--mono);
+}
+
+.inhalt .jw-radar form button {
+  height: 52px;
+}
+
+.jw .jw-zeichen {
+  display: grid;
+  gap: 5px;
+  margin: 14px 0 0;
+  padding: 10px 14px;
+  border-radius: 12px;
+  background: #eef3f5;
+  list-style: none;
+  font-size: 16px;
+}
+
+.jw .jw-zeichen li {
+  margin: 0;
+}
+
+.jw-zeichen code {
+  display: inline-block;
+  min-width: 66px;
+  font-weight: 700;
+}
+
+/* ---------- Käseschachtel ---------- */
+.jw-box {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  gap: 20px;
+  align-items: center;
+}
+
+.jw-regal {
+  display: flex;
+  align-items: center;
+  box-sizing: border-box;
+  height: 264px;
+  padding: 0 10px;
+  overflow: hidden;
+  border: var(--rand);
+  border-radius: 14px;
+  background: linear-gradient(#e9f1f4 0 82%, #a56a32 82% 85%, #c98a4b 85%);
+}
+
+.jw-regal > div {
+  flex: none;
+}
+
+.jw-regal .bm {
+  background: repeating-linear-gradient(45deg, #f8cba4 0 8px, #fbe2cb 8px 16px);
+}
+
+.jw-regal .bb {
+  background: #8a5a2b;
+}
+
+.jw-regal .bp {
+  background: #bfe3a4;
+}
+
+.jw-regal .bc {
+  display: grid;
+  place-items: center;
+  height: 92px;
+  overflow: hidden;
+  background: #9ed0f7;
+}
+
+.jw-regal .bc img {
+  height: 74px;
+}
+
+.jw-regal .nachbar {
+  display: grid;
+  place-items: center;
+  width: 74px;
+  height: 108px;
+  border: 3px solid var(--ink);
+  background: #dfe6e8;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.jw .jw-box .jw-regler {
+  grid-template-columns: 128px minmax(0, 1fr) 68px;
+}
+
+.jw .jw-summe {
+  margin: 10px 0 0;
+  font-size: 17px;
+}
+
+.jw .width {
+  --r: #1a6fb8;
+}
+
+.jw .padding {
+  --r: #2c7d15;
+}
+
+.jw .border {
+  --r: #8a5a2b;
+}
+
+.jw .margin {
+  --r: #b4560d;
+}
+
+/* ---------- Raketen parken ---------- */
+.jw-parken {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+  gap: 16px;
+}
+
+.inhalt .jw .jw-parken pre {
+  font-size: 16.5px;
+}
+
+.jw-platz {
+  position: relative;
+  height: 270px;
+  overflow: hidden;
+  border: var(--rand);
+  border-radius: 14px;
+  background: #5a666c;
+}
+
+.jw-platz > div {
+  position: absolute;
+  inset: 10px;
+}
+
+.jw-platz i {
+  display: grid;
+  place-items: center;
+  width: 74px;
+  height: 82px;
+}
+
+.jw-platz .jw-ziele i {
+  box-sizing: border-box;
+  border: 4px dashed #11181b;
+  border-radius: 14px;
+  background: var(--kaese);
+}
+
+.jw-platz img {
+  height: 72px;
+}
+
+.inhalt .jw-parken select {
+  max-width: 100%;
+  min-height: 40px;
+  padding: 2px 8px;
+  border: 2.5px solid var(--ink);
+  border-radius: 9px;
+  background: #fff0a3;
+  color: var(--ink);
+  font: 700 16.5px var(--mono);
+}
+
+/* ---------- Fensterbreite ---------- */
+.jw-fenster {
+  position: relative;
+  height: 270px;
+  margin-top: 8px;
+  overflow: hidden;
+  border: var(--rand);
+  border-radius: 14px;
+  background: #8b969b;
+}
+
+.jw-fenster iframe {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  border: 0;
+  background: #fff;
+  transform-origin: top center;
+}
+
+/* ---------- Karten in den Texten ---------- */
+.jw-tafel {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(174px, 1fr));
+  gap: 14px;
+  margin: 6px 0 14px;
+}
+
+.jw-tafel > div {
+  padding: 12px 16px;
+  border: 3px solid var(--ink);
+  border-radius: 16px;
+  background: #fff;
+  font-size: 17px;
+  line-height: 1.45;
+}
+
+.jw-tafel img {
+  display: block;
+  height: 104px;
+  margin: 0 auto 8px;
+}
+
+.jw-tafel > div > b:first-of-type {
+  display: block;
+  font-size: 20px;
+}
+
+.jw-tafel.quer {
+  grid-template-columns: repeat(auto-fit, minmax(275px, 1fr));
+}
+
+.jw-tafel.quer > div {
+  display: grid;
+  grid-template-columns: 78px minmax(0, 1fr);
+  gap: 0 14px;
+  align-content: center;
+  align-items: center;
+}
+
+.jw-tafel.quer img {
+  grid-row: span 2;
+  height: 88px;
+  margin: 0 auto;
+}
+
+/* Vorschau vom Arbeitsblatt */
+.inhalt img[src*="/i284-ab-"] {
+  border: 3px solid var(--ink);
+  border-radius: 12px;
+}
+
+/* ---------- Wenn wenig Platz ist ---------- */
+@media (min-width: 900px) and (max-height: 640px) {
+  .inhalt .jw pre.lang {
+    padding-block: 7px;
+    font-size: 15.5px;
+    line-height: 1.42;
+  }
+}
+
+@media (max-width: 620px) {
+  /* Sonst bleibt die Sprechblase nicht oben stehen, siehe .jw-ruf ganz unten */
+  .folie:has(.jw-ruf) {
+    overflow: clip;
+  }
+}
+
+@container spiel (max-width: 700px) {
+  .jw-ruf > img {
+    height: 84px;
+  }
+  .jw-ruf {
+    gap: 16px;
+    margin-bottom: 11px;
+  }
+  .jw-blase {
+    min-height: 74px;
+    padding: 7px 14px;
+    font-size: 17px;
+    line-height: 1.36;
+  }
+  .jw-blase .jw-karte {
+    font-size: 21px;
+  }
+  .jw-lupe {
+    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+    gap: 10px;
+  }
+  .inhalt .jw pre {
+    padding: 9px 11px;
+    font-size: 15.5px;
+    line-height: 1.6;
+  }
+  .inhalt .jw pre.lang {
+    padding-block: 7px;
+    font-size: 14.5px;
+    line-height: 1.5;
+  }
+  .inhalt .jw .jw-teil {
+    padding-inline: 3px;
+  }
+  .jw-paare {
+    gap: 0 60px;
+  }
+  .jw-wege,
+  .jw-radar,
+  .jw-box,
+  .jw-kontrast,
+  .jw-mischen {
+    gap: 14px;
+  }
+  .jw .jw-baum {
+    padding: 6px 10px;
+  }
+  .jw .jw-baum li {
+    height: 28px;
+    font-size: 14.5px;
+  }
+  .jw .jw-baum .e1 {
+    padding-left: 18px;
+  }
+  .jw .jw-baum .e2 {
+    padding-left: 40px;
+  }
+  .jw-teile {
+    gap: 7px;
+    margin: 10px 0;
+  }
+  .inhalt .jw-teile button {
+    min-height: 42px;
+    padding: 3px 10px;
+    font-size: 15px;
+  }
+  .jw-schirm {
+    padding: 10px 11px;
+    font-size: 14.5px;
+  }
+  .inhalt .jw-radar form button {
+    padding-inline: 12px;
+  }
+  .jw-parken {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  /* Kleinere Raketen, sonst bleibt neben dreien kein Platz zum Verschieben */
+  .jw-platz i {
+    width: 56px;
+    height: 68px;
+  }
+  .jw-platz img {
+    height: 58px;
+  }
+  .inhalt .jw .jw-parken pre,
+  .inhalt .jw-parken select {
+    font-size: 14.5px;
+  }
+  .jw .jw-regler,
+  .jw .jw-box .jw-regler {
+    grid-template-columns: 88px minmax(0, 1fr) 62px;
+    gap: 8px;
+    font-size: 16px;
+  }
+  .jw-regler output {
+    font-size: 16px;
+    white-space: nowrap;
+  }
+  .jw-text.ordnung {
+    gap: 14px;
+  }
+  .jw-probe {
+    padding: 18px 16px;
+    font-size: 17px;
+  }
+  .jw-probe b {
+    font-size: 22px;
+  }
+}
+
+@container spiel (max-width: 540px) {
+  .jw-lupe,
+  .jw-duell,
+  .jw-kontrast,
+  .jw-wege,
+  .jw-mischen,
+  .jw-radar,
+  .jw-box,
+  .jw-parken,
+  .jw-text.ordnung {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@container spiel (max-width: 460px) {
+  /* Auf dem Handy bleibt die Sprechblase oben stehen, während man durch den Code rollt */
+  .jw-ruf {
+    position: sticky;
+    top: 0;
+    z-index: 3;
+    gap: 14px;
+    margin: 0 -4px 6px;
+    padding: 4px 4px 8px;
+    background: #fff;
+  }
+  .jw-ruf > img {
+    height: 66px;
+  }
+  .jw-blase {
+    font-size: 16.5px;
+  }
+  .jw-gruppen {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .inhalt .jw-gruppe button {
+    flex-direction: column;
+    gap: 4px;
+    text-align: center;
+  }
+  .jw-gruppe button img {
+    max-width: 100%;
+    height: 62px;
+  }
+  .jw-gruppe button b {
+    font-size: 17.5px;
+  }
+  .jw .jw-gruppe ul {
+    min-height: 30px;
+    padding: 6px;
+  }
+  .jw-paare {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+    gap: 0 30px;
+  }
+  .inhalt .jw-paare button {
+    padding: 6px 9px;
+    font-size: 15px;
+    overflow-wrap: anywhere;
+  }
+  .jw-paare code {
+    padding: 0;
+    background: none;
+    font-size: 13.5px;
+  }
+  .inhalt .jw pre {
+    padding: 10px;
+    font-size: 15.5px;
+  }
+  .jw-farben > span {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+  .jw .jw-regler {
+    grid-template-columns: 84px minmax(0, 1fr) 60px;
+    gap: 10px;
+    font-size: 16px;
+  }
+  .jw .jw-regler.breit {
+    grid-template-columns: minmax(0, 1fr) 90px;
+  }
+  .jw-regler.breit input {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+  .jw-balken p {
+    grid-template-columns: minmax(0, 1fr) 70px;
+    gap: 4px 10px;
+  }
+  .jw-balken b {
+    grid-column: 1 / -1;
+  }
+}

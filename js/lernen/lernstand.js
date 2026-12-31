@@ -39,6 +39,7 @@ const LERNSTAND = (() => {
     edi246: "{}",
     pythia261: "{}",
     python261: "{}",
+    justina284: "{}",
     bau285: "{}",
   };
   // Eigene Programme brauchen viel Platz. Wo nur 4096 Zeichen erlaubt sind, bleiben sie weg, bis auf das Projekt aus 2.6.1

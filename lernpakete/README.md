@@ -28,7 +28,7 @@ Herr Berglehner hat ein Paket am 31.12.2026 am Computer in ByCS ausprobiert: Das
 | 8 | 2.8.5 IT-Projekt | [Vier im Bau](https://www.herrberglehner.de/lernpakete/lernpaket-2-8-5-vier-im-bau.zip) |
 | 9 | 2.6.1 Modellieren und Codieren von Algorithmen | [Pythia versteht dich](https://www.herrberglehner.de/lernpakete/lernpaket-2-6-1-pythia-versteht-dich.zip) |
 | 9 I | 2.4.6 Produktentwicklung | [Edi erfindet](https://www.herrberglehner.de/lernpakete/lernpaket-2-4-6-edi-erfindet.zip) |
-| 9 I | 2.8.4 Webdesign | [Webdesign](https://www.herrberglehner.de/lernpakete/lernpaket-2-8-4-webdesign.zip) |
+| 9 I | 2.8.4 Webdesign | [Justina will zum Mond](https://www.herrberglehner.de/lernpakete/lernpaket-2-8-4-justina-will-zum-mond.zip) |
 | 10 IIIb | 2.8.1 Computergrafik | [Grafik](https://www.herrberglehner.de/lernpakete/lernpaket-2-8-1-grafik.zip) |
 
 ## Was sieht die Klasse?

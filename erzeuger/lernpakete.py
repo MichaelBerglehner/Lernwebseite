@@ -37,7 +37,7 @@ MODULE = {
     "i246": "2.4.6 Edi erfindet",
     "i261": "2.6.1 Pythia versteht dich",
     "i281": "2.8.1 Grafik",
-    "i284": "2.8.4 Webdesign",
+    "i284": "2.8.4 Justina will zum Mond",
     "i285": "2.8.5 Vier im Bau",
 }
 

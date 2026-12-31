@@ -47,6 +47,9 @@ Mit diesen Programmen hat Claude die Bilder, Arbeitsblätter, Excel-Dateien und 
 | `bilder-1-7.py`, `muenchen.py` | Zeichnungen von München, Linie 1.7 und Bilder zum Einfügen in PowerPoint |
 | `powerpoint-1-7.py` | PowerPoint-Dateien in Modul 1.7 und die Bilder „So kann deine Folie aussehen“ |
 | `reiseheft-1-7.py` | Reiseheft als PDF |
+| `bilder-2-8-4-maeuse.py` | Modul 2.8.4: Justina, Flitz, Klecks, Ohrlando, Krümel und Kater Ex, Rakete, Himmel und Titelbilder. Braucht `bilder-2-6-1.py` als Baukasten. Mit Namen dahinter nur diese Bilder. |
+| `bilder-2-8-4.py`, `bilder-2-8-4-sammlung.py`, `bilder-2-8-4-vorschau.py` | Modul 2.8.4: Zeichnungen in den Stunden, Bildersammlung für eigene Webseiten, kleine Bilder der fertigen Seiten neben den Aufträgen |
+| `blaetter-2-8-4.py` | Arbeitsblätter in Modul 2.8.4 und die kleinen Bilder davon. Titel und Schritt kommen aus `inhalte/informatik/modul-2-8-4.js`. Ändert sich dort die Reihenfolge, bitte neu starten. Mit Zahlen dahinter nur diese Kapitel. |
 | `probepruefung-2-8-4.py` | Probeprüfung als ZIP und PDF |
 | `medien-2-8-4.py` | Countdown und Raketenstart |
 | `schriftformen.py`, danach `schriftformen-bereinigen.js` | Umrisse der Schriften für die Vektorwerkstatt |

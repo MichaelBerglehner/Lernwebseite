@@ -21,7 +21,7 @@
 | `projekte-2-6-1.js` | die sieben Projekte zur Auswahl in Modul 2.6.1: Beschreibung, Eingabe, Verarbeitung, Ausgabe, Grundgerüst |
 | `beispiele-2-6-1.js` | die 14 Beispiele auf der Seite „Python-Werkstatt“ |
 | `modul-2-8-1.js` | Computergrafik, 14 Kacheln |
-| `modul-2-8-4.js` | Webdesign, 14 Kacheln und die Probeprüfung |
+| `modul-2-8-4.js` | Webdesign (Justina will zum Mond), 14 Kacheln und die Probeprüfung |
 | `modul-2-8-5.js` | IT-Projekt (Vier im Bau), 14 Kacheln |
 | `auftraege-2-8-5.js` | die neun Projekte zur Auswahl in Modul 2.8.5: Ziele, Pakete für den Plan, Bauhilfe und Vorlagen |
 | `vorlagen-1-5.js` | Startbilder und Ziele für Modul 1.5 |

@@ -1,27 +1,32 @@
-/* Informatik, Modul 2.8.4: Webdesign. 15 Kacheln.
+/* Modul 2.8.4 Webdesign, Klasse 9-I: „Justina will zum Mond“. 14 Kacheln und eine Probeprüfung.
+   Grundlage: LehrplanPLUS Informationstechnologie, Realschule, Modul 2.8.4 (ca. 14 Stunden).
+   Texte, Aufgaben und Bilder sind selbst erstellt.
 
-   Jede Kachel dauert etwa 45 Minuten und besteht aus Schritten. Ein Schritt ist eine Bildschirmseite (oder mehrere, wenn er mehrere Aufgaben hat).
-   Bei art steht, was für ein Schritt es ist, bei min die Zeit in Minuten, bei hilfe stehen die Tipps. zusatz: "Für Schnelle" zählt nicht zur Zeit.
-   Alle Arten von Schritten sind in der Anleitung erklärt: README.md in diesem Ordner.
-   Aufträge für die Webwerkstatt haben die art "web". Startseiten und Ziele stehen in vorlagen-2-8-4.js. */
+   Der Rahmen: Hinter der Wand im Physiksaal trifft sich die Weltraum-AG der Mäuse. Obermaus Justina will zum Mond, denn sie ist
+   sicher, dass er aus Käse ist. Ihre Rakete fliegt mit Käse, und den sollen Besucher auf einer Webseite spenden. Flitz ist die
+   schnellste Maus, Klecks malt, Ohrlando ist blind und der beste Funker, Krümel ist der Kleinste. Kater Ex bringt die Prüfungen.
+   Geübt wird an der Webseite der Weltraum-AG der Schule, ab Kapitel 4 auch an der eigenen.
+
+   Jede Kachel dauert etwa 45 Minuten. Alle Arten von Schritten erklärt README.md in diesem Ordner.
+   Aufträge für die Webwerkstatt haben die art "web", Startseiten und Ziele dazu stehen in vorlagen-2-8-4.js.
+   Spiele: js/werkzeuge/werkzeuge-2-8-4.js, Übersicht: js/geschichten/justina.js, Bilder: erzeuger/bilder-2-8-4-maeuse.py,
+   Arbeitsblätter: erzeuger/blaetter-2-8-4.py. Die Namen der Kapitel stehen auch auf den Blättern und im Leistungsnachweis. */
+{
+const FIG = "bilder/figuren/";
+const M = "bilder/maeuse/";
+
 THEMEN.i284.kapitel = [
   // ---------- 1: Blick hinter die Webseite ----------
   {
-    titel: "Blick hinter die Webseite", bild: "bilder/informatik/i284-1.svg", info: "HTML, CSS und der Browser",
+    titel: "Blick hinter die Webseite", bild: "bilder/informatik/i284-1.svg", figur: FIG + "justina-zeigt.svg", info: "HTML, CSS und der Browser",
     arbeitsblatt: "IT-2-8-4-01", material: "Computer mit Tastatur, Tablet für das Arbeitsblatt",
-    start: "Jede Webseite besteht hinter den Kulissen aus Text. Auch diese hier. Heute schaust du dahinter, baust eine fertige Seite um und machst sie absichtlich kaputt.",
+    start: "Hinter der Wand im Physiksaal trifft sich die Weltraum-AG der Mäuse. Obermaus Justina will zum Mond, denn der ist aus Käse. Die Rakete fliegt mit Käse, der Tank ist leer, also braucht sie Spenden. Und eine Webseite! Aber was steckt eigentlich in so einer Seite?",
     schritte: [
-      { art: "werkzeug", titel: "Drei Schichten", min: 3, info: "Schalte die Schichten nacheinander ein. Was kommt jeweils dazu?", name: "schichten",
-        hilfe: [
-          "Klicke von links nach rechts. Der Text bleibt immer gleich, nur seine Form ändert sich.",
-          "Achte auf die Überschrift: In welcher Ansicht wird sie zum ersten Mal groß?",
-        ],
-      },
-      { art: "lies", titel: "Zwei Sprachen für eine Seite", min: 3,
+      { art: "spiel", titel: "Drei Schichten", min: 3, name: "justina-schichten", wort: "Probier aus", info: "Eine Webseite besteht aus Schichten. Schalte sie nacheinander ein." },
+      { art: "lies", titel: "Zwei Sprachen für eine Seite", min: 3, figur: " ",
         text: [
-          "<b>HTML</b> (HyperText Markup Language) beschreibt den <b>Inhalt</b> und seinen Aufbau: Das ist eine Überschrift, das ein Absatz, das ein Bild.",
-          "<b>CSS</b> (Cascading Style Sheets) bestimmt das <b>Aussehen</b>: Farben, Schriften, Abstände und die Anordnung.",
-          "Der <b>Browser</b>, zum Beispiel Firefox, Chrome, Edge oder Safari, liest beides und macht daraus die Seite. Damit das in jedem Browser gleich klappt, gibt es gemeinsame Regeln, die <b>Webstandards</b>. An ihnen arbeitet das <b>W3C</b>, das World Wide Web Consortium. Tim Berners-Lee, der Erfinder des Web, hat es 1994 gegründet.",
+          `<div class="jw-tafel"><div><img src="${FIG}justina-zeigt.svg" alt=""><b>HTML</b> sagt, <b>was</b> etwas ist: eine Überschrift, ein Absatz, ein Bild. Das ist der Inhalt.</div><div><img src="${FIG}klecks.svg" alt=""><b>CSS</b> sagt, <b>wie</b> es aussieht: Farben, Schriften, Abstände und die Anordnung.</div><div><img src="${FIG}kruemel.svg" alt=""><b>Der Browser</b> liest beides und zeigt die fertige Seite. Er heißt zum Beispiel Firefox, Chrome, Edge oder Safari.</div></div>`,
+          "HTML ist die Abkürzung für HyperText Markup Language, CSS für Cascading Style Sheets. Damit beides in jedem Browser klappt, gibt es gemeinsame Regeln, die <b>Webstandards</b>. An ihnen arbeitet das <b>W3C</b>, das World Wide Web Consortium. Tim Berners-Lee, der Erfinder des Web, hat es 1994 gegründet.",
         ],
         hilfe: [
           "Vergleiche es mit einem Haus: HTML ist der Bauplan mit Wänden, Türen und Fenstern. CSS ist die Farbe an der Wand und die Einrichtung. Der Browser ist die Baufirma, die beides umsetzt.",
@@ -30,7 +35,7 @@ THEMEN.i284.kapitel = [
       { art: "luecke", titel: "Halte das Wichtigste fest", min: 4, info: "Setze hier die Wörter ein. Wenn alles stimmt, überträgst du sie auf dein Arbeitsblatt.", text: "Eine Webseite besteht aus Text. [[HTML]] beschreibt den Inhalt und den Aufbau. [[CSS]] legt das Aussehen fest, zum Beispiel Farben und Abstände. Der [[Browser]] liest den Code und zeigt die Seite an. Das [[W3C]] arbeitet an gemeinsamen Regeln, den [[Webstandards]].", blatt: 1 },
       { art: "web", titel: "Bau eine fertige Seite um", min: 11, info: "Links steht der Code, rechts die fertige Seite. Jede Änderung siehst du sofort.", start: "ag", stufe: 1, auto: false, dateiname: "weltraum-ag", bild: "bilder/informatik/i284-w-ag.jpg", alt: "So sieht die Webseite aus",
         text: [
-          "Die Weltraum-AG hat schon eine Webseite, aber manches stimmt nicht mehr. Du brauchst noch kein Vorwissen.",
+          "Vor der Wand, im Physiksaal, gibt es auch eine Weltraum-AG. Die hat schon eine Webseite, aber manches stimmt nicht mehr. Du brauchst noch kein Vorwissen.",
         ],
         auftraege: [
           {"k": "Überschrift ändern", "t": "Die Weltraum-AG heißt ab heute <b>Raketen-AG</b>. Ändere den Text zwischen <code>&lt;h1&gt;</code> und <code>&lt;/h1&gt;</code>.", "p": [{"el": "h1", "ist": "Raketen-AG", "seite": "index.html", "m": "Die Überschrift heißt Raketen-AG."}, {"sauber": true}], "tipp": ["Klicke im Code in die Zeile mit <code>&lt;h1&gt;</code>. Lösche nur „Weltraum“ und schreibe „Raketen“.", "So muss die Zeile aussehen: <code>&lt;h1&gt;Raketen-AG&lt;/h1&gt;</code>"]},
@@ -52,14 +57,15 @@ THEMEN.i284.kapitel = [
           {"k": "Fehler tauschen", "t": "Baue einen eigenen Fehler ein. Tausche dann den Platz mit deiner Nachbarin oder deinem Nachbarn. Wer repariert schneller?"},
         ],
       },
-      { art: "paare", titel: "Wer macht was?", min: 3,
-        paare: [
-          ["HTML", "Inhalt und Aufbau"],
-          ["CSS", "Farben, Schriften und Abstände"],
-          ["Browser", "liest den Code und zeigt die Seite an"],
-          ["W3C", "arbeitet an gemeinsamen Regeln"],
-          ["Webserver", "Computer, auf dem die Dateien einer Webseite liegen"],
-        ],
+      { art: "spiel", titel: "Wer macht was?", min: 3, name: "justina-paare", wort: "Verbinde",
+        daten: { wer: "justina", sagt: "Wer macht was?", ende: "Jetzt weißt du, wer hinter den Kulissen arbeitet.",
+          paare: [
+            ["HTML", "Inhalt und Aufbau", "HTML sagt, was etwas ist."],
+            ["CSS", "Farben, Schriften und Abstände", "CSS sagt, wie es aussieht."],
+            ["Browser", "liest den Code und zeigt die Seite an", "Zum Beispiel Firefox, Chrome, Edge oder Safari."],
+            ["W3C", "arbeitet an gemeinsamen Regeln", "Die Regeln heißen Webstandards."],
+            ["Webserver", "Computer, auf dem die Dateien einer Webseite liegen", "Von dort holt der Browser die Seite."],
+          ] },
       },
       { art: "blatt", titel: "Teile einer Webseite", min: 5, loesung: "<p>1 Titel im Tab, 2 Adresse, 3 Überschrift, 4 Navigation, 5 Bild, 6 Link, 7 Fußbereich</p>", blatt: 2,
         text: [
@@ -103,43 +109,52 @@ THEMEN.i284.kapitel = [
 
   // ---------- 2: Das Grundgerüst ----------
   {
-    titel: "Das Grundgerüst", bild: "bilder/informatik/i284-2.svg", info: "Tags, Elemente und Attribute",
+    titel: "Das Grundgerüst", bild: "bilder/informatik/i284-2.svg", figur: FIG + "ohrlando-funkt.svg", info: "Tags, Elemente und Attribute",
     arbeitsblatt: "IT-2-8-4-02", material: "Computer mit Tastatur, Tablet für das Arbeitsblatt",
-    start: "Heute fängst du mit einer leeren Datei an. Am Ende steht darin deine erste eigene Webseite, und jedes Zeichen davon hast du selbst getippt.",
+    start: "Die Mäuse haben losgetippt, einfach so. Nur steht da jetzt „KÃ¤semond“, und Ohrlandos Vorleseprogramm verschluckt sich daran. Der Seite fehlt das Grundgerüst. Heute tippst du eines, vom ersten bis zum letzten Zeichen.",
     schritte: [
-      { art: "lies", titel: "Tags sind Etiketten", min: 3,
-        text: [
-          "HTML besteht aus <b>Elementen</b>. Die meisten haben ein <b>Start-Tag</b> und ein <b>End-Tag</b> (gesprochen „täg“). Dazwischen steht der Inhalt. Das End-Tag erkennst du am Schrägstrich.",
-          "<pre class=\"code\">&lt;h1&gt;Hallo Welt&lt;/h1&gt;</pre>",
-          "Die Tags sagen dem Browser, was der Text ist. Auf der fertigen Seite sieht man sie nicht.",
-          "Manche Elemente bekommen Zusatzangaben, die <b>Attribute</b>. Sie stehen im Start-Tag. Der <b>Attributwert</b> steht in Anführungszeichen, hier die Sprache Englisch:",
-          "<pre class=\"code\">&lt;p lang=\"en\"&gt;Good morning&lt;/p&gt;</pre>",
-        ],
-        hilfe: [
-          "Stell dir Klammern vor: Die erste geht auf, die zweite geht zu. &lt;h1&gt; heißt „Hier beginnt die Überschrift“, &lt;/h1&gt; heißt „Hier hört sie auf“.",
-        ],
+      { art: "spiel", titel: "Tags sind Etiketten", min: 5, name: "justina-lupe", wort: "Untersuche", info: "HTML klebt an jeden Text ein Etikett. Es sagt dem Browser, was der Text ist.",
+        daten: { wer: "ohrlando", tab: "Mission Käsemond",
+          code: `«start|<h1>»«inhalt|Mission Käsemond»«ende|</h1>»
+
+«start|<p» «attr|lang»=«wert|"en"»«start|>»
+  «inhalt|Say cheese!»
+«ende|</p>»`,
+          seite: `<h1 data-k="inhalt">Mission Käsemond</h1><p lang="en" data-k="inhalt">Say cheese!</p>`,
+          teile: {
+            start: ["Start-Tag", "Hier beginnt etwas. In den spitzen Klammern steht, was es ist: <code>h1</code> ist die Überschrift, <code>p</code> ein Absatz. „Tag“ spricht man „täg“."],
+            inhalt: ["Inhalt", "Nur das sieht man später auf der Seite."],
+            ende: ["End-Tag", "Hier hört es wieder auf. Du erkennst das End-Tag am Schrägstrich."],
+            attr: ["Attribut", "Eine Zusatzangabe im Start-Tag. Hier geht es um die Sprache des Textes."],
+            wert: ["Attributwert", "Er steht in Anführungszeichen. <code>en</code> heißt Englisch. So spricht Ohrlandos Vorleseprogramm den Satz richtig aus."],
+          },
+          fragen: [["Wo hört ein Element auf?", "ende"], ["Was sieht man später auf der Seite?", "inhalt"], ["Wo steht das Attribut?", "attr"], ["Und wo steht sein Wert?", "wert"], ["Wo fängt ein Element an?", "start"]],
+          ende: "Start-Tag, Inhalt und End-Tag zusammen heißen <b>Element</b>." },
       },
-      { art: "paare", titel: "Beschrifte das Element", min: 3, bild: "bilder/informatik/i284-element.svg", alt: "Element mit den Nummern 1 bis 5: 1 am Anfang, 2 und 3 im ersten Tag, 4 in der Mitte, 5 am Ende",
-        paare: [
-          ["1", "Start-Tag"],
-          ["2", "Attribut"],
-          ["3", "Attributwert"],
-          ["4", "Inhalt"],
-          ["5", "End-Tag"],
-        ],
-        hilfe: [
-          "Ein Attribut hat immer zwei Teile: vor dem Gleichheitszeichen den Namen, dahinter den Wert in Anführungszeichen.",
-        ],
-      },
-      { art: "lies", titel: "Das Grundgerüst", min: 3,
-        text: [
-          "Jede HTML-Datei ist gleich aufgebaut:",
-          "<pre class=\"code\">&lt;!DOCTYPE html&gt;\n&lt;html lang=\"de\"&gt;\n&lt;head&gt;\n  &lt;meta charset=\"utf-8\"&gt;\n  &lt;title&gt;Meine Seite&lt;/title&gt;\n&lt;/head&gt;\n&lt;body&gt;\n  &lt;h1&gt;Willkommen&lt;/h1&gt;\n&lt;/body&gt;\n&lt;/html&gt;</pre>",
-          "Im Kopf (<code>head</code>) stehen Angaben für den Browser, zum Beispiel der Titel. Im Körper (<code>body</code>) steht alles, was man auf der Seite sieht. <code>utf-8</code> sorgt dafür, dass Ä, Ö, Ü und ß richtig ankommen.",
-        ],
-        hilfe: [
-          "Du musst es nicht auswendig können. Merke dir zwei Teile: Der Kopf ist für den Browser, der Körper für die Besucher.",
-        ],
+      { art: "spiel", titel: "Das Grundgerüst", min: 4, name: "justina-lupe", wort: "Untersuche", info: "Jede HTML-Datei ist gleich aufgebaut.",
+        daten: { wer: "ohrlando-funkt", tab: "Mission Käsemond", tabteil: ["titel"],
+          code: `«doctype|<!DOCTYPE html>»
+«html|<html lang="de">»
+«head|<head>»
+  «utf|<meta charset="utf-8">»
+  «titel|<title>Mission Käsemond</title>»
+«head|</head>»
+«body|<body>»
+  «h1|<h1>Wir fliegen zum Mond</h1>»
+«body|</body>»
+«html|</html>»`,
+          seite: `<h1 data-k="h1 body">Wir fliegen zum Mond</h1>`,
+          teile: {
+            doctype: ["Das ist HTML", "Steht immer in der ersten Zeile. Damit weiß der Browser, nach welchen Regeln er lesen soll."],
+            html: ["Das html-Element", "Es umschließt die ganze Seite. <code>lang=\"de\"</code> sagt: Der Text ist deutsch."],
+            head: ["Der Kopf", "Hier stehen Angaben für den Browser. Auf der Seite selbst sieht man sie nicht."],
+            utf: ["Der Zeichensatz", "Damit kommen Ä, Ö, Ü und ß richtig an. Ohne diese Zeile wird aus Käse schnell „KÃ¤se“."],
+            titel: ["Der Titel", "Er steht oben im Tab und in der Trefferliste von Suchmaschinen."],
+            body: ["Der Körper", "Alles, was zwischen diesen beiden Tags steht, sieht man auf der Seite."],
+            h1: ["Die Überschrift", "Sie steht im Körper. Also sieht man sie."],
+          },
+          fragen: [["Welche Zeile verhindert, dass aus Käse „KÃ¤se“ wird?", "utf"], ["Welcher Text steht oben im Tab?", "titel"], ["Welches Element enthält alles, was man auf der Seite sieht?", "body"], ["Und welches enthält die Angaben für den Browser?", "head"]],
+          ende: "Merk dir zwei Teile: Der Kopf ist für den Browser, der Körper für die Besucher." },
       },
       { art: "web", titel: "Deine erste Seite", min: 15, info: "Tippe alles selbst. So merkst du es dir am besten.", start: "leer", ziel: "erste", stufe: 2, auto: false, dateiname: "erste-seite", bild: "bilder/informatik/i284-w-erste.jpg", alt: "So sieht die Webseite aus",
         text: [
@@ -156,18 +171,17 @@ THEMEN.i284.kapitel = [
           {"k": "Eine Notiz im Code", "t": "Ein <b>Kommentar</b> steht nur im Code, nicht auf der Seite. Schreibe über die Überschrift: <code>&lt;!-- Meine erste Webseite --&gt;</code>", "p": [{"code": "<!--[\\s\\S]{5,}-->", "m": "Im Code steht ein Kommentar."}, {"sauber": true}], "tipp": ["Kommentare sind Notizen für dich und alle, die den Code später lesen."]},
         ],
       },
-      { art: "ordnen", titel: "Kopf oder Körper?", min: 3, gruppen: ["head", "body"],
-        dinge: [
-          ["Titel im Browser-Tab", 0],
-          ["Überschrift", 1],
-          ["Angabe des Zeichensatzes", 0],
-          ["Absatz", 1],
-          ["Bild", 1],
-          ["Verweis auf die CSS-Datei", 0],
-        ],
-        hilfe: [
-          "Frage dich: Sieht man es auf der Seite selbst? Dann gehört es in den Körper (body).",
-        ],
+      { art: "spiel", titel: "Kopf oder Körper?", min: 3, name: "justina-sort", wort: "Entscheide", info: "Der Kopf ist für den Browser, der Körper für die Besucher.",
+        daten: { wer: "ohrlando", frage: "Kopf oder Körper?", nein: "Überleg: Sieht man es auf der Seite selbst?", ende: "Sieht man es auf der Seite, gehört es in den Körper.",
+          gruppen: [["Kopf", M + "kopf.svg", "<code>head</code>"], ["Körper", M + "koerper.svg", "<code>body</code>"]],
+          karten: [
+            ["Titel im Browser-Tab", 0, "Er steht nicht auf der Seite, sondern oben im Tab."],
+            ["Überschrift", 1, "Man sieht sie auf der Seite."],
+            ["Zeichensatz utf-8", 0, "Das ist eine Angabe nur für den Browser."],
+            ["Absatz", 1, "Man liest ihn auf der Seite."],
+            ["Bild der Crew", 1, "Man sieht es auf der Seite."],
+            ["Verweis auf die CSS-Datei", 0, "Der Browser braucht ihn. Besucher sehen nur das Ergebnis."],
+          ] },
       },
       { art: "blatt", titel: "Zeichne den Baum", min: 7, kontrolle: {"frage": "Wie viele Kästchen hat dein Baum?", "code": "10"}, loesung: "<p>Oben steht <b>html</b>. Darunter stehen <b>head</b> und <b>body</b>. Unter head: <b>meta</b>, <b>title</b>. Unter body: <b>h1</b>, <b>p</b>, <b>h2</b>, <b>p</b>, <b>p</b>. Zusammen sind das 10 Kästchen.</p>", blatt: 1,
         text: [
@@ -204,26 +218,43 @@ THEMEN.i284.kapitel = [
 
   // ---------- 3: Texte strukturieren ----------
   {
-    titel: "Texte strukturieren", bild: "bilder/informatik/i284-3.svg", info: "Listen, Hervorhebungen, Bereiche",
+    titel: "Texte strukturieren", bild: "bilder/informatik/i284-3.svg", figur: FIG + "flitz.svg", info: "Listen, Hervorhebungen, Bereiche",
     arbeitsblatt: "IT-2-8-4-03", material: "Computer mit Tastatur, Tablet für das Arbeitsblatt",
-    start: "Stell dir ein Rezept ohne Absätze, ohne Überschrift und ohne Liste vor. Kaum jemand würde es lesen. Auch Webseiten überfliegen die meisten nur. Heute lernst du, wie man trotzdem sofort findet, was man sucht.",
+    start: "„Ein Klumpen Text? Dafür habe ich keine Zeit!“ Flitz ist die schnellste Maus der Schule, und länger als drei Sekunden sucht er nie. Den meisten Menschen geht es genauso. Heute lernst du, wie man auf einer Seite sofort findet, was man sucht.",
     schritte: [
-      { art: "werkzeug", titel: "Such die Angabe", min: 3, info: "Zweimal derselbe Inhalt, einmal als Textwüste, einmal mit Struktur. Wie schnell bist du?", name: "suchspiel",
+      { art: "spiel", titel: "Such die Angabe", min: 3, name: "justina-suche", wort: "Auf Zeit", info: "Zweimal derselbe Inhalt, einmal als Textwüste, einmal mit Struktur. Wie schnell bist du?",
         hilfe: [
           "Klicke direkt auf die Uhrzeit oder den Preis im Text.",
           "Beim zweiten Mal: Suche zuerst die passende Zwischenüberschrift, dann die Zeile.",
         ],
       },
-      { art: "lies", titel: "Struktur mit HTML", min: 3,
-        text: [
-          "<b>Überschriften</b> gibt es in sechs Stufen: eine <code>h1</code> für das Thema, <code>h2</code> für jeden Abschnitt, <code>h3</code> für Unterpunkte.",
-          "<b>Listen</b> bestehen aus Einträgen mit <code>li</code> (list item). Um alle Einträge herum steht <code>ul</code> für Punkte oder <code>ol</code> für Nummern:",
-          "<pre class=\"code\">&lt;ul&gt;\n  &lt;li&gt;Taschenlampe&lt;/li&gt;\n  &lt;li&gt;Decke&lt;/li&gt;\n&lt;/ul&gt;</pre>",
-          "<b>Hervorheben:</b> <code>strong</code> macht Wichtiges fett, <code>em</code> betont ein Wort und stellt es schräg. <code>&lt;br&gt;</code> beginnt eine neue Zeile.",
-        ],
-        hilfe: [
-          "Denk an ein Schulbuch: Kapitelüberschrift (h1), Abschnitte (h2), Aufzählungen mit Punkten (ul) oder Nummern (ol).",
-        ],
+      { art: "spiel", titel: "Struktur mit HTML", min: 4, name: "justina-lupe", wort: "Untersuche", info: "Überschriften, Listen, wichtige Wörter: Für alles gibt es ein eigenes Element.",
+        daten: { wer: "flitz-ruft", tab: "Packen für den Mond",
+          code: `«h1|<h1>Packen für den Mond</h1>»
+«h2|<h2>Das nehmen wir mit</h2>»
+«ul|<ul>»
+  «li|<li>Käse</li>»
+  «li|<li>Helme</li>»
+«ul|</ul>»
+«ol|<ol>»
+  «li|<li>Anschnallen</li>»
+  «li|<li>Starten</li>»
+«ol|</ol>»
+<p>«strong|<strong>Nicht</strong>» naschen,
+auch nicht «em|<em>heimlich</em>»!</p>`,
+          seite: `<h1 data-k="h1">Packen für den Mond</h1><h2 data-k="h2">Das nehmen wir mit</h2><ul data-k="ul"><li data-k="li">Käse</li><li data-k="li">Helme</li></ul><ol data-k="ol"><li data-k="li">Anschnallen</li><li data-k="li">Starten</li></ol><p><strong data-k="strong">Nicht</strong> naschen, auch nicht <em data-k="em">heimlich</em>!</p>`,
+          stil: "h1{font-size:26px}ul,ol{width:60%}",
+          teile: {
+            h1: ["Überschrift der Seite", "Davon gibt es genau eine. Sie nennt das Thema."],
+            h2: ["Zwischenüberschrift", "Sie steht über einem Abschnitt. Noch kleinere heißen <code>h3</code> bis <code>h6</code>."],
+            ul: ["Liste mit Punkten", "<code>ul</code> steht um alle Einträge herum. Die Reihenfolge ist egal."],
+            ol: ["Liste mit Nummern", "Der Browser nummeriert von selbst. Nimm sie, wenn die Reihenfolge wichtig ist."],
+            li: ["Eintrag einer Liste", "<code>li</code> kommt von list item. Jeder Eintrag bekommt sein eigenes Element."],
+            strong: ["Wichtig", "<code>strong</code> macht Wichtiges fett."],
+            em: ["Betont", "<code>em</code> betont ein Wort und stellt es schräg."],
+          },
+          fragen: [["Wo beginnt oder endet eine Liste mit Nummern?", "ol"], ["Wo steht ein einzelner Eintrag einer Liste?", "li"], ["Welches Element macht ein Wort fett?", "strong"], ["Wo steht das Thema der ganzen Seite?", "h1"], ["Was steht um die Liste mit Punkten herum?", "ul"]],
+          ende: "Eine neue Zeile machst du mit <code>&lt;br&gt;</code>. Das brauchst du gleich." },
       },
       { art: "web", titel: "Die Sternennacht", min: 14, info: "Aus acht gleichen Absätzen wird eine übersichtliche Einladung.", start: "nacht0", ziel: "nacht1", stufe: 3, dateiname: "sternennacht", bild: "bilder/informatik/i284-w-nacht1.jpg", alt: "So sieht die Webseite aus",
         text: [
@@ -238,29 +269,40 @@ THEMEN.i284.kapitel = [
           {"k": "Adresse in drei Zeilen", "t": "Schule, Straße und Ort sollen untereinander stehen. Setze dafür zwei <code>&lt;br&gt;</code> und lösche die Kommas.", "p": [{"el": "p br", "n": 2, "m": "In der Adresse stehen zwei <code>br</code>."}, {"sauber": true}], "tipp": ["<code>br</code> hat kein End-Tag. Es steht genau dort, wo die neue Zeile anfangen soll."], "zeig": ["b-br"]},
         ],
       },
-      { art: "ordnen", titel: "Punkte oder Nummern?", min: 2, gruppen: ["ul", "ol"],
-        dinge: [
-          ["Zutaten für Pfannkuchen", 0],
-          ["Schritt für Schritt: So backst du sie", 1],
-          ["Packliste für den Wandertag", 0],
-          ["Wegbeschreibung zur Turnhalle", 1],
-          ["Tabellenplätze 1 bis 3 der Bundesliga", 1],
-          ["Deine Hobbys", 0],
-        ],
-        hilfe: [
-          "Tausche in Gedanken zwei Einträge. Stimmt die Liste noch? Dann ul. Geht etwas schief? Dann ol.",
-        ],
+      { art: "spiel", titel: "Punkte oder Nummern?", min: 3, name: "justina-sort", wort: "Entscheide", info: "Ist die Reihenfolge wichtig?",
+        daten: { wer: "flitz", frage: "Punkte oder Nummern?", nein: "Tausche in Gedanken zwei Einträge. Stimmt die Liste dann noch?", ende: "Reihenfolge egal: <code>ul</code>. Reihenfolge wichtig: <code>ol</code>.",
+          gruppen: [["Punkte", '<span class="jw-mal">•<br>•<br>•</span>', "<code>ul</code>, Reihenfolge egal"], ["Nummern", '<span class="jw-mal">1.<br>2.<br>3.</span>', "<code>ol</code>, Reihenfolge wichtig"]],
+          karten: [
+            ["Zutaten für Käsekuchen", 0, "Ob Quark oder Eier zuerst dastehen, ist egal."],
+            ["Schritt für Schritt: So backst du ihn", 1, "Erst rühren, dann backen. Andersherum geht es schief."],
+            ["Packliste für den Wandertag", 0, "Hauptsache, am Ende ist alles dabei."],
+            ["Weg vom Physiksaal zur Turnhalle", 1, "Vertauschst du zwei Schritte, landest du im Heizungskeller."],
+            ["Die Plätze 1 bis 3 beim Käserennen", 1, "Erster ist Erster. Darauf besteht Flitz."],
+            ["Deine Hobbys", 0, "Kein Hobby muss vor dem anderen stehen."],
+          ] },
       },
-      { art: "lies", titel: "Die Bereiche einer Seite", min: 3,
-        text: [
-          "Fast alle Webseiten haben dieselben Bereiche. HTML hat dafür eigene Elemente:",
-          "<figure class=\"skizze \"><img src=\"bilder/informatik/i284-bereiche.svg\" alt=\"Seite mit header oben, nav darunter, main mit zwei section in der Mitte und footer unten\"></figure>",
-          "<code>header</code> ist der Kopfbereich, <code>nav</code> das Menü, <code>main</code> der Hauptinhalt, <code>section</code> ein Abschnitt mit eigener Überschrift und <code>footer</code> der Fußbereich.",
-          "Man sieht sie zunächst nicht. Aber Suchmaschinen und Vorleseprogramme finden sich damit zurecht, und später gestaltest du damit jeden Bereich.",
-        ],
-        hilfe: [
-          "header ist der Kopf, main der Bauch, footer der Fuß. Ein section ist wie ein Kapitel im Bauch.",
-        ],
+      { art: "spiel", titel: "Die Bereiche einer Seite", min: 4, name: "justina-lupe", wort: "Untersuche", info: "Fast alle Webseiten haben dieselben Bereiche. HTML hat dafür eigene Elemente.",
+        daten: { wer: "ohrlando", tab: "Mission Käsemond",
+          code: `«header|<header>»
+  <h1>Mission Käsemond</h1>
+  «nav|<nav>» Start Crew Tank «nav|</nav>»
+«header|</header>»
+«main|<main>»
+  «section|<section>» Crew … «section|</section>»
+  «section|<section>» Tank … «section|</section>»
+«main|</main>»
+«footer|<footer>» Weltraum-AG «footer|</footer>»`,
+          seite: `<header data-k="header"><h1>Mission Käsemond</h1><nav data-k="nav"><u>Start</u> <u>Crew</u> <u>Tank</u></nav></header><main data-k="main"><section data-k="section"><h2>Crew</h2>Fünf Mäuse</section><section data-k="section"><h2>Tank</h2>Leider leer</section></main><footer data-k="footer">Weltraum-AG</footer>`,
+          stil: ".b{display:grid;gap:9px;font:16px/1.4 Poppins,sans-serif}header,footer{padding:6px 12px;border-radius:8px;background:#1c2a5e;color:#fff}h1{font-size:21px;margin:0}nav{width:max-content;padding:0 6px;margin-top:3px}nav u{margin-right:12px}main{display:grid;grid-template-columns:1fr 1fr;gap:9px;padding:9px;border-radius:8px;background:#e4edf1}section{padding:6px 10px;border-radius:8px;background:#fff}h2{margin:0;font-size:18px}.an{color:#11181b;background:#ffe15c}",
+          teile: {
+            header: ["Kopfbereich", "Ganz oben: Name, Logo und oft das Menü."],
+            nav: ["Menü", "<code>nav</code> kommt von Navigation. Hier stehen die Links zu den anderen Seiten."],
+            main: ["Hauptinhalt", "Deswegen ist man gekommen. Ihn gibt es auf jeder Seite nur einmal."],
+            section: ["Abschnitt", "Ein Thema mit eigener Überschrift, wie ein Kapitel."],
+            footer: ["Fußbereich", "Ganz unten: Von wem ist die Seite, und wie erreicht man sie?"],
+          },
+          fragen: [["Wo steht das Menü?", "nav"], ["Welches Element enthält den Hauptinhalt?", "main"], ["Womit trennst du zwei Themen?", "section"], ["Welcher Bereich steht ganz unten?", "footer"]],
+          ende: "Ohne CSS sieht man die Bereiche nicht. Aber mein Vorleseprogramm springt damit direkt zum Hauptinhalt!" },
       },
       { art: "web", titel: "Räume die Seite auf", min: 8, info: "Dieselbe Seite bekommt jetzt Bereiche.", start: "nacht1", ziel: "nacht2", stufe: 3, dateiname: "sternennacht", bild: "bilder/informatik/i284-w-nacht2.jpg", alt: "So sieht die Webseite aus",
         text: [
@@ -274,14 +316,13 @@ THEMEN.i284.kapitel = [
           {"k": "Hör zu", "t": "Klicke über der Vorschau auf den <b>Lautsprecher</b>. Du siehst, was ein Vorleseprogramm einer blinden Person sagt. Wozu braucht sie die Überschriften?", "p": [{"tat": "vorlesen"}], "zeig": ["vorlesen"]},
         ],
       },
-      { art: "blatt", titel: "Plane erst, tippe später", min: 5, loesung: "<ul><li>Wandertag zur Burg: h1</li><li>Wir treffen uns …: p, darin 8:15 Uhr mit strong</li><li>Das brauchst du: h2, darunter ul mit drei li</li><li>So kommen wir hin: h2, darunter ol mit drei li</li><li>Bei Fragen …: p, am besten im footer</li></ul><p>Beim Weg ist die Reihenfolge wichtig, beim Packen nicht.</p>", blatt: 1,
+      { art: "blatt", titel: "Plane erst, tippe später", bild: "bilder/informatik/i284-ab-3-1.jpg", alt: "Auf dem Arbeitsblatt: Tabelle mit den Zeilen des Wandertags, daneben ist Platz für das Element", min: 5, loesung: "<ul><li>Wandertag zur Burg: h1</li><li>Wir treffen uns …: p, darin 8:15 Uhr mit strong</li><li>Das brauchst du: h2, darunter ul mit drei li</li><li>So kommen wir hin: h2, darunter ol mit drei li</li><li>Bei Fragen …: p, am besten im footer</li></ul><p>Beim Weg ist die Reihenfolge wichtig, beim Packen nicht.</p>", blatt: 1,
         text: [
           "Auf dem Arbeitsblatt steht der Text für einen Wandertag. Schreibe neben jede Zeile, welches Element passt.",
         ],
         hilfe: [
           "Der Name der ganzen Seite ist h1. Überschriften über einem Teil sind h2.",
-          "Mehrere Dinge mit einem Strich ",
-          " dazwischen sind Einträge einer Liste.",
+          "Stehen mehrere Dinge in einer Zeile, getrennt durch einen Strich? Dann sind es Einträge einer Liste.",
         ],
       },
       { art: "aufgaben", titel: "Teste dich", min: 3,
@@ -305,30 +346,30 @@ THEMEN.i284.kapitel = [
 
   // ---------- 4: Deine Webseite planen ----------
   {
-    titel: "Deine Webseite planen", bild: "bilder/informatik/i284-4.svg", info: "Ziele, Zielgruppe, Wireframe",
+    titel: "Deine Webseite planen", bild: "bilder/informatik/i284-4.svg", figur: FIG + "justina.svg", info: "Ziele, Zielgruppe, Wireframe",
     arbeitsblatt: "IT-2-8-4-04", material: "Computer mit Tastatur, Tablet für das Arbeitsblatt",
-    start: "Bevor ein Haus gebaut wird, zeichnet jemand einen Plan. Heute planst du deine eigene Webseite und legst den Grundstein. An ihr baust du bis zur letzten Stunde weiter.",
+    start: "Justina will sofort loslegen. „Halt!“, rufen die anderen. Flitz will schnell ans Ziel, Klecks will es schön, und Ohrlando will es hören. Wer baut, braucht einen Plan. Heute planst du auch deine eigene Webseite. An ihr baust du bis zur letzten Stunde weiter.",
     schritte: [
-      { art: "lies", titel: "Vier Ziele", min: 3,
+      { art: "lies", titel: "Vier Ziele", min: 3, figur: " ", info: "Vier Mäuse, vier Wünsche. Jeder davon ist ein Ziel von gutem Webdesign.",
         text: [
-          "Eine gute Webseite will vier Dinge erreichen:",
-          "<ul><li><b>Inhalt vermitteln:</b> Die Besucher finden und verstehen das Wichtigste sofort.</li><li><b>Corporate Identity:</b> Farben, Schrift und Logo passen zusammen. Man erkennt auf jeder Seite, von wem sie ist.</li><li><b>Usability</b> (Benutzerfreundlichkeit): Man kommt ohne Nachdenken ans Ziel. Menü und Links sind dort, wo man sie erwartet.</li><li><b>Barrierefreiheit:</b> Alle können die Seite nutzen, auch wer schlecht sieht, nichts hört oder keine Maus bedienen kann.</li></ul>",
+          `<div class="jw-tafel quer"><div><img src="${FIG}justina-zeigt.svg" alt="Justina"><b>Inhalt vermitteln</b><span>„Man versteht das Wichtigste sofort.“</span></div><div><img src="${FIG}klecks.svg" alt="Klecks"><b>Corporate Identity</b><span>„Farben, Schrift und Logo passen zusammen. Man erkennt auf jeder Seite, von wem sie ist.“</span></div><div><img src="${FIG}flitz.svg" alt="Flitz"><b>Usability</b><span>„Ich komme ohne Nachdenken ans Ziel. Menü und Links sind dort, wo ich sie erwarte.“</span></div><div><img src="${FIG}ohrlando.svg" alt="Ohrlando"><b>Barrierefreiheit</b><span>„Alle können die Seite nutzen. Auch wer schlecht sieht, nichts hört oder ohne Computermaus arbeitet.“</span></div></div>`,
+          "<b>Usability</b> heißt auf Deutsch Benutzerfreundlichkeit. <b>Corporate Identity</b> ist das einheitliche Auftreten einer Firma, einer Schule oder einer Weltraum-AG.",
         ],
         hilfe: [
           "Kurz gesagt: Verstehe ich es? (Inhalt) Erkenne ich es wieder? (Corporate Identity) Finde ich mich zurecht? (Usability) Können es alle nutzen? (Barrierefreiheit)",
         ],
       },
-      { art: "ordnen", titel: "Welches Ziel ist gemeint?", min: 3, gruppen: ["Inhalt", "Corporate Identity", "Usability", "Barrierefreiheit"],
-        dinge: [
-          ["Das Menü ist auf jeder Seite an derselben Stelle", 2],
-          ["Videos haben Untertitel", 3],
-          ["Das Wichtigste steht ganz oben", 0],
-          ["Alle Seiten benutzen das Blau aus dem Logo", 1],
-          ["Zu jedem Bild gibt es einen Text zum Vorlesen", 3],
-        ],
-        hilfe: [
-          "Geht es um Farben und Logo? Corporate Identity. Um Menü und Klicks? Usability. Um Menschen, die nicht gut sehen oder hören? Barrierefreiheit.",
-        ],
+      { art: "spiel", titel: "Welches Ziel ist gemeint?", min: 3, name: "justina-sort", wort: "Entscheide", info: "Jede Maus steht für ihr Ziel. Wer freut sich am meisten?",
+        daten: { wer: "kruemel", frage: "Wer freut sich darüber am meisten?", nein: "Der ist das nicht so wichtig. Denk an die vier Wünsche.", ende: "Eine gute Webseite macht alle vier glücklich.",
+          gruppen: [["Inhalt", FIG + "justina.svg"], ["Corporate Identity", FIG + "klecks.svg"], ["Usability", FIG + "flitz.svg"], ["Barriere\u00adfreiheit", FIG + "ohrlando.svg"]],
+          karten: [
+            ["Das Menü ist auf jeder Seite an derselben Stelle.", 2, "Flitz findet es, ohne zu suchen."],
+            ["Videos haben Untertitel.", 3, "So versteht sie auch, wer nichts hört."],
+            ["Das Wichtigste steht ganz oben.", 0, "Man weiß sofort, worum es geht."],
+            ["Alle Seiten benutzen das Blau aus dem Logo.", 1, "Man erkennt überall, von wem die Seite ist."],
+            ["Zu jedem Bild gibt es einen Text zum Vorlesen.", 3, "So weiß Ohrlando, was darauf zu sehen ist."],
+            ["Ein Klick auf das Logo führt zur Startseite.", 2, "Das erwartet man, denn fast überall ist es so."],
+          ] },
       },
       { art: "finde", titel: "Was nervt hier?", min: 4, info: "Klicke auf jede Beschreibung, die ein Problem nennt.", bild: "bilder/informatik/i284-schlecht.svg", alt: "Unübersichtliche Webseite mit greller Farbe, winziger grauer Schrift und blinkender Werbung",
         teile: [
@@ -344,7 +385,7 @@ THEMEN.i284.kapitel = [
           "Fünf Beschreibungen nennen ein Problem, zwei sind ganz normal.",
         ],
       },
-      { art: "werkzeug", titel: "Kannst du das lesen?", min: 5, info: "Der Kontrast sagt, wie stark sich Schrift und Hintergrund unterscheiden. Schaffst du alle drei Ziele?", name: "kontrast",
+      { art: "spiel", titel: "Kannst du das lesen?", min: 5, name: "justina-kontrast", wort: "Probier aus", info: "Der Kontrast sagt, wie stark sich Schrift und Hintergrund unterscheiden. Schwarz auf Weiß hat 21 : 1.",
         hilfe: [
           "Sehr hell mit sehr dunkel ergibt viel Kontrast. Zwei mittlere Farben ergeben wenig.",
           "Zu Weiß passt Dunkelblau oder Dunkelgrün. Zu Gelb passt Schwarz oder Dunkelblau.",
@@ -360,7 +401,7 @@ THEMEN.i284.kapitel = [
           "Beispiele: Mein Hund, Skaten in München, Backen für Anfänger, Die besten Brettspiele, Unser Handballverein.",
         ],
       },
-      { art: "blatt", titel: "Steckbrief deiner Webseite", min: 6, loesung: "<p>Beispiel: Thema: Backen. Für wen: alle, die noch nie gebacken haben. Ziel: Sie sollen ein Rezept ausprobieren. Startseite: Was man immer braucht. Seite 2: zwei Rezepte. Seite 3: eigenes Rezept einschicken. Farben: Rot und Creme.</p>", blatt: 1,
+      { art: "blatt", titel: "Steckbrief deiner Webseite", bild: "bilder/informatik/i284-ab-4-1.jpg", alt: "Auf dem Arbeitsblatt: Steckbrief mit den Zeilen Thema, Zielgruppe, Inhalt der Seiten, Farben und Schrift", min: 6, loesung: "<p>Beispiel: Thema: Backen. Für wen: alle, die noch nie gebacken haben. Ziel: Sie sollen ein Rezept ausprobieren. Startseite: Was man immer braucht. Seite 2: zwei Rezepte. Seite 3: eigenes Rezept einschicken. Farben: Rot und Creme.</p>", blatt: 1,
         text: [
           "Fülle auf dem Arbeitsblatt den Steckbrief für deine Webseite aus.",
           "Du brauchst ihn in den nächsten Stunden immer wieder. Speichere ihn gut ab.",
@@ -416,19 +457,31 @@ THEMEN.i284.kapitel = [
 
   // ---------- 5: Links und Navigation ----------
   {
-    titel: "Links und Navigation", bild: "bilder/informatik/i284-5.svg", info: "Pfade, Menü, gute Linktexte",
+    titel: "Links und Navigation", bild: "bilder/informatik/i284-5.svg", figur: FIG + "flitz-ruft.svg", info: "Pfade, Menü, gute Linktexte",
     arbeitsblatt: "IT-2-8-4-05", material: "Computer mit Tastatur, Tablet für das Arbeitsblatt, deine ZIP-Datei",
-    start: "Ohne Links wäre das Web kein Netz, sondern ein Stapel einzelner Seiten. Heute verbindest du deine Seiten und baust ein Menü.",
+    start: "Für Mäuse ist die Sache klar: Ein Link ist ein Mauseloch. Man schlüpft hinein und kommt woanders wieder heraus. Flitz liebt das! Nur hat die Seite der Mäuse noch kein einziges Loch. Heute verbindest du Seiten miteinander und baust ein Menü.",
     schritte: [
-      { art: "lies", titel: "So entsteht ein Link", min: 3,
-        text: [
-          "Ein Link ist ein Element <code>a</code> (von englisch „anchor“, Anker). Das Ziel steht im Attribut <code>href</code>:",
-          "<pre class=\"code\">&lt;a href=\"training.html\"&gt;Unser Training&lt;/a&gt;</pre>",
-          "<ul><li><code>training.html</code>: eine Seite aus deinem eigenen Projekt</li><li><code>https://www.br.de</code>: eine fremde Webseite, immer mit https://</li><li><code>#fragen</code>: eine Stelle auf derselben Seite, die <code>id=\"fragen\"</code> hat</li><li><code>mailto:ag@example.org</code>: öffnet das E-Mail-Programm</li></ul>",
-        ],
-        hilfe: [
-          "Das Ziel steht versteckt im Attribut href. Der Text zwischen den Tags ist das, was man anklickt.",
-        ],
+      { art: "spiel", titel: "So entsteht ein Link", min: 3, name: "justina-lupe", wort: "Untersuche", info: "Ein Link hat zwei Seiten: Den Text sieht man, das Ziel steht versteckt im Code.",
+        daten: { wer: "flitz", tab: "Mission Käsemond",
+          code: `«a|<a» «href|href="crew.html"»«a|>»
+  «text|Unsere Crew»
+«a|</a>»
+
+<a «fremd|href="https://www.br.de"»>…
+<a «sprung|href="#fragen"»>…
+<a «mail|href="mailto:ag@example.org"»>…`,
+          seite: `<p><a href="#" data-k="a text href">Unsere Crew</a></p><p><a href="#" data-k="fremd">Nachrichten</a> <a href="#" data-k="sprung">Häufige Fragen</a></p><p><a href="#" data-k="mail">Schreib uns</a></p>`,
+          stil: "p{margin:14px 0}a{margin-right:14px}",
+          teile: {
+            a: ["Das Element a", "Damit wird aus einem Text ein Link. a kommt von anchor, auf Deutsch Anker."],
+            href: ["Das Ziel", "Im Attribut <code>href</code> steht, wohin es geht. Hier zu einer Seite aus deinem eigenen Projekt."],
+            text: ["Der Linktext", "Nur das sieht man, und darauf klickt man."],
+            fremd: ["Eine fremde Webseite", "Dafür brauchst du die ganze Adresse mit https://"],
+            sprung: ["Eine Stelle auf derselben Seite", "Der Link springt zu dem Element, das <code>id=\"fragen\"</code> hat."],
+            mail: ["Eine E-Mail", "<code>mailto:</code> öffnet das E-Mail-Programm."],
+          },
+          fragen: [["Worauf klicken die Besucher?", "text"], ["Wo steht das Ziel des Links zur Crew?", "href"], ["Welches Ziel ist eine fremde Webseite?", "fremd"], ["Welcher Link bleibt auf derselben Seite?", "sprung"]],
+          ende: "Vier Löcher, vier Ziele. Los, wir bauen ein Menü!" },
       },
       { art: "web", titel: "Drei Seiten, ein Menü", min: 13, info: "Die Weltraum-AG hat drei Seiten, aber noch keinen einzigen Link.", start: "links0", ziel: "links1", stufe: 5, dateiname: "weltraum-ag", bild: "bilder/informatik/i284-w-links1.jpg", alt: "So sieht die Webseite aus",
         text: [
@@ -454,24 +507,23 @@ THEMEN.i284.kapitel = [
           "Stell dir Ordner wie Zimmer vor. ordner/ heißt: Geh in das Zimmer hinein. ../ heißt: Geh hinaus in den Gang.",
         ],
       },
-      { art: "werkzeug", titel: "Finde den Weg", min: 4, info: "Setze den Pfad aus den Teilen zusammen. Es gibt sechs Wege.", name: "pfade",
+      { art: "spiel", titel: "Finde den Weg", min: 4, name: "justina-wege", wort: "Baue Pfade", info: "Flitz läuft von Datei zu Datei. Sechsmal wartet am Ziel ein Stück Käse.",
         hilfe: [
           "Schau links im Baum: Liegt das Ziel im selben Ordner wie du? Dann genügt der Name.",
-          "Bist du in einem Ordner und musst hinaus, beginnt der Pfad mit ../",
+          "Bist du in einem Ordner und musst hinaus? Dann beginnt der Pfad mit zwei Punkten und einem Schrägstrich.",
         ],
       },
-      { art: "ordnen", titel: "Gute Linktexte", min: 2, info: "Vorleseprogramme lesen auf Wunsch nur die Links einer Seite vor. Versteht man sie auch ohne den Rest?", gruppen: ["gut", "schlecht"],
-        dinge: [
-          ["Fahrplan der S-Bahn", 0],
-          ["hier", 1],
-          ["Mehr", 1],
-          ["Anmeldung zum Skikurs", 0],
-          ["Klick mich!", 1],
-          ["Speiseplan der Mensa", 0],
-        ],
-        hilfe: [
-          "Lies nur den Linktext und halte den Rest zu. Weißt du, was dich nach dem Klick erwartet?",
-        ],
+      { art: "spiel", titel: "Gute Linktexte", min: 2, name: "justina-sort", wort: "Entscheide", info: "Ohrlandos Vorleseprogramm liest auf Wunsch nur die Links einer Seite vor, einen nach dem anderen.",
+        daten: { wer: "ohrlando-funkt", frage: "Ich höre nur den Link. Weiß ich, wohin er führt?", nein: "Halte den Rest der Seite in Gedanken zu. Was weißt du dann noch?", ende: "Ein guter Linktext sagt auch ohne den Rest, wohin es geht.",
+          gruppen: [["Ja, klar!", FIG + "ohrlando.svg", "guter Linktext"], ["Keine Ahnung!", FIG + "justina-denkt.svg", "schlechter Linktext"]],
+          karten: [
+            ["Fahrplan der S-Bahn", 0, "Da weiß man genau, was kommt."],
+            ["hier", 1, "Wo ist „hier“? Und was ist dort?"],
+            ["Mehr", 1, "Mehr wovon? Käse?"],
+            ["Anmeldung zum Skikurs", 0, "Ein Klick, und man kann sich anmelden."],
+            ["Klick mich!", 1, "Warum? Und was passiert dann?"],
+            ["Speiseplan der Mensa", 0, "Das Ziel ist klar."],
+          ] },
       },
       { art: "web", titel: "Deine Webseite: drei Seiten", min: 12, info: "Aus einer Seite wird eine richtige Webseite.", datei: "meine-seite", start: "mein0", ersatz: "beispiel4", stufe: 5, dateiname: "meine-webseite", bild: "bilder/informatik/i284-w-beispiel5.jpg", alt: "Beispiel für eine eigene Webseite",
         auftraege: [
@@ -482,7 +534,7 @@ THEMEN.i284.kapitel = [
           {"k": "Speichern", "t": "Klicke dich in der Vorschau noch einmal durch. Drücke dann <b>Strg + S</b> und speichere deine Webseite als ZIP-Datei.", "p": [{"sauber": true}, {"tat": "speichern"}], "tipp": ["Oben im Menü geht es auch: Datei, Speichern.", "Meldet der Prüfer noch einen Fehler? Klicke auf die Meldung, dann springt der Editor hin."], "zeig": ["m-datei"]},
         ],
       },
-      { art: "blatt", titel: "Pfade und Seitenbaum", min: 5, loesung: "<ul><li>training.html</li><li>bilder/logo.png</li><li>../index.html</li><li>../bilder/team.jpg</li></ul>", blatt: 1,
+      { art: "blatt", titel: "Pfade und Seitenbaum", bild: "bilder/informatik/i284-ab-5-1.jpg", alt: "Auf dem Arbeitsblatt: Ordner mit Dateien und eine Tabelle, in die man vier Pfade einträgt", min: 5, loesung: "<ul><li>training.html</li><li>bilder/logo.png</li><li>../index.html</li><li>../bilder/team.jpg</li></ul>", blatt: 1,
         text: [
           "a) Schreibe zu vier Links den richtigen relativen Pfad auf.",
           "b) Zeichne den <b>Seitenbaum</b> deiner Webseite: drei Kästchen mit Dateinamen und Pfeile für die Links.",
@@ -514,20 +566,30 @@ THEMEN.i284.kapitel = [
 
   // ---------- 6: Bilder, Ton und Video ----------
   {
-    titel: "Bilder, Ton und Video", bild: "bilder/informatik/i284-6.svg", info: "Dateien einbinden, Bildrechte",
+    titel: "Bilder, Ton und Video", bild: "bilder/informatik/i284-6.svg", figur: FIG + "ohrlando.svg", info: "Dateien einbinden, Bildrechte",
     arbeitsblatt: "IT-2-8-4-06", material: "Computer mit Tastatur, Tablet für das Arbeitsblatt, deine ZIP-Datei, Kopfhörer",
-    start: "Ein Foto sagt oft mehr als ein langer Absatz. Aber was sagt es jemandem, der es nicht sehen kann? Und wem gehört es überhaupt?",
+    start: "„Gibt es ein Bild von uns?“, fragt Ohrlando. Er ist blind und der beste Funker der Weltraum-AG. Sein Vorleseprogramm sagt nur: „Bild“. Sonst nichts! Heute bindest du Bilder, Ton und Film so ein, dass alle etwas davon haben. Und du klärst, wem ein Bild eigentlich gehört.",
     schritte: [
-      { art: "lies", titel: "Ein Bild einbinden", min: 3,
-        text: [
-          "Bilder liegen als eigene Dateien im Projekt. Im HTML steht nur, wo sie sind:",
-          "<pre class=\"code\">&lt;img src=\"bilder/rakete.jpg\" alt=\"Rakete auf der Startrampe\"&gt;</pre>",
-          "<code>img</code> hat kein End-Tag. <code>src</code> (source, Quelle) ist der Pfad zur Datei. <code>alt</code> ist der <b>Alternativtext</b>: Er erscheint, wenn das Bild fehlt, und wird blinden Menschen vorgelesen.",
-          "Mit <code>figure</code> und <code>figcaption</code> bekommt ein Bild eine Unterschrift. Dort nennst du auch, woher es ist.",
-        ],
-        hilfe: [
-          "src sagt, wo das Bild liegt. alt sagt, was darauf zu sehen ist. Beides steht im selben Tag.",
-        ],
+      { art: "spiel", titel: "Ein Bild einbinden", min: 4, name: "justina-lupe", wort: "Untersuche", info: "Bilder liegen als eigene Dateien im Projekt. Im HTML steht nur, wo sie sind.",
+        daten: { wer: "ohrlando", tab: "Mission Käsemond",
+          code: `«figure|<figure>»
+  «img|<img»
+    «src|src="bilder/crew.svg"»
+    «alt|alt="Fünf lachende Mäuse"»«img|>»
+  «cap|<figcaption>»
+    «cap|Unsere Crew, Bild: Klecks»
+  «cap|</figcaption>»
+«figure|</figure>»`,
+          seite: `<figure data-k="figure" style="margin:0"><img data-k="img src alt" src="${M}crew.svg" alt="Fünf lachende Mäuse" width="230"><figcaption data-k="cap">Unsere Crew, Bild: Klecks</figcaption></figure>`,
+          teile: {
+            figure: ["Das Element figure", "Es hält Bild und Unterschrift zusammen."],
+            img: ["Das Element img", "img kommt von image, auf Deutsch Bild. Es hat kein End-Tag."],
+            src: ["Der Weg zur Datei", "src kommt von source, auf Deutsch Quelle. Hier steht der Pfad zum Bild."],
+            alt: ["Der Alternativtext", "Er sagt, was zu sehen ist. Mein Programm liest ihn mir vor. Er erscheint auch, wenn das Bild fehlt."],
+            cap: ["Die Bildunterschrift", "Hier steht, was das Bild zeigt und von wem es ist."],
+          },
+          fragen: [["Was liest das Programm Ohrlando vor?", "alt"], ["Wo steht, in welcher Datei das Bild ist?", "src"], ["Was steht unter dem Bild?", "cap"], ["Was hält Bild und Unterschrift zusammen?", "figure"]],
+          ende: "Ton und Film funktionieren fast genauso. Sie heißen <code>audio</code> und <code>video</code>." },
       },
       { art: "aufgaben", titel: "Der beste Alternativtext", min: 3,
         aufgaben: [
@@ -560,18 +622,17 @@ THEMEN.i284.kapitel = [
           "Merksatz: Selbst gemacht ist erlaubt. Fremd ist nur mit Erlaubnis oder passender Lizenz erlaubt. Sind Menschen darauf, musst du immer fragen.",
         ],
       },
-      { art: "ordnen", titel: "Darfst du das?", min: 3, gruppen: ["ja", "nein"],
-        dinge: [
-          ["Dein eigenes Foto von einem Sonnenuntergang", 0],
-          ["Ein Foto aus der Bildersuche ohne Angaben", 1],
-          ["Ein Bild mit der Lizenz CC0", 0],
-          ["Ein CC-BY-Bild, du nennst Namen und Lizenz", 0],
-          ["Ein Foto deiner Freundin, die das nicht möchte", 1],
-          ["Ein Film-Plakat, das du abfotografiert hast", 1],
-        ],
-        hilfe: [
-          "Zwei Fragen: Wer hat es gemacht? Wer ist darauf zu sehen? Beide müssen einverstanden sein.",
-        ],
+      { art: "spiel", titel: "Darfst du das?", min: 3, name: "justina-sort", wort: "Entscheide", info: "Darf dieses Bild auf deine Webseite?",
+        daten: { wer: "justina-denkt", frage: "Darf das auf deine Webseite?", nein: "Zwei Fragen helfen: Wer hat es gemacht? Wer ist darauf zu sehen?", ende: "Wer es gemacht hat und wer darauf zu sehen ist: Beide müssen einverstanden sein.",
+          gruppen: [["Erlaubt", FIG + "justina-jubelt.svg"], ["Nicht erlaubt", FIG + "justina-streng.svg"]],
+          karten: [
+            ["Dein eigenes Foto von einem Sonnenuntergang", 0, "Selbst gemacht, und niemand ist darauf zu sehen."],
+            ["Ein Foto aus der Bildersuche ohne Angaben", 1, "Es gehört jemandem. Gefunden heißt nicht erlaubt."],
+            ["Ein Bild mit der Lizenz CC0", 0, "CC0 heißt: ohne Bedingungen."],
+            ["Ein CC-BY-Bild, du nennst Namen und Lizenz", 0, "Genau das verlangt die Lizenz."],
+            ["Ein Foto deiner Freundin, die das nicht möchte", 1, "Sie hat ein Recht am eigenen Bild."],
+            ["Ein Filmplakat, das du abfotografiert hast", 1, "Das Plakat hat jemand anderes gestaltet. Abfotografieren ändert daran nichts."],
+          ] },
       },
       { art: "web", titel: "Deine Webseite: Bilder", min: 12, info: "Suche Bilder aus, die etwas zeigen und nicht nur Platz füllen.", datei: "meine-seite", start: "mein0", ersatz: "beispiel5", stufe: 6, dateiname: "meine-webseite", bild: "bilder/informatik/i284-w-beispiel6.jpg", alt: "Beispiel für eine eigene Webseite",
         auftraege: [
@@ -582,7 +643,7 @@ THEMEN.i284.kapitel = [
           {"k": "Speichern", "t": "Klicke dich in der Vorschau noch einmal durch. Drücke dann <b>Strg + S</b> und speichere deine Webseite als ZIP-Datei.", "p": [{"sauber": true}, {"tat": "speichern"}], "tipp": ["Oben im Menü geht es auch: Datei, Speichern.", "Meldet der Prüfer noch einen Fehler? Klicke auf die Meldung, dann springt der Editor hin."], "zeig": ["m-datei"]},
         ],
       },
-      { art: "blatt", titel: "Bilder und ihre Quellen", min: 4, loesung: "<p>Mögliche Antwort: Sichtbar heißt nicht erlaubt. Jedes Bild hat eine Urheberin oder einen Urheber. Verwenden darfst du es nur mit Erlaubnis oder wenn eine Lizenz es zulässt.</p>", blatt: 1,
+      { art: "blatt", titel: "Bilder und ihre Quellen", bild: "bilder/informatik/i284-ab-6-1.jpg", alt: "Auf dem Arbeitsblatt: Tabelle mit den Spalten Dateiname, Alternativtext, Urheber und Lizenz", min: 4, loesung: "<p>Mögliche Antwort: Sichtbar heißt nicht erlaubt. Jedes Bild hat eine Urheberin oder einen Urheber. Verwenden darfst du es nur mit Erlaubnis oder wenn eine Lizenz es zulässt.</p>", blatt: 1,
         text: [
           "Trage auf dem Arbeitsblatt alle Bilder deiner Webseite ein. So hast du die Quellen immer zur Hand.",
         ],
@@ -613,19 +674,34 @@ THEMEN.i284.kapitel = [
 
   // ---------- 7: Tabellen ----------
   {
-    titel: "Tabellen", bild: "bilder/informatik/i284-7.svg", info: "Daten in Zeilen und Spalten",
+    titel: "Tabellen", bild: "bilder/informatik/i284-7.svg", figur: FIG + "justina-jubelt.svg", info: "Daten in Zeilen und Spalten",
     arbeitsblatt: "IT-2-8-4-07", material: "Computer mit Tastatur, Tablet für das Arbeitsblatt, deine ZIP-Datei",
-    start: "Wie groß ist der Jupiter, wie lang ist ein Marsjahr? Drei Sätze voller Zahlen liest niemand gern. In einer Tabelle siehst du es auf einen Blick.",
+    start: "„Der Mond ist gelb, rund und hat Löcher. Käse auch!“ Für Justina ist die Sache bewiesen. Aber wie zeigt man so einen Beweis auf einen Blick? In einer Tabelle! Heute baust du eine, Zeile für Zeile.",
     schritte: [
-      { art: "lies", titel: "So ist eine Tabelle gebaut", min: 3,
-        text: [
-          "Eine Tabelle baust du Zeile für Zeile:",
-          "<pre class=\"code\">&lt;table&gt;\n  &lt;tr&gt;\n    &lt;th&gt;Tier&lt;/th&gt;\n    &lt;th&gt;Tempo&lt;/th&gt;\n  &lt;/tr&gt;\n  &lt;tr&gt;\n    &lt;td&gt;Gepard&lt;/td&gt;\n    &lt;td&gt;110 km/h&lt;/td&gt;\n  &lt;/tr&gt;\n&lt;/table&gt;</pre>",
-          "<ul><li><code>table</code>: die ganze Tabelle</li><li><code>tr</code> (table row): eine Zeile</li><li><code>th</code> (table header): eine Kopfzelle, sie wird fett</li><li><code>td</code> (table data): eine normale Zelle</li><li><code>caption</code>: der Titel, er steht direkt nach <code>&lt;table&gt;</code></li></ul>",
-        ],
-        hilfe: [
-          "Denk an ein Regal: table ist das ganze Regal, tr ein Regalbrett, th und td sind die Fächer auf dem Brett.",
-        ],
+      { art: "spiel", titel: "So ist eine Tabelle gebaut", min: 3, name: "justina-lupe", wort: "Untersuche", info: "Eine Tabelle baust du immer Zeile für Zeile.",
+        daten: { wer: "justina-jubelt", tab: "Der Beweis",
+          code: `«table|<table>»
+  «cap|<caption>Der Beweis</caption>»
+  «tr|<tr>»
+    «th|<th>Mond</th>»
+    «th|<th>Käse</th>»
+  «tr|</tr>»
+  «tr|<tr>»
+    «td|<td>gelb</td>»
+    «td|<td>auch gelb</td>»
+  «tr|</tr>»
+«table|</table>»`,
+          seite: `<table data-k="table"><caption data-k="cap">Der Beweis</caption><tr data-k="tr"><th data-k="th">Mond</th><th data-k="th">Käse</th></tr><tr data-k="tr"><td data-k="td">gelb</td><td data-k="td">auch gelb</td></tr></table>`,
+          stil: "table{margin:14px auto;font-size:20px}td,th{border:2px solid #11181b;padding:8px 18px}caption{padding:4px}",
+          teile: {
+            table: ["Die ganze Tabelle", "Alles andere steht darin."],
+            cap: ["Der Titel", "<code>caption</code> steht direkt hinter <code>&lt;table&gt;</code>."],
+            tr: ["Eine Zeile", "<code>tr</code> kommt von table row. Jede Zeile fängt so an und hört so auf."],
+            th: ["Eine Kopfzelle", "<code>th</code> kommt von table header. Der Browser macht sie fett."],
+            td: ["Eine normale Zelle", "<code>td</code> kommt von table data. Hier stehen die Daten."],
+          },
+          fragen: [["Wo beginnt oder endet eine Zeile?", "tr"], ["Wo ist eine fette Kopfzelle?", "th"], ["Wo stehen die Daten?", "td"], ["Wo steht der Titel der Tabelle?", "cap"]],
+          ende: "Denk an ein Regal: <code>table</code> ist das Regal, <code>tr</code> ein Brett, <code>th</code> und <code>td</code> sind die Fächer." },
       },
       { art: "luecke", titel: "Setze die Tags ein", min: 4, info: "Wähle die richtigen Tags aus.", code: true, text: "[[&lt;table&gt;]]\n  &lt;tr&gt;\n    [[&lt;th&gt;]]Sportart&lt;/th&gt;\n    &lt;th&gt;Spieler&lt;/th&gt;\n  [[&lt;/tr&gt;]]\n  &lt;tr&gt;\n    [[&lt;td&gt;]]Volleyball&lt;/td&gt;\n    &lt;td&gt;6[[&lt;/td&gt;]]\n  &lt;/tr&gt;\n[[&lt;/table&gt;]]",
         hilfe: [
@@ -654,16 +730,19 @@ THEMEN.i284.kapitel = [
           "Jedes &lt;tr&gt; beginnt eine neue Zeile.",
         ],
       },
-      { art: "lies", titel: "Tabellen sind für Daten da", min: 2,
-        text: [
-          "Früher bauten viele ganze Webseiten aus unsichtbaren Tabellen: links das Menü, rechts der Text. Das macht heute niemand mehr. Auf dem Handy passt so eine Seite nicht auf den Bildschirm, und ein Vorleseprogramm liest alles durcheinander vor.",
-          "Nimm <code>&lt;table&gt;</code> nur für <b>Daten</b>, die in Zeilen und Spalten gehören: Preise, Spielpläne, Messwerte. Für die Anordnung der Seite gibt es CSS. Das kommt in Kapitel 12.",
-        ],
-        hilfe: [
-          "Faustregel: Könntest du es auch in Excel eintragen? Dann ist es eine Tabelle. Sonst nicht.",
-        ],
+      { art: "spiel", titel: "Tabellen sind für Daten da", min: 3, name: "justina-sort", wort: "Entscheide", info: "Eine Tabelle ist für <b>Daten</b> da, die in Zeilen und Spalten gehören. Wo etwas auf der Seite steht, regelt CSS.",
+        daten: { wer: "ohrlando-funkt", frage: "Tabelle oder CSS?", nein: "Könntest du es auch in Excel eintragen? Dann sind es Daten.", ende: "Früher bauten viele ganze Webseiten aus Tabellen. Auf dem Handy war das unlesbar, und mein Programm las alles durcheinander vor.",
+          gruppen: [["Tabelle", '<span class="jw-mal gitter"><i></i><i></i><i></i><i></i><i></i><i></i></span>', "Daten in Zeilen und Spalten"], ["CSS", FIG + "klecks.svg", "nur Anordnung"]],
+          karten: [
+            ["Spielplan der Fußball-AG", 0, "Tag, Gegner, Uhrzeit: Das sind Daten."],
+            ["Menü links, Text rechts", 1, "Das ist nur Anordnung."],
+            ["Preise im Pausenverkauf", 0, "Ware und Preis, das sind zwei Spalten."],
+            ["Drei Bilder nebeneinander", 1, "Das sind keine Daten. Wie es geht, lernst du in Kapitel 12."],
+            ["Messwerte aus dem Physiksaal", 0, "Die könntest du genauso in Excel eintragen."],
+            ["Logo neben der Überschrift", 1, "Das ist nur Anordnung."],
+          ] },
       },
-      { art: "blatt", titel: "Vom Papier zum Code", min: 5, kontrolle: {"frage": "Wie viele Tags hast du geschrieben? Zähle Start-Tags und End-Tags.", "code": "20"}, loesung: "<pre class=\"code\">&lt;table&gt;\n  &lt;tr&gt;\n    &lt;th&gt;Tag&lt;/th&gt;\n    &lt;th&gt;Beginn&lt;/th&gt;\n  &lt;/tr&gt;\n  &lt;tr&gt;\n    &lt;td&gt;Dienstag&lt;/td&gt;\n    &lt;td&gt;16 Uhr&lt;/td&gt;\n  &lt;/tr&gt;\n  &lt;tr&gt;\n    &lt;td&gt;Freitag&lt;/td&gt;\n    &lt;td&gt;15 Uhr&lt;/td&gt;\n  &lt;/tr&gt;\n&lt;/table&gt;</pre>", blatt: 1,
+      { art: "blatt", titel: "Vom Papier zum Code", bild: "bilder/informatik/i284-ab-7-1.jpg", alt: "Auf dem Arbeitsblatt: Kleine Tabelle mit Tag und Beginn, darunter leere Zeilen für den Code", min: 5, kontrolle: {"frage": "Wie viele Tags hast du geschrieben? Zähle Start-Tags und End-Tags.", "code": "20"}, loesung: "<pre class=\"code\">&lt;table&gt;\n  &lt;tr&gt;\n    &lt;th&gt;Tag&lt;/th&gt;\n    &lt;th&gt;Beginn&lt;/th&gt;\n  &lt;/tr&gt;\n  &lt;tr&gt;\n    &lt;td&gt;Dienstag&lt;/td&gt;\n    &lt;td&gt;16 Uhr&lt;/td&gt;\n  &lt;/tr&gt;\n  &lt;tr&gt;\n    &lt;td&gt;Freitag&lt;/td&gt;\n    &lt;td&gt;15 Uhr&lt;/td&gt;\n  &lt;/tr&gt;\n&lt;/table&gt;</pre>", blatt: 1,
         text: [
           "Auf dem Arbeitsblatt siehst du eine kleine Tabelle. Schreibe den Code dazu von Hand auf, ohne Editor.",
         ],
@@ -703,20 +782,33 @@ THEMEN.i284.kapitel = [
 
   // ---------- 8: Formulare ----------
   {
-    titel: "Formulare", bild: "bilder/informatik/i284-8.svg", info: "Eingabefelder und Datensparsamkeit",
+    titel: "Formulare", bild: "bilder/informatik/i284-8.svg", figur: FIG + "kruemel-kaese.svg", info: "Eingabefelder und Datensparsamkeit",
     arbeitsblatt: "IT-2-8-4-08", material: "Computer mit Tastatur, Tablet für das Arbeitsblatt, deine ZIP-Datei",
-    start: "Anmelden, bestellen, suchen, abstimmen: Überall im Web füllst du Formulare aus. Heute baust du selbst eines. Und du fragst dich, welche Fragen es überhaupt stellen darf.",
+    start: "„Und wo kann man hier Käse spenden?“, fragt Krümel. „Ich frage für einen Freund.“ Dafür braucht die Seite ein Formular. Heute baust du eines und überlegst, welche Fragen es stellen darf. Kater Ex hat da nämlich ganz eigene Ideen …",
     schritte: [
-      { art: "lies", titel: "Fragen stellen mit HTML", min: 3,
-        text: [
-          "Ein Formular steckt in <code>&lt;form&gt;</code>. Zu jedem Feld gehört eine Beschriftung, das <code>&lt;label&gt;</code>:",
-          "<pre class=\"code\">&lt;label for=\"mail\"&gt;E-Mail&lt;/label&gt;\n&lt;input type=\"email\" id=\"mail\" name=\"mail\"&gt;</pre>",
-          "<ul><li><code>for</code> und <code>id</code> müssen <b>gleich</b> sein. Dann gehört die Beschriftung fest zum Feld, und ein Klick darauf setzt den Cursor hinein.</li><li><code>name</code> ist der Name, unter dem die Antwort abgeschickt wird.</li><li><code>type</code> sagt, was man eintragen soll: text, email, number, date, checkbox, radio.</li></ul>",
-          "<code>input</code> hat kein End-Tag. <code>select</code> macht eine Auswahlliste, <code>textarea</code> ein großes Textfeld.",
-        ],
-        hilfe: [
-          "label und input sind ein Paar. for und id sind wie zwei gleiche Aufkleber: Daran erkennt der Browser, was zusammengehört.",
-        ],
+      { art: "spiel", titel: "Fragen stellen mit HTML", min: 3, name: "justina-lupe", wort: "Untersuche", info: "Zu jedem Eingabefeld gehört eine Beschriftung.",
+        daten: { wer: "kruemel", tab: "Käse spenden",
+          code: `«form|<form>»
+  «label|<label» «paar|for="sorte"»«label|>»
+    «label|Welcher Käse?»
+  «label|</label>»
+  «input|<input» «type|type="text"»
+    «paar|id="sorte"» «name|name="sorte"»«input|>»
+  «knopf|<button>Spenden</button>»
+«form|</form>»`,
+          seite: `<div data-k="form" style="padding:8px"><label for="sorte" data-k="label paar">Welcher Käse?</label><br><input id="sorte" data-k="input type name paar"><br><button type="button" data-k="knopf">Spenden</button></div>`,
+          stil: "label,input,button{font:18px/1.4 Poppins,sans-serif}input{width:90%;margin:6px 0 12px;padding:5px 10px}button{padding:5px 18px}",
+          teile: {
+            form: ["Das Formular", "Es steht um alle Felder und den Knopf herum."],
+            label: ["Die Beschriftung", "Sie sagt, was man eintragen soll. Ohrlandos Programm liest sie vor."],
+            paar: ["for und id", "Sie müssen gleich sein. Dann gehört die Beschriftung fest zum Feld, und ein Klick darauf setzt den Cursor hinein."],
+            input: ["Das Eingabefeld", "input hat kein End-Tag."],
+            type: ["Die Art des Feldes", "Was soll man eintragen? Es gibt text, email, number, date, checkbox und radio."],
+            name: ["Der Name der Antwort", "Unter diesem Namen wird sie abgeschickt."],
+            knopf: ["Der Knopf", "Ein Klick darauf schickt das Formular ab."],
+          },
+          fragen: [["Was verbindet Beschriftung und Feld?", "paar"], ["Wo stellst du ein, dass man nur eine Zahl eintippen kann?", "type"], ["Was liest man neben dem Feld?", "label"], ["Womit schickt man das Formular ab?", "knopf"]],
+          ende: "Es gibt noch mehr Felder: <code>select</code> ist eine Auswahlliste, <code>textarea</code> ein großes Textfeld." },
       },
       { art: "web", titel: "Anmeldung zur Sternennacht", min: 14, info: "Die Weltraum-AG will wissen, wer kommt.", start: "form0", ziel: "form1", stufe: 8, dateiname: "anmeldung", bild: "bilder/informatik/i284-w-form1.jpg", alt: "So sieht die Webseite aus",
         text: [
@@ -731,19 +823,16 @@ THEMEN.i284.kapitel = [
           {"k": "Ausprobieren", "t": "Klicke in der Vorschau auf <b>Anmelden</b>, ohne etwas auszufüllen. Fülle das Formular dann aus und schicke es ab. Was würde der Server bekommen?", "p": [{"tat": "absenden"}], "tipp": ["Verschickt wird hier nichts. Du siehst nur, was ankäme: links der <code>name</code>, rechts der Wert."]},
         ],
       },
-      { art: "paare", titel: "Welches Feld passt?", min: 3,
-        paare: [
-          ["Geburtstag", "type=\"date\""],
-          ["E-Mail-Adresse", "type=\"email\""],
-          ["Zahl der Gäste", "type=\"number\""],
-          ["„Ja, ich komme“", "type=\"checkbox\""],
-          ["Eine von drei Antworten", "type=\"radio\""],
-          ["Eine lange Nachricht", "textarea"],
-        ],
-        hilfe: [
-          "Die Typen heißen auf Englisch so, wie man es vermutet: date ist das Datum, number die Zahl.",
-          "Ein Kästchen kann man an- und abhaken. Bei radio kann nur eine Antwort gewählt sein, wie bei den Sendertasten eines alten Radios.",
-        ],
+      { art: "spiel", titel: "Welches Feld passt?", min: 3, name: "justina-paare", wort: "Verbinde", info: "Mit dem richtigen Typ hilft der Browser beim Ausfüllen: mit einem Kalender, einem Ziffernblock oder einem Kästchen.",
+        daten: { wer: "kruemel", sagt: "Welches Feld passt zu welcher Frage?", ende: "Jetzt kann ich endlich Käse spenden lassen!",
+          paare: [
+            ["Geburtstag", '<code>type="date"</code>', "date heißt Datum. Der Browser zeigt einen Kalender."],
+            ["E-Mail-Adresse", '<code>type="email"</code>', "Der Browser prüft, ob ein @ darin steht."],
+            ["Zahl der Gäste", '<code>type="number"</code>', "number heißt Zahl."],
+            ["„Ja, ich komme“", '<code>type="checkbox"</code>', "Ein Kästchen kann man an- und abhaken."],
+            ["Eine von drei Antworten", '<code>type="radio"</code>', "Nur eine kann gewählt sein, wie bei den Sendertasten eines alten Radios."],
+            ["Eine lange Nachricht", "<code>textarea</code>", "Darin hat viel Text Platz."],
+          ] },
       },
       { art: "lies", titel: "Nur fragen, was du brauchst", min: 3,
         text: [
@@ -755,21 +844,21 @@ THEMEN.i284.kapitel = [
           "Personenbezogen ist alles, woran man eine Person erkennt. Frage nur danach, wenn du ohne diese Angabe nicht weiterkommst.",
         ],
       },
-      { art: "finde", titel: "Zu neugierig", min: 3, info: "Ein Kino verlost Freikarten. Klicke jedes Feld an, das für die Verlosung nicht nötig ist.",
+      { art: "finde", titel: "Zu neugierig", min: 3, info: "Kater Ex verlost einen Käse-Gutschein. Der Gewinn kommt per E-Mail. Klicke jedes Feld an, das für die Verlosung nicht nötig ist.", bild: FIG + "kater-ex.svg", alt: "Kater Ex hält ein Blatt in den Pfoten und grinst",
         teile: [
           ["E-Mail-Adresse", ""],
-          ["Geburtsdatum mit Uhrzeit", "Für die Altersgrenze genügt ein Kästchen „Ich bin mindestens 12“."],
+          ["Wo ist dein Mauseloch?", "Der Gutschein kommt per E-Mail. Die Adresse braucht er dafür nicht."],
           ["Vorname", ""],
-          ["Telefonnummer der Eltern", "Der Gewinn kommt per E-Mail."],
-          ["Religion", "Das geht das Kino nichts an. Solche Daten sind besonders geschützt."],
-          ["Welchen Film möchtest du sehen?", ""],
-          ["Name deiner Schule", "Für eine Verlosung spielt das keine Rolle."],
+          ["Wann bist du allein zu Hause?", "Das geht ihn nichts an. Und es ist gefährlich, so etwas zu verraten!"],
+          ["Welchen Käse magst du am liebsten?", ""],
+          ["Geburtsdatum mit Uhrzeit", "Für eine Altersgrenze genügt ein Kästchen „Ich bin mindestens 12“."],
+          ["Religion", "Das hat mit Käse nichts zu tun. Solche Daten sind besonders geschützt."],
         ],
         hilfe: [
-          "Das Kino muss dich nur erreichen und wissen, welchen Film du sehen willst. Alles andere ist zu viel. Es sind vier Felder.",
+          "Er muss den Gewinner nur erreichen und wissen, welchen Käse er mag. Alles andere ist zu viel. Es sind vier Felder.",
         ],
       },
-      { art: "blatt", titel: "Entwirf ein Formular", min: 4, loesung: "<p>Beispiel Kuchenverkauf: Vorname (text, damit wir dich ansprechen können), Welcher Kuchen? (text, damit nicht alle dasselbe bringen), Ist Nuss drin? (checkbox, wegen Allergien). Weggelassen: Adresse, denn niemand kommt zu dir nach Hause.</p>", blatt: 1,
+      { art: "blatt", titel: "Entwirf ein Formular", bild: "bilder/informatik/i284-ab-8-1.jpg", alt: "Auf dem Arbeitsblatt: Tabelle mit den Spalten Frage, Art des Felds und Wozu brauchst du das?", min: 4, loesung: "<p>Beispiel Kuchenverkauf: Vorname (text, damit wir dich ansprechen können), Welcher Kuchen? (text, damit nicht alle dasselbe bringen), Ist Nuss drin? (checkbox, wegen Allergien). Weggelassen: Adresse, denn niemand kommt zu dir nach Hause.</p>", blatt: 1,
         text: [
           "Plane auf dem Arbeitsblatt ein Formular mit höchstens fünf Fragen. Begründe jede.",
         ],
@@ -808,37 +897,31 @@ THEMEN.i284.kapitel = [
 
   // ---------- 9: CSS: Farben und Schrift ----------
   {
-    titel: "CSS: Farben und Schrift", bild: "bilder/informatik/i284-9.svg", info: "Stilvorlagen und Regeln",
+    titel: "CSS: Farben und Schrift", bild: "bilder/informatik/i284-9.svg", figur: FIG + "klecks.svg", info: "Stilvorlagen und Regeln",
     arbeitsblatt: "IT-2-8-4-09", material: "Computer mit Tastatur, Tablet für das Arbeitsblatt, deine ZIP-Datei",
-    start: "Bis jetzt war deine Webseite schwarz auf weiß. Heute bekommt sie Farbe, und zwar alle drei Seiten auf einmal. Dafür brauchst du nur eine einzige Datei.",
+    start: "„Schwarz auf Weiß? Das ist keine Webseite, das ist eine graue Maus!“ Klecks hat den Pinsel schon in der Pfote. Und das Beste: Er muss nicht jede Seite einzeln anmalen. Mit CSS genügt eine einzige Datei für alle.",
     schritte: [
-      { art: "werkzeug", titel: "Ein Inhalt, vier Gesichter", min: 3, info: "Dasselbe HTML mit vier verschiedenen Stilvorlagen. Welche passt am besten zu einer Sternwarte?", name: "schichten", daten: {"art": "stile"},
-        hilfe: [
-          "Achte auf Schrift, Farben und Anordnung. Der Text ist überall gleich.",
-        ],
-      },
-      { art: "lies", titel: "So ist eine Regel gebaut", min: 3,
-        text: [
-          "CSS besteht aus <b>Regeln</b>:",
-          "<pre class=\"code\">h1 {\n  color: gold;\n  font-size: 40px;\n}</pre>",
-          "<ul><li>Der <b>Selektor</b> sagt, für welche Elemente die Regel gilt, hier für alle h1.</li><li>In den geschweiften Klammern stehen <b>Attribute</b> mit ihren <b>Werten</b>. Dazwischen steht ein Doppelpunkt, am Ende ein Semikolon.</li><li>Was zwischen <code>/*</code> und <code>*/</code> steht, ist ein <b>Kommentar</b>. Der Browser überspringt ihn.</li></ul>",
-          "Alle Regeln stehen in einer eigenen Datei, der <b>Stilvorlage</b>. Im <code>&lt;head&gt;</code> jeder Seite sagst du, welche Datei gilt:",
-          "<pre class=\"code\">&lt;link rel=\"stylesheet\" href=\"style.css\"&gt;</pre>",
-        ],
-        hilfe: [
-          "Lies die Regel als Satz: „Alle h1 bekommen die Farbe Gold und die Schriftgröße 40 Pixel.“",
-        ],
-      },
-      { art: "paare", titel: "Beschrifte die Regel", min: 2, bild: "bilder/informatik/i284-regel.svg", alt: "CSS-Regel mit den Nummern 1 bis 4: 1 vor der Klammer, 2 vor dem Doppelpunkt, 3 nach dem Doppelpunkt, 4 am Ende der Zeile",
-        paare: [
-          ["1", "Selektor"],
-          ["2", "Attribut"],
-          ["3", "Attributwert"],
-          ["4", "Semikolon"],
-        ],
-        hilfe: [
-          "Der Selektor steht ganz vorne, vor der geschweiften Klammer.",
-        ],
+      { art: "spiel", titel: "Ein Inhalt, vier Gesichter", min: 3, name: "justina-schichten", wort: "Probier aus", info: "Dasselbe HTML mit vier verschiedenen Stilvorlagen.", daten: { art: "stile" } },
+      { art: "spiel", titel: "So ist eine Regel gebaut", min: 5, name: "justina-lupe", wort: "Untersuche", info: "CSS besteht aus Regeln. Alle stehen zusammen in einer Datei, der Stilvorlage.",
+        daten: { wer: "klecks", datei: "style.css", tab: "Mission Käsemond",
+          code: `«kommentar|/* Hier streicht Klecks */»
+«sel|h1» «klammer|{»
+  «attr|color»«dp|:» «wert|crimson»«semi|;»
+  «attr|font-size»«dp|:» «wert|40px»«semi|;»
+«klammer|}»`,
+          seite: `<h1 data-k="sel attr wert klammer">Mission Käsemond</h1><p>Der Mond ist aus Käse.</p>`,
+          stil: "h1{color:crimson;font-size:33px}",
+          teile: {
+            sel: ["Selektor", "Er sagt, für welche Elemente die Regel gilt. Hier für alle <code>h1</code>."],
+            klammer: ["Geschweifte Klammern", "Was dazwischen steht, gehört zu dieser Regel."],
+            attr: ["Attribut", "Was soll sich ändern? Hier die Schriftfarbe und die Schriftgröße."],
+            dp: ["Doppelpunkt", "Er steht zwischen Attribut und Wert."],
+            wert: ["Attributwert", "Und wie soll es werden? <code>crimson</code> ist ein kräftiges Rot, <code>40px</code> sind 40 Pixel."],
+            semi: ["Semikolon", "Damit endet jede Angabe. Fehlt es, klebt die nächste Zeile daran fest."],
+            kommentar: ["Kommentar", "Den überspringt der Browser. Er ist nur für Menschen da. Und für Mäuse."],
+          },
+          fragen: [["Wo steht, für welche Elemente die Regel gilt?", "sel"], ["Womit endet jede Angabe?", "semi"], ["Wo ist ein Attribut?", "attr"], ["Wo ist ein Attributwert?", "wert"], ["Was überspringt der Browser?", "kommentar"]],
+          ende: "Lies die Regel als Satz: Alle h1 bekommen die Farbe Crimson und die Schriftgröße 40 Pixel." },
       },
       { art: "web", titel: "Farbe für die Weltraum-AG", min: 13, info: "Du legst eine Stilvorlage an und verbindest sie mit den Seiten.", start: "css0", ziel: "css1", stufe: 9, dateiname: "weltraum-ag", bild: "bilder/informatik/i284-w-css1.jpg", alt: "So sieht die Webseite aus",
         text: [
@@ -854,14 +937,14 @@ THEMEN.i284.kapitel = [
           {"k": "Alle Seiten auf einmal", "t": "Setze <code>&lt;link rel=\"stylesheet\" href=\"style.css\"&gt;</code> auch in <code>team.html</code> und <code>raketen.html</code>. Ändere dann eine Farbe und sieh auf allen Seiten nach.", "p": [{"el": "head link[rel=\"stylesheet\"][href=\"style.css\"]", "alle": true, "m": "Alle drei Seiten sind verbunden."}, {"sauber": true}]},
         ],
       },
-      { art: "werkzeug", titel: "Farben als Code", min: 4, info: "Jede Farbe hat einen Code aus sechs Zeichen: je zwei für Rot, Grün und Blau. Mische die Zielfarben.", name: "hexfarbe",
+      { art: "spiel", titel: "Farben als Code", min: 4, name: "justina-farben", wort: "Misch Farben", info: "Jede Farbe hat einen Code aus sechs Zeichen: je zwei für Rot, Grün und Blau.",
         hilfe: [
           "ff ist die größte Zahl, 00 die kleinste.",
           "Gelb entsteht aus viel Rot und viel Grün, ohne Blau.",
           "Sind alle drei gleich, wird es Schwarz, Grau oder Weiß.",
         ],
       },
-      { art: "blatt", titel: "Regeln schreiben", min: 4, loesung: "<p>a) <code>h2 { color: green; font-size: 28px; }</code></p><p>b) #ff0000 Rot, #ffffff Weiß, #ffff00 Gelb, #000000 Schwarz</p><p>c) Statt = gehört ein Doppelpunkt hin, und am Ende fehlt die geschweifte Klammer.</p>", blatt: 1,
+      { art: "blatt", titel: "Regeln schreiben", bild: "bilder/informatik/i284-ab-9-1.jpg", alt: "Auf dem Arbeitsblatt: Drei Aufgaben: eine Regel schreiben, Farbcodes verbinden, zwei Fehler finden", min: 4, loesung: "<p>a) <code>h2 { color: green; font-size: 28px; }</code></p><p>b) #ff0000 Rot, #ffffff Weiß, #ffff00 Gelb, #000000 Schwarz</p><p>c) Statt = gehört ein Doppelpunkt hin, und am Ende fehlt die geschweifte Klammer.</p>", blatt: 1,
         text: [
           "Auf dem Arbeitsblatt schreibst du eine Regel von Hand, liest Farbcodes und findest zwei Fehler.",
         ],
@@ -901,21 +984,34 @@ THEMEN.i284.kapitel = [
 
   // ---------- 10: Klassen und Selektoren ----------
   {
-    titel: "Klassen und Selektoren", bild: "bilder/informatik/i284-10.svg", info: "Genau treffen, einheitlich gestalten",
+    titel: "Klassen und Selektoren", bild: "bilder/informatik/i284-10.svg", figur: FIG + "klecks-denkt.svg", info: "Genau treffen, einheitlich gestalten",
     arbeitsblatt: "IT-2-8-4-10", material: "Computer mit Tastatur, Tablet für das Arbeitsblatt, deine ZIP-Datei",
-    start: "Alle Absätze gelb zu machen ist einfach. Aber wie färbst du nur die zwei wichtigen? Heute lernst du, genau die Elemente zu treffen, die du meinst.",
+    start: "Klecks hat alles angemalt. Wirklich alles! Jetzt ist sogar „Katzen haben keinen Zutritt!“ so hübsch wie der Rest, und keiner beachtet es. Heute lernst du, genau die Stellen zu treffen, die du meinst. Ohrlando funkt dir die Ziele.",
     schritte: [
-      { art: "lies", titel: "Genau treffen", min: 3,
-        text: [
-          "Bisher galt eine Regel für alle Elemente einer Art. So triffst du genauer:",
-          "<ul><li><b>Klasse:</b> Im HTML steht <code>class=\"wichtig\"</code>, im CSS <code>.wichtig</code> mit einem Punkt. Eine Klasse darf beliebig oft vorkommen.</li><li><b>id:</b> Im HTML steht <code>id=\"kontakt\"</code>, im CSS <code>#kontakt</code> mit einer Raute. Jede id gibt es auf einer Seite nur einmal.</li><li><b>Bereich:</b> <code>nav a</code> trifft nur Links, die in <code>nav</code> stecken.</li><li><b>Mehrere:</b> <code>h1, h2</code> gilt für beide.</li></ul>",
-          "<code>a:hover</code> gilt nur, solange die Maus auf dem Link steht.",
-        ],
-        hilfe: [
-          "Eine Klasse ist wie ein Trikot: Viele können dasselbe tragen. Eine id ist wie ein Ausweis: Jeden gibt es nur einmal.",
-        ],
+      { art: "spiel", titel: "Genau treffen", min: 4, name: "justina-lupe", wort: "Untersuche", info: "Bisher galt eine Regel für alle Elemente einer Art. Es geht auch genauer.",
+        daten: { wer: "klecks", datei: "style.css", tab: "Mission Käsemond",
+          code: `«klasse|.wichtig» { color: crimson; }
+
+«id|#justina» { color: teal; }
+
+«bereich|nav a» { color: black; }
+
+«mehrere|h1, h2» { color: navy; }
+
+«hover|a:hover» { color: orange; }`,
+          seite: `<nav><a href="#" data-k="bereich hover">Start</a> <a href="#" data-k="bereich hover">Crew</a></nav><h1 data-k="mehrere">Mission Käsemond</h1><p data-k="klasse" class="wichtig">Keine Katzen!</p><h2 data-k="mehrere">Die Crew</h2><ul><li data-k="id" class="j">Justina, Obermaus</li><li>Flitz</li></ul><p data-k="klasse" class="wichtig">Käse nicht naschen!</p><p>Mehr im <a href="#" data-k="hover">Logbuch</a>.</p>`,
+          stil: ".b{font-size:16px}nav a{color:#000;margin-right:14px}h1,h2{color:navy}h1{font-size:24px;margin:4px 0}h2{font-size:19px;margin:4px 0}p,ul{margin:0 0 5px}.wichtig{color:crimson}.j{color:teal}p,li,h1,h2{width:max-content}",
+          teile: {
+            klasse: ["Klasse", "Im HTML steht <code>class=\"wichtig\"</code>, im CSS kommt ein Punkt davor. Eine Klasse ist wie ein Trikot: Viele können es tragen."],
+            id: ["id", "Im HTML steht <code>id=\"justina\"</code>, im CSS kommt eine Raute davor. Jede id gibt es auf einer Seite nur einmal. Justina ja auch."],
+            bereich: ["Element in einem Bereich", "Trifft nur Links, die in <code>nav</code> stecken. Der Link im Text bleibt, wie er ist."],
+            mehrere: ["Mehrere auf einmal", "Das Komma heißt „und auch“. Die Regel gilt für <code>h1</code> und für <code>h2</code>."],
+            hover: ["Wenn der Mauszeiger kommt", "<code>a:hover</code> gilt nur, solange der Zeiger auf einem Link steht."],
+          },
+          fragen: [["Welcher Selektor trifft genau ein Element?", "id"], ["Welcher trifft nur die Links im Menü?", "bereich"], ["Welcher trifft alles mit der Klasse „wichtig“?", "klasse"], ["Welcher trifft zwei Arten von Überschriften?", "mehrere"]],
+          ende: "Punkt für Klasse, Raute für id, Leerzeichen für „darin“, Komma für „und auch“." },
       },
-      { art: "werkzeug", titel: "Weltraum-Radar", min: 6, info: "Schreibe einen Selektor, der genau die gestrichelten Elemente trifft.", name: "selektor",
+      { art: "spiel", titel: "Weltraum-Radar", min: 6, name: "justina-radar", wort: "Schreib Selektoren", info: "Schreibe einen Selektor, der genau die gestrichelten Elemente trifft.",
         hilfe: [
           "Punkt für Klasse, Raute für id, Leerzeichen für „irgendwo darin“, Komma für „und auch“.",
           "Der Knopf „Tipp“ hilft dir bei jedem Signal einzeln.",
@@ -933,29 +1029,20 @@ THEMEN.i284.kapitel = [
           {"k": "Zwei auf einmal", "t": "<code>h1</code> und <code>h2</code> sollen beide die Schrift <code>Georgia, serif</code> bekommen. Schreibe dafür nur eine einzige Regel.", "p": [{"regel": "h1, h2", "eig": "font-family", "m": "Eine Regel gilt für <code>h1, h2</code>."}, {"stil": "h2", "eig": "font-family", "ist": "georgia, serif", "seite": "index.html", "m": "Die <code>h2</code> hat die neue Schrift."}, {"sauber": true}]},
         ],
       },
-      { art: "lies", titel: "Wer gewinnt? Die Kaskade", min: 3,
-        text: [
-          "Was passiert, wenn zwei Regeln für dasselbe Element etwas Verschiedenes sagen? Das regelt die <b>Kaskade</b>, das C in CSS:",
-          "<ul><li>Die <b>genauere</b> Regel gewinnt: eine id schlägt eine Klasse, eine Klasse schlägt ein Element.</li><li>Sind beide gleich genau, gewinnt die Regel, die <b>weiter unten</b> steht.</li></ul>",
-          "<pre class=\"code\">p {\n  color: black;\n}\n\n.wichtig {\n  color: red;\n}</pre>",
-          "Ein Absatz mit <code>class=\"wichtig\"</code> wird rot, denn die Klasse ist genauer. Manche Werte <b>vererben</b> sich: Die Schrift von <code>body</code> gilt auch für alles, was darin steckt.",
-        ],
-        hilfe: [
-          "Denk an die Schule: Eine Regel für alle gilt nur, solange es keine genauere für deine Klasse gibt. Und wenn zwei gleich genau sind, gilt die neuere.",
-        ],
+      { art: "spiel", titel: "Wer gewinnt? Die Kaskade", min: 5, name: "justina-duell", wort: "Regel-Duell", info: "Die <b>Kaskade</b>, das C in CSS: Die genauere Regel gewinnt, also id vor Klasse vor Element. Sind beide gleich genau, gewinnt die untere.",
+        daten: {
+          stil: "p,h2{font-size:24px;font-weight:700;margin:12px 0}a{font-size:24px;font-weight:700}",
+          runden: [
+            ["<p>Der Tank ist leer.</p>", ["p", "color", "royalblue"], ["p", "color", "green"], 1, "Beide Selektoren sind gleich genau. Dann gilt die untere Regel."],
+            ['<p class="wichtig">Keine Katzen!</p>', [".wichtig", "color", "crimson"], ["p", "color", "royalblue"], 0, "Eine Klasse ist genauer als ein Element. Da hilft es nichts, weiter unten zu stehen."],
+            ['<p id="chefin" class="crew">Justina</p>', ["#chefin", "color", "purple"], [".crew", "color", "teal"], 0, "Eine id ist genauer als eine Klasse."],
+            ['<nav><a href="crew.html">Crew</a></nav>', ["nav a", "color", "green"], ["a", "color", "orangered"], 0, "<code>nav a</code> sagt mehr als <code>a</code>. Also ist es genauer."],
+            ["<h2>Neu: Testflug!</h2>", ["h1, h2", "color", "purple"], ["h2", "color", "teal"], 1, "Beide sind gleich genau, denn das Komma macht eine Regel nicht genauer. Also gilt die untere."],
+            ["<p>Heute ab 20 Uhr</p>", ["p", "color", "crimson"], ["body", "color", "navy"], 0, "Der Absatz <b>erbt</b> die Farbe von <code>body</code> nur. Eine Regel für das Element selbst geht immer vor."],
+          ],
+          ende: "Erst zählt, wie genau ein Selektor ist. Bei Gleichstand gilt die untere Regel." },
       },
-      { art: "aufgaben", titel: "Welche Farbe hat der Text?", min: 3,
-        aufgaben: [
-          ["<pre class=\"code\">p { color: blue; }\np { color: green; }</pre>Welche Farbe hat ein Absatz?", ["Blau", "*Grün"], "Beide Regeln sind gleich genau. Also gilt die untere."],
-          ["<pre class=\"code\">.info { color: orange; }\np { color: blue; }</pre>Welche Farbe hat <code>&lt;p class=\"info\"&gt;</code>?", ["*Orange", "Blau"], "Die Klasse ist genauer als das Element, auch wenn sie weiter oben steht."],
-          ["<pre class=\"code\">#start { color: red; }\n.info { color: green; }</pre>Welche Farbe hat <code>&lt;p id=\"start\" class=\"info\"&gt;</code>?", ["*Rot", "Grün"], "Eine id ist genauer als eine Klasse."],
-        ],
-        hilfe: [
-          "Vergleiche zuerst, wie genau die Selektoren sind: id vor Klasse vor Element.",
-          "Sind beide gleich genau? Dann gilt die Regel, die weiter unten steht.",
-        ],
-      },
-      { art: "blatt", titel: "Dein Style-Guide", min: 4, loesung: "<p>Beispiel: Hauptfarbe #a3262a für Überschriften und Links, Hervorheben #ffe08a für Hinweise, Hintergrund #fff6e9, Schrift Verdana, sans-serif.</p>", blatt: 1,
+      { art: "blatt", titel: "Dein Style-Guide", bild: "bilder/informatik/i284-ab-10-1.jpg", alt: "Auf dem Arbeitsblatt: Tabelle für Farben und Schriften der eigenen Webseite", min: 4, loesung: "<p>Beispiel: Hauptfarbe #a3262a für Überschriften und Links, Hervorheben #ffe08a für Hinweise, Hintergrund #fff6e9, Schrift Verdana, sans-serif.</p>", blatt: 1,
         text: [
           "Lege auf dem Arbeitsblatt fest, welche Farben und Schriften auf <b>allen</b> deinen Seiten gelten. Danach hältst du dich daran.",
         ],
@@ -994,26 +1081,36 @@ THEMEN.i284.kapitel = [
 
   // ---------- 11: Das Box-Modell ----------
   {
-    titel: "Das Box-Modell", bild: "bilder/informatik/i284-11.svg", info: "Innenabstand, Rahmen, Außenabstand",
+    titel: "Das Box-Modell", bild: "bilder/informatik/i284-11.svg", figur: FIG + "klecks.svg", info: "Innenabstand, Rahmen, Außenabstand",
     arbeitsblatt: "IT-2-8-4-11", material: "Computer mit Tastatur, Tablet für das Arbeitsblatt, deine ZIP-Datei",
-    start: "Klebt bei dir alles aneinander? Dann fehlt Luft. Für den Browser ist jedes Element eine rechteckige Box, und du bestimmst, wie viel Platz in ihr und um sie herum ist.",
+    start: "„Alles klebt aneinander! Kann hier bitte jemand lüften?“ Klecks bekommt auf der Webseite keine Luft mehr. Für den Browser ist jedes Element eine rechteckige Box. Heute bestimmst du, wie viel Platz in ihr und um sie herum ist. Geübt wird an einer Käseschachtel.",
     schritte: [
-      { art: "werkzeug", titel: "Eine Box zum Anfassen", min: 4, info: "Verschiebe die vier Regler. Welcher macht die Box von innen größer, welcher schiebt nur andere weg?", name: "boxmodell",
+      { art: "spiel", titel: "Eine Box zum Anfassen", min: 5, name: "justina-box", wort: "Probier aus", info: "Pack ein Stück Käse ein. Vier Regler bestimmen, wie die Schachtel aussieht.",
         hilfe: [
-          "Schiebe zuerst alle Regler außer width auf 0. Ziehe sie dann einzeln hoch.",
-          "Für 300 px: Breite + zweimal Innenabstand + zweimal Rahmen muss 300 ergeben, zum Beispiel 220 + 2 · 30 + 2 · 10.",
+          "Lass den Regler los, dann wird geprüft. Feiner geht es mit den Pfeiltasten.",
+          "Für 300 px: Breite + zweimal Polster + zweimal Karton. Zwei Polster und zwei Kartons sind zusammen schon 80 px.",
         ],
       },
-      { art: "lies", titel: "Alles ist eine Box", min: 3,
-        text: [
-          "Stell dir ein Paket vor. Von innen nach außen kommt:",
-          "<ul><li>der <b>Inhalt</b>: das, was du verschickst</li><li><code>padding</code>, der <b>Innenabstand</b>: die Polsterung</li><li><code>border</code>, der <b>Rahmen</b>: der Karton</li><li><code>margin</code>, der <b>Außenabstand</b>: der Platz bis zum nächsten Paket</li></ul>",
-          "<pre class=\"code\">.karte {\n  padding: 20px;\n  border: 4px solid gold;\n  margin-bottom: 24px;\n}</pre>",
-          "Die Hintergrundfarbe füllt Inhalt und Innenabstand. Mit <code>margin-top</code>, <code>margin-left</code> und so weiter stellst du nur eine Seite ein.",
-        ],
-        hilfe: [
-          "padding ist Platz innen, margin ist Platz außen. Der Rahmen steht dazwischen.",
-        ],
+      { art: "spiel", titel: "Alles ist eine Box", min: 3, name: "justina-lupe", wort: "Untersuche", info: "So steht die Käseschachtel in der Stilvorlage. Achte darauf, was in der Vorschau aufleuchtet.",
+        daten: { wer: "klecks", datei: "style.css", tab: "Käseregal",
+          code: `.schachtel {
+  «breite|width: 150px;»
+  «padding|padding: 20px;»
+  «border|border: 6px solid brown;»
+  «margin|margin-bottom: 24px;»
+  «farbe|background: gold;»
+}`,
+          seite: `<div class="schachtel"><span>Emmentaler</span></div><div class="schachtel"><span>Gouda</span></div>`,
+          stil: `.b{padding:14px 22px}.schachtel{box-sizing:content-box;width:150px;padding:20px;border:6px solid brown;margin-bottom:24px;background:gold}span{display:block;font:700 18px/1.4 Poppins,sans-serif}.b[data-an=breite] span{background:#7cc4ff}.b[data-an=padding] .schachtel{box-shadow:inset 0 0 0 20px #7ed06a}.b[data-an=border] .schachtel{border-color:#ff3b6b}.b[data-an=margin] .schachtel{box-shadow:0 24px 0 #ffa25e}.b[data-an=farbe] .schachtel{background:#ffb000}`,
+          teile: {
+            breite: ["Inhalt", "So breit ist nur der Inhalt, ohne Polster und Rahmen."],
+            padding: ["Innenabstand", "Das Polster zwischen Inhalt und Rahmen, rundherum."],
+            border: ["Rahmen", "Drei Angaben: Dicke, Art und Farbe. <code>solid</code> heißt durchgezogen."],
+            margin: ["Außenabstand", "Der Platz bis zur nächsten Box, hier nur unten. Ohne <code>-bottom</code> gilt er rundherum."],
+            farbe: ["Hintergrund", "Die Farbe füllt Inhalt und Innenabstand. Den Außenabstand füllt sie nicht."],
+          },
+          fragen: [["Welche Zeile macht Platz zwischen Text und Rahmen?", "padding"], ["Welche Zeile schiebt die nächste Box weg?", "margin"], ["In welcher Zeile stehen Dicke, Art und Farbe des Rahmens?", "border"]],
+          ende: "padding ist Platz innen, margin ist Platz außen. Der Rahmen steht dazwischen." },
       },
       { art: "aufgaben", titel: "Rechne mit Boxen", min: 4, info: "Die Breite in CSS meint zunächst nur den Inhalt.",
         aufgaben: [
@@ -1038,7 +1135,7 @@ THEMEN.i284.kapitel = [
           {"k": "In die Mitte", "t": "Ergänze in der Regel für <code>main</code>: <code>margin: 0 auto</code>. Oben und unten kein Abstand, links und rechts gleich viel.", "p": [{"stil": "main", "eig": "margin-left", "min": 100, "breit": 1000, "m": "Links ist so viel Platz wie rechts."}, {"stil": "main", "eig": "margin-right", "min": 100, "breit": 1000, "m": "Die Seite sitzt in der Mitte."}, {"sauber": true}], "zeig": ["g-monitor"]},
         ],
       },
-      { art: "blatt", titel: "Beschrifte und rechne", min: 5, kontrolle: {"frage": "Wie viel Platz braucht die Box aus b) insgesamt?", "code": "354"}, loesung: "<p>a) 1 margin, 2 border, 3 padding, 4 Inhalt</p><p>b) 300 + 2 · 15 + 2 · 2 = 334 px, mit Außenabstand 334 + 2 · 10 = 354 px</p><p>c) margin, zum Beispiel margin-bottom: 20px;</p>", blatt: 1,
+      { art: "blatt", titel: "Beschrifte und rechne", bild: "bilder/informatik/i284-ab-11-1.jpg", alt: "Auf dem Arbeitsblatt: Box mit vier farbigen Schichten, nummeriert von 1 bis 4", min: 5, kontrolle: {"frage": "Wie viel Platz braucht die Box aus b) insgesamt?", "code": "354"}, loesung: "<p>a) 1 margin, 2 border, 3 padding, 4 Inhalt</p><p>b) 300 + 2 · 15 + 2 · 2 = 334 px, mit Außenabstand 334 + 2 · 10 = 354 px</p><p>c) margin, zum Beispiel margin-bottom: 20px;</p>", blatt: 1,
         text: [
           "Beschrifte auf dem Arbeitsblatt die vier Schichten einer Box und rechne zwei Breiten aus.",
         ],
@@ -1078,27 +1175,41 @@ THEMEN.i284.kapitel = [
 
   // ---------- 12: Layout mit Flexbox und Grid ----------
   {
-    titel: "Layout mit Flexbox und Grid", bild: "bilder/informatik/i284-12.svg", info: "Nebeneinander statt untereinander",
+    titel: "Layout mit Flexbox und Grid", bild: "bilder/informatik/i284-12.svg", figur: FIG + "flitz.svg", info: "Nebeneinander statt untereinander",
     arbeitsblatt: "IT-2-8-4-12", material: "Computer mit Tastatur, Tablet für das Arbeitsblatt, deine ZIP-Datei",
-    start: "Ohne Hilfe stapelt der Browser alles untereinander. Heute lernst du zwei Werkzeuge, mit denen du Menüs in eine Reihe und Karten in ein Raster bringst.",
+    start: "Flitz scrollt. Und scrollt. Und scrollt. „Geht das nicht nebeneinander?“ Doch! Ohne Hilfe stapelt der Browser alles untereinander. Heute lernst du zwei Werkzeuge kennen, mit denen du Menüs in eine Reihe und Karten in ein Raster bringst.",
     schritte: [
-      { art: "werkzeug", titel: "Raketen parken", min: 6, info: "Wähle die richtigen Werte, bis alle Raketen auf den gelben Plätzen stehen. Es gibt sieben Flüge.", name: "flex",
+      { art: "spiel", titel: "Raketen parken", min: 6, name: "justina-parken", wort: "Probier aus", info: "Flexbox ordnet alles in einem Element an. Hier sind es Raketen auf dem Startplatz.",
         hilfe: [
           "justify-content verschiebt in Richtung der Reihe, align-items quer dazu.",
           "flex-start ist der Anfang, center die Mitte, flex-end das Ende.",
+          "space-between: Die erste Rakete klebt am Anfang, die letzte am Ende.",
         ],
       },
-      { art: "lies", titel: "Flexbox und Grid", min: 3,
-        text: [
-          "<b>Flexbox</b> stellt Dinge in eine Reihe. Gut für Menüs und Kopfzeilen:",
-          "<pre class=\"code\">nav ul {\n  display: flex;\n  gap: 24px;\n}</pre>",
-          "<b>Grid</b> legt Dinge in ein Raster aus Spalten. Gut für Karten und Bilder:",
-          "<pre class=\"code\">.karten {\n  display: grid;\n  grid-template-columns: 1fr 1fr 1fr;\n  gap: 20px;\n}</pre>",
-          "<code>1fr</code> heißt: ein Teil vom freien Platz. <code>1fr 1fr 1fr</code> sind drei gleich breite Spalten, bei <code>2fr 1fr</code> ist die erste doppelt so breit. <code>display</code> schreibst du immer in das <b>äußere</b> Element, das die anderen umschließt.",
-        ],
-        hilfe: [
-          "Flexbox ist wie eine Schlange an der Kasse: eine Reihe. Grid ist wie ein Setzkasten: Zeilen und Spalten.",
-        ],
+      { art: "spiel", titel: "Flexbox und Grid", min: 4, name: "justina-lupe", wort: "Untersuche", info: "Flexbox ist gut für Menüs und Kopfzeilen, Grid für Karten und Bilder.",
+        daten: { wer: "flitz-ruft", datei: "style.css", tab: "Mission Käsemond",
+          code: `«ziel|nav ul» {
+  «flex|display: flex;»
+  «luecke|gap: 24px;»
+}
+
+«ziel|.karten» {
+  «grid|display: grid;»
+  «fr|grid-template-columns:»
+    «fr|1fr 1fr 1fr;»
+  «luecke|gap: 12px;»
+}`,
+          seite: `<nav><ul><li>Start</li><li>Crew</li><li>Tank</li></ul></nav><div class="karten"><i>Flitz</i><i>Klecks</i><i>Justina</i><i>Krümel</i><i>Ohrlando</i></div>`,
+          stil: `.b{font:700 15px/1.4 Poppins,sans-serif}nav ul{display:flex;gap:24px;margin:0 0 18px;padding:0;list-style:none}li,i{font-style:normal;padding:8px 0;border-radius:8px;background:#1c2a5e;color:#fff;text-align:center}li{padding:6px 12px}.karten{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}i{padding:18px 0;background:#ffd23f;color:#11181b;font-size:13.5px}.b[data-an=flex] ul,.b[data-an=grid] .karten,.b[data-an=ziel] ul,.b[data-an=ziel] .karten{outline:4px solid #ff3b6b;outline-offset:3px;border-radius:6px}.b[data-an=luecke] ul,.b[data-an=luecke] .karten{background:#ff9fb8}.b[data-an=luecke] li,.b[data-an=luecke] i{border-radius:0}.b[data-an=fr] .karten{background:linear-gradient(90deg,#ff3b6b 0 calc(33.3% - 8px),#0000 0 calc(33.3% + 4px),#ff3b6b 0 calc(66.6% - 4px),#0000 0 calc(66.6% + 8px),#ff3b6b 0);outline:6px solid #0000}.b[data-an=fr] i{background:#ffd23fcc}`,
+          teile: {
+            ziel: ["Das äußere Element", "<code>display</code> schreibst du immer in das Element, das die anderen umschließt. Hier die Liste und der Kasten um die Karten."],
+            flex: ["Flexbox", "Stellt alles in eine Reihe, wie in der Schlange an der Kasse."],
+            grid: ["Grid", "Legt alles in ein Raster aus Spalten, wie in einen Setzkasten."],
+            fr: ["Die Spalten", "<code>1fr</code> ist ein Teil vom freien Platz. Hier sind es drei gleiche Spalten. Bei <code>2fr 1fr</code> ist die erste doppelt so breit."],
+            luecke: ["Die Lücke", "<code>gap</code> ist der Abstand zwischen den Kästen."],
+          },
+          fragen: [["Welche Zeile stellt das Menü in eine Reihe?", "flex"], ["Wo steht, wie viele Spalten das Raster hat?", "fr"], ["Was macht Platz zwischen den Kästen?", "luecke"], ["Welche Zeile macht aus den Karten ein Raster?", "grid"]],
+          ende: "Flexbox für eine Reihe, Grid für ein Raster. Endlich weniger scrollen!" },
       },
       { art: "web", titel: "Menü in eine Reihe, Karten ins Raster", min: 12, info: "Eine Seite, die nach etwas aussieht.", start: "layout0", ziel: "layout1", stufe: 12, zeig: "style.css", geraet: "monitor", dateiname: "planeten", bild: "bilder/informatik/i284-w-layout1.jpg", alt: "So sieht die Webseite aus",
         text: [
@@ -1112,20 +1223,18 @@ THEMEN.i284.kapitel = [
           {"k": "Ausprobieren", "t": "Teste <code>2fr 1fr 1fr</code> und <code>1fr 1fr</code>. Was passiert mit der dritten Karte? Stelle danach deine Lieblingslösung ein."},
         ],
       },
-      { art: "paare", titel: "Was macht welches Attribut?", min: 3,
-        paare: [
-          ["display: flex", "stellt Elemente in eine Reihe"],
-          ["display: grid", "legt Elemente in ein Raster"],
-          ["gap", "Abstand zwischen den Elementen"],
-          ["justify-content", "verteilt sie entlang der Reihe"],
-          ["align-items", "richtet sie quer zur Reihe aus"],
-          ["grid-template-columns", "Zahl und Breite der Spalten"],
-        ],
-        hilfe: [
-          "gap heißt Lücke, columns heißt Spalten.",
-        ],
+      { art: "spiel", titel: "Was macht welches Attribut?", min: 3, name: "justina-paare", wort: "Verbinde",
+        daten: { wer: "flitz", sagt: "Was macht welches Attribut?", ende: "Damit bringst du jede Seite in Form.",
+          paare: [
+            ["<code>display: flex</code>", "stellt Elemente in eine Reihe"],
+            ["<code>display: grid</code>", "legt Elemente in ein Raster"],
+            ["<code>gap</code>", "Abstand zwischen den Elementen", "gap heißt Lücke."],
+            ["<code>justify-content</code>", "verteilt sie entlang der Reihe"],
+            ["<code>align-items</code>", "richtet sie quer zur Reihe aus"],
+            ["<code>grid-template-columns</code>", "Zahl und Breite der Spalten", "columns heißt Spalten."],
+          ] },
       },
-      { art: "blatt", titel: "Zeichne das Ergebnis", min: 4, loesung: "<ul><li>.a: A B C D in einer Reihe, dicht beieinander am linken Rand</li><li>.b: zwei Zeilen mit je zwei gleich breiten Boxen</li><li>.c: zwei Zeilen, die linke Box ist doppelt so breit wie die rechte</li><li>.d: eine Reihe, A ganz links, D ganz rechts, gleiche Lücken dazwischen</li></ul>", blatt: 1,
+      { art: "blatt", titel: "Zeichne das Ergebnis", bild: "bilder/informatik/i284-ab-12-1.jpg", alt: "Auf dem Arbeitsblatt: Vier kurze CSS-Regeln, neben jeder steht ein leeres Kästchen zum Zeichnen", min: 4, loesung: "<ul><li>.a: A B C D in einer Reihe, dicht beieinander am linken Rand</li><li>.b: zwei Zeilen mit je zwei gleich breiten Boxen</li><li>.c: zwei Zeilen, die linke Box ist doppelt so breit wie die rechte</li><li>.d: eine Reihe, A ganz links, D ganz rechts, gleiche Lücken dazwischen</li></ul>", blatt: 1,
         text: [
           "Auf dem Arbeitsblatt stehen vier kurze Regeln. Zeichne jeweils ein, wie die Boxen A, B, C und D angeordnet sind.",
         ],
@@ -1164,27 +1273,34 @@ THEMEN.i284.kapitel = [
 
   // ---------- 13: Für jeden Bildschirm ----------
   {
-    titel: "Für jeden Bildschirm", bild: "bilder/informatik/i284-13.svg", info: "Handy, Tablet, Computer",
+    titel: "Für jeden Bildschirm", bild: "bilder/informatik/i284-13.svg", figur: FIG + "kruemel.svg", info: "Handy, Tablet, Computer",
     arbeitsblatt: "IT-2-8-4-13", material: "Computer mit Tastatur, Tablet für das Arbeitsblatt, deine ZIP-Datei, wenn möglich ein Handy oder Tablet",
-    start: "Viele Menschen sehen sich Webseiten nur noch auf dem Handy an. Deine sieht dort vermutlich winzig aus. Das ändern wir heute.",
+    start: "Krümel ist die kleinste Maus und hat das kleinste Handy. „Darauf ist die Seite so klein wie ich“, sagt er. „Also winzig!“ Viele Menschen sehen sich Webseiten nur noch auf dem Handy an. Heute sorgst du dafür, dass deine Seite auf jeden Bildschirm passt.",
     schritte: [
-      { art: "werkzeug", titel: "Zieh am Rand", min: 3, info: "Mach das Fenster schmaler. Vergleiche die starre und die flexible Seite.", name: "breite",
+      { art: "spiel", titel: "Zieh am Rand", min: 4, name: "justina-fenster", wort: "Probier aus", info: "Zweimal dieselbe Seite. Aber nur eine passt sich an.",
         hilfe: [
-          "Schiebe den Regler langsam nach links. Wann springt die flexible Seite auf zwei Spalten, wann auf eine?",
+          "Schiebe den Regler langsam nach links und lass ihn los. Dann wird geprüft.",
         ],
       },
-      { art: "lies", titel: "Responsives Design", min: 3,
-        text: [
-          "Eine <b>responsive</b> Seite passt sich dem Bildschirm an. Dafür brauchst du drei Dinge:",
-          "<b>1. Die Angabe für Handys</b> im <code>&lt;head&gt;</code>. Ohne sie tut das Handy so, als wäre es ein Computer, und zeigt alles winzig:",
-          "<pre class=\"code\">&lt;meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"&gt;</pre>",
-          "<b>2. Flexible Breiten</b> wie 100 % oder 1fr statt fester Pixel.",
-          "<b>3. Media Queries:</b> Regeln, die nur bis zu einer bestimmten Breite gelten:",
-          "<pre class=\"code\">@media (max-width: 600px) {\n  .karten {\n    grid-template-columns: 1fr;\n  }\n}</pre>",
-        ],
-        hilfe: [
-          "Lies die Media Query als Satz: „Wenn das Fenster höchstens 600 Pixel breit ist, dann haben die Karten nur eine Spalte.“",
-        ],
+      { art: "spiel", titel: "Responsives Design", min: 3, name: "justina-lupe", wort: "Untersuche", info: "Eine <b>responsive</b> Seite passt sich dem Bildschirm an. Dafür brauchst du drei Dinge.",
+        daten: { wer: "kruemel", datei: "index.html und style.css",
+          code: `<!-- index.html, im Kopf -->
+«view|<meta name="viewport" content="width=device-width, initial-scale=1">»
+
+/* style.css */
+«breite|img { max-width: 100%; }»
+
+«media|@media (max-width: 600px) {»
+  «regel|.karten { grid-template-columns: 1fr; }»
+«media|}»`,
+          teile: {
+            view: ["1. Die Angabe für Handys", "Ohne sie tut das Handy so, als wäre es ein Computer, und zeigt alles winzig. Sie gehört in den Kopf jeder Seite."],
+            breite: ["2. Flexible Breiten", "Prozent statt fester Pixel: Das Bild wird nie breiter als der Platz, den es hat."],
+            media: ["3. Media Query", "Alles in diesen Klammern gilt nur, wenn das Fenster höchstens 600 Pixel breit ist."],
+            regel: ["Die Regel für schmale Fenster", "Auf dem Handy stehen die Karten in einer einzigen Spalte, also untereinander."],
+          },
+          fragen: [["Was fehlt, wenn auf dem Handy die ganze Seite winzig ist?", "view"], ["Welche Zeile sagt: nur bis 600 Pixel Breite?", "media"], ["Was verhindert, dass ein Bild über den Rand ragt?", "breite"], ["Was passiert auf dem Handy mit den Karten?", "regel"]],
+          ende: "Lies es als Satz: Wenn das Fenster höchstens 600 Pixel breit ist, haben die Karten nur eine Spalte." },
       },
       { art: "web", titel: "Die Seite lernt Handy", min: 12, info: "Auf dem Computer sieht die Planetenseite gut aus. Und auf dem Handy?", start: "handy0", ziel: "handy1", stufe: 13, dateiname: "planeten", bild: "bilder/informatik/i284-w-handy1.jpg", alt: "So sieht die Webseite aus",
         text: [
@@ -1209,20 +1325,19 @@ THEMEN.i284.kapitel = [
           "Ein Browser ist das Programm, mit dem du Webseiten ansiehst. Auf jedem Gerät kann ein anderer sein. Deshalb schaut man sich die Seite in mehreren an.",
         ],
       },
-      { art: "ordnen", titel: "Starr oder flexibel?", min: 3, info: "Passt sich die Breite dem Bildschirm an?", gruppen: ["starr", "flexibel"],
-        dinge: [
-          ["width: 900px", 0],
-          ["width: 100%", 1],
-          ["grid-template-columns: 1fr 1fr", 1],
-          ["grid-template-columns: 400px 400px", 0],
-          ["max-width: 700px", 1],
-          ["min-width: 1000px", 0],
-        ],
-        hilfe: [
-          "Feste Pixel bei width oder min-width sind starr. Prozent, fr und max-width lassen Platz zum Schrumpfen.",
-        ],
+      { art: "spiel", titel: "Starr oder flexibel?", min: 3, name: "justina-sort", wort: "Entscheide", info: "Passt sich die Breite dem Bildschirm an?",
+        daten: { wer: "kruemel", frage: "Passt das auch auf mein kleines Handy?", nein: "Feste Pixel bleiben, wie sie sind. Prozent, fr und max-width geben nach.", ende: "Prozent, fr und max-width lassen Platz zum Schrumpfen.",
+          gruppen: [["Starr", FIG + "justina-streng.svg", "ragt über den Rand"], ["Flexibel", FIG + "kruemel-kaese.svg", "passt sich an"]],
+          karten: [
+            ["<code>width: 900px</code>", 0, "900 Pixel bleiben 900 Pixel, auch auf dem kleinsten Handy."],
+            ["<code>width: 100%</code>", 1, "So breit wie der Platz, der da ist."],
+            ["<code>grid-template-columns: 1fr 1fr</code>", 1, "fr teilt nur den Platz auf, der da ist."],
+            ["<code>grid-template-columns: 400px 400px</code>", 0, "Zusammen 800 Pixel, egal wie schmal der Bildschirm ist."],
+            ["<code>max-width: 700px</code>", 1, "Höchstens 700 Pixel. Schmaler darf es immer sein."],
+            ["<code>min-width: 1000px</code>", 0, "Mindestens 1000 Pixel. Schmaler geht es nicht."],
+          ] },
       },
-      { art: "blatt", titel: "Testprotokoll", min: 5, loesung: "<p>Typische Funde: Text zu klein (viewport fehlt), seitliches Scrollen (feste Breite oder zu großes Bild), Menü bricht hässlich um (Media Query), Tabelle zu breit.</p>", blatt: 1,
+      { art: "blatt", titel: "Testprotokoll", bild: "bilder/informatik/i284-ab-13-1.jpg", alt: "Auf dem Arbeitsblatt: Tabelle mit den Zeilen Handy, Tablet, Computer, zweiter Browser und große Schrift", min: 5, loesung: "<p>Typische Funde: Text zu klein (viewport fehlt), seitliches Scrollen (feste Breite oder zu großes Bild), Menü bricht hässlich um (Media Query), Tabelle zu breit.</p>", blatt: 1,
         text: [
           "Teste deine Webseite und schreibe ein Protokoll. Notiere auch, was noch nicht klappt. Du verbesserst es im nächsten Schritt.",
           "Einen zweiten Browser brauchst du auch: Entpacke deine ZIP-Datei und öffne darin <code>index.html</code> mit einem Doppelklick.",
@@ -1262,9 +1377,9 @@ THEMEN.i284.kapitel = [
 
   // ---------- 14: Testen und zeigen ----------
   {
-    titel: "Testen und zeigen", bild: "bilder/informatik/i284-14.svg", info: "Prüfen, verbessern, vorstellen",
+    titel: "Testen und zeigen", bild: "bilder/informatik/i284-14.svg", figur: FIG + "justina-jubelt.svg", info: "Prüfen, verbessern, vorstellen",
     arbeitsblatt: "IT-2-8-4-14", material: "Computer mit Tastatur, Tablet für das Arbeitsblatt, deine ZIP-Datei",
-    start: "Heute wird deine Webseite fertig. Du testest sie gründlich, holst dir Rückmeldungen und zeigst sie den anderen.",
+    start: "Großer Tag bei der Weltraum-AG! Die Seite soll online gehen. „Erst wird getestet“, sagt Justina. „Bei einer Rakete drückt auch keiner auf Start, bevor alles geprüft ist.“ Heute testest du deine eigene Webseite gründlich, holst dir Rückmeldungen und zeigst sie den anderen.",
     schritte: [
       { art: "web", titel: "Der Seitentest", min: 11, info: "Zwölf Punkte, an denen man eine gute Webseite erkennt.", datei: "meine-seite", start: "mein0", ersatz: "beispiel13", stufe: 14, dateiname: "meine-webseite", bild: "bilder/informatik/i284-w-beispiel14.jpg", alt: "Beispiel für eine eigene Webseite",
         text: [
@@ -1349,9 +1464,9 @@ THEMEN.i284.kapitel = [
 
   // ---------- Probeprüfung ----------
   {
-    titel: "Probeprüfung", bild: "bilder/informatik/i284-15.svg", info: "Übe den Leistungsnachweis",
+    titel: "Probeprüfung", bild: "bilder/informatik/i284-15.svg", figur: FIG + "kater-ex.svg", info: "Übe den Leistungsnachweis",
     ohne: true, arbeitsblatt: "IT-2-8-4-15", blattname: "Angabe", blatttext: "Leg das Tablet mit der Angabe neben den Computer oder drucke sie aus.", material: "Computer mit Tastatur, Tablet für die Angabe",
-    start: "Bald schreibst du den Leistungsnachweis. Hier übst du ihn einmal wie in echt: gleich viel Zeit, gleiche Regeln, anderes Thema. Am Ende siehst du sofort, was du schon kannst.",
+    start: "Kater Ex ist da und hat eine Prüfung dabei. Zum Glück nur zum Üben! Gleich viel Zeit wie beim Leistungsnachweis, gleiche Regeln, anderes Thema. Am Ende siehst du sofort, was du schon kannst.",
     schritte: [
       { art: "check", titel: "Bist du bereit?", min: 3, info: "Hake ab, was du ohne Hilfe schaffst. Bei allem anderen schaust du noch einmal in das Kapitel.",
         liste: [
@@ -1409,7 +1524,7 @@ THEMEN.i284.kapitel = [
       },
       { art: "aufgaben", titel: "Fehler, die Punkte kosten", info: "Diese Fehler passieren in Prüfungen besonders oft. Findest du sie?", zusatz: "Für Schnelle",
         aufgaben: [
-          ["<pre class=\"code\">&lt;a href=\"kontakt.html\"&gt;Kontakt&lt;a&gt;</pre>Was ist hier falsch?", ["*Im End-Tag fehlt der Schrägstrich.", "href muss src heißen.", "Der Link braucht ein alt."], "Das End-Tag heißt &lt;/a&gt;. Ohne Schrägstrich beginnt ein neuer Link."],
+          ["<pre class=\"code\">&lt;a href=\"team.html\"&gt;Team&lt;a&gt;</pre>Was ist hier falsch?", ["*Im End-Tag fehlt der Schrägstrich.", "href muss src heißen.", "Der Link braucht ein alt."], "Das End-Tag heißt &lt;/a&gt;. Ohne Schrägstrich beginnt ein neuer Link."],
           ["<pre class=\"code\">.tipp {\n  background-color: #d9f0d0\n  padding: 14px;\n}</pre>Weder die Farbe noch der Abstand wirken. Warum?", ["*Hinter der Farbe fehlt das Semikolon.", "Der Punkt vor tipp ist zu viel.", "padding gibt es in CSS nicht."], "Ohne Semikolon klebt die nächste Zeile an der Farbe. Der Browser versteht dann beide nicht."],
           ["<pre class=\"code\">&lt;p class=\".tipp\"&gt;Nimm eine Jacke mit.&lt;/p&gt;</pre>In der Stilvorlage steht eine Regel für <code>.tipp</code>, aber sie wirkt nicht. Warum?", ["*In HTML steht die Klasse ohne Punkt.", "class muss id heißen.", "Ein Absatz darf keine Klasse haben."], "Der Punkt steht nur in CSS. In HTML heißt es class=\"tipp\"."],
           ["<pre class=\"code\">.tipp {\n  border: 2px #2f6b1f;\n}</pre>Man sieht keinen Rahmen. Was fehlt?", ["*die Art, zum Beispiel solid", "die Klasse", "der Innenabstand"], "Ein Rahmen braucht drei Angaben: Dicke, Art und Farbe."],
@@ -1420,3 +1535,4 @@ THEMEN.i284.kapitel = [
     ],
   },
 ];
+}

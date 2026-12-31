@@ -20,6 +20,7 @@
 | `filomena/` | Modul 2.4.2: Szenen am Olympiaberg, 3D-Modelle, Zeichen für die Befehle (`befehle/`). Alles ist selbst gezeichnet, ohne das Logo und die Zeichen von Onshape. |
 | `edi/` | Modul 2.4.6: Maschinen im Erfinderwerk (`werk-1.svg` bis `werk-14.svg`), der Einfall auf dem Fließband (`band-…`), das Lösungsbuffet (`kasten-…` und `wahl-…`) und Zeichnungen zu den Erklärungen. Alles ist selbst gezeichnet. |
 | `python/` | Modul 2.6.1: die Terrarien (`terrarium-1.svg` bis `terrarium-14.svg`), Pythia mit vier Gesichtern, die Käfer aus Eckis Sammlung, Happs, seine Gäste und Szenen aus der Station. Alles ist selbst gezeichnet, ohne das Logo von Python. |
+| `maeuse/` | Modul 2.8.4: die Rakete mit ihrem Tank, der Himmel vom Schulhof bis zum Mond (`himmel.svg`), die Mondlandung, die ganze Crew und ihr Zeichen. Alles ist selbst gezeichnet. Die Mäuse einzeln liegen in `figuren/`. |
 | `projekt/` | Modul 2.8.5: der Bau der Erdmännchen (`bau-grund.svg`, `kammer-1.svg` bis `kammer-14.svg`), Bilder zu den Aufträgen (`a-…`) und Zeichnungen zu den Erklärungen. Alles ist selbst gezeichnet. |
 | [`web/`](web) | Zeichnungen für eigene Webseiten der Schülerinnen und Schüler |
 | [`werkstatt/`](werkstatt) | Fotos und Skizzen zum Üben, mit Quellenangaben |

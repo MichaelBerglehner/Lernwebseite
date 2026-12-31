@@ -254,7 +254,7 @@ i283: {
   videos: [],
 },
 i284: {
-  nr: "2.8.4", titel: "Webdesign", bild: "bilder/informatik/i284.svg", info: "HTML für Inhalt, CSS für Aussehen", zeichen: "&lt;/&gt;",
+  nr: "2.8.4", titel: "Webdesign", bild: "bilder/informatik/i284.svg", rahmen: "Justina will zum Mond", info: "HTML für Inhalt, CSS für Aussehen", zeichen: "&lt;/&gt;",
   // Die Kacheln stehen in modul-2-8-4.js.
 },
 i285: {

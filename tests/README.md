@@ -27,11 +27,12 @@ Diese Programme bedienen die Webseite automatisch und melden, wenn etwas nicht s
 | `modul-2-4-6.py` | Modul 2.4.6: Eine erfundene Schülerin arbeitet alle 14 Stunden durch, füllt ihre Produktakte aus, speichert und öffnet sie. Dazu beschädigte Dateien, Ausdruck und Plakate, der Druck-Check, Excel-Tabelle und Druckteile. Mit Zahlen dahinter nur diese Stunden, mit `akte`, `modell` oder `dateien` nur dieser Teil. |
 | `python-werkstatt.py` | Macht die Python-Werkstatt dasselbe wie das echte Python? Rund 1600 Programme aus `python-programme.txt` und 1500 zufällige laufen in beiden. Dazu die Seite „Python-Werkstatt“ mit allen Beispielen, Links, Merken und sechs Bildschirmgrößen. Mit `programme`, `zufall 7` oder `seite` nur dieser Teil. |
 | `modul-2-6-1.py` | Modul 2.6.1: Ein erfundener Schüler arbeitet alle 14 Stunden durch, zuerst mit Fehlern, dann mit der Musterlösung. Dazu Projektmappe, Merken und Haltepunkte. Mit Zahlen dahinter nur diese Stunden. Mit `texte` nur Zeiten, Tipps und Musterlösungen, das dauert Sekunden. |
+| `modul-2-8-4.py` | Modul 2.8.4: alle Spiele mit den Mäusen, zuerst mit einem Fehler, dann richtig, dazu Zeiten, Tipps und Angaben. Mit Zahlen dahinter nur diese Kapitel, mit `texte` geht es in Sekunden. |
 | `modul-2-8-5.py` | Modul 2.8.5: Ein erfundenes Team arbeitet alle 14 Stunden durch, füllt seine Projektmappe aus, speichert und öffnet sie. Dazu beschädigte Dateien, der Ausdruck, alle Formen aus dem Prägewerk, Vorlagen und Links. Mit Zahlen dahinter nur diese Stunden, mit `mappe`, `praegewerk` oder `dateien` nur dieser Teil. |
 | `lernstand.py` | Merkt sich die Webseite angefangene Stunden nur mit Häkchen? Funktionieren die Lernpakete für ByCS? Dafür gibt es eine nachgebaute Lernplattform. Mit `bilder` dahinter entstehen Bilder, mit `i261` ist am Ende nur dieses Modul dran. |
-| `geschichten.py` | alle Spiele in den Modulen 1.4, 1.6 und 1.9, zuerst mit Fehlern, dann richtig, dazu Übersicht, Code, Merken und Urkunde, auch in den Modulen 2.4.1, 2.4.2, 2.4.6, 2.6.1 und 2.8.5. Mit `1.4 bilder` dahinter gibt es Bilder von jedem Spiel (die Lösungswege stehen in `loese-geschichten.js`). |
+| `geschichten.py` | alle Spiele in den Modulen 1.4, 1.6 und 1.9, zuerst mit Fehlern, dann richtig, dazu Übersicht, Code, Merken und Urkunde, auch in den Modulen 2.4.1, 2.4.2, 2.4.6, 2.6.1, 2.8.4 und 2.8.5. Mit `1.4 bilder` dahinter gibt es Bilder von jedem Spiel (die Lösungswege stehen in `loese-geschichten.js`). |
 | `vektor-und-pixelwerkstatt.py` | alle Aufträge in Modul 2.8.1 |
-| `webwerkstatt.py` | alle Aufträge in Modul 2.8.4 |
+| `webwerkstatt.py` | alle Aufträge in Modul 2.8.4, einen nach dem anderen. Die Lösungen stehen in `loesungen-2-8-4.json`. Mit Zahlen dahinter nur diese Kapitel. |
 | `test-….js` | Rechenteile einzeln: Antworten, Excel-Formeln, Python, Netzwerk, Datenbankabfragen |
 | `vorher-nachher.py` | vergleicht jede Seite mit einer früheren Fassung und meldet jeden Unterschied |
 

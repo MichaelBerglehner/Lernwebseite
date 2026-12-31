@@ -20,7 +20,7 @@
 | `kabelsalat.css` | Modul 1.8: Werkbank mit dem eigenen PC, Einschalten und Gesellenbrief |
 | `kabelsalat-werkzeuge.css` | Spiele in Modul 1.8 |
 | `kabelsalat-rechner.css` | Modellrechner, Dateimanager und Eingabeaufforderung in Modul 1.8 |
-| `geschichten.css` | Übersicht, Code und Urkunde in den Modulen 1.4, 1.6, 1.9, 2.4.1, 2.4.2, 2.4.6, 2.6.1 und 2.8.5 |
+| `geschichten.css` | Übersicht, Code und Urkunde in den Modulen 1.4, 1.6, 1.9, 2.4.1, 2.4.2, 2.4.6, 2.6.1, 2.8.4 und 2.8.5 |
 | `vogelpost.css` | Spiele in Modul 1.4 |
 | `bienen.css` | Spiele in Modul 1.6 |
 | `dschungel.css` | Spiele in Modul 1.9 |
@@ -33,6 +33,7 @@
 | `produktakte.css` | Modul 2.4.6: die Blätter der Produktakte und das große Fenster |
 | `python.css` | Python-Werkstatt in Modul 2.6.1: Editor, Bühne, Pläne, Puzzle, Spickzettel, Seite `pythonwerkstatt.html` |
 | `pythia.css` | Modul 2.6.1: die Reptilienstation über den Kacheln, Spiele und Projektmappe |
+| `justina.css`, `justina-spiele.css` | Modul 2.8.4: die Weltraum-AG der Mäuse über den Kacheln, die Spiele und die Karten in den Texten |
 | `bau.css` | Modul 2.8.5: der Bau der Erdmännchen über den Kacheln, dazu die Seiten „IT-Projekt vorbereiten“ und „Produktentwicklung vorbereiten“ |
 | `bau-werkzeuge.css` | Spiele in Modul 2.8.5: Auftragsbörse, Zeitplan, Uhr, Bauzeit … |
 | `projektmappe.css` | Modul 2.8.5: die Blätter der Projektmappe und das große Fenster |
