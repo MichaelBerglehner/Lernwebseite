@@ -344,6 +344,14 @@ VOLL = """was=>{ // so voll wie möglich
 
 def alle_module(b):
     print("\n--- alle Module, auch mit wenig Platz")
+    s = b.new_page()
+    s.goto(WEB + "informatik.html")
+    pruef(
+        "jedes ausgebaute Modul hat ein Lernpaket",
+        s.evaluate("Object.keys(THEMEN).filter(m=>THEMEN[m].kapitel).sort()"),
+        sorted(MODULE),
+    )
+    s.close()
     for was in MODULE:
         s = neu(b)
         paket, web = oeffne(s, was, "?platz=4096")
