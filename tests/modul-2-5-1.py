@@ -183,7 +183,7 @@ class Labor:
 
     def dienst(self, name, d=None, an=None):
         self.reiter(name, "Dienste")
-        if d and self.g.locator(f'.nl-dienst.offen[data-d1="{d}"]').count() == 0:
+        if d and self.g.locator(f'.nl-dienst.nl-da[data-d1="{d}"]').count() == 0:
             self.g.locator(f'[data-auf="{d}"]').click()
         if an:
             self.g.locator(f'.nl-schalter[data-s="{d}"]').click()

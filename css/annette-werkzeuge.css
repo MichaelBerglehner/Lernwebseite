@@ -903,6 +903,10 @@
 }
 
 @container spiel (max-width: 620px) {
+  .nz-reise div {
+    font-size: 14px;
+  }
+
   .nz-eng {
     flex-direction: column;
   }
@@ -1019,6 +1023,26 @@
   padding-left: 8px;
   font: 500 16px Poppins, sans-serif;
   text-align: left;
+}
+
+@media (max-width: 480px) {
+  .nz-gross {
+    padding: 8px;
+    font-size: 17px;
+  }
+
+  .nz-gross small {
+    padding-left: 2px;
+    font-size: 13px;
+  }
+
+  .nz-reise div {
+    font-size: 12.5px;
+  }
+
+  .inhalt .nz .nz-tiere button {
+    font-size: 13.5px;
+  }
 }
 
 /* Zerlegte Webadresse */

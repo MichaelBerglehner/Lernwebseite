@@ -508,7 +508,7 @@
       const D = Object.keys(DIENST).filter(d => g.dienste[d] && (!L.s.dienste || L.s.dienste.includes(d)));
       const offen = (L.dienst = D.includes(L.dienst) ? L.dienst : D.find(d => g.dienste[d].an) || D[0]);
       return D.map(
-        d => `<section class="nl-dienst ${d == offen ? "offen" : ""}" data-d1="${d}"><header>${schalter(g.dienste[d].an, "", d)}<button type="button" data-auf="${d}" aria-expanded="${d == offen}">${DIENST[d].name}</button></header>${d == offen ? `<div>${DIENST[d].html(g.dienste[d], L)}<p class="nl-meld" role="status"></p></div>` : ""}</section>`,
+        d => `<section class="nl-dienst ${d == offen ? "nl-da" : ""}" data-d1="${d}"><header>${schalter(g.dienste[d].an, "", d)}<button type="button" data-auf="${d}" aria-expanded="${d == offen}">${DIENST[d].name}</button></header>${d == offen ? `<div>${DIENST[d].html(g.dienste[d], L)}<p class="nl-meld" role="status"></p></div>` : ""}</section>`,
       ).join("");
     },
     an(w, g, L) {

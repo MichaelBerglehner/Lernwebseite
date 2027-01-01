@@ -1274,8 +1274,13 @@
   }
 
   .nl:not([data-b="breit"]) .nl-ablauf select {
-    width: 84px;
+    width: 94px;
     min-height: 38px;
+    padding-inline: 6px;
+  }
+
+  .nl:not([data-b="breit"]) .nl-dns {
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
   }
 
   /* Name und Reiter in einer Zeile */
@@ -1327,6 +1332,10 @@
   .nl:not([data-b="breit"]) :is(.r-adresse, .r-wlan, .r-mail) .nl-felder,
   .nl:not([data-b="breit"]) .nl-dienst .nl-felder {
     grid-template-columns: 1fr 1fr;
+  }
+
+  .nl:not([data-b="breit"]) .nl-dienst[data-d1="dhcp"] .nl-felder {
+    grid-template-columns: repeat(3, 1fr);
   }
 
   .nl:not([data-b="breit"]) .nl-konsole {

@@ -539,7 +539,7 @@ const STUNDE = (() => {
       if (d)
         d.ontoggle = () => {
           const z = el.querySelector(".frei-zwei");
-          z.classList.toggle("offen", d.open);
+          z.classList.toggle("mit-loesung", d.open);
           z.dispatchEvent(new Event("toggle")); // damit folien.js die Größe noch einmal anpasst
         };
     }
