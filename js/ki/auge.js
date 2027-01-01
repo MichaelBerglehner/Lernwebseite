@@ -449,7 +449,7 @@ KI.PROGRAMME.auge = {
           L.innerHTML = `${wahl}${pakete}${sicht(B[0] ? B[0].svg : "<p>Alle Bilder haben ein Etikett.</p>")}${B[0] ? `<p class="ki-zeile"><b>Was ist das?</b> Noch ${B.length} ${B.length == 1 ? "Bild" : "Bilder"}. ${d.alle ? '<button type="button" data-tun="alle">Lea beschriftet alle</button>' : ""}</p>${etiketten()}` : ""}`;
         }
       } else if (w.quelle == "kamera") {
-        L.innerHTML = `${wahl}${sicht('<video playsinline muted autoplay></video><p class="ki-aus"><b>Nur Dinge, keine Gesichter!</b><br>Die Bilder bleiben auf deinem Gerät.<br><button type="button" class="ki-haupt" data-tun="kamera">Kamera einschalten</button></p>')}${testen ? "" : etiketten()}`;
+        L.innerHTML = `${wahl}${sicht('<video playsinline muted autoplay></video><p class="ki-aus"><b>Nur Dinge, keine Gesichter!</b><span>Die Bilder bleiben auf deinem Gerät.</span><button type="button" class="ki-haupt" data-tun="kamera">Kamera einschalten</button></p>')}${testen ? "" : etiketten()}`;
       } else {
         L.innerHTML = `${wahl}${sicht(jetzt && testen ? `<img src="${jetzt.url}" alt="">` : "<p>Nur Dinge, keine Gesichter! Die Bilder bleiben auf deinem Gerät.</p>")}${
           testen

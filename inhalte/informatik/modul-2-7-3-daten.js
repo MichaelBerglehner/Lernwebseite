@@ -177,7 +177,7 @@ THEMEN.i273.kapitel.push(
       },
       { art: "aufgaben", titel: "Was hilft?", min: 5, stopp: "Sprecht darüber: Würdet ihr einer KI vertrauen, die Bewerbungen für Lehrstellen sortiert? Was müsste sie vorher beweisen?",
         aufgaben: [
-          ["Eine Schule will mit KI die Aula überwachen: Wer gehört hierher, wer nicht? Trainiert wurde mit Fotos der Zehntklässler. Wer wird am häufigsten falsch gemeldet?", ["*die Fünftklässler, denn die kennt die KI nicht", "die Zehntklässler"], "Wer in den Daten fehlt, hat später das Nachsehen."],
+          ["Eine Schule will mit KI die Aula überwachen: Wer gehört hierher, wer nicht? Trainiert wurde mit Fotos der zehnten Klassen. Wer wird am häufigsten falsch gemeldet?", ["*die fünften Klassen, denn die kennt die KI nicht", "die zehnten Klassen"], "Wer in den Daten fehlt, hat später das Nachsehen."],
           ["Was ist der beste erste Schritt gegen Bias?", ["Man nimmt einen schnelleren Computer", "*Man sieht sich die Trainingsdaten an: Wer oder was fehlt?", "Man macht den Baum tiefer"], "Die meisten Schieflagen stecken schon in den Daten."],
           ["Ein Test ergibt insgesamt 95 % richtig. Ist das Modell fair?", ["ja", "*Das weiß man erst, wenn man jede Gruppe einzeln prüft"], "Genau das haben Buolamwini und Gebru getan. Insgesamt sahen die Programme gut aus."],
         ],
@@ -186,7 +186,7 @@ THEMEN.i273.kapitel.push(
         felder: [
           ["Eine App soll Pilze erkennen. Trainiert wurde mit 10 000 Fotos essbarer Pilze.", "Giftige Pilze fehlen völlig. Die App kennt nur „essbar“ und hält auch einen Knollenblätterpilz dafür. Lebensgefährlich!"],
           ["Ein Programm soll vorhersagen, wer gute Noten schreibt. Es kennt nur Daten von einer einzigen Schule.", "An anderen Schulen ist vieles anders: Fächer, Lehrkräfte, Schulweg. Die Vorhersagen passen dort nicht."],
-          ["Ein Auto soll Fußgänger erkennen. Alle Aufnahmen stammen aus dem Sommer.", "Menschen mit dicken Jacken, Schirmen oder Kapuzen fehlen, ebenso Schnee und Dunkelheit."],
+          ["Ein Auto soll Menschen auf der Straße erkennen. Alle Aufnahmen stammen aus dem Sommer.", "Menschen mit dicken Jacken, Schirmen oder Kapuzen fehlen, ebenso Schnee und Dunkelheit."],
           ["Denk dir selbst ein Beispiel aus.", "Zum Beispiel: Eine KI empfiehlt Bücher, kennt aber nur, was Erwachsene ausleihen."],
         ],
       },

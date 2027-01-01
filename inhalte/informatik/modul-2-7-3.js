@@ -291,7 +291,7 @@ THEMEN.i273.kapitel = [
       { art: "paare", titel: "So heißt das bei Profis", min: 3, paare: [["Agent", "Kilian, der etwas tut"], ["Umgebung", "das Spielbrett mit der Katze"], ["Zustand", "die Stellung, in der er gerade steckt"], ["Aktion", "ein Zug"], ["Belohnung", "das Leckerli am Ende"]] },
       { art: "lies", titel: "Vom Schuhkarton zum Weltmeister", min: 4,
         text: [
-          `<div class="kg-drei"><div><b>1961: Streichhölzer.</b> Donald Michie in England hat keinen Computer zur Hand. Er nimmt 304 Streichholz&shy;schachteln mit bunten Perlen. Nach gut 200 Partien Tic-Tac-Toe ist der Schachtelturm kaum noch zu schlagen.</div><div><b>2016: AlphaGo.</b> Beim Brettspiel Go gibt es mehr Stellungen als Atome im Weltall. Durchrechnen geht nicht. AlphaGo lernt und schlägt den Profi Lee Sedol mit 4 zu 1.</div><div><b>2017: AlphaZero.</b> Dieses Programm kennt nur die Regeln. Es spielt gegen sich selbst und überholt nach wenigen Stunden das beste Schach&shy;programm seiner Zeit.</div></div>`,
+          `<div class="kg-drei"><div><b>1961: Streichhölzer.</b> Der Brite Donald Michie hat keinen Computer zur Hand. Er nimmt 304 Streichholz&shy;schachteln mit bunten Perlen. Nach gut 200 Partien Tic-Tac-Toe ist der Schachtelturm kaum noch zu schlagen.</div><div><b>2016: AlphaGo.</b> Beim Brettspiel Go gibt es mehr Stellungen als Atome im Weltall. Durchrechnen geht nicht. AlphaGo lernt und schlägt den Profi Lee Sedol mit 4 zu 1.</div><div><b>2017: AlphaZero.</b> Dieses Programm kennt nur die Regeln. Es spielt gegen sich selbst und überholt nach wenigen Stunden das beste Schach&shy;programm seiner Zeit.</div></div>`,
           "Das Prinzip ist überall dasselbe wie bei Kilian: ausprobieren, Belohnung bekommen, besser werden.",
         ],
       },
