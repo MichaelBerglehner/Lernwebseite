@@ -5,7 +5,7 @@ const fs = require("fs"),
 const ORT = path.join(__dirname, "..");
 const K = vm.createContext({ console, module: undefined, setTimeout });
 const lade = f => vm.runInContext(fs.readFileSync(path.join(ORT, f), "utf8"), K, { filename: f });
-["js/netz/kern.js", "js/netz/paket.js", "js/netz/befehle.js"].forEach(lade);
+["js/netz/kern.js", "js/netz/paket.js", "js/netz/befehle.js", "js/netz/stoerung.js", "inhalte/informatik/beispiele-2-5-1.js"].forEach(lade);
 const NETZ = vm.runInContext("NETZ", K);
 let gut = 0,
   fehler = 0;
@@ -227,5 +227,41 @@ const gross = () => ({
   ist("Pakete erklärt", [[...arten].sort(), leer], [["ARP", "DNS", "HTTP", "ICMP", "POP3", "SMTP", "TCP"], 0]);
   if (process.argv.includes("--zeig")) n.g("A").r.log.slice(-14).forEach(z => console.log(z.richtung, NETZ.lies(z.rahmen).prot, NETZ.lies(z.rahmen).wort, "|", NETZ.lies(z.rahmen).was));
 }
+// ---------- Beispiele der freien Seite: Alles darin muss laufen ----------
+{
+  const B = vm.runInContext("BEISPIELE_251", K);
+  for (const [name, , plan] of B) {
+    const n = netz(JSON.parse(JSON.stringify(plan)));
+    n.dhcpNeu();
+    n.laufeAus();
+    const E = n.geraete.filter(g => NETZ.ARTEN[g.art].ende);
+    const klappt = NETZ.klappt(n);
+    ist(`${name}: jeder erreicht jeden`, klappt.filter(z => z[0] == "ping").length, E.filter(g => g.art != "drucker").length * (E.length - 1));
+    const seiten = n.geraete.flatMap(g => (g.dienste?.dns?.liste || []).filter(z => z.art == "A" && !z.name.startsWith("mail."))).length;
+    ist(`${name}: alle Seiten öffnen sich`, klappt.filter(z => z[0] == "seite").length, E.filter(g => !/drucker|server/.test(g.art)).length * seiten);
+  }
+  const post = netz(JSON.parse(JSON.stringify(B.find(b => b[0] == "Post für Kurt")[2])));
+  ist("Mail an Kurt", warte(post, f => post.mailSenden(post.g("Ada"), { an: "kurt@watt.riff", betreff: "a", text: "b" }, f)).ok, true);
+  ist("Kurt holt ab", warte(post, f => post.mailAbholen(post.g("Kurt"), f)).neue.length, 1);
+
+  // ---------- Störungen: immer spürbar, und mit dem alten Netz geht wieder alles ----------
+  let s = 4711;
+  const zufall = () => (s = (s * 1103515245 + 12345) % 2147483648) / 2147483648;
+  let schlecht = 0,
+    arten = new Set();
+  for (const [, , plan] of B)
+    for (let i = 0; i < 60; i++) {
+      const n = netz(JSON.parse(JSON.stringify(plan)));
+      n.dhcpNeu();
+      n.laufeAus();
+      const r = NETZ.stoere(n, 1 + (i % 3), zufall);
+      if (!r || !r.saetze.length || !NETZ.fehlt(netz(r.j), r.soll).length || NETZ.fehlt(n, r.soll).length) schlecht++;
+      r?.saetze.forEach(t => arten.add(t.replace(/[\d.]+/g, "").split(" ").slice(-4).join(" ")));
+    }
+  ist("Störungen", schlecht, 0);
+  ist("viele verschiedene Störungen", arten.size > 12, true);
+  ist("leeres Netz", NETZ.stoere(netz({ g: [["pc", "A", 0, 0]], k: [] })), null);
+}
+
 console.log(`${gut} gut, ${fehler} Fehler`);
 process.exit(fehler ? 1 : 0);

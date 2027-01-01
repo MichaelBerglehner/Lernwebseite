@@ -98,6 +98,10 @@
   overflow: auto;
 }
 
+.nl-ohne .nl-auftrag {
+  display: none;
+}
+
 .nl-text {
   margin-bottom: 10px;
 }
@@ -1338,10 +1342,6 @@
     grid-template-columns: minmax(0, 1fr);
   }
 
-  .nl.nl-ohne .nl-auftrag {
-    display: none;
-  }
-
   .nl.nl-ohne .nl-mitte {
     border-left: 0;
   }
@@ -1389,5 +1389,141 @@
 
   .nl-tastatur .nl .nl-auftrag {
     display: none;
+  }
+}
+
+/* ---------- Seite netzlabor.html ---------- */
+.nf-leiste {
+  display: flex;
+  flex: 1;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-left: 18px;
+}
+
+.nf-leiste :is(button, select) {
+  min-height: 42px;
+  padding: 4px 14px;
+  border: 2.5px solid #fff;
+  border-radius: 10px;
+  background: none;
+  color: #fff;
+  font:
+    700 16px Poppins,
+    sans-serif;
+  cursor: pointer;
+}
+
+.nf-leiste select {
+  max-width: 230px;
+}
+
+.nf-leiste option {
+  background: #fff;
+  color: var(--ink);
+}
+
+.nf-leiste :is(button, select):hover {
+  background: rgb(255 255 255 / 18%);
+}
+
+.nf-leiste :is(button, select):focus-visible {
+  outline: 3px solid #ffd21f;
+  outline-offset: 2px;
+}
+
+/* Kopfzeile so breit wie das Labor, damit alle Knöpfe nebeneinander passen */
+.nf header.b {
+  padding-inline: max(20px, calc((100vw - 1640px) / 2));
+}
+
+.nf .oben {
+  max-width: none;
+}
+
+.nl-blase.breit {
+  max-width: min(620px, calc(100% - 12px));
+}
+
+.frei-bauen .nf-seite {
+  flex-direction: column;
+  gap: 8px;
+}
+
+.nf-seite .bf-feld {
+  min-height: 0;
+}
+
+.nf-kurt {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 6px 14px;
+  border: 3px solid var(--ink);
+  border-radius: 14px;
+  background: #fff3c4;
+  font-size: 16px;
+  line-height: 1.45;
+}
+
+.nf-kurt[hidden] {
+  display: none;
+}
+
+.nf-kurt.gut {
+  background: #dff6d3;
+}
+
+.nf-kurt img {
+  flex: none;
+  width: 50px;
+  border: 2.5px solid var(--ink);
+  border-radius: 50%;
+  background: #eaf9ff;
+}
+
+.nf-kurt button {
+  min-height: 36px;
+  margin: 2px 0 2px 4px;
+  padding: 3px 12px;
+  border: 2px solid var(--ink);
+  border-radius: 9px;
+  background: #fff;
+  color: var(--ink);
+  font:
+    700 15px Poppins,
+    sans-serif;
+  cursor: pointer;
+}
+
+.nf-kurt button:hover {
+  background: #e3f5fb;
+}
+
+.nf-merk {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin-right: 14px;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.nf-merk input {
+  width: 18px;
+  height: 18px;
+}
+
+@media (max-width: 899px) {
+  .nf-leiste {
+    order: 3;
+    flex: 1 0 100%;
+    margin: 0;
+  }
+
+  .nf-leiste :is(button, select) {
+    flex: 1 1 auto;
+    padding-inline: 8px;
+    font-size: 14.5px;
   }
 }

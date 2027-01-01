@@ -7,6 +7,7 @@ python3 tests/modul-2-5-1.py 5 9         nur die Labore und Spiele in Kapitel 5 
 python3 tests/modul-2-5-1.py texte       nur Zeiten, Tipps und Angaben
 python3 tests/modul-2-5-1.py labor       nur die Labore
 python3 tests/modul-2-5-1.py spiele      nur die Spiele
+python3 tests/modul-2-5-1.py frei        nur die Seite netzlabor.html
 python3 tests/modul-2-5-1.py bilder 5    dazu Bilder vom Anfang, aus der Mitte und vom Ende in /tmp/w/m251/spiele
 python3 tests/modul-2-5-1.py 1024x690    anderer Bildschirm
 """
@@ -25,7 +26,8 @@ WAS = sys.argv[1:]
 BILDER = "bilder" in WAS
 KAPITEL = [int(x) for x in WAS if x.isdigit()] or list(range(1, 15))
 B, H = next((map(int, x.split("x")) for x in WAS if re.fullmatch(r"\d+x\d+", x)), (1366, 768))
-TEILE = [t for t in ("texte", "labor", "spiele") if t in WAS] or ["texte", "labor", "spiele"]
+ALLES = ["texte", "labor", "spiele", "frei"]
+TEILE = [t for t in ALLES if t in WAS] or (ALLES[:3] if any(x.isdigit() for x in WAS) else ALLES)
 ORT = "/tmp/w/m251/spiele"
 os.makedirs(ORT, exist_ok=True)
 
@@ -804,6 +806,97 @@ class Spiel(Spielhand):
             self.klick(f'.re-vorrat [data-i="{i}"]')
 
 
+# ---------- Seite netzlabor.html ----------
+BOESE = {
+    "g": [
+        {"id": "a", "art": "pc", "name": "<img src=x onerror=boese=1>", "x": 300, "y": 300, "wer": 'ada" onload="boese=1', "karten": [{"ip": '"><b onclick=1>', "maske": "x", "mac": "<i>"}]},
+        {"id": "b", "art": "server", "name": "S", "x": 9e9, "y": "oben", "karten": [{"ip": "10.0.0.1", "maske": "255.0.0.0"}], "dienste": {"web": {"an": True, "seiten": {"index.html": "<script>boese=1</script><img src=x onerror=boese=1><a href='javascript:boese=1'>Hallo</a>", "../x": "1"}}}},
+        {"id": "c", "art": "constructor", "name": "C"},
+        {"id": "d", "art": "laptop", "name": "L", "x": 500, "y": 300, "karten": [{"ip": "10.0.0.2", "maske": "255.0.0.0"}]},
+    ],
+    "k": [{"von": "b", "zu": "d", "art": "glas"}, {"von": "a", "zu": "zz"}, None],
+}
+
+
+def frei(s, seite):
+    wo = "Netzlabor"
+    js = lambda t, a=None: s.evaluate("a => { const el = document.querySelector('.nl'), L = el.labor, n = L?.n; " + t + " }", a)
+    auf = lambda: (s.goto("about:blank"), s.goto(seite), s.wait_for_function("document.querySelector('.nl')?.labor"), s.wait_for_timeout(200))
+    auf()
+    N = s.evaluate("BEISPIELE_251.map(b => [b[0], b[2].g.length, b[2].k.length])")
+    for i, (name, g, k) in enumerate(N):
+        s.locator("#beispiel").select_option(str(i))
+        s.wait_for_timeout(150)
+        pr(f"{wo}: Beispiel {name}", js("return [n.geraete.length, n.kabel.length]") == [g, k])
+        if BILDER:
+            s.screenshot(path=f"{ORT}/frei-{i + 1}.png")
+    s.locator("#beispiel").select_option("0")
+    kurt = s.locator("#kurt")
+    # Mit dem ersten Zufall geht immer das erste Kabel kaputt
+    s.evaluate("window.altZufall = Math.random, Math.random = () => 0, 0")
+    s.locator('[data-f="kurt"]').click()
+    kurt.locator('[data-n="1"]').click()
+    drin(wo, kurt.inner_text(), "Ein Fehler ist im Netz", "2 von 2")
+    kurt.locator('[data-k="tipp"]').click()
+    drin(wo, kurt.inner_text(), "nicht mehr")
+    m = js("const p = el.querySelector('.nl-k .nl-hof'), m = p.getScreenCTM(), q = p.getPointAtLength(p.getTotalLength() * 0.5); return [m.a * q.x + m.e, m.d * q.y + m.f]")
+    s.mouse.click(*m)
+    s.locator("[data-tausch]").click()
+    s.wait_for_timeout(900)
+    drin(wo, kurt.inner_text(), "Alles läuft wieder", "war kaputt")
+    s.evaluate("Math.random = altZufall, 0")
+    s.locator("#beispiel").select_option("3")
+    vorher = js("return JSON.stringify(n.json())")
+    s.locator('[data-f="kurt"]').click()
+    kurt.locator('[data-n="3"]').click()
+    pr(wo + ": gestört", js("return JSON.stringify(n.json())") != vorher)
+    kurt.locator('[data-k="aufloesen"]').click()
+    pr(wo + ": aufgelöst", js("return JSON.stringify(n.json())") == vorher)
+    # Speichern und wieder öffnen
+    with s.expect_download() as d:
+        s.locator('[data-f="sichern"]').click()
+    d.value.save_as(ORT + "/netz.json")
+    s.locator('[data-f="neu"]').click()
+    pr(wo + ": leer", js("return n.geraete.length") == 0)
+    s.locator("input[type=file]").set_input_files(ORT + "/netz.json")
+    s.wait_for_timeout(300)
+    kurz = "const k = j => JSON.stringify([j.g.map(g => [g.art, g.name, g.x, g.y, g.an, g.gateway, g.dns, g.karten.map(k => [k.ip, k.maske, k.dhcp]), g.dienste, g.wlan, g.post, g.routen]), j.k.length]);"
+    pr(wo + ": Datei kommt gleich zurück", js(kurz + "return k(n.json()) == k(JSON.parse(a))", vorher))
+    s.locator('[data-a="zurueck"]').click()
+    pr(wo + ": Rückgängig nach dem Öffnen", js("return n.geraete.length") == 0)
+    # Eine böse Datei richtet nichts an
+    import json
+
+    open(ORT + "/boese.json", "w", encoding="utf-8").write(json.dumps(BOESE))
+    s.locator("input[type=file]").set_input_files(ORT + "/boese.json")
+    s.wait_for_timeout(300)
+    pr(wo + ": böse Datei, drei Geräte, ein Kabel", js("return [n.geraete.length, n.kabel.length]") == [3, 1])
+    for g in range(3):
+        js("el.querySelectorAll('.nl-g')[a].dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true }))", g)
+        for r in range(s.locator(".nl-reiter button").count()):
+            s.locator(".nl-reiter button").nth(r).click()
+            s.wait_for_timeout(40)
+    s.locator(".nl-reiter").get_by_role("button", name="Browser", exact=True).click()
+    s.locator(".nl-adresszeile input").fill("10.0.0.1")
+    s.locator(".nl-adresszeile [type=submit]").click()
+    s.locator(".nl-seite a").wait_for(timeout=20000)
+    s.locator(".nl-seite a").click()
+    s.wait_for_timeout(200)
+    pr(wo + ": nichts ausgeführt", s.evaluate("typeof boese") == "undefined" and s.locator(".nl-seite script, .nl-seite img").count() == 0)
+    open(ORT + "/kein-netz.json", "w").write("[1, 2")
+    s.locator("input[type=file]").set_input_files(ORT + "/kein-netz.json")
+    s.wait_for_timeout(200)
+    drin(wo, s.locator(".nl-blase").inner_text(), "kann ich nicht lesen")
+    # Merken nur mit Häkchen
+    pr(wo + ": ohne Häkchen wird nichts gemerkt", s.evaluate("localStorage.length") == 0)
+    s.locator("#beispiel").select_option("1")
+    s.locator("#merk").check()
+    auf()
+    pr(wo + ": gemerkt", js("return n.geraete.length") == N[1][1])
+    s.locator("#merk").uncheck()
+    pr(wo + ": vergessen", s.evaluate("localStorage.length") == 0)
+
+
 with sync_playwright() as p:
     b = p.chromium.launch()
     s = b.new_page(viewport={"width": B, "height": H}, reduced_motion="reduce")
@@ -845,6 +938,8 @@ with sync_playwright() as p:
             fehler.clear()
     if "spiele" in TEILE:
         spiele(s, u + "#9-ii-i251", "i251", KAPITEL, Spiel, fehler, ORT)
+    if "frei" in TEILE:
+        frei(s, u.replace("informatik.html", "netzlabor.html"))
     pr("keine Fehler im Browser", not fehler, fehler)
     b.close()
 print(zahl["gut"], "gut,", zahl["schlecht"], "Fehler")

@@ -327,15 +327,16 @@ const NETZLABOR = (el, s, { gut = () => {}, ort = "", folie = null } = {}) => {
       r = flaeche.getBoundingClientRect();
     return [m.a * x + m.e - r.left, m.d * y + m.f - r.top];
   };
-  const sag = (html, x, y, bleibt) => {
+  const sag = (html, x, y, bleibt, breit) => {
     clearTimeout(blaseUhr);
+    blase.classList.toggle("breit", !!breit);
     blase.innerHTML = html;
     blase.hidden = false;
     const [px, py] = aufBild(x, y);
     const b = blase.offsetWidth,
       h = blase.offsetHeight;
     blase.style.left = Math.max(6, Math.min(flaeche.clientWidth - b - 6, px - b / 2)) + "px";
-    blase.style.top = Math.max(6, py - h - 14 < 6 ? py + 18 : py - h - 14) + "px";
+    blase.style.top = Math.max(6, Math.min(flaeche.clientHeight - h - 6, py - h - 14 < 6 ? py + 18 : py - h - 14)) + "px";
     if (!bleibt) blaseUhr = setTimeout(() => (blase.hidden = true), 3800);
   };
   const stumm = () => {
@@ -773,6 +774,7 @@ const NETZLABOR = (el, s, { gut = () => {}, ort = "", folie = null } = {}) => {
   el.labor = L;
   el.lade = (j, getan) => {
     L.rueck.length = 0;
+    q('[data-a="zurueck"]').disabled = true;
     Object.assign(L, { konsole: {}, echo: {}, browser: {}, mail: {} });
     setze(j, getan);
     L.wahl = "";
