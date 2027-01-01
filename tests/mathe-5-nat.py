@@ -54,6 +54,7 @@ ANTWORTE = """([falsch]) => {
   const pruefe = () => e.querySelector("button[type=submit]").click();
   const d = falsch ? 1 : 0;
   if (art == "zahl") { I[0].value = t.a + d; pruefe(); }
+  if (art == "ungefaehr") { I[0].value = falsch ? t.bis * 3 + 1 : t.a; pruefe(); }
   if (art == "zahlen") { I.forEach((i, j) => (i.value = t.felder[j][1] + (j ? 0 : d))); pruefe(); }
   if (art == "wahl") [...e.querySelectorAll(".ma-wahl button")].find((b, i) => (falsch ? i != t.a && !b.disabled : i == t.a)).click();
   if (art == "zeichen") [...e.querySelectorAll("[data-z]")].find(b => (falsch ? b.dataset.z != t.a && !b.disabled : b.dataset.z == t.a)).click();
@@ -68,7 +69,7 @@ ANTWORTE = """([falsch]) => {
     (falsch ? L.reverse() : L).forEach(b => b.click());
   }
   if (art == "strahl") { e.griff.setze(falsch ? (t.a == t.s.bis ? t.s.von : t.s.bis) : t.a); pruefe(); }
-  return (t.w || []).length;
+  return (t.w || t.z || []).length;
 }"""
 
 
@@ -368,6 +369,235 @@ def kipp(h, s):
     h.klick(".ma-wahl button", 0)
 
 
+def groesste(h, s):
+    rate = lambda n: h.zahl(n)
+    for n, text in ((900, "nicht größer"), ("zehn", "nur Ziffern"), ("9" * 13, "höchstens 12")):
+        rate(n)
+        h.soll(text in h.text(".ma-echo"), f"{n} wird nicht abgelehnt")
+        h.schau(f"{n} abgelehnt")
+    rate(5000)
+    h.soll("5001" in h.text(".ma-sprech"), "Ham Ster überbietet nicht")
+    h.schau("Runde 2")
+    rate("999 999 999 999")  # die längste erlaubte Zahl: Auch darüber kommt Ham Ster noch
+    h.soll("größte Zahl" in h.text(".ma-sprech"), "Ham Ster gibt zu früh auf")
+    h.schau("Runde 3")
+    rate("9 999 999 999 999")
+    h.schau("überboten")
+    h.weiter()
+    h.klick(".ma-wahl button", 2)
+    h.schau("Frage falsch")
+    h.klick(".ma-wahl button", 0)
+    h.weiter()
+    h.zahl(0)
+    h.soll(h.g.locator(F + ".ma-hinweis.falsch").count() == 1, "0 zählt als kleinste Zahl")
+    h.zahl(1)
+    h.weiter()
+    h.klick(".ma-wahl button", 0)
+    h.schau("Ende falsch")
+    h.klick(".ma-wahl button", 2)
+
+
+def zaehlwerk(h, s):
+    steht = lambda: "".join(h.g.locator(F + ".ma-rad b").all_inner_texts())
+    dreh = lambda rad, d, mal=1: [h.klick(f"[data-rad='{rad}'][data-d='{d}']") for _ in range(mal)]
+    for soll, bewegt in (("0997", 1), ("0998", 1), ("0999", 1), ("1000", 4)):
+        h.klick(".ma-plus")
+        h.soll(steht() == soll, f"Zählwerk zeigt {steht()} statt {soll}")
+        h.soll(h.g.locator(F + ".bewegt").count() == bewegt, f"bei {soll} sind falsche Räder markiert")
+    h.schau("1000")
+    h.zahl(3)
+    h.schau("3 falsch")
+    h.zahl(4)
+    h.weiter()
+    for start, ziel, d in (("3999", "4000", 1), ("5200", "5199", -1)):
+        h.soll(steht() == start, f"Zählwerk beginnt bei {steht()}")
+        h.klick(".pr")
+        h.soll(h.g.locator(F + ".ma-hinweis.falsch").count() == 1, f"{start} zählt als richtig")
+        dreh(3, d)
+        h.klick(".pr")
+        h.soll("links daneben" in h.text(".ma-echo"), "kein Tipp zum Übertrag")
+        h.schau(f"{steht()} falsch")
+        # Das nächste Rad mit den Pfeiltasten, das übernächste mit dem Finger
+        h.g.locator(F + ".fenster").nth(2).press("ArrowUp" if d > 0 else "ArrowDown")
+        r = h.g.locator(F + ".fenster").nth(1).bounding_box()
+        x, y = r["x"] + r["width"] / 2, r["y"] + r["height"] / 2
+        h.g.mouse.move(x, y)
+        h.g.mouse.down()
+        h.g.mouse.move(x, y + d * 40)
+        h.g.mouse.up()
+        if ziel[0] != start[0]:
+            dreh(0, d)
+        h.soll(steht() == ziel, f"Zählwerk zeigt {steht()} statt {ziel}")
+        h.klick(".pr")
+        h.schau(f"{ziel} richtig")
+        h.weiter()
+    h.klick(".ma-wahl button", 2)
+    h.schau("Frage falsch")
+    h.klick(".ma-wahl button", 1)
+    h.weiter()
+    h.zahl(1000)
+    h.schau("1000 falsch")
+    h.zahl(100)
+
+
+def muster(h, s):
+    tippe = lambda L: [h.klick(f"[data-i='{i}']") for i in L]
+    h.klick(".pr")
+    h.soll("Tippe auf die Felder" in h.text(".ma-echo"), "leerer Platz nicht gemeldet")
+    tippe([0, 1, 2, 3, 5, 10, 15])  # sieben Muscheln, aber die Ecke ist oben statt unten
+    h.klick(".pr")
+    h.soll("Anzahl stimmt" in h.text(".ma-echo"), "falsche Form nicht gemeldet")
+    h.schau("falsche Form")
+    tippe([1, 2, 3])
+    h.klick(".pr")
+    h.soll("4 Muscheln" in h.text(".ma-echo"), "falsche Anzahl nicht gemeldet")
+    tippe([16, 17, 18])
+    h.klick(".pr")
+    h.schau("Bild 4")
+    h.weiter()
+    for falsch, richtig in ((8, 9), (20, 19), (14, 15)):
+        h.zahl(falsch)
+        h.soll(h.g.locator(F + ".ma-hinweis.falsch").count() == 1, f"{falsch} zählt als richtig")
+        h.schau(f"{falsch} falsch")
+        h.zahl(richtig)
+        h.schau(f"{richtig} richtig")
+        if richtig != 15:
+            h.weiter()
+
+
+def tuersteher(h, s):
+    frag = lambda n: (h.g.locator(F + ".ma-form input").first.fill(str(n)), h.klick(".ma-form button"))
+    for ja, nein, falsch, richtig in (([9, 101, 13], [0, 1000, 44], 0, 1), ([5, 1000, 35], [0, 53, 7], 1, 2)):
+        frag("drei")
+        h.soll("nur Ziffern" in h.text(".ma-echo"), "Wort statt Zahl nicht gemeldet")
+        for n in ja + nein:
+            frag(n)
+            h.soll(("Ja" if n in ja else "Nein") in h.text(".ma-echo"), f"{n}: {h.text('.ma-echo')}")
+        h.soll(h.g.locator(F + ".an span").count() == 6 and h.g.locator(F + ".aus span").count() == 5, "Zahlen fehlen am Steg")
+        h.klick(".ma-wahl button", falsch)
+        h.schau("Regel falsch")
+        h.klick(".ma-wahl button", richtig)
+        h.schau("Regel richtig")
+        h.weiter()
+    h.klick(".ma-wahl button", 0)
+    h.schau("Punkte falsch")
+    h.klick(".ma-wahl button", 1)
+    h.weiter()
+    for i in (0, 1):
+        h.klick("[data-i]", i)
+    h.klick("button[type=submit]")
+    h.soll(h.g.locator(F + ".ma-hinweis.falsch").count() == 1, "33 und 50 zählt als richtig")
+    h.schau("Elemente falsch")
+    for i in (1, 2, 4):
+        h.klick("[data-i]", i)
+    h.klick("button[type=submit]")
+
+
+def schwarm(h, s):
+    ent = F + ".ma-ent"
+    h.g.evaluate("s => (document.querySelector(s).zeit = 400)", ent)
+    F_ = h.g.evaluate("s => document.querySelector(s).schwarm.F", ent)
+    n = sum(F_)
+    h.klick(".ma-los")
+    h.soll(h.g.locator(F + ".vogel").count() == n, "Vögel fehlen")
+    h.schau("Schwarm")
+    h.g.wait_for_timeout(600)
+    h.soll(h.g.locator(F + ".vogel").count() == 0, "Schwarm ist noch da")
+    h.zahl(60)
+    h.schau("Vermutung")
+    h.weiter()
+    for i in (0, 2):
+        h.klick("[data-g]", i)
+        h.soll(h.g.locator(F + ".ma-weiter").count() == 0, "schlechtes Gitter zählt")
+        h.schau(f"Gitter {i + 1}")
+    h.klick("[data-g]", 1)
+    h.schau("Gitter 2")
+    h.weiter()
+    mittel = n / 12
+    for i in (F_.index(min(F_)), F_.index(max(F_))):
+        h.klick(f"[data-f='{i}']")
+        h.soll(h.g.locator(F + ".ma-hinweis.falsch").count() == 1, f"Feld mit {F_[i]} Vögeln bei {mittel:.0f} im Mittel zählt")
+        h.schau(f"Feld {i + 1}")
+    i = min(range(12), key=lambda i: abs(F_[i] - mittel))
+    h.g.locator(F + f"[data-f='{i}']").focus()
+    h.g.keyboard.press("Enter")
+    h.zahl(F_[i] + 4)
+    h.schau("verzählt")
+    h.zahl(F_[i] + 1)  # eins daneben ist in Ordnung
+    h.schau("gezählt")
+    h.weiter()
+    h.zahl(F_[i] + 12)
+    h.schau("dazugezählt")
+    h.zahl(F_[i] * 12)
+    h.soll(str(n) in h.text(".ma-sprech"), "genaue Zahl fehlt")
+
+
+# ---------- Ankerplatz ----------
+def test(h, s):
+    g = h.g
+    n = len(s["themen"])
+
+    def durch():
+        for i, (name, *_) in enumerate(s["themen"]):
+            h.soll(name in h.text(".ma-thema"), f"Thema {i + 1} fehlt")
+            g.evaluate(ANTWORTE, [i % 3 == 0])
+            h.soll(h.g.locator(F + ".ma-weiter").count() == 1, "zweiter Versuch im Test")
+            h.schau(f"Aufgabe {i + 1}")
+            h.weiter()
+
+    h.soll(not h.bereit(), "schon gelöst")
+    durch()
+    falsch = [t for i, t in enumerate(s["themen"]) if i % 3 == 0]
+    h.soll(f"{n - len(falsch)} von {n}" in h.text(".ma-sprech"), "falsch gezählt")
+    h.soll(h.g.locator(F + ".ma-ergebnis .nein").count() == len(falsch), "Ergebnis stimmt nicht")
+    h.soll(h.bereit(), "Pfeil nicht bereit")
+    h.schau("Ergebnis")
+    # Jeder Weg vom Ergebnis führt zum passenden Hefteintrag oder zur Übung
+    for i, (name, was, _) in enumerate(falsch):
+        L = h.g.locator(F + ".ma-ergebnis .nein").nth(i).locator("a")
+        for j in range(L.count()):
+            m = re.fullmatch(r"#5-nat-(\d+)(?:-(\d+))?/(\d+)", L.nth(j).get_attribute("href"))
+            ziel = stunden(ALLE[int(m[1]) - 1])[int(m[2] or 1) - 1]["schritte"][int(m[3]) - 1]
+            art = "training" if L.nth(j).inner_text() == "Üben" else "heftseite"
+            h.soll(ziel["art"] == art and (art != "training" or ziel["was"] == was), f"{name}: {L.nth(j).inner_text()} führt zu {ziel['titel']}")
+        h.soll(L.last.inner_text() == "Üben", f"{name}: kein Weg zur Übung")
+    # Wer zum Üben geht und zurückkommt, findet sein Ergebnis wieder
+    h.g.locator(F + ".ma-ergebnis a").last.click()
+    h.g.wait_for_timeout(100)
+    h.soll(h.g.locator(F + ".ma-stufen").count() == 1, "Übung geht nicht auf")
+    h.g.go_back()
+    h.g.wait_for_timeout(150)
+    h.soll(h.g.locator(F + ".ma-ergebnis").count() == 1, "Ergebnis ist weg")
+    h.klick(".ma-aufgabe .knoepfe button")
+    h.soll(h.g.locator(F + ".ma-bojen .an").count() == 0, "neuer Test fängt nicht von vorn an")
+
+
+def zirkel(h, s):
+    g = h.g
+    U = [u for _, L in s["gruppen"] for u in L]
+    im_abschnitt = {x["was"] for k in ALLE[:8] for st in stunden(k) for x in st["schritte"] if x["art"] == "training"}
+    h.soll(sorted(U) == sorted(im_abschnitt), f"Zirkel und Kacheln passen nicht zusammen: {im_abschnitt ^ set(U)}")
+    h.schau("Auswahl")
+    h.soll(not h.bereit(), "schon gelöst")
+    g.locator(F + ".hilfe").click()
+    h.schau("Hilfe")
+    for i, u in enumerate(U):
+        name = g.evaluate("u => TRAINING.UEBUNGEN[u].titel", u)
+        h.klick(f"[data-u='{u}']")
+        h.soll(name in h.text(".ma-uebung"), f"{u}: falscher Name")
+        h.schau(name)
+        if not i:
+            g.locator(F + ".hilfe").click()
+            h.schau("Hilfe in der Übung")
+            for _ in range(5):
+                g.evaluate(ANTWORTE, [False])
+                h.weiter()
+            h.soll(h.bereit(), "Pfeil nicht bereit")
+        h.klick(".ma-zurwahl")
+    h.soll(f"1 von {len(U) * 3}" in h.text(".ma-summe"), "Stern nicht gezählt")
+    h.soll("★" in h.text(f"[data-u='{U[0]}'] .ma-sterne"), "Stern fehlt bei der Übung")
+
+
 def kette(h, s):
     for i, t in enumerate(s["kette"]):
         if "w" in t:
@@ -519,14 +749,22 @@ def karte(h, K):
     h.soll("★ 0" in g.locator(".mr-summe").inner_text() and g.evaluate("localStorage.length") == 0, "nicht alles gelöscht")
 
 
-SPRUNG = {"Entdecken": "entdecken", "Video": "kino", "Hefteintrag": "heftseite", "Übungen": "training", "Hausaufgabe": "blatt"}
+SPRUNG = {
+    "Entdecken": "entdecken",
+    "Video": "kino",
+    "Hefteintrag": "heftseite",
+    "Selbsttest": "test",
+    "Übungszirkel": "zirkel",
+    "Übungen": "training",
+    "Hausaufgabe": "blatt",
+}
 
 
 def start(h, ort, st):
     h.oeffne(ort, "start")
     h.schau("Start")
     namen = h.g.locator(F + ".mr-direkt .knoepfe button").all_inner_texts()
-    arten = {s["art"] for s in st["schritte"]}
+    arten = {s["art"] for s in st["schritte"] if s.get("zusatz") != "Für Schnelle"}
     h.soll([n for n, a in SPRUNG.items() if a in arten] == namen, f"Sprungknöpfe {namen}")
     for i, name in enumerate(namen):
         h.oeffne(ort, "start")

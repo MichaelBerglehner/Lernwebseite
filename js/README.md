@@ -131,16 +131,21 @@ Pythia versteht echtes Python, aber ohne Installation und ohne Internet: Alles h
 | Datei | Aufgabe |
 | --- | --- |
 | `zahl.js` | schreibt, liest und rundet Zahlen und macht Zahlwörter daraus. Kommt ohne Webseite aus |
-| `strahl.js` | zeichnet den Zahlenstrahl, auf Wunsch mit einem Fähnchen zum Ziehen |
+| `strahl.js` | zeichnet den Zahlenstrahl, auf Wunsch mit einem Fähnchen zum Ziehen, und Zahlenfolgen mit Bögen |
+| `raster.js` | streut viele Punkte oder Vögel und legt ein Zählgitter darüber, für das Schätzen |
+| `saeulen.js` | zeichnet Säulendiagramme |
 | `training.js` | Übungen mit drei Stufen: Tipp beim ersten Fehler, Lösung beim zweiten, dann neue Zahlen. Fünf richtige Antworten ergeben einen Stern. Dazu das Aufwärmen mit fünf schnellen Aufgaben |
-| `uebungen-5-nat.js` | die Übungen zu „Natürliche Zahlen“ in Klasse 5 mit ihren typischen Fehlern |
+| `uebungen-5-nat.js`, `uebungen-5-nat-folgen.js` | die Übungen zu „Natürliche Zahlen“ in Klasse 5 mit ihren typischen Fehlern. In der zweiten Datei stehen Folgen, Mengen, Schätzen und Säulendiagramm |
+| `ankerplatz.js` | Selbsttest und Übungszirkel am Ende eines Abschnitts. Der Test zeigt zu jedem Thema, ob es sitzt, und führt zu Hefteintrag und Übung |
 | `kino.js` | Video mit Fragen. YouTube wird erst nach einem Klick geladen |
 | `heft.js` | Hefteintrag mit Lücken, Zeile für Zeile aufdecken, drucken |
 | `entdecken.js` | der Rahmen für die Werkstätten: Sprechblase, Abschnitte, Hilfe |
-| `entdecken-5-nat.js` | die Werkstätten zu „Natürliche Zahlen“, zum Beispiel Muscheln packen oder die Stelle suchen, an der die Rundung kippt |
+| `entdecken-5-nat.js`, `entdecken-5-nat-folgen.js` | die Werkstätten zu „Natürliche Zahlen“, zum Beispiel Muscheln packen, das Zählwerk drehen oder die Stelle suchen, an der die Rundung kippt |
 | `reise.js` | die Seekarte über den Kacheln: Inseln, Schiff, Sterne, ein Knopf für jede Stunde, Merken im Browser |
 
 **Mehrere Stunden in einer Kachel:** In den Inhalten statt `schritte` eine Liste `stunden: [{ titel, start, material, lehrer, schritte }, ...]` angeben. Jede Stunde bekommt einen Knopf auf der Kachel und eine eigene Adresse, zum Beispiel `mathe.html#5-nat-6-2`. Das geht auch mit zehn Stunden.
+
+**Hefteintrag, Video oder mehr Übung?** Nicht jede Stunde hat alles. Einen Hefteintrag gibt es dort, wo im Schulbuch ein Merkkasten steht. Gehört der Eintrag zu zwei Kacheln, steht bei der anderen `eintrag: 2`, also die Nummer der Kachel, in der er zu finden ist. Von den Übungen aus führt dann ein Knopf dorthin.
 
 **Neue Übung:** In `uebungen-….js` mit `TRAINING.neu("kürzel", { titel, stufen: [f1, f2, f3] })` anmelden. Jede der drei Funktionen liefert eine Aufgabe mit neuen Zahlen. Oben in `training.js` steht, was eine Aufgabe enthalten kann. Danach in `tests/mathe-uebungen.js` eintragen, wie man sie nachrechnet.
 

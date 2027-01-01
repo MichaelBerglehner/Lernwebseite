@@ -3,7 +3,8 @@
    TRAINING.neu("runden", { titel, stufen: [f1, f2, f3] }) meldet eine Übung an. Jede Funktion liefert eine Aufgabe:
      f    Frage
      b    Bild darüber, zum Beispiel STRAHL.bild(...)
-     art  wie geantwortet wird (siehe FELDER weiter unten), ohne Angabe „zahl“
+     art  wie geantwortet wird (siehe FELDER weiter unten), ohne Angabe „zahl“. Bei „ungefaehr“ zählt jede Zahl
+          zwischen von und bis.
      a    Lösung
      e    Einheit hinter dem Feld
      w    Antworten zur Auswahl, a ist dann die Nummer der richtigen
@@ -19,6 +20,7 @@
      { art: "training", was: "runden", titel, info }               Übung mit drei Stufen
      { art: "warm", aus: [["runden", 0], ["mal"], ...], titel }    fünf schnelle Aufgaben gemischt. Kürzel ohne Stufe
                                                                    kommen aus js/spiele/aufgaben.js.
+   Selbsttest und Übungszirkel am Ende eines Abschnitts stehen in ankerplatz.js.
 
    TRAINING.stand ist { runden: [5, 2, 0] }: richtige Antworten je Stufe, höchstens 5. Nach jeder Änderung gibt es das
    Ereignis "uebung". Das nutzt die Seekarte (reise.js). */
@@ -43,6 +45,13 @@ const TRAINING = (() => {
      loese(el, t)          Lösung eintragen */
   const ZAHLFEHLER = "Schreib nur Ziffern, zum Beispiel 4700 oder 47 000.";
   const KNOPF = '<button type="submit">Prüfen</button>';
+  const ZEICHEN = {
+    "<": "kleiner als",
+    "=": "gleich",
+    ">": "größer als",
+    "∈": "ist Element von",
+    "∉": "ist kein Element von",
+  };
   const sperre = (el, an = true) =>
     el.querySelectorAll("input, button:not(.ma-weiter)").forEach(b => (b.disabled = an));
 
@@ -70,6 +79,19 @@ const TRAINING = (() => {
       loese(el, t) {
         const i = el.querySelector("input");
         i.value = de(t.a);
+        i.className = "ja";
+      },
+    },
+
+    // Schätzen: Jede Zahl zwischen von und bis ist richtig, a ist eine gute Lösung
+    ungefaehr: {
+      html: t => FELDER.zahl.html(t),
+      an: (el, t, pruef) =>
+        FELDER.zahl.an(el, t, (gut, n) => pruef(gut == null ? null : n >= t.von && n <= t.bis, n)),
+      zeig: el => FELDER.zahl.zeig(el),
+      loese(el, t) {
+        const i = el.querySelector("input");
+        if (i.classList.contains("nein") || !i.value) i.value = de(t.a);
         i.className = "ja";
       },
     },
@@ -147,10 +169,10 @@ const TRAINING = (() => {
       loese: (el, t) => el.querySelectorAll(".ma-wahl button")[t.a].classList.add("ja"),
     },
 
-    // Kleiner, größer, gleich: links, rechts und a als Zeichen
+    // Ein Zeichen dazwischen: links, rechts und a als Zeichen. z sind die Zeichen zur Auswahl, sonst <, = und >
     zeichen: {
       html: t =>
-        `<div class="ma-vergleich"><b>${t.links}</b><span class="ma-loch">?</span><b>${t.rechts}</b></div><div class="ma-wahl ma-vgl">${["<", "=", ">"].map(z => `<button type="button" data-z="${z}" aria-label="${{ "<": "kleiner als", "=": "gleich", ">": "größer als" }[z]}">${z.replace("<", "&lt;")}</button>`).join("")}</div>`,
+        `<div class="ma-vergleich"><b>${t.links}</b><span class="ma-loch">?</span><b>${t.rechts}</b></div><div class="ma-wahl ma-vgl">${(t.z || ["<", "=", ">"]).map(z => `<button type="button" data-z="${z}" aria-label="${ZEICHEN[z]}">${z.replace("<", "&lt;")}</button>`).join("")}</div>`,
       an(el, t, pruef) {
         el.querySelectorAll(".ma-vgl button").forEach(
           b =>
@@ -333,7 +355,7 @@ const TRAINING = (() => {
       if (v >= versuche) {
         return schluss(
           false,
-          sprich("deka-schreibt", `<b>${t.w ? "Darum:" : "So geht es:"}</b> ${t.l}`, knopf, "loes"),
+          sprich("deka-schreibt", `<b>${t.w || t.z ? "Darum:" : "So geht es:"}</b> ${t.l}`, knopf, "loes"),
         );
       }
       sag(sprich(aus(["deka", "ham-denkt"]), `<b>Noch nicht.</b> ${tippZu(t, w)}`, "", "tipp"));
@@ -347,8 +369,11 @@ const TRAINING = (() => {
   }
 
   const frageKurz = t => t.f + (t.links ? ` ${t.links} ? ${t.rechts}` : "");
+  const einmal = t => (t.w || t.z)?.length == 2;
 
   /* ---------- Übung mit drei Stufen ---------- */
+  const KASTEN = `<div class="ma-training"><div class="ma-kopf"><div class="ma-stufen" role="group" aria-label="Stufe">${STUFEN.map((n, i) => `<button type="button" aria-pressed="false"><i>${"★".repeat(i + 1)}</i>${n}</button>`).join("")}</div><p class="ma-bojen" role="img"></p></div><div class="ma-aufgabe"></div></div>`;
+
   function uebe(el, s, gut) {
     const wurzel = el.querySelector(".ma-training");
     const id = s.was;
@@ -389,7 +414,7 @@ const TRAINING = (() => {
       t = MZ.bis(U.stufen[stufe], x => frageKurz(x) + (x.b || "") != letzte);
       letzte = frageKurz(t) + (t.b || "");
       stelle(ort, t, {
-        versuche: t.w?.length == 2 ? 1 : 2, // bei zwei Antworten wäre die zweite geschenkt
+        versuche: einmal(t) ? 1 : 2, // bei zwei Antworten wäre die zweite geschenkt
         weiter: () => (S[stufe] >= ZIEL && ort.dataset.voll ? geschafft() : naechste()),
         fertig(ok) {
           delete ort.dataset.voll;
@@ -500,8 +525,7 @@ const TRAINING = (() => {
     name: "Übe",
     pruefbar: true,
     folie: "aufgaben",
-    html: () =>
-      `<div class="ma-training"><div class="ma-kopf"><div class="ma-stufen" role="group" aria-label="Stufe">${STUFEN.map((n, i) => `<button type="button" aria-pressed="false"><i>${"★".repeat(i + 1)}</i>${n}</button>`).join("")}</div><p class="ma-bojen" role="img"></p></div><div class="ma-aufgabe"></div></div>`,
+    html: () => KASTEN,
     aktiv: (el, s, h, gut) => uebe(el, s, gut),
     tipps: () => TIPPS,
   });
@@ -516,5 +540,5 @@ const TRAINING = (() => {
     tipps: () => [TIPPS[0]],
   });
 
-  return { neu, UEBUNGEN, FELDER, stand, standVon, ZIEL, stelle, sprich };
+  return { neu, UEBUNGEN, FELDER, stand, standVon, ZIEL, KASTEN, TIPPS, stelle, uebe, bojen };
 })();

@@ -195,6 +195,8 @@ const REISE = o => {
       ["Entdecken", finde(st, s => s.art == "entdecken" && !s.zusatz)],
       ["Video", finde(st, s => s.art == "kino" || s.art == "film")],
       ["Hefteintrag", finde(st, s => s.art == "heftseite")],
+      ["Selbsttest", finde(st, s => s.art == "test")],
+      ["Übungszirkel", finde(st, s => s.art == "zirkel")],
       ["Übungen", finde(st, s => s.art == "training")],
       ["Hausaufgabe", finde(st, s => s.zusatz == "Hausaufgabe")],
     ].filter(z => z[1]);
@@ -235,8 +237,10 @@ const REISE = o => {
 
   const kachel = n => {
     if (fehlt(n)) return "Kommt bald";
-    const [da, alle] = sterne(stunden(K[n - 1]));
-    return !alle ? "Video" : da ? `★ ${da} von ${alle}` : "";
+    const S = stunden(K[n - 1]);
+    const [da, alle] = sterne(S);
+    if (alle) return da ? `★ ${da} von ${alle}` : "";
+    return S.some(st => st.schritte.some(s => s.art == "test")) ? "Selbsttest" : "Video";
   };
 
   T.extras = { oben, kachel, schluss, an, start, merkt: () => merkt };
