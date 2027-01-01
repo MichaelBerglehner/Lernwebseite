@@ -448,7 +448,7 @@
       `Ein Text mal eine ganze Zahl geht: ${c('"-" * 20')}. Zum Rechnen brauchst du ${c("int(…)")} oder ${c("float(…)")}`,
     ],
     "vergleich-art": d => [
-      `Ich soll ${art(d.a)} mit ${art(d.b)} vergleichen. Was davon größer ist, kann niemand sagen.`,
+      `Ich soll ${art(d.a)} und ${art(d.b)} vergleichen. Was davon größer ist, kann niemand sagen.`,
       d.a == "str" || d.b == "str"
         ? `Eingaben sind immer Text. Mach mit ${c("int(…)")} eine Zahl daraus, bevor du vergleichst.`
         : "Auf beiden Seiten muss etwas Vergleichbares stehen.",

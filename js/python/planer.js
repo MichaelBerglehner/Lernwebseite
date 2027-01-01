@@ -5,6 +5,8 @@
      loesung    Python-Text. Seine Bausteine liegen durcheinander bereit und müssen an die richtige Stelle.
                 Eine Liste mit mehreren Texten erlaubt mehrere Lösungen, die Bausteine kommen aus dem ersten.
      falsch     überzählige Bausteine: [{ a: "aus", t: "Ausgabe: 5" }]
+     bausteine  statt loesung: alle Bausteine in dieser Reihenfolge, [{ a: "mal", t: "Wiederhole 5-mal" }, …]. Dann kann
+                niemand prüfen, ob der Plan stimmt, auch die Werkstatt nicht (Leistungsnachweise)
      frei       true: leere Bausteine zum Selbstbeschriften. muss: ["wenn", "ein"] sagt, was vorkommen soll
      weiter     Schlüssel eines Programms: Ein Knopf legt das Python-Gerüst dort ab, zum Beispiel "projekt"
      nachher    Funktion, die danach läuft (pythonwerkstatt.html) */
@@ -34,15 +36,18 @@ const PLANER = (el, s, { gut = () => {}, ort = "", folie } = {}) => {
     a: k.a,
     t: k.t,
     ...(k.f && { f: k.f }),
-    ...(k.a == "wenn" ? { ja: [], nein: [] } : k.S ? { S: [] } : {}),
+    ...(k.a == "wenn" ? { ja: [], nein: [] } : k.S || ["mal", "solange"].includes(k.a) ? { S: [] } : {}),
   });
   const flach = S => S.flatMap(k => [nackt(k), ...flach(k.ja || k.S || []), ...flach(k.nein || [])]);
   const aus = t => PLAN.ausPython(PY.lies(t), t)[0].S;
   const loesungen = s.loesung ? [s.loesung].flat().map(aus) : [];
   const alle = s.frei
     ? []
-    : [...flach(loesungen[0]), ...(s.falsch || []).map(nackt)].map((k, i) => ({ ...k, nr: i }));
-  const reihe = planMisch(alle);
+    : (s.bausteine?.map(nackt) || [...flach(loesungen[0]), ...(s.falsch || []).map(nackt)]).map((k, i) => ({
+        ...k,
+        nr: i,
+      }));
+  const reihe = s.bausteine ? alle : planMisch(alle);
   const platz = "plan:" + (s.speicher || ort);
 
   let S = [];
@@ -64,7 +69,7 @@ const PLANER = (el, s, { gut = () => {}, ort = "", folie } = {}) => {
     .join(
       "",
     )}</div><b class="pyp-kopf">${s.frei ? "Bausteine" : "Diese Bausteine liegen bereit"}</b><div class="pyp-lager"></div></div>
-<div class="pyp-rechts"><div class="pyp-werk"><button type="button" data-v="struktogramm">Struktogramm</button><button type="button" data-v="ablauf">Ablaufplan</button><button type="button" data-v="pseudo">Pseudocode</button><button type="button" class="pyp-zurueck" title="Rückgängig" aria-label="Rückgängig">${PYWERKSTATT.ZEICHEN.zurueck}</button><button type="button" class="pyp-bild" title="Als Bild speichern" aria-label="Als Bild speichern">${PYWERKSTATT.ZEICHEN.speichern}</button></div><div class="pyp-feld"></div><div class="pyp-wahl" hidden></div><div class="pyw-tipp"></div><div class="pyp-unten"><button type="button" class="pr"${s.frei ? " hidden" : ""}>Prüfen</button>${s.weiter ? '<button type="button" class="pyp-weiter hell">Als Python-Gerüst übernehmen</button>' : ""}<div class="antwort" role="status"></div></div></div>`;
+<div class="pyp-rechts"><div class="pyp-werk"><button type="button" data-v="struktogramm">Struktogramm</button><button type="button" data-v="ablauf">Ablaufplan</button><button type="button" data-v="pseudo">Pseudocode</button><button type="button" class="pyp-zurueck" title="Rückgängig" aria-label="Rückgängig">${PYWERKSTATT.ZEICHEN.zurueck}</button><button type="button" class="pyp-bild" title="Als Bild speichern" aria-label="Als Bild speichern">${PYWERKSTATT.ZEICHEN.speichern}</button></div><div class="pyp-feld"></div><div class="pyp-wahl" hidden></div><div class="pyw-tipp"></div><div class="pyp-unten"><button type="button" class="pr"${s.frei || s.bausteine ? " hidden" : ""}>Prüfen</button>${s.weiter ? '<button type="button" class="pyp-weiter hell">Als Python-Gerüst übernehmen</button>' : ""}<div class="antwort" role="status"></div></div></div>`;
   const q = x => el.querySelector(x);
   const tippfeld = folie?.querySelector(".tippfeld");
   if (tippfeld) q(".pyw-tipp").append(tippfeld); // wie in der Werkstatt: Tipps stehen unten, nicht in der Kopfzeile

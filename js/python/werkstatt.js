@@ -2,7 +2,11 @@
    rechts Editor, Gedächtnis und Pythia.
 
    PYWERKSTATT.bau(Element, Schritt, { gut, ort, folie, frei }) baut eine Aufgabe auf. Die Angaben zu einem Schritt stehen
-   in aufgabe.js. Mit frei: true gibt es keine Aufgabe (pythonwerkstatt.html, siehe frei.js). */
+   in aufgabe.js. Mit frei: true gibt es keine Aufgabe (pythonwerkstatt.html, siehe frei.js).
+
+   Für Leistungsnachweise hat der Schritt { frei: true, pruefung: true }: Pythia nennt dann nur den Fehler, ohne Tipps und
+   Hinweise. Plan, Öffnen und Speichern fehlen, den Spickzettel gibt es mit spick: 12. Mit sperre(Baum) lässt sich ein
+   Programm ablehnen: Gibt die Funktion einen Satz zurück, sagt ihn Pythia, statt zu starten. */
 const PYWERKSTATT = (() => {
   const { esc } = PY;
   // Millisekunden für einen Schritt. Beim Hasen läuft das Programm ohne Pause und ohne Erklärung
@@ -65,13 +69,14 @@ const PYWERKSTATT = (() => {
     let setzt = false; // Text kommt vom Programm, nicht von der Tastatur
     let tippte = false;
 
-    el.className = `pyw${vorhersage ? " vorhersage" : ""}${frei ? " frei" : ""}`;
+    el.className = `pyw${vorhersage ? " vorhersage" : ""}${frei ? " frei" : ""}${s.pruefung ? " pruefung" : ""}`;
     el.innerHTML = `<div class="pyw-links"><div class="pyw-reiter" role="tablist">${[
       ["aufgabe", frei ? "Beispiele" : "Aufgabe"],
       ...(frei ? [["lauf", "Ausgabe"]] : []), // Ohne Aufgabe bekommt die Bühne beim Start die ganze Höhe
       ["plan", "Plan"],
       ["spick", "Spickzettel"],
     ]
+      .filter(([r]) => !s.pruefung || r == "aufgabe" || (r == "spick" && s.spick))
       .map(
         ([r, t], i) => `<button type="button" role="tab" data-r="${r}" aria-selected="${!i}">${t}</button>`,
       )
@@ -392,7 +397,8 @@ const PYWERKSTATT = (() => {
       const hier = E.feld.value.slice(0, E.feld.selectionStart).split("\n").length;
       let H = [];
       try {
-        H = PY.hinweise(PY.lies(E.text)).map(h => h.zeile);
+        const baum = PY.lies(E.text);
+        H = s.pruefung ? [] : PY.hinweise(baum).map(h => h.zeile);
       } catch (e) {
         if (!(e instanceof PY.Fehler)) throw e;
         if (e.code != "luecke") H = [e.zeile];
@@ -496,9 +502,11 @@ const PYWERKSTATT = (() => {
         if (!(e instanceof PY.Fehler)) throw e;
         return offen(text) || zeigFehler(e);
       }
+      const nein = s.sperre?.(baum);
+      if (nein) return sagt(nein, "acht");
       if (frei && reiter == "aufgabe") zeigReiter("lauf");
       // Ohne feste Aufgabe richtet sich die Bühne nach dem Programm: import turtle holt Hilde
-      if (frei || s.frei) {
+      if ((frei || s.frei) && !s.pruefung) {
         const M = new Set();
         PY.jeder(baum.rumpf, k => {
           if (k.t == "import") k.M.forEach(m => M.add(m.n));
@@ -545,7 +553,7 @@ const PYWERKSTATT = (() => {
             .slice(0, f.zeile - 1)
             .join("\n").length,
         );
-        return sagt(`<b>Zeile ${f.zeile}:</b> ${x.t} ${x.h}`, "acht");
+        return sagt(`<b>Zeile ${f.zeile}:</b> ${x.t}${s.pruefung ? "" : " " + x.h}`, "acht");
       }
       if (f.zeile) {
         const Q = Z.length ? Z : quelle().split("\n");
@@ -577,14 +585,14 @@ const PYWERKSTATT = (() => {
         malSpeicher(F.L, true);
       }
       let neu = "";
-      if (x.k) {
+      if (x.k && !s.pruefung) {
         PYSTAND.kaefer[x.k] = (PYSTAND.kaefer[x.k] || 0) + 1;
         if (PYSTAND.kaefer[x.k] == 1)
           neu = `<span class="pyw-kaefer"><img src="${PYSTAND.bild("kaefer-" + x.k)}" alt=""> Neu in Eckis Käfersammlung: <b>${PY.KAEFER[x.k].n}</b></span>`;
         PYSTAND.merken();
       }
       sagt(
-        `<b>${f.zeile ? `Zeile ${f.zeile}: ` : ""}${x.t}</b> ${x.h}<small>${esc(x.original)}</small>${neu}`,
+        `<b>${f.zeile ? `Zeile ${f.zeile}: ` : ""}${x.t}</b> ${s.pruefung ? "" : x.h}<small>${esc(x.original)}</small>${neu}`,
         "fehler",
       );
     }
@@ -594,6 +602,7 @@ const PYWERKSTATT = (() => {
       const t = T();
       const text = quelle();
       if (offen(text)) return;
+      if (s.pruefung) return sagt("Fertig, kein Fehler. Ob das Ergebnis stimmt, musst du selbst prüfen.");
       const H = PY.hinweise(PY.lies(text));
       E.marke(
         H.map(h => h.zeile),
@@ -1012,6 +1021,7 @@ const PYWERKSTATT = (() => {
     };
     if (vorhersage || s.modus == "puzzle")
       [".pyw-oeffnen", ".pyw-zurueck", ".pyw-vor", ".pyw-anfang"].forEach(x => (q(x).hidden = true));
+    if (s.pruefung) [".pyw-oeffnen", ".pyw-speichern"].forEach(x => (q(x).hidden = true));
     q(".pyw-datei").textContent = dateiname() + ".py";
     el.addEventListener("keydown", e => {
       if (e.key == "F5" || (e.key == "Enter" && (e.ctrlKey || e.metaKey))) {
