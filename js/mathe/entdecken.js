@@ -9,9 +9,12 @@
      B.sag("deka", "Text")      Sprechblase
      B.weiter("Weiter")         Knopf für die nächste Phase zeigen
      B.frage({...})             eine Aufgabe wie in training.js stellen, danach kommt der Knopf von selbst
+     B.tipp("Text")             steht hinter dem Hilfe-Knopf, solange diese Phase läuft. B.frage nimmt dafür h.
    In der letzten Phase gilt die Seite als gelöst.
 
-   „kette“ stellt feste Aufgaben nacheinander: { was: "kette", wer: "ham", sagt: "…", aufgaben: [...], ende: "…" } */
+   „kette“ stellt feste Aufgaben nacheinander:
+     { art: "entdecken", was: "kette", wer: "ham", sagt: "…", kette: [Aufgabe, ...], ende: ["alba", "…"], schluss: "HTML" }
+     Aufgabe wie in training.js. dann: ["deka", "…"] ändert danach die Sprechblase. */
 const ENTDECKEN = (() => {
   const F = "bilder/mathe/figuren/";
   const WERK = {};
@@ -25,12 +28,17 @@ const ENTDECKEN = (() => {
     const ort = el.querySelector(".ma-ort");
     const unten = el.querySelector(".ma-unten");
     let n = -1;
+    let tipp = "";
+    el.tipp = () => tipp || "Hier seid ihr fertig. Der Pfeil bringt euch weiter.";
 
     const B = {
       sag(wer, text) {
         el.querySelector(".ma-sprech img").src = `${F}${wer}.svg`;
         el.querySelector(".ma-sprech p").innerHTML = text;
         passt();
+      },
+      tipp(text) {
+        tipp = text;
       },
       weiter(text = "Weiter") {
         unten.querySelector("button")?.remove();
@@ -43,6 +51,7 @@ const ENTDECKEN = (() => {
       // t ist eine Aufgabe wie in training.js. gut und schlecht: Sätze für die Sprechblase danach
       frage(t, { platz = ort, danach } = {}) {
         const f = TRAINING.FELDER[t.art || (t.w ? "wahl" : "zahl")];
+        tipp = t.h;
         platz.innerHTML = `${t.f ? `<p class="ma-ef">${t.f}</p>` : ""}<div class="ma-antwort">${f.html(t)}</div><div class="ma-echo" role="status"></div>`;
         const q = platz.querySelector(".ma-antwort");
         const echo = platz.querySelector(".ma-echo");
@@ -64,8 +73,9 @@ const ENTDECKEN = (() => {
           }
           zu = true;
           f.loese(q, t);
+          tipp = "";
           q.querySelectorAll("input, button").forEach(b => (b.disabled = true));
-          echo.innerHTML = ok ? "" : `<p class="ma-hinweis">${t.l || "So wäre es richtig gewesen."}</p>`;
+          echo.innerHTML = ok || t.l == "" ? "" : `<p class="ma-hinweis">${t.l || "So ist es richtig."}</p>`;
           danach?.(ok, w);
           passt();
         });
@@ -79,8 +89,12 @@ const ENTDECKEN = (() => {
     function geh() {
       n++;
       unten.querySelector("button")?.remove();
-      unten.querySelectorAll(".ma-punkte i").forEach((p, i) => (p.className = i < n ? "an" : i == n ? "da" : ""));
+      unten
+        .querySelectorAll(".ma-punkte i")
+        .forEach((p, i) => (p.className = i < n ? "an" : i == n ? "da" : ""));
       ort.innerHTML = "";
+      tipp = "";
+      el.closest(".folie")?.querySelector(".hilfe")?.zurueck?.(); // ein offener Tipp gehört zur alten Phase
       phasen[n](ort, B);
       if (n == phasen.length - 1) gut();
       passt();
@@ -93,7 +107,7 @@ const ENTDECKEN = (() => {
     buehne(
       el,
       [
-        ...s.aufgaben.map((t, i) => (ort, B) => {
+        ...s.kette.map((t, i) => (ort, B) => {
           const [wer, text] = t.sagt || (i ? [] : [s.wer, s.sagt]);
           if (wer) B.sag(wer, text);
           ort.innerHTML = `${t.b ? `<div class="ma-bild">${t.b}</div>` : ""}<div class="ma-platz"></div>`;
@@ -120,6 +134,7 @@ const ENTDECKEN = (() => {
     folie: "werkzeug",
     html: () => '<div class="ma-ent"></div>',
     aktiv: (el, s, h, gut) => WERK[s.was](el.querySelector(".ma-ent"), s, gut),
+    tipps: () => [e => e.querySelector(".ma-ent").tipp()],
   });
 
   return { neu, buehne };

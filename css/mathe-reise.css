@@ -1,0 +1,236 @@
+/* Übersicht eines Lernbereichs in Mathematik: Seekarte mit Inseln, Schiff und Crew. Dazu die Sprungknöpfe auf der Startseite
+   einer Kachel und die Sterne auf der letzten Seite. Das Programm dazu ist js/mathe/reise.js. */
+
+.mr {
+  margin-bottom: 22px;
+  overflow: hidden;
+  border: 3px solid var(--ink);
+  border-radius: 18px;
+  background: #fff;
+}
+
+.mr-karte,
+.mr-meer {
+  position: relative;
+}
+
+.mr-karte {
+  border-bottom: 3px solid var(--ink);
+  background: #8fd3ef;
+}
+
+.mr-meer > img:first-child {
+  display: block;
+  width: 100%;
+}
+
+.mr-schiff {
+  position: absolute;
+  width: 8.6%;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .mr-schiff {
+    transition:
+      left 0.9s ease-in-out,
+      top 0.9s ease-in-out;
+  }
+}
+
+/* Namensschilder auf der Karte sind Knöpfe */
+.mr-namen button {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  display: grid;
+  width: max-content;
+  min-height: 46px;
+  padding: 3px 12px 4px;
+  border: 3px solid var(--ink);
+  border-radius: 12px;
+  background: #fff;
+  color: var(--ink);
+  font-size: 13px;
+  line-height: 1.25;
+  text-align: center;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.mr-namen b {
+  font-size: 16px;
+}
+
+.mr-namen button:hover {
+  background: #fff6c9;
+}
+
+.mr-namen button[aria-pressed="true"] {
+  background: #ffe14d;
+}
+
+.mr-text {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr));
+  gap: 18px 40px;
+  align-items: center;
+  padding: 20px 24px 22px;
+}
+
+.mr-text h3 {
+  margin-bottom: 8px;
+  font-size: 25px;
+}
+
+.mr-summe {
+  margin-top: 10px;
+}
+
+.mr-summe b {
+  padding: 2px 10px;
+  border-radius: 99px;
+  background: var(--ink);
+  color: #ffd21f;
+}
+
+.mr .li-merk {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  margin-top: 4px;
+  font-size: 15px;
+}
+
+.mr .li-merk input {
+  width: 20px;
+  height: 20px;
+  margin: 0;
+  accent-color: var(--fach);
+}
+
+.mr-crew {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.mr-crew li {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-size: 16px;
+  line-height: 1.4;
+}
+
+.mr-crew img {
+  flex: none;
+  width: 66px;
+  height: 62px;
+  object-fit: contain;
+}
+
+/* Name der Insel über ihren Kacheln */
+.mr-hier {
+  margin-bottom: 14px;
+}
+
+.mr-hier h3 {
+  font-size: 25px;
+}
+
+.mr-hier span {
+  color: #4a555a;
+}
+
+.mr-hier span::before {
+  content: "· ";
+}
+
+/* ---------- Startseite einer Kachel ---------- */
+.mr-direkt {
+  margin-top: 18px;
+}
+
+.mr-direkt .knoepfe {
+  margin-top: 8px;
+}
+
+.inhalt .mr-direkt button {
+  min-height: 44px;
+  padding: 4px 16px;
+  font-size: 16px;
+}
+
+.mr-lehrer {
+  font-size: 0.84em;
+  color: #3c474c;
+}
+
+/* ---------- Letzte Seite einer Kachel ---------- */
+.mr-ende {
+  margin-block: 12px;
+}
+
+.mr-ende ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 7px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.inhalt .mr-ende button {
+  display: grid;
+  min-height: 44px;
+  padding: 2px 13px 4px;
+  border: 3px solid var(--ink);
+  color: var(--ink);
+  font-size: 15px;
+  line-height: 1.3;
+}
+
+.inhalt .mr-ende button:hover {
+  background: #fff6c9;
+}
+
+.mr-ende span {
+  color: #d99a00;
+  font-size: 1.15em;
+  letter-spacing: 0.06em;
+}
+
+.mr-ende i {
+  color: #c9d0d3;
+  font-style: normal;
+}
+
+/* Kleiner Bildschirm: Die Namen stehen unter der Karte */
+@media (max-width: 860px) {
+  .mr-namen {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    padding: 12px;
+    border-top: 3px solid var(--ink);
+    background: #fff;
+  }
+
+  .mr-namen button {
+    position: static;
+    flex: 1 1 auto;
+    transform: none;
+  }
+
+  .mr-schiff {
+    width: 13%;
+  }
+
+  .mr-text {
+    padding: 16px 16px 18px;
+  }
+}

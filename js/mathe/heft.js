@@ -13,15 +13,13 @@
   const { misch } = MZ;
 
   const bunt = t =>
-    t
-      .replace(/\{([bgp]):([^{}]*)\}/g, '<b class="f$1">$2</b>')
-      .replace(
-        /\[\[(.*?)\]\]/g,
-        (_, w) =>
-          `<span class="ma-luecke" data-a="${w.split("|")[0]}">${misch(w.split("|"))
-            .map(x => `<button type="button">${x}</button>`)
-            .join("<i>/</i>")}</span>`,
-      );
+    t.replace(/\{([bgp]):([^{}]*)\}/g, '<b class="f$1">$2</b>').replace(
+      /\[\[(.*?)\]\]/g,
+      (_, w) =>
+        `<span class="ma-luecke" data-a="${w.split("|")[0]}">${misch(w.split("|"))
+          .map(x => `<button type="button">${x}</button>`)
+          .join("<i>/</i>")}</span>`,
+    );
 
   const heute = () => {
     const d = new Date();
@@ -40,7 +38,9 @@
               ? `<div class="zl ma-heftbild">${z.bild}</div>`
               : zeile(z.text),
       )
-      .join("")}</div><div class="pruefzeile ma-heftknopf"><button type="button" class="hell" data-z>Zeile für Zeile</button><button type="button" class="hell" data-d>Drucken</button><div class="antwort" role="status"></div></div></div>`;
+      .join(
+        "",
+      )}</div><div class="pruefzeile ma-heftknopf"><button type="button" class="hell" data-z>Zeile für Zeile</button><button type="button" class="hell" data-d>Drucken</button><div class="antwort" role="status"></div></div></div>`;
 
   function aktiv(el, s, gut) {
     const L = [...el.querySelectorAll(".ma-luecke")];
@@ -74,7 +74,9 @@
     );
     const zeig = () => {
       Z.forEach((z, i) => z.classList.toggle("zu", i >= n));
-      el.querySelectorAll(".ma-kasten").forEach(c => c.classList.toggle("zu", !c.querySelector(".zl:not(.zu)")));
+      el.querySelectorAll(".ma-kasten").forEach(c =>
+        c.classList.toggle("zu", !c.querySelector(".zl:not(.zu)")),
+      );
       k.textContent = n < Z.length ? "Nächste Zeile" : "Zeile für Zeile";
     };
     k.onclick = () => {
@@ -96,5 +98,8 @@
     folie: "heft",
     html,
     aktiv: (el, s, h, gut) => aktiv(el, s, gut),
+    tipps: () => [
+      "Tippt ein Wort in den gestrichelten Feldern an. Das falsche wird durchgestrichen. „Zeile für Zeile“ deckt den Eintrag ab, dann schreiben alle im selben Tempo mit.",
+    ],
   });
 }

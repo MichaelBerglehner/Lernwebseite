@@ -5,6 +5,7 @@ Diese Dateien machen aus den Inhalten die fertigen Seiten. Oben in jeder Datei s
 | Ordner | Wofür? |
 | --- | --- |
 | `lernen/` | Kacheln, Aufgaben und Seitenansicht für Mathematik, Informatik und das Prüfungstraining. `lernstand.js` merkt sich angefangene Stunden, im Browser oder in ByCS |
+| `mathe/` | Unterrichtsstunden in Mathematik: Zahlenstrahl, Übungen mit drei Stufen, Videos mit Fragen, Hefteinträge, Werkstätten zum Entdecken und die Seekarte |
 | `tippen/` | der Tippberg in Modul 1.1 und der Tipptest |
 | `bloecke/` | Modul 1.2: Blockwerkstatt mit Python-Ansicht, virtueller und echter Ardubot, Ardubot-Führerschein |
 | `python/` | Modul 2.6.1: die Python-Werkstatt mit eigenem Python, Schildkröte, Futterroboter und Terrarium, dazu Struktogramme |
@@ -106,6 +107,26 @@ Pythia versteht echtes Python, aber ohne Installation und ohne Internet: Alles h
 **Eine Erklärung ändern:** In `pythia.js` nach dem Wortlaut suchen. Dahinter steht, was hilft.
 
 **Neuer Befehl für Happs, Hilde oder das Terrarium:** In `buehne.js` bei `PY.module` eintragen, die Erklärung für den Plan bei `RUF` in `plan.js`.
+
+## mathe
+
+| Datei | Aufgabe |
+| --- | --- |
+| `zahl.js` | schreibt, liest und rundet Zahlen und macht Zahlwörter daraus. Kommt ohne Webseite aus |
+| `strahl.js` | zeichnet den Zahlenstrahl, auf Wunsch mit einem Fähnchen zum Ziehen |
+| `training.js` | Übungen mit drei Stufen: Tipp beim ersten Fehler, Lösung beim zweiten, dann neue Zahlen. Fünf richtige Antworten ergeben einen Stern. Dazu das Aufwärmen mit fünf schnellen Aufgaben |
+| `uebungen-5-nat.js` | die Übungen zu „Natürliche Zahlen“ in Klasse 5 mit ihren typischen Fehlern |
+| `kino.js` | Video mit Fragen. YouTube wird erst nach einem Klick geladen |
+| `heft.js` | Hefteintrag mit Lücken, Zeile für Zeile aufdecken, drucken |
+| `entdecken.js` | der Rahmen für die Werkstätten: Sprechblase, Abschnitte, Hilfe |
+| `entdecken-5-nat.js` | die Werkstätten zu „Natürliche Zahlen“, zum Beispiel Muscheln packen oder die Stelle suchen, an der die Rundung kippt |
+| `reise.js` | die Seekarte über den Kacheln: Inseln, Schiff, Sterne, Merken im Browser |
+
+**Neue Übung:** In `uebungen-….js` mit `TRAINING.neu("kürzel", { titel, stufen: [f1, f2, f3] })` anmelden. Jede der drei Funktionen liefert eine Aufgabe mit neuen Zahlen. Oben in `training.js` steht, was eine Aufgabe enthalten kann. Danach in `tests/mathe-uebungen.js` eintragen, wie man sie nachrechnet.
+
+**Typischer Fehler mit eigenem Tipp:** In der Aufgabe bei `x` eine Zeile ergänzen: `[falsche Antwort, "Tipp"]`.
+
+**Neue Werkstatt:** In `entdecken-….js` mit `ENTDECKEN.neu("kürzel", …)` anmelden. Reicht eine feste Reihe von Fragen, geht es ohne Programm mit `was: "kette"` direkt in den Inhalten.
 
 ## netz
 
@@ -301,4 +322,4 @@ Die Produktakte funktioniert wie die Projektmappe aus Modul 2.8.5, nur gehört s
 
 - Die Seiten laden die Dateien in einer festen Reihenfolge, sie steht unten in jeder HTML-Datei.
 - Hinter jedem Namen steht dort eine Versionsnummer, zum Beispiel `?v=82`. Zählt man sie überall hoch, holen sich alle Browser sofort die neue Fassung. Ohne das dauert es bis zu zehn Minuten.
-- Nichts wird verschickt. Auf dem Gerät speichern nur der Tippberg (Spielstand), die Linie 1.7 (Stempel), der Ardubot-Führerschein (Felder, Sterne, Programme), das Studio GBR (Aufträge, Tempo, Sterne), die Pixakothek (Bilder, Spuren), das Café Kabelsalat (Teile, Farben), die Vogelpost, die Bienen-AG, der Dschungel, die Murmelbahn, das Murmelrennen, das Erfinderwerk, die Weltraum-AG und der Bau (Stunden), die Eisdiele (Stunden, bestes Tempo), die Reptilienstation und die Python-Werkstatt (Sterne, Käfer, Programme, Projekt) und das Üben für die Mathematikprüfung (Fahnen) etwas, und auch das nur, wenn man das Häkchen dafür setzt. Mit dem Häkchen merkt sich `lernen/lernstand.js` auch angefangene Stunden. Steckt ein Modul in einem Lernpaket, geht der Stand an den ByCS-Kurs, und auf dem Gerät bleibt nichts. Videos von YouTube laden erst nach einem Klick.
+- Nichts wird verschickt. Auf dem Gerät speichern nur der Tippberg (Spielstand), die Linie 1.7 (Stempel), der Ardubot-Führerschein (Felder, Sterne, Programme), das Studio GBR (Aufträge, Tempo, Sterne), die Pixakothek (Bilder, Spuren), das Café Kabelsalat (Teile, Farben), die Vogelpost, die Bienen-AG, der Dschungel, die Murmelbahn, das Murmelrennen, das Erfinderwerk, die Weltraum-AG und der Bau (Stunden), die Eisdiele (Stunden, bestes Tempo), die Reptilienstation und die Python-Werkstatt (Sterne, Käfer, Programme, Projekt) die Seekarte in Mathematik (Sterne) und das Üben für die Mathematikprüfung (Fahnen) etwas, und auch das nur, wenn man das Häkchen dafür setzt. Mit dem Häkchen merkt sich `lernen/lernstand.js` auch angefangene Stunden. Steckt ein Modul in einem Lernpaket, geht der Stand an den ByCS-Kurs, und auf dem Gerät bleibt nichts. Videos von YouTube laden erst nach einem Klick.

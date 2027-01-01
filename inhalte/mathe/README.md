@@ -4,6 +4,7 @@
 | --- | --- |
 | `klassen.js` | welcher Lernbereich in welcher Klasse kommt, Reihenfolge wie im LehrplanPLUS |
 | `klasse-5.js` bis `klasse-10.js` | die Lernbereiche mit Hefteintrag, Beispiel und Aufgaben |
+| `klasse-5-natuerliche-zahlen.js` | Klasse 5, Natürliche Zahlen: 41 Kacheln mit allen Unterrichtsstunden, dazu die Seekarte „Kurs Unendlich“ |
 
 Kommt ein Lernbereich in mehreren Klassen vor, steht er in der Datei der niedrigsten Klasse. Darüber steht dann zum Beispiel `// auch in Klasse 9`.
 
@@ -29,6 +30,32 @@ nat: {
 - Ein Lernbereich ohne `merke` erscheint als „Kommt bald“.
 
 Wie man Aufgaben schreibt, steht in der [Anleitung zu den Inhalten](../README.md).
+
+## So ist eine Unterrichtsstunde aufgebaut
+
+Ein ausgebauter Lernbereich wie `klasse-5-natuerliche-zahlen.js` besteht aus Kacheln, und jede Kachel aus Schritten:
+
+```js
+{
+  titel: "1.6 Runden", bild: "bilder/mathe/nat-6.svg", ohne: true,
+  start: "Zwei, drei Sätze zum Einstieg",
+  lehrer: { std: 2, heft: "S. 9", bett: "Runden natürlicher Zahlen" },
+  schritte: [
+    { art: "warm", titel: "Fünf schnelle Aufgaben", aus: [["runden", 0], ["mal"]] },
+    { art: "entdecken", was: "kipp", titel: "Wo kippt es?" },
+    { art: "kino", titel: "Auf oder ab?", film: ["2.5 Runden", "VcIl43Z6ByE", "2:52"], fragen: [["Frage?", ["*richtig", "falsch"]]] },
+    { art: "heftseite", titel: "Ab ins Heft!", ueber: "Runden", zeilen: [{ kasten: ["Regel mit [[richtig|falsch]] als Lücke"] }, { bsp: ["Beispiel"] }] },
+    { art: "training", was: "runden", titel: "Runden" },
+    { art: "blatt", wort: "Rechne im Heft", titel: "…", zusatz: "Hausaufgabe", text: ["…"], kontrolle: { frage: "…", code: "42" }, loesung: "…" },
+  ],
+},
+```
+
+- Alle anderen Arten aus den Informatikmodulen gehen auch, zum Beispiel `paare` oder `ordnen`. Sie stehen oben in [`js/lernen/stunde.js`](../../js/lernen/stunde.js).
+- `["runden", 0]` beim Aufwärmen heißt: Übung „runden“, Stufe ★. `1` ist ★★. Kürzel ohne Zahl kommen aus [`js/spiele/aufgaben.js`](../../js/spiele/aufgaben.js).
+- Im Hefteintrag färben `{b:Wort}`, `{g:Wort}` und `{p:Wort}` einen Fachbegriff blau, grün oder pink.
+- **Reihenfolge nicht ändern:** Die Nummer der Kachel steht in der Adresse und in den gemerkten Sternen.
+- Die Texte über Inseln und Crew stehen ganz unten in der Datei bei `REISE`.
 
 ## Eigenes Bild für eine Kachel
 

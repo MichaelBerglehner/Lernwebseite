@@ -4,7 +4,7 @@ Hier stehen alle Texte und Aufgaben. Du änderst nur, was zwischen den Anführun
 
 | Ordner | Inhalt |
 | --- | --- |
-| [`mathe/`](mathe) | `klassen.js` legt fest, welcher Lernbereich in welcher Klasse kommt. `klasse-5.js` bis `klasse-10.js` enthalten Hefteinträge und Aufgaben. |
+| [`mathe/`](mathe) | `klassen.js` legt fest, welcher Lernbereich in welcher Klasse kommt. `klasse-5.js` bis `klasse-10.js` enthalten Hefteinträge und Aufgaben. Ausgebaute Lernbereiche haben eine eigene Datei, zum Beispiel `klasse-5-natuerliche-zahlen.js`. |
 | [`informatik/`](informatik) | `klassen.js` ist die Modulverteilung. `module.js` enthält Namen und Bilder aller Module. Ausgebaute Module haben eine eigene Datei, zum Beispiel `modul-1-6.js`. |
 | [`pruefungen/`](pruefungen) | Termine, Lösungsvideos und das Training für die Abschlussprüfungen |
 
@@ -36,6 +36,7 @@ Klick dich bis zur Aufgabe und kopiere die Adresse.
 | Adresse | öffnet |
 | --- | --- |
 | `mathe.html#8-ii` | Mathematik, Klasse 8, Zweig II/III |
+| `mathe.html#5-nat-6/4` | Mathematik, Klasse 5, „Natürliche Zahlen“, Kachel 6 (1.6 Runden), Schritt 4 |
 | `informatik.html#8-i-i14-3/5` | Modul 1.4, Kachel 3, Schritt 5 |
 | `pruefungen.html#m1-3` | Üben für Mathematik I, Kachel 3: Auswahl „Aufgabe 1 bis 10“ |
 | `pruefungen.html#m1-3-7` | Kachel 3, Aufgabe 7 |

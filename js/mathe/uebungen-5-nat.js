@@ -26,7 +26,12 @@
 
   /* ---------- Zahlenstrahl ---------- */
   // k: Wert eines kleinen Schritts, g: kleine Schritte je großem Strich, n: große Abschnitte, ab: von wo
-  const ausschnitt = (k, g, n, ab = 0) => ({ von: ab * k * g, bis: (ab + n) * k * g, klein: k, gross: k * g });
+  const ausschnitt = (k, g, n, ab = 0) => ({
+    von: ab * k * g,
+    bis: (ab + n) * k * g,
+    klein: k,
+    gross: k * g,
+  });
 
   const SKALEN = [
     () => {
@@ -81,7 +86,9 @@
     const n = Math.round((b - a) / s.klein);
     const basis = Math.floor((w - s.von) / s.gross) * s.gross + s.von;
     const rest = (w - basis) / s.klein;
-    const halb = rest % 1 ? `${Math.floor(rest) ? Math.floor(rest) + " Schritte und " : ""}einen halben Schritt` : `${rest} ${rest == 1 ? "Schritt" : "Schritte"}`;
+    const ganz = Math.floor(rest);
+    const schritte = ganz ? `${ganz} ${ganz == 1 ? "Schritt" : "Schritte"}` : "";
+    const halb = [schritte, rest % 1 && "einen halben Schritt"].filter(Boolean).join(" und ");
     const plus = rest % 1 ? de(rest * s.klein) : `${rest} · ${de(s.klein)}`;
     return `Von ${de(a)} bis ${de(b)} sind es ${n} Schritte, also ist ein Schritt ${de(b - a)} : ${n} = ${de(s.klein)} wert. Von ${de(basis)} geht es ${halb} weiter: ${de(basis)} + ${plus} = ${de(w)}.`;
   };
@@ -244,12 +251,7 @@
           [n, wort(n).replace("tausend", "\u00ADtausend\u00AD")],
           [n, teile],
         ]);
-        return vergleich(
-          links,
-          m,
-          "Schreib beide Zahlen zuerst mit Ziffern.",
-          `${links[1]} ist ${de(n)}.`,
-        );
+        return vergleich(links, m, "Schreib beide Zahlen zuerst mit Ziffern.", `${links[1]} ist ${de(n)}.`);
       },
     ],
   });
@@ -322,7 +324,7 @@
         const a = z(21, 89) * 100 + aus([0, 30, 50, 80]);
         const r = aus([-1, 1]);
         return {
-          f: `Du stehst auf dem Zahlenstrahl bei <b>${de(a)}</b> und springst ${n}-mal um ${w} nach ${r > 0 ? "rechts" : "links"}. Wo landest du?`,
+          f: `Du stehst auf dem Zahlenstrahl bei <b>${de(a)}</b> und springst ${wort(n)}mal um ${w} nach ${r > 0 ? "rechts" : "links"}. Wo landest du?`,
           a: a + r * n * w,
           h: `Wie weit springst du insgesamt? Nach ${r > 0 ? "rechts werden die Zahlen größer" : "links werden die Zahlen kleiner"}.`,
           x: [
@@ -409,7 +411,11 @@
         const oben = z(2, 7);
         const unten = z(1, 9);
         const n = oben * 1000 + viel * 10 ** s + unten;
-        const teile = [[oben, 3], [viel, s], [unten, 0]];
+        const teile = [
+          [oben, 3],
+          [viel, s],
+          [unten, 0],
+        ];
         return {
           f: `${ham} hat nicht fertig gepackt: <b>${teile.map(([c, s]) => `${c}\u00a0${STELLEN[s][0]}`).join(" + ")}</b>. Welche Zahl ist das?`,
           a: n,
@@ -445,6 +451,13 @@
   const drehTipp =
     "Achtung, Zahlendreher! Bei „siebenundvierzig“ hörst du zuerst die 7, geschrieben wird zuerst die 4.";
 
+  // 13 000 002 in Päckchen: 13 Millionen | 000 Tausend | 002
+  const pakete = n => {
+    const P = de(n).split("\u00a0");
+    const NAMEN = ["", " Tausend", " Millionen", " Milliarden", " Billionen"];
+    return P.map((p, i) => p + NAMEN[P.length - 1 - i]).join(" | ");
+  };
+
   const diktat = n => ({
     f: `Schreib mit Ziffern: <b class="ma-wort">${weich(n)}</b>`,
     a: n,
@@ -463,7 +476,7 @@
         "Das sind zu viele Stellen. Jedes Päckchen hat genau drei Ziffern.",
       ],
     ],
-    l: `Immer drei Ziffern gehören zusammen: <b>${de(n)}</b>`,
+    l: `In Dreierpäckchen: ${pakete(n)}. Zusammen: <b>${de(n)}</b>`,
   });
 
   neu("worte", {
@@ -513,8 +526,7 @@
   });
 
   /* ---------- An einer Stelle verändern ---------- */
-  const punkte = n =>
-    `<span class="ma-punkte">${Array.from({ length: n }, () => "<i></i>").join("")}</span>`;
+  const punkte = n => `<span class="ma-punkte">${Array.from({ length: n }, () => "<i></i>").join("")}</span>`;
 
   neu("veraendern", {
     titel: "Größer und kleiner machen",
@@ -659,10 +671,7 @@
             ? "Die Ziffer bei den Hundertern soll so klein wie möglich sein, die bei den Einern so groß wie möglich."
             : "Die Ziffer bei den Hundertern soll so groß wie möglich sein, dann die bei den Zehnern.",
           x: [
-            [
-              w => quer(w) != q,
-              `Rechne nach: Die Ziffern müssen zusammen ${q} ergeben.`,
-            ],
+            [w => quer(w) != q, `Rechne nach: Die Ziffern müssen zusammen ${q} ergeben.`],
             [
               w => quer(w) == q,
               `Die Quersumme stimmt schon. Es gibt aber noch eine ${kl ? "kleinere" : "größere"} dreistellige Zahl.`,
@@ -686,7 +695,12 @@
         [`Meine Quersumme ist ${quer(n)}.`, m => quer(m) == quer(n)],
         [n % 2 ? "Ich bin ungerade." : "Ich bin gerade.", m => m % 2 == n % 2],
         ...(h && t == 2 * h
-          ? [["Meine Tausenderziffer ist doppelt so groß wie meine Hunderterziffer.", m => Z(m)[0] == 2 * Z(m)[1]]]
+          ? [
+              [
+                "Meine Tausenderziffer ist doppelt so groß wie meine Hunderterziffer.",
+                m => Z(m)[0] == 2 * Z(m)[1],
+              ],
+            ]
           : []),
         ...(e && zz == 2 * e
           ? [["Meine Zehnerziffer ist doppelt so groß wie meine Einerziffer.", m => Z(m)[2] == 2 * Z(m)[3]]]
@@ -694,8 +708,18 @@
         ...(t == e ? [["Vorn und hinten habe ich dieselbe Ziffer.", m => Z(m)[0] == Z(m)[3]]] : []),
         ...(h == zz ? [["In der Mitte stehen zwei gleiche Ziffern.", m => Z(m)[1] == Z(m)[2]]] : []),
         ...(h == 0 ? [["Ich habe keine Hunderter.", m => Z(m)[1] == 0]] : []),
-        ...(t > 1 ? [[`Ich bin größer als ${de(t * 1000 - 1)} und kleiner als ${de((t + 1) * 1000)}.`, m => Z(m)[0] == t]] : []),
-        [`Meine Einerziffer ist um ${Math.abs(e - zz)} ${e > zz ? "größer" : "kleiner"} als meine Zehnerziffer.`, m => Z(m)[3] - Z(m)[2] == e - zz],
+        ...(t > 1
+          ? [
+              [
+                `Ich bin größer als ${de(t * 1000 - 1)} und kleiner als ${de((t + 1) * 1000)}.`,
+                m => Z(m)[0] == t,
+              ],
+            ]
+          : []),
+        [
+          `Meine Einerziffer ist um ${Math.abs(e - zz)} ${e > zz ? "größer" : "kleiner"} als meine Zehnerziffer.`,
+          m => Z(m)[3] - Z(m)[2] == e - zz,
+        ],
       ]).filter(([s]) => !/um 0 /.test(s));
       const nimm = [];
       let rest = ALLE;
@@ -742,10 +766,7 @@
           : `Rechts daneben steht eine ${c}. Bei 5, 6, 7, 8, 9 wird aufgerundet.`,
       ],
       [r / 10 ** s, `Alle Stellen rechts davon werden zu Nullen, sie fallen nicht weg.`],
-      [
-        r + (n % 10 ** s),
-        `Alle Stellen rechts von den ${den(s)} müssen Nullen werden.`,
-      ],
+      [r + (n % 10 ** s), `Alle Stellen rechts von den ${den(s)} müssen Nullen werden.`],
     ];
     for (let t = 1; t < String(n).length; t++) {
       if (t != s && runde(n, t) != r)
@@ -803,7 +824,9 @@
           () => z(1e6, 99999999),
           n => [3, 4, 5, 6].some(s => ziffer(n, s) == 9) && n % 1000 > 99,
         );
-        const S = misch([2, 3, 4, 5, 6]).slice(0, 3).sort((a, b) => b - a);
+        const S = misch([2, 3, 4, 5, 6])
+          .slice(0, 3)
+          .sort((a, b) => b - a);
         return {
           f: `Runde <b>${de(n)}</b> dreimal. Fang immer bei der genauen Zahl an.`,
           art: "zahlen",
@@ -921,10 +944,7 @@
               r + e / 2,
               `Knapp vorbei: ${de(r + e / 2)} liegt genau in der Mitte und wird aufgerundet, auf ${de(r + e)}.`,
             ],
-            [
-              r - e / 2 - 1,
-              `Knapp vorbei: ${de(r - e / 2 - 1)} wird noch abgerundet, auf ${de(r - e)}.`,
-            ],
+            [r - e / 2 - 1, `Knapp vorbei: ${de(r - e / 2 - 1)} wird noch abgerundet, auf ${de(r - e)}.`],
             [
               kl ? r + e / 2 - 1 : r - e / 2,
               `Das ist die ${kl ? "größte" : "kleinste"}. Gesucht ist die ${kl ? "kleinste" : "größte"}.`,
@@ -977,13 +997,28 @@
 
   /* ---------- Wann ist Runden sinnvoll? ---------- */
   const RUND = [
-    ["die Zuschauer im Stadion, für einen Zeitungsbericht", "Beim Lesen reicht eine Vorstellung, ob es 8000 oder 60 000 waren."],
-    ["die Entfernung von der Erde zum Mond, für ein Plakat", "Der Abstand ändert sich ständig, eine runde Zahl merkt man sich leichter."],
-    ["die Einwohner von Bayern, für ein Referat", "Jeden Tag ziehen Leute um. Gerundet stimmt es auch morgen noch."],
-    ["die Kraniche in einem Schwarm, für die Abendnachrichten", "Niemand muss es auf einen Vogel genau wissen."],
+    [
+      "die Zuschauer im Stadion, für einen Zeitungsbericht",
+      "Beim Lesen reicht eine Vorstellung, ob es 8000 oder 60 000 waren.",
+    ],
+    [
+      "die Entfernung von der Erde zum Mond, für ein Plakat",
+      "Der Abstand ändert sich ständig, eine runde Zahl merkt man sich leichter.",
+    ],
+    [
+      "die Einwohner von Bayern, für ein Referat",
+      "Jeden Tag ziehen Leute um. Gerundet stimmt es auch morgen noch.",
+    ],
+    [
+      "die Kraniche in einem Schwarm, für die Abendnachrichten",
+      "Niemand muss es auf einen Vogel genau wissen.",
+    ],
     ["die Länge der Donau, für ein Quiz", "Auf einen Meter genau kann man einen Fluss gar nicht messen."],
     ["die Muscheln am Strand von Strahlsund, für eine Postkarte", "So genau hat sie niemand gezählt."],
-    ["die Schritte auf deinem Schulweg, wenn dich jemand fragt", "Ungefähr reicht, morgen sind es wieder ein paar mehr oder weniger."],
+    [
+      "die Schritte auf deinem Schulweg, wenn dich jemand fragt",
+      "Ungefähr reicht, morgen sind es wieder ein paar mehr oder weniger.",
+    ],
   ];
   const GENAU = [
     ["eine Telefonnummer", "Schon mit einer falschen Ziffer erreichst du jemand anderen."],
@@ -1053,9 +1088,7 @@
         const e = 10 ** s;
         const r = z(3, 48) * e;
         const gut = Math.random() < 0.5;
-        const n = gut
-          ? z(r - e / 2, r + e / 2 - 1)
-          : aus([r + e / 2 + z(0, e / 5), r - e / 2 - z(1, e / 5)]);
+        const n = gut ? z(r - e / 2, r + e / 2 - 1) : aus([r + e / 2 + z(0, e / 5), r - e / 2 - z(1, e / 5)]);
         return {
           f: `In der Zeitung steht: „Rund ${de(r)} Gäste beim Hafenfest“, gerundet auf ${auf(s)}. Gezählt wurden <b>${de(n)}</b>. Kann das stimmen?`,
           w: ["Ja, das passt", "Nein, das passt nicht"],

@@ -92,11 +92,11 @@ def alba(pose="ruht"):
         "C39 -22 20 -8 -3 -8C-30 -8 -44 -28 -44 -54C-44 -80 -35 -102 -24 -118C-27 -130 -28 -140 -28 -150Z",
         "#fff",
     )
-    schatten = f'<path d="M-36 -40C-30 -20 -10 -12 6 -14C24 -16 34 -30 37 -50C26 -34 -8 -28 -36 -40Z" fill="#e3eaee"/>'
+    schatten = '<path d="M-36 -40C-30 -20 -10 -12 6 -14C24 -16 34 -30 37 -50C26 -34 -8 -28 -36 -40Z" fill="#e3eaee"/>'
     tuch = P("M-25 -119Q0 -106 26 -119L24 -106Q0 -94 -24 -106Z", BLAU, 4) + P("M8 -104L24 -84L4 -88L-4 -102Z", BLAU, 4)
     schnabel = P("M30 -157C48 -161 70 -157 82 -148C87 -143 84 -134 77 -132C77 -138 72 -141 66 -140C54 -137 42 -137 32 -138Z", SCHNABEL)
     schnabel += L("M35 -147Q52 -144 70 -146", 3) + L("M50 -154l7 1", 3)
-    gesicht = f'<ellipse cx="4" cy="-129" rx="7.5" ry="4.6" fill="#ffd0c2"/>' + auge(15, -146, 10.5)
+    gesicht = '<ellipse cx="4" cy="-129" rx="7.5" ry="4.6" fill="#ffd0c2"/>' + auge(15, -146, 10.5)
     if pose == "jubelt":
         gesicht += L("M36 -138Q48 -130 62 -137", 3)
     muetze = P("M-33 -170C-47 -192 -21 -212 5 -210C31 -210 45 -192 35 -170Z", "#fff")
@@ -205,7 +205,7 @@ def ham(pose="zeigt"):
         FELL,
     )
     kopf += f'<ellipse cx="-33" cy="-115" rx="20" ry="16" fill="{CREME}"/><ellipse cx="33" cy="-115" rx="20" ry="16" fill="{CREME}"/><ellipse cx="0" cy="-110" rx="17" ry="13" fill="{CREME}"/>'
-    kopf += f'<ellipse cx="-42" cy="-112" rx="7" ry="4.6" fill="#ffb9a3"/><ellipse cx="42" cy="-112" rx="7" ry="4.6" fill="#ffb9a3"/>'
+    kopf += '<ellipse cx="-42" cy="-112" rx="7" ry="4.6" fill="#ffb9a3"/><ellipse cx="42" cy="-112" rx="7" ry="4.6" fill="#ffb9a3"/>'
     blick = {"ups": (2.6, 2), "denkt": (2, -3)}.get(pose, (2, 0.6))
     kopf += auge(-15, -138, 10.5, blick) + auge(15, -138, 10.5, blick)
     if pose == "ups":

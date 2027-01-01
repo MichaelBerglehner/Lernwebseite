@@ -12,6 +12,7 @@
      l    Lösungsweg
 
    So läuft es: Beim ersten Fehler kommt ein Tipp, beim zweiten die Lösung mit Rechenweg, danach gibt es neue Zahlen.
+   Stehen nur zwei Antworten zur Wahl, kommt die Lösung gleich.
    Fünf richtige Antworten füllen die fünf Bojen, dann ist die Stufe geschafft.
 
    Schritte in den Inhalten:
@@ -40,7 +41,7 @@ const TRAINING = (() => {
      an(el, t, pruef)      Knöpfe verbinden. pruef(richtig?, Wert). Mit null statt richtig? kommt nur ein Hinweis.
      zeig(el, t, wert)     nach einem Fehler markieren, was falsch ist
      loese(el, t)          Lösung eintragen */
-  const ZAHLFEHLER = "Schreib nur Ziffern, zum Beispiel 4700 oder 47 000.";
+  const ZAHLFEHLER = "Schreib nur Ziffern, zum Beispiel 4700 oder 47 000.";
   const KNOPF = '<button type="submit">Prüfen</button>';
   const sperre = (el, an = true) =>
     el.querySelectorAll("input, button:not(.ma-weiter)").forEach(b => (b.disabled = an));
@@ -82,7 +83,8 @@ const TRAINING = (() => {
         el.querySelector("form").onsubmit = e => {
           e.preventDefault();
           const n = lies(i.value);
-          if (isNaN(n)) return pruef(null, i.value.trim() ? ZAHLFEHLER : "Schreib zuerst eure Vermutung hinein.");
+          if (isNaN(n))
+            return pruef(null, i.value.trim() ? ZAHLFEHLER : "Schreib zuerst eure Vermutung hinein.");
           pruef(true, n);
         };
       },
@@ -148,9 +150,9 @@ const TRAINING = (() => {
     // Kleiner, größer, gleich: links, rechts und a als Zeichen
     zeichen: {
       html: t =>
-        `<div class="ma-vergleich"><b>${t.links}</b><span class="ma-loch">?</span><b>${t.rechts}</b></div><div class="ma-wahl zeichen">${["<", "=", ">"].map(z => `<button type="button" data-z="${z}" aria-label="${{ "<": "kleiner als", "=": "gleich", ">": "größer als" }[z]}">${z.replace("<", "&lt;")}</button>`).join("")}</div>`,
+        `<div class="ma-vergleich"><b>${t.links}</b><span class="ma-loch">?</span><b>${t.rechts}</b></div><div class="ma-wahl ma-vgl">${["<", "=", ">"].map(z => `<button type="button" data-z="${z}" aria-label="${{ "<": "kleiner als", "=": "gleich", ">": "größer als" }[z]}">${z.replace("<", "&lt;")}</button>`).join("")}</div>`,
       an(el, t, pruef) {
-        el.querySelectorAll(".zeichen button").forEach(
+        el.querySelectorAll(".ma-vgl button").forEach(
           b =>
             (b.onclick = () => {
               el.querySelector(".ma-loch").textContent = b.dataset.z;
@@ -214,7 +216,7 @@ const TRAINING = (() => {
         const B = [...el.querySelectorAll("[data-n]")];
         const zeig = () => {
           el.querySelector(".ma-reihe").innerHTML = B.map((_, i) =>
-            reihe[i] == null ? '<span class="leer">…</span>' : `<span>${de(reihe[i])}</span>`,
+            reihe[i] == null ? '<span class="ma-frei">…</span>' : `<span>${de(reihe[i])}</span>`,
           ).join("<b>&lt;</b>");
           B.forEach(b => (b.disabled = reihe.includes(+b.dataset.n)));
           el.querySelector(".ma-zurueck button").disabled = !reihe.length;
@@ -288,7 +290,7 @@ const TRAINING = (() => {
     Array.from({ length: n }, (_, i) => `<i class="${L[i] || ""}"></i>`).join("");
 
   const sprich = (wer, text, knopf = "", klasse = "") =>
-    `<div class="ma-rueck ${klasse}"><img src="${F}${wer}.svg" alt=""><div><p>${text}</p>${knopf}</div></div>`;
+    `<div class="ma-rueck ${klasse}"><img src="${F}${wer}.svg" alt=""><div><div>${text}</div>${knopf}</div></div>`;
 
   /* ---------- Eine Aufgabe stellen ----------
      ort     Element für die Aufgabe
@@ -327,10 +329,13 @@ const TRAINING = (() => {
         return schluss(true, sprich("alba", `<b>${aus(LOB)}</b> ${t.g || ""}`, knopf, "gut"));
       }
       v++;
-      if (v >= versuche) {
-        return schluss(false, sprich("deka-schreibt", `<b>So geht es:</b> ${t.l}`, knopf, "loes"));
-      }
       f.zeig(el, t, w);
+      if (v >= versuche) {
+        return schluss(
+          false,
+          sprich("deka-schreibt", `<b>${t.w ? "Darum:" : "So geht es:"}</b> ${t.l}`, knopf, "loes"),
+        );
+      }
       sag(sprich(aus(["deka", "ham-denkt"]), `<b>Noch nicht.</b> ${tippZu(t, w)}`, "", "tipp"));
     });
     dispatchEvent(new Event("resize"));
@@ -350,7 +355,12 @@ const TRAINING = (() => {
     const U = UEBUNGEN[id];
     const S = standVon(id);
     const ort = wurzel.querySelector(".ma-aufgabe");
-    let stufe = s.stufe ?? Math.max(0, [0, 1, 2].findIndex(i => S[i] < ZIEL));
+    let stufe =
+      s.stufe ??
+      Math.max(
+        0,
+        [0, 1, 2].findIndex(i => S[i] < ZIEL),
+      );
     let t = null;
     let pech = 0;
     let letzte = "";
@@ -379,6 +389,7 @@ const TRAINING = (() => {
       t = MZ.bis(U.stufen[stufe], x => frageKurz(x) + (x.b || "") != letzte);
       letzte = frageKurz(t) + (t.b || "");
       stelle(ort, t, {
+        versuche: t.w?.length == 2 ? 1 : 2, // bei zwei Antworten wäre die zweite geschenkt
         weiter: () => (S[stufe] >= ZIEL && ort.dataset.voll ? geschafft() : naechste()),
         fertig(ok) {
           delete ort.dataset.voll;
@@ -422,11 +433,15 @@ const TRAINING = (() => {
     }
 
     wurzel.querySelectorAll(".ma-stufen button").forEach((b, i) => (b.onclick = () => waehle(i)));
+    wurzel.aufgabe = () => t; // für die Tests
     wurzel.tipp = () => t.h;
-    wurzel.beispiel = () => {
-      const x = MZ.bis(U.stufen[stufe], x => x.l && frageKurz(x) != frageKurz(t));
-      return `<b>Beispiel:</b> ${frageKurz(x)} <br>${x.l}`;
-    };
+    // Ein anderes Beispiel dieser Stufe mit Zeichnung und Lösung, schmal genug für die Spalte links
+    wurzel.beispiel = () =>
+      STRAHL.klein(() => {
+        const x = MZ.bis(U.stufen[stufe], x => x.l && frageKurz(x) + (x.b || "") != letzte);
+        const bild = x.b || (x.s ? STRAHL.bild({ ...x.s, marken: [[x.a, "hier"]] }) : "");
+        return `<b>Beispiel:</b> ${frageKurz(x)}${bild ? `<div class="ma-bild">${bild}</div>` : "<br>"}${x.d ? x.a.map(de).join(" &lt; ") + "<br>" : ""}${x.l}`;
+      });
     // Erst beim Öffnen eine Aufgabe ziehen, dann passt die Größe
     kopf();
     naechste();
@@ -437,8 +452,7 @@ const TRAINING = (() => {
   function warm(el, s, gut) {
     const wurzel = el.querySelector(".ma-training");
     const ort = wurzel.querySelector(".ma-aufgabe");
-    const ziehe = ([id, stufe]) =>
-      stufe == null ? ZUFALL.AUFGABEN[id][2]() : UEBUNGEN[id].stufen[stufe]();
+    const ziehe = ([id, stufe]) => (stufe == null ? ZUFALL.AUFGABEN[id][2]() : UEBUNGEN[id].stufen[stufe]());
     let L;
     let R;
     let t;
@@ -471,6 +485,7 @@ const TRAINING = (() => {
       while (L.length < 5) L.push(aus(s.aus));
       naechste();
     };
+    wurzel.aufgabe = () => t;
     wurzel.tipp = () => t.h || t.l;
     wurzel.beispiel = () => t.l;
     start();
@@ -496,7 +511,7 @@ const TRAINING = (() => {
     pruefbar: true,
     folie: "aufgaben",
     html: () =>
-      `<div class="ma-training"><div class="ma-kopf"><p class="ma-bojen" role="img" aria-label="Ergebnisse"></p></div><div class="ma-aufgabe"></div></div>`,
+      `<div class="ma-training schnell"><div class="ma-kopf"><p class="ma-bojen" role="img" aria-label="Ergebnisse"></p></div><div class="ma-aufgabe"></div></div>`,
     aktiv: (el, s, h, gut) => warm(el, s, gut),
     tipps: () => [TIPPS[0]],
   });

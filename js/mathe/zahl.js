@@ -1,6 +1,7 @@
 /* Zahlen schreiben, lesen und in Worte fassen, dazu Zufallszahlen für die Übungen in Mathematik.
 
-   MZ.de(47380)      "47 380" mit schmalem Leerzeichen. Vierstellige Zahlen bleiben zusammen, wie im Schulbuch.
+   MZ.de(47380)      "47 380" mit festem Leerzeichen, damit nichts umbricht. Vierstellige Zahlen bleiben zusammen,
+                     wie im Schulbuch.
    MZ.lies("47 380") 47380. Leerzeichen und Tausenderpunkte sind erlaubt. NaN, wenn es keine Zahl ist.
    MZ.wort(47380)    "siebenundvierzigtausenddreihundertachtzig", bis zu den Billionen
    MZ.STELLEN        alle Stellen von den Einern bis zu den Billionen: [Abkürzung, Name, „auf Tausender“] */
@@ -26,7 +27,7 @@ const MZ = (() => {
 
   const de = n => {
     const s = String(Math.abs(n));
-    return (n < 0 ? "−" : "") + (s.length < 5 ? s : s.replace(/\B(?=(\d{3})+$)/g, "\u202f"));
+    return (n < 0 ? "−" : "") + (s.length < 5 ? s : s.replace(/\B(?=(\d{3})+$)/g, "\u00a0"));
   };
 
   const lies = s => {

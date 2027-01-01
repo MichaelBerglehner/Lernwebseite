@@ -103,6 +103,8 @@ Die Seiten selbst liegen hier oben:
 | Schrift beim Tippen (Consolas oder Courier New) | [`css/grundlagen.css`](css/grundlagen.css): nach `--tippen` suchen |
 | Texte zum Abtippen im Tippberg | [`inhalte/informatik/modul-1-1.js`](inhalte/informatik/modul-1-1.js): nach `runden` suchen |
 | Hefteinträge und Aufgaben in Mathematik | [`inhalte/mathe/`](inhalte/mathe), eine Datei je Klasse |
+| Alle Stunden zu „Natürliche Zahlen“ in Klasse 5, Inseln und Crew | [`inhalte/mathe/klasse-5-natuerliche-zahlen.js`](inhalte/mathe/klasse-5-natuerliche-zahlen.js) |
+| Übungen mit drei Stufen in Mathematik | [`js/mathe/`](js/mathe): `uebungen-5-nat.js`, eine Datei je Lernbereich |
 | Welcher Lernbereich kommt in welcher Klasse? | [`inhalte/mathe/klassen.js`](inhalte/mathe/klassen.js) |
 | Übungsaufgaben für die Abschlussprüfungen | [`inhalte/pruefungen/`](inhalte/pruefungen): Ordner `mathe-1` und `mathe-2-3`, für IT `training-it.js` |
 | Aufgaben im 10-Minuten-Training | [`js/spiele/aufgaben.js`](js/spiele/aufgaben.js) |

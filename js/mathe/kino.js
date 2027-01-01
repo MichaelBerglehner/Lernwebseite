@@ -1,17 +1,15 @@
-/* Video mit Aufgabe: Vorher steht da, worauf alle achten, danach kommen kurze Fragen dazu.
+/* Video mit Fragen: Sie stehen schon vorher da, damit alle wissen, worauf sie achten. Solange das Video läuft, bekommt es
+   den ganzen Platz, danach holt ein Knopf die Fragen zurück.
 
    Schritt in den Inhalten:
-     { art: "kino", film: ["2.5 Runden", "VcIl43Z6ByE", "2:52"], von: 0, bis: 130, achte: "…", fragen: [[Frage, ["*richtig", "falsch"]], ...] }
+     { art: "kino", film: ["2.5 Runden", "VcIl43Z6ByE", "2:52"], von: 0, bis: 130, fragen: [[Frage, ["*richtig", "falsch"]], ...] }
      film    Titel, Nummer bei YouTube, Länge
      von, bis   Sekunden, wenn nur ein Stück gezeigt wird. Ohne Angabe läuft das ganze Video.
-     achte   Auftrag für die Zeit beim Ansehen
      fragen  Auswahlfragen wie in fragen.js, vor der richtigen Antwort steht ein Stern
 
-   YouTube wird wie in den anderen Stunden erst geladen, wenn jemand auf „Video abspielen“ klickt. Die Erlaubnis gilt,
-   solange die Seite offen ist. */
+   YouTube wird wie in den anderen Stunden erst geladen, wenn jemand auf „Video abspielen“ klickt. */
 {
   const KANAL = "Lernen - Leicht gemacht";
-  let erlaubt = false;
   const uhr = s => Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0");
 
   function laenge(s) {
@@ -23,12 +21,23 @@
 
   function spiele(el, s) {
     const bild = el.querySelector(".film-bild");
+    const kino = el.querySelector(".ma-kino");
+    const knopf = el.querySelector(".ma-zufragen");
+    const gross = ja => {
+      kino.classList.toggle("laeuft", ja);
+      knopf.textContent = ja ? "Zu den Fragen" : "Video groß zeigen";
+      dispatchEvent(new Event("resize")); // folien.js passt die Größe neu an
+    };
+    knopf.onclick = () => gross(!kino.classList.contains("laeuft"));
     const adresse = () =>
       `https://www.youtube-nocookie.com/embed/${s.film[1]}?autoplay=1&rel=0&playsinline=1&hl=de${s.von ? "&start=" + s.von : ""}${s.bis ? "&end=" + s.bis : ""}`;
     const tafel = () => {
+      knopf.hidden = true;
+      gross(false);
       bild.innerHTML = `<div class="film-tafel"><button type="button" class="film-los"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg>Video abspielen</button><p>${s.film[0]}, ${laenge(s)}, von ${KANAL}</p><small>Das Video kommt von YouTube. Erst wenn du es startest, bekommt YouTube (Google) Daten von dir, zum Beispiel deine IP-Adresse. <a href="datenschutz.html#videos" target="_blank">Mehr dazu</a></small></div>`;
       bild.querySelector(".film-los").onclick = () => {
-        erlaubt = true;
+        knopf.hidden = false;
+        gross(true);
         bild.innerHTML = `<iframe src="${adresse()}" title="${s.film[0]}" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>`;
       };
     };
@@ -50,8 +59,9 @@
             if ("r" in b.dataset) {
               f.classList.add("fertig");
               b.classList.add("ja");
-              echo.className = "antwort gut";
-              echo.textContent = "Richtig!";
+              b.insertAdjacentText("afterbegin", "✓ ");
+              b.setAttribute("aria-label", `Richtig: ${b.textContent.slice(2)}`);
+              echo.textContent = "";
               offen.delete(i);
               if (!offen.size) gut();
             } else {
@@ -69,7 +79,7 @@
     pruefbar: true,
     folie: "film",
     html: s =>
-      `<div class="ma-kino"><div><div class="film-bild"></div><p class="quelle">Das Video startet nicht? <a href="https://www.youtube.com/watch?v=${s.film[1]}${s.von ? "&t=" + s.von : ""}" target="_blank" rel="noopener">Direkt bei YouTube öffnen</a></p></div><div>${(
+      `<div class="ma-kino"><div><div class="film-bild"></div><div class="ma-kinofuss"><button type="button" class="ma-zufragen" hidden></button><p class="quelle">Das Video startet nicht? <a href="https://www.youtube.com/watch?v=${s.film[1]}${s.von ? "&t=" + s.von : ""}" target="_blank" rel="noopener">Direkt bei YouTube öffnen</a></p></div></div><div class="ma-kinofragen">${(
         s.fragen || []
       )
         .map(
@@ -77,6 +87,9 @@
             `<div class="ma-kinofrage"><p><b>${f}</b></p><div class="ma-wahl">${w.map(a => `<button type="button"${a[0] == "*" ? " data-r" : ""}>${a.replace(/^\*/, "")}</button>`).join("")}</div><div class="antwort" role="status"></div></div>`,
         )
         .join("")}</div></div>`,
+    tipps: () => [
+      "Ging es zu schnell? Mit den Pfeiltasten springt das Video fünf Sekunden zurück oder vor. Am Zahnrad stellst du es langsamer.",
+    ],
     aktiv(el, s, h, gut) {
       spiele(el, s);
       fragen(el, s, gut);

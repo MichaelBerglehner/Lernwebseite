@@ -15,21 +15,30 @@
      Liefert { wert(), setze(wert), fest(), marke(klasse) }. Die Pfeiltasten und zwei Knöpfe schieben auch. */
 const STRAHL = (() => {
   const { de } = MZ;
-  const schmal = () => innerWidth < 640;
-  const H = 128;
-  const Y = 76;
+  let eng = false;
+  const schmal = () => eng || innerWidth < 640;
+  // Zeichnungen für eine schmale Spalte: STRAHL.klein(() => STRAHL.bild(...))
+  const klein = f => {
+    eng = true;
+    const h = f();
+    eng = false;
+    return h;
+  };
+  const Y = 76; // hier liegt der Strahl, darüber ist Platz für Fähnchen
 
   const masse = o => {
     const W = schmal() ? 420 : 820;
-    const l = o.von == 0 ? 26 : 34;
-    const re = 44;
+    // Steht am Anfang oder am Ende eine lange Zahl, rückt der Strich so weit nach innen, dass sie ganz zu sehen ist
+    const halb = w => (!o.zahlen || o.zahlen.includes(w) ? de(w).length * 5.8 + 4 : 0);
+    const l = Math.max(o.von == 0 ? 26 : 34, halb(o.von));
+    const re = Math.max(44, halb(o.bis));
     const x = w => l + ((w - o.von) / (o.bis - o.von)) * (W - l - re);
     const wert = px => o.von + ((px - l) / (W - l - re)) * (o.bis - o.von);
     return { W, x, wert };
   };
 
   const fahne = (x, name, farbe = "#ffe14d") => {
-    const b = Math.max(34, 15 + String(name).length * 11.5);
+    const b = Math.max(34, 17 + String(name).length * 12.5);
     return `<path d="M${x} ${Y - 4}l-9-15h18z" fill="${farbe}" stroke="#11181b" stroke-width="3"/><rect x="${x - b / 2}" y="${Y - 50}" width="${b}" height="31" rx="8" fill="${farbe}" stroke="#11181b" stroke-width="3"/><text x="${x}" y="${Y - 27.5}" class="fn">${name}</text>`;
   };
 
@@ -71,10 +80,8 @@ const STRAHL = (() => {
     return `${farben}<g fill="none" stroke="#11181b"><path d="M${o.von == 0 ? r(x(0)) : 4} ${Y}H${W - 14}" stroke-width="4"/><path d="M${W - 24} ${Y - 9}l14 9-14 9" stroke-width="4"/><path d="${d}" stroke-width="2.4"/><path d="${dick}" stroke-width="4"/></g>${text}`;
   }
 
-  const huelle = (o, kern, klasse = "", dazu = "") => {
-    const { W } = masse(o);
-    return `<svg class="ma-strahl ${klasse}" viewBox="0 0 ${W} ${H}" ${dazu}>${kern}</svg>`;
-  };
+  const huelle = (o, kern, klasse = "", dazu = "", oben = 22) =>
+    `<svg class="ma-strahl ${klasse}" viewBox="0 ${oben} ${masse(o).W} ${120 - oben}" ${dazu}>${kern}</svg>`;
 
   const beschreib = o =>
     `Zahlenstrahl von ${de(o.von)} bis ${de(o.bis)}, ein kleiner Schritt ist ${de(o.klein)} wert`;
@@ -86,6 +93,7 @@ const STRAHL = (() => {
         (o.marken || []).map(([w, n, f]) => fahne(Math.round(masse(o).x(w) * 10) / 10, n, f)).join(""),
       "",
       `role="img" aria-label="Zahlenstrahl${(o.marken || []).map(m => `, Fähnchen ${m[1]}`).join("")}"`,
+      o.marken ? 22 : 54, // ohne Fähnchen reicht ein schmaleres Bild
     );
 
   function setzen(el, o, { name, start = o.von, rast = o.klein, neu }) {
@@ -157,5 +165,5 @@ const STRAHL = (() => {
     };
   }
 
-  return { bild, setzen };
+  return { bild, setzen, klein };
 })();

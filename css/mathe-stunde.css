@@ -1,0 +1,1507 @@
+/* Unterrichtsstunden in Mathematik: Übungen mit drei Stufen, Video mit Fragen, Hefteintrag zum Mitschreiben, Zahlenstrahl und
+   die Werkstätten zum Entdecken. Die Programme dazu stehen in js/mathe. Alle Klassen beginnen mit ma-. */
+
+/* ---------- Übung: Kopf mit Stufen und Bojen ---------- */
+.ma-training {
+  display: grid;
+  gap: 16px;
+}
+
+.i-aufgaben:has(.ma-training) {
+  max-width: 980px;
+}
+
+.ma-kopf {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 18px;
+}
+
+.ma-stufen {
+  display: flex;
+  overflow: hidden;
+  border: 3px solid var(--ink);
+  border-radius: 14px;
+  background: #fff;
+}
+
+.inhalt .ma-stufen button {
+  min-height: 44px;
+  padding: 2px 16px;
+  border: 0;
+  border-radius: 0;
+  background: #fff;
+  color: var(--ink);
+  font-size: 16px;
+}
+
+.inhalt .ma-stufen button + button {
+  border-left: 3px solid var(--ink);
+}
+
+.inhalt .ma-stufen button:hover {
+  background: #fff6c9;
+}
+
+.inhalt .ma-stufen [aria-pressed="true"] {
+  background: #ffe14d;
+}
+
+.ma-stufen button:focus-visible {
+  outline-offset: -5px;
+}
+
+.ma-stufen i {
+  margin-right: 7px;
+  color: #7d898e;
+  font-style: normal;
+  letter-spacing: -0.04em;
+}
+
+.ma-stufen [aria-pressed="true"] i {
+  color: var(--ink);
+}
+
+/* Stufe geschafft: Die Sterne leuchten auf dunklem Grund */
+.ma-stufen .voll i {
+  padding: 1px 7px 2px;
+  border-radius: 7px;
+  background: var(--ink);
+  color: #ffd21f;
+}
+
+/* Bojen: Jede richtige Antwort füllt eine */
+.ma-bojen {
+  display: flex;
+  gap: 7px;
+  margin-left: auto;
+}
+
+.ma-bojen i {
+  width: 25px;
+  height: 31px;
+  border: 3px solid var(--ink);
+  border-radius: 11px 11px 8px 8px;
+  background: #fff;
+}
+
+.ma-bojen .an {
+  background: linear-gradient(#e8483b 38%, #fff 38% 64%, #e8483b 64%);
+}
+
+.ma-bojen .aus {
+  background: repeating-linear-gradient(135deg, #cfd6d9 0 4px, #fff 4px 8px);
+}
+
+/* ---------- Aufgabe ---------- */
+.ma-aufgabe {
+  display: grid;
+  gap: 16px;
+}
+
+.ma-frage > p,
+.ma-ef {
+  max-width: none;
+  font-size: 1.3em;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.ma-ef {
+  font-size: 1.12em;
+}
+
+/* Aufwärmen: kurze Aufgaben, groß genug für die Tafel */
+.schnell .ma-frage > p {
+  font-size: 1.75em;
+}
+
+.inhalt .schnell .ma-form input {
+  min-height: 62px;
+  font-size: 28px;
+}
+
+.inhalt .schnell .ma-form button[type="submit"] {
+  min-height: 62px;
+}
+
+.ma-bild {
+  margin-top: 12px;
+}
+
+.ma-antwort > * + * {
+  margin-top: 12px;
+}
+
+.ma-form {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 10px;
+}
+
+.inhalt .ma-form input {
+  width: 230px;
+  min-height: 54px;
+  border: 3px solid var(--ink);
+  font-size: 22px;
+  font-weight: 700;
+}
+
+.inhalt .ma-form input:disabled {
+  opacity: 1;
+}
+
+.inhalt .ma-form input.ja:not([type="range"]) {
+  border-color: var(--ok);
+  background: #d9f2c4;
+}
+
+.inhalt .ma-form input.nein:not([type="range"]) {
+  border-color: var(--nein);
+  background: #ffe3df;
+}
+
+.inhalt .ma-form button[type="submit"] {
+  min-height: 54px;
+}
+
+.inhalt .ma-antwort button:disabled:not(.ja, .nein) {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.ma-viele label {
+  display: grid;
+  gap: 4px;
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.inhalt .ma-viele input {
+  width: 190px;
+}
+
+/* Auswahl */
+.ma-wahl {
+  display: grid;
+  gap: 9px;
+  max-width: 680px;
+}
+
+.ma-wahl.kurz {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.inhalt .ma-wahl button {
+  min-height: 52px;
+  padding: 7px 18px;
+  border: 3px solid var(--ink);
+  background: #fff;
+  color: var(--ink);
+  font-size: 1em;
+  font-weight: 500;
+  line-height: 1.35;
+  text-align: left;
+}
+
+.inhalt .ma-wahl.kurz button {
+  min-width: 84px;
+  font-weight: 700;
+  text-align: center;
+}
+
+.inhalt .ma-wahl button:hover:not(:disabled) {
+  background: #e3f3fa;
+}
+
+.inhalt .ma-wahl [aria-pressed="true"] {
+  background: #ffe14d;
+}
+
+.inhalt .ma-wahl .ja {
+  border-color: var(--ok);
+  background: #d9f2c4;
+  font-weight: 700;
+  opacity: 1;
+}
+
+.inhalt .ma-wahl .nein {
+  border-color: var(--nein);
+  background: #fff;
+  color: var(--nein);
+  text-decoration: line-through;
+  opacity: 1;
+}
+
+/* Kleiner oder größer */
+.ma-vergleich {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 16px;
+  font-size: 1.75em;
+  line-height: 1.2;
+}
+
+.ma-loch {
+  display: grid;
+  place-items: center;
+  width: 1.9em;
+  height: 1.6em;
+  border: 3px dashed var(--ink);
+  border-radius: 12px;
+  background: #fff6c9;
+  font-weight: 700;
+}
+
+.ma-loch.ja {
+  border-style: solid;
+}
+
+.ma-wahl.ma-vgl {
+  display: flex;
+}
+
+.inhalt .ma-wahl.ma-vgl button {
+  width: 84px;
+  min-height: 62px;
+  padding: 0;
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 1;
+  text-align: center;
+}
+
+.inhalt .ma-wahl.ma-vgl .nein {
+  text-decoration: none;
+}
+
+/* Der Größe nach */
+.ma-reihe {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 9px;
+  max-width: none !important;
+  font-size: 1.12em;
+  font-weight: 700;
+}
+
+.ma-reihe span {
+  min-width: 84px;
+  padding: 7px 12px;
+  border: 3px solid var(--ink);
+  border-radius: 10px;
+  background: #ffe14d;
+  text-align: center;
+}
+
+.ma-reihe .ma-frei {
+  border-style: dashed;
+  background: #fff;
+  color: #7d898e;
+}
+
+.inhalt .ma-reihe .ja {
+  background: #d9f2c4;
+}
+
+.inhalt .ma-zurueck button {
+  min-height: 44px;
+  padding: 4px 14px;
+  font-size: 15px;
+}
+
+/* ---------- Rückmeldung ---------- */
+.ma-echo:empty {
+  display: none;
+}
+
+.ma-rueck {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.ma-rueck > img {
+  flex: none;
+  width: 92px;
+  height: 88px;
+  object-fit: contain;
+}
+
+.ma-rueck > div {
+  position: relative;
+  flex: 0 1 auto;
+  padding: 11px 18px 12px;
+  border: 3px solid var(--ink);
+  border-radius: 16px;
+  background: #fff;
+}
+
+/* Spitze der Sprechblase */
+.ma-rueck > div::before,
+.ma-sprech p::before {
+  content: "";
+  position: absolute;
+  left: -11px;
+  top: 50%;
+  width: 17px;
+  height: 17px;
+  border: 3px solid var(--ink);
+  border-top: 0;
+  border-right: 0;
+  background: inherit;
+  transform: translateY(-50%) rotate(45deg);
+}
+
+.ma-rueck.gut > div {
+  background: #e4f5da;
+}
+
+.ma-rueck.tipp > div {
+  background: #fff6c9;
+}
+
+.ma-rueck.loes > div {
+  background: #e3f3fa;
+}
+
+.ma-rueck.gut {
+  color: var(--ink);
+}
+
+.ma-rueck button {
+  margin: 9px 8px 0 0;
+}
+
+.ma-hinweis {
+  width: fit-content;
+  padding: 7px 14px;
+  border-radius: 10px;
+  background: #fff6c9;
+  font-weight: 700;
+}
+
+.ma-hinweis.falsch {
+  color: var(--ink);
+}
+
+.ma-stufe-voll {
+  display: flex;
+  align-items: center;
+  gap: 26px;
+}
+
+.ma-stufe-voll img {
+  flex: none;
+  width: 170px;
+  height: 170px;
+  object-fit: contain;
+}
+
+.ma-stufe-voll p + p {
+  margin-top: 10px;
+}
+
+/* ---------- Zahlenstrahl ---------- */
+.ma-strahl {
+  display: block;
+  width: 100%;
+  max-width: 860px;
+  height: auto;
+  overflow: visible;
+  font:
+    700 20px Poppins,
+    sans-serif;
+}
+
+.ma-strahl text {
+  fill: var(--ink);
+  text-anchor: middle;
+}
+
+.ma-strahlform {
+  display: grid;
+  justify-items: start;
+}
+
+.ma-feld,
+.ma-zieh {
+  width: 100%;
+}
+
+.ma-zieh .zieht {
+  touch-action: none;
+  cursor: pointer;
+}
+
+.ma-zieh .griff {
+  outline: 0;
+  cursor: grab;
+}
+
+.ma-zieh .griff:focus-visible rect {
+  stroke: var(--fach);
+  stroke-width: 6;
+}
+
+.ma-zieh .griff.nein :is(rect, path) {
+  fill: #ffc9c2;
+}
+
+.ma-zieh .griff.ja :is(rect, path) {
+  fill: #b9e38c;
+}
+
+.ma-zieh .fest,
+.ma-zieh .fest .griff {
+  cursor: default;
+}
+
+.ma-schieb {
+  display: flex;
+  gap: 8px;
+  margin-top: -4px;
+}
+
+.inhalt .ma-schieb button {
+  width: 52px;
+  min-height: 42px;
+  padding: 0;
+  font-size: 15px;
+}
+
+.loesung .ma-strahl {
+  max-width: 600px;
+  margin-block: 6px;
+}
+
+/* ---------- Bilder zu Stellenwert und Runden ---------- */
+.ma-tafel {
+  border: 3px solid var(--ink);
+  border-radius: 12px;
+  border-spacing: 0;
+  overflow: hidden;
+  background: #fff;
+  font-size: 1.05em;
+  text-align: center;
+}
+
+.ma-tafel th,
+.ma-tafel td {
+  min-width: 58px;
+  padding: 5px 10px;
+  font-weight: 700;
+}
+
+.ma-tafel th {
+  border-bottom: 3px solid var(--ink);
+  background: #d4ebf5;
+  font-size: 0.86em;
+}
+
+.ma-tafel :is(th, td) + :is(th, td) {
+  border-left: 2px solid #9fb0b8;
+}
+
+.ma-tafel td {
+  height: 48px;
+  font-size: 1.15em;
+}
+
+/* Dreierpäckchen im Hefteintrag */
+.ma-tafel.dreier :is(th, td) {
+  min-width: 48px;
+  padding: 3px 6px;
+}
+
+.ma-tafel.dreier td {
+  height: 40px;
+}
+
+.ma-tafel.dreier tr :is(th, td):nth-child(3n + 1):not(:first-child, [colspan]),
+.ma-tafel.dreier [colspan] + [colspan] {
+  border-left: 4px solid var(--ink);
+}
+
+.ma-tafel.dreier [colspan] {
+  border-bottom-width: 2px;
+}
+
+/* In der Rückmeldung und beim Tipp ist weniger Platz */
+.tippfeld .ma-karten span {
+  width: 34px;
+  height: 42px;
+  border-width: 2px;
+  border-radius: 8px;
+  font-size: 20px;
+}
+
+.tippfeld .ma-brief {
+  margin: 4px 0;
+  padding: 6px 10px;
+  border-width: 2px;
+  font-size: 0.94em;
+  line-height: 1.4;
+}
+
+.ma-rueck .ma-tafel,
+.tippfeld .ma-tafel {
+  margin: 6px 0;
+  font-size: 0.95em;
+}
+
+.ma-rueck .ma-tafel :is(th, td),
+.tippfeld .ma-tafel :is(th, td) {
+  min-width: 38px;
+  height: auto;
+  padding: 2px 7px;
+}
+
+.tippfeld .ma-tafel :is(th, td) {
+  min-width: 0;
+  padding: 2px 5px;
+}
+
+.ma-tafel.plaettchen td {
+  vertical-align: middle;
+}
+
+.ma-punkte i {
+  display: inline-block;
+}
+
+.ma-tafel .ma-punkte {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 3px;
+  width: 54px;
+  margin: auto;
+}
+
+.ma-tafel .ma-punkte i {
+  width: 14px;
+  height: 14px;
+  border: 2px solid var(--ink);
+  border-radius: 50%;
+  background: #e8483b;
+}
+
+.ma-karten {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.ma-karten span,
+.inhalt .ma-karten button {
+  display: grid;
+  place-items: center;
+  width: 62px;
+  height: 76px;
+  padding: 0;
+  border: 3px solid var(--ink);
+  border-radius: 12px;
+  background: #fff;
+  color: var(--ink);
+  font-size: 34px;
+  font-weight: 700;
+}
+
+.ma-wort {
+  display: inline-block;
+  padding: 9px 18px;
+  border-radius: 12px;
+  background: #fff6c9;
+  font-size: 1.2em;
+  font-weight: 700;
+}
+
+.ma-brief {
+  display: block;
+  max-width: 660px;
+  margin-top: 10px;
+  padding: 13px 20px;
+  border: 3px solid var(--ink);
+  border-radius: 4px 18px 4px 18px;
+  background: #fffdf3;
+  font-size: 0.84em;
+  font-weight: 500;
+  line-height: 1.6;
+}
+
+b.ham {
+  color: #9a4d00;
+}
+
+/* ---------- Video mit Fragen ---------- */
+.ma-kino {
+  display: grid;
+  gap: 18px 24px;
+  align-items: center;
+}
+
+.ma-kinofuss {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 16px;
+  margin-top: 8px;
+}
+
+.ma-kinofuss .quelle {
+  margin: 0;
+}
+
+.ma-kinofrage + .ma-kinofrage {
+  margin-top: 16px;
+}
+
+.ma-kinofrage > p {
+  margin-bottom: 7px;
+  line-height: 1.35;
+}
+
+.inhalt .ma-kinofrage button {
+  min-height: 44px;
+  padding: 4px 14px;
+  font-size: 0.95em;
+}
+
+.ma-kinofrage .antwort {
+  margin-top: 6px;
+  font-size: 0.95em;
+}
+
+/* Das Video läuft: Es bekommt den ganzen Platz, die Fragen kommen danach */
+.ma-kino.laeuft .ma-kinofragen {
+  display: none;
+}
+
+.ma-kino .film-tafel {
+  padding: 10px 16px;
+  gap: 9px;
+  font-size: 16px;
+}
+
+.ma-kino .film-tafel small {
+  font-size: 13px;
+}
+
+@media (min-width: 1250px) {
+  .ma-kino:not(.laeuft) {
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  }
+}
+
+/* ---------- Hefteintrag ---------- */
+.ma-heft {
+  width: 100%;
+}
+
+.ma-blatt {
+  position: relative;
+  max-width: 820px;
+  margin: 0 auto;
+}
+
+.ma-blatt h3 {
+  width: fit-content;
+  margin: 0 auto 14px;
+  padding: 0 6px 3px;
+  border-bottom: 5px solid #e04fa0;
+  font-size: 1.5em;
+  text-align: center;
+}
+
+.ma-datum {
+  position: absolute;
+  top: 2px;
+  right: 0;
+  color: #4a555a;
+  font-size: 0.85em;
+}
+
+.ma-blatt .zl {
+  max-width: none;
+  line-height: 1.55;
+}
+
+.ma-blatt .zl + .zl {
+  margin-top: 5px;
+}
+
+.ma-kasten {
+  padding: 11px 18px 13px;
+  border: 4px solid #d8352a;
+  border-radius: 6px;
+  background: #ffffffd9;
+}
+
+.ma-bsp {
+  margin-top: 12px;
+}
+
+.ma-blatt > .zl,
+.ma-heftbild {
+  margin-top: 12px;
+}
+
+/* Zugedeckte Zeilen behalten ihren Platz, damit beim Aufdecken nichts springt */
+.ma-blatt .zu {
+  visibility: hidden;
+}
+
+.fb {
+  color: #1559a8;
+}
+
+.fg {
+  color: #1f7a12;
+}
+
+.fp {
+  color: #c0267f;
+}
+
+.ma-luecke {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+  vertical-align: middle;
+}
+
+.ma-luecke i {
+  display: none;
+}
+
+.inhalt .ma-luecke button {
+  min-height: 36px;
+  padding: 1px 12px;
+  border: 2.5px dashed var(--ink);
+  border-radius: 9px;
+  background: #fff6c9;
+  color: var(--ink);
+  font-size: 0.92em;
+}
+
+.inhalt .ma-luecke button:hover {
+  background: #ffe14d;
+}
+
+.inhalt .ma-luecke .nein {
+  border-color: var(--nein);
+  background: #fff;
+  color: var(--nein);
+  text-decoration: line-through;
+}
+
+.ma-gefuellt {
+  padding: 0 4px;
+  border-radius: 5px;
+  background: #d9f2c4;
+}
+
+.ma-heftknopf {
+  max-width: 820px;
+  margin: 16px auto 0;
+}
+
+.inhalt .ma-heftknopf button {
+  min-height: 44px;
+  padding: 4px 16px;
+  font-size: 15px;
+}
+
+/* ---------- Entdecken ---------- */
+.i-werkzeug:has(.ma-ent) {
+  max-width: 1020px;
+}
+
+.ma-ent {
+  display: grid;
+  gap: 15px;
+}
+
+.ma-sprech {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.ma-sprech img {
+  flex: none;
+  width: 104px;
+  height: 100px;
+  object-fit: contain;
+}
+
+.ma-sprech p {
+  position: relative;
+  flex: 0 1 auto;
+  max-width: none;
+  padding: 11px 18px 12px;
+  border: 3px solid var(--ink);
+  border-radius: 16px;
+  background: #fff;
+}
+
+.ma-ort {
+  display: grid;
+  gap: 13px;
+}
+
+.inhalt .ma-ent button:disabled:not(.ja, .nein) {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.ma-ort:empty {
+  display: none;
+}
+
+.ma-ort .ma-platz {
+  display: grid;
+  gap: 11px;
+}
+
+.ma-ort .ma-echo {
+  margin-top: 11px;
+}
+
+.ma-platz .ma-echo {
+  margin-top: 0;
+}
+
+.ma-ort > .ma-ef + .ma-antwort {
+  margin-top: 0;
+}
+
+.ma-unten {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 48px;
+}
+
+/* So viele Abschnitte hat die Werkstatt */
+.ma-unten .ma-punkte {
+  display: flex;
+  gap: 8px;
+}
+
+.ma-unten .ma-punkte i {
+  width: 14px;
+  height: 14px;
+  border: 2.5px solid var(--ink);
+  border-radius: 50%;
+}
+
+.ma-unten .ma-punkte .an {
+  background: var(--ink);
+}
+
+.ma-unten .ma-punkte .da {
+  background: #ffe14d;
+}
+
+.ma-ansage {
+  min-height: 1.5em;
+  max-width: none !important;
+}
+
+.ma-tabelle {
+  border: 3px solid var(--ink);
+  border-radius: 12px;
+  border-spacing: 0;
+  overflow: hidden;
+  background: #fff;
+  text-align: center;
+}
+
+.ma-tabelle :is(th, td) {
+  min-width: 82px;
+  padding: 4px 14px;
+}
+
+.ma-tabelle th {
+  border-bottom: 2px solid var(--ink);
+  background: #d4ebf5;
+}
+
+.ma-tabelle td {
+  font-weight: 700;
+}
+
+.ma-tabelle :is(th, td) + :is(th, td) {
+  border-left: 2px solid #9fb0b8;
+}
+
+.ma-karo {
+  display: block;
+  width: 100%;
+  max-width: 780px;
+  height: auto;
+  font:
+    700 15px Poppins,
+    sans-serif;
+  text-anchor: middle;
+}
+
+.ma-karo .weg {
+  fill: #a3180f;
+  font-size: 18px;
+  text-anchor: end;
+}
+
+/* Lupe */
+.ma-lupe .ma-strahl {
+  cursor: zoom-in;
+}
+
+.ma-ziffern {
+  display: flex;
+  gap: 5px;
+}
+
+.ma-ziffern span {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 48px;
+  border: 3px solid var(--ink);
+  border-radius: 9px;
+  background: #ffe14d;
+  font-size: 24px;
+  font-weight: 700;
+}
+
+.ma-ziffern .ma-frei {
+  border-style: dashed;
+  background: #fff;
+  color: #7d898e;
+}
+
+.inhalt .ma-ziffern .ja {
+  background: #d9f2c4;
+}
+
+/* Muscheln packen */
+.ma-lager {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.ma-lager > div {
+  flex: 1 1 190px;
+  min-height: 172px;
+  padding: 8px 12px 10px;
+  border: 3px solid var(--ink);
+  border-radius: 14px;
+  background: #fff8e3;
+}
+
+.ma-lager > div > b {
+  display: block;
+  margin-bottom: 5px;
+  font-size: 15px;
+}
+
+.ma-lager .lose {
+  flex-grow: 2.1;
+}
+
+.ma-lager .kisten,
+.ma-lager .beutel {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 5px;
+}
+
+.ma-ding {
+  display: block;
+  height: 54px;
+}
+
+.ma-lager .beutel .ma-ding {
+  height: 46px;
+}
+
+.ma-lager .beutel.viele .ma-ding {
+  height: 33px;
+}
+
+/* Genug Platz: Der Haufen bekommt die Hälfte der Breite */
+@media (min-width: 1100px) {
+  .ma-lager:has(.kisten) {
+    display: grid;
+    grid-template-columns: 1fr 1.1fr 2.1fr;
+  }
+}
+
+.haufen {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px;
+  padding: 9px;
+}
+
+.haufen i {
+  width: 19px;
+  height: 17px;
+  background: url(../bilder/mathe/muschel.svg) center/contain no-repeat;
+}
+
+/* Ziffernkarten */
+.ma-karten .ma-frei {
+  border-style: dashed;
+  background: #f3f0e6;
+}
+
+.inhalt .ma-karten button:hover:not(:disabled) {
+  background: #ffe14d;
+}
+
+.inhalt .ma-karten button:disabled {
+  opacity: 0.28;
+  cursor: default;
+}
+
+.inhalt .ma-karten button.ja:disabled {
+  border-color: var(--ok);
+  background: #d9f2c4;
+  opacity: 1;
+}
+
+.ablage {
+  width: fit-content;
+  padding: 9px;
+  border-radius: 16px;
+  background: #e3f3fa;
+}
+
+.ma-werte {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 1.5em;
+}
+
+.ma-werte li {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.ma-werte li > span {
+  min-width: 5em;
+  font-weight: 700;
+}
+
+.ma-werte b {
+  margin: 0 2px;
+  padding: 0 4px;
+  border-radius: 6px;
+  background: #ffe14d;
+}
+
+.ma-werte i {
+  font-size: 0.8em;
+  font-style: normal;
+}
+
+.ma-werte i::before {
+  content: "→ ";
+}
+
+/* Tafel am Hafen */
+.ma-zweit {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 26px;
+}
+
+.ma-schild {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-self: start;
+  gap: 0 14px;
+  padding: 7px 24px 9px;
+  border: 4px solid var(--ink);
+  border-radius: 12px;
+  background: #21483a;
+  color: #fff;
+  font-size: 1.1em;
+  font-weight: 700;
+}
+
+.ma-schild b {
+  min-width: 2.4em;
+  color: #ffd21f;
+  font-size: 1.9em;
+  line-height: 1.25;
+  text-align: center;
+}
+
+/* Dieselben Farben wie am Strahl: blau liegt näher an 4000, orange näher an 5000 */
+.ma-zweit .ma-schild b {
+  color: #8ed6f8;
+}
+
+.ma-zweit .ma-schild.auf b {
+  color: #ffc078;
+}
+
+.ma-doppelt {
+  display: grid;
+  gap: 2px;
+}
+
+/* Zwischen 4000 und 5000 ist unter dem Strahl Platz für die Knöpfe */
+.ma-strahlort .ma-schieb {
+  justify-content: center;
+  margin-top: -38px;
+}
+
+@media (min-width: 900px) {
+  /* Ist ein Tipp offen, braucht er auch den Platz der Erklärung */
+  .folie:has(.ma-training, .ma-heft, .ma-ent)
+    .seite:has(.tippfeld:not([hidden]))
+    h2
+    ~ p:not(.marke) {
+    display: none;
+  }
+}
+
+/* ---------- Niedrige oder sehr breite Fenster, zum Beispiel Laptop mit Beamer: alles etwas enger ---------- */
+@media (min-width: 900px) and (max-height: 720px),
+  (min-width: 900px) and (min-aspect-ratio: 19/10) {
+  .inhalt:has(.ma-heft, .ma-ent, .ma-kino) {
+    padding-block: 14px;
+  }
+
+  .ma-ent {
+    gap: 11px;
+  }
+
+  .ma-sprech img {
+    width: 88px;
+    height: 84px;
+  }
+
+  .ma-sprech p {
+    padding-block: 8px 9px;
+    line-height: 1.45;
+  }
+
+  .ma-ort,
+  .ma-ort .ma-platz {
+    gap: 9px;
+  }
+
+  .ma-training,
+  .ma-aufgabe {
+    gap: 12px;
+  }
+
+  .ma-wahl {
+    gap: 7px;
+  }
+
+  .inhalt .ma-wahl button {
+    min-height: 44px;
+    padding-block: 4px;
+  }
+
+  .inhalt .ma-ent .ma-form :is(input, button) {
+    min-height: 48px;
+  }
+
+  .ma-ent .ma-unten {
+    min-height: 44px;
+  }
+
+  .inhalt .ma-ent .ma-unten button {
+    min-height: 44px;
+  }
+
+  .ma-lager > div {
+    min-height: 118px;
+    padding-block: 5px 7px;
+  }
+
+  .haufen {
+    gap: 1px 2px;
+    padding: 5px 9px;
+  }
+
+  .haufen i {
+    width: 17px;
+    height: 15px;
+  }
+
+  .ma-karten span,
+  .inhalt .ma-karten button {
+    width: 54px;
+    height: 62px;
+    font-size: 30px;
+  }
+
+  .ablage {
+    padding: 6px;
+  }
+
+  .ma-blatt h3 {
+    margin-bottom: 9px;
+    font-size: 1.35em;
+  }
+
+  .ma-blatt .zl {
+    line-height: 1.42;
+  }
+
+  .ma-blatt .zl + .zl {
+    margin-top: 3px;
+  }
+
+  .ma-kasten {
+    padding: 7px 16px 9px;
+  }
+
+  .ma-bsp,
+  .ma-blatt > .zl,
+  .ma-heftbild {
+    margin-top: 8px;
+  }
+
+  .inhalt .ma-luecke button {
+    min-height: 32px;
+  }
+
+  .ma-tafel.dreier td {
+    height: 34px;
+  }
+
+  .ma-heftknopf {
+    margin-top: 9px;
+  }
+
+  .inhalt .ma-heftknopf button {
+    min-height: 40px;
+  }
+
+  .mathe .film-bild {
+    max-width: 620px;
+  }
+
+  .ma-kinofrage + .ma-kinofrage {
+    margin-top: 9px;
+  }
+
+  .ma-kinofrage > p {
+    margin-bottom: 4px;
+  }
+
+  .inhalt .ma-kinofrage button {
+    min-height: 40px;
+  }
+
+  .ma-kinofrage .ma-wahl {
+    gap: 6px;
+  }
+
+  .mathe .i-blatt > * {
+    margin-bottom: 9px;
+  }
+
+  .mathe .i-blatt {
+    padding-block: 12px;
+  }
+
+  .mathe .i-blatt .ma-tabelle {
+    font-size: 0.9em;
+  }
+
+  .mathe .loesung {
+    padding-block: 7px;
+  }
+
+  .mathe .loesung p + p {
+    margin-top: 3px;
+  }
+
+  .loesung .ma-strahl {
+    max-width: 430px;
+  }
+}
+
+/* Tablet quer: Video und Fragen stehen untereinander */
+@media (min-width: 900px) and (max-width: 1249px) {
+  .ma-kino:not(.laeuft) .film-bild {
+    aspect-ratio: auto;
+    min-height: 196px;
+  }
+
+  .ma-kino:not(.laeuft) .film-bild iframe {
+    height: 196px;
+  }
+
+  .ma-kinofrage + .ma-kinofrage {
+    margin-top: 10px;
+  }
+
+  .ma-kinofrage .ma-wahl {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .ma-blatt {
+    font-size: 0.94em;
+  }
+
+  .ma-lager > div {
+    min-height: 106px;
+  }
+
+  .ma-tafel.dreier :is(th, td) {
+    min-width: 0;
+    padding: 2px 5px;
+  }
+}
+
+/* ---------- Schmale Bildschirme ---------- */
+@media (max-width: 640px) {
+  .inhalt .ma-stufen button {
+    padding: 2px 9px;
+    font-size: 14px;
+  }
+
+  .ma-stufen i {
+    margin-right: 4px;
+  }
+
+  .ma-bojen {
+    margin-left: 0;
+  }
+
+  .ma-frage > p {
+    font-size: 1.15em;
+  }
+
+  .ma-rueck,
+  .ma-sprech {
+    align-items: flex-end;
+    gap: 14px;
+  }
+
+  .ma-rueck > img,
+  .ma-sprech img {
+    width: 62px;
+    height: 66px;
+  }
+
+  .ma-rueck > div,
+  .ma-sprech p {
+    padding: 9px 13px;
+  }
+
+  .ma-stufe-voll {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+
+  .ma-stufe-voll img {
+    width: 120px;
+    height: 120px;
+  }
+
+  .ma-datum {
+    position: static;
+    text-align: right;
+  }
+
+  .ma-karten span,
+  .inhalt .ma-karten button {
+    width: 50px;
+    height: 62px;
+    font-size: 28px;
+  }
+
+  .ma-tabelle :is(th, td) {
+    min-width: 0;
+    padding: 4px 7px;
+    font-size: 15px;
+  }
+
+  .ma-ziffern span {
+    width: 32px;
+    height: 42px;
+    font-size: 20px;
+  }
+
+  .ma-tafel :is(th, td) {
+    min-width: 0;
+    padding: 4px 6px;
+  }
+
+  .ma-tafel.dreier {
+    width: 100%;
+    table-layout: fixed;
+    font-size: 12px;
+  }
+
+  .ma-tafel.dreier :is(th, td) {
+    min-width: 0;
+    padding: 2px 0;
+  }
+
+  /* Feld und Knopf nebeneinander */
+  .inhalt .ma-form input {
+    flex: 1 1 130px;
+    width: auto;
+  }
+
+  .ma-viele label {
+    flex: 1 1 120px;
+  }
+
+  .inhalt .ma-viele input {
+    width: 100%;
+  }
+}
+
+/* ---------- Drucken: nur der Hefteintrag ---------- */
+@media print {
+  .ma-druck .seite,
+  .ma-druck .ma-heftknopf {
+    display: none;
+  }
+
+  .ma-druck .folie {
+    border: 0;
+  }
+
+  .ma-druck .ma-luecke button {
+    display: none;
+  }
+
+  .ma-druck .ma-luecke::before {
+    content: "";
+    display: inline-block;
+    width: 7em;
+    border-bottom: 2px solid #000;
+  }
+}

@@ -8,6 +8,8 @@
 | `werkzeuge.css` | Werkzeuge zum Ausprobieren, kleine Bildschirme, Drucken |
 | `pruefungen.css` | Abschlussprüfungen und Lösungsvideos |
 | `auswahl.css` | Auswahl „Aufgabe 1 bis 10“ beim Üben für die Mathematikprüfung |
+| `mathe-stunde.css` | Unterrichtsstunden in Mathematik: Übungen mit drei Stufen, Zahlenstrahl, Video mit Fragen, Hefteintrag, Werkstätten |
+| `mathe-reise.css` | Seekarte über den Kacheln in Mathematik, Sprungknöpfe und Sterne |
 | `tippen.css` | Tippberg in Modul 1.1 und Tipptest |
 | `bloecke.css` | Modul 1.2: Blockwerkstatt, Ardubot-Führerschein, Seite „Ardubots vorbereiten“ |
 | `blockpruefung.css` | Leistungsnachweise: Startseite, Aufgabenleiste und Fragen |
