@@ -639,10 +639,10 @@
       L => L.every(teile) && verschieden(L.map(wert)),
     );
     return {
-      f: "Welcher Rechenausdruck passt zu diesem Rechenbaum?",
+      f: "Welcher Rechenausdruck passt zum Rechenbaum?",
       b: baum(L[0], { leer: true }),
       ...waehle(L),
-      h: "Schau, welche zwei Zahlen zuerst zusammenkommen. Genau sie gehören in die Klammer, wenn sie nicht sowieso zuerst dran sind.",
+      h: "Welche zwei Zahlen kommen zuerst zusammen? Brauchen sie dafür eine Klammer?",
       l: `${L[0]}, denn ${/\(/.test(L[0]) ? "zuerst wird rechts gerechnet, also braucht es die Klammer" : "es geht von links nach rechts, ganz ohne Klammer"}.`,
     };
   };

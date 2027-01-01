@@ -2057,22 +2057,22 @@ b.ham {
 /* Dasselbe, aber breit genug: Große Bilder stehen links, Antwort und Rückmeldung rechts daneben */
 @media (min-width: 1250px) and (max-height: 720px),
   (min-width: 1250px) and (min-aspect-ratio: 19/10) {
-  .ma-aufgabe:has(.ma-gitter, .ma-saeulen),
+  .ma-aufgabe:has(.ma-gitter, .ma-saeulen, .ma-baum),
   .ma-ort:has(> .ma-himmel) {
     grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
     grid-template-rows: repeat(3, auto) 1fr;
     gap: 10px 20px;
   }
 
-  .ma-aufgabe:has(.ma-gitter, .ma-saeulen) .ma-frage {
+  .ma-aufgabe:has(.ma-gitter, .ma-saeulen, .ma-baum) .ma-frage {
     display: contents;
   }
 
-  .ma-aufgabe:has(.ma-gitter, .ma-saeulen) .ma-frage > p {
+  .ma-aufgabe:has(.ma-gitter, .ma-saeulen, .ma-baum) .ma-frage > p {
     grid-column: 1/-1;
   }
 
-  .ma-aufgabe:has(.ma-gitter, .ma-saeulen) .ma-bild,
+  .ma-aufgabe:has(.ma-gitter, .ma-saeulen, .ma-baum) .ma-bild,
   .ma-ort > .ma-himmel {
     grid-row: 2 / span 3;
     margin: 0;
@@ -2082,16 +2082,17 @@ b.ham {
     grid-row: 1 / span 4;
   }
 
-  .ma-aufgabe:has(.ma-gitter, .ma-saeulen) > :is(.ma-antwort, .ma-echo),
+  .ma-aufgabe:has(.ma-gitter, .ma-saeulen, .ma-baum)
+    > :is(.ma-antwort, .ma-echo),
   .ma-ort:has(> .ma-himmel) > :not(.ma-himmel) {
     grid-column: 2;
   }
 
-  .ma-aufgabe:has(.ma-gitter, .ma-saeulen) .ma-rueck {
+  .ma-aufgabe:has(.ma-gitter, .ma-saeulen, .ma-baum) .ma-rueck {
     gap: 14px;
   }
 
-  .ma-aufgabe:has(.ma-gitter, .ma-saeulen) .ma-rueck > img {
+  .ma-aufgabe:has(.ma-gitter, .ma-saeulen, .ma-baum) .ma-rueck > img {
     width: 62px;
     height: 62px;
   }
