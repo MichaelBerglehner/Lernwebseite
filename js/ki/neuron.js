@@ -175,33 +175,70 @@ KI.PROGRAMME.neuron = {
       )}<div class="ki-neu${A().eingaenge.length > 2 ? " drei" : ""}">${A().text ? `<p class="ki-auftragsatz">${A().text}</p>` : ""}<div class="ki-rollen"><div class="ki-zelle"></div></div><div class="ki-tafel"></div></div>`;
       male();
     };
+    // Am Handy läuft das Signal von oben nach unten, sonst von links nach rechts
+    const schmal = () => raum.clientWidth > 0 && raum.clientWidth < 460;
+    let hoch;
     const male = () => {
       const { eingaenge: E, helfer: H } = A();
       const { gewichte: G, schwelle: T } = S();
       const r = rechne(w.an);
       const n = E.length;
-      const hy = (i, m) => 125 + (i - (m - 1) / 2) * (m > 2 ? 84 : 112);
-      const X = H ? [66, 208, 398] : [70, null, 372];
-      const Y = 108; // Höhe von Ron
-      const linie = (x1, y1, x2, y2, g, an) =>
+      const m = (H || E).length;
+      hoch = schmal();
+      const reihe = (i, zahl, weit, eng) => (i - (zahl - 1) / 2) * (zahl > 2 ? eng : weit);
+      // Alle Plätze im Bild: Eingang, Helfer, Gewicht, Ron, Schwelle und was er tut
+      const P = hoch
+        ? {
+            b: 312,
+            h: H ? 376 : 292,
+            ein: i => [156 + reihe(i, n, 150, 104), 26],
+            helfer: j => [156 + reihe(j, m, 150, 104), 118],
+            gewicht: i => [156 + reihe(i, m, 118, 104), H ? 190 : 98],
+            ron: [156, H ? 272 : 188],
+            schwelle: [156, H ? 350 : 266],
+            tut: [266, H ? 272 : 188],
+            an: ([x, y], oben) => [x, y + oben],
+          }
+        : {
+            b: 560,
+            h: 250,
+            ein: i => [H ? 66 : 70, 125 + reihe(i, n, 112, 84)],
+            helfer: j => [208, 125 + reihe(j, m, 112, 84)],
+            gewicht: i => {
+              const y = 125 + reihe(i, m, 112, 84);
+              return [H ? 298 : 222, y + (108 - y) * 0.42];
+            },
+            ron: [H ? 398 : 372, 108],
+            schwelle: [H ? 398 : 372, 212],
+            tut: [H ? 516 : 490, 108],
+            an: ([x, y], links) => [x + links, y],
+          };
+      const linie = ([x1, y1], [x2, y2], g, an) =>
         `<path d="M${x1} ${y1}L${x2} ${y2}" class="leitung" style="stroke:${g < 0 ? "#d9480f" : g > 0 ? "#1971c2" : "#b9c6cc"};stroke-width:${2 + Math.abs(g) * 3}"/>${an && g ? `<path d="M${x1} ${y1}L${x2} ${y2}" class="strom"/>` : ""}`;
+      const zuRon = P.an(P.ron, -34);
       let s = "";
       if (H) {
-        H.forEach((h, j) =>
-          E.forEach((_, i) => (s += linie(X[0], hy(i, n), X[1], hy(j, H.length), h.w[i], w.an[i]))),
-        );
-        H.forEach((h, j) => (s += linie(X[1], hy(j, H.length), X[2] - 34, Y, G[j], r.e[j])));
-      } else E.forEach((_, i) => (s += linie(X[0] + 20, hy(i, n), X[2] - 34, Y, G[i], w.an[i])));
-      if (H)
-        s += H.map(
+        H.forEach((h, j) => E.forEach((_, i) => (s += linie(P.ein(i), P.helfer(j), h.w[i], w.an[i]))));
+        H.forEach((h, j) => (s += linie(P.helfer(j), zuRon, G[j], r.e[j])));
+        H.forEach(
           (h, j) =>
-            `<g transform="translate(${X[1]} ${hy(j, H.length)})"><circle r="34" class="${r.e[j] ? "feuert" : "ruht"}"/><text y="-3" class="fett">${h.name}</text><text y="14">ab ${h.s}</text></g>`,
-        ).join("");
-      const regler = (x, y, k, wert) =>
-        `<div class="ki-drehen" style="left:${(x / 560) * 100}%;top:${(y / 250) * 100}%"><button type="button" data-k="${k}.-1" aria-label="weniger">−</button><b>${ZAHL(wert)}</b><button type="button" data-k="${k}.1" aria-label="mehr">+</button></div>`;
-      const mitte = (i, m) => [H ? 298 : 222, hy(i, m) + (Y - hy(i, m)) * 0.42];
-      q(".ki-zelle").innerHTML =
-        `<svg viewBox="0 0 560 250" role="img" aria-label="Ein Neuron mit ${n} Eingängen">${s}<g transform="translate(${X[2]} ${Y})"><path d="M50 0H82" class="leitung ${r.feuert ? "aus" : ""}"/><circle r="48" class="${r.feuert ? "feuert" : "ruht"}"/><text y="-20">Summe</text><text y="18" class="riesig">${ZAHL(r.summe)}</text></g></svg>${E.map((e, i) => `<button type="button" class="ki-eingang${w.an[i] ? " an" : ""}" data-e="${i}" aria-pressed="${!!w.an[i]}" style="left:${(X[0] / 560) * 100}%;top:${(hy(i, n) / 250) * 100}%">${e}</button>`).join("")}${(H || E).map((_, i) => regler(...mitte(i, (H || E).length), i, G[i])).join("")}<div class="ki-drehen ki-schwelle" style="left:${(X[2] / 560) * 100}%;top:85%"><span>Schwelle</span><button type="button" data-k="s.-1" aria-label="Schwelle kleiner">−</button><b>${ZAHL(T)}</b><button type="button" data-k="s.1" aria-label="Schwelle größer">+</button></div><div class="ki-bellt${r.feuert ? " an" : ""}" style="left:${((X[2] + 118) / 560) * 100}%"><img src="${KISTAND.bild("kopf-ron")}" alt=""><b>${r.feuert ? TUT[1] : TUT[0]}</b></div>`;
+            (s += `<g transform="translate(${P.helfer(j).join(" ")})"><circle r="34" class="${r.e[j] ? "feuert" : "ruht"}"/><text y="-3" class="fett">${h.name}</text><text y="14">ab ${h.s}</text></g>`),
+        );
+      } else E.forEach((_, i) => (s += linie(P.an(P.ein(i), 20), zuRon, G[i], w.an[i])));
+      const platz = ([x, y]) => `style="left:${(x / P.b) * 100}%;top:${(y / P.h) * 100}%"`;
+      const regler = (ort, k, wert, mehr = "", was = "") =>
+        `<div class="ki-drehen${mehr}" ${platz(ort)}>${was && `<span>${was}</span>`}<button type="button" data-k="${k}.-1" aria-label="${was ? was + " kleiner" : "weniger"}">−</button><b>${ZAHL(wert)}</b><button type="button" data-k="${k}.1" aria-label="${was ? was + " größer" : "mehr"}">+</button></div>`;
+      const Z = q(".ki-zelle");
+      Z.classList.toggle("hoch", hoch);
+      Z.innerHTML =
+        `<svg viewBox="0 0 ${P.b} ${P.h}" role="img" aria-label="Ein Neuron mit ${n} Eingängen">${s}<g transform="translate(${P.ron.join(" ")})"><path d="M50 0H${hoch ? 72 : 82}" class="leitung ${r.feuert ? "aus" : ""}"/><circle r="48" class="${r.feuert ? "feuert" : "ruht"}"/><text y="-20">Summe</text><text y="18" class="riesig">${ZAHL(r.summe)}</text></g></svg>` +
+        E.map(
+          (e, i) =>
+            `<button type="button" class="ki-eingang${w.an[i] ? " an" : ""}" data-e="${i}" aria-pressed="${!!w.an[i]}" ${platz(P.ein(i))}>${e}</button>`,
+        ).join("") +
+        (H || E).map((_, i) => regler(P.gewicht(i), i, G[i])).join("") +
+        regler(P.schwelle, "s", T, " ki-schwelle", "Schwelle") +
+        `<div class="ki-bellt${r.feuert ? " an" : ""}" ${platz(P.tut)}><img src="${KISTAND.bild("kopf-ron")}" alt=""><b>${r.feuert ? TUT[1] : TUT[0]}</b></div>`;
       tafel();
     };
     // Alle Fälle als Karten: was an ist, die Summe und ob Ron es richtig macht
@@ -274,6 +311,9 @@ KI.PROGRAMME.neuron = {
       }
     };
     baue();
+    // Handy gedreht? Dann neu zeichnen
+    if (typeof ResizeObserver != "undefined")
+      new ResizeObserver(() => q(".ki-zelle") && schmal() != hoch && male()).observe(raum);
     return w;
   },
 

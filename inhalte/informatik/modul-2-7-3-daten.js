@@ -269,7 +269,7 @@ THEMEN.i273.kapitel.push(
         ],
         hilfe: ["Ein großes Gewicht heißt: Das ist mir wichtig. Ein negatives Gewicht heißt: Das hält mich ab."],
       },
-      { art: "ki", titel: "Wann soll Ron bellen?", min: 10, programm: "neuron", text: "<p>Stell Gewichte und Schwelle so ein, dass Ron in <b>jedem</b> Fall das Richtige tut.</p><p>Klick links auf die Kästchen, um Signale ein- und auszuschalten.</p>", daten: { aufgaben: [
+      { art: "ki", titel: "Wann soll Ron bellen?", min: 10, programm: "neuron", text: "<p>Stell Gewichte und Schwelle so ein, dass Ron in <b>jedem</b> Fall das Richtige tut.</p><p>Klick auf die grauen Kästchen, um Signale ein- und auszuschalten.</p>", daten: { aufgaben: [
         { name: "Und", text: "Ron bellt nur, wenn es klingelt und Nacht ist.", eingaenge: ["Es klingelt", "Es ist Nacht"], kurz: ["klingelt", "Nacht"], soll: [0, 0, 0, 1] },
         { name: "Oder", text: "Ron bellt, wenn es klingelt oder raschelt.", eingaenge: ["Es klingelt", "Es raschelt"], kurz: ["klingelt", "raschelt"], soll: [0, 1, 1, 1] },
         { name: "Nicht bei Freunden", text: "Ron bellt, wenn es klingelt, aber nicht, wenn er den Geruch kennt.", eingaenge: ["Es klingelt", "Geruch bekannt"], kurz: ["klingelt", "bekannt"], soll: [0, 0, 1, 0] },
@@ -400,7 +400,7 @@ THEMEN.i273.kapitel.push(
           "Das Gedankenexperiment stammt vom Philosophen John Searle aus dem Jahr 1980. Seine Frage: <b>Versteht hier irgendwer Chinesisch?</b>",
         ],
       },
-      { art: "frei", titel: "Versteht da jemand etwas?", min: 6, zusatz: "Für Schnelle", felder: [
+      { art: "frei", zwei: true, titel: "Versteht da jemand etwas?", min: 6, zusatz: "Für Schnelle", felder: [
         ["Versteht die Person im Zimmer Chinesisch? Und das Zimmer als Ganzes?", "Die Person nicht, sie folgt nur Regeln. Ob das Zimmer als Ganzes versteht, darüber streiten Fachleute bis heute."],
         ["Was hat das mit Gepetta zu tun?", "Auch sie setzt Zeichen nach Häufigkeit zusammen. Dass der Satz für uns einen Sinn ergibt, weiß sie nicht."],
         ["Woran würdest du merken, dass eine Maschine wirklich etwas versteht?", "Dafür gibt es keine richtige Lösung. Mögliche Ideen: Sie fragt nach, sie merkt eigene Fehler, sie kann etwas Neues damit anfangen."],
@@ -451,7 +451,7 @@ THEMEN.i273.kapitel.push(
         "Fünf Minuten Debatte. Jede Person kommt mindestens zweimal dran.",
         "Steigt aus den Rollen aus und stimmt ab: <b>Ja, nein oder nur mit Regeln?</b>",
       ], hilfe: ["Starke Argumente haben ein Beispiel. Nicht „KI ist unfair“, sondern „Was ist mit Aufsätzen in einem Dialekt, den die KI nie gelesen hat?“"] },
-      { art: "frei", titel: "Unsere drei Regeln", min: 4, info: "Was soll in eurer Klasse gelten, wenn jemand KI benutzt?", felder: [
+      { art: "frei", zwei: true, titel: "Unsere drei Regeln", min: 4, info: "Was soll in eurer Klasse gelten, wenn jemand KI benutzt?", felder: [
         ["Das darf KI bei uns:", "Zum Beispiel: erklären, abfragen, Ideen sammeln, Rechtschreibung prüfen."],
         ["Das darf sie nicht:", "Zum Beispiel: Aufgaben erledigen, die wir selbst üben sollen. Und niemand gibt Namen oder Fotos von anderen ein."],
         ["So machen wir es sichtbar:", "Zum Beispiel: Wir schreiben dazu, wofür wir KI benutzt haben, und prüfen jede Behauptung nach."],

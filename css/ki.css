@@ -2091,6 +2091,13 @@ p.ki-klein {
   margin: 0 auto;
   font-size: 14.5px;
 }
+.ki-zelle.hoch {
+  min-width: 0;
+  max-width: 340px;
+}
+.inhalt .ki .hoch .ki-eingang {
+  width: 96px;
+}
 .ki-zelle svg {
   display: block;
   width: 100%;
@@ -2186,7 +2193,6 @@ p.ki-klein {
 }
 .ki-bellt {
   position: absolute;
-  top: 43%;
   width: 84px;
   transform: translate(-50%, -50%);
   text-align: center;
@@ -2922,6 +2928,19 @@ p.ki-klein {
   }
 }
 
+@media (max-width: 479px) {
+  .inhalt .ki .ki-reiter {
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .inhalt .ki .ki-reiter button,
+  .inhalt .ki .ki-reiter button:first-child,
+  .inhalt .ki .ki-reiter button:last-child,
+  .inhalt .ki .ki-reiter button + button {
+    border: 2px solid var(--ink);
+    border-radius: 9px;
+  }
+}
 @media (max-width: 899px) {
   .kf-wahl {
     display: grid;

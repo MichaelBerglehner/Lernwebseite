@@ -375,7 +375,7 @@ const KILIAN = (() => {
       haus: "Hundeschule an der Isar, Leitung: Bello Nung",
       titel: "KI-Hundeführerschein",
       satz: (z, N) =>
-        `hat in <b>${z} von ${N} Stunden</b> dem Roboterdackel Kilian beigebracht, was eine künstliche Intelligenz kann, und ihm gezeigt, was sie nicht darf.`,
+        `hat in <b>${z} von ${N} Stunden</b> dem Roboterdackel Kilian beigebracht, was eine KI kann, und ihm gezeigt, was sie nicht darf.`,
       liste: [
         "Merkmale und Anwendungsgebiete von KI erklären",
         "Regeln und maschinelles Lernen unterscheiden",

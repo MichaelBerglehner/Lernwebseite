@@ -264,3 +264,10 @@
     transition: none;
   }
 }
+
+/* Die lange Überschrift der Urkunde soll in eine Zeile passen, sonst fehlt unten Platz für die Unterschrift */
+@media print {
+  .kilian .ge-urkunde h2 {
+    font-size: 47px;
+  }
+}
