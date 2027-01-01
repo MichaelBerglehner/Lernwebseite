@@ -203,7 +203,7 @@ KI.PROGRAMME.regeln = {
           ? `<input type="text" list="ki-${rolle}" value="${KI.esc(x || "")}" placeholder="${leer}" aria-label="${leer}" maxlength="60">`
           : `<select aria-label="${leer}"><option value="">${leer}</option>${L.map(o => `<option${o == x ? " selected" : ""}>${KI.esc(o)}</option>`).join("")}</select>`;
       const WENN = [...new Set([...(B.wenn || []), ...(B.dann || []).filter(x => !x.startsWith(ZIEL))])];
-      raum.innerHTML = `${W.kopf(`<img src="${KISTAND.bild("kopf-inge")}" alt=""><p><b>Regelbuch:</b> Bau die Regeln und teste sie.</p><button type="button" class="ki-haupt" data-teste>Testen</button>`)}<div class="ki-regelbau"><section><ol>${w.regeln
+      raum.innerHTML = `${W.kopf(`<img src="${KISTAND.bild("kopf-inge")}" alt=""><p><b>Regelbuch:</b> ${d.frei ? "Schreib deine eigenen Regeln." : "Bau die Regeln und teste sie."}</p>${d.frei ? "" : '<button type="button" class="ki-haupt" data-teste>Testen</button>'}`)}<div class="ki-regelbau"><section><ol>${w.regeln
         .map(
           (r, i) =>
             `<li data-i="${i}"><b>WENN</b><span>${wahl(WENN, r.wenn[0], "Bedingung", "w")}</span><b>UND</b><span>${wahl(WENN, r.wenn[1], "sonst nichts", "w")}</span><b>DANN</b><span>${wahl(B.dann || [], r.dann, "Schluss", "d")}</span><button type="button" data-weg="${i}" aria-label="Regel ${i + 1} löschen">×</button></li>`,
@@ -242,7 +242,7 @@ KI.PROGRAMME.regeln = {
         w.getestet = 0;
         if (d.frei) q(".ki-patienten").innerHTML = patienten();
         else raum.querySelectorAll(".ki-patienten li").forEach(x => (x.className = ""));
-        W.merke();
+        W.pruefe();
       };
     };
     const ergebnis = f => {

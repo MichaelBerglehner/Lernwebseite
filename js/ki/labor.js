@@ -37,8 +37,32 @@ const KILABOR = (el, s, { gut = () => {}, ort, neben = "" } = {}) => {
     meldung.hidden = !t;
     meldung.className = "ki-meldung " + art;
     meldung.innerHTML = t ? `<p>${t}</p><button type="button" aria-label="Meldung schließen">×</button>` : "";
+    if (t) setTimeout(platziere);
   };
-  meldung.addEventListener("click", e => e.target.closest("button") && W.melde(""));
+  // Die Meldung steht unten. Verdeckt sie dort mehr Knöpfe als oben, zieht sie um
+  const platziere = () => {
+    if (meldung.hidden) return;
+    const verdeckt = oben => {
+      meldung.classList.toggle("oben", oben);
+      const m = meldung.getBoundingClientRect();
+      return [
+        ...q(".ki-raum").querySelectorAll("button:not(:disabled), input, select, textarea, canvas"),
+      ].filter(k => {
+        const r = k.getBoundingClientRect();
+        return r.width && r.left < m.right && r.right > m.left && r.top < m.bottom && r.bottom > m.top;
+      }).length;
+    };
+    const unten = verdeckt(false);
+    if (unten && verdeckt(true) >= unten) meldung.classList.remove("oben");
+  };
+  // Der nächste Klick räumt sie weg, auch ein Klick auf die Meldung selbst
+  ["click", "change"].forEach(n =>
+    el.addEventListener(
+      n,
+      e => !meldung.hidden && e.target.closest(".ki-mitte") && W.melde(""),
+      true,
+    ),
+  );
   // Ein neuer Aufbau macht alle alten Uhren ungültig
   let lauf = 0;
   const offen = n => n == lauf && el.isConnected;

@@ -35,6 +35,7 @@ Herr Berglehner hat ein Paket am 31.12.2026 am Computer in ByCS ausprobiert: Das
 | 9 I | 2.4.6 Produktentwicklung | [Edi erfindet](https://www.herrberglehner.de/lernpakete/lernpaket-2-4-6-edi-erfindet.zip) |
 | 9 I | 2.8.4 Webdesign | [Justina will zum Mond](https://www.herrberglehner.de/lernpakete/lernpaket-2-8-4-justina-will-zum-mond.zip) |
 | 10 IIIb | 2.8.1 Computergrafik | [Grafik](https://www.herrberglehner.de/lernpakete/lernpaket-2-8-1-grafik.zip) |
+| 10 I | 2.7.3 Künstliche Intelligenz | [Sitz, Platz, KI!](https://www.herrberglehner.de/lernpakete/lernpaket-2-7-3-sitz-platz-ki.zip) |
 
 ## Was sieht die Klasse?
 
@@ -60,7 +61,7 @@ Jede Kachel zählt gleich viel. Eine geschaffte Stunde zählt ganz, eine angefan
 ## Was wird gespeichert?
 
 - **Ja:** geschaffte Stunden, gelöste Aufgaben, die letzte Seite und was es im Modul zu sammeln gibt, zum Beispiel Stempel, Sterne, Tempo, die Programme für den Ardubot oder in 2.6.1 alle Python-Programme samt Projekt
-- **Nein:** Texte in den Antwortfeldern, Dateien aus Word, Excel und PowerPoint, Bilder und Webseiten aus den Werkstätten, eigene Bilder für den Museumssaal (1.5), die Produktakte (2.4.6), halb fertige Datenbanken aus der Datenwerkstatt (2.3.1), halb fertige Netze aus dem Netzlabor (2.5.1) und die Projektmappe (2.8.5). Solche Dateien speichern die Kinder wie bisher selbst.
+- **Nein:** Texte in den Antwortfeldern, Dateien aus Word, Excel und PowerPoint, Bilder und Webseiten aus den Werkstätten, eigene Bilder für den Museumssaal (1.5), die Produktakte (2.4.6), halb fertige Datenbanken aus der Datenwerkstatt (2.3.1), halb fertige Netze aus dem Netzlabor (2.5.1), Bilder und Spielstände aus dem KI-Labor (2.7.3) und die Projektmappe (2.8.5). Solche Dateien speichern die Kinder wie bisher selbst.
 
 ## Gut zu wissen
 

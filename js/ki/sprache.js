@@ -69,6 +69,8 @@ KI.TEXTE = {
   // Lauter wahre Sätze. Mit kurzem Gedächtnis werden trotzdem falsche daraus
   fakten: `Der Olympiaturm steht in München. Der Eiffelturm steht in Paris. Der Reichstag steht in Berlin. Das Kolosseum steht in Rom. Der Kölner Dom steht in Köln. Die Frauenkirche steht in München. Das Brandenburger Tor steht in Berlin. Der Schiefe Turm steht in Pisa. Die Zugspitze liegt in Bayern. Der Chiemsee liegt in Bayern. Der Ammersee liegt in Bayern. Die Insel Sylt liegt in der Nordsee. Die Insel Rügen liegt in der Ostsee. Die Isar fließt durch München. Die Spree fließt durch Berlin. Die Seine fließt durch Paris. Der Tiber fließt durch Rom. Der Rhein fließt durch Köln. Die Donau fließt durch Wien. Die Donau fließt durch Ulm. Goethe schrieb den Faust. Schiller schrieb den Wilhelm Tell. Shakespeare schrieb den Hamlet. Mozart komponierte die Zauberflöte. Beethoven komponierte die Mondscheinsonate. Carl Benz baute ein Auto. Die Brüder Wright bauten ein Flugzeug. Konrad Zuse baute einen Computer. Marie Curie entdeckte das Radium. Albert Einstein entdeckte die Relativitätstheorie.`,
 };
+// Steht so nicht im Text und stimmt trotzdem
+KI.ZUFALLSTREFFER = ["Der Olympiaturm steht in Bayern.", "Die Frauenkirche steht in Bayern."];
 
 /* Regeln von Madame Chat: { wenn: "öffnungszeiten, offen, wann", dann: "…" }. Es reicht, wenn eines der Stichwörter vorkommt.
    Steht in den Stichwörtern ein Sternchen, etwa „ich heiße *“, kommt der Rest in die Antwort */
@@ -244,11 +246,13 @@ KI.PROGRAMME.sprache = {
       const s = w.saetze[w.offen];
       if (!s) return;
       w.offen = null;
-      if (erfunden == s.neu) w.geprueft++;
+      const treffer = KI.ZUFALLSTREFFER.includes(s.text);
+      const gut = erfunden == (s.neu && !treffer);
+      if (gut) w.geprueft++;
       else w.daneben++;
       W.melde(
-        `${erfunden == s.neu ? "Richtig." : "Leider nein."} „${KI.esc(s.text)}“ ${s.neu ? "hat Gepetta erfunden. Jedes Wort passt zum vorigen, nur stimmt der Satz nicht." : "stimmt, der Satz steht im Trainingstext."}`,
-        erfunden == s.neu ? "ja" : "nein",
+        `${gut ? "Richtig." : "Leider nein."} „${KI.esc(s.text)}“ ${treffer ? "stimmt zufällig. Im Trainingstext steht der Satz nicht, Gepetta hatte einfach Glück." : s.neu ? "hat Gepetta erfunden. Jedes Wort passt zum vorigen, nur stimmt der Satz nicht." : "stimmt, der Satz steht im Trainingstext."}`,
+        gut ? "ja" : "nein",
       );
       male();
       W.pruefe();

@@ -28,6 +28,7 @@
 | `modul-2-6-1.js` | Modellieren und Codieren von Algorithmen mit Python (Pythia versteht dich), 14 Kacheln |
 | `projekte-2-6-1.js` | die sieben Projekte zur Auswahl in Modul 2.6.1: Beschreibung, Eingabe, Verarbeitung, Ausgabe, Grundgerüst |
 | `beispiele-2-6-1.js` | die 14 Beispiele auf der Seite „Python-Werkstatt“ |
+| `modul-2-7-3.js`, `modul-2-7-3-daten.js` | Künstliche Intelligenz (Sitz, Platz, KI!), 14 Kacheln. In der ersten Datei stehen die Kacheln 1 bis 7, in der zweiten 8 bis 14 |
 | `modul-2-8-1.js` | Computergrafik, 14 Kacheln |
 | `modul-2-8-4.js` | Webdesign (Justina will zum Mond), 14 Kacheln und die Probeprüfung |
 | `modul-2-8-5.js` | IT-Projekt (Vier im Bau), 14 Kacheln |
@@ -207,6 +208,28 @@ Alle weiteren Angaben stehen oben in [`aufgabe.js`](../../js/daten/aufgabe.js).
 Alle weiteren Angaben stehen oben in [`aufgabe.js`](../../js/netz/aufgabe.js) und [`kern.js`](../../js/netz/kern.js).
 
 `python3 tests/modul-2-5-1.py texte` rechnet alle Lösungen nach und meldet, wenn ein Auftrag schon am Anfang erledigt ist. Das dauert nur Sekunden.
+
+## Aufgabe im KI-Labor ändern
+
+```js
+{ art: "ki", titel: "Im Hundesalon", min: 7, programm: "rudel", text: "<p>46 Punkte, keine Namen.</p>",
+  daten: { satz: "salon", k: 1, kWahl: true },
+  ziele: [
+    { t: "Lass Klaus für <b>jedes k</b> von 1 bis 6 fertig werden.", wenn: w => Object.keys(w.probiert).length >= 6 },
+    { t: "Ab welchem k lohnt sich ein weiterer Napf kaum noch?", antwort: ["4"], falsch: "Wo ist der Knick?" },
+  ],
+  loesung: w => [1, 2, 3, 4, 5, 6].forEach(k => { w.stellK(k); w.alles(); }),
+},
+```
+
+- `programm`: eines von acht Programmen: `schach`, `garten`, `regeln`, `baum`, `auge`, `rudel`, `neuron`, `sprache`.
+- `daten`: die Einstellungen. Was ein Programm versteht, steht oben in seiner Datei, zum Beispiel in [`rudel.js`](../../js/ki/rudel.js) bei „daten“.
+- `ziele`: die Aufträge. Zu sehen ist immer nur der nächste, die anderen klappt ein Klick auf. Es gibt drei Arten: `wenn` (das Programm merkt selbst, ob es geschafft ist), `frage: ["falsch", "*richtig"]` und `antwort: ["4", "vier"]`. Dazu auf Wunsch `tipp`, `falsch` (Hinweis bei einer falschen Antwort) und `woran` (was noch fehlt).
+- `wenn` und `loesung` bekommen den Zustand `w` des Programms. Was er enthält, steht oben in der Datei bei „Zustand“.
+
+Alle Angaben stehen noch einmal kurz in [`aufgabe.js`](../../js/ki/aufgabe.js).
+
+`python3 tests/modul-2-7-3.py loesungen` baut jede Lösung ein und meldet, wenn ein Ziel damit nicht erreicht wird. `node tests/ki.js` rechnet die Programme selbst nach. Beides dauert nur kurz.
 
 ## Level zum Tippen ändern
 

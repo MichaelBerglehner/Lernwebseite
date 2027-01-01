@@ -58,6 +58,8 @@ Mit diesen Programmen hat Claude die Bilder, Arbeitsblätter, Excel-Dateien und 
 | `blaetter-2-5-1.py` | Spickzettel zu Modul 2.5.1 als PDF. Meldet, wenn etwas nicht auf die Seite passt. |
 | `bilder-2-6-1.py` | Modul 2.6.1: Pythia, Hilde, Leon und die anderen Tiere der Reptilienstation, Käfer, Terrarien, Szenen und Titelbilder. Braucht `bilder-2-4-6.py` als Baukasten. Mit Namen dahinter nur diese Bilder. |
 | `blaetter-2-6-1.py` | Pythias Spickzettel und das Planungsblatt fürs Projekt als PDF. Der Spickzettel liest `js/python/spickzettel.js`. Bricht ab, wenn etwas nicht auf die Seite passt. |
+| `bilder-2-7-3.py` | Modul 2.7.3: Kilian, Bello, Dr. Ferenz, der Professor und alle anderen aus der Hundeschule, der Übungsplatz mit 14 Geräten, Dinge für die Spiele, Zeichnungen zu den Erklärungen und Titelbilder. Braucht `bilder-2-3-1.py` als Baukasten. Mit Namen dahinter nur diese Bilder. |
+| `blaetter-2-7-3.py` | Spickzettel zu Modul 2.7.3 als PDF. Meldet, wenn etwas nicht auf die Seite passt. |
 | `bilder-2-8-5.py` | Modul 2.8.5: die vier Erdmännchen, der Bau mit seinen Kammern, Aufträge, Szenen und Titelbilder. Braucht `bilder-2-4-2.py` als Baukasten. Mit Namen dahinter nur diese Bilder. |
 | `vorlagen-2-8-5.py` | Vorlagen für Word, Excel und PowerPoint in Modul 2.8.5 |
 | `blaetter-2-8-5.py` | Aushänge für die Auftragsbörse und Entwurfsblätter als PDF. Die Texte kommen aus `inhalte/informatik/auftraege-2-8-5.js`. Bricht ab, wenn etwas nicht auf die Seite passt. |
