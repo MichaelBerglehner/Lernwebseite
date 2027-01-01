@@ -134,13 +134,14 @@ Pythia versteht echtes Python, aber ohne Installation und ohne Internet: Alles h
 | `strahl.js` | zeichnet den Zahlenstrahl, auf Wunsch mit einem Fähnchen zum Ziehen, und Zahlenfolgen mit Bögen |
 | `raster.js` | streut viele Punkte oder Vögel und legt ein Zählgitter darüber, für das Schätzen |
 | `saeulen.js` | zeichnet Säulendiagramme |
+| `systeme.js` | rechnet und prüft Dualzahlen und römische Zahlen, zeichnet Lampen, Uhr, Hafentor und Hölzchen. Kommt beim Rechnen ohne Webseite aus |
 | `training.js` | Übungen mit drei Stufen: Tipp beim ersten Fehler, Lösung beim zweiten, dann neue Zahlen. Fünf richtige Antworten ergeben einen Stern. Dazu das Aufwärmen mit fünf schnellen Aufgaben |
-| `uebungen-5-nat.js`, `uebungen-5-nat-folgen.js` | die Übungen zu „Natürliche Zahlen“ in Klasse 5 mit ihren typischen Fehlern. In der zweiten Datei stehen Folgen, Mengen, Schätzen und Säulendiagramm |
+| `uebungen-5-nat.js`, `uebungen-5-nat-folgen.js`, `uebungen-5-nat-systeme.js` | die Übungen zu „Natürliche Zahlen“ in Klasse 5 mit ihren typischen Fehlern. In der zweiten Datei stehen Folgen, Mengen, Schätzen und Säulendiagramm, in der dritten Dualsystem und römische Zahlen |
 | `ankerplatz.js` | Selbsttest und Übungszirkel am Ende eines Abschnitts. Der Test zeigt zu jedem Thema, ob es sitzt, und führt zu Hefteintrag und Übung |
 | `kino.js` | Video mit Fragen. YouTube wird erst nach einem Klick geladen |
 | `heft.js` | Hefteintrag mit Lücken, Zeile für Zeile aufdecken, drucken |
 | `entdecken.js` | der Rahmen für die Werkstätten: Sprechblase, Abschnitte, Hilfe |
-| `entdecken-5-nat.js`, `entdecken-5-nat-folgen.js` | die Werkstätten zu „Natürliche Zahlen“, zum Beispiel Muscheln packen, das Zählwerk drehen oder die Stelle suchen, an der die Rundung kippt |
+| `entdecken-5-nat.js`, `entdecken-5-nat-folgen.js`, `entdecken-5-nat-systeme.js` | die Werkstätten zu „Natürliche Zahlen“, zum Beispiel Muscheln packen, das Zählwerk drehen, Lampen schalten oder die Stelle suchen, an der die Rundung kippt |
 | `reise.js` | die Seekarte über den Kacheln: Inseln, Schiff, Sterne, ein Knopf für jede Stunde, Merken im Browser |
 
 **Mehrere Stunden in einer Kachel:** In den Inhalten statt `schritte` eine Liste `stunden: [{ titel, start, material, lehrer, schritte }, ...]` angeben. Jede Stunde bekommt einen Knopf auf der Kachel und eine eigene Adresse, zum Beispiel `mathe.html#5-nat-6-2`. Das geht auch mit zehn Stunden.
@@ -150,6 +151,8 @@ Pythia versteht echtes Python, aber ohne Installation und ohne Internet: Alles h
 **Etwas zum Anfassen:** Gehört zu einer Stunde Material aus dem 3D-Drucker, steht bei `lehrer` zusätzlich `anfassen: ["Zählwerk aus dem 3D-Drucker", "zaehlwerk.html"]`. Der Link erscheint auf der Startseite der Stunde unter „Für Lehrkräfte“.
 
 **Neue Übung:** In `uebungen-….js` mit `TRAINING.neu("kürzel", { titel, stufen: [f1, f2, f3] })` anmelden. Jede der drei Funktionen liefert eine Aufgabe mit neuen Zahlen. Oben in `training.js` steht, was eine Aufgabe enthalten kann. Danach in `tests/mathe-uebungen.js` eintragen, wie man sie nachrechnet.
+
+**Antwort mit eigenen Tasten:** Mit `art: "tasten"` und `tasten: ["I", "V", "X"]` tippt man die Antwort aus wenigen Zeichen zusammen, zum Beispiel eine römische Zahl. Mit `art: "bits"` und `stufen: [16, 8, 4, 2, 1]` stellt man unter jeder Stufenzahl 0 oder 1 ein. Beschrieben ist das in `training.js` bei den Antwortfeldern.
 
 **Typischer Fehler mit eigenem Tipp:** In der Aufgabe bei `x` eine Zeile ergänzen: `[falsche Antwort, "Tipp"]`.
 

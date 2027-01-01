@@ -831,7 +831,7 @@ def karte(h, K):
         for j, st in enumerate(k["stunden"]):
             g.goto("about:blank")
             g.goto(SEITE_M + "#5-nat")
-            g.evaluate("i => document.querySelector('[data-insel]').click()", 0)
+            g.locator("[data-insel]").nth(int(k["titel"][0]) - 1).click()
             g.locator(".themen li").nth(i - 1).locator(".mr-stunden a").nth(j).click()
             g.wait_for_timeout(60)
             h.soll(h.text("h2") == f"{j + 1}. Stunde: {st['titel']}", f"{k['titel']}: Knopf {j + 1} führt zu {h.text('h2')}")

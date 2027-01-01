@@ -34,10 +34,11 @@ const ANKERPLATZ = (() => {
 
     const ergebnis = () => {
       const n = R.filter(r => r == "an").length;
+      const anteil = n / T.length;
       kopf();
       t = null;
       gut();
-      ort.innerHTML = `<div class="ma-sprech"><img src="${F}${n > 7 ? "alba-jubelt" : n > 4 ? "alba" : "deka"}.svg" alt=""><p><b>${n} von ${T.length} richtig.</b> ${n == T.length ? "Alles sitzt. Du bist startklar!" : n > 4 ? "Das sitzt schon gut. Den Rest holst du dir jetzt." : "Gut, dass du nachgesehen hast. Jetzt weißt du genau, was du üben kannst."}</p></div><ul class="ma-ergebnis">${T.map(
+      ort.innerHTML = `<div class="ma-sprech"><img src="${F}${anteil >= 0.8 ? "alba-jubelt" : anteil >= 0.5 ? "alba" : "deka"}.svg" alt=""><p><b>${n} von ${T.length} richtig.</b> ${n == T.length ? "Alles sitzt. Du bist startklar!" : anteil >= 0.5 ? "Das sitzt schon gut. Den Rest holst du dir jetzt." : "Gut, dass du nachgesehen hast. Jetzt weißt du genau, was du üben kannst."}</p></div><ul class="ma-ergebnis">${T.map(
         ([name, id], i) => {
           const ja = R[i] == "an";
           const w = wo[id] || {};

@@ -1,0 +1,448 @@
+/* Addieren und Subtrahieren (Insel Summatra): schriftlich in Kästchen, nebeneinander, Zahlenmauern, Klammern, Rechenbäume.
+   Die Programme dazu stehen in js/mathe/rechnen.js, rechnen-felder.js und entdecken-5-nat-strich.js. Alle Klassen
+   beginnen mit ma-. */
+
+/* ---------- Schriftlich im Kästchenpapier ---------- */
+.ma-schrift {
+  --k: 44px;
+  display: inline-grid;
+  grid-template-columns: repeat(var(--n), var(--k));
+  justify-self: start;
+  width: fit-content;
+  border: 1px solid #b4ccd6;
+  background: #fff;
+  font-size: 27px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.ma-schrift > :is(span, button, input) {
+  display: grid;
+  place-items: center;
+  width: var(--k);
+  height: var(--k);
+  border: 1px solid #cfe0e7;
+}
+
+.ma-schrift > .kopf {
+  height: 28px;
+  background: #e8f2f6;
+  color: #31515f;
+  font-size: 17px;
+}
+
+.ma-schrift > :is(.klein, button.klein) {
+  height: 28px;
+  min-height: 0;
+  color: #1b6d8c;
+  font-size: 18px;
+}
+
+.ma-schrift hr {
+  grid-column: 1 / -1;
+  width: 100%;
+  height: 3px;
+  margin: 0;
+  border: 0;
+  background: var(--ink);
+}
+
+.ma-schrift .weg {
+  position: relative;
+}
+
+.ma-schrift .weg::after {
+  content: "";
+  position: absolute;
+  left: 18%;
+  right: 18%;
+  top: 48%;
+  height: 3px;
+  border-radius: 2px;
+  background: #e8483b;
+  transform: rotate(-52deg);
+}
+
+.ma-schrift > .erg {
+  color: #1b6d8c;
+}
+
+/* Zum Ausfüllen */
+.inhalt .ma-schrift button {
+  min-height: 0;
+  padding: 0;
+  border: 1px solid #cfe0e7;
+  border-radius: 0;
+  background: #fff;
+  color: var(--ink);
+  font-size: 27px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.inhalt .ma-schrift button.klein {
+  border: 1px dashed #8fb3c2;
+  border-radius: 7px;
+  color: #1b6d8c;
+  font-size: 18px;
+}
+
+.inhalt .ma-schriftform .ma-schrift input,
+.inhalt .ma-nebenform input {
+  width: var(--k);
+  min-height: 0;
+  height: var(--k);
+  padding: 0;
+  border: 2px solid var(--ink);
+  border-radius: 0;
+  background: #fff6c9;
+  font-size: 27px;
+  font-weight: 700;
+  line-height: 1;
+  text-align: center;
+}
+
+.inhalt .ma-antwort .ma-schrift button:disabled {
+  opacity: 1;
+}
+
+@media (hover: hover) {
+  .inhalt .ma-schrift button:hover:not(:disabled) {
+    background: #fff6c9;
+  }
+}
+
+/* ---------- Nebeneinander in einer Zeile ---------- */
+.ma-nebenrechnung {
+  --k: 42px;
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px 8px;
+  justify-self: start;
+  padding: 20px 0 12px;
+  font-size: 27px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.ma-nebenrechnung .wort {
+  display: inline-flex;
+}
+
+.ma-nebenrechnung :is([data-s], .erg) {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 31px;
+  height: var(--k);
+}
+
+.ma-nebenrechnung small {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -17px;
+  color: #c2372b;
+  font-size: 18px;
+  text-align: center;
+}
+
+.ma-nebenrechnung .erg {
+  color: #1b6d8c;
+}
+
+/* Ein Punkt in der Farbe der Stelle, damit man nicht verrutscht */
+.ma-nebenrechnung [data-s]::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: -7px;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: var(--s, #1b6d8c);
+  transform: translateX(-50%);
+}
+
+.ma-nebenrechnung.aktiv [data-s]:not(.dran)::after {
+  background: none;
+}
+
+.ma-nebenrechnung [data-s="1"] {
+  --s: #2f8a1c;
+}
+
+.ma-nebenrechnung [data-s="2"] {
+  --s: #e8483b;
+}
+
+.ma-nebenrechnung [data-s="3"] {
+  --s: #b0601a;
+}
+
+.ma-nebenrechnung [data-s="4"] {
+  --s: #a33a86;
+}
+
+.ma-nebenrechnung [data-s="5"] {
+  --s: #5b5f63;
+}
+
+.inhalt .ma-nebenrechnung button {
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 6px;
+  background: none;
+  color: var(--ink);
+  font-size: 27px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.inhalt .ma-antwort .ma-nebenrechnung button:disabled {
+  opacity: 1;
+}
+
+.inhalt .ma-nebenrechnung .dran {
+  background: #e3f3fa;
+}
+
+.inhalt .ma-nebenform input {
+  width: 36px;
+  margin-left: -2px;
+}
+
+/* ---------- Zahlenmauern ---------- */
+.ma-mauer {
+  display: inline-grid;
+  gap: 5px;
+  justify-self: start;
+  width: fit-content;
+}
+
+.ma-mauer > div {
+  display: flex;
+  justify-content: center;
+  gap: 5px;
+}
+
+.ma-mauer :is(span, input, button) {
+  display: grid;
+  place-items: center;
+  width: 96px;
+  height: 52px;
+  border: 3px solid var(--ink);
+  border-radius: 9px;
+  background: #f3c98b;
+  color: var(--ink);
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.ma-mauer > div:nth-child(even) > span {
+  background: #eebd79;
+}
+
+.inhalt .ma-mauerform input {
+  width: 96px;
+  min-height: 0;
+  height: 52px;
+  padding: 0 4px;
+  border-radius: 9px;
+  background: #fff;
+  text-align: center;
+}
+
+/* ---------- Klammern setzen ---------- */
+.ma-klammern {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 10px;
+  font-size: 30px;
+  line-height: 1;
+}
+
+.inhalt .ma-klammern button {
+  position: relative;
+  min-width: 62px;
+  min-height: 58px;
+  padding: 0 10px;
+  border: 3px solid var(--ink);
+  border-radius: 10px;
+  background: #fff;
+  color: var(--ink);
+  font-size: 28px;
+  font-weight: 700;
+}
+
+.inhalt .ma-klammern .auf {
+  margin-left: 22px;
+}
+
+.inhalt .ma-klammern .zu {
+  margin-right: 22px;
+}
+
+.ma-klammern :is(.auf::before, .zu::after) {
+  position: absolute;
+  top: 50%;
+  color: #e8483b;
+  font-size: 62px;
+  font-weight: 500;
+  line-height: 1;
+  transform: translateY(-56%);
+}
+
+.ma-klammern .auf::before {
+  content: "(";
+  right: calc(100% + 2px);
+}
+
+.ma-klammern .zu::after {
+  content: ")";
+  left: calc(100% + 2px);
+}
+
+.inhalt .ma-klammern .drin {
+  background: #fff6c9;
+}
+
+.inhalt .ma-klammern .drin.ja {
+  border-color: var(--ok);
+  background: #d9f2c4;
+  opacity: 1;
+}
+
+.inhalt .ma-klammern .nein {
+  border-color: var(--nein);
+  background: #ffe3df;
+}
+
+/* ---------- Rechenbaum ---------- */
+.ma-baum {
+  display: block;
+  width: var(--b);
+  max-width: 100%;
+  height: auto;
+}
+
+.ma-baum rect {
+  fill: #fff;
+  stroke: var(--ink);
+  stroke-width: 3;
+}
+
+.ma-baum .zahl rect {
+  fill: #d4ebf5;
+}
+
+.ma-baum .ast {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 3;
+}
+
+.ma-baum circle {
+  fill: #ffe14d;
+  stroke: var(--ink);
+  stroke-width: 3;
+}
+
+.ma-baum text {
+  fill: var(--ink);
+  font-size: 21px;
+  font-weight: 700;
+  text-anchor: middle;
+}
+
+.ma-baum .op text {
+  font-size: 22px;
+}
+
+/* ---------- Kleiner, wenn wenig Platz ist ---------- */
+.tippfeld .ma-schrift,
+.ma-rueck .ma-schrift {
+  --k: 30px;
+  font-size: 20px;
+}
+
+.tippfeld .ma-schrift > :is(.klein, .kopf),
+.ma-rueck .ma-schrift > :is(.klein, .kopf) {
+  height: 21px;
+  font-size: 14px;
+}
+
+.tippfeld .ma-nebenrechnung {
+  --k: 30px;
+  font-size: 20px;
+}
+
+.tippfeld .ma-nebenrechnung :is([data-s], .erg) {
+  width: 17px;
+}
+
+.tippfeld .ma-mauer :is(span, input) {
+  width: 62px;
+  height: 36px;
+  font-size: 17px;
+}
+
+@media (max-width: 640px) {
+  .ma-schrift {
+    --k: 38px;
+  }
+
+  .ma-nebenrechnung {
+    --k: 38px;
+    gap: 18px 4px;
+    font-size: 24px;
+  }
+
+  .inhalt .ma-nebenrechnung button {
+    font-size: 24px;
+  }
+
+  .ma-nebenrechnung :is([data-s], .erg) {
+    width: 25px;
+  }
+
+  .ma-mauer,
+  .ma-mauer > div {
+    gap: 4px;
+  }
+
+  .ma-mauer :is(span, input),
+  .inhalt .ma-mauerform input {
+    width: 70px;
+    height: 46px;
+    font-size: 18px;
+  }
+
+  .ma-klammern {
+    gap: 6px;
+    font-size: 24px;
+  }
+
+  .inhalt .ma-klammern button {
+    min-width: 50px;
+    min-height: 52px;
+    padding: 0 6px;
+    font-size: 23px;
+  }
+
+  .inhalt .ma-klammern .auf {
+    margin-left: 15px;
+  }
+
+  .inhalt .ma-klammern .zu {
+    margin-right: 15px;
+  }
+
+  .ma-klammern :is(.auf::before, .zu::after) {
+    font-size: 52px;
+  }
+}

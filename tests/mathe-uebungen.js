@@ -12,16 +12,18 @@ const STRAHL = new Function("MZ", "innerWidth", lies("strahl.js") + ";return STR
 const RASTER = new Function(lies("raster.js") + ";return RASTER")();
 const SAEULEN = new Function("MZ", lies("saeulen.js") + ";return SAEULEN")(MZ);
 const SYSTEME = require("../js/mathe/systeme.js");
+const RECHNEN = require("../js/mathe/rechnen.js");
 fs.readdirSync(ORT)
   .filter(d => /^uebungen-/.test(d))
   .forEach(d =>
-    new Function("MZ", "TRAINING", "STRAHL", "RASTER", "SAEULEN", "SYSTEME", lies(d))(
+    new Function("MZ", "TRAINING", "STRAHL", "RASTER", "SAEULEN", "SYSTEME", "RECHNEN", lies(d))(
       MZ,
       TRAINING,
       STRAHL,
       RASTER,
       SAEULEN,
       SYSTEME,
+      RECHNEN,
     ),
   );
 
@@ -158,7 +160,243 @@ function amStrahl(svg) {
   return a[1] + ((f - a[0]) / (b[0] - a[0])) * (b[1] - a[1]);
 }
 
+/* ---------- Addieren und Subtrahieren ---------- */
+// Ausdruck ausrechnen, ohne RECHNEN zu benutzen
+const rechne = s =>
+  Function(
+    `return ${s
+      .replace(/[\s\u202f]/g, "")
+      .replace(/−/g, "-")
+      .replace(/·/g, "*")
+      .replace(/:/g, "/")
+      .replace(/\[/g, "(")
+      .replace(/\]/g, ")")}`,
+  )();
+// Jede Rechnung, die irgendwo im Text steht, muss stimmen: „98 − (17 + 25) = 98 − 42 = 56“
+const AUSDRUCK = String.raw`[([]*\d[\d\u202f]*[)\]]*(?: [+−·:] [([]*\d[\d\u202f]*[)\]]*)*`;
+const rechnungen = text =>
+  glatt(text).match(new RegExp(String.raw`(?<!\d|\u202f|[+−·=?] | : )${AUSDRUCK}(?: = ${AUSDRUCK})+`, "g")) ||
+  [];
+const stimmen = text =>
+  rechnungen(text).every(r => r.split(" = ").every((x, _, L) => rechne(x) == rechne(L[0])));
+const ausrechnen = (L, op) =>
+  op == "+" ? L.reduce((a, b) => a + b) : L.slice(1).reduce((a, b) => a - b, L[0]);
+const spalten = (L, f) => {
+  const n = Math.max(...L.map(x => String(x).length));
+  const Z = L.map(x => [...String(x).padStart(n, "0")].map(Number));
+  return +Array.from({ length: n }, (_, i) => f(...Z.map(z => z[i])) % 10).join("");
+};
+// Schriftlich: Ergebnis, und passt der Tipp zu den beiden häufigsten Fehlern?
+const schriftlich = t => {
+  if (ausrechnen(t.z, t.op) != t.a || t.a < 1) return false;
+  const tipp = n => t.x[0][1](n);
+  const ohne = spalten(t.z, (...D) => D.reduce((a, b) => a + b));
+  if (t.op == "+") return ohne == t.a || /Übertrag/.test(tipp(ohne));
+  const klein = spalten(t.z, (a, b) => Math.abs(a - b));
+  const [o, u] = [t.z[0], t.z[1]].map(String);
+  const i = [...o].findLastIndex((c, k) => +c < +(u[k - o.length + u.length] || 0));
+  const m = /hast du (\d) − (\d) gerechnet/.exec(tipp(klein));
+  // Der erste Fehler steht dort, wo oben zum ersten Mal zu wenig steht, außer beides ergibt zufällig dieselbe Ziffer
+  const [x, y] = [+o[i], +u[i - o.length + u.length]];
+  return (y - x + 10) % 10 == (x + 10 - y) % 10 || (m && +m[1] == y && +m[2] == x);
+};
+const ZIFF = (n, i) => Math.floor(n / 10 ** i) % 10;
+// Gibt es bei den verwischten Ziffern genau eine Lösung?
+const loesungen = t => {
+  const L = [...t.z, t.a];
+  const P = t.offen.map(o => o.split(",")).map(([r, i]) => [r == "e" ? t.z.length : +r, +i]);
+  const leer = L.map((n, r) => P.filter(p => p[0] == r).reduce((s, [, i]) => s - ZIFF(n, i) * 10 ** i, n));
+  let gut = 0;
+  for (let k = 0; k < 10 ** P.length; k++) {
+    const M = [...leer];
+    P.forEach(([r, i], j) => (M[r] += ZIFF(k, j) * 10 ** i));
+    gut += ausrechnen(M.slice(0, -1), t.op) == M.at(-1);
+  }
+  return gut;
+};
+// Zahlenmauer: Reichen die bekannten Steine aus? Rang der Gleichungen mit den Binomialkoeffizienten
+const mauerEindeutig = t => {
+  const n = t.m.length;
+  const zeilen = [];
+  let K = Array.from({ length: n }, (_, i) => Array.from({ length: n }, (_, j) => +(i == j)));
+  for (let r = n - 1; r >= 0; r--) {
+    K.forEach((k, c) => !t.offen.includes(`${r},${c}`) && zeilen.push([...k]));
+    K = K.slice(1).map((k, c) => k.map((x, j) => x + K[c][j]));
+  }
+  let rang = 0;
+  for (let j = 0; j < n; j++) {
+    const p = zeilen.findIndex((k, i) => i >= rang && Math.abs(k[j]) > 1e-9);
+    if (p < 0) continue;
+    [zeilen[rang], zeilen[p]] = [zeilen[p], zeilen[rang]];
+    zeilen.forEach((k, i) => {
+      if (i == rang) return;
+      const f = k[j] / zeilen[rang][j];
+      zeilen[i] = k.map((x, c) => x - f * zeilen[rang][c]);
+    });
+    rang++;
+  }
+  return rang == n && t.m.slice(1).every((R, r) => t.m[r].every((x, c) => x == R[c] + R[c + 1]));
+};
+const umordnen = D => (D.length < 2 ? [D] : D.flatMap((d, i) => umordnen(D.filter((_, k) => k != i)).map(r => [d, ...r]))); // prettier-ignore
+const einzige = (t, gut) => t.w.every((w, i) => gut(glatt(w)) == (i == t.a));
+// Satz mit Fachwörtern: „Subtrahiere von der Summe aus 12 und 30 die Zahl 8.“
+const TEIL = "(?:Zahl (\\d+)|Summe aus (\\d+) und (\\d+)|Differenz aus (\\d+) und (\\d+))";
+const satzwert = s => {
+  const m = new RegExp(`(Addiere zur|Subtrahiere von der) ${TEIL} die ${TEIL}\\.`).exec(s);
+  const teil = ([n, a, b, c, d]) => (n ? +n : a ? +a + +b : c - d);
+  const [x, y] = [teil(m.slice(2, 7)), teil(m.slice(7, 12))];
+  return m[1] == "Addiere zur" ? x + y : x - y;
+};
+const FACH = [
+  [/Addiere zur Zahl (\d+) die Zahl (\d+)/, (a, b) => a + b],
+  [/den Summenwert aus (\d+) und (\d+)/, (a, b) => a + b],
+  [/Subtrahiere von der Zahl (\d+) die Zahl (\d+)/, (a, b) => a - b],
+  [/Subtrahiere die Zahl (\d+) von der Zahl (\d+)/, (b, a) => a - b],
+  [/Differenz aus (\d+) und (\d+)/, (a, b) => a - b],
+  [/Minuend ist (\d+), der Subtrahend ist (\d+)\. Wie groß ist der Differenzwert/, (a, b) => a - b],
+  [/Subtrahend ist (\d+), der Differenzwert ist (\d+)\. Wie heißt der Minuend/, (b, d) => b + d],
+  [/Minuend ist (\d+), der Differenzwert ist (\d+)\. Wie heißt der Subtrahend/, (a, d) => a - d],
+  [/Summenwert 1000\. Der 1\. Summand ist (\d+), der 3\. Summand ist (\d+)/, (a, c) => 1000 - a - c],
+  [/1\. Summand ist (\d+)\. Der 2\. Summand ist um (\d+) größer/, (a, d) => 2 * a + d],
+  [/1\. Summand ist (\d+)\. Der 2\. Summand ist um (\d+) kleiner/, (a, d) => 2 * a - d],
+  [/vom Vorgänger von (\d+) den Nachfolger von (\d+)/, (a, b) => a - 1 - (b + 1)],
+  [/um (\d+) kleiner als der Minuend/, d => d],
+];
+const SACHTEXT = [
+  [/Platz für (\d+) Personen\. (\d+) sind/, (p, n) => p - n],
+  [/Montag (\d+) km und am Dienstag (\d+) km/, (a, b) => a + b],
+  [/Leuchtturm ist (\d+) m hoch, der Berg dahinter (\d+) m/, (t, b) => b - t],
+  [/hat (\d+) Kekse gebacken\. Am Abend sind noch (\d+)/, (k, r) => k - r],
+  [/stehen (\d+) Bücher\. Heute kommen (\d+)/, (b, n) => b + n],
+  [/Fahrrad kostet (\d+) €\. Du hast schon (\d+) €/, (p, g) => p - g],
+  [/Bus hat (\d+) Plätze.* steigen (\d+) Leute ein, an der zweiten (\d+)/, (p, a, b) => p - a - b],
+  [/Buch hat (\d+) Seiten\. Am Samstag liest du (\d+) Seiten, am Sonntag (\d+)/, (s, a, b) => s - a - b],
+  [/Bordkasse sind (\d+) €.* für (\d+) € und bekommt für alte Netze (\d+) €/, (k, s, n) => k - s + n],
+  [/Schule hat (\d+) .* gehen (\d+) ab, im September kommen (\d+)/, (s, w, n) => s - w + n],
+  [/5a sammelt (\d+) kg Altpapier, die 5b sammelt (\d+) kg weniger/, (a, d) => a + (a - d)],
+  [/Parkhaus hat (\d+) Plätze\. Am Morgen stehen (\d+) .* fahren (\d+) hinein und (\d+) heraus/, (p, s, a, b) => p - (s + a - b)], // prettier-ignore
+  [/Gemüse für (\d+) € und Fisch für (\d+) €\. Danach sind noch (\d+) €/, (g, f, r) => r + g + f],
+  [/Schiff mit (\d+) Fahrgästen.* Hafen (\d+) aus und (\d+) ein/, (n, a, e) => n - a + e],
+  [
+    /Gipfel liegt (\d+) m hoch\. Der Weg beginnt auf (\d+) m\. Nach (\d+) Höhenmetern/,
+    (b, s, p) => b - s - p,
+  ],
+  [/Freitag kommen (\d+) Besucher.* Samstag (\d+) mehr als am Freitag und am Sonntag (\d+) weniger als am Samstag/, (a, d, e) => a + d - e], // prettier-ignore
+];
+const nachText = (T, f) => {
+  const L = T.filter(([m]) => m.test(f));
+  if (L.length != 1) throw Error(`${L.length} Muster passen`);
+  return L[0][1](...L[0][0].exec(f).slice(1).map(Number));
+};
+const aenderung = s => {
+  const m = /um (\d+) (größer|kleiner)/.exec(s);
+  return m ? m[1] * (m[2] == "größer" ? 1 : -1) : 0;
+};
+
 const PRUEFE = {
+  fachwort: t => {
+    const f = glatt(t.f);
+    const m = /Wie heißt die (\d+) in der Rechnung (\d+) ([+−]) (\d+) = (\d+)\?/.exec(f);
+    if (!m) return nachText(FACH, f) == t.a && t.a > 0;
+    const i = [m[2], m[4], m[5]].indexOf(m[1]);
+    const soll = (m[3] == "+" ? ["1. Summand", "2. Summand", "Summenwert"] : ["Minuend", "Subtrahend", "Differenzwert"])[i]; // prettier-ignore
+    return new Set([m[2], m[4], m[5]]).size == 3 && t.w[t.a] == soll;
+  },
+  umkehr: t => {
+    if (t.art == "mauer") return mauerEindeutig(t) && t.offen.length > 1;
+    const f = glatt(t.f);
+    const m = /Zuerst addiere ich (\d+), danach subtrahiere ich (\d+)\. Jetzt habe ich (\d+)/.exec(f);
+    if (m) return t.a + +m[1] - m[2] == m[3] && t.a > 0;
+    const [l, r] = f.split("Kästchen? ")[1].replace("?", t.a).split(" = ");
+    return rechne(l) == rechne(r) && t.a > 0;
+  },
+  "schrift-plus": t =>
+    schriftlich(t) && glatt(t.f) == `Berechne ${t.z.map(n => glatt(MZ.de(n))).join(" + ")}.`,
+  "schrift-minus": t =>
+    schriftlich(t) && glatt(t.f) == `Berechne ${t.z.map(n => glatt(MZ.de(n))).join(" − ")}.`,
+  neben: schriftlich,
+  ziffern: t => ausrechnen(t.z, t.op) == t.a && new Set(t.offen).size == t.offen.length && (Math.random() > 0.05 || loesungen(t) == 1), // prettier-ignore
+  kartenrechnen: t => {
+    const D = [...glatt(t.b)].map(Number);
+    const f = glatt(t.f);
+    const P = umordnen(D);
+    if (/zwei zweistellige/.test(f)) {
+      const L = P.map(p => [p[0] * 10 + p[1], p[2] * 10 + p[3]]);
+      return t.a == (/mindestens/.test(f) ? Math.min(...L.map(([a, b]) => Math.abs(a - b))) : Math.max(...L.map(([a, b]) => a + b))); // prettier-ignore
+    }
+    const L = P.filter(p => p[0]).map(p => +p.join(""));
+    const [g, k] = [Math.max(...L), Math.min(...L)];
+    return new Set(D).size == D.length && t.a == (/ihre Summe/.test(f) ? g + k : g - k);
+  },
+  klammern: t => {
+    const s = /Berechne (.*)\.$/.exec(glatt(t.f))[1];
+    const flach = rechne(s.replace(/[()[\]]/g, ""));
+    return rechne(s) == t.a && t.a > 0 && (flach == t.a ? !t.x.length : t.x[0][0] == flach);
+  },
+  "klammer-setzen": t => {
+    if (t.art != "klammer") {
+      const s = /Rechenbaum zu ([^"]*)"/.exec(t.b)[1];
+      return s == t.w[t.a] && new Set(t.w.map(rechne)).size == t.w.length;
+    }
+    const T = t.d.split(" ");
+    T[2 * t.k[0]] = "(" + T[2 * t.k[0]];
+    T[2 * t.k[1]] += ")";
+    return rechne(T.join(" ")) == t.a && rechne(t.d) != t.a && t.a > 0;
+  },
+  freunde: t => {
+    const f = glatt(t.f);
+    let m = /Du willst (.*) im Kopf/.exec(f);
+    if (m) {
+      const L = t.w.map(w => w.split(" und ").reduce((s, n) => s + +n, 0));
+      return L[t.a] == 100 && L.every((n, i) => i == t.a || n % 10) && m[1].split(" + ").length == 3;
+    }
+    m = /^(.*) = (.*) Welches Gesetz/.exec(f);
+    if (!m) return rechne(/Kopf: (.*)$/.exec(f)[1]) == t.a;
+    const gleich = rechne(m[1]) == rechne(m[2]);
+    const folge = s => s.match(/\d+/g).join();
+    return gleich == t.a < 2 && (t.a == 2 || (folge(m[1]) == folge(m[2])) == (t.a == 1));
+  },
+  "fast-rund": t => {
+    const f = glatt(t.f);
+    const m = /(?:rechnest du|Wert wie) ([\d +−]+?)(?: geschickt|, geht)/.exec(f);
+    return m ? einzige(t, w => rechne(w) == rechne(m[1])) : rechne(/Kopf: (.*)$/.exec(f)[1]) == t.a;
+  },
+  ueberschlag: t => {
+    const f = glatt(t.f);
+    let m = /am besten zu (\d+) ([+−]) (\d+)\?/.exec(f);
+    if (m) return einzige(t, w => w == `${rund(+m[1], 100)} ${m[2]} ${rund(+m[3], 100)}`);
+    m = /auf (Hunderter|Tausender) und überschlage: (.*)$/.exec(f);
+    if (m) return m[2].split(" + ").reduce((s, n) => s + rund(zahl(n), WERT[m[1]]), 0) == t.a;
+    m = /ungefähr (\d+)\?/.exec(f);
+    return (
+      Math.abs(rechne(t.w[t.a]) - m[1]) < 25 &&
+      t.w.every((w, i) => i == t.a || Math.abs(rechne(w) - m[1]) > 150)
+    );
+  },
+  kannsein: t => {
+    const m = new RegExp(`Kann ${Z} ([+−]) ${Z} = ${Z} stimmen`).exec(glatt(t.f));
+    const [a, b, e] = [m[1], m[3], m[4]].map(zahl);
+    const r = ausrechnen([a, b], m[2]);
+    const w = 10 ** (String(Math.min(a, b)).length - 1);
+    const u = ausrechnen([rund(a, w), rund(b, w)], m[2]);
+    const nah = Math.abs(e - u) < 0.25 * u;
+    return t.a == (e == r ? 2 : nah ? 0 : 1) && (t.a == 0) == (e % 10 != r % 10) && (t.a == 1) == !nah;
+  },
+  sach: t => nachText(SACHTEXT, glatt(t.f)) == t.a && t.a > 0,
+  "text-term": t => {
+    const f = glatt(t.f);
+    if (/Welcher Text/.test(f)) {
+      const soll = rechne(/passt zu (.*)\?$/.exec(f)[1]);
+      return einzige(t, w => satzwert(w) == soll);
+    }
+    return t.w ? einzige(t, w => rechne(w) == satzwert(f)) : satzwert(f) == t.a && t.a > 0;
+  },
+  wertaendert: t => {
+    const f = glatt(t.f);
+    const [p, q] = [/(?:1\. Summand|Minuend) wird (.*?)[,.]/, /(?:2\. Summand|Subtrahend) wird (.*?)\./].map(r => aenderung(r.exec(f)?.[1] || "")); // prettier-ignore
+    const soll = /Summenwert\?$/.test(f) ? p + q : p - q;
+    return einzige(t, w => aenderung(w) == soll) && (p || q);
+  },
   "strahl-lesen": t => {
     const w = amStrahl(t.b);
     const [a, b] = [...t.b.matchAll(/y="114">([^<]*)</g)].map(m => zahl(m[1]));
@@ -613,9 +851,10 @@ for (const id of Object.keys(U)) {
       const t = f();
       const bad = [];
       arten.add(t.art || (t.w ? "wahl" : "zahl"));
-      muster.add(t.f + (t.links || "") + (t.rechts || "") + (t.b || ""));
+      muster.add(t.f + (t.links || "") + (t.rechts || "") + (t.b || "") + [t.z, t.m, t.d].join());
       // eine falsche Antwort, damit auch Tipps mit Zahlen darin geprüft werden
-      const falsch = t.art == "mehrfach" ? [t.w.findIndex((_, i) => !t.a.includes(i))] : 5;
+      const falsch =
+        t.art == "mehrfach" ? [t.w.findIndex((_, i) => !t.a.includes(i))] : t.art == "klammer" ? t.d : 5;
       const texte = [
         t.f,
         t.h,
@@ -630,6 +869,7 @@ for (const id of Object.keys(U)) {
         bad.push("kaputter Text");
       if (texte.some(x => x && /  |Millionenn| ,|\.\./.test(glatt(x).replace(/ ?…/g, ""))))
         bad.push("unschöner Text");
+      if (texte.slice(1).some(x => x && !stimmen(x))) bad.push("Rechnung im Text stimmt nicht");
       if (t.w && new Set(t.w).size != t.w.length) bad.push("doppelte Auswahl");
       if (t.w && !Array.isArray(t.a) && !(t.a >= 0 && t.a < t.w.length)) bad.push("keine richtige Antwort");
       const a = t.felder ? t.felder.map(x => x[1]).join() : t.a;

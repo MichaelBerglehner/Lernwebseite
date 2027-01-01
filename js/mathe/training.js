@@ -441,7 +441,7 @@ const TRAINING = (() => {
   const frageKurz = t => t.f + (t.links ? ` ${t.links} ? ${t.rechts}` : "");
   const einmal = t => (t.w || t.z)?.length == 2;
   // Zwei Aufgaben mit denselben Antworten in anderer Reihenfolge sind auch dieselbe
-  const kennung = t => frageKurz(t) + (t.b || "") + [...(t.w || [])].sort().join();
+  const kennung = t => frageKurz(t) + (t.b || "") + [...(t.w || [])].sort().join() + [t.z, t.m, t.d].join();
 
   /* ---------- Übung mit drei Stufen ---------- */
   const KASTEN = `<div class="ma-training"><div class="ma-kopf"><div class="ma-stufen" role="group" aria-label="Stufe">${STUFEN.map((n, i) => `<button type="button" aria-pressed="false"><i>${"★".repeat(i + 1)}</i>${n}</button>`).join("")}</div><p class="ma-bojen" role="img"></p></div><div class="ma-aufgabe"></div></div>`;
@@ -536,7 +536,8 @@ const TRAINING = (() => {
     wurzel.beispiel = () =>
       STRAHL.klein(() => {
         const x = MZ.bis(U.stufen[stufe], x => x.l && kennung(x) != letzte);
-        const bild = x.b || (x.s ? STRAHL.bild({ ...x.s, marken: [[x.a, "hier"]] }) : "");
+        const bild =
+          x.b || feld(x).bild?.(x) || (x.s ? STRAHL.bild({ ...x.s, marken: [[x.a, "hier"]] }) : "");
         return `<b>Beispiel:</b> ${frageKurz(x)}${bild ? `<div class="ma-bild">${bild}</div>` : "<br>"}${x.d ? x.a.map(de).join(" &lt; ") + "<br>" : ""}${x.l}`;
       });
     // Erst beim Öffnen eine Aufgabe ziehen, dann passt die Größe

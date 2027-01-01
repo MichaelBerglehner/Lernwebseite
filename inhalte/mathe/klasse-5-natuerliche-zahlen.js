@@ -517,7 +517,7 @@
             was: "folgen",
             titel: "Wie geht es weiter?",
             min: 13,
-            info: "Zeichne Bögen von Zahl zu Zahl und schreib darüber, was gerechnet wird. Dann siehst du die Regel.",
+            info: "Zeichne Bögen von Zahl zu Zahl. Schreib darüber, was gerechnet wird.",
           },
           {
             art: "training",
