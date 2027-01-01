@@ -19,7 +19,7 @@ Mit diesen Programmen hat Claude die Bilder, Arbeitsblätter, Excel-Dateien und 
 | `bilder-1-2.py` | Tiere, Dinge und Titelbilder in Modul 1.2 |
 | `bild-blockwerkstatt.py` | Bildschirmfoto der Blockwerkstatt für „Entdecke“ in Modul 1.2, Stunde 2. Nötig, wenn sich ihr Aussehen ändert. |
 | `strecke-1-2.py` | Strecke für den Ardubot als PDF |
-| `word-1-3.py`, `docx_bau.py` | Startdateien in Modul 1.3 und die fertigen Beispiele, aus denen Bilder werden. `docx_bau.py` baut die Word-Dateien, auch für Modul 2.1.1. |
+| `word-1-3.py`, `docx_bau.py` | Startdateien in Modul 1.3 und die fertigen Beispiele, aus denen Bilder werden. `docx_bau.py` baut die Word-Dateien, auch für die Module 2.1.1 und 2.3.1. |
 | `bilder-1-3.py` | Modul 1.3: Titelbilder, Erklärbilder und Bilder zum Einfügen in Word (Bühne, Torwand, Schule und andere) |
 | `druckstuecke-1-3.py` | „So kann es aussehen“ und Bilder für den Schaukasten in Modul 1.3. Vorher muss `word-1-3.py` laufen. |
 | `auftragsmappe-1-3.py` | Auftragsmappe mit Spickzettel als PDF |
@@ -42,6 +42,10 @@ Mit diesen Programmen hat Claude die Bilder, Arbeitsblätter, Excel-Dateien und 
 | `excel-2-2-1.py`, `excel-2-2-2.py`, `excel_bau.py` | Startdateien in den Modulen 2.2.1 und 2.2.2. Die Lösungen landen nur in `/tmp/wiebke` und `/tmp/hulda`, damit prüfen `tests/modul-2-2-1.py` und `tests/modul-2-2-2.py` den Excel-Check. |
 | `excelbilder.py` | Bilder „So sieht es fertig aus“ aus den Lösungen |
 | `blaetter-2-2-1.py`, `blaetter-2-2-2.py` | Spickzettel zu den Modulen 2.2.1 und 2.2.2 als PDF |
+| `bilder-2-3-1.py` | Modul 2.3.1: Abe, Anna, Tabea, Primo, Ulla, Debbie, Phil, Jo, Sören, Bea, Else und Gustl, die Ermittlungswand mit ihren Fundstücken, Zeichnungen zu den Erklärungen und Titelbilder. Braucht `bilder-2-5-1.py` als Baukasten. Mit Namen dahinter nur diese Bilder. |
+| `daten-2-3-1.py` | Modul 2.3.1: erfindet die Datenbank zum Fall und schreibt `inhalte/informatik/daten-2-3-1.js`. Prüft danach, ob die Spuren noch eindeutig sind. |
+| `serienbrief-2-3-1.py` | Word-Vorlage und Empfängerliste für den Serienbrief in Modul 2.3.1, dazu das Bild „So kann es aussehen“. Der fertige Brief landet nur in `/tmp/abe-serienbrief`, damit prüft `tests/modul-2-3-1.py` den Word-Check. |
+| `blaetter-2-3-1.py` | Spickzettel zu Modul 2.3.1 als PDF. Meldet, wenn etwas nicht auf die Seite passt. |
 | `zeichnungen-2-4-1.js` | Modul 2.4.1: alle technischen Zeichnungen. Die Maße stehen in `inhalte/informatik/modul-2-4-1.js` bei `TEILE`. |
 | `bilder-2-4-1.py` | Modul 2.4.1: Burgi, Mauritz, Konrad, Szenen und Titelbilder. Braucht `bilder-1-8.py` als Baukasten. |
 | `zeichenblaetter-2-4-1.py`, `zeichenblaetter-2-4-1.js` | Zeichenblätter und Lösungen in Originalgröße als PDF. Vorher muss `zeichnungen-2-4-1.js` laufen. |

@@ -16,6 +16,9 @@
 | `modul-2-1-1.js` | Textverarbeitung I (Pola bleibt cool), 14 Kacheln |
 | `modul-2-2-1.js` | Tabellenkalkulation I (Wiebke ist unschuldig), 14 Kacheln |
 | `modul-2-2-2.js` | Tabellenkalkulation II (Hulda passt auf), 14 Kacheln |
+| `modul-2-3-1.js`, `modul-2-3-1-abfragen.js` | Datenbanksysteme I (Kein Hahn kräht), 14 Kacheln. In der ersten Datei stehen die Kacheln 1 bis 7, in der zweiten 8 bis 14 |
+| `daten-2-3-1.js` | die Datenbank zum Fall: Stadtkartei, Hinweise, Fahrkarten und Gästebuch. Sie kommt aus `erzeuger/daten-2-3-1.py`, bitte nur dort ändern |
+| `beispiele-2-3-1.js` | die drei Beispiele auf der Seite „Datenwerkstatt“ |
 | `modul-2-4-1.js` | Grundlagen des Technischen Zeichnens (Die Murmelbahn), 14 Kacheln |
 | `modul-2-4-2.js` | Grundlagen des Computer Aided Design mit Onshape (Filomena spinnt), 14 Kacheln |
 | `modul-2-4-6.js` | Produktentwicklung (Edi erfindet), 14 Kacheln |
@@ -79,6 +82,7 @@ Die Zeiten bei `min` ergeben zusammen etwa 45 Minuten. Zusätzliches für Schnel
 | `bloecke` | Aufgabe in der Blockwerkstatt | `welt`, `bloecke` und `stufen`, siehe unten |
 | `python` | Aufgabe in der Python-Werkstatt | `stufen`, siehe unten |
 | `netz` | Aufgabe im Netzlabor | `netz`, `ziele` und `loesung`, siehe unten |
+| `daten` | Aufgabe in der Datenwerkstatt | `bank`, `teile`, `ziele` und `loesung`, siehe unten |
 | `planer` | Struktogramm zusammensetzen | `loesung` als Python-Programm, dazu `text` und auf Wunsch `falsch` |
 | `tippen` | Level zum Tippen | `level`, `runden`, `ziel`, siehe unten |
 | `probetest` | Übung für den Tipptest | `level`, `text`, `minuten` |
@@ -152,6 +156,30 @@ Bei jedem Schritt möglich:
 Zeilen eines Programms trennst du mit `\n` oder schreibst sie zwischen zwei Zeichen `` ` `` einfach untereinander. Alle weiteren Angaben stehen oben in [`aufgabe.js`](../../js/python/aufgabe.js) und [`pruefen.js`](../../js/python/pruefen.js).
 
 `python3 tests/modul-2-6-1.py texte` rechnet alle Musterlösungen nach und meldet, wenn der Anfang schon als Lösung durchgeht. Das dauert nur Sekunden.
+
+## Aufgaben in der Datenwerkstatt ändern
+
+```js
+{ art: "daten", titel: "Wer war am Marienplatz?", min: 6, text: "<p>Frag Debbie nach allen Hinweisen vom Marienplatz.</p>",
+  bank: "fall", nur: ["HINWEISE"], teile: ["abfrage"],
+  ziele: [
+    { t: "Zeige <b>Zeit</b> und <b>Gesehen</b> aller Hinweise vom Marienplatz.",
+      abfrage: "SELECT Zeit, Gesehen FROM HINWEISE WHERE Ort = 'Marienplatz'",
+      tipp: "Der Ort steht in einfachen Hochkommas." },
+  ],
+  loesung: () => {},
+},
+```
+
+- `bank`: `"fall"` ist die Datenbank zum Fall, `"danach"` dieselbe ab Kachel 12. Eine eigene kleine Datenbank geht auch, die Schreibweise steht oben in [`kern.js`](../../js/daten/kern.js).
+- `nur`: Diese Tabellen sind zu sehen. `teile`: Was man öffnen kann, nämlich `tabelle`, `abfrage`, `formular`, `bericht` und `brief`.
+- `start`: Was beim Öffnen schon dasteht, zum Beispiel `{ abfrage: { sicht: "sql", sql: "SELECT " } }`.
+- `ziele`: die Aufträge. Jeder hat einen Text `t`, auf Wunsch einen `tipp` und eine Prüfung. Bei `abfrage` zählt nur das Ergebnis, nicht der Weg: Die Datenwerkstatt führt deine Musterlösung und die eingetippte Abfrage aus und vergleicht beide, auch mit veränderten Daten. Alle anderen Prüfungen stehen oben in [`pruefen.js`](../../js/daten/pruefen.js).
+- `loesung`: baut die Lösung ein, zum Beispiel eine fertige Tabelle oder einen Bericht. Der letzte Tipp benutzt sie, und der Test rechnet damit nach. Bei reinen Abfragen bleibt sie leer, denn dort steht die Lösung schon beim Auftrag.
+
+Alle weiteren Angaben stehen oben in [`aufgabe.js`](../../js/daten/aufgabe.js).
+
+`python3 tests/modul-2-3-1.py texte` rechnet alle Lösungen nach und meldet, wenn ein Auftrag schon am Anfang erledigt ist. Das dauert nur Sekunden.
 
 ## Aufgaben im Netzlabor ändern
 

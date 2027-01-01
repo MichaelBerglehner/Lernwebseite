@@ -20,6 +20,8 @@ Zu Modul 2.2.1 gibt es einen Spickzettel `IT-2-2-1-spickzettel.pdf`: Seite 1 zei
 
 Zu Modul 2.2.2 gibt es einen Spickzettel `IT-2-2-2-spickzettel.pdf`: Seite 1 zeigt UND, ODER, NICHT, die mehrstufige und die mehrseitige Auswahl, SVERWEIS und was Fehlermeldungen bedeuten, Seite 2 Datenüberprüfung, Blattschutz, Filter, Statistik, Datum, Uhrzeit und Raten.
 
+Zu Modul 2.3.1 gibt es einen Spickzettel `IT-2-3-1-spickzettel.pdf`: Seite 1 zeigt Datenbanksystem, die drei Schritte zur Datenbank, Klassenkarte und Objektkarte, Primärschlüssel, Datentypen und wozu Tabelle, Formular, Abfrage und Bericht da sind, Seite 2 alles zu SQL. Am besten beidseitig drucken.
+
 Zu Modul 2.4.1 gibt es Zeichenblätter für das Zeichenbrett. **Immer in Originalgröße drucken** („100 %“ oder „Tatsächliche Größe“), unten auf jedem Blatt steht ein Strich zum Nachmessen. `IT-2-4-1-alle.pdf` enthält alle Blätter, `IT-2-4-1-loesungen.pdf` die Lösungen an genau derselben Stelle auf dem Blatt. Kapitel 4 braucht kein Blatt.
 
 Zu Modul 2.4.2 gibt es zwei Planungsblätter: `IT-2-4-2-12.pdf` für den Anhänger und `IT-2-4-2-13.pdf` für das Bahnteil, mit Papiermurmeln zum Ausschneiden. Auch sie werden **in Originalgröße** gedruckt, der Strich unten ist 50 mm lang.

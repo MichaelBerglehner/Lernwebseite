@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Programme – Lernwebseite Herr Berglehner</title>
-<meta name="description" content="Blockwerkstatt, Python-Werkstatt, Webwerkstatt, Vektorwerkstatt und Pixelwerkstatt: programmieren, Webseiten bauen, zeichnen und Fotos bearbeiten im Browser, ohne Installation und ohne Anmeldung.">
+<meta name="description" content="Blockwerkstatt, Python-Werkstatt, Netzlabor, Datenwerkstatt, Webwerkstatt, Vektorwerkstatt und Pixelwerkstatt: programmieren, Netzwerke und Datenbanken bauen, Webseiten schreiben, zeichnen und Fotos bearbeiten im Browser, ohne Installation und ohne Anmeldung.">
 <!-- Aussehen -->
-<link rel="stylesheet" href="css/grundlagen.css?v=83">
-<link rel="stylesheet" href="css/folien.css?v=83">
-<link rel="stylesheet" href="css/werkzeuge.css?v=83">
-<link rel="stylesheet" href="css/pruefungen.css?v=83">
-<link rel="stylesheet" href="css/werkstatt.css?v=83">
-<link rel="stylesheet" href="css/web.css?v=83">
+<link rel="stylesheet" href="css/grundlagen.css?v=85">
+<link rel="stylesheet" href="css/folien.css?v=85">
+<link rel="stylesheet" href="css/werkzeuge.css?v=85">
+<link rel="stylesheet" href="css/pruefungen.css?v=85">
+<link rel="stylesheet" href="css/werkstatt.css?v=85">
+<link rel="stylesheet" href="css/web.css?v=85">
 </head>
 <body class="informatik">
 <header class="b">
@@ -65,6 +65,8 @@
 <p>Für eigene Programme in Python. Du schreibst, Pythia führt aus und erklärt dir jeden Fehler. Struktogramme gehen auch.</p></li>
 <li><a href="netzlabor.html"><img class="foto" src="bilder/informatik/i251-7.svg" alt=""><h3><span>Netzlabor</span></h3></a>
 <p>Für eigene Netzwerke. Du steckst Kabel, vergibst Adressen, startest Server und siehst jedes Paket fahren. Auf Wunsch baut Kurt, der Hai, eine Störung ein.</p></li>
+<li><a href="datenwerkstatt.html"><img class="foto" src="bilder/informatik/i231-6.svg" alt=""><h3><span>Datenwerkstatt</span></h3></a>
+<p>Für eigene Datenbanken. Du legst Tabellen an, baust Formulare und Berichte und fragst mit SQL. Debbie holt dir die Antwort aus dem Archiv.</p></li>
 <li><a href="#vektor" data-art="vektor"><img class="foto" src="bilder/informatik/i281-6.svg" alt=""><h3><span>Vektorwerkstatt</span></h3></a>
 <p>Für Logos, Schilder und Muster. Du zeichnest mit Formen, Kurven und Schrift. Alles bleibt scharf, auch wenn du es riesig druckst.</p></li>
 <li><a href="#pixel" data-art="pixel"><img class="foto" src="bilder/informatik/i281-4.svg" alt=""><h3><span>Pixelwerkstatt</span></h3></a>
@@ -76,16 +78,16 @@
 </main>
 <footer><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a></footer>
 <!-- Programm: Vektorwerkstatt und Pixelwerkstatt -->
-<script src="js/werkstatt/pfade.js?v=83"></script>
-<script src="js/werkstatt/schriftformen.js?v=83"></script>
-<script src="inhalte/informatik/vorlagen-2-8-1.js?v=83"></script>
-<script src="js/werkstatt/werkstatt.js?v=83"></script>
-<script src="js/werkstatt/vektor.js?v=83"></script>
-<script src="js/werkstatt/pixel.js?v=83"></script>
+<script src="js/werkstatt/pfade.js?v=85"></script>
+<script src="js/werkstatt/schriftformen.js?v=85"></script>
+<script src="inhalte/informatik/vorlagen-2-8-1.js?v=85"></script>
+<script src="js/werkstatt/werkstatt.js?v=85"></script>
+<script src="js/werkstatt/vektor.js?v=85"></script>
+<script src="js/werkstatt/pixel.js?v=85"></script>
 <!-- Programm: Webwerkstatt -->
-<script src="js/werkstatt/webcode.js?v=83"></script>
-<script src="inhalte/informatik/vorlagen-2-8-4.js?v=83"></script>
-<script src="js/werkstatt/web.js?v=83"></script>
+<script src="js/werkstatt/webcode.js?v=85"></script>
+<script src="inhalte/informatik/vorlagen-2-8-4.js?v=85"></script>
+<script src="js/werkstatt/web.js?v=85"></script>
 <script>
 // Ein Klick auf eine Kachel öffnet das Programm. werkstatt.html#vektor, #pixel und #web öffnen es direkt.
 const auf=art=>WERKSTATT.oeffne({art,schluessel:art+"-frei",start:art=="web"?"geruest":undefined,weg:"Zur Übersicht",zu(){document.getElementById("merke").textContent="Deine Arbeit bleibt erhalten, bis du diese Seite schließt. Zum Aufheben: im Programm bei „Datei“ speichern."}});

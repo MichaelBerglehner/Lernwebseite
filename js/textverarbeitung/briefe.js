@@ -442,5 +442,6 @@
   });
   WORDCHECK.brief = brief;
 
-  if (THEMEN.i211?.kapitel) THEMEN.i211.kapitel = THEMEN.i211.kapitel.map(DATEICHECK.ueberall);
+  for (const m of ["i211", "i231"])
+    if (THEMEN[m]?.kapitel) THEMEN[m].kapitel = THEMEN[m].kapitel.map(DATEICHECK.ueberall);
 }

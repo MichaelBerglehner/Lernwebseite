@@ -35,6 +35,7 @@ MODULE = {
     "i211": "2.1.1 Pola bleibt cool",
     "i221": "2.2.1 Wiebke ist unschuldig",
     "i222": "2.2.2 Hulda passt auf",
+    "i231": "2.3.1 Kein Hahn kräht",
     "i241": "2.4.1 Murmelbahn",
     "i242": "2.4.2 Filomena spinnt",
     "i246": "2.4.6 Edi erfindet",

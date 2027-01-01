@@ -1,0 +1,250 @@
+/* Kein Hahn kräht: Übersicht von Modul 2.3.1. Das gemeinsame Gerüst (Code, letzte Seite, Urkunde) steht in geschichten.css,
+   die Spiele und die Karten in den Texten stehen in abe-werkzeuge.css. Klassen der Übersicht beginnen mit ew- (Ermittlungswand). */
+
+.abe {
+  --hell: #fbf0d6;
+  --rand: #7c4a26;
+}
+
+/* ---------- Die Ermittlungswand ----------
+   Breit 1000 x 590, am Handy 500 x 760. Jedes Fundstück bringt zwei Stellen mit: --x und --y für das breite Bild, --a und --b
+   für das hohe. --w ist die Drehung. */
+.ew-rahmen {
+  container: wand / inline-size;
+}
+
+.ew-wand {
+  position: relative;
+  aspect-ratio: 1000/590;
+  overflow: hidden;
+  background: #d9ab6c url(../bilder/daten/wand.svg) 50% / 100% 100% no-repeat;
+}
+
+.ew-faden {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.ew-faden.hoch {
+  display: none;
+}
+
+.ew-faden path {
+  fill: none;
+  stroke: #d3241a;
+  stroke-width: 3.6;
+  stroke-linecap: round;
+}
+
+.ew-faden .rand {
+  stroke: #11181b;
+  stroke-width: 7;
+  opacity: 0.45;
+}
+
+.inhalt .ew-fund,
+.abe .ew-fund {
+  position: absolute;
+  top: var(--y);
+  left: var(--x);
+  display: grid;
+  place-items: center;
+  width: 14cqw;
+  aspect-ratio: 140/126;
+  color: #11181b;
+  text-decoration: none;
+  translate: -50% -50%;
+  rotate: var(--w);
+  transform-origin: 50% 9%;
+  transition: scale 0.2s;
+}
+
+.ew-fund:hover {
+  z-index: 2;
+  scale: 1.07;
+}
+
+.ew-fund:focus-visible {
+  outline: 4px solid #1d7ca1;
+  outline-offset: 2px;
+}
+
+.ew-fund img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  filter: drop-shadow(0.25cqw 0.35cqw 0 rgb(17 24 27 / 28%));
+}
+
+/* Noch nicht gefunden: ein leerer Zettel */
+.ew-fund:not(.da)::before {
+  content: "";
+  position: absolute;
+  inset: 16% 20% 8%;
+  border: max(2px, 0.3cqw) dashed #7c4a26;
+  border-radius: 6px;
+  background: rgb(255 253 240 / 55%);
+}
+
+.ew-fund i {
+  position: relative;
+  color: #7c4a26;
+  font:
+    700 4.4cqw/1 "Comic Relief",
+    Poppins,
+    sans-serif;
+  translate: 0 14%;
+}
+
+.ew-fund b {
+  position: absolute;
+  right: -2%;
+  bottom: -2%;
+  display: grid;
+  place-items: center;
+  width: max(23px, 3cqw);
+  aspect-ratio: 1;
+  border: 2.5px solid #11181b;
+  border-radius: 50%;
+  background: #fff;
+  font:
+    700 max(13px, 1.5cqw) / 1 Poppins,
+    sans-serif;
+  rotate: calc(-1 * var(--w));
+}
+
+.ew-fund.da b {
+  background: #8fe06f;
+}
+
+/* Paketschild, Fahrkarte und Brief sind nicht so hoch wie die anderen */
+.ew-fund.da:is([data-k="7"], [data-k="10"], [data-k="12"]) b {
+  bottom: 17%;
+}
+
+.ew-fund.da[data-k="8"] b {
+  right: -8%;
+}
+
+.ew-fund.hier::before {
+  border: max(3px, 0.4cqw) solid #11181b;
+  background: #ffd21f;
+  animation: ew-puls 1.8s ease-in-out infinite;
+}
+
+.ew-fund.hier i {
+  color: #11181b;
+}
+
+.ew-fund.dran {
+  z-index: 3;
+  scale: 1.22;
+}
+
+@keyframes ew-puls {
+  50% {
+    box-shadow: 0 0 0 1cqw rgb(255 210 31 / 55%);
+  }
+}
+
+.ew-rede {
+  display: grid;
+  grid-template-columns: 76px minmax(0, 1fr) auto;
+  gap: 16px;
+  align-items: center;
+  min-height: 86px;
+  padding: 6px 20px;
+  border-top: 4px solid var(--ink);
+  background: #fbf0d6;
+}
+
+.ew-rede img {
+  display: block;
+  width: 76px;
+  height: 74px;
+  object-fit: contain;
+}
+
+.abe .ew-rede p {
+  max-width: none;
+  margin: 0;
+  font-size: 18.5px;
+  line-height: 1.42;
+}
+
+.ew-rede small {
+  margin-left: 6px;
+  color: #6b5334;
+  font-size: 0.78em;
+  white-space: nowrap;
+}
+
+.ew-dazu h4 {
+  margin: 0 0 8px;
+}
+
+.abe .ew-dazu ul {
+  margin: 0 0 14px;
+  padding-left: 22px;
+}
+
+.abe .ew-dazu li {
+  margin: 0 0 4px;
+}
+
+/* ---------- Handy: hoch statt breit ---------- */
+@container wand (max-width: 640px) {
+  .ew-wand {
+    aspect-ratio: 500/760;
+    background-image: url(../bilder/daten/wand-hoch.svg);
+  }
+
+  .ew-faden.breit {
+    display: none;
+  }
+
+  .ew-faden.hoch {
+    display: block;
+  }
+
+  .inhalt .ew-fund,
+  .abe .ew-fund {
+    top: var(--b);
+    left: var(--a);
+    width: 25.5cqw;
+  }
+
+  .ew-fund i {
+    font-size: 8cqw;
+  }
+
+  .ew-fund b {
+    width: 25px;
+    font-size: 14px;
+  }
+}
+
+@media (max-width: 699px) {
+  .ew-rede {
+    grid-template-columns: 62px minmax(0, 1fr);
+    padding-inline: 14px;
+  }
+
+  .ew-rede img {
+    width: 62px;
+  }
+
+  .ew-rede button {
+    grid-column: 1/-1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ew-fund.hier::before {
+    animation: none;
+  }
+}

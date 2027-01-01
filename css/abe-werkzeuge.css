@@ -1,0 +1,1288 @@
+/* Spiele und Karten in den Texten von Modul 2.3.1 (Kein Hahn kräht). Alles beginnt mit dz-.
+   Programme: js/werkzeuge/werkzeuge-2-3-1.js und werkzeuge-2-3-1-abfragen.js. Die Übersicht steht in abe.css. */
+
+.dz {
+  --pappe: #c9a66b;
+  --zettel: #fffdf0;
+}
+
+.inhalt .dz button {
+  color: var(--ink);
+  background: #fff;
+  border: 3px solid var(--ink);
+}
+
+.inhalt .dz button:hover:not(:disabled) {
+  background: #fdf0cf;
+}
+
+.inhalt .dz button.ja,
+.inhalt .dz button.ja:disabled {
+  background: #c9efbb;
+  opacity: 1;
+}
+
+.inhalt .dz button.nein:disabled {
+  background: #ffd9d4;
+  opacity: 0.75;
+}
+
+.inhalt .dz .weiter,
+.inhalt .dz .dz-los {
+  background: var(--fach);
+  color: #fff;
+}
+
+.inhalt .dz :is(.weiter, .dz-los):hover:not(:disabled) {
+  background: #174f0b;
+}
+
+.dz :is(ul, ol) {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.inhalt .dz li {
+  margin: 0;
+}
+
+.dz li::before {
+  content: none;
+}
+
+@keyframes dz-wackel {
+  25% {
+    translate: -7px 0;
+  }
+
+  60% {
+    translate: 6px 0;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .dz-wackel {
+    animation: dz-wackel 0.28s 2;
+  }
+}
+
+.dz-frage {
+  margin-bottom: 10px;
+  font-size: 1.06em;
+}
+
+.dz-frage img {
+  height: 46px;
+  margin-right: 10px;
+  vertical-align: middle;
+}
+
+/* Tabelle in Spielen */
+.dz-rolle {
+  overflow: auto;
+  border: 3px solid var(--ink);
+  border-radius: 10px;
+  background: var(--zettel);
+}
+
+.inhalt .dz-tafel,
+.dz-tafel {
+  display: table;
+  width: 100%;
+  margin: 0;
+  border: 0;
+  border-collapse: collapse;
+  background: none;
+  font-size: 0.94em;
+  line-height: 1.35;
+}
+
+.dz-tafel caption {
+  padding: 5px 12px;
+  border-bottom: 2px solid var(--ink);
+  background: #ffe79a;
+  font-weight: 700;
+  text-align: center;
+}
+
+.inhalt .dz-tafel :is(th, td),
+.dz-tafel :is(th, td) {
+  padding: 6px 11px;
+  border: 1px solid #cdbf9f;
+  background: none;
+  color: inherit;
+  text-align: left;
+}
+
+.inhalt .dz-tafel th,
+.dz-tafel th {
+  border-bottom: 2px solid var(--ink);
+  background: #ead4a8;
+  font-weight: 700;
+}
+
+.dz-tafel tr.an td,
+.dz-tafel .an {
+  background: #ffe066 !important;
+}
+
+.dz-tafel td.rot {
+  background: #ffc9c2 !important;
+}
+
+.dz-tafel td.gruen {
+  background: #d8f5c8 !important;
+}
+
+.inhalt .dz-tafel th button {
+  min-height: 36px;
+  padding: 2px 11px;
+  border-width: 2px;
+  border-radius: 8px;
+  font:
+    700 1em/1.25 Poppins,
+    sans-serif;
+}
+
+.inhalt .dz-tafel th button[aria-pressed="true"] {
+  background: #ffd21f;
+}
+
+/* ---------- Der Schuhkarton ---------- */
+.dz-wuehlen {
+  display: grid;
+  grid-template-columns: minmax(0, 1.75fr) minmax(190px, 1fr);
+  gap: 16px;
+}
+
+.dz-karton {
+  position: relative;
+  height: 330px;
+  overflow: hidden;
+  border: 4px solid var(--ink);
+  border-radius: 6px;
+  background:
+    linear-gradient(90deg, rgb(0 0 0 / 22%), transparent 5% 95%, rgb(0 0 0 / 22%)),
+    linear-gradient(rgb(0 0 0 / 25%), transparent 9%), var(--pappe);
+}
+
+.inhalt .dz-karton button {
+  position: absolute;
+  width: 27%;
+  min-height: 86px;
+  padding: 8px 9px;
+  border: 2px solid var(--ink);
+  border-radius: 2px;
+  background: var(--zettel);
+  box-shadow: 1px 2px 0 rgb(0 0 0 / 30%);
+  font:
+    700 14.5px/1.25 "Comic Relief",
+    Poppins,
+    sans-serif;
+  text-align: left;
+}
+
+.inhalt .dz-karton button:nth-child(3n) {
+  background: #fff3b8;
+}
+
+.inhalt .dz-karton button:nth-child(4n + 1) {
+  background: #e3f2fb;
+}
+
+.inhalt .dz-karton button:nth-child(5n + 2) {
+  background: #fbe3e0;
+}
+
+.dz-karton button b {
+  display: block;
+}
+
+.inhalt .dz-karton button.dz-vorn {
+  z-index: 2;
+  outline: 4px solid #e0a800;
+}
+
+.dz-lesen {
+  display: grid;
+  align-content: start;
+  gap: 12px;
+}
+
+.dz-zettel {
+  padding: 14px 16px;
+  border: 3px solid var(--ink);
+  border-radius: 3px;
+  background: var(--zettel);
+  box-shadow: 3px 4px 0 rgb(17 24 27 / 20%);
+}
+
+.dz-zettel b {
+  display: block;
+}
+
+.dz-fragen {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+  margin-bottom: 10px;
+}
+
+.dz-fragen + .dz-rolle {
+  max-height: 262px;
+}
+
+/* ---------- Zwei Detektive, eine Datei ---------- */
+.inhalt .dz-zugleich h3 {
+  margin: 0 0 10px;
+}
+
+.dz-drei {
+  display: grid;
+  grid-template-columns: 1fr 1.12fr 1fr;
+  gap: 12px;
+  align-items: start;
+}
+
+.dz-pult {
+  display: grid;
+  justify-items: center;
+}
+
+.dz-pult img {
+  height: 66px;
+}
+
+.dz-schirm {
+  width: 100%;
+  min-height: 122px;
+  margin-top: 4px;
+  padding: 9px 12px;
+  border: 4px solid var(--ink);
+  border-radius: 9px;
+  background: #f3f9fb;
+  font-weight: 700;
+  font-size: 0.94em;
+}
+
+.dz-mitte .dz-schirm {
+  background: #fff3b8;
+}
+
+.dz-schirm.neu {
+  background: #ffe066;
+}
+
+.dz-aus {
+  color: #6b767b;
+  font-weight: 500;
+}
+
+.dz-tun {
+  min-height: 62px;
+  margin-top: 14px;
+}
+
+/* ---------- Die Schere ---------- */
+.dz-streifen {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 32px 16px;
+  justify-content: center;
+  padding: 34px 12px 16px;
+  border: 3px solid var(--ink);
+  border-radius: 12px;
+  background: #e9dfc8;
+}
+
+.dz-stueck {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  min-height: 62px;
+  padding: 6px 12px;
+  border: 3px solid var(--ink);
+  background: var(--zettel);
+  font-weight: 700;
+  font-size: 1.16em;
+}
+
+.dz-stueck.dran {
+  background: #ffe066;
+}
+
+.dz-stueck > b {
+  position: absolute;
+  right: 0;
+  bottom: 100%;
+  left: 0;
+  margin: 0 -14px 3px;
+  color: var(--ok);
+  font-size: 0.72em;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.dz-stueck:has(> b) {
+  background: #e7f7de;
+}
+
+.inhalt .dz-stueck button {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  min-height: 42px;
+  padding: 0;
+  border: 2px dashed #9a8a66;
+  border-radius: 8px;
+  background: none;
+}
+
+.inhalt .dz-stueck button:hover {
+  border-color: #c21807;
+  background: #ffe3de;
+}
+
+.dz-stueck svg {
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  rotate: 180deg;
+}
+
+.dz-namen {
+  min-height: 62px;
+  margin-top: 14px;
+}
+
+/* ---------- Objektkarte ---------- */
+.dz-karten {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  gap: 18px;
+  align-items: start;
+}
+
+.dz-notiz {
+  padding: 18px 20px;
+  border: 3px solid var(--ink);
+  background:
+    linear-gradient(#a7c8d8 2px, transparent 2px) 0 46px / 100% 2.3em,
+    #fff7c9;
+  box-shadow: 3px 4px 0 rgb(17 24 27 / 20%);
+}
+
+.dz-notiz p {
+  font:
+    700 1.08em/2.15 "Comic Relief",
+    Poppins,
+    sans-serif;
+}
+
+.inhalt .dz-notiz button {
+  min-height: 0;
+  margin: 0 1px;
+  padding: 1px 8px;
+  border: 2px solid #9a8a66;
+  border-radius: 8px;
+  background: #fff;
+  font: inherit;
+  line-height: 1.45;
+}
+
+.dz-objekt,
+.dz-klasse {
+  border: 3px solid var(--ink);
+  background: #fff;
+}
+
+.dz-objekt {
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+.dz-objekt > b,
+.dz-klasse > b {
+  display: block;
+  padding: 7px 14px;
+  border-bottom: 3px solid var(--ink);
+  background: #cfe8ff;
+  text-align: center;
+}
+
+.dz-klasse > b {
+  background: #ffe79a;
+}
+
+.dz-objekt ul,
+.inhalt .dz-klasse ul {
+  margin: 0;
+  padding: 9px 14px;
+  list-style: none;
+}
+
+.dz-objekt li {
+  padding: 3px 8px;
+  border-radius: 7px;
+}
+
+.dz-objekt li.dran {
+  background: #ffe066;
+  font-weight: 700;
+}
+
+.dz-objekt li span {
+  font-weight: 700;
+}
+
+/* ---------- Förderband ---------- */
+.dz-band {
+  position: relative;
+  height: 128px;
+  overflow: hidden;
+  border: 3px solid var(--ink);
+  border-radius: 12px;
+  background: #e9dfc8;
+}
+
+.dz-band > i {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 26px;
+  border-top: 3px solid var(--ink);
+  background: repeating-linear-gradient(110deg, #59646a 0 22px, #444e53 22px 44px);
+}
+
+.dz-kiste {
+  position: absolute;
+  z-index: 1;
+  bottom: 24px;
+  left: 50%;
+  display: grid;
+  place-content: center;
+  min-width: 190px;
+  min-height: 76px;
+  padding: 6px 18px;
+  border: 3px solid var(--ink);
+  border-radius: 8px;
+  background: var(--pappe);
+  text-align: center;
+  transform: translateX(-50%);
+}
+
+.dz-kiste b {
+  font-size: 1.35em;
+  line-height: 1.2;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .dz-kiste.kommt {
+    animation: dz-kommt 0.45s ease-out;
+  }
+
+  .dz-faecher .satt {
+    animation: dz-satt 0.35s;
+  }
+}
+
+@keyframes dz-kommt {
+  from {
+    left: -20%;
+  }
+}
+
+@keyframes dz-satt {
+  50% {
+    scale: 1.07;
+  }
+}
+
+.dz-faecher {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(96px, 1fr));
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.inhalt .dz-faecher button {
+  display: grid;
+  justify-items: center;
+  gap: 1px;
+  padding: 7px 2px;
+  border-radius: 11px;
+  background: #fff3d3;
+  font-size: 14.5px;
+  line-height: 1.2;
+}
+
+.dz-faecher span {
+  font-size: 1.25em;
+}
+
+.dz-faecher small {
+  min-width: 26px;
+  border-radius: 13px;
+  background: var(--ink);
+  color: #fff;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+/* ---------- Schlüsselsuche ---------- */
+.inhalt .dz-keine {
+  margin-top: 12px;
+  border-style: dashed;
+}
+
+/* ---------- Zeig drauf, Murks ---------- */
+.dz-zeigen [data-p],
+.dz-blatt [data-m] {
+  cursor: pointer;
+}
+
+.dz-zeigen [data-p]:hover,
+.dz-blatt [data-m]:hover {
+  outline: 3px solid #e0a800;
+  outline-offset: -2px;
+}
+
+.dz-zeigen [data-p].an {
+  background: #ffe066;
+  color: var(--ink);
+}
+
+.dz-murks {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  gap: 18px;
+  align-items: start;
+}
+
+.dz-blatt,
+.dz-papier {
+  display: grid;
+  gap: 9px;
+  padding: 15px 18px;
+  border: 3px solid var(--ink);
+  background: #fff;
+  box-shadow: 4px 5px 0 rgb(17 24 27 / 20%);
+}
+
+.dz-blatt [data-m] {
+  padding: 3px 8px;
+  border-radius: 7px;
+}
+
+.dz-blatt [data-m].rot {
+  background: #ffc9c2;
+  color: var(--ink);
+  text-decoration: line-through;
+  text-decoration-thickness: 2px;
+}
+
+.dz-blatt table [data-m] {
+  padding: 2px 6px;
+}
+
+.dz-blatt td {
+  padding-inline: 6px;
+  white-space: nowrap;
+}
+
+.inhalt .dz-funde {
+  display: grid;
+  gap: 7px;
+  counter-reset: fund;
+}
+
+.dz-funde li {
+  padding: 5px 10px 5px 38px;
+  border: 2px solid #cbbfa3;
+  border-radius: 9px;
+  color: #8a7e66;
+  font-size: 0.94em;
+  line-height: 1.35;
+  counter-increment: fund;
+}
+
+.dz .dz-funde li::before {
+  content: counter(fund);
+  position: absolute;
+  margin-left: -28px;
+  font-weight: 700;
+}
+
+.dz-funde li.da {
+  border-color: #3aa01e;
+  background: #ecf9e6;
+  color: var(--ink);
+}
+
+/* Gemalte Formularteile, nicht zum Ausfüllen */
+.dz-feld {
+  display: grid;
+  gap: 2px;
+}
+
+.dz-feld > span,
+.dz-knopf,
+.dz-haken {
+  display: block;
+  min-height: 32px;
+  padding: 4px 11px;
+  border: 2px solid var(--ink);
+  border-radius: 8px;
+  background: #fff;
+}
+
+.dz-feld > span.dz-pfeil::after {
+  content: "▾";
+  float: right;
+}
+
+.dz-haken {
+  border: 0;
+  padding: 3px 0;
+}
+
+.dz-haken i {
+  display: inline-grid;
+  place-items: center;
+  width: 23px;
+  height: 23px;
+  margin-right: 7px;
+  border: 2px solid var(--ink);
+  border-radius: 5px;
+  background: #fff;
+  font:
+    700 17px/1 Poppins,
+    sans-serif;
+  position: relative;
+  top: -2px;
+  vertical-align: middle;
+}
+
+.dz-haken i.dz-rund {
+  border-radius: 50%;
+}
+
+.dz-feldpaar {
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+  align-items: end;
+  gap: 4px;
+}
+
+.dz-knopfreihe {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 10px;
+}
+
+.dz-knopf {
+  justify-self: start;
+  background: #3aa01e;
+  color: #fff;
+  font-weight: 700;
+}
+
+.dz-knopf.dz-grau {
+  min-height: 0;
+  padding: 1px 7px;
+  background: #e3e7e9;
+  color: #67727a;
+  font-size: 0.8em;
+}
+
+/* ---------- SQL in Texten und Spielen ---------- */
+.inhalt .dz-sql,
+.dz-sql {
+  flex: 1;
+  margin: 0;
+  padding: 10px 15px;
+  border: 3px solid var(--ink);
+  border-radius: 11px;
+  background: #fff;
+  color: var(--ink);
+  font:
+    400 1.04em/1.55 Tippschrift,
+    "DejaVu Mono",
+    Menlo,
+    monospace;
+  white-space: pre-wrap;
+}
+
+.inhalt .dz-sql + p {
+  margin-top: 14px;
+}
+
+/* In der schmalen Spalte neben der Datenwerkstatt */
+.dw-text .dz-sql {
+  margin: 8px 0;
+  padding: 7px 10px;
+  border-width: 2px;
+  font-size: 0.86em;
+  overflow-x: auto;
+}
+
+.dz-sql :is(b, .w) {
+  color: #0b4f9e;
+  font-weight: 700;
+}
+
+.dz-sql :is(i, .t) {
+  color: #a33d06;
+  font-style: normal;
+}
+
+.dz-sql .z {
+  color: #0a6e3c;
+}
+
+.inhalt .dz-sql u,
+.inhalt .dz-merk u {
+  text-decoration: none;
+  border-radius: 5px;
+  background: #ffe98a;
+  box-shadow: 0 0 0 3px #ffe98a;
+}
+
+.dz-auftrag {
+  display: grid;
+  grid-template-columns: 88px minmax(0, 1fr);
+  gap: 14px;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.dz-auftrag img {
+  width: 88px;
+  max-height: 84px;
+  object-fit: contain;
+}
+
+.dz-auftrag > p {
+  position: relative;
+  padding: 10px 16px;
+  border: 3px solid var(--ink);
+  border-radius: 14px;
+  background: #fff;
+  font-weight: 700;
+}
+
+.dz-debbie tbody tr {
+  cursor: pointer;
+}
+
+.dz-debbie tbody tr:hover td {
+  background: #fff3c4;
+}
+
+.dz-debbie tbody tr[aria-checked="true"] td {
+  background: #fff0b0;
+}
+
+.dz-debbie tbody tr[aria-checked="true"] td:first-child {
+  box-shadow: inset 7px 0 0 #e0a800;
+}
+
+.dz-debbie > .dz-los {
+  margin-top: 12px;
+}
+
+.dz-rang td:first-child {
+  width: 62px;
+  font-weight: 700;
+  text-align: center;
+}
+
+.inhalt .dz-stellen button {
+  min-height: 34px;
+  padding: 0 4px;
+  border: 2px dashed transparent;
+  border-radius: 7px;
+  background: none;
+  font: inherit;
+  line-height: 1.3;
+}
+
+.inhalt .dz-stellen button:hover {
+  border-color: #c21807;
+  background: #fff3c4;
+}
+
+.inhalt .dz-stellen button.rot {
+  border: 2px solid #c21807;
+  background: #ffc9c2;
+}
+
+.dz-heilen {
+  min-height: 62px;
+  margin-top: 14px;
+}
+
+.inhalt .dz-heilen button {
+  font-weight: 500;
+}
+
+/* ---------- Jo Ker ---------- */
+.dz-muster {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-bottom: 16px;
+  font:
+    400 1.5em/1.4 Tippschrift,
+    "DejaVu Mono",
+    Menlo,
+    monospace;
+}
+
+.dz-muster b {
+  letter-spacing: 0.06em;
+}
+
+.dz-jo i {
+  border-radius: 6px;
+  font-style: normal;
+}
+
+.dz-jo i.eins {
+  background: #ffe066;
+}
+
+.dz-jo i.viel {
+  background: #bfe3f5;
+}
+
+/* Hier steht % für nichts: Man sieht nur einen schmalen Strich */
+.dz-worte i.viel:empty {
+  display: inline-block;
+  width: 5px;
+  height: 1em;
+  vertical-align: -2px;
+}
+
+.dz-worte {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+}
+
+.dz-jo > .dz-worte {
+  justify-content: center;
+}
+
+.inhalt .dz-worte button,
+.dz-worte span {
+  min-height: 46px;
+  padding: 6px 16px;
+  border: 3px solid var(--ink);
+  border-radius: 11px;
+  background: #fff;
+  font:
+    700 1.08em/1.5 Poppins,
+    sans-serif;
+  letter-spacing: 0.02em;
+}
+
+.dz-worte span {
+  min-height: 0;
+  padding: 3px 12px;
+  border-width: 2px;
+}
+
+.dz-worte .ok {
+  background: #c9efbb;
+}
+
+.dz-worte .rot {
+  background: #ffc9c2;
+}
+
+.dz-zwei {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+}
+
+.dz-zwei b {
+  display: block;
+  margin-bottom: 6px;
+}
+
+.dz-eingabe {
+  margin-top: 18px !important;
+}
+
+.dz-eingabe label,
+.sp-ein.dz-eingabe input {
+  font:
+    700 1.15em Tippschrift,
+    "DejaVu Mono",
+    Menlo,
+    monospace;
+}
+
+.sp-ein.dz-eingabe input {
+  width: 190px;
+}
+
+.inhalt .dz-eingabe button[data-z] {
+  min-width: 50px;
+  font-size: 1.2em;
+}
+
+/* ---------- Kreise ---------- */
+.dz-kreise {
+  position: relative;
+  width: min(580px, 100%);
+  margin: 0 auto;
+}
+
+.dz-kreise canvas {
+  display: block;
+  width: 100%;
+  border: 3px solid var(--ink);
+  border-radius: 12px;
+  cursor: pointer;
+}
+
+.dz-kreise svg {
+  position: absolute;
+  inset: 3px;
+  width: calc(100% - 6px);
+  height: calc(100% - 6px);
+  pointer-events: none;
+}
+
+.dz-kreise circle {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 4;
+}
+
+.dz-kreise li {
+  position: absolute;
+  padding: 2px 10px;
+  border: 2px solid var(--ink);
+  border-radius: 8px;
+  background: #fff;
+  font-size: 0.9em;
+  line-height: 1.35;
+  pointer-events: none;
+}
+
+.dz-kreise .k0 {
+  top: 10px;
+  left: 10px;
+}
+
+.dz-kreise .k1 {
+  top: 10px;
+  right: 10px;
+}
+
+.dz-kreise .k2 {
+  right: 10px;
+  bottom: 10px;
+}
+
+.dz-felder {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 7px;
+  margin: 12px 0;
+}
+
+.inhalt .dz-felder button {
+  min-height: 38px;
+  padding: 3px 12px;
+  border-width: 2px;
+  font-weight: 500;
+  font-size: 0.9em;
+}
+
+.inhalt .dz-felder button[aria-pressed="true"] {
+  background: #ffd21f;
+}
+
+.dz-mengen > .dz-los {
+  display: block;
+  margin: 0 auto;
+}
+
+/* ---------- Die goldene Spur ---------- */
+.dz-reise {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2.6fr);
+  gap: 16px;
+  align-items: start;
+}
+
+.dz-karte {
+  position: relative;
+}
+
+.dz-karte > img:first-child {
+  display: block;
+  width: 100%;
+  border: 3px solid var(--ink);
+  border-radius: 12px;
+}
+
+.inhalt .dz-karte button {
+  position: absolute;
+  display: grid;
+  justify-items: center;
+  gap: 1px;
+  min-height: 0;
+  padding: 3px;
+  border: 0;
+  background: none;
+  transform: translate(-50%, -14px);
+}
+
+.inhalt .dz-karte button.dz-rechts {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  transform: translate(-15px, -50%);
+}
+
+.inhalt .dz-karte button.dz-drueber {
+  transform: translate(-50%, calc(14px - 100%));
+}
+
+.dz-karte .dz-drueber span {
+  order: -1;
+}
+
+.inhalt .dz-karte button:hover {
+  background: none;
+}
+
+.dz-karte button i {
+  width: 24px;
+  height: 24px;
+  border: 4px solid var(--ink);
+  border-radius: 50%;
+  background: #fff;
+}
+
+.dz-karte button:hover i {
+  background: #ffe066;
+}
+
+.dz-karte button.war i {
+  background: #ffd21f;
+}
+
+.dz-karte button span {
+  padding: 0 7px;
+  border: 2px solid var(--ink);
+  border-radius: 7px;
+  background: #fff;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.dz-gold {
+  position: absolute;
+  z-index: 2;
+  width: 54px;
+  pointer-events: none;
+  transform: translate(-50%, -100%);
+  transition:
+    left 0.9s ease-in-out,
+    top 0.9s ease-in-out;
+}
+
+/* ---------- Karten und Tabellen in den Texten ---------- */
+.dz-team {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.dz-team > div {
+  padding: 10px 14px 12px;
+  border: 3px solid var(--ink);
+  border-radius: 14px;
+  background: #fff8e6;
+  font-size: 0.95em;
+  line-height: 1.45;
+}
+
+.dz-team img {
+  display: block;
+  height: 126px;
+  margin: 0 auto 6px;
+}
+
+.dz-bild {
+  display: block;
+  width: 100%;
+  max-width: 700px;
+  margin: 0 auto;
+}
+
+.dz-bild.dz-szene {
+  border: 3px solid var(--ink);
+  border-radius: 14px;
+}
+
+.inhalt .dz-merk {
+  display: table;
+  width: 100%;
+  border: 3px solid var(--ink);
+  border-collapse: collapse;
+  background: var(--papier, #fffdf6);
+  font-size: 0.95em;
+  line-height: 1.4;
+}
+
+.inhalt .dz-merk :is(th, td) {
+  padding: 6px 12px;
+  border: 1px solid #cdbf9f;
+  text-align: left;
+  vertical-align: top;
+}
+
+.inhalt .dz-merk th {
+  background: #ead4a8;
+  color: var(--ink);
+}
+
+.inhalt .dz-merk code {
+  white-space: nowrap;
+}
+
+.dz-nebeneinander {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+  align-items: start;
+}
+
+.dz-notizen {
+  display: grid;
+  gap: 8px;
+}
+
+.dz-notizen > p {
+  padding: 8px 12px;
+  border: 2px solid var(--ink);
+  border-radius: 3px;
+  background: #fff7c9;
+  line-height: 1.4;
+}
+
+.dz-rede {
+  padding: 8px 13px;
+  border: 2px solid var(--ink);
+  border-radius: 13px;
+  background: #e9f4fb;
+  line-height: 1.4;
+}
+
+.inhalt .dz-klasse li,
+.inhalt .dz-klasse li::before {
+  margin: 0;
+  padding: 2px 0;
+}
+
+.dz-klasse li::before {
+  content: none !important;
+}
+
+.dz-klasse .dz-pk {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+}
+
+/* ---------- Wenig Platz ---------- */
+@container spiel (max-width: 620px) {
+  :is(.dz-wuehlen, .dz-karten, .dz-zwei, .dz-reise) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .dz-murks {
+    gap: 12px;
+  }
+
+  .dz-blatt {
+    gap: 5px;
+    padding: 9px 10px;
+  }
+
+  .dz-blatt [data-m] {
+    padding-inline: 4px;
+  }
+
+  .dz-feldpaar {
+    font-size: 0.9em;
+  }
+
+  .dz-funde li {
+    padding: 4px 8px 4px 30px;
+    font-size: 0.86em;
+  }
+
+  .dz .dz-funde li::before {
+    margin-left: -22px;
+  }
+
+  .dz-drei {
+    gap: 6px;
+  }
+
+  .dz-schirm {
+    padding: 6px 7px;
+    font-size: 0.8em;
+  }
+
+  .inhalt .dz-karton button {
+    width: 34%;
+  }
+}
+
+@container spiel (max-width: 460px) {
+  .dz-murks {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  :is(.dz-team, .dz-nebeneinander) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .dz-team img {
+    height: 96px;
+  }
+
+  .inhalt .dz-merk {
+    font-size: 0.86em;
+  }
+
+  .inhalt .dz-merk :is(th, td) {
+    padding: 5px 7px;
+  }
+
+  .inhalt .dz-merk code {
+    white-space: normal;
+  }
+}

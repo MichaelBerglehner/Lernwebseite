@@ -1,0 +1,1614 @@
+/* Datenwerkstatt (js/daten): Auftrag, Tabelle, Abfrage, Formular, Bericht und Serienbrief. Modul 2.3.1 und datenwerkstatt.html */
+.f-daten {
+  --ton: #f4d79a;
+}
+
+.dw {
+  --papier: #fffdf6;
+  --zeile: #f6efe0;
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  font-size: 16px;
+  line-height: 1.42;
+}
+
+.dw p {
+  max-width: none;
+}
+
+.dw [hidden] {
+  display: none !important;
+}
+
+/* Kopfzeilen in der Werkstatt sind keine Kopfzeilen der Seite */
+.dw :is(header, nav, footer) {
+  position: static;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font-size: inherit;
+}
+
+.dw :is(code, pre, .dw-feder textarea) {
+  font-family: Tippschrift, "DejaVu Mono", Menlo, monospace;
+}
+
+.dw-warten {
+  padding: 40px 24px;
+}
+
+.inhalt .dw button,
+.dw button {
+  min-height: 38px;
+  padding: 4px 12px;
+  border: 2px solid var(--ink);
+  border-radius: 9px;
+  background: #fff;
+  color: var(--ink);
+  font:
+    700 15px/1.25 Poppins,
+    sans-serif;
+  cursor: pointer;
+}
+
+.inhalt .dw button:hover:not(:disabled) {
+  background: #fdf0cf;
+}
+
+.inhalt .dw button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.inhalt .dw button[aria-pressed="true"] {
+  background: #ffd21f;
+}
+
+.dw :is(input[type="text"], input[type="date"], input[type="time"], select, textarea) {
+  min-height: 38px;
+  padding: 4px 9px;
+  border: 2px solid var(--ink);
+  border-radius: 9px;
+  background: #fff;
+  color: var(--ink);
+  font:
+    500 16px/1.35 Poppins,
+    sans-serif;
+}
+
+.dw input[type="checkbox"],
+.dw input[type="radio"] {
+  width: 21px;
+  height: 21px;
+  margin: 0;
+  accent-color: #1f6b0f;
+  vertical-align: -4px;
+}
+
+.dw :is(button, input, select, textarea, [tabindex]):focus-visible {
+  outline: 3px solid #e08a00;
+  outline-offset: 1px;
+}
+
+.dw svg {
+  width: 20px;
+  height: 20px;
+  flex: none;
+  fill: currentColor;
+  stroke: currentColor;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* ---------- Auftrag ---------- */
+.dw-auftrag {
+  padding: 14px 16px;
+  background: #fff;
+  overflow: auto;
+}
+
+.dw-ohne .dw-auftrag {
+  display: none;
+}
+
+.dw-text {
+  margin-bottom: 10px;
+}
+
+.dw-text p + p {
+  margin-top: 8px;
+}
+
+.dw-wort {
+  white-space: normal;
+}
+
+.dw-ziele {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.inhalt .dw-ziele li,
+.dw-ziele li {
+  display: grid;
+  grid-template-columns: 26px minmax(0, 1fr);
+  gap: 9px;
+  margin: 0;
+  padding: 8px 8px 8px 9px;
+  border: 2px solid #cbbfa3;
+  border-radius: 11px;
+  hyphens: auto;
+  -webkit-hyphens: auto;
+}
+
+.dw-ziele li::before {
+  content: none;
+}
+
+.dw-ziele li > i {
+  width: 26px;
+  height: 26px;
+  border: 3px solid var(--ink);
+  border-radius: 7px;
+  background: #fff;
+}
+
+.dw-ziele li.ok {
+  border-color: #3aa01e;
+  background: #ecf9e6;
+}
+
+.dw-ziele li.ok > i {
+  background: #3aa01e
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='m5 12 5 5 9-11' fill='none' stroke='%23fff' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")
+    center / 100%;
+}
+
+.inhalt .dw .dw-tipp {
+  min-height: 26px;
+  margin: 1px 0 1px 3px;
+  padding: 0 9px;
+  border-color: #8a8272;
+  border-radius: 13px;
+  font-size: 13.5px;
+  line-height: 1.5;
+  vertical-align: 1px;
+}
+
+.dw-ziele li.ok .dw-tipp {
+  display: none;
+}
+
+.dw-tipp + p,
+.dw-woran {
+  margin-top: 5px;
+  padding: 7px 10px;
+  border-radius: 8px;
+  background: #fff3c4;
+}
+
+.dw-woran {
+  background: #ffe3de;
+}
+
+.dw-offen {
+  font-style: normal;
+  font-weight: 700;
+}
+
+.dw-frage,
+.dw-antwort {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 6px;
+}
+
+.dw-antwort input {
+  flex: 1 1 90px;
+}
+
+.inhalt .dw .ja,
+.dw input.ja {
+  background: #c9efbb;
+  border-color: var(--ok);
+}
+
+.inhalt .dw .nein,
+.dw input.nein {
+  background: #ffd9d4;
+  border-color: var(--nein);
+}
+
+.dw-fertig {
+  margin-top: 10px;
+  padding: 10px 12px;
+  border-radius: 11px;
+  background: #3aa01e;
+  color: #fff;
+}
+
+/* ---------- Leiste mit den Teilen ---------- */
+.dw-mitte {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  border-top: 3px solid var(--ink);
+  background: #e9dfc8;
+}
+
+.dw-leiste {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.inhalt .dw .dw-leiste,
+.dw .dw-leiste {
+  padding: 7px 10px 0;
+  border-bottom: 3px solid var(--ink);
+  background: #c9a66b;
+}
+
+.dw-teile {
+  display: flex;
+  gap: 4px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.inhalt .dw .dw-teile button {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 42px;
+  margin-bottom: -3px;
+  border: 3px solid var(--ink);
+  border-radius: 11px 11px 0 0;
+  background: #d8b573;
+}
+
+/* Wie eine Karteikarte: Die offene hängt mit der Fläche darunter zusammen */
+.inhalt .dw .dw-teile button[aria-pressed="true"] {
+  border-bottom-color: #e9dfc8;
+  background: #e9dfc8;
+}
+
+.dw-ablauf {
+  display: flex;
+  gap: 5px;
+  flex: none;
+  padding-bottom: 6px;
+}
+
+.inhalt .dw .dw-ablauf button {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  padding: 0;
+}
+
+.dw-raum {
+  container: raum / inline-size;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  min-height: 320px;
+  padding: 10px;
+}
+
+.dw-kopf {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.dw-luft {
+  flex: 1;
+}
+
+.dw-tname {
+  padding: 5px 14px;
+  border: 2px solid var(--ink);
+  border-radius: 9px;
+  background: #fff;
+  font-weight: 700;
+}
+
+.dw-umschalter {
+  display: flex;
+}
+
+.inhalt .dw .dw-umschalter button {
+  border-radius: 9px 0 0 9px;
+}
+
+.inhalt .dw .dw-umschalter button + button {
+  margin-left: -2px;
+  border-radius: 0 9px 9px 0;
+}
+
+.dw-rat {
+  color: #4f4636;
+  font-size: 15px;
+}
+
+/* ---------- Meldung ---------- */
+.dw-meldung {
+  position: sticky;
+  z-index: 5;
+  bottom: 8px;
+  flex: none;
+  margin: 0 10px 10px;
+  display: grid;
+  grid-template-columns: 52px minmax(0, 1fr) auto;
+  gap: 12px;
+  align-items: center;
+  padding: 8px 10px 8px 12px;
+  border: 3px solid var(--ink);
+  border-radius: 13px;
+  background: #fff;
+  box-shadow: 0 5px 0 rgb(17 24 27 / 25%);
+}
+
+.dw-meldung img {
+  width: 52px;
+  height: 48px;
+  object-fit: contain;
+}
+
+.dw-meldung small {
+  display: block;
+  font-size: 15px;
+}
+
+.dw-meldung.nein {
+  background: #ffe3de;
+}
+
+.dw-meldung.ja {
+  background: #ddf5d2;
+}
+
+.dw-meldung p button {
+  margin: 4px 0;
+}
+
+/* ---------- Tabellen ---------- */
+.dw-rolle {
+  flex: 0 1 auto;
+  min-height: 0;
+  overflow: auto;
+  border: 3px solid var(--ink);
+  border-radius: 9px;
+  background: var(--papier);
+}
+
+.inhalt .dw table,
+.dw table {
+  display: table;
+  width: 100%;
+  margin: 0;
+  border: 0;
+  border-collapse: separate;
+  border-spacing: 0;
+  background: none;
+  font-size: 15px;
+  line-height: 1.35;
+}
+
+.dw :is(th, td) {
+  padding: 5px 9px;
+  border: 0;
+  border-right: 1px solid #cdbf9f;
+  border-bottom: 1px solid #cdbf9f;
+  background: none;
+  color: inherit;
+  text-align: left;
+  vertical-align: top;
+}
+
+.dw :is(th, td):last-child {
+  border-right: 0;
+}
+
+.dw tbody tr:last-child > * {
+  border-bottom: 0;
+}
+
+.dw thead th {
+  position: sticky;
+  z-index: 1;
+  top: 0;
+  border-bottom: 2px solid var(--ink);
+  background: #ead4a8;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.dw thead th small {
+  margin-left: 7px;
+  color: #5f5138;
+  font-weight: 500;
+  font-size: 12.5px;
+}
+
+.dw-t tbody tr:nth-child(even) {
+  background: var(--zeile);
+}
+
+.dw .zahl {
+  text-align: right;
+}
+
+/* Zahlen, Tage und Uhrzeiten brauchen wenig Platz, den Rest bekommen die Texte */
+.dw-t :is(.zahl, .eng) {
+  width: 1%;
+  white-space: nowrap;
+}
+
+.dw .mitte {
+  text-align: center;
+}
+
+.dw i.dw-leer {
+  color: #8a7e66;
+}
+
+.dw-key {
+  margin-right: 5px;
+  color: #a87400;
+  vertical-align: -4px;
+}
+
+.dw .dw-griff {
+  width: 30px;
+  padding: 0;
+  text-align: center;
+  vertical-align: middle;
+}
+
+.dw-tippen .dw-griff {
+  position: relative;
+}
+
+.inhalt .dw .dw-griff button {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: #ead4a8;
+}
+
+.inhalt .dw .dw-griff button[aria-pressed="true"],
+.dw-t tr.dw-wahl {
+  background: #ffd21f;
+}
+
+.dw-tippen td[tabindex] {
+  cursor: text;
+}
+
+.dw-tippen td[tabindex]:hover {
+  background: #fff3c4;
+}
+
+.dw-tippen td:focus-visible {
+  outline-offset: -3px;
+}
+
+.dw td.dw-offenzelle {
+  padding: 0;
+}
+
+.dw td.dw-offenzelle input {
+  width: 100%;
+  min-height: 32px;
+  border-radius: 0;
+}
+
+.dw-neu {
+  background: #fff;
+}
+
+.dw-neu td {
+  padding: 3px;
+  vertical-align: middle;
+}
+
+.dw-neu input[type="text"] {
+  width: 100%;
+  min-width: 84px;
+  border: 2px solid #b9ab8a;
+  border-radius: 7px;
+}
+
+.dw-fuss {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 14px;
+  min-height: 30px;
+}
+
+.dw-mehr {
+  padding: 8px;
+}
+
+/* ---------- Entwurf einer Tabelle ---------- */
+.dw-entwurf {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 12px;
+  align-items: start;
+  min-height: 0;
+}
+
+.dw-e td {
+  padding: 4px 6px;
+  vertical-align: middle;
+}
+
+.dw-e input[type="text"] {
+  width: 100%;
+}
+
+.dw-e input[data-was="laenge"] {
+  width: 62px;
+}
+
+.inhalt .dw .dw-schluessel {
+  width: 42px;
+  padding: 0;
+}
+
+.dw-schluessel .dw-key {
+  margin: 0;
+  color: #b9ab8a;
+}
+
+.dw-schluessel[aria-pressed="true"] .dw-key {
+  color: var(--ink);
+}
+
+.dw-knopfe {
+  white-space: nowrap;
+}
+
+.inhalt .dw .dw-knopfe button {
+  width: 36px;
+  padding: 0;
+}
+
+.inhalt .dw .dw-knopfe button + button {
+  margin-left: 4px;
+}
+
+.dw-nurton {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+/* Klassenkarte wie im Heft: Name oben, Attribute darunter, Schlüssel unterstrichen */
+.dw-karte {
+  min-width: 150px;
+  border: 3px solid var(--ink);
+  border-radius: 4px;
+  background: #fff;
+}
+
+.dw-karte b {
+  display: block;
+  padding: 5px 12px;
+  border-bottom: 3px solid var(--ink);
+  background: #ffe79a;
+  text-align: center;
+}
+
+.inhalt .dw .dw-karte ul,
+.dw-karte ul {
+  margin: 0;
+  padding: 7px 12px;
+  list-style: none;
+}
+
+.inhalt .dw .dw-karte li,
+.dw-karte li {
+  display: flex;
+  justify-content: space-between;
+  gap: 14px;
+  margin: 0;
+  padding: 1px 0;
+}
+
+.dw-karte li::before {
+  content: none;
+}
+
+.dw-karte small {
+  color: #6a5d44;
+}
+
+.dw-karte .dw-pk span {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+}
+
+.dw-anlegen {
+  display: grid;
+  gap: 10px;
+  justify-items: start;
+  margin: auto;
+  padding: 20px 24px;
+  border: 3px solid var(--ink);
+  border-radius: 13px;
+  background: var(--papier);
+}
+
+/* ---------- Abfrage: Baukasten und SQL-Fenster ---------- */
+.dw-frage-feld {
+  display: grid;
+  gap: 8px;
+  flex: none;
+}
+
+.dw-bau {
+  display: grid;
+  gap: 2px;
+  border: 3px solid var(--ink);
+  border-radius: 9px;
+  background: var(--papier);
+}
+
+.dw-bz {
+  display: grid;
+  grid-template-columns: 74px minmax(0, 1fr);
+  gap: 6px;
+  align-items: start;
+  padding: 4px 9px;
+}
+
+.dw-bz + .dw-bz {
+  border-top: 1px solid #cdbf9f;
+}
+
+.dw-bz > b {
+  padding-top: 7px;
+}
+
+.dw-bz > div {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.dw-chips {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px;
+}
+
+.inhalt .dw .dw-chips button {
+  min-height: 34px;
+  padding: 2px 9px;
+  border-radius: 17px;
+  font-weight: 500;
+}
+
+.inhalt .dw .dw-chips button[aria-pressed="true"] {
+  background: #ffd21f;
+  font-weight: 700;
+}
+
+.dw-chips label {
+  margin-left: 8px;
+}
+
+.dw-wo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px;
+}
+
+.dw-wo :is(select, input) {
+  min-height: 34px;
+  padding-inline: 6px;
+  font-size: 15px;
+}
+
+.dw-wo select {
+  max-width: 152px;
+}
+
+.dw-wo input[type="text"] {
+  width: 142px;
+}
+
+.inhalt .dw .dw-x {
+  width: 34px;
+  min-height: 34px;
+  padding: 0;
+  font-size: 18px;
+}
+
+.inhalt .dw .dw-plus {
+  min-height: 34px;
+  border-style: dashed;
+  background: none;
+}
+
+.dw-start {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* Auf großen Bildschirmen steht die SQL-Fassung rechts neben dem Baukasten */
+@container raum (min-width: 1000px) {
+  .dw-frage-feld.bau {
+    grid-template-columns: minmax(0, 1fr) minmax(220px, 31%);
+  }
+
+  .dw-frage-feld.bau .dw-start {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}
+
+/* Im SQL-Fenster steht der grüne Knopf neben den Wörtern */
+.dw:not([data-b="schmal"]) .dw-frage-feld.sql {
+  grid-template-columns: minmax(0, 1fr) auto;
+}
+
+.dw:not([data-b="schmal"]) .dw-frage-feld.sql .dw-feder {
+  grid-column: 1 / -1;
+}
+
+.inhalt .dw .dw-sql,
+.dw-sql {
+  flex: 1;
+  margin: 0;
+  padding: 7px 12px;
+  border: 0;
+  border-radius: 9px;
+  background: #fff;
+  color: var(--ink);
+  font-size: 15px;
+  line-height: 1.45;
+  white-space: pre-wrap;
+}
+
+.inhalt .dw .dw-los,
+.dw .dw-los {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  align-self: end;
+  min-height: 44px;
+  margin-left: auto;
+  border-color: var(--ink);
+  background: #3aa01e;
+  color: #fff;
+  font-size: 16px;
+}
+
+.inhalt .dw .dw-los:hover:not(:disabled) {
+  background: #2c8114;
+}
+
+.dw-los svg {
+  width: 17px;
+  height: 17px;
+}
+
+/* SQL in Farben */
+.dw-sqlbild,
+.dw-sql,
+.dw-farben {
+  tab-size: 2;
+}
+
+.dw :is(.dw-sql, .dw-farben, .dw-sqlbild) .w {
+  color: #0b4f9e;
+  font-weight: 700;
+}
+
+.dw :is(.dw-sql, .dw-farben, .dw-sqlbild) .t {
+  color: #a33d06;
+}
+
+.dw :is(.dw-sql, .dw-farben, .dw-sqlbild) .z {
+  color: #0a6e3c;
+}
+
+.dw :is(.dw-sql, .dw-farben, .dw-sqlbild) .n {
+  color: #6b6b6b;
+}
+
+.dw .dw-falsch {
+  background: #ffc9c2;
+  text-decoration: underline wavy #c21807;
+  text-underline-offset: 3px;
+}
+
+/* Das Textfeld liegt durchsichtig über dem bunten Text. Beide brauchen dieselbe Schrift und dieselben Abstände */
+.dw-feder {
+  display: grid;
+  border: 3px solid var(--ink);
+  border-radius: 9px;
+  background: #fff;
+}
+
+.dw-feder > *,
+.dw .dw-feder textarea {
+  grid-area: 1 / 1;
+  min-height: 84px;
+  margin: 0;
+  padding: 9px 12px;
+  border: 0;
+  border-radius: 7px;
+  background: none;
+  font-weight: 400;
+  font-size: 17px;
+  line-height: 1.5;
+  white-space: pre-wrap;
+  overflow-wrap: break-word;
+}
+
+.dw-farben {
+  font-family: Tippschrift, "DejaVu Mono", Menlo, monospace;
+}
+
+/* Fett wäre breiter als das, was im Textfeld steht */
+.dw .dw-farben .w {
+  font-weight: 400;
+}
+
+.dw .dw-feder textarea {
+  resize: none;
+  overflow: hidden;
+  color: transparent;
+  caret-color: var(--ink);
+}
+
+.dw .dw-feder textarea::placeholder {
+  color: #8a7e66;
+}
+
+.dw-worte {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.inhalt .dw .dw-worte button {
+  min-height: 32px;
+  padding: 1px 9px;
+  border-width: 1.5px;
+  border-radius: 7px;
+  font:
+    400 15px/1.2 Tippschrift,
+    "DejaVu Mono",
+    Menlo,
+    monospace;
+}
+
+.inhalt .dw .dw-worte .w {
+  background: #e2eefb;
+  color: #0b4f9e;
+}
+
+.dw-worte > span {
+  width: 10px;
+}
+
+.dw-namen {
+  display: contents;
+}
+
+/* ---------- Ergebnis ---------- */
+.dw-antworten {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 130px;
+}
+
+.dw-ergebnis {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-height: 0;
+}
+
+.dw-ergebnis.dw-alt .dw-rolle {
+  opacity: 0.45;
+}
+
+.inhalt .dw .dw-ergebnis .dw-fuss button {
+  min-height: 32px;
+  font-size: 14px;
+}
+
+.dw-still {
+  margin: auto;
+  padding: 16px;
+  color: #4f4636;
+  text-align: center;
+}
+
+.dw-hinweis {
+  padding: 6px 11px;
+  border-radius: 8px;
+  background: #fff3c4;
+}
+
+.dw-erledigt {
+  display: grid;
+  gap: 8px;
+  padding: 14px;
+  border: 3px solid var(--ok);
+  border-radius: 11px;
+  background: #ecf9e6;
+}
+
+.dw-antwort-fehler {
+  display: grid;
+  grid-template-columns: 84px minmax(0, 1fr);
+  gap: 14px;
+  align-items: center;
+  padding: 10px 16px;
+  border: 3px solid var(--nein);
+  border-radius: 13px;
+  background: #fff1ee;
+}
+
+.dw-antwort-fehler img {
+  width: 84px;
+  height: 78px;
+  object-fit: contain;
+}
+
+.dw-antwort-fehler small {
+  display: block;
+  margin-top: 4px;
+  font-size: 15px;
+}
+
+/* ---------- Papier: Formular, Bericht, Brief ---------- */
+.dw-papierrolle {
+  flex: 1;
+  padding: 16px;
+  border: 0;
+  border-radius: 0;
+  background: none;
+}
+
+.dw-formular,
+.dw-bericht,
+.dw-brief {
+  max-width: 640px;
+  margin-inline: auto;
+  padding: 20px 26px;
+  border: 2px solid var(--ink);
+  background: #fff;
+  box-shadow: 4px 5px 0 rgb(17 24 27 / 22%);
+}
+
+.dw-formular {
+  display: grid;
+  gap: 12px;
+  border-radius: 13px;
+}
+
+.dw :is(.dw-formular, .dw-bericht) h3 {
+  margin: 0;
+  color: var(--ink);
+  font-size: 22px;
+}
+
+.dw-el {
+  display: grid;
+  gap: 3px;
+}
+
+.dw-lb {
+  font-weight: 700;
+}
+
+.dw-lb i {
+  color: var(--nein);
+  font-style: normal;
+}
+
+.dw-el > :is(input, select, textarea) {
+  width: 100%;
+}
+
+.dw-el small {
+  color: #5a5a5a;
+}
+
+.dw-ok {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px 16px;
+}
+
+.dw-rg {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.dw-rg input {
+  flex: 1;
+  min-height: 34px;
+  accent-color: #1f6b0f;
+}
+
+.dw-rg output {
+  min-width: 34px;
+  font-weight: 700;
+  font-size: 20px;
+}
+
+:is(.dw-el, .dw-hk).nein {
+  margin: -6px;
+  padding: 6px;
+  border-radius: 9px;
+}
+
+.inhalt .dw .dw-sicher {
+  justify-self: start;
+  background: #3aa01e;
+  color: #fff;
+}
+
+.inhalt .dw .dw-sicher:hover:not(:disabled) {
+  background: #2c8114;
+}
+
+.dw-ffehler {
+  padding: 8px 12px;
+  border-radius: 9px;
+  background: #ffe3de;
+}
+
+.dw-stein {
+  margin: -6px;
+  padding: 6px;
+  border: 2px dashed transparent;
+  border-radius: 9px;
+  cursor: pointer;
+}
+
+.dw-stein :is(input, select, textarea, label) {
+  pointer-events: none;
+}
+
+.dw-stein :disabled {
+  opacity: 1;
+}
+
+.dw-stein:hover {
+  border-color: #b9ab8a;
+}
+
+.dw-stein.dw-wahl {
+  border-color: #e0a800;
+  background: #fff6d6;
+}
+
+.dw-fentwurf,
+.dw-bentwurf {
+  display: grid;
+  flex: 1;
+  grid-template-columns: 178px minmax(0, 1fr) 244px;
+  gap: 10px;
+  min-height: 0;
+}
+
+.dw-bentwurf {
+  grid-template-columns: 270px minmax(0, 1fr);
+}
+
+.dw-vorrat,
+.dw-eig {
+  display: grid;
+  align-content: start;
+  gap: 7px;
+  min-height: 0;
+  padding: 10px;
+  border: 2px solid var(--ink);
+  border-radius: 11px;
+  background: var(--papier);
+  overflow: auto;
+}
+
+.inhalt .dw .dw-vorrat button {
+  display: grid;
+  text-align: left;
+}
+
+.dw-vorrat small,
+.dw-eig > b small {
+  color: #6a5d44;
+  font-weight: 500;
+}
+
+.dw-eig > b small {
+  margin-left: 8px;
+}
+
+.dw-eig label,
+.dw-feldwahl {
+  display: grid;
+  gap: 2px;
+  font-size: 15px;
+}
+
+.dw-eig label.dw-hk {
+  display: block;
+}
+
+.dw-eig :is(input[type="text"], select, textarea) {
+  width: 100%;
+  min-height: 35px;
+}
+
+.dw-zwei {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+}
+
+.dw-zwei :is(select, input) {
+  padding-inline: 5px;
+  font-size: 15px;
+}
+
+/* „aufsteigend“ muss ganz zu lesen sein, deshalb stehen die beiden Felder bei wenig Platz untereinander */
+.dw-eig .dw-ordnung select {
+  padding-inline: 5px 0;
+  font-size: 14px;
+}
+
+@container raum (max-width: 999px) {
+  .dw-ordnung {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 4px;
+  }
+
+  .dw-ordnung label + label {
+    font-size: 0;
+  }
+}
+
+.dw-knopfreihe {
+  display: flex;
+  gap: 5px;
+}
+
+.dw-nav {
+  justify-content: center;
+}
+
+/* Bericht */
+.dw-bericht {
+  min-height: 420px;
+  font-size: 15px;
+}
+
+.dw-bericht > header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.dw .dw-bericht h4 {
+  margin: 14px 0 3px;
+  color: var(--ink);
+  font-size: 18px;
+}
+
+.dw .dw-bericht :is(th, td) {
+  padding: 3px 8px 3px 0;
+  border-right: 0;
+}
+
+.dw .dw-bericht thead th {
+  position: static;
+  background: none;
+}
+
+.dw-bericht .dw-summe {
+  margin: 4px 0;
+  font-weight: 700;
+}
+
+.dw-bericht .dw-gesamt {
+  margin-top: 14px;
+  border-top: 3px solid var(--ink);
+}
+
+.dw .dw-bericht > footer {
+  margin-top: 20px;
+  padding-top: 5px;
+  border-top: 1px solid #999;
+  font-size: 13.5px;
+}
+
+/* Serienbrief */
+.dw-briefwerk {
+  display: grid;
+  flex: 1;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  min-height: 0;
+}
+
+.dw-schreibseite,
+.dw-briefseite {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-height: 0;
+}
+
+.dw-schreibseite > textarea {
+  flex: 1;
+  min-height: 150px;
+  resize: none;
+}
+
+.dw-regel {
+  display: grid;
+  gap: 6px;
+  padding: 9px 11px;
+  border: 2px solid var(--ink);
+  border-radius: 11px;
+  background: #fff6d6;
+}
+
+.dw-regel p {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.dw-regel label {
+  display: grid;
+  flex: 1;
+  grid-template-columns: 50px minmax(0, 1fr);
+  align-items: center;
+}
+
+.dw-regel input[data-w="wert"] {
+  width: 110px;
+}
+
+.dw-brief {
+  min-height: 330px;
+  overflow-wrap: break-word;
+}
+
+.dw .dw-brief > header {
+  margin-bottom: 20px;
+  padding-bottom: 6px;
+  border-bottom: 2px solid var(--ink);
+  font-weight: 700;
+}
+
+.dw-brief > div {
+  white-space: pre-wrap;
+}
+
+.dw-brief mark {
+  border-radius: 3px;
+  background: #ffe98a;
+  color: inherit;
+}
+
+.dw-brief mark.dw-falsch {
+  background: #ffc9c2;
+}
+
+/* ---------- Schmal: alles untereinander ---------- */
+.dw[data-b="schmal"] :is(.dw-fentwurf, .dw-bentwurf, .dw-briefwerk, .dw-entwurf) {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.dw[data-b="schmal"] .dw-teile button:not([aria-pressed="true"]) span {
+  display: none;
+}
+
+.dw[data-b="schmal"] .dw-rolle {
+  max-height: 60vh;
+}
+
+.dw[data-b="schmal"] .dw-bz {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 2px;
+}
+
+.dw[data-b="schmal"] .dw-start {
+  flex-wrap: wrap;
+}
+
+/* ---------- Ganze Seite: Auftrag links, Werkstatt rechts ---------- */
+@media (min-width: 900px) and (min-height: 520px) {
+  .f-daten {
+    flex-direction: column;
+  }
+
+  .f-daten .seite {
+    width: auto;
+    min-width: 0;
+    max-width: none;
+    border-right: 0;
+    border-bottom: 3px solid var(--ink);
+    overflow: visible;
+  }
+
+  .f-daten .seite > div {
+    flex-direction: row;
+    align-items: center;
+    gap: 18px;
+    min-height: 0;
+    padding: 6px 16px;
+    zoom: 1 !important;
+  }
+
+  .f-daten .was {
+    flex-direction: row;
+    align-items: center;
+  }
+
+  .f-daten :is(.was b, .begleiter, .fuss p) {
+    display: none;
+  }
+
+  .f-daten .zchn {
+    width: 42px;
+    height: 42px;
+  }
+
+  .f-daten .seite h2 {
+    font-size: 23px;
+  }
+
+  .f-daten .marke {
+    align-self: center;
+  }
+
+  .f-daten .fuss {
+    flex-direction: row-reverse;
+    align-items: center;
+    gap: 18px;
+    margin: 0 0 0 auto;
+    line-height: 1.25;
+    white-space: nowrap;
+  }
+
+  .f-daten .feld {
+    overflow: hidden;
+  }
+
+  .f-daten .feld > .inhalt {
+    height: 100%;
+    max-width: none;
+    margin: 0;
+    padding: 0;
+    zoom: 1 !important;
+  }
+
+  .folien main:has(.f-daten:not([hidden])) {
+    grid-template-columns: 62px minmax(0, 1fr) 92px;
+    padding-inline: max(8px, calc((100vw - 1640px) / 2));
+  }
+
+  .folien main:has(.f-daten:not([hidden])) .vor {
+    font-size: 14px;
+  }
+
+  .dw {
+    grid-template-columns: clamp(236px, 24%, 330px) minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr);
+    height: 100%;
+  }
+
+  .dw.dw-ohne {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .dw-mitte {
+    min-height: 0;
+    border-top: 0;
+    border-left: 3px solid var(--ink);
+  }
+
+  .dw.dw-ohne .dw-mitte {
+    border-left: 0;
+  }
+
+  .dw-raum {
+    min-height: 0;
+    overflow: auto;
+  }
+
+  .dw-antworten {
+    min-height: 190px;
+  }
+
+  .dw:not([data-b="breit"]) {
+    font-size: 15px;
+  }
+
+  .dw:not([data-b="breit"]) .dw-auftrag {
+    padding: 10px 11px;
+  }
+
+  .dw:not([data-b="breit"]) .dw-raum {
+    gap: 7px;
+    padding: 8px;
+  }
+
+  .dw:not([data-b="breit"]) .dw-fentwurf {
+    grid-template-columns: 150px minmax(0, 1fr) 214px;
+    gap: 7px;
+  }
+
+  .dw:not([data-b="breit"]) .dw-bentwurf {
+    grid-template-columns: 236px minmax(0, 1fr);
+  }
+
+  .dw:not([data-b="breit"]) .dw-papierrolle {
+    padding: 8px 9px 12px;
+  }
+
+  .dw:not([data-b="breit"]) :is(.dw-formular, .dw-bericht, .dw-brief) {
+    padding: 14px 16px;
+  }
+}
+
+/* ---------- Bildschirmtastatur offen: Auftrag und Werkstatt teilen sich den freien Platz ---------- */
+.dw-tastatur .dw {
+  position: fixed;
+  z-index: 70;
+  inset: var(--oben, 0) 0 auto;
+  display: grid;
+  grid-template-columns: 30% minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr);
+  height: var(--frei);
+  background: #fff;
+}
+
+.dw-tastatur .dw .dw-leiste {
+  display: none;
+}
+
+.dw-tastatur .dw :is(.dw-auftrag, .dw-raum) {
+  overflow: auto;
+}
+
+.dw-tastatur .dw.dw-ohne {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+@media (max-width: 699px) {
+  .dw-tastatur .dw {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .dw-tastatur .dw .dw-auftrag {
+    display: none;
+  }
+}
+
+/* ---------- Seite datenwerkstatt.html ---------- */
+.dw-frei header.b {
+  padding-inline: max(20px, calc((100vw - 1640px) / 2));
+}
+
+.dw-frei .oben {
+  max-width: none;
+}
+
+.dw-frei footer {
+  align-items: center;
+}
+
+.dw-frei .bf-feld {
+  min-height: 0;
+}
+
+.dw-fleiste {
+  display: flex;
+  flex: 1;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-left: 18px;
+}
+
+.dw-fleiste :is(button, select) {
+  min-height: 42px;
+  padding: 4px 14px;
+  border: 2.5px solid #fff;
+  border-radius: 10px;
+  background: none;
+  color: #fff;
+  font:
+    700 16px Poppins,
+    sans-serif;
+  cursor: pointer;
+}
+
+.dw-fleiste select {
+  max-width: 230px;
+}
+
+.dw-fleiste option {
+  background: #fff;
+  color: var(--ink);
+}
+
+.dw-fleiste :is(button, select):hover {
+  background: rgb(255 255 255 / 18%);
+}
+
+.dw-fleiste :is(button, select):focus-visible {
+  outline: 3px solid #ffd21f;
+  outline-offset: 2px;
+}
+
+.dw-merk {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin-right: 14px;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.dw-merk input {
+  width: 18px;
+  height: 18px;
+}
+
+@media (max-width: 899px) {
+  .dw-fleiste {
+    order: 3;
+    flex: 1 0 100%;
+    margin: 0;
+  }
+
+  .dw-fleiste :is(button, select) {
+    flex: 1 1 auto;
+    padding-inline: 8px;
+    font-size: 14.5px;
+  }
+}

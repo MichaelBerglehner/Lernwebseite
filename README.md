@@ -15,8 +15,8 @@ Jeder Ordner hat eine eigene kurze Anleitung. Sie erscheint, wenn du ihn anklick
 | [`inhalte/`](inhalte) | **Texte, Aufgaben, Termine und Videos.** Hier änderst du am häufigsten etwas. |
 | [`bilder/`](bilder) | Bilder der Kacheln, Zeichnungen und Fotos |
 | [`arbeitsblaetter/`](arbeitsblaetter) | Arbeitsblätter als PDF, dazu die QR-Codes |
-| `excel/` | Excel-Dateien zum Herunterladen. Modul 1.6: Gelbe Zellen werden grün, wenn das Ergebnis stimmt. Unter den Aufgaben steht das Tier der Kachel. Module 2.2.1 und 2.2.2: Startdateien zu den Aufträgen in Excel (`wiebke-…` und `hulda-…`), die Lösungen liegen nicht hier. Modul 2.4.6: Was kostet Edis Klemmast, was kostet das eigene Produkt? Richtige Formeln werden auch hier grün. Modul 2.8.5: Preisrechner, Turnierplan und Auswertung einer Umfrage als Vorlage. |
-| [`word/`](word) | Word-Dateien zum Herunterladen (Module 1.1, 1.3, 2.1.1 und 2.8.5) |
+| `excel/` | Excel-Dateien zum Herunterladen. Modul 1.6: Gelbe Zellen werden grün, wenn das Ergebnis stimmt. Unter den Aufgaben steht das Tier der Kachel. Module 2.2.1 und 2.2.2: Startdateien zu den Aufträgen in Excel (`wiebke-…` und `hulda-…`), die Lösungen liegen nicht hier. Modul 2.3.1: Empfängerliste für den Serienbrief (`abe-13-…`). Modul 2.4.6: Was kostet Edis Klemmast, was kostet das eigene Produkt? Richtige Formeln werden auch hier grün. Modul 2.8.5: Preisrechner, Turnierplan und Auswertung einer Umfrage als Vorlage. |
+| [`word/`](word) | Word-Dateien zum Herunterladen (Module 1.1, 1.3, 2.1.1, 2.3.1 und 2.8.5) |
 | [`powerpoint/`](powerpoint) | PowerPoint-Dateien zum Herunterladen (Module 1.7 und 2.8.5) |
 | [`uebung/`](uebung) | Probeprüfung zu Modul 2.8.4 und Dateien für das Training zur IT-Prüfung |
 | [`druckteile/`](druckteile) | Teile aus den Modulen 2.4.1, 2.4.2 und 2.4.6 für den 3D-Drucker |
@@ -38,10 +38,11 @@ Die Seiten selbst liegen hier oben:
 | [`informatik.html`](informatik.html) | Informatik |
 | [`spiele.html`](spiele.html) | Lernspiele |
 | [`pruefungen.html`](pruefungen.html) | Abschlussprüfungen |
-| [`werkstatt.html`](werkstatt.html) | Blockwerkstatt, Python-Werkstatt, Netzlabor, Vektorwerkstatt, Pixelwerkstatt und Webwerkstatt zum freien Arbeiten |
+| [`werkstatt.html`](werkstatt.html) | Blockwerkstatt, Python-Werkstatt, Netzlabor, Datenwerkstatt, Vektorwerkstatt, Pixelwerkstatt und Webwerkstatt zum freien Arbeiten |
 | [`blockwerkstatt.html`](blockwerkstatt.html) | Blockwerkstatt ohne Aufgabe: Ardubot, Strand, Disco und Schnecke |
 | [`pythonwerkstatt.html`](pythonwerkstatt.html) | Python-Werkstatt ohne Aufgabe: 14 Beispiele zum Umbauen, eigene Programme als Link verschicken, Struktogramme zeichnen |
 | [`netzlabor.html`](netzlabor.html) | Netzlabor ohne Aufgabe: Netzwerke bauen und ausprobieren, sechs Beispiele, Netze als Datei speichern und öffnen, Störungen suchen |
+| [`datenwerkstatt.html`](datenwerkstatt.html) | Datenwerkstatt ohne Aufgabe: eigene Datenbanken mit Tabellen, Formularen, Abfragen, SQL, Berichten und Serienbriefen, drei Beispiele, Datenbanken als Datei speichern und öffnen, CSV-Dateien einlesen |
 | [`ardubot.html`](ardubot.html) | Ardubots vorbereiten, testen und einstellen. Für Lehrkräfte, der Link steht in Modul 1.2 unter den Kacheln. |
 | [`murmelbahn.html`](murmelbahn.html) | Murmelbahn vorbereiten: Zeichenblätter, Lösungen und Teile für den 3D-Drucker. Für Lehrkräfte, der Link steht in Modul 2.4.1 über den Kacheln. |
 | [`murmelrennen.html`](murmelrennen.html) | Murmelrennen vorbereiten: Konten bei Onshape, Planungsblätter, Druckdateien und Aufbau der Klassenbahn. Für Lehrkräfte, der Link steht in Modul 2.4.2 über den Kacheln. |
@@ -63,7 +64,7 @@ Die Seiten selbst liegen hier oben:
 | Welches Modul kommt in welcher Klasse? | [`inhalte/informatik/klassen.js`](inhalte/informatik/klassen.js) |
 | Texte, Aufgaben und Tipps in Informatik | [`inhalte/informatik/`](inhalte/informatik), eine Datei je Modul |
 | Aufträge in PowerPoint und was der Folien-Check prüft | [`inhalte/informatik/modul-1-7.js`](inhalte/informatik/modul-1-7.js): nach `auftraege` suchen |
-| Aufträge in Word und was der Word-Check prüft | [`inhalte/informatik/modul-1-3.js`](inhalte/informatik/modul-1-3.js) und [`modul-2-1-1.js`](inhalte/informatik/modul-2-1-1.js): nach `auftraege` suchen |
+| Aufträge in Word und was der Word-Check prüft | [`inhalte/informatik/modul-1-3.js`](inhalte/informatik/modul-1-3.js) und [`modul-2-1-1.js`](inhalte/informatik/modul-2-1-1.js), der Serienbrief in [`modul-2-3-1-abfragen.js`](inhalte/informatik/modul-2-3-1-abfragen.js): nach `auftraege` suchen |
 | Aufträge in Excel und was der Excel-Check prüft | [`inhalte/informatik/modul-2-2-1.js`](inhalte/informatik/modul-2-2-1.js) und [`modul-2-2-2.js`](inhalte/informatik/modul-2-2-2.js): nach `auftraege` suchen. Alle Regeln stehen oben in [`js/tabelle/pruefen.js`](js/tabelle/pruefen.js). |
 | Aufgaben in der Blockwerkstatt | [`inhalte/informatik/modul-1-2.js`](inhalte/informatik/modul-1-2.js): nach `karte` suchen |
 | Aufträge in Vektorwerkstatt und Pixelwerkstatt | [`inhalte/informatik/modul-1-5.js`](inhalte/informatik/modul-1-5.js) und [`modul-2-8-1.js`](inhalte/informatik/modul-2-8-1.js): nach `auftraege` suchen |
@@ -82,7 +83,7 @@ Die Seiten selbst liegen hier oben:
 | Spiele auf dem Leuchtfest in Modul 2.2.2 | [`inhalte/informatik/modul-2-2-2.js`](inhalte/informatik/modul-2-2-2.js): nach `daten` suchen. Was dort stehen kann, steht oben in [`werkzeuge-2-2-2.js`](js/werkzeuge/werkzeuge-2-2-2.js) und [`werkzeuge-2-2-2-daten.js`](js/werkzeuge/werkzeuge-2-2-2-daten.js) |
 | Webseite, Wünsche der Mäuse und Flughöhen in Modul 2.8.4 | [`js/geschichten/justina.js`](js/geschichten/justina.js): ganz oben `HOEHE`, `NEU` und `CREW`, darunter `seite` und `stil` |
 | Spiele mit den Mäusen in Modul 2.8.4 | [`inhalte/informatik/modul-2-8-4.js`](inhalte/informatik/modul-2-8-4.js): nach `justina-` suchen. Was hinter `daten` stehen kann, steht oben in [`werkzeuge-2-8-4.js`](js/werkzeuge/werkzeuge-2-8-4.js) |
-| Tier links neben den Aufgaben (Module 1.1 bis 1.9, 2.1.1, 2.2.1, 2.2.2, 2.4.1, 2.4.2, 2.4.6, 2.5.1, 2.6.1, 2.8.4 und 2.8.5) | [`inhalte/informatik/`](inhalte/informatik): bei der Kachel oder beim Schritt hinter `figur`. Die Tiere liegen in [`bilder/figuren/`](bilder/figuren). |
+| Tier links neben den Aufgaben (Module 1.1 bis 1.9, 2.1.1, 2.2.1, 2.2.2, 2.3.1, 2.4.1, 2.4.2, 2.4.6, 2.5.1, 2.6.1, 2.8.4 und 2.8.5) | [`inhalte/informatik/`](inhalte/informatik): bei der Kachel oder beim Schritt hinter `figur`. Die Tiere liegen in [`bilder/figuren/`](bilder/figuren). |
 | Link zur Webseite der Schule | [`index.html`](index.html): nach `gbr.m-bildung.de` suchen, die Adresse kommt dreimal vor |
 | Vögel und Nachricht in Modul 1.4 | [`js/geschichten/vogelpost.js`](js/geschichten/vogelpost.js): ganz oben `NACHRICHT` und `VOEGEL` |
 | Spiele, Dateien und Programme in Modul 1.8 | [`inhalte/informatik/modul-1-8.js`](inhalte/informatik/modul-1-8.js): nach `daten` suchen |
@@ -94,6 +95,9 @@ Die Seiten selbst liegen hier oben:
 | Kundschaft, Edis Klemmast und die Bauhilfen in Modul 2.4.6 | [`inhalte/informatik/kundschaft-2-4-6.js`](inhalte/informatik/kundschaft-2-4-6.js). Nach neuen Maßen müssen auch die Druckteile neu erzeugt werden, das macht am besten Claude. |
 | Fragen und Blätter in der Produktakte (Modul 2.4.6) | [`js/produkt/blaetter.js`](js/produkt/blaetter.js) |
 | Stationen im Erfinderwerk und was Edi sagt (Modul 2.4.6) | [`js/geschichten/edi.js`](js/geschichten/edi.js): ganz oben `STATIONEN` |
+| Aufgaben in der Datenwerkstatt (Modul 2.3.1) | [`inhalte/informatik/modul-2-3-1.js`](inhalte/informatik/modul-2-3-1.js) und [`modul-2-3-1-abfragen.js`](inhalte/informatik/modul-2-3-1-abfragen.js): nach `"daten"` suchen. Wie eine Aufgabe aufgebaut ist, steht in der [Anleitung daneben](inhalte/informatik/README.md). |
+| Fundstücke an der Ermittlungswand und was die Detektive sagen (Modul 2.3.1) | [`js/geschichten/abe.js`](js/geschichten/abe.js): ganz oben `FUNDE` und `SAETZE` |
+| Fertige Datenbanken auf der Seite „Datenwerkstatt“ | [`inhalte/informatik/beispiele-2-3-1.js`](inhalte/informatik/beispiele-2-3-1.js) |
 | Aufgaben im Netzlabor (Modul 2.5.1) | [`inhalte/informatik/modul-2-5-1.js`](inhalte/informatik/modul-2-5-1.js) und [`modul-2-5-1-netze.js`](inhalte/informatik/modul-2-5-1-netze.js): nach `"netz"` suchen. Wie eine Aufgabe aufgebaut ist, steht in der [Anleitung daneben](inhalte/informatik/README.md). |
 | Plätze im Riff und was die Tiere sagen (Modul 2.5.1) | [`js/geschichten/annette.js`](js/geschichten/annette.js): ganz oben `PLAETZE` und `SAETZE` |
 | Fertige Netze auf der Seite „Netzlabor“ | [`inhalte/informatik/beispiele-2-5-1.js`](inhalte/informatik/beispiele-2-5-1.js) |

@@ -1,4 +1,5 @@
-"""Baut Word-Dateien (.docx) Stück für Stück, ohne fremde Vorlage. Helfer für word-1-3.py und word-2-1-1.py.
+"""Baut Word-Dateien (.docx) Stück für Stück, ohne fremde Vorlage. Helfer für word-1-3.py, word-2-1-1.py und
+serienbrief-2-3-1.py.
 
     d = Dokument("Einladung", design="studio")
     d.absatz("Einladung", schrift="Georgia", groesse=48, farbe=ROT, fett=True, ausrichtung="mitte", nach=6)
@@ -247,6 +248,7 @@ FARBEN = {
     "office": ("Office", "000000 FFFFFF 44546A E7E6E6 4472C4 ED7D31 A5A5A5 FFC000 5B9BD5 70AD47 0563C1 954F72"),
     "studio": ("Studio GBR", f"000000 FFFFFF 17212B EEF1EF {ROT} {GRUEN} {BLAU} {GOLD} 5A6672 F6EEDF {BLAU} 5A6672"),
     "flosse": ("Kalte Flosse", f"000000 FFFFFF 22303B E6F6FD {BLAU} A5140D 63B898 FFD23F F7839B 7CC4E4 {BLAU} 5A6672"),
+    "abe": ("Detektei Frage", "000000 FFFFFF 3B2A1E FBF3DF 8A5A2B A5140D 1D7CA1 3AA01E E0A800 C9A35E 0B4F9E 5A6672"),
 }
 
 
