@@ -8,7 +8,8 @@
      [[richtig|falsch|falsch]]   Lücke zum Antippen, die Reihenfolge wird gemischt
      {b:Wort} {g:Wort} {p:Wort}  Fachbegriff in Blau, Grün oder Pink
 
-   „Zeile für Zeile“ deckt den Eintrag nach und nach auf. So schreibt die Klasse gemeinsam mit. */
+   „Zeile für Zeile“ deckt den Eintrag zu und dann nach und nach auf. Damit prüft ein Kind, was es noch weiß, und eine
+   Klasse schreibt gemeinsam mit. */
 {
   const { misch } = MZ;
 
@@ -51,7 +52,7 @@
     let n = Z.length; // so viele Zeilen sind zu sehen
     const fertig = () => {
       echo.className = "antwort gut";
-      echo.textContent = "Alles ergänzt. Jetzt ins Heft damit!";
+      echo.textContent = "Alles ergänzt. Steht es so auch in deinem Hefter?";
       gut();
     };
     L.forEach(l =>
@@ -99,7 +100,7 @@
     html,
     aktiv: (el, s, h, gut) => aktiv(el, s, gut),
     tipps: () => [
-      "Tippt ein Wort in den gestrichelten Feldern an. Das falsche wird durchgestrichen. „Zeile für Zeile“ deckt den Eintrag ab, dann schreiben alle im selben Tempo mit.",
+      "Tippe in jedem gestrichelten Feld ein Wort an. Das falsche wird durchgestrichen. Mit „Zeile für Zeile“ deckst du den Eintrag zu und prüfst, was du noch weißt.",
     ],
   });
 }

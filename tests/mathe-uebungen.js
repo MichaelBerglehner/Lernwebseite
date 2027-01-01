@@ -135,11 +135,45 @@ const PRUEFE = {
   },
   nachbarn: t => {
     const f = glatt(t.f);
+    const B = fett(t.f);
+    if (/Nachbarn von/.test(f)) return t.felder[0][1] == zahl(B[0]) - 1 && t.felder[1][1] == zahl(B[0]) + 1;
+    if (t.felder) {
+      // Die Zahl muss zum gegebenen Nachbarn passen, der zweite Nachbar liegt auf der anderen Seite
+      const r = /Der Nachfolger einer/.test(f) ? 1 : -1;
+      return t.felder[0][1] + r == zahl(B[0]) && t.felder[1][1] + 2 * r == zahl(B[0]);
+    }
+    let m;
+    if ((m = /der (größten|kleinsten) (drei|vier|fünf|sechs|sieben)stelligen/.exec(f))) {
+      const k = EIN[m[2]];
+      const n = m[1] == "größten" ? Number("9".repeat(k)) : Number("1" + "0".repeat(k - 1));
+      return t.a == (/Nachfolger der/.test(f.replace(/^Wie heißt der /, "")) ? n + 1 : n - 1);
+    }
+    if (/zusammen\.$/.test(f)) return t.a == zahl(B[0]) - 1 + zahl(B[0]) + 1;
+    return t.a == zahl(B[0]) + (/Nachfolger vom Nachfolger/.test(f) ? 2 : -2);
+  },
+  dazwischen: t => {
+    const f = glatt(t.f);
     const B = fett(t.f).map(zahl);
-    if (t.felder) return t.felder[0][1] == B[0] - 1 && t.felder[1][1] == B[0] + 1;
+    if (/zwischen/.test(f)) {
+      let n = 0;
+      for (let i = B[0] + 1; i < B[1]; i++) n++;
+      return n == t.a && n > 0;
+    }
+    if (B.length == 2) {
+      let n = 0;
+      for (let i = B[0]; i <= B[1]; i++) n++;
+      return n == t.a;
+    }
+    let n = B[0];
+    for (let i = 1; i < zahl(new RegExp(`^${Z} `).exec(f)[1]); i++) n++;
+    return n == t.a;
+  },
+  mitte: t => {
+    const f = glatt(t.f);
+    const B = fett(t.f).map(zahl);
     if (/in der Mitte zwischen .* und \d/.test(f)) return t.a - B[0] == B[1] - t.a && t.a > B[0];
     if (/einer anderen Zahl/.test(f)) return t.a - B[0] == B[0] - B[1];
-    const m = /springst (drei|vier)mal um (\d+) nach (rechts|links)/.exec(f);
+    const m = /springst (zwei|drei|vier|fünf)mal um (\d+) nach (rechts|links)/.exec(f);
     return t.a == B[0] + EIN[m[1]] * m[2] * (m[3] == "links" ? -1 : 1) && t.a > 0;
   },
   stellen: t => {

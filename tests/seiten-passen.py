@@ -20,7 +20,7 @@ with sync_playwright() as p:
                else{const y=document.documentElement.scrollHeight;if(y>innerHeight*1.02)m.push('lang '+(y/innerHeight).toFixed(2))}
                if(m.length)aus.push([location.hash+art,m.join(', ')])};
              for(const k in KLASSEN)for(const x of KLASSEN[k]){const i=Array.isArray(x)?x[0]:x;if(fertig.has(i)||THEMEN[i].zu||window.NUR&&i!=window.NUR)continue;fertig.add(i);
-              for(const c of (THEMEN[i].kapitel?.map((_,j)=>j+1)||[0])){location.hash=k+'-'+i+(c?'-'+c:'');await w();await w();
+              for(const c of (THEMEN[i].kapitel?.flatMap((k,j)=>(k.stunden||[0]).map((_,s)=>j+1+(s?'-'+(s+1):'')))||[0])){location.hash=k+'-'+i+(c?'-'+c:'');await w();await w();
                const N=document.querySelectorAll('.folie').length;
                for(let j=0;j<N;j++){n++;for(let i=0;i<200&&document.querySelector('.folie:not([hidden]) .pyw-warten');i++)await new Promise(r=>setTimeout(r,25));/* Python-Werkstatt lädt */await Promise.all([...document.querySelectorAll('.folie:not([hidden]) img')].map(i=>i.decode().catch(()=>0)));schau('');
                  const d=[...document.querySelectorAll('.folie:not([hidden]) details')];if(d.length){d.forEach(e=>e.open=true);await w();await w();schau(' offen');d.forEach(e=>e.open=false);await w()}

@@ -1004,6 +1004,28 @@ b.ham {
   background: #d9f2c4;
 }
 
+/* Die geheime Zahl: bisherige Versuche */
+.ma-versuche {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  min-height: 34px;
+  max-width: none !important;
+}
+
+.ma-versuche span {
+  padding: 0 10px;
+  border: 2px solid var(--ink);
+  border-radius: 9px;
+  background: #fff;
+  font-weight: 700;
+}
+
+.ma-versuche span:last-child {
+  background: #ffe14d;
+}
+
 /* Muscheln packen */
 .ma-lager {
   display: flex;
@@ -1355,7 +1377,8 @@ b.ham {
   }
 
   .loesung .ma-strahl {
-    max-width: 430px;
+    max-width: 360px;
+    margin-block: 2px;
   }
 }
 

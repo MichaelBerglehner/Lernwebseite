@@ -1,6 +1,7 @@
 /* Werkstätten zum Entdecken für „Natürliche Zahlen“, Klasse 5, Abschnitt 1 (Strahlsund):
    heftbreite   Wie viele Kraniche gehören auf ein Kästchen?          (1.2 Zahlenstrahl)
    lupe         Mit der Lupe eine Zahl auf dem Zahlenstrahl suchen    (1.2 Zahlenstrahl)
+   versteck     Eine geheime Zahl erraten, immer mit der Mitte        (1.2 Zahlenstrahl)
    packen       Muscheln bündeln: zehn in einen Beutel, zehn Beutel in eine Kiste   (1.5 Große Zahlen)
    karten       Ziffernkarten legen                                   (1.5 Große Zahlen)
    kipp         Ab welcher Zahl wird aufgerundet?                     (1.6 Runden) */
@@ -47,7 +48,7 @@
   // Einteilung wählen. auswahl sind die Werte für ein Kästchen, richtig ist der beste davon
   function einteilen(ort, W, auswahl, richtig, B, gut) {
     B.tipp(
-      "Probiert alle Knöpfe aus. Die größte Zahl soll gerade noch ins Heft passen: Teilt sie in Gedanken auf 30 Kästchen auf.",
+      "Probiere alle Knöpfe aus. Die größte Zahl soll gerade noch ins Heft passen: Teile sie in Gedanken auf 30 Kästchen auf.",
     );
     const max = Math.max(...W.map(w => w[1]));
     let s = null;
@@ -100,7 +101,7 @@
           ort.innerHTML = tab(W1) + '<div class="ma-platz"></div>';
           B.frage(
             {
-              f: "Wie breit muss Dekas Heft dafür sein? Vermutet, ohne zu rechnen.",
+              f: "Wie breit muss Dekas Heft dafür sein? Vermute, ohne zu rechnen.",
               h: "24 Kästchen sind 12 cm breit, 240 Kästchen schon 1,20 m. Und 24 000?",
               w: ["so breit wie eine Tür", "so breit wie die Tafel", "breiter als ein Fußballfeld lang ist"],
               a: 2,
@@ -140,7 +141,7 @@
           B.sag("ham-denkt", "Einmal 1000, einmal 20. Woran sehe ich denn, welche Einteilung ich brauche?");
           B.frage(
             {
-              f: "Besprecht euch: Welche Zahl bestimmt die Einteilung?",
+              f: "Welche Zahl bestimmt die Einteilung?",
               w: ["die größte Zahl", "die kleinste Zahl", "die Zahl der Abende"],
               a: 0,
               h: "Was ist passiert, wenn die Einteilung nicht gepasst hat? Welcher Abend ist zuerst aus dem Heft gefallen?",
@@ -239,7 +240,146 @@
             "alba",
             "Ist dir etwas aufgefallen? Jedes Mal kommt von links <b>eine Ziffer</b> dazu. Die erste Ziffer sagt dir ungefähr, wo die Zahl liegt, jede weitere macht es genauer.",
           );
-          ort.innerHTML = `<p class="ma-ef">Denkt euch abwechselnd eine Zahl aus. Der andere sagt, zwischen welchen Strichen sie liegt.</p>`;
+          ort.innerHTML = `<p class="ma-ef">Denk dir eine sechsstellige Zahl aus. Zwischen welchen Strichen liegt sie bei der ersten, zweiten und dritten Lupe?</p>`;
+        },
+      ],
+      gut,
+    );
+  });
+
+  /* ---------- Die geheime Zahl ---------- */
+  // Ham Ster denkt sich eine Zahl aus und sagt nach jedem Versuch nur „größer“ oder „kleiner“. Gelb ist auf dem Strahl, was
+  // noch infrage kommt.
+  ENTDECKEN.neu("versteck", (el, s, gut) => {
+    const spiel = (ort, B, oben, danach) => {
+      const ziel = z(Math.round(oben * 0.03), Math.round(oben * 0.97));
+      const V = []; // Versuche
+      let a = 0;
+      let b = oben + 1; // die Zahl liegt zwischen a und b
+      el.geheim = ziel; // für die Tests
+      ort.innerHTML =
+        '<div class="ma-versteck"></div><p class="ma-ansage" role="status"></p><form class="ma-form"><input type="text" inputmode="numeric" autocomplete="off" aria-label="Dein Versuch"><button type="submit">Raten</button></form><p class="ma-versuche"></p>';
+      const ansage = ort.querySelector(".ma-ansage");
+      const feld = ort.querySelector("input");
+      const zeig = (text, gefunden) => {
+        // Ist das gelbe Stück klein geworden, zeigt der Strahl nur noch die Umgebung
+        let s = { von: 0, bis: oben, klein: oben / 20, gross: oben / 10 };
+        for (let w = oben / 10; w > 9 && b - a <= w; w /= 10) {
+          const von = Math.floor(a / w) * w;
+          s = { von, bis: von + (b > von + w ? 2 * w : w), klein: w / 10, gross: w / 2 };
+        }
+        ort.querySelector(".ma-versteck").innerHTML = STRAHL.bild({
+          ...s,
+          farben: [[Math.max(a, s.von), Math.min(b, s.bis), "#ffe14d"]],
+          marken: gefunden ? [[ziel, de(ziel)]] : [],
+        });
+        ansage.innerHTML = text;
+        ort.querySelector(".ma-versuche").innerHTML = V.length
+          ? `<b>${V.length} ${V.length == 1 ? "Versuch" : "Versuche"}:</b> ${V.map(n => `<span>${de(n)}</span>`).join("")}`
+          : "";
+        dispatchEvent(new Event("resize"));
+      };
+      const stand = () =>
+        `Die Zahl ist ${a ? `größer als <b>${de(a)}</b>` : ""}${a && b <= oben ? " und " : ""}${b <= oben ? `kleiner als <b>${de(b)}</b>` : ""}.${a && b <= oben ? ` Kurz: <b>${de(a)} &lt; ? &lt; ${de(b)}</b>` : ""}`;
+      ort.querySelector("form").onsubmit = e => {
+        e.preventDefault();
+        const n = MZ.lies(feld.value);
+        feld.select();
+        if (isNaN(n)) return zeig("Schreib eine Zahl ohne Komma hinein.");
+        if (n < 1 || n > oben) return zeig(`Die Zahl liegt zwischen 1 und ${de(oben)}.`);
+        if (n <= a || n >= b) return zeig(`${de(n)} kann es nicht sein. ${stand()}`);
+        V.push(n);
+        if (n == ziel) {
+          a = ziel - 1;
+          b = ziel + 1;
+          ort.querySelectorAll("input, button").forEach(x => (x.disabled = true));
+          zeig(`<b>${de(ziel)}</b> ist richtig!`, true);
+          return danach(ziel, V.length);
+        }
+        if (n < ziel) a = n;
+        else b = n;
+        zeig(stand());
+        feld.value = "";
+      };
+      zeig(`Die Zahl liegt zwischen 1 und ${de(oben)}.`);
+      if (matchMedia("(hover:hover)").matches && el.closest(".folie:not([hidden])"))
+        feld.focus({ preventScroll: true });
+    };
+
+    ENTDECKEN.buehne(
+      el,
+      [
+        (ort, B) => {
+          B.sag(
+            "ham",
+            "Ich denke mir eine Zahl zwischen 1 und <b>100</b> aus. Rate! Ich sage dir jedes Mal, ob meine Zahl größer oder kleiner ist.",
+          );
+          B.tipp("Schau auf den Strahl: Nur im gelben Stück kann die Zahl noch sein.");
+          spiel(ort, B, 100, (ziel, n) => {
+            B.sag(
+              "ham-ups",
+              `Erwischt! Es war die ${ziel}. Du hast ${n == 1 ? "nur einen Versuch" : n + " Versuche"} gebraucht.`,
+            );
+            B.weiter();
+          });
+        },
+        (ort, B) => {
+          B.sag(
+            "alba",
+            "Ich brauche nie mehr als <b>7 Versuche</b>, egal welche Zahl Ham Ster sich aussucht. Das ist kein Glück, sondern ein Trick.",
+          );
+          B.frage(
+            {
+              f: "Mit welcher Zahl fängt Alba immer an?",
+              w: ["mit der 10", "mit der 50", "mit der 99"],
+              a: 1,
+              h: "Stell dir vor, Ham Ster sagt „kleiner“. Wie viele Zahlen bleiben dann noch übrig? Und wie viele bei „größer“?",
+              l: "",
+            },
+            {
+              danach() {
+                B.sag(
+                  "alba",
+                  "Genau! Bei der 50 fällt immer die <b>Hälfte</b> weg, egal was Ham Ster sagt. Danach nehme ich wieder die Mitte von dem, was übrig ist.",
+                );
+                B.weiter("Das probiere ich aus");
+              },
+            },
+          );
+        },
+        (ort, B) => {
+          B.sag("ham", "Dann wird es eben schwerer: Meine neue Zahl liegt zwischen 1 und <b>1000</b>!");
+          B.tipp("Nimm jedes Mal ungefähr die Mitte vom gelben Stück. Genau ausrechnen musst du sie nicht.");
+          spiel(ort, B, 1000, (ziel, n) => {
+            B.sag(
+              "ham-ups",
+              `${n > 10 ? `Die ${ziel}, nach ${n} Versuchen. Mit der Mitte sind es höchstens 10.` : `Die ${ziel}! Nur ${n == 1 ? "ein Versuch" : n + " Versuche"} bei tausend Zahlen?`}`,
+            );
+            B.weiter();
+          });
+        },
+        (ort, B) => {
+          B.sag(
+            "ham-denkt",
+            "Bei 100 Zahlen braucht Alba höchstens 7 Versuche, bei 1000 höchstens 10. Und wenn ich bis zu einer <b>Million</b> gehe?",
+          );
+          B.frage(
+            {
+              f: "Wie viele Versuche braucht Alba dann höchstens?",
+              w: ["20", "1000", "10\u00a0000"],
+              a: 0,
+              h: "Eine Million ist 1000 · 1000. Nach 10 Versuchen bleiben davon noch ungefähr 1000 Zahlen übrig. Und wie geht es dann weiter?",
+              l: "Nach 10 Versuchen bleiben ungefähr 1000 Zahlen übrig. Dafür braucht Alba noch einmal 10.",
+            },
+            {
+              danach() {
+                B.sag(
+                  "alba-jubelt",
+                  "Nur 20! <b>Kleiner</b> heißt auf dem Zahlenstrahl weiter links, <b>größer</b> heißt weiter rechts. Und wer die Mitte nimmt, halbiert jedes Mal, was noch übrig ist.",
+                );
+              },
+            },
+          );
         },
       ],
       gut,
@@ -273,9 +413,9 @@
           ort.insertAdjacentHTML("beforeend", '<div class="ma-platz"></div>');
           B.frage(
             {
-              f: "Schätzt zu zweit, zählt nicht.",
+              f: "Schätze zuerst, ohne zu zählen.",
               art: "vermutung",
-              h: "Zählt zehn Muscheln ab. Wie viel Platz brauchen sie? Wie oft passt dieser Platz in den ganzen Haufen?",
+              h: "Zähle zehn Muscheln ab. Wie viel Platz brauchen sie? Wie oft passt dieser Platz in den ganzen Haufen?",
             },
             {
               platz: ort.querySelector(".ma-platz"),
@@ -291,7 +431,7 @@
             "deka",
             "Einzeln zählen? Da verzählt man sich bei jeder Welle. Ich habe zehn Beine, ich packe immer <b>zehn</b> zusammen.",
           );
-          B.tipp("Packt so lange, bis nirgends mehr zehn gleiche Dinge liegen.");
+          B.tipp("Pack so lange, bis nirgends mehr zehn gleiche Dinge liegen.");
           let mal = 0;
           const zeig = () => {
             const wohin = S.m > 9 ? "beutel" : S.b > 9 ? "kiste" : "";
@@ -356,7 +496,7 @@
                 const d = Math.abs(tipp - N);
                 B.sag(
                   "ham",
-                  `234! ${tipp ? (d == 0 ? "Genau das habt ihr geschätzt. Hexerei!" : `Ihr habt ${de(tipp)} geschätzt, das war um ${de(d)} daneben.`) : ""} 2, 3, 4: Man liest die Zahl einfach ab.`,
+                  `234! ${tipp ? (d == 0 ? "Genau das hast du geschätzt. Hexerei!" : `Du hast ${de(tipp)} geschätzt, das war um ${de(d)} daneben.`) : ""} 2, 3, 4: Man liest die Zahl einfach ab.`,
                 );
                 B.weiter();
               },
@@ -429,7 +569,7 @@
     };
     const lege = (auftrag, ziel, hinweis, wer, danach) => (ort, B) => {
       B.sag(...wer);
-      B.tipp("Überlegt zuerst, welche Karte ganz links liegen soll. Diese Stelle ist am meisten wert.");
+      B.tipp("Überleg zuerst, welche Karte ganz links liegen soll. Diese Stelle ist am meisten wert.");
       let L = [];
       const zeig = (meldung = "") => {
         ort.innerHTML = `<p class="ma-ef">${auftrag}</p><div class="ma-karten ablage">${D.map((_, i) => (L[i] == null ? '<span class="ma-frei"></span>' : `<button type="button" data-weg="${i}" aria-label="${D[L[i]]} zurücknehmen">${D[L[i]]}</button>`)).join("")}</div><div class="ma-karten">${D.map((c, i) => `<button type="button" data-i="${i}" ${L.includes(i) ? "disabled" : ""}>${c}</button>`).join("")}</div><div class="pruefzeile"><button type="button" class="pr" ${L.length < 5 ? "disabled" : ""}>Prüfen</button><button type="button" class="hell" data-neu ${L.length ? "" : "disabled"}>Neu legen</button></div><div class="ma-echo" role="status">${meldung}</div>`;
@@ -470,18 +610,18 @@
       el,
       [
         lege(
-          "Legt die <b>größte</b> Zahl. Benutzt alle fünf Karten.",
+          "Leg die <b>größte</b> Zahl. Benutze alle fünf Karten.",
           97430,
           n =>
             `${de(n)} geht noch größer. ${soweit(n, 97430) || "Welche Ziffer bringt ganz vorn am meisten?"}`,
           [
             "alba",
-            "Fünf Karten, eine Zahl. Tippt die Karten der Reihe nach an. Mit einem Tipp nehmt ihr sie wieder zurück.",
+            "Fünf Karten, eine Zahl. Tippe die Karten der Reihe nach an. Liegt eine falsch, tippe sie oben noch einmal an.",
           ],
           ["alba", "97 430! Ganz vorn zählt jede Ziffer zehntausendmal. Dort lohnt sich die 9 am meisten."],
         ),
         lege(
-          "Legt die <b>kleinste fünfstellige</b> Zahl.",
+          "Leg die <b>kleinste fünfstellige</b> Zahl.",
           30479,
           (n, null_) =>
             null_
@@ -491,12 +631,12 @@
           ["ham-ups", "30 479. Vorn darf keine 0 stehen, aber gleich dahinter ist sie Gold wert."],
         ),
         lege(
-          "Legt die Zahl, die am <b>nächsten bei 40 000</b> liegt.",
+          "Leg die Zahl, die am <b>nächsten bei 40 000</b> liegt.",
           39740,
           (n, null_) =>
             null_
               ? `Mit der 0 vorn ist das nur ${de(n)}.`
-              : `Eure Zahl ist ${de(Math.abs(n - 40000))} von 40 000 entfernt. Es geht noch näher. ${n > 40000 ? "Probiert es auch von unten!" : ""}`,
+              : `Deine Zahl ist ${de(Math.abs(n - 40000))} von 40 000 entfernt. Es geht noch näher. ${n > 40000 ? "Probier es auch von unten!" : ""}`,
           ["deka-denkt", "Jetzt wird es knifflig. Man kann von oben oder von unten kommen."],
           [
             "deka-jubelt",
@@ -532,9 +672,9 @@
             '<div class="ma-schild"><span>rund</span><b>4000</b><span>Kraniche</span></div><div class="ma-platz"></div>';
           B.frage(
             {
-              f: "Ab welcher Zahl muss „rund 5000“ auf der Tafel stehen? Vermutet zuerst.",
+              f: "Ab welcher Zahl muss „rund 5000“ auf der Tafel stehen? Was vermutest du?",
               art: "vermutung",
-              h: "Falsch machen könnt ihr hier nichts. Wie viele Kraniche müssten es sein, damit 5000 besser passt als 4000?",
+              h: "Falsch machen kannst du hier nichts. Wie viele Kraniche müssten es sein, damit 5000 besser passt als 4000?",
             },
             {
               platz: ort.querySelector(".ma-platz"),
@@ -548,7 +688,7 @@
         (ort, B) => {
           B.sag(
             "deka",
-            "Zieht das Fähnchen hin und her. Die Tafel zeigt immer den Tausender, der näher liegt. Wo wechselt sie?",
+            "Zieh das Fähnchen hin und her. Die Tafel zeigt immer den Tausender, der näher liegt. Wo wechselt sie?",
           );
           ort.innerHTML =
             '<div class="ma-zweit"><div class="ma-schild"></div><p class="ma-weit"></p></div><div class="ma-strahlort"></div><div class="ma-platz"></div>';
@@ -593,7 +733,7 @@
             {
               f: "Bei welcher Zahl ist es genau unentschieden?",
               a: 4500,
-              h: "Schiebt das Fähnchen langsam und lest mit: Wo ist es bis 4000 genauso weit wie bis 5000?",
+              h: "Schieb das Fähnchen langsam und lies mit: Wo ist es bis 4000 genauso weit wie bis 5000?",
               l: "Genau in der Mitte zwischen 4000 und 5000 liegt 4500.",
             },
             {
@@ -601,7 +741,7 @@
               danach() {
                 B.sag(
                   "alba",
-                  `${tipp == 4500 ? "Ihr hattet recht! " : ""}4500 ist von beiden gleich weit weg. Darum hat man sich geeinigt: <b>Ab der Mitte wird aufgerundet.</b>`,
+                  `${tipp == 4500 ? "Du hattest recht! " : ""}4500 ist von beiden gleich weit weg. Darum hat man sich geeinigt: <b>Ab der Mitte wird aufgerundet.</b>`,
                 );
                 B.weiter();
               },
@@ -635,18 +775,18 @@
           );
           B.frage(
             {
-              f: "Welche Ziffer verrät euch, ob auf- oder abgerundet wird?",
+              f: "Welche Ziffer verrät dir, ob auf- oder abgerundet wird?",
               w: [
                 "die Ziffer direkt rechts von der Stelle, auf die man rundet",
                 "immer die letzte Ziffer der Zahl",
                 "immer die erste Ziffer der Zahl",
               ],
               a: 0,
-              h: "Probiert es an 4712 aus. Auf Tausender gerundet sind das 5000. Welche Ziffer war schuld?",
+              h: "Probier es an 4712 aus. Auf Tausender gerundet sind das 5000. Welche Ziffer war schuld?",
             },
             {
               danach() {
-                B.sag("deka-jubelt", "Ihr habt den Trick gefunden. Ob der Kiwi im Video ihn auch kennt?");
+                B.sag("deka-jubelt", "Du hast den Trick gefunden. Ob der Kiwi im Video ihn auch kennt?");
               },
             },
           );

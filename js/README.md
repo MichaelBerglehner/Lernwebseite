@@ -138,7 +138,9 @@ Pythia versteht echtes Python, aber ohne Installation und ohne Internet: Alles h
 | `heft.js` | Hefteintrag mit Lücken, Zeile für Zeile aufdecken, drucken |
 | `entdecken.js` | der Rahmen für die Werkstätten: Sprechblase, Abschnitte, Hilfe |
 | `entdecken-5-nat.js` | die Werkstätten zu „Natürliche Zahlen“, zum Beispiel Muscheln packen oder die Stelle suchen, an der die Rundung kippt |
-| `reise.js` | die Seekarte über den Kacheln: Inseln, Schiff, Sterne, Merken im Browser |
+| `reise.js` | die Seekarte über den Kacheln: Inseln, Schiff, Sterne, ein Knopf für jede Stunde, Merken im Browser |
+
+**Mehrere Stunden in einer Kachel:** In den Inhalten statt `schritte` eine Liste `stunden: [{ titel, start, material, lehrer, schritte }, ...]` angeben. Jede Stunde bekommt einen Knopf auf der Kachel und eine eigene Adresse, zum Beispiel `mathe.html#5-nat-6-2`. Das geht auch mit zehn Stunden.
 
 **Neue Übung:** In `uebungen-….js` mit `TRAINING.neu("kürzel", { titel, stufen: [f1, f2, f3] })` anmelden. Jede der drei Funktionen liefert eine Aufgabe mit neuen Zahlen. Oben in `training.js` steht, was eine Aufgabe enthalten kann. Danach in `tests/mathe-uebungen.js` eintragen, wie man sie nachrechnet.
 
@@ -340,5 +342,5 @@ Die Produktakte funktioniert wie die Projektmappe aus Modul 2.8.5, nur gehört s
 ## Gut zu wissen
 
 - Die Seiten laden die Dateien in einer festen Reihenfolge, sie steht unten in jeder HTML-Datei.
-- Hinter jedem Namen steht dort eine Versionsnummer, zum Beispiel `?v=85`. Zählt man sie überall hoch, holen sich alle Browser sofort die neue Fassung. Ohne das dauert es bis zu zehn Minuten.
+- Hinter jedem Namen steht dort eine Versionsnummer, zum Beispiel `?v=86`. Zählt man sie überall hoch, holen sich alle Browser sofort die neue Fassung. Ohne das dauert es bis zu zehn Minuten.
 - Nichts wird verschickt. Auf dem Gerät speichern nur der Tippberg (Spielstand), die Linie 1.7 (Stempel), der Ardubot-Führerschein (Felder, Sterne, Programme), das Studio GBR (Aufträge, Tempo, Sterne), die Pixakothek (Bilder, Spuren), das Café Kabelsalat (Teile, Farben), die Vogelpost, die Bienen-AG, der Dschungel, die Murmelbahn, das Murmelrennen, das Erfinderwerk, die Weltraum-AG und der Bau (Stunden), die Eisdiele (Stunden, bestes Tempo), die Reptilienstation und die Python-Werkstatt (Sterne, Käfer, Programme, Projekt) die Seekarte in Mathematik (Sterne) und das Üben für die Mathematikprüfung (Fahnen) etwas, und auch das nur, wenn man das Häkchen dafür setzt. Mit dem Häkchen merkt sich `lernen/lernstand.js` auch angefangene Stunden. Steckt ein Modul in einem Lernpaket, geht der Stand an den ByCS-Kurs, und auf dem Gerät bleibt nichts. Videos von YouTube laden erst nach einem Klick.

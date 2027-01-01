@@ -1,4 +1,4 @@
-/* Entdecken: Ein Problem ohne Erklärung, das die Kinder zu zweit selbst lösen. Erst vermuten, dann ausprobieren.
+/* Entdecken: Ein Problem ohne Erklärung, das ein Kind selbst löst. Erst vermuten, dann ausprobieren.
 
    Schritt in den Inhalten: { art: "entdecken", was: "kipp", titel, info, ... }
    ENTDECKEN.neu("kipp", (el, s, gut) => ...) meldet so eine Werkstatt an. Die Werkstätten für „Natürliche Zahlen“
@@ -29,7 +29,7 @@ const ENTDECKEN = (() => {
     const unten = el.querySelector(".ma-unten");
     let n = -1;
     let tipp = "";
-    el.tipp = () => tipp || "Hier seid ihr fertig. Der Pfeil bringt euch weiter.";
+    el.tipp = () => tipp || "Hier bist du fertig. Der Pfeil bringt dich weiter.";
 
     const B = {
       sag(wer, text) {

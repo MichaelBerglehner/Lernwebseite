@@ -36,7 +36,8 @@ Klick dich bis zur Aufgabe und kopiere die Adresse.
 | Adresse | öffnet |
 | --- | --- |
 | `mathe.html#8-ii` | Mathematik, Klasse 8, Zweig II/III |
-| `mathe.html#5-nat-6/4` | Mathematik, Klasse 5, „Natürliche Zahlen“, Kachel 6 (1.6 Runden), Schritt 4 |
+| `mathe.html#5-nat-6/4` | Mathematik, Klasse 5, „Natürliche Zahlen“, Kachel 6 (1.6 Runden), 1. Stunde, Schritt 4 |
+| `mathe.html#5-nat-6-2/3` | dieselbe Kachel, 2. Stunde, Schritt 3 |
 | `informatik.html#8-i-i14-3/5` | Modul 1.4, Kachel 3, Schritt 5 |
 | `pruefungen.html#m1-3` | Üben für Mathematik I, Kachel 3: Auswahl „Aufgabe 1 bis 10“ |
 | `pruefungen.html#m1-3-7` | Kachel 3, Aufgabe 7 |

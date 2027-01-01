@@ -62,11 +62,14 @@ SEITEN = """nur => {
       const i = Array.isArray(x) ? x[0] : x;
       if (fertig.has(i) || THEMEN[i].zu || (nur && i != nur)) continue;
       fertig.add(i);
-      (THEMEN[i].kapitel || []).forEach((c, j) =>
-        (c.schritte || []).forEach((s, m) => {
-          const n = s.art == "aufgaben" ? s.aufgaben.length : 1;
-          for (let q = 1; q <= n; q++) aus.push(`#${k}-${i}-${j + 1}/${m + 1}${q > 1 ? "." + q : ""}`);
-        }),
+      (THEMEN[i].kapitel || []).forEach((kachel, j) =>
+        (kachel.stunden || [kachel]).forEach((c, st) =>
+          (c.schritte || []).forEach((s, m) => {
+            const n = s.art == "aufgaben" ? s.aufgaben.length : 1;
+            for (let q = 1; q <= n; q++)
+              aus.push(`#${k}-${i}-${j + 1}${st ? "-" + (st + 1) : ""}/${m + 1}${q > 1 ? "." + q : ""}`);
+          }),
+        ),
       );
     }
   return aus;

@@ -3,7 +3,7 @@ richtig. Dazu die Seekarte mit Inseln und Sternen, das Merken im Browser und Kac
 Bei jedem Zwischenstand wird geprüft, ob alles auf den Bildschirm passt. Die Rechnungen selbst prüft mathe-uebungen.js.
 
 python3 tests/mathe-5-nat.py                  alles
-python3 tests/mathe-5-nat.py 2 6              nur diese Kacheln (Nummer aus der Adresse, 6 ist 1.6 Runden)
+python3 tests/mathe-5-nat.py 2 6              nur diese Kacheln (Nummer aus der Adresse, 6 ist 1.6 Runden), 6-2 nur die 2. Stunde
 python3 tests/mathe-5-nat.py 2 bilder         dazu Bilder von jedem Zwischenstand in /tmp/w/mathe5
 python3 tests/mathe-5-nat.py 1024x690         anderer Bildschirm
 """
@@ -19,7 +19,7 @@ from seite import *
 
 WAS = sys.argv[1:]
 B, H = next((map(int, x.split("x")) for x in WAS if re.fullmatch(r"\d+x\d+", x)), (1366, 768))
-NUR = [int(x) for x in WAS if x.isdigit()]
+NUR = [x for x in WAS if re.fullmatch(r"\d+(-\d+)?", x)]
 BILDER = "bilder" in WAS
 ORT = "/tmp/w/mathe5/"
 os.makedirs(ORT, exist_ok=True)
@@ -267,6 +267,40 @@ def lupe(h, s):
         h.weiter()
 
 
+def versteck(h, s):
+    ansage = lambda: h.text(".ma-ansage")
+    rate = lambda n: (h.g.locator(F + ".ma-ort input").fill(str(n)), h.klick(".ma-ort button[type=submit]"))
+    for oben, hoechstens in ((100, 7), (1000, 10)):
+        ziel = h.g.evaluate("s => document.querySelector(s).geheim", F + ".ma-ent")
+        h.soll(0 < ziel < oben, f"geheime Zahl {ziel}")
+        h.klick(".ma-ort button[type=submit]")
+        h.soll("Schreib eine Zahl" in ansage(), "leeres Feld nicht gemeldet")
+        rate(oben + 1)
+        h.soll("zwischen 1 und" in ansage(), "zu große Zahl nicht gemeldet")
+        a, b, n = 0, oben + 1, 0
+        while True:
+            m = (a + b) // 2
+            rate(m)
+            n += 1
+            h.schau(f"bis {oben}, Versuch {n}")
+            if m == ziel:
+                break
+            a, b = (m, b) if m < ziel else (a, m)
+            h.soll(("größer als" if m < ziel else "kleiner als") in ansage(), f"{m} gegen {ziel}: {ansage()}")
+            rate(m)  # dieselbe Zahl noch einmal: zählt nicht
+            h.soll("kann es nicht sein" in ansage(), "unmögliche Zahl zählt")
+        h.soll(n <= hoechstens, f"{n} Versuche bis {oben}")
+        h.soll(f"{n} Versuch" in h.text(".ma-versuche"), "falsch gezählt")
+        h.weiter()
+        h.schau("Frage")
+        h.klick(".ma-wahl button", 2)
+        h.schau("Frage falsch")
+        h.klick(".ma-wahl button", 1 if oben == 100 else 0)
+        h.schau("Frage richtig")
+        if oben == 100:
+            h.weiter()
+
+
 def packen(h, s):
     h.klick(".ma-ort button[type=submit]")
     h.soll("Vermutung" in h.text(".ma-echo"), "leeres Feld nicht gemeldet")
@@ -361,16 +395,23 @@ def entdecken(h, s):
 
 
 # ---------- Übersicht, Sterne, Merken ----------
-def karte(h):
+def stunden(k):
+    return k.get("stunden") or [k]
+
+
+def fertig(k):
+    return bool(stunden(k)[0]["schritte"])
+
+
+def karte(h, K):
     g = h.g
     h.wo = "Karte"
     g.goto("about:blank")
     g.goto(SEITE_M + "#5-nat")
     g.evaluate("localStorage.clear()")
     g.reload()
-    K = g.evaluate("THEMEN.nat.kapitel.map(k => ({ titel: k.titel, leer: !k.schritte.length }))")
     h.soll(len(K) == 41, f"{len(K)} Kacheln statt 41")
-    h.soll(g.evaluate("THEMEN.nat.kapitel.reduce((n, k) => n + k.lehrer.std, 0)") == 50, "nicht 50 Stunden")
+    h.soll(sum(len(k["stunden"]) if "stunden" in k else k["lehrer"].get("std", 1) for k in K) == 50, "nicht 50 Stunden")
     h.soll(g.locator(".nr").inner_text() == "Lernbereich 1", "Zeile über der Überschrift")
     gesehen = []
     for i in range(7):
@@ -379,40 +420,86 @@ def karte(h):
         h.soll(all(t.startswith(f"{i + 1}.") for t in T), f"Insel {i + 1} zeigt falsche Kacheln")
         gesehen += T
         h.soll(f"{len(T)} Kachel" in g.locator(".mr-hier").inner_text(), f"Insel {i + 1}: Zahl der Kacheln")
+        h.soll(g.evaluate("document.documentElement.scrollWidth <= innerWidth"), f"Insel {i + 1}: zu breit")
     h.soll(gesehen == [k["titel"] for k in K], "Kacheln fehlen")
-    h.soll(g.locator(".themen .bald").count() == sum(k["leer"] for k in K), "offene Kacheln ohne Inhalt")
-    for i, k in enumerate(K):
+    h.soll(g.locator(".themen .bald").count() == sum(not fertig(k) for k in K), "offene Kacheln ohne Inhalt")
+
+    # Jede Stunde hat ihren Knopf, und er führt zu ihr
+    for i, k in enumerate(K, 1):
+        if "stunden" not in k:
+            continue
+        for j, st in enumerate(k["stunden"]):
+            g.goto("about:blank")
+            g.goto(SEITE_M + "#5-nat")
+            g.evaluate("i => document.querySelector('[data-insel]').click()", 0)
+            g.locator(".themen li").nth(i - 1).locator(".mr-stunden a").nth(j).click()
+            g.wait_for_timeout(60)
+            h.soll(h.text("h2") == f"{j + 1}. Stunde: {st['titel']}", f"{k['titel']}: Knopf {j + 1} führt zu {h.text('h2')}")
+            h.soll(g.locator(F + ".mr-stunden [aria-current]").count() == 1, "offene Stunde nicht markiert")
+            h.soll(k["titel"] in g.locator(".leiste h1").inner_text(), "Name der Kachel fehlt oben")
+
+    # Kacheln im Bau, Links am Ende
+    for i, k in enumerate(K, 1):
         g.goto("about:blank")
-        g.goto(f"{SEITE_M}#5-nat-{i + 1}")
-        h.soll(g.locator(".folie").count() == 0 if k["leer"] else g.locator(".folie").count() > 2, f"{k['titel']} öffnet falsch")
-        if not k["leer"]:
-            g.locator(".zaehl").count()
-            g.evaluate("location.hash = location.hash.split('/')[0] + '/ende'")
-            g.reload()
+        g.goto(f"{SEITE_M}#5-nat-{i}")
+        h.soll(g.locator(".folie").count() > 2 if fertig(k) else g.locator(".folie").count() == 0, f"{k['titel']} öffnet falsch")
+        for j, st in enumerate(stunden(k) if fertig(k) else []):
+            g.goto("about:blank")
+            g.goto(f"{SEITE_M}#5-nat-{i}{'-' + str(j + 1) if j else ''}/ende")
             L = g.evaluate("[...document.querySelectorAll('.folie:not([hidden]) .ziele a')].map(a => a.hash)")
-            tot = [a for a in L if re.search(r"nat-(\d+)$", a) and K[int(a.rsplit("-", 1)[1]) - 1]["leer"]]
+            tot = [a for a in L if (m := re.search(r"nat-(\d+)$", a)) and not fertig(K[int(m[1]) - 1])]
             h.soll(not tot, f"{k['titel']}: Link ins Leere {tot}")
+            if j + 1 < len(stunden(k)):
+                h.soll(f"#5-nat-{i}-{j + 2}" in L, f"{k['titel']}: nach Stunde {j + 1} kommt nicht Stunde {j + 2}")
+
+    # Zehn Stunden in einer Kachel: Alles bleibt übersichtlich
+    h.wo = "zehn Stunden"
+    g.goto("about:blank")
+    g.goto(SEITE_M + "#5")
+    g.evaluate("""() => {
+      const k = THEMEN.nat.kapitel.find(k => k.stunden);
+      k.stunden = Array.from({ length: 10 }, (_, j) => ({ ...k.stunden[0], titel: "Gemischte Aufgaben " + (j + 1) }));
+      location.hash = "#5-nat";
+    }""")
+    g.wait_for_timeout(100)
+    h.soll(g.locator(".mr-viele .mr-stunden a").count() == 10, "nicht zehn Knöpfe")
+    h.soll(g.evaluate("document.documentElement.scrollWidth <= innerWidth"), "Übersicht zu breit")
+    g.locator(".mr-viele .mr-stunden a").nth(9).click()
+    g.wait_for_timeout(100)
+    h.soll("10. Stunde" in h.text("h2"), "zehnte Stunde geht nicht auf")
+    h.schau("Startseite")
 
     # Merken: ohne Häkchen bleibt nichts zurück, mit Häkchen alles
+    h.wo = "Merken"
+    i, j, st = next((i, j, st) for i, k in enumerate(K, 1) for j, st in enumerate(stunden(k)) if any(s["art"] == "training" for s in st["schritte"]))
+    nr = next(n for n, s in enumerate(st["schritte"], 1) if s["art"] == "training")
+    alle = len({s["was"] for st in stunden(K[i - 1]) for s in st["schritte"] if s["art"] == "training"}) * 3
+    was = st["schritte"][nr - 1]["was"]
+
     def stern():
         g.goto("about:blank")
-        g.goto(SEITE_M + "#5-nat-2/5")
+        g.goto(f"{SEITE_M}#5-nat-{i}{'-' + str(j + 1) if j else ''}/{nr}")
         for _ in range(5):
             g.evaluate(ANTWORTE, [False])
             g.locator(F + ".ma-weiter").click()
 
+    def uebersicht():
+        g.goto("about:blank")
+        g.goto(SEITE_M + "#5-nat")
+
     stern()
     h.soll(g.evaluate("localStorage.length") == 0, "ohne Häkchen gespeichert")
-    g.goto("about:blank")
-    g.goto(SEITE_M + "#5-nat")
+    uebersicht()
+    h.soll(g.locator(".mr-neu").count() == 0, "Knopf „Neu anfangen“ ohne Sterne")
     g.locator(".li-merk input").check()
     stern()
-    g.goto("about:blank")
-    g.goto(SEITE_M + "#5-nat")
-    h.soll("★ 1 von 12" in g.locator(".themen li").nth(1).inner_text(), "Stern fehlt auf der Kachel")
+    uebersicht()
+    h.soll(f"★ 1 von {alle}" in g.locator(".themen li").nth(i - 1).inner_text(), "Stern fehlt auf der Kachel")
     h.soll("★ 1" in g.locator(".mr-summe").inner_text(), "Stern fehlt in der Summe")
+    if "stunden" in K[i - 1]:
+        h.soll("★ 1" in g.locator(".themen li").nth(i - 1).locator(".mr-stunden a").nth(j).inner_text(), "Stern fehlt bei der Stunde")
     d = json.loads(g.evaluate("localStorage.mathe5nat"))
-    h.soll(d["stand"]["strahl-lesen"] == [5, 0, 0], f"falsch gemerkt: {d}")
+    h.soll(d["stand"][was] == [5, 0, 0], f"falsch gemerkt: {d}")
     g.evaluate("localStorage.mathe5nat = JSON.stringify({ insel: 99, stand: { runden: [7, 'x', -2], boese: [1] } })")
     g.reload()
     h.soll("★ 1" in g.locator(".mr-summe").inner_text(), "kaputter Stand stört")
@@ -420,22 +507,43 @@ def karte(h):
     g.wait_for_timeout(50)
     h.soll(g.evaluate("localStorage.length") == 0, "nach dem Abwählen noch gespeichert: " + str(g.evaluate("Object.keys(localStorage)")))
 
+    # Neu anfangen: erst beim zweiten Tippen ist alles weg
+    uebersicht()
+    g.locator(".li-merk input").check()
+    stern()
+    uebersicht()
+    g.locator(".mr-neu").click()
+    h.soll("★ 1" in g.locator(".mr-summe").inner_text(), "zu früh gelöscht")
+    g.locator(".mr-neu").click()
+    g.wait_for_timeout(500)
+    h.soll("★ 0" in g.locator(".mr-summe").inner_text() and g.evaluate("localStorage.length") == 0, "nicht alles gelöscht")
 
-def start(h, kachel, k):
-    h.oeffne(kachel, "start")
+
+SPRUNG = {"Entdecken": "entdecken", "Video": "kino", "Hefteintrag": "heftseite", "Übungen": "training", "Hausaufgabe": "blatt"}
+
+
+def start(h, ort, st):
+    h.oeffne(ort, "start")
     h.schau("Start")
-    for i, art in enumerate(("kino", "heftseite", "training", "blatt")):
-        h.oeffne(kachel, "start")
-        h.klick(".mr-direkt button", i)
+    namen = h.g.locator(F + ".mr-direkt .knoepfe button").all_inner_texts()
+    arten = {s["art"] for s in st["schritte"]}
+    h.soll([n for n, a in SPRUNG.items() if a in arten] == namen, f"Sprungknöpfe {namen}")
+    for i, name in enumerate(namen):
+        h.oeffne(ort, "start")
+        h.klick(".mr-direkt .knoepfe button", i)
         nr = int(h.g.evaluate("location.hash.split('/')[1]"))
-        h.soll(k["schritte"][nr - 1]["art"] == art, f"Sprung zu {art} landet bei Schritt {nr}")
-    h.oeffne(kachel, "ende")
+        h.soll(st["schritte"][nr - 1]["art"] == SPRUNG[name], f"Sprung zu {name} landet bei Schritt {nr}")
+    h.oeffne(ort, "ende")
     h.schau("Ende")
-    for i, s in enumerate(x for x in k["schritte"] if x["art"] == "training"):
-        h.oeffne(kachel, "ende")
+    for i, s in enumerate(x for x in st["schritte"] if x["art"] == "training"):
+        h.oeffne(ort, "ende")
         h.klick(".mr-ende button", i)
         nr = int(h.g.evaluate("location.hash.split('/')[1]"))
-        h.soll(k["schritte"][nr - 1].get("was") == s["was"], f"Stern-Knopf {i + 1} landet bei Schritt {nr}")
+        h.soll(st["schritte"][nr - 1].get("was") == s["was"], f"Stern-Knopf {i + 1} landet bei Schritt {nr}")
+        if s.get("heft"):
+            m = re.fullmatch(r"#5-nat-(\d+)(?:-(\d+))?/(\d+)", s["heft"])
+            ziel = stunden(ALLE[int(m[1]) - 1])[int(m[2] or 1) - 1]["schritte"][int(m[3]) - 1]
+            h.soll(ziel["art"] == "heftseite", f"{s['heft']} ist kein Hefteintrag")
 
 
 with sync_playwright() as p:
@@ -446,22 +554,26 @@ with sync_playwright() as p:
     h = Hand(g)
     g.on("pageerror", lambda e: h.fehler.append(f"{h.wo}: {e}"))
     g.goto(SEITE_M + "#5-nat")
-    K = json.loads(g.evaluate("JSON.stringify(THEMEN.nat.kapitel)"))
+    ALLE = json.loads(g.evaluate("JSON.stringify(THEMEN.nat.kapitel)"))
     if not NUR:
-        karte(h)
-    for i, k in enumerate(K, 1):
-        if (NUR and i not in NUR) or len(k["schritte"]) < 5:
-            continue
-        start(h, i, k)
-        zeit = sum(s.get("min", 0) for s in k["schritte"] if not s.get("zusatz"))
-        h.soll(70 <= zeit <= 45 * k["lehrer"]["std"], f"{zeit} Minuten für {k['lehrer']['std']} Stunden")
-        for j, s in enumerate(k["schritte"], 1):
-            h.oeffne(i, j)
-            try:
-                globals()[s["art"]](h, s)
-            except Exception as e:  # weiter mit dem nächsten Schritt, sonst verdeckt ein Fehler alle anderen
-                h.fehler.append(f"{h.wo}: hängt, {str(e).splitlines()[0]}")
-        print(k["titel"], "fertig")
+        karte(h, ALLE)
+    for i, k in enumerate(ALLE, 1):
+        if not fertig(k) or any(s["art"] == "film" for s in stunden(k)[0]["schritte"]):
+            continue  # hier wird noch gebaut
+        for j, st in enumerate(stunden(k), 1):
+            ort = f"{i}-{j}" if j > 1 else str(i)
+            if NUR and str(i) not in NUR and f"{i}-{j}" not in NUR:
+                continue
+            start(h, ort, st)
+            zeit = sum(s.get("min", 0) for s in st["schritte"] if not s.get("zusatz"))
+            h.soll(38 <= zeit <= 45, f"{zeit} Minuten")
+            for n, s in enumerate(st["schritte"], 1):
+                h.oeffne(ort, n)
+                try:
+                    globals()[s["art"]](h, s)
+                except Exception as e:  # weiter mit dem nächsten Schritt, sonst verdeckt ein Fehler alle anderen
+                    h.fehler.append(f"{h.wo}: hängt, {str(e).splitlines()[0]}")
+            print(f"{k['titel']}, {st['titel']}" if "stunden" in k else k["titel"], "fertig")
     print(f"{B}x{H}: {h.n} Zwischenstände, {len(h.fehler)} Fehler")
     for f in h.fehler[:60]:
         print("  ", f)

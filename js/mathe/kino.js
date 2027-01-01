@@ -1,4 +1,4 @@
-/* Video mit Fragen: Sie stehen schon vorher da, damit alle wissen, worauf sie achten. Solange das Video läuft, bekommt es
+/* Video mit Fragen: Sie stehen schon vorher da, damit klar ist, worauf es ankommt. Solange das Video läuft, bekommt es
    den ganzen Platz, danach holt ein Knopf die Fragen zurück.
 
    Schritt in den Inhalten:
@@ -75,7 +75,7 @@
   }
 
   STUNDE.neu("kino", {
-    name: "Schaut zusammen an",
+    name: "Schau dir an",
     pruefbar: true,
     folie: "film",
     html: s =>

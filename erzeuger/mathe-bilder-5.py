@@ -205,6 +205,33 @@ def himmel(b, h, horizont, oben="#d8f1fb"):
     return f'<rect width="{b}" height="{h}" fill="{oben}"/><rect y="{horizont}" width="{b}" height="{h - horizont}" fill="{MEER}"/>' + L(f"M0 {horizont}H{b}", 4)
 
 
+def boje(x, y, k, t):
+    """Boje mit einer Zahl, der Punkt ist die Wasserlinie"""
+    s = f'<ellipse cx="0" cy="2" rx="62" ry="12" fill="{MEER_H}"/>'
+    s += P("M-44 0L-34 -92Q0 -104 34 -92L44 0Q0 14 -44 0Z", "#fff", 6)
+    s += flaeche("M-43 -2L-40 -26Q0 -14 40 -26L43 -2Q0 12 -43 -2Z", ROT) + flaeche("M-36.5 -72L-34 -91Q0 -103 34 -91L36.5 -72Q0 -62 -36.5 -72Z", ROT)
+    s += P("M-44 0L-34 -92Q0 -104 34 -92L44 0Q0 14 -44 0Z", "none", 6)
+    s += txt(0, -30, t, 44 if len(t) < 2 else 36)
+    return an(round(x), round(y), round(k, 3), s)
+
+
+@bild("nat-1", 780, 526)
+def _():
+    s = himmel(780, 526, 214) + f'<circle cx="690" cy="214" r="58" fill="{GOLD}" stroke="{INK}" stroke-width="5"/>'
+    s += f'<rect y="214" width="780" height="312" fill="{MEER}"/>' + L("M0 214H780", 4)
+    s += wellen(30, 330, 262, MEER_D) + wellen(420, 640, 286) + wellen(40, 300, 486) + wellen(470, 760, 448, MEER_D) + wellen(330, 560, 500, MEER_D)
+    # Die Bojen werden zum Horizont hin immer kleiner und hören nicht auf
+    B = []
+    for i in range(1, 30):
+        k = 1.32 / (0.45 + 0.55 * i)
+        B.append((690 - 560 * k / 1.32, 222 + 218 * k / 1.32, k, str(i)))
+    for x, y, k, z in reversed(B):
+        s += boje(x, y, k, z) if k > 0.16 else f'<circle cx="{x:.1f}" cy="{y - 30 * k:.1f}" r="{max(1.6, 40 * k):.1f}" fill="{ROT}" stroke="{INK}" stroke-width="{max(1, 7 * k):.1f}"/>'
+    # Ham Ster steht auf einem Steg
+    s += r(486, 452, 15, 80, HOLZ_D, 4, 2) + r(690, 452, 15, 80, HOLZ_D, 4, 2) + P("M456 436H800V460H456Z", HOLZ, 5) + L("M530 436V460M604 436V460M678 436V460M752 436V460", 3.4, HOLZ_D)
+    return s + an(606, 440, 0.86, ham("denkt"))
+
+
 @bild("nat-2", 780, 526)
 def _():
     s = himmel(780, 526, 262)
@@ -223,6 +250,52 @@ def _():
     s += kranich(162, 372, 1.05) + kranich(340, 372, 1.15, True) + kranich(610, 372, 1.1)
     s += an(470, 372, 0.72, deka("zeigt"))
     return s
+
+
+def strand(horizont=178):
+    """Sandstrand mit einem Streifen Meer"""
+    s = f'<rect width="780" height="526" fill="#d8f1fb"/><rect y="{horizont}" width="780" height="100" fill="{MEER}"/>' + L(f"M0 {horizont}H780", 4)
+    s += wellen(10, 760, horizont + 30) + P(f"M-10 {horizont + 72}Q200 {horizont + 46} 420 {horizont + 64}Q620 {horizont + 80} 790 {horizont + 54}V540H-10Z", SAND, 5)
+    random.seed(9)
+    for _i in range(34):
+        x, y = random.randint(8, 772), random.randint(horizont + 100, 515)
+        s += f'<circle cx="{x}" cy="{y}" r="2.6" fill="{SAND_D}"/>'
+    return s
+
+
+@bild("nat-3", 780, 526)
+def _():
+    s = strand()
+    # Winkel aus Muscheln: 1, 3, 5 und die Frage, wie es weitergeht
+    m = BILDER["muschel"][0]()
+    for x, n in ((46, 1), (152, 2), (312, 3)):
+        for i, j in {(0, j) for j in range(n)} | {(i, 0) for i in range(n)}:
+            s += an(x + i * 52, 404 - j * 50, 1.22, m)
+    for x, t in ((70, "1"), (202, "3"), (388, "5"), (504, "?")):
+        s += r(x - 26, 462, 52, 50, "#fffdf5", 4.6, 8) + txt(x, 502, t, 38)
+    return s + an(660, 470, 0.9, deka("denkt"))
+
+
+@bild("nat-4", 780, 526)
+def _():
+    s = himmel(780, 526, 196) + wellen(20, 740, 232) + wellen(60, 300, 500, MEER_D) + wellen(470, 760, 486, MEER_D)
+    # Floß: Zwischen den geschweiften Klammern ist Platz für die ungeraden Zahlen
+    s += P("M84 424H512L494 458H102Z", HOLZ, 5) + L("M170 426V456M256 426V456M342 426V456M428 426V456", 3.6, HOLZ_D)
+    klammer = "M58 0C20 0 30 34 30 62C30 88 22 98 0 104C22 110 30 120 30 146C30 174 20 208 58 208"
+    for tr in ("translate(56 220)", "translate(540 220) scale(-1 1)"):
+        s += Gr(tr, L(klammer, 26) + L(klammer, 15, "#fff"))
+
+    def ring(x, y, t, k=1.0, f=ROT):
+        g = ci(0, 0, 43, "#fff", 5) + "".join(
+            P(f"M{43 * math.cos(w):.1f} {43 * math.sin(w):.1f}A43 43 0 0 1 {43 * math.cos(w + 0.75):.1f} {43 * math.sin(w + 0.75):.1f}L{27 * math.cos(w + 0.75):.1f} {27 * math.sin(w + 0.75):.1f}A27 27 0 0 0 {27 * math.cos(w):.1f} {27 * math.sin(w):.1f}Z", f, 3.4)
+            for w in (0.4, 1.97, 3.54, 5.11)
+        )
+        return an(x, y, k, g + ci(0, 0, 27, "#fffdf5", 4) + txt(0, 11, t, 31))
+
+    s += ring(186, 378, "7") + ring(298, 378, "21") + ring(410, 378, "33")
+    s += ring(712, 432, "8", 0.9, BLAU) + ring(606, 468, "20", 0.9, BLAU)
+    s += r(604, 352, 13, 50, HOLZ_D, 4, 2) + P("M576 340H800V360H576Z", HOLZ, 5)
+    return s + an(672, 342, 0.66, deka("zeigt"))
 
 
 @bild("nat-5", 780, 526)
@@ -262,6 +335,41 @@ def _():
     s += txt(534, 276, "rund", 36, "#fff") + txt(534, 348, "4000", 76, GOLD)
     s += an(730, 440, 0.9, Gr("scale(-1 1)", alba("zeigt")))
     return s
+
+
+@bild("nat-7", 780, 526)
+def _():
+    s = himmel(780, 526, 404)
+    random.seed(21)
+    G = (30, 140, 520, 246)  # Zählgitter: links, oben, breit, hoch
+    s += f'<rect x="{G[0] + G[2] / 4}" y="{G[1] + G[3] / 3:.1f}" width="{G[2] / 4}" height="{G[3] / 3:.1f}" fill="#ffe14d"/>'
+    n = 0
+    while n < 92:
+        x, y = random.gauss(290, 128), random.gauss(264, 56)
+        if G[0] + 16 < x < G[0] + G[2] - 16 and G[1] + 14 < y < G[1] + G[3] - 8:
+            s += flug(round(x), round(y), round(random.uniform(0.5, 0.72), 2))
+            n += 1
+    for i in range(5):
+        s += L(f"M{G[0] + i * G[2] / 4} {G[1]}V{G[1] + G[3]}", 5, BLAU)
+    for i in range(4):
+        s += L(f"M{G[0]} {G[1] + i * G[3] / 3:.1f}H{G[0] + G[2]}", 5, BLAU)
+    s += wellen(20, 520, 440) + wellen(80, 420, 486, MEER_D)
+    s += P("M584 430H800V540H584Z", STEIN, 5) + L("M584 466H800M640 430V466M720 430V466M612 466V526M690 466V526M766 466V526", 3.4, STEIN_D)
+    return s + an(690, 430, 1.0, Gr("scale(-1 1)", alba("denkt")))
+
+
+@bild("nat-8", 780, 526)
+def _():
+    s = f'<rect width="780" height="526" fill="#ffd9a0"/><circle cx="140" cy="236" r="62" fill="#ffb347"/><rect y="236" width="780" height="290" fill="{MEER}"/>' + L("M0 236H780", 4)
+    s += P("M560 238Q600 176 668 170Q742 168 800 214V238Z", GRUEN, 5) + palme(650, 176, 0.62) + palme(716, 184, 0.5, False)
+    s += wellen(20, 260, 276, "#ffe9c4") + wellen(470, 760, 292) + wellen(30, 250, 430, MEER_D) + wellen(520, 760, 470, MEER_D)
+    s += an(350, 392, 1.36, schiff())
+    s += wellen(150, 560, 410, MEER_H, 34, 6)
+    # Anker an der Kette
+    s += L("M196 360C150 392 132 412 128 424", 9, INK, ' stroke-dasharray="1 15"')
+    anker = L("M0 -48V44M-30 -26H30M-46 8Q-42 46 0 46Q42 46 46 8M-56 22L-46 6L-32 18M56 22L46 6L32 18", 21) + ci(0, -62, 13, "none", 21)
+    anker += L("M0 -48V44M-30 -26H30M-46 8Q-42 46 0 46Q42 46 46 8M-56 22L-46 6L-32 18M56 22L46 6L32 18", 11, GOLD) + f'<circle cx="0" cy="-62" r="13" fill="none" stroke="{GOLD}" stroke-width="11"/>'
+    return s + an(104, 458, 0.82, anker)
 
 
 def svg_datei(inhalt, b, h):
