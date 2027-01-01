@@ -1831,8 +1831,14 @@ FUNDE = [
     )
     + txt(0, 46, "gefunden!", 13, "#1f6b0f"),
 ]
+# Kleine Fundstücke rücken nach oben, damit die Nadel auch wirklich drinsteckt
+HOCH = {3: 9, 8: 20, 10: 8, 11: 20, 13: 18}
 for _i, _f in enumerate(FUNDE, 1):
-    TEILE[f"fund-{_i}"] = ((lambda f: lambda: Gr("translate(70 64)", f()) + nadel(70, 11))(_f), 140, 126)
+    TEILE[f"fund-{_i}"] = (
+        (lambda f, y: lambda: Gr(f"translate(70 {y})", f()) + nadel(70, 11))(_f, 64 - HOCH.get(_i, 0)),
+        140,
+        126,
+    )
 
 
 # ================= Ausgabe =================

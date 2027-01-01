@@ -8,16 +8,20 @@ python3 tests/modul-2-3-1.py 5 9         nur die Aufgaben und Spiele in Kapitel 
 python3 tests/modul-2-3-1.py texte       nur Zeiten, Tipps und Angaben
 python3 tests/modul-2-3-1.py werkstatt   nur die Aufgaben in der Datenwerkstatt
 python3 tests/modul-2-3-1.py spiele      nur die Spiele
+python3 tests/modul-2-3-1.py word        nur der Word-Check zum Serienbrief. Das Muster dazu baut erzeuger/serienbrief-2-3-1.py
 python3 tests/modul-2-3-1.py frei        nur die Seite datenwerkstatt.html
 python3 tests/modul-2-3-1.py bilder 5    dazu Bilder vom Anfang, aus der Mitte und vom Ende in /tmp/w/m231/spiele
 python3 tests/modul-2-3-1.py 1024x690    anderer Bildschirm
 """
 
+import base64
 import json
 import os
 import re
+import subprocess
 import sys
 
+from openpyxl import load_workbook
 from playwright.sync_api import sync_playwright
 
 from excelhilfe import Spielhand, angaben, pr, spiele, zahl
@@ -27,7 +31,7 @@ WAS = sys.argv[1:]
 BILDER = "bilder" in WAS
 KAPITEL = [int(x) for x in WAS if x.isdigit()] or list(range(1, 15))
 B, H = next((map(int, x.split("x")) for x in WAS if re.fullmatch(r"\d+x\d+", x)), (1366, 768))
-ALLES = ["texte", "werkstatt", "spiele", "frei"]
+ALLES = ["texte", "werkstatt", "spiele", "word", "frei"]
 TEILE = [t for t in ALLES if t in WAS] or (ALLES[:3] if any(x.isdigit() for x in WAS) else ALLES)
 ORT = "/tmp/w/m231/spiele"
 os.makedirs(ORT, exist_ok=True)
@@ -380,8 +384,6 @@ def download(w, wo, name, kopf):
     pr(f"{w.wo}: Datei {name}", d.suggested_filename == name, d.suggested_filename)
     d.save_as(f"{ORT}/{name}")
     if name.endswith(".xlsx"):
-        from openpyxl import load_workbook
-
         Z = list(load_workbook(f"{ORT}/{name}").active.iter_rows(values_only=True))
     else:
         Z = [tuple(z.split(";")) for z in open(f"{ORT}/{name}", encoding="utf-8-sig").read().splitlines()]
@@ -820,6 +822,30 @@ class Spiel(Spielhand):
             self.stand(i + 1)
 
 
+# ---------- Serienbrief in Word ----------
+MUSTER = "/tmp/abe-serienbrief/Einladung.docx"
+LIES = """async ([b64, name]) => {
+  const d = await DOCX.lies(new File([Uint8Array.from(atob(b64), c => c.charCodeAt(0))], name));
+  return WORDCHECK.pruefe(d, THEMEN.i231.kapitel[12].schritte.find(s => s.art == "word").auftraege);
+}"""
+
+
+def word(s):
+    def pruefe(datei, name):
+        return s.evaluate(LIES, [base64.b64encode(open(datei, "rb").read()).decode(), name])
+
+    if not os.path.exists(MUSTER):
+        subprocess.run([sys.executable, SEITE + "erzeuger/serienbrief-2-3-1.py"], check=True, capture_output=True)
+    E = pruefe(MUSTER, "Gustl Mia.docx")
+    pr("Serienbrief: Das Muster erfüllt alle Aufträge", all(e is True or e is None for e in E), E)
+    pr("Serienbrief: Zwei Aufträge hakt man selbst ab", E.count(None) == 2, E)
+    E = pruefe(SEITE + "word/abe-13-einladung.docx", "abe-13-einladung.docx")
+    pr("Serienbrief: In der Vorlage ist noch nichts fertig", not any(e is True for e in E), E)
+    pr("Serienbrief: Hinweise sind Sätze", all(re.search(r"[.?!]$", e) for e in E if isinstance(e, str)), E)
+    Z = list(load_workbook(SEITE + "excel/abe-13-empfaenger.xlsx").active.iter_rows(values_only=True))
+    pr("Empfängerliste", list(Z[0]) == ADRESSEN and len(Z) == 11 and {z[5] for z in Z[1:]} == {"Ja", "Nein"}, Z[:2])
+
+
 # ---------- Seite datenwerkstatt.html ----------
 GIFT = "<img src=x onerror=boese=1>"
 BOESE = {
@@ -1004,6 +1030,8 @@ with sync_playwright() as p:
         werkstatt(s, u + "#10-ii-i231", KAPITEL, fehler)
     if "spiele" in TEILE:
         spiele(s, u + "#10-ii-i231", "i231", KAPITEL, Spiel, fehler, ORT)
+    if "word" in TEILE:
+        word(s)
     if "frei" in TEILE:
         frei(s, u.replace("informatik", "datenwerkstatt"))
     pr("Keine Fehler im Browser", not fehler, fehler)

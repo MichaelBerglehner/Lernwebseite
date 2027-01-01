@@ -67,7 +67,7 @@ i222: {
   // Die Kacheln stehen in modul-2-2-2.js.
 },
 i231: {
-  nr: "2.3.1", titel: "Datenbanksysteme I", bild: "bilder/informatik/i231.svg", info: "Tabelle, Abfrage, Formular, Bericht", zeichen: "DB",
+  nr: "2.3.1", titel: "Datenbanksysteme I", bild: "bilder/informatik/i231.svg", rahmen: "Kein Hahn kräht", info: "Tabelle, Abfrage, Formular, Bericht", zeichen: "DB",
   merke: [
     "Zeile = Datensatz, Spalte = Datenfeld.",
     "Der Primärschlüssel kennzeichnet jeden Datensatz eindeutig.",
