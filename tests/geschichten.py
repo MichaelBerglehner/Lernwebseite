@@ -1,10 +1,10 @@
-"""Die Geschichten in den Modulen 1.4 (Vogelpost), 1.6 (Bienen-AG), 1.9 (Dschungel), 2.4.1 (Murmelbahn),
-2.4.2 (Filomena spinnt), 2.4.6 (Edi erfindet), 2.6.1 (Pythia versteht dich), 2.8.4 (Justina will zum Mond) und 2.8.5
-(Vier im Bau): spielt alle Spiele durch, zuerst mit Fehlern, dann richtig. Danach sind Übersicht, Code, Merken und Urkunde dran. Die Spiele der Module, die
-mit 2 anfangen, prüfen modul-2-4-1.py, modul-2-4-2.py, modul-2-4-6.py, modul-2-6-1.py, modul-2-8-4.py und
-modul-2-8-5.py, hier ist nur ihre Übersicht dran.
+"""Die Geschichten in den Modulen 1.4 (Vogelpost), 1.6 (Bienen-AG), 1.9 (Dschungel), 2.1.1 (Pola bleibt cool),
+2.4.1 (Murmelbahn), 2.4.2 (Filomena spinnt), 2.4.6 (Edi erfindet), 2.6.1 (Pythia versteht dich), 2.8.4 (Justina will zum
+Mond) und 2.8.5 (Vier im Bau): spielt alle Spiele durch, zuerst mit Fehlern, dann richtig. Danach sind Übersicht, Code,
+Merken und Urkunde dran. Die Spiele der Module, die mit 2 anfangen, prüfen modul-2-1-1.py, modul-2-4-1.py, modul-2-4-2.py,
+modul-2-4-6.py, modul-2-6-1.py, modul-2-8-4.py und modul-2-8-5.py, hier ist nur ihre Übersicht dran.
 
-python3 tests/geschichten.py               alle neun
+python3 tests/geschichten.py               alle zehn
 python3 tests/geschichten.py 1.4           nur dieses Modul
 python3 tests/geschichten.py 1.4 5 11      nur die Spiele in Kachel 5 und 11
 python3 tests/geschichten.py 1.4 uebersicht
@@ -24,6 +24,7 @@ MODULE = {
     "1.4": ("i14", "VOGELPOST", "vogelpost14", ".vp-leitung .da"),
     "1.6": ("i16", "BIENEN", "bienen16", ".ba-wabe .da"),
     "1.9": ("i19", "DSCHUNGEL", "dschungel19", ".dj-weg .da"),
+    "2.1.1": ("i211", "POLA", "pola211", ".pola-turm a.da"),
     "2.4.1": ("i241", "MURMELBAHN", "murmelbahn241", ".mb-szene a.da"),
     "2.4.2": ("i242", "FILOMENA", "filomena242", ".fo-szene a.da"),
     "2.4.6": ("i246", "EDI", "edi246", ".ei-szene a.da"),
@@ -33,7 +34,12 @@ MODULE = {
 }
 DA = [m for m in MODULE if os.path.exists(SEITE + f"js/geschichten/{MODULE[m][1].lower()}.js")]
 WELCHE = [m for m in WAS if m in MODULE] or DA
-KLASSE = {"i246": "9-i", "i261": "9-i", "i284": "9-i"}  # alle anderen Module gibt es in Klasse 8, Zweig I
+KLASSE = {
+    "i211": "9-i",
+    "i246": "9-i",
+    "i261": "9-i",
+    "i284": "9-i",
+}  # alle anderen Module gibt es in Klasse 8, Zweig I
 KACHELN = [int(x) for x in WAS if x.isdigit()]
 AUS = "/tmp/w/geschichten/"
 FEHLER = []

@@ -55,20 +55,8 @@ i19: {
   // Die Kacheln stehen in modul-1-9.js.
 },
 i211: {
-  nr: "2.1.1", titel: "Textverarbeitung I", bild: "bilder/informatik/i211.svg", info: "Geschäftsbrief, Bewerbung, Tabulatoren", zeichen: "Brief",
-  merke: [
-    "Ein Geschäftsbrief hat einen festen Aufbau nach DIN 5008: Absender, Empfänger, Datum, Betreff, Anrede, Text, Gruß.",
-    "Das Wort „Betreff“ schreibst du nicht hin. Die Betreffzeile steht ohne Punkt am Ende.",
-    "Mit Tabulatoren richtest du Text genau aus, nicht mit Leerzeichen.",
-    "Zur Bewerbung gehören Anschreiben, Lebenslauf und Zeugnisse.",
-  ],
-  beispiel: ["Anschreiben für ein Praktikum", "Betreff: Bewerbung um ein Praktikum als Mediengestalterin", "Anrede: Sehr geehrte Frau Huber,", "Gruß: Mit freundlichen Grüßen"],
-  aufgaben: [
-    ["Womit richtest du Text in Spalten sauber aus?", ["mit Leerzeichen", "*mit Tabulatoren", "mit Bindestrichen"], "Leerzeichen sind je nach Schriftart unterschiedlich breit, Tabulatoren stehen fest."],
-    ["Welcher Gruß passt in einen Geschäftsbrief?", ["Ciao", "*Mit freundlichen Grüßen", "Bis dann"], "Das ist die übliche höfliche Grußformel."],
-    ["Nach „Sehr geehrte Frau Huber,“ beginnt der Text …", ["*klein", "immer groß"], "Nach dem Komma schreibst du klein weiter, außer das erste Wort ist ein Nomen oder eine Höflichkeitsanrede wie „Sie“."],
-  ],
-  videos: [],
+  nr: "2.1.1", titel: "Textverarbeitung I", bild: "bilder/informatik/i211.svg", rahmen: "Pola bleibt cool", info: "Briefe nach DIN 5008, Bewerbung, Flyer", zeichen: "Brief",
+  // Die Kacheln stehen in modul-2-1-1.js.
 },
 i221: {
   nr: "2.2.1", titel: "Tabellenkalkulation I", bild: "bilder/informatik/i221.svg", info: "WENN-Funktion, Sortieren, bedingte Formatierung", zeichen: "=WENN(…)",

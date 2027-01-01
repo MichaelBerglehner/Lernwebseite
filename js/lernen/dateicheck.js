@@ -69,6 +69,10 @@ const DATEICHECK = (() => {
     d.showModal();
   }
 
+  // Dateien zum Bearbeiten werden heruntergeladen, ein PDF zum Lesen öffnet sich in einem neuen Tab
+  const link = ([n, u]) =>
+    `<a href="${u}"${/\.pdf$/.test(u) ? ' target="_blank" rel="noopener"' : " download"}>${n}</a>`;
+
   const art = (kuerzel, P) =>
     STUNDE.neu(kuerzel, {
       name: P.name,
@@ -84,7 +88,7 @@ const DATEICHECK = (() => {
       html: s => {
         const dateien =
           s.dateien || s.infotext
-            ? `<p class="pp-dateien">${s.infotext ? `<button type="button" class="hell pp-lies">${s.infoknopf || "Info-Text lesen"}</button>` : ""}${(s.dateien || []).map(([n, u]) => `<a href="${u}" download>${n}</a>`).join("")}</p>`
+            ? `<p class="pp-dateien">${s.infotext ? `<button type="button" class="hell pp-lies">${s.infoknopf || "Info-Text lesen"}</button>` : ""}${(s.dateien || []).map(link).join("")}</p>`
             : "";
         const ziel = s.bild
           ? `<div class="pp-links"><figure class="pp-ziel"><button type="button" class="pp-gross" aria-label="Bild vergrößern"><img src="${s.bild}" alt="${s.alt || ""}"></button><figcaption>${s.unter || P.unter}</figcaption></figure>${dateien}</div>`

@@ -1,5 +1,5 @@
-/* Bausteine für die Spiele in den Modulen 1.4, 1.6, 1.9, 2.4.1, 2.4.2, 2.4.6, 2.6.1, 2.8.4 und 2.8.5: Fortschrittspunkte,
-   Meldung, Weiter-Knopf, Sterne.
+/* Bausteine für die Spiele in den Modulen 1.4, 1.6, 1.9 und in allen ab 2.1.1: Fortschrittspunkte, Meldung,
+   Weiter-Knopf, Sterne.
    Aussehen: css/spielkasten.css
 
    SPIELKASTEN("w14", "eulen", {

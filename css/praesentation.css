@@ -192,6 +192,11 @@
   );
 }
 
+/* Ein PDF zum Lesen: Blatt mit Ecke statt Pfeil nach unten */
+.pp-dateien a[target]::before {
+  clip-path: polygon(8% 0, 60% 0, 92% 28%, 92% 100%, 8% 100%);
+}
+
 .pp-check {
   display: flex;
   flex-wrap: wrap;

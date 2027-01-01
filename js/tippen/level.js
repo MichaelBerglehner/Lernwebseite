@@ -17,10 +17,17 @@
    vergleich   true: am Ende wird mit dem Starttest verglichen
    gegner      Wettlauf mit Karl: sein Tempo in Anschlägen pro Minute oder "ich" für das eigene beste Tempo
    nacht       true: dunkle Bühne, nur der Schein der Lampe
-   check       Tempo-Check in Modul 1.3, 1 bis 7: ohne Sterne, das Tempo wird ein Punkt der Kurve
+   check       Tempo-Check in den Modulen 1.3 und 2.1.1: ohne Sterne, das Tempo zählt für die Kurve
 
-   In Modul 1.3 (Studio GBR) setzt js/textverarbeitung/studio.js bei jedem Level studio: true. Dann liegt der
-   Spielstand bei STUDIO statt bei TIPPSTAND, und auch die Ziffern haben Fingerfarben (css/studio.css).
+   Die Module 1.3 (js/textverarbeitung/studio.js) und 2.1.1 (js/geschichten/pola.js) hängen an jedes Level einen halter.
+   Dann liegt der Spielstand dort statt bei TIPPSTAND, und auch die Ziffern haben Fingerfarben (css/studio.css):
+   halter: { stand    Spielstand mit level, setze und fehler, wie TIPPSTAND
+             tempo    (check, tempo) => bestes Ergebnis dieses Tempo-Checks, mit tempo wird es eingetragen
+             kurve    () => Bild zum Tempo
+             lob      (check, tempo) => Satz zum Ergebnis
+             klasse   CSS-Klasse für die Bühne
+             tier     (klasse) => anderes Tier am Seil, sonst läuft Frieda
+             ding     [Name, Bild] für das, was es am Seil einsammelt, sonst Nüsse }
 
    Weitere Formen: TIPPEN.form("name", {bau(L), los(L), taste(L, zeichen, ereignis), halt(L)}) */
 const TIPPEN = (() => {
@@ -34,7 +41,7 @@ const TIPPEN = (() => {
 
   const klar = c => c.replace("&", "&amp;").replace("<", "&lt;");
   // Wo liegt der Spielstand?
-  const stand = s => (s.studio ? STUDIO.tippen : TIPPSTAND);
+  const stand = s => s.halter?.stand || TIPPSTAND;
   const STERN =
     '<svg viewBox="0 0 48 46" aria-hidden="true"><path d="M24 3l6.4 13.4 14.6 2-10.6 10.2 2.6 14.6L24 36.2 11 43.2l2.6-14.6L3 18.4l14.6-2z"/></svg>';
   const BLITZ = '<svg viewBox="0 0 34 46" aria-hidden="true"><path d="M20 3L4 27h11l-3 16 18-25H18z"/></svg>';
@@ -42,7 +49,6 @@ const TIPPEN = (() => {
     `<span class="tb-reihe" role="img" aria-label="${n} von 3 Sternen${blitz ? " und der Blitz für das Tempo" : ""}">${[1, 2, 3].map(i => `<i class="${i <= n ? "voll" : ""}">${STERN}</i>`).join("")}<i class="blitz${blitz ? " voll" : ""}">${BLITZ}</i></span>`;
 
   // Frieda mit allem, was sie schon bekommen hat: Bilder mit gleicher Größe übereinander
-  // In Modul 1.3 trägt sie nur ihr Halstuch.
   const frieda = (klasse = "", sachen = TIPPSTAND.sachen()) =>
     `<span class="frieda ${klasse}">${["", ...sachen.map(x => "-" + x)].map(x => `<img src="bilder/tippen/frieda-rennt${x}.svg" alt="">`).join("")}</span>`;
 
@@ -94,18 +100,19 @@ const TIPPEN = (() => {
     nachbar: ["Taste daneben getroffen", "Nach jedem Griff wandert der Finger zurück in die Grundstellung."],
   };
 
-  const sachen = s => (s.studio ? ["tuch"] : undefined);
+  // Das Tier am Seil. In Modul 1.3 trägt Frieda nur ihr Halstuch
+  const tier = (s, klasse) => s.halter?.tier?.(klasse) || frieda(klasse, s.halter ? ["tuch"] : undefined);
 
   /* ---------- Rahmen: Weg mit Frieda, Werte, Tastatur ---------- */
   const html = s =>
-    `<div class="tb form-${s.form || "text"}${s.nacht ? " nacht" : ""}${s.studio ? " mit-ziffern" : ""}" data-lage="start"><div class="tb-weg"></div><div class="tb-buehne"></div><div class="tb-unten"><div class="tb-werte"></div><div class="tb-tasten"></div><div class="tb-griff"></div></div></div>`;
+    `<div class="tb form-${s.form || "text"}${s.nacht ? " nacht" : ""}${s.halter ? " mit-ziffern " + (s.halter.klasse || "") : ""}" data-lage="start"><div class="tb-weg"></div><div class="tb-buehne"></div><div class="tb-unten"><div class="tb-werte"></div><div class="tb-tasten"></div><div class="tb-griff"></div></div></div>`;
 
   function zeichne(L) {
     const { el, s } = L;
     L.da = true;
     L.tast = TASTATUR.neu(el.querySelector(".tb-tasten"));
     el.querySelector(".tb-weg").innerHTML =
-      `<div class="tb-spur"><i class="tb-seil"></i>${frieda("tb-tier", sachen(s))}</div><div class="tb-ziel"></div>`;
+      `<div class="tb-spur"><i class="tb-seil"></i>${tier(s, "tb-tier")}</div><div class="tb-ziel"></div>`;
     el.querySelector(".tb-werte").innerHTML =
       `<p><b data-w="genau">–</b><span>Genauigkeit</span></p><p><b data-w="tempo">–</b><span>Anschläge pro Minute</span></p><p><b data-w="serie">–</b><span>am Stück ohne Fehler</span></p>`;
     L.w = n => el.querySelector(`[data-w=${n}]`);
@@ -150,8 +157,8 @@ const TIPPEN = (() => {
             })
             .join("")}</ul>`
         : s.check
-          ? STUDIO.kurve()
-          : frieda("tb-figur", sachen(s))
+          ? s.halter.kurve()
+          : tier(s, "tb-figur")
     }<div class="tb-text0">${s.text ? `<p>${s.text}</p>` : ""}${griff.offsetParent ? "" : latte}<p class="tb-touch">Zum Tippen brauchst du eine richtige Tastatur, am besten einen Computer.</p></div><button type="button" class="tb-start">Leertaste drücken und los</button></div>`;
     el.querySelector(".tb-start").onclick = () => start(L);
     vorspiel(L);
@@ -192,7 +199,7 @@ const TIPPEN = (() => {
     stellen.forEach(a =>
       sp.insertAdjacentHTML(
         "beforeend",
-        `<img class="tb-nuss" data-a="${a.toFixed(3)}" style="left:${(a * 100).toFixed(1)}%" src="bilder/tippen/nuss.svg" alt="">`,
+        `<img class="tb-nuss" data-a="${a.toFixed(3)}" style="left:${(a * 100).toFixed(1)}%" src="${L.s.halter?.ding?.[1] || "bilder/tippen/nuss.svg"}" alt="">`,
       ),
     );
   }
@@ -430,15 +437,16 @@ const TIPPEN = (() => {
     warten(L, L.gut);
   }
 
-  // Tempo-Check in Modul 1.3: eine Zahl und die Kurve dazu. Mit zu vielen Fehlern zählt das Tempo nicht.
+  // Tempo-Check: eine Zahl und die Kurve dazu. Mit zu vielen Fehlern zählt das Tempo nicht.
   function checkEnde(L) {
     const t = tempo(L);
     const g = genau(L);
+    const H = L.s.halter;
     const ok = g >= STERNE[0] && L.treffer >= 40;
     L.lage = L.el.dataset.lage = "ende";
     L.sperre = performance.now();
     L.tast.ruhe();
-    if (ok) STUDIO.tempo(L.s.check, t);
+    if (ok) H.tempo(L.s.check, t);
     spur(L, 1);
     L.el.querySelector(".tb-ziel").innerHTML = "";
     L.el.querySelector(".tb-griff").innerHTML = "";
@@ -446,9 +454,9 @@ const TIPPEN = (() => {
     L.w("tempo").textContent = t || "–";
     L.w("serie").textContent = L.rekord;
     L.el.querySelector(".tb-buehne").innerHTML =
-      `<div class="tb-schild fertig" role="status"><div class="tb-preis"><p class="tb-riesig">${t}</p><h3>Anschläge pro Minute</h3></div>${STUDIO.kurve()}<div class="tb-bilanz"><p>${
+      `<div class="tb-schild fertig" role="status"><div class="tb-preis"><p class="tb-riesig">${t}</p><h3>Anschläge pro Minute</h3></div>${H.kurve(t)}<div class="tb-bilanz"><p>${
         ok
-          ? STUDIO.lob(L.s.check, t)
+          ? H.lob(L.s.check, t)
           : `Nur ${g} % richtig. Ab ${STERNE[0]} % zählt dein Tempo. Tippe langsamer und noch einmal.`
       }</p></div></div>`;
     nochmal(L);
@@ -644,7 +652,7 @@ const TIPPEN = (() => {
     for (; L.auf < Math.floor(a * L.kacheln); L.auf++) L.decke[L.auf].classList.add("weg");
     if (L.runden.includes(L.pos) && L.pos < L.umfang) {
       const r = L.runden.indexOf(L.pos) + 1;
-      if (L.runden.length > 1) ruf(L, `Nuss ${r} von ${L.runden.length}`);
+      if (L.runden.length > 1) ruf(L, `${L.s.halter?.ding?.[0] || "Nuss"} ${r} von ${L.runden.length}`);
     }
     if (L.pos >= L.umfang) return textEnde(L);
     hier(L);
@@ -814,7 +822,7 @@ const TIPPEN = (() => {
   /* ---------- Anmelden als Art eines Schritts ---------- */
   STUNDE.neu("tippen", {
     name: s =>
-      s.studio
+      s.halter
         ? s.check
           ? "Tempo-Check"
           : "Tippe"
@@ -829,7 +837,7 @@ const TIPPEN = (() => {
       const L = { el: el.querySelector(".tb"), s, gut, f: FORMEN[s.form || "text"], lage: "start" };
       s.ziel = s.ziel || 30;
       L.el.tb = L;
-      if (s.check ? STUDIO.tempo(s.check) : s.level && stand(s).level(s.level)?.sterne) gut();
+      if (s.check ? s.halter.tempo(s.check) : s.level && stand(s).level(s.level)?.sterne) gut();
     },
     tipps: s => [
       e => {

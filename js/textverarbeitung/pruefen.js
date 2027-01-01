@@ -1,5 +1,7 @@
 /* Word-Check: Was wird in den Word-Dateien der Schüler geprüft?
 
+   Hier stehen die Regeln für Modul 1.3. Die Regeln für Tabstopps, Spalten, Listen und Briefe (Modul 2.1.1) stehen in briefe.js.
+
    In den Inhalten (inhalte/informatik/modul-1-3.js) steht zum Beispiel:
    { t: "Mach die Überschrift 48 Punkt groß und fett.", tipp: "{Start > Schriftgrad}",
      p: { zeichen: [["Einladung", { groesse: [48, 72], fett: true }]] } }
@@ -8,7 +10,7 @@
    Liste, Tipps und das Feld für die Datei baut js/lernen/dateicheck.js.
 
    Einen Absatz gibt man mit seinem Anfang an, zum Beispiel "Viele Grüße". In den Texten bei genau und zellen
-   steht ° für ein geschütztes Leerzeichen, wie in der DIN 5008: "z.°B."
+   steht ° für ein geschütztes Leerzeichen, wie in der DIN 5008: "z.°B." Das Gradzeichen selbst heißt dort º: "7°ºC"
    Farben heißen rot, gruen und blau (die drei Schulfarben), weiss, oder sie stehen als Zahl da: "FFC000" */
 {
   const glatt = t =>
@@ -158,12 +160,13 @@
       const m = soll
         .replace(/[.*+?^${}()|[\]\\]/g, "\\$&")
         .replace(/ /g, "[ \u00a0]")
-        .replace(/°/g, schutz);
+        .replace(/°/g, schutz)
+        .replace(/º/g, "°");
       return new RegExp(m).test(t);
     };
     return da("\u00a0") || (da("[ \u00a0]") && "schutz");
   };
-  const zeigen = soll => `„${soll.replace(/°/g, " ")}“`;
+  const zeigen = soll => `„${soll.replace(/°/g, " ").replace(/º/g, "°")}“`;
   const SCHUTZ = "Strg + Umschalt + Leertaste";
 
   /* ---------- Bilder ---------- */
@@ -535,6 +538,7 @@
     // formen: [[{ art: "rect", text: "Bühne", farbe: "blau" }, 1, "das Rechteck für die Bühne"]]
     formen: (d, w) =>
       erste(liste(w), ([was, n, name]) => {
+        const Name = name[0].toUpperCase() + name.slice(1); // am Anfang eines Satzes
         const F = d.formen.filter(
           f =>
             (!was.art || new RegExp(was.art, "i").test(f.art)) &&
@@ -544,19 +548,19 @@
         if (F.length < n)
           return n == 1 ? `Es fehlt noch ${name}.` : `Ich finde ${F.length} von ${n}: ${name}.`;
         if (was.farbe) {
-          const E = F.map(f => farbe(f.farbe, was.farbe, name[0].toUpperCase() + name.slice(1)));
+          const E = F.map(f => farbe(f.farbe, was.farbe, Name));
           if (E.filter(e => e === true).length < n) return E.find(e => e !== true);
         }
         if (was.gleich) {
           const G = F.filter(
             f => Math.abs(f.breite - F[0].breite) < 0.06 && Math.abs(f.hoehe - F[0].hoehe) < 0.06,
           );
-          if (G.length < n) return `${name}: Sie sind verschieden groß. Zeichne eines und kopiere es dann.`;
+          if (G.length < n) return `${Name}: Sie sind verschieden groß. Zeichne eines und kopiere es dann.`;
         }
         if (was.zeilen && F[0].absaetze.filter(a => !a.leer).length < was.zeilen)
-          return `${name}: Schreib mindestens ${was.zeilen} Zeilen hinein.`;
+          return `${Name}: Schreib mindestens ${was.zeilen} Zeilen hinein.`;
         if (was.ohneLinie && F[0].linie)
-          return `${name}: Nimm die Linie weg. {Formformat > Formkontur > Keine Kontur}`;
+          return `${Name}: Nimm die Linie weg. {Formformat > Formkontur > Keine Kontur}`;
         return true;
       }),
 
@@ -624,7 +628,8 @@
     seiten: (d, n) =>
       d.seiten <= n || `Dein Dokument hat ${d.seiten} Seiten. Es soll auf ${n == 1 ? "eine" : n} passen.`,
 
-    // abschrift: { vorlage: "buechner", anschlaege: 800, fehler: 10 }   die Vorlage steht oben in modul-1-3.js
+    // abschrift: { vorlage: "buechner", anschlaege: 800, fehler: 10 }   die Vorlage steht oben in modul-1-3.js.
+    // Mit thema: "i211" steht sie in der Datei eines anderen Moduls
     abschrift: (d, w) => {
       const t = d.absaetze
         .map(a => a.text)
@@ -632,7 +637,7 @@
         .join("\n");
       if (!t) return "In deinem Dokument steht noch nichts.";
       const R = BEWERTEN.pruefe(
-        BEWERTEN.tippbar(THEMEN.i13.vorlagen[w.vorlage].join("\n")),
+        BEWERTEN.tippbar(THEMEN[w.thema || "i13"].vorlagen[w.vorlage].join("\n")),
         BEWERTEN.tippbar(t),
       );
       if (R.anschlaege < w.anschlaege)
@@ -659,6 +664,11 @@
     regeln: REGELN,
   });
 
-  // Für die Tests
-  window.WORDCHECK = { REGELN, pruefe: (d, A) => DATEICHECK.pruefe(d, A, REGELN), farbton };
+  // Für die Regeln in briefe.js und für die Tests
+  window.WORDCHECK = {
+    REGELN,
+    pruefe: (d, A) => DATEICHECK.pruefe(d, A, REGELN),
+    farbton,
+    hilfen: { glatt, kurz, zahl, KOMMA, LEER, suche, fehlt, erste, liste, sichtbar, alleAbsaetze },
+  };
 }

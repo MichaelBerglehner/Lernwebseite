@@ -8,7 +8,7 @@
    an jedem Computer weiter. Gespeichert wird nur, wenn man das Häkchen setzt.
 
    Die Übersicht holt sich alles über THEMEN.i13.extras, wie beim Ardubot-Führerschein (js/bloecke/fuehrerschein.js).
-   STUDIO.tippen ist der Spielstand für die Level (js/tippen/level.js). */
+   STUDIO.tippen ist der Spielstand für die Level. Sie bekommen ihn mit der Tempokurve als halter (js/tippen/level.js). */
 const STUDIO = (() => {
   const FESTE = [
     { farbe: "rot", name: "Weihnachtsbazar", von: 1, bis: 5 },
@@ -43,14 +43,6 @@ const STUDIO = (() => {
   let S = leer();
   let merkt = false;
   const zahl = (x, max) => Math.min(max, Math.max(0, Math.round(+x) || 0));
-  const K = () => THEMEN.i13.kapitel;
-
-  // Bei allen Leveln dieses Moduls liegt der Spielstand hier (js/tippen/level.js)
-  K().forEach(k => {
-    k.schritte.forEach(s => {
-      if (s.art == "tippen") s.studio = true;
-    });
-  });
 
   /* ---------- Merken im Browser ---------- */
   function schreib() {
@@ -152,6 +144,10 @@ const STUDIO = (() => {
         `<circle cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="7"/><text class="wert" x="${p[0].toFixed(1)}" y="${(p[1] - 12).toFixed(1)}" text-anchor="middle">${p[2]}</text>`,
     ).join("")}</svg>`;
   }
+
+  // Bei allen Leveln dieses Moduls liegt der Spielstand hier (js/tippen/level.js)
+  const halter = { stand: tippen, tempo, kurve: () => kurve(), lob };
+  THEMEN.i13.kapitel.forEach(k => k.schritte.forEach(s => s.art == "tippen" && (s.halter = halter)));
 
   /* ---------- Code zum Weitermachen: zwölf Zeichen ohne Selbstlaute, damit keine Wörter entstehen ---------- */
   const ZEICHEN = "BCDFGHJKLMNPQRSTVWXYZ23456789";

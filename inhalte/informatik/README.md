@@ -13,6 +13,7 @@
 | `modul-1-7.js` | Informationsbeschaffung und -präsentation (Linie 1.7), 14 Kacheln |
 | `modul-1-8.js` | Grundlagen elektronischer Datenverarbeitung (Café Kabelsalat), 14 Kacheln |
 | `modul-1-9.js` | Digitale Medien (Der digitale Dschungel), 14 Kacheln |
+| `modul-2-1-1.js` | Textverarbeitung I (Pola bleibt cool), 14 Kacheln |
 | `modul-2-4-1.js` | Grundlagen des Technischen Zeichnens (Die Murmelbahn), 14 Kacheln |
 | `modul-2-4-2.js` | Grundlagen des Computer Aided Design mit Onshape (Filomena spinnt), 14 Kacheln |
 | `modul-2-4-6.js` | Produktentwicklung (Edi erfindet), 14 Kacheln |
@@ -78,6 +79,7 @@ Die Zeiten bei `min` ergeben zusammen etwa 45 Minuten. Zusätzliches für Schnel
 | `probetest` | Übung für den Tipptest | `level`, `text`, `minuten` |
 | `powerpoint` | Aufträge in PowerPoint mit Folien-Check | `auftraege`, dazu `bild`, `dateien` und `infotext`, siehe unten |
 | `word` | Aufträge in Word mit Word-Check | genauso wie `powerpoint` |
+| `pdf` | Aufträge zu einer PDF-Datei mit PDF-Check | genauso wie `powerpoint`, die vier Regeln stehen in [`js/textverarbeitung/pdf.js`](../../js/textverarbeitung/pdf.js) |
 | `spiel` | Werkzeug, das als Aufgabe zählt | `name: "reihe"`, `daten: {dinge: ["Titelfolie", "Quellen"]}`, dazu `wort` für die Überschrift |
 | `werkzeug` | etwas zum Ausprobieren | `name: "morse"`, die Namen stehen in [`js/werkzeuge/`](../../js/werkzeuge) |
 | `vektor`, `pixel`, `web` | Aufträge in den drei Programmen | `start`, `ziel` und `auftraege` |
@@ -158,7 +160,7 @@ Zeilen eines Programms trennst du mit `\n` oder schreibst sie zwischen zwei Zeic
 - `runden`: die Texte zum Abtippen. Beginnt ein Text mit `~`, stehen die Wörter jedes Mal in anderer Reihenfolge.
 - `ziel`: Anschläge pro Minute für den Blitz.
 - `form`: `"regen"`, `"klettern"` oder `"takt"` macht aus dem Text ein Spiel. Bei `"kasse"` stehen Bestellung und Betrag in `runden`: `"Waffel mit Kirschen|2,50"`.
-- `check`: Nummer des Tempo-Checks in Modul 1.3. Das Ergebnis erscheint in der Tempokurve.
+- `check`: Nummer des Tempo-Checks in den Modulen 1.3 und 2.1.1. Das Ergebnis erscheint in der Tempokurve oder auf dem Thermometer.
 
 Es dürfen nur Tasten vorkommen, die schon dran waren. Welche das sind, steht ganz oben in `modul-1-1.js`. In Modul 1.3 kommen Ziffern und Sonderzeichen dazu, sie stehen dort bei `neu`. Alle weiteren Angaben erklärt [`js/tippen/level.js`](../../js/tippen/level.js).
 
@@ -189,7 +191,9 @@ auftraege: [
 ],
 ```
 
-`t`, `tipp` und `p` bedeuten dasselbe wie bei PowerPoint. `"Freitag"` ist der Anfang des Absatzes, um den es geht. Hier muss er genau 20 Punkt groß und fett sein, `[20, 40]` würde 20 bis 40 Punkt erlauben. Alle Regeln stehen mit Beispiel in [`js/textverarbeitung/pruefen.js`](../../js/textverarbeitung/pruefen.js).
+`t`, `tipp` und `p` bedeuten dasselbe wie bei PowerPoint. `"Freitag"` ist der Anfang des Absatzes, um den es geht. Hier muss er genau 20 Punkt groß und fett sein, `[20, 40]` würde 20 bis 40 Punkt erlauben. Alle Regeln stehen mit Beispiel in [`js/textverarbeitung/pruefen.js`](../../js/textverarbeitung/pruefen.js), die für Tabstopps, Spalten, Listen und Briefe in [`briefe.js`](../../js/textverarbeitung/briefe.js).
+
+Ein Brief wird mit wenigen Worten geprüft: `p: { brief: ["datum", "betreff"] }` schaut, ob das Datum rechtsbündig in Zeile 14 steht und ob der Betreff fett ist und vorher und nachher zwei leere Zeilen hat. Die Maße stehen in `briefe.js` ganz oben.
 
 Änderst du einen Text in einer Startdatei im Ordner [`word/`](../../word), ändere ihn auch bei `p`. Sonst findet der Word-Check den Absatz nicht.
 

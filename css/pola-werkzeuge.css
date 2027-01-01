@@ -1,0 +1,2636 @@
+/* Spiele von Modul 2.1.1 (js/werkzeuge/werkzeuge-2-1-1.js und werkzeuge-2-1-1-briefe.js) und Karten in den Texten.
+   Bausteine: spielkasten.css. Alle Klassen beginnen mit po-. Jedes Spiel richtet sich nach seinem Platz (@container spiel),
+   Regeln dafür stehen unten. */
+
+.w21 {
+  --eis: #e6f6fd;
+  --blau: #1d7ca1;
+  --papier: Arial, "Liberation Sans", Helvetica, sans-serif;
+}
+
+/* ---------- Pinguin mit Sprechblase ---------- */
+.po-ruf {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 20px;
+  align-items: center;
+  margin-bottom: 14px;
+}
+
+.po-ruf > img {
+  width: auto;
+  height: 104px;
+}
+
+.po-blase {
+  position: relative;
+  display: flow-root;
+  align-content: center;
+  box-sizing: border-box;
+  min-height: 78px;
+  margin: 0;
+  padding: 10px 20px;
+  border: var(--rand);
+  border-radius: 16px;
+  background: #fff;
+  font-size: 18.5px;
+  line-height: 1.42;
+}
+
+.po-blase::before {
+  content: "";
+  position: absolute;
+  top: calc(50% - 9px);
+  left: -11px;
+  width: 16px;
+  height: 16px;
+  rotate: 45deg;
+  border: solid var(--ink);
+  border-width: 0 0 3px 3px;
+  background: #fff;
+}
+
+/* ---------- Karten in den Texten ---------- */
+.inhalt .po-tafel {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin: 0 0 18px;
+}
+
+.po-tafel > div {
+  padding: 14px 18px 16px;
+  border: 3px solid var(--ink);
+  border-radius: 18px;
+  background: #e6f6fd;
+}
+
+.po-tafel img {
+  display: block;
+  width: auto;
+  height: 150px;
+  margin: 0 auto 10px;
+}
+
+.po-zitat {
+  margin: 0 0 12px;
+  padding: 12px 18px;
+  border: 3px solid var(--ink);
+  border-radius: 14px;
+  background: #fff8dc;
+  font-size: 1.02em;
+}
+
+/* Dieses Wort bricht nicht um */
+.po-fest {
+  white-space: nowrap;
+}
+
+/* ---------- Schriftstück zum Anklicken ---------- */
+.po-pruef {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+  gap: 18px;
+  align-items: start;
+}
+
+.po-tisch {
+  position: relative;
+  min-width: 0;
+}
+
+.inhalt .po-neben .po-zeigen {
+  width: 100%;
+  min-height: 50px;
+  margin-bottom: 14px;
+  font-size: 18px;
+}
+
+.po-papier {
+  padding: 22px 26px;
+  border: var(--rand);
+  border-radius: 6px;
+  background: #fff;
+  font-family: var(--papier);
+  font-size: 17px;
+  line-height: 1.42;
+}
+
+.po-papier p {
+  margin: 0;
+}
+
+.po-papier .po-m {
+  color: transparent;
+  font-style: normal;
+  transition: color 0.2s;
+}
+
+.po-papier.marken .po-m {
+  color: #1d7ca1;
+}
+
+.po-papier .po-gross {
+  color: var(--blau);
+  font-size: 1.75em;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.po-papier .po-mitte {
+  display: block;
+  text-align: center;
+}
+
+/* So sieht es aus, wenn es Word macht: Aufzählungszeichen und Tabstopp */
+.po-papier .po-punkt {
+  display: inline-block;
+  width: 1.4em;
+  padding-left: 0.5em;
+}
+
+.po-papier .po-luft {
+  display: block;
+  height: 0.9em;
+}
+
+.po-papier .po-tabstelle {
+  display: inline-block;
+  width: 7.5em;
+}
+
+.po-t {
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+.po-t:hover {
+  background: #fff0a3;
+}
+
+.po-t:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 2px;
+}
+
+.po-t.heil {
+  background: #d9f0c9;
+  cursor: default;
+}
+
+.po-t.heil:empty {
+  background: none;
+}
+
+.po-t.jetzt {
+  background: #ffe15c;
+  box-shadow: 0 0 0 2px var(--ink);
+}
+
+/* Aushang */
+.po-art-aushang {
+  padding-top: 26px;
+}
+
+.po-art-aushang p:empty,
+.po-art-aushang p:has(> .po-t:empty:only-child) {
+  display: none;
+}
+
+/* Flyer, Titelseite */
+.po-art-flyer,
+.po-art-anzeige {
+  text-align: center;
+}
+
+.po-papier.po-art-flyer {
+  display: grid;
+  gap: 9px;
+  justify-items: center;
+}
+
+.po-art-flyer img {
+  width: 104px;
+  height: 104px;
+  vertical-align: middle;
+}
+
+.po-art-flyer .po-platt {
+  transform: scale(2, 0.72);
+  margin: -12px 44px;
+}
+
+/* Stellenanzeige */
+.po-art-anzeige {
+  border-width: 5px;
+  border-radius: 14px;
+  background: #fffbe6;
+  font-size: 17.5px;
+  line-height: 1.62;
+}
+
+.po-art-anzeige p + p {
+  margin-top: 12px;
+}
+
+.po-art-anzeige .po-t {
+  padding: 2px 5px;
+  background: #f1eedd;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+
+.po-papier [data-f="0"],
+.inhalt .po-stifte .f0 {
+  background: #ffe15c;
+}
+
+.po-papier [data-f="1"],
+.inhalt .po-stifte .f1 {
+  background: #b6e69a;
+}
+
+.po-papier [data-f="2"],
+.inhalt .po-stifte .f2 {
+  background: #a8dcf5;
+}
+
+.po-papier .po-t.nein {
+  box-shadow: 0 0 0 3px #a5140d;
+}
+
+.po-stifte {
+  display: grid;
+  gap: 10px;
+}
+
+.inhalt .po-stifte button {
+  min-height: 54px;
+  padding: 8px 16px;
+  border: var(--rand);
+  border-radius: 12px;
+  color: var(--ink);
+  font:
+    700 17.5px/1.3 Poppins,
+    sans-serif;
+  text-align: left;
+}
+
+.inhalt .po-stifte button[aria-pressed="true"] {
+  box-shadow: 0 0 0 4px var(--ink);
+}
+
+.inhalt .po-stifte button[aria-pressed="true"]::before {
+  content: "✎ ";
+}
+
+/* E-Mail */
+.po-papier.po-art-mail {
+  padding: 0;
+  overflow: hidden;
+  border-radius: 14px;
+}
+
+.po-papier .po-mz {
+  display: grid;
+  grid-template-columns: 76px minmax(0, 1fr);
+  gap: 10px;
+  padding: 8px 18px;
+  border-bottom: 2px solid #d5dfe4;
+  overflow-wrap: anywhere;
+}
+
+.po-papier .po-mz b {
+  color: #4a565c;
+}
+
+.po-papier .po-mtext {
+  display: grid;
+  gap: 12px;
+  padding: 16px 18px 20px;
+}
+
+/* Geschäftsbrief in klein */
+.po-papier.po-art-brief {
+  padding: 16px 22px;
+  font-size: 14px;
+  line-height: 1.36;
+}
+
+.po-art-brief .po-bkopf img {
+  height: 54px;
+  vertical-align: middle;
+}
+
+.po-art-brief .po-bzwei {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+  gap: 20px;
+  margin: 8px 0 12px;
+}
+
+.po-art-brief small {
+  display: block;
+  font-size: 0.68em;
+}
+
+.po-art-brief .po-binfo {
+  font-size: 0.9em;
+}
+
+.po-papier.po-art-brief p {
+  margin: 0 0 9px;
+}
+
+.po-art-brief .po-bfuss {
+  margin-top: 12px;
+  padding-top: 7px;
+  border-top: 2px solid #b9c6cd;
+  font-size: 0.82em;
+}
+
+/* Lebenslauf */
+.po-papier.po-art-lebenslauf {
+  padding: 14px 24px 18px;
+  font-size: 15.5px;
+}
+
+.po-art-lebenslauf .po-gross {
+  font-size: 1.5em;
+}
+
+.po-papier h6 {
+  margin: 8px 0 3px;
+  color: var(--blau);
+  font: 700 1em/1.3 var(--papier);
+}
+
+.po-art-lebenslauf .po-lz {
+  display: grid;
+  grid-template-columns: 124px minmax(0, 1fr);
+  gap: 8px;
+  padding: 2px 0;
+}
+
+.po-art-lebenslauf .po-lz i {
+  font-style: normal;
+}
+
+/* Rechts daneben: Fortschritt und was schon gefunden ist */
+.po-kopf {
+  font-size: 17px;
+}
+
+.po-kopf small {
+  display: block;
+  font-size: 15px;
+}
+
+.po-frage {
+  display: block;
+  padding: 12px 16px;
+  border: var(--rand);
+  border-radius: 14px;
+  background: var(--eis);
+  font-size: 18px;
+  line-height: 1.4;
+}
+
+.po-balken {
+  display: block;
+  height: 16px;
+  margin-top: 6px;
+  overflow: hidden;
+  border: 2.5px solid var(--ink);
+  border-radius: 9px;
+  background: #fff;
+}
+
+.po-balken i {
+  display: block;
+  height: 100%;
+  background: #6bbf3a;
+  transition: width 0.35s;
+}
+
+.inhalt .po-funde {
+  display: grid;
+  gap: 7px;
+  max-height: 440px;
+  margin: 12px 0 0;
+  padding: 0;
+  overflow: auto;
+  list-style: none;
+  font-size: 15px;
+  line-height: 1.38;
+}
+
+.po-funde li {
+  margin: 0;
+  border: 2.5px solid var(--ink);
+  border-radius: 11px;
+  background: #fff;
+}
+
+.po-funde details {
+  padding: 0 12px;
+}
+
+.po-funde details[open] {
+  padding-bottom: 8px;
+}
+
+.po-funde summary {
+  display: block;
+  min-height: 0;
+  margin: 0 -12px;
+  padding: 5px 12px;
+  color: var(--ink);
+  font-size: 16px;
+  line-height: 1.3;
+  text-decoration: none;
+}
+
+.po-funde summary::before {
+  content: "✓ ";
+  color: #3a7d14;
+}
+
+.po-funde details:not([open]) summary:hover {
+  text-decoration: underline;
+}
+
+/* ---------- Lineal ---------- */
+.po-wahl {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.po-wahl [role="group"] {
+  display: flex;
+  overflow: hidden;
+  border: var(--rand);
+  border-radius: 12px;
+}
+
+.inhalt .po-wahl [role="group"] button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  margin: 0;
+  padding: 4px 13px;
+  border: 0;
+  border-right: 2px solid var(--ink);
+  border-radius: 0;
+  background: #fff;
+  color: var(--ink);
+  font:
+    700 16px/1.2 Poppins,
+    sans-serif;
+}
+
+.inhalt .po-wahl [role="group"] button:last-child {
+  border-right: 0;
+}
+
+.inhalt .po-wahl [role="group"] button[aria-pressed="true"] {
+  background: #ffe15c;
+}
+
+.po-wahl svg {
+  flex: none;
+  width: 22px;
+  height: 20px;
+}
+
+.inhalt .po-wahl .po-leeren {
+  min-height: 44px;
+  padding: 4px 14px;
+  font-size: 15.5px;
+}
+
+.po-seite {
+  padding: 0 26px 18px;
+  border: var(--rand);
+  border-radius: 6px;
+  background: #fff;
+}
+
+.po-skala {
+  position: relative;
+  height: 46px;
+  margin: 0 -26px 16px;
+  border: solid #fff;
+  border-width: 0 26px;
+  background: #eef3f5;
+  background-clip: padding-box;
+  box-shadow: inset 0 -3px 0 var(--ink);
+  cursor: crosshair;
+  touch-action: none;
+}
+
+.po-skala > i,
+.po-skala > b {
+  position: absolute;
+  pointer-events: none;
+}
+
+.po-skala > i {
+  top: 10px;
+  width: 2px;
+  height: 6px;
+  margin-left: -1px;
+  background: #7b8a92;
+}
+
+.po-skala > i.gross {
+  top: 6px;
+  height: 12px;
+  background: var(--ink);
+}
+
+.po-skala > b {
+  top: 17px;
+  width: 30px;
+  margin-left: -15px;
+  font-size: 13px;
+  line-height: 1;
+  text-align: center;
+}
+
+.inhalt .po-skala .po-stopp {
+  position: absolute;
+  bottom: -3px;
+  width: 34px;
+  min-width: 0;
+  height: 30px;
+  min-height: 0;
+  margin: 0 0 0 -17px;
+  padding: 3px 0 0;
+  border: 2.5px solid var(--ink);
+  border-radius: 8px;
+  background: #ffe15c;
+  color: var(--ink);
+  line-height: 0;
+  cursor: grab;
+  touch-action: none;
+}
+
+.inhalt .po-skala .po-stopp.po-fort {
+  background: #f9d3cf;
+  opacity: 0.6;
+  translate: 0 34px;
+}
+
+.po-stopp svg {
+  width: 20px;
+  height: 18px;
+}
+
+.po-text {
+  position: relative;
+  font: 19px/1.25 var(--papier);
+}
+
+.po-text .po-geist {
+  position: absolute;
+  inset: 0;
+  color: #b9dcec;
+}
+
+.po-text .po-echt {
+  position: relative;
+}
+
+.po-text p {
+  position: relative;
+  height: 38px;
+  margin: 0;
+}
+
+.po-text span {
+  position: absolute;
+  top: 5px;
+  white-space: pre;
+}
+
+.po-punkte,
+.po-pfeil {
+  position: absolute;
+  top: 5px;
+  overflow: hidden;
+  height: 24px;
+  font-style: normal;
+}
+
+.po-punkte {
+  background: radial-gradient(circle at 4px 20px, currentColor 1.3px, transparent 1.8px) 0 0 / 8px 24px;
+}
+
+.po-pfeil {
+  color: #7fb9d4;
+  font-size: 15px;
+  line-height: 24px;
+  text-align: center;
+}
+
+/* Vorführung: Leerzeichen gegen Tabulator */
+.po-vergleich {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+  margin-bottom: 16px;
+}
+
+.inhalt .po-vergleich h4 {
+  margin: 0 0 8px;
+  font-size: 18px;
+}
+
+.po-zettel {
+  min-height: 334px;
+  padding: 14px 18px;
+  overflow: hidden;
+  border: var(--rand);
+  border-radius: 6px;
+  background: #fff;
+  font-size: 20px;
+  line-height: 1.5;
+}
+
+.po-zettel p {
+  position: relative;
+  margin: 0;
+  white-space: pre;
+}
+
+/* Wie in Word: Passt der Preis hinter den Leerzeichen nicht mehr hin, rutscht er in die nächste Zeile */
+.po-zettel[data-w="leer"] p {
+  white-space: pre-wrap;
+}
+
+.po-zettel span {
+  position: absolute;
+  right: calc(100% - 11.5em);
+  white-space: pre;
+}
+
+.po-zettel u {
+  position: absolute;
+  left: 100%;
+  text-decoration: none;
+}
+
+.inhalt .po-schriften button {
+  min-width: 150px;
+}
+
+.inhalt .po-schriften [aria-pressed="true"] {
+  background: #ffe15c;
+}
+
+/* ---------- Faltflyer ---------- */
+.po-falten {
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+  gap: 22px;
+}
+
+.po-boegen {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px 18px;
+  align-content: start;
+  min-width: 0;
+}
+
+.po-boegen figure {
+  margin: 0;
+}
+
+.po-boegen figcaption {
+  margin-bottom: 4px;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+/* Ein A4-Blatt im Querformat */
+.po-bogen {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  aspect-ratio: 297/210;
+  border: var(--rand);
+  background: #fff;
+}
+
+.inhalt .po-platz {
+  container-type: inline-size;
+  position: relative;
+  min-width: 0;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-right: 2px dashed #7b8a92;
+  border-radius: 0;
+  background: #fff;
+  color: var(--ink);
+}
+
+.inhalt .po-platz:last-child {
+  border-right: 0;
+}
+
+.inhalt .po-platz:hover {
+  background: #fff6cc;
+}
+
+.po-platz em {
+  color: #9fb0b9;
+  font:
+    700 40px/1 Poppins,
+    sans-serif;
+}
+
+.inhalt .po-platz:is(.ja, .nein)::after {
+  content: "";
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  border: 5px solid #6bbf3a;
+}
+
+.inhalt .po-platz.nein::after {
+  border-color: #a5140d;
+}
+
+/* Die sechs Teile des Flyers */
+.po-teil {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: 6px;
+  padding: 4px;
+  overflow: hidden;
+  font:
+    400 clamp(6.5px, 15cqw, 12px) / 1.25 Poppins,
+    sans-serif;
+  text-align: center;
+}
+
+.po-teil b {
+  display: block;
+  font-size: clamp(8px, 19cqw, 15px);
+  line-height: 1.15;
+}
+
+.po-s-titel {
+  background: #1d7ca1;
+  color: #fff;
+}
+
+.po-s-titel b {
+  font-size: clamp(8.5px, 24cqw, 20px);
+}
+
+.po-s-rueck {
+  background: #f1eedd;
+}
+
+.po-s-klappe {
+  background: #ffd23f;
+}
+
+.po-s-innen1,
+.po-s-innen2,
+.po-s-innen3 {
+  background: url("../bilder/pola/panorama.svg") 0 0 / 300% 100% no-repeat;
+}
+
+.po-s-innen2 {
+  background-position-x: 50%;
+}
+
+.po-s-innen3 {
+  background-position-x: 100%;
+}
+
+.po-karten {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: repeat(6, minmax(0, 104px));
+  gap: 12px;
+  align-items: end;
+  min-height: 132px;
+}
+
+.po-karten p {
+  grid-column: 1 / -1;
+  align-self: center;
+  font-size: 17px;
+}
+
+.inhalt .po-karten button {
+  position: relative;
+  min-width: 0;
+  height: 128px;
+  min-height: 0;
+  padding: 0;
+  overflow: hidden;
+  border: var(--rand);
+  border-radius: 8px;
+  background: #fff;
+  color: var(--ink);
+}
+
+.inhalt .po-karten [aria-pressed="true"] {
+  box-shadow: 0 0 0 4px #ffc400;
+  translate: 0 -6px;
+}
+
+.po-karten small {
+  position: absolute;
+  z-index: 1;
+  inset: auto 0 0;
+  padding: 1px 2px;
+  background: #fff;
+  font-size: 12.5px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.po-karten .po-teil {
+  inset: 0 0 20px;
+  font-size: 10.5px;
+}
+
+.po-karten .po-teil b {
+  font-size: 13px;
+}
+
+/* Das Modell zum Falten. Die linke und die rechte Seite drehen sich um ihre Kante an der Mitte */
+.po-modell {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  align-items: center;
+}
+
+.po-raum {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 316px;
+  border: var(--rand);
+  border-radius: 16px;
+  background: linear-gradient(#d5effb, #f4fbfe 70%);
+  overflow: hidden;
+  perspective: 1100px;
+}
+
+.po-flyer {
+  position: relative;
+  width: 98px;
+  height: 208px;
+  transform-style: preserve-3d;
+  transition: transform 0.9s;
+}
+
+.po-fl {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+  transition: transform 0.9s;
+}
+
+.po-fl > div {
+  position: absolute;
+  inset: 0;
+  border: 2px solid var(--ink);
+  background: #fff;
+  backface-visibility: hidden;
+}
+
+.po-fl .hinten {
+  transform: rotateY(180deg);
+}
+
+.po-fl.links {
+  left: -100%;
+  right: 100%;
+  transform-origin: 100% 50%;
+}
+
+.po-fl.rechts {
+  left: 100%;
+  right: -100%;
+  transform-origin: 0 50%;
+}
+
+.auf-1 .po-fl.rechts,
+.auf-0 .po-fl.rechts {
+  transform: translateZ(1px) rotateY(-179deg);
+}
+
+.auf-0 .po-fl.links {
+  transform: translateZ(3px) rotateY(179deg);
+}
+
+.po-flyer.auf-0 {
+  transform: rotateY(-16deg) scale(1.3);
+}
+
+.po-flyer.auf-1 {
+  transform: translateX(49px) rotateY(-8deg) scale(1.1);
+}
+
+.po-flyer.auf-2 {
+  transform: rotateX(8deg);
+}
+
+.po-flyer.auf-0.um {
+  transform: rotateY(164deg) scale(1.3);
+}
+
+.po-flyer.auf-1.um {
+  transform: translateX(-49px) rotateY(172deg) scale(1.1);
+}
+
+.po-flyer.auf-2.um {
+  transform: rotateX(8deg) rotateY(180deg);
+}
+
+.po-klappen {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: center;
+}
+
+.inhalt .po-klappen button {
+  min-height: 44px;
+  padding: 6px 16px;
+  font-size: 16px;
+}
+
+/* ---------- Umbrüche ---------- */
+.po-seiten {
+  display: flex;
+  gap: 18px;
+  align-items: flex-start;
+  justify-content: center;
+  min-height: 262px;
+  margin-bottom: 14px;
+  padding: 14px;
+  border: var(--rand);
+  border-radius: 14px;
+  background: #c9d6dc;
+}
+
+.po-blatt {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  flex: 0 1 176px;
+  height: 232px;
+  padding: 13px 13px 8px;
+  background: #fff;
+  box-shadow: 0 3px 8px rgb(0 0 0 / 0.25);
+}
+
+.po-blatt.quer {
+  flex-basis: 236px;
+  height: 170px;
+}
+
+.po-band {
+  display: grid;
+  grid-template-columns: repeat(var(--n), minmax(0, 1fr));
+  gap: 9px;
+}
+
+.po-band b,
+.po-band i {
+  display: block;
+  height: 8px;
+  margin-bottom: 5.5px;
+  overflow: hidden;
+  font:
+    700 9.5px/8px Poppins,
+    sans-serif;
+  white-space: nowrap;
+}
+
+.po-band i {
+  height: 4px;
+  margin: 2px 0 7.5px;
+  background: #b9c6cd;
+}
+
+.po-band b.ziel {
+  overflow: visible;
+  width: max-content;
+  max-width: 100%;
+  background: #ffe15c;
+  box-shadow: 0 0 0 3px #ffe15c;
+}
+
+.po-band .po-leer {
+  height: 8px;
+  margin: 0 0 5.5px;
+  background: none;
+  color: #1d7ca1;
+  font-size: 9px;
+}
+
+.po-band .po-frisch {
+  background: #e8483b;
+}
+
+.inhalt .po-umbruch .sp-wahl button,
+.inhalt .po-ton .sp-wahl button {
+  flex: 1 1 150px;
+  line-height: 1.25;
+}
+
+.po-umbruch .sp-wahl small,
+.po-ton .sp-wahl small {
+  display: block;
+  font-size: 14px;
+  font-weight: 400;
+}
+
+/* ---------- Textfelder ---------- */
+.po-textfeld {
+  display: grid;
+  grid-template-columns: minmax(0, 300px) minmax(0, 1fr);
+  gap: 26px;
+}
+
+.po-titel {
+  position: relative;
+  height: 430px;
+  border: var(--rand);
+  background: linear-gradient(#bfe6f8, #e9f8ff 62%, #fff 62%);
+  touch-action: none;
+}
+
+.po-titel > img {
+  position: absolute;
+  left: 15%;
+  top: 23%;
+  width: 70%;
+  height: auto;
+}
+
+.po-ziel {
+  position: absolute;
+  top: 5%;
+  left: 19%;
+  width: 62%;
+  height: 17%;
+  border: 3px dashed var(--ink);
+  border-radius: 6px;
+}
+
+.po-feld {
+  position: absolute;
+  display: grid;
+  place-content: center;
+  border: 3px solid transparent;
+  background: none;
+  font-size: 17px;
+  line-height: 1.15;
+  text-align: center;
+  cursor: move;
+  user-select: none;
+  touch-action: none;
+}
+
+.po-feld b {
+  color: #a5140d;
+  font-size: 26px;
+}
+
+.po-feld.fuell-weiss {
+  background: #fff;
+}
+
+.po-feld.fuell-gelb {
+  background: #ffd23f;
+}
+
+.po-feld.kontur-schwarz {
+  border-color: var(--ink);
+}
+
+.po-feld.kontur-rot {
+  border-color: #a5140d;
+}
+
+.po-feld.an {
+  outline: 1.5px solid #5a666c;
+  outline-offset: 3px;
+}
+
+/* Die acht Punkte zum Ziehen, wie in Word */
+.po-feld > i {
+  position: absolute;
+  width: 11px;
+  height: 11px;
+  margin: -6px;
+  border: 1.5px solid #5a666c;
+  border-radius: 50%;
+  background: #fff;
+}
+
+.po-feld > i:nth-of-type(1) {
+  left: -5px;
+  top: -5px;
+}
+
+.po-feld > i:nth-of-type(2) {
+  left: 50%;
+  top: -5px;
+}
+
+.po-feld > i:nth-of-type(3) {
+  left: calc(100% + 5px);
+  top: -5px;
+}
+
+.po-feld > i:nth-of-type(4) {
+  left: -5px;
+  top: 50%;
+}
+
+.po-feld > i:nth-of-type(5) {
+  left: calc(100% + 5px);
+  top: 50%;
+}
+
+.po-feld > i:nth-of-type(6) {
+  left: -5px;
+  top: calc(100% + 5px);
+}
+
+.po-feld > i:nth-of-type(7) {
+  left: 50%;
+  top: calc(100% + 5px);
+}
+
+.po-feld > i:nth-of-type(8) {
+  left: calc(100% + 5px);
+  top: calc(100% + 5px);
+}
+
+.po-format {
+  padding: 12px 18px 16px;
+  border: var(--rand);
+  border-radius: 14px;
+  background: #eef3f5;
+}
+
+.inhalt .po-format h4 {
+  margin: 0 0 6px;
+  font-size: 17px;
+}
+
+.po-format fieldset {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 8px;
+  padding: 0;
+  border: 0;
+}
+
+.po-format legend {
+  margin-bottom: 3px;
+  font-size: 15.5px;
+  font-weight: 700;
+}
+
+.inhalt .po-format button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 42px;
+  padding: 4px 14px;
+  border: 2.5px solid var(--ink);
+  border-radius: 10px;
+  background: #fff;
+  color: var(--ink);
+  font:
+    700 15.5px/1.2 Poppins,
+    sans-serif;
+}
+
+.inhalt .po-format [aria-pressed="true"] {
+  background: #ffe15c;
+}
+
+.po-format button i {
+  width: 18px;
+  height: 18px;
+  border: 2px solid var(--ink);
+  border-radius: 4px;
+  background: #fff;
+}
+
+.po-format i.fuell-gelb {
+  background: #ffd23f;
+}
+
+.po-format i.kontur-schwarz {
+  border-width: 4px;
+}
+
+.po-format i.kontur-rot {
+  border: 4px solid #a5140d;
+}
+
+.po-format i.fuell-keine,
+.po-format i.kontur-keine {
+  border-style: dashed;
+  background: linear-gradient(135deg, transparent 45%, #a5140d 45% 55%, transparent 55%);
+}
+
+/* ---------- Ebenen ---------- */
+.po-liste {
+  display: grid;
+  gap: 5px;
+  margin-bottom: 14px;
+  padding: 16px 18px;
+  border: var(--rand);
+  border-radius: 6px;
+  background: #fff;
+  font: 19px/1.35 var(--papier);
+}
+
+.po-liste > div {
+  display: flex;
+  gap: 12px;
+  margin-left: calc(var(--e) * 52px);
+  padding: 4px 12px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: margin 0.2s;
+}
+
+.po-liste > div b {
+  min-width: 1.5em;
+  font-weight: 400;
+  text-align: right;
+}
+
+.po-liste > div:hover {
+  background: #fff6cc;
+}
+
+.po-liste > [aria-selected="true"] {
+  background: #ffe98a;
+  box-shadow: 0 0 0 2.5px var(--ink);
+}
+
+.po-liste > .ja {
+  background: #d9f0c9;
+}
+
+.po-liste > .nein {
+  background: #f9d3cf;
+}
+
+.po-tasten {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.inhalt .po-tasten button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 50px;
+  padding: 6px 16px;
+  border: var(--rand);
+  border-radius: 12px;
+  background: #fff;
+  color: var(--ink);
+  font:
+    700 17px/1.2 Poppins,
+    sans-serif;
+}
+
+.inhalt .po-tasten button:hover {
+  background: #fff0a3;
+}
+
+/* ---------- Felder ---------- */
+.po-tag {
+  display: inline-block;
+  margin: 0 0 12px;
+  padding: 8px 20px;
+  border: var(--rand);
+  border-radius: 14px;
+  background: #a5140d;
+  color: #fff;
+  font-size: 19px;
+}
+
+.po-tag b {
+  font-size: 22px;
+}
+
+.inhalt .po-felder ul {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.po-felder li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr) auto;
+  gap: 2px 18px;
+  align-items: center;
+  margin: 0;
+  padding: 8px 16px;
+  border: var(--rand);
+  border-radius: 14px;
+  background: #fff;
+  font-size: 17px;
+}
+
+.po-felder li p {
+  margin: 0;
+  font-family: var(--papier);
+  font-size: 18.5px;
+}
+
+.po-felder mark {
+  padding: 2px 5px;
+  border-radius: 4px;
+  background: none;
+  color: inherit;
+}
+
+.po-felder mark.po-grau {
+  background: #ccd3d7;
+}
+
+.po-felder [role="group"] {
+  display: flex;
+  gap: 8px;
+}
+
+.inhalt .po-felder li button {
+  min-height: 42px;
+  padding: 4px 14px;
+  border: 2.5px solid var(--ink);
+  border-radius: 10px;
+  background: #fff;
+  color: var(--ink);
+  font:
+    700 15.5px/1.2 Poppins,
+    sans-serif;
+}
+
+.inhalt .po-felder li button[aria-pressed="true"] {
+  background: #ffe15c;
+}
+
+.po-felder li em {
+  grid-column: 1 / -1;
+  font-size: 15.5px;
+  font-style: normal;
+}
+
+.po-felder li.ja {
+  background: #e3f3d9;
+}
+
+.po-felder li.nein {
+  background: #fbe3e0;
+}
+
+/* ---------- Eisturm ---------- */
+.po-kugel {
+  display: grid;
+  grid-template-columns: 132px minmax(0, 1fr);
+  gap: 26px;
+}
+
+.po-turm {
+  position: relative;
+  height: 430px;
+}
+
+.po-turm > img {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  width: 78px;
+  translate: -50% 0;
+}
+
+.po-stapel {
+  position: absolute;
+  inset: 0 0 86px;
+}
+
+.po-stapel img {
+  position: absolute;
+  left: 50%;
+  width: 78px;
+  translate: -50% 0;
+}
+
+.po-duell {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.po-zahl {
+  margin: 0;
+  font-size: 16px;
+}
+
+.po-zahl b {
+  font-size: 1.3em;
+}
+
+.po-was {
+  margin: 0 0 14px;
+  font-size: 21px;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.po-paar {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.inhalt .po-paar button {
+  min-height: 118px;
+  padding: 12px 18px;
+  border: var(--rand);
+  border-radius: 16px;
+  background: var(--eis);
+  color: var(--ink);
+  font: 700 22px/1.3 var(--papier);
+}
+
+.inhalt .po-paar button:hover:not(:disabled) {
+  background: #fff0a3;
+}
+
+.inhalt .po-paar button.ja {
+  background: #bfe8a8;
+  opacity: 1;
+}
+
+.inhalt .po-paar button.nein {
+  background: #f3dcd9;
+  color: #6e4a47;
+}
+
+.po-duell .satz {
+  margin-top: 16px;
+}
+
+.inhalt .po-naechste {
+  align-self: flex-start;
+  margin-top: 16px;
+}
+
+/* ---------- Brief: Teile und Zeilen ---------- */
+.po-brief {
+  display: grid;
+  grid-template-columns: minmax(0, 400px) minmax(0, 1fr);
+  gap: 22px;
+}
+
+.po-din {
+  position: relative;
+  box-sizing: border-box;
+  height: 530px;
+  border: var(--rand);
+  background: #fff;
+  font: 12px/1.28 var(--papier);
+  container-type: inline-size;
+}
+
+.inhalt .po-ort {
+  position: absolute;
+  min-width: 0;
+  min-height: 0;
+  margin: 0;
+  padding: 2px 5px;
+  overflow: hidden;
+  border: 2px dashed #8fa3ad;
+  border-radius: 5px;
+  background: #f4f9fb;
+  color: var(--ink);
+  font: inherit;
+  /* Auf einem schmalen Blatt wird die Schrift mit kleiner, damit keine Zeile umbricht */
+  font-size: clamp(8.5px, 2.9cqw, 12px);
+  text-align: left;
+  white-space: nowrap;
+}
+
+.inhalt .po-ort:hover:not(:disabled) {
+  background: #fff0a3;
+}
+
+.inhalt .po-ort.voll {
+  border-color: transparent;
+  background: none;
+  opacity: 1;
+}
+
+.inhalt .po-ort.o-kopf {
+  top: 2.5%;
+  left: 52%;
+  right: 6%;
+  height: 12.6%;
+  text-align: right;
+}
+
+.inhalt .po-ort.o-rueck {
+  top: 19.8%;
+  left: 9%;
+  width: 50%;
+  height: 3.2%;
+  padding-block: 0;
+  font-size: clamp(6.5px, 2.1cqw, 8.5px);
+}
+
+.inhalt .po-ort.o-anschrift {
+  top: 23.4%;
+  left: 9%;
+  width: 50%;
+  height: 13%;
+}
+
+.inhalt .po-ort.o-datum {
+  top: 38.5%;
+  left: 68%;
+  right: 6%;
+  height: 4.6%;
+  text-align: right;
+}
+
+.inhalt .po-ort.o-betreff {
+  top: 45.6%;
+  left: 9%;
+  right: 6%;
+  height: 4.8%;
+}
+
+.inhalt .po-ort.o-anrede {
+  top: 53.4%;
+  left: 9%;
+  width: 46%;
+  height: 4.6%;
+}
+
+.inhalt .po-ort.o-text {
+  top: 59.6%;
+  left: 9%;
+  right: 6%;
+  height: 11%;
+  white-space: normal;
+}
+
+.inhalt .po-ort.o-gruss {
+  top: 72.2%;
+  left: 9%;
+  width: 46%;
+  height: 4.6%;
+}
+
+.inhalt .po-ort.o-name {
+  top: 84%;
+  left: 9%;
+  width: 46%;
+  height: 4.6%;
+}
+
+.inhalt .po-ort.o-anlage {
+  top: 90.4%;
+  left: 9%;
+  width: 46%;
+  height: 7.4%;
+}
+
+/* Am Ende schiebt sich der Umschlag mit dem Fenster über den Brief */
+.po-umschlag {
+  position: absolute;
+  inset: 13% -9px 58%;
+  border: 3px solid var(--ink);
+  border-radius: 6px;
+  background: #e0bd84;
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    opacity 0.5s 0.5s,
+    translate 0.7s 0.5s;
+  translate: 0 60px;
+}
+
+.po-umschlag i {
+  position: absolute;
+  top: 21%;
+  left: 7%;
+  width: 55%;
+  height: 64%;
+  border: 3px solid var(--ink);
+  border-radius: 8px;
+  background: #fff;
+}
+
+.po-din.fertig .po-umschlag {
+  opacity: 1;
+  translate: 0 0;
+}
+
+.po-din.fertig :is(.o-rueck, .o-anschrift) {
+  z-index: 2;
+}
+
+.po-hin {
+  margin: 0 0 10px;
+  font-size: 17px;
+}
+
+.po-kaertchen {
+  display: grid;
+  gap: 8px;
+}
+
+.inhalt .po-kaertchen button {
+  display: grid;
+  grid-template-columns: minmax(0, 150px) minmax(0, 1fr);
+  gap: 12px;
+  align-items: center;
+  min-height: 44px;
+  padding: 4px 14px;
+  border: var(--rand);
+  border-radius: 11px;
+  background: #fff;
+  color: var(--ink);
+  font: 13px/1.25 var(--papier);
+  text-align: left;
+}
+
+.po-kaertchen button > b {
+  font:
+    700 15.5px/1.2 Poppins,
+    sans-serif;
+}
+
+.po-kaertchen span {
+  overflow: hidden;
+  max-height: 2.6em;
+}
+
+.inhalt .po-kaertchen button:hover {
+  background: #fff6cc;
+}
+
+.inhalt .po-kaertchen [aria-pressed="true"] {
+  background: #ffe15c;
+}
+
+/* Leere Zeilen zählen */
+.po-zeilen {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  gap: 22px;
+}
+
+/* 28 Zeilen zu 18 Pixeln: So passt der ganze Brief auf das Blatt */
+.po-din.lang {
+  height: 536px;
+  padding: 12px 16px 12px 44px;
+  overflow: hidden auto;
+  font-size: 14px;
+  line-height: 18px;
+}
+
+.po-din.lang p {
+  position: relative;
+  min-height: 18px;
+  margin: 0;
+  font-size: min(14px, 4.9cqw);
+}
+
+.po-din.lang p > small {
+  position: absolute;
+  left: -36px;
+  width: 24px;
+  color: #6b7a82;
+  font-size: 11.5px;
+  text-align: right;
+}
+
+.po-din.lang .rechts {
+  text-align: right;
+}
+
+.po-feld11 {
+  position: relative;
+  height: 198px;
+  margin-right: 38%;
+  padding-top: 72px;
+  font-size: min(13px, 3.7cqw);
+  white-space: nowrap;
+  box-sizing: border-box;
+  box-shadow: inset 0 0 0 2px #8fa3ad;
+  padding-left: 6px;
+}
+
+.po-feld11 > small {
+  display: block;
+  font-size: min(8.5px, 3.2cqw);
+  line-height: 18px;
+}
+
+.po-feld11 > small:first-child {
+  position: absolute;
+  top: 0;
+  left: -42px;
+  width: 36px;
+  color: #6b7a82;
+  font-size: 11.5px;
+  text-align: right;
+}
+
+.po-luecke .po-leer {
+  background: #d5effb;
+  color: #1d7ca1;
+}
+
+.po-luecke.jetzt {
+  box-shadow: 0 0 0 3px #ffc400;
+}
+
+.po-luecke .po-spalt {
+  height: 7px;
+  min-height: 0 !important;
+  background: #ffc400;
+}
+
+.po-frager .sp-wahl {
+  gap: 8px;
+}
+
+.inhalt .po-frager .sp-wahl button {
+  flex: 1 1 52px;
+  min-width: 0;
+  font-size: 22px;
+}
+
+.po-merk {
+  display: flex;
+  gap: 6px;
+  margin: 20px 0 0;
+}
+
+.po-merk b {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 52px;
+  border: var(--rand);
+  border-radius: 9px;
+  background: #fff;
+  font-size: 26px;
+}
+
+.po-merk b:nth-child(4) {
+  margin-left: 14px;
+}
+
+.po-merk b.da {
+  background: #ffe15c;
+}
+
+/* ---------- Ton ---------- */
+.po-ton {
+  display: grid;
+  gap: 16px;
+}
+
+/* Thermometer mit drei Bereichen */
+.po-skala2 {
+  position: relative;
+  height: 30px;
+  margin: 26px 30px 0;
+  border: var(--rand);
+  border-radius: 16px;
+  background: linear-gradient(90deg, #7fc4ea 33%, #b6e69a 33% 67%, #f0826f 67%);
+}
+
+.po-skala2 b {
+  position: absolute;
+  top: -24px;
+  left: 50%;
+  width: 26px;
+  height: 46px;
+  margin-left: -13px;
+  border: var(--rand);
+  border-radius: 8px;
+  background: #ffe15c;
+  transition: left 0.5s;
+}
+
+.po-skala2 b {
+  opacity: 0.35;
+}
+
+.po-skala2:is([data-t="0"], [data-t="1"], [data-t="2"]) b {
+  opacity: 1;
+}
+
+.po-skala2[data-t="0"] b {
+  left: 16.5%;
+}
+
+.po-skala2[data-t="2"] b {
+  left: 83.5%;
+}
+
+.po-satz {
+  display: grid;
+  place-content: center;
+  min-height: 130px;
+  padding: 16px 28px;
+  border: var(--rand);
+  border-radius: 6px;
+  background: #fff;
+  font: 24px/1.4 var(--papier);
+  text-align: center;
+}
+
+.po-satz p {
+  margin: 0;
+}
+
+/* ---------- Wählen: Anschreiben und Gespräch ---------- */
+.po-wahlen {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  gap: 22px;
+}
+
+.po-schritt {
+  margin: 0 0 10px;
+  font-size: 18px;
+}
+
+.po-moeglich {
+  display: grid;
+  gap: 10px;
+}
+
+.inhalt .po-moeglich button {
+  min-height: 52px;
+  padding: 9px 16px;
+  border: var(--rand);
+  border-radius: 13px;
+  background: var(--eis);
+  color: var(--ink);
+  font:
+    500 16.5px/1.4 Poppins,
+    sans-serif;
+  text-align: left;
+}
+
+.inhalt .po-moeglich button:hover:not(:disabled) {
+  background: #fff0a3;
+}
+
+.inhalt .po-moeglich button.ja {
+  background: #bfe8a8;
+  opacity: 1;
+}
+
+.inhalt .po-moeglich button.nein {
+  background: #f3dcd9;
+  color: #6e4a47;
+}
+
+.po-anschreiben,
+.po-chat {
+  box-sizing: border-box;
+  height: 100%;
+  min-height: 400px;
+  max-height: 480px;
+  padding: 18px 20px;
+  overflow: auto;
+  border: var(--rand);
+  border-radius: 6px;
+  background: #fff;
+  font: 15px/1.45 var(--papier);
+}
+
+.po-anschreiben > small {
+  display: block;
+  margin-bottom: 14px;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.po-anschreiben p {
+  margin: 0 0 11px;
+}
+
+.po-chat {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  border-radius: 16px;
+  background: #eef7fb;
+  font:
+    15px/1.4 Poppins,
+    sans-serif;
+}
+
+.po-chat p {
+  max-width: 88%;
+  margin: 0;
+  padding: 7px 13px;
+  border: 2.5px solid var(--ink);
+  border-radius: 14px;
+  background: #fff;
+}
+
+.po-chat .du {
+  align-self: flex-end;
+  background: #d9f0c9;
+}
+
+/* ---------- Flossenpost ---------- */
+.po-post {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.45fr);
+  gap: 20px;
+  align-items: start;
+}
+
+.po-auftrag .po-was {
+  font-size: 17px;
+  font-weight: 500;
+  line-height: 1.45;
+}
+
+.po-auftrag .po-was small {
+  display: block;
+  font-size: 14.5px;
+}
+
+.po-brieflein {
+  padding: 12px 16px;
+  border: var(--rand);
+  border-radius: 14px;
+  background: #fff;
+  font: 15px/1.42 var(--papier);
+}
+
+.po-brieflein p {
+  margin: 0;
+}
+
+.po-brieflein p small {
+  display: block;
+  color: #4a565c;
+}
+
+.inhalt .po-brieflein h5 {
+  margin: 6px 0;
+  font: 700 16px/1.35 var(--papier);
+}
+
+.po-brieflein div {
+  margin-top: 8px;
+}
+
+.po-brieflein.po-frisch {
+  background: #e3f3d9;
+}
+
+.inhalt .po-mail {
+  display: block;
+  margin: 0;
+  overflow: hidden;
+  border: var(--rand);
+  border-radius: 14px;
+  background: #fff;
+  font: 15.5px/1.42 var(--papier);
+}
+
+.po-mail .po-zeile {
+  display: grid;
+  grid-template-columns: 74px minmax(0, 1fr);
+  gap: 8px;
+  align-items: center;
+  min-height: 42px;
+  padding: 3px 14px;
+  border-bottom: 2px solid #d5dfe4;
+}
+
+.po-zeile > b {
+  color: #4a565c;
+}
+
+.po-zeile > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px 8px;
+  align-items: center;
+}
+
+.inhalt .po-mail select {
+  width: 124px;
+  min-height: 34px;
+  padding: 2px 8px;
+  border: 2px solid #8fa3ad;
+  border-radius: 8px;
+  background: #f4f9fb;
+  font: inherit;
+}
+
+.inhalt .po-mail input {
+  width: 100%;
+  min-height: 34px;
+  padding: 2px 8px;
+  border: 2px solid #8fa3ad;
+  border-radius: 8px;
+  background: #fff;
+  font: 700 15.5px var(--papier);
+}
+
+.inhalt .po-mail textarea {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  height: 244px;
+  padding: 10px 14px;
+  border: 0;
+  border-radius: 0;
+  background: #fff;
+  font: inherit;
+  resize: none;
+}
+
+.inhalt .po-mail textarea[readonly] {
+  color: #3d484d;
+}
+
+.po-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  max-width: 100%;
+  padding: 1px 4px 1px 11px;
+  border: 2px solid var(--ink);
+  border-radius: 16px;
+  background: #d5effb;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.po-chip.datei {
+  border-radius: 8px;
+  background: #ffe98a;
+}
+
+.inhalt .po-chip button {
+  min-width: 26px;
+  width: 26px;
+  min-height: 26px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  color: var(--ink);
+  font: 700 19px/1 var(--papier);
+}
+
+.inhalt .po-chip button:hover {
+  background: #fff;
+}
+
+.po-signatur {
+  margin: 0 14px;
+  padding: 7px 0;
+  border-top: 2px dashed #b9c6cd;
+  color: #4a565c;
+  font-size: 13px;
+  line-height: 1.35;
+}
+
+.po-senden {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 16px;
+  padding: 8px 14px;
+  background: #eef3f5;
+}
+
+.inhalt .po-senden button {
+  min-height: 44px;
+  padding: 6px 24px;
+}
+
+.po-senden span {
+  font-size: 13.5px;
+}
+
+.po-mail.po-fort {
+  pointer-events: none;
+}
+
+/* ---------- Bewegung ---------- */
+@keyframes po-fall {
+  from {
+    transform: translateY(-260px) rotate(-14deg);
+  }
+
+  70% {
+    transform: translateY(0);
+  }
+
+  82% {
+    transform: translateY(5px) scale(1.08, 0.88);
+  }
+}
+
+@keyframes po-platsch {
+  0% {
+    transform: translate(0, -240px);
+    bottom: 60px;
+  }
+
+  60% {
+    transform: translate(74px, 120px);
+  }
+
+  100% {
+    opacity: 0;
+    transform: translate(74px, 130px) scale(1.7, 0.2);
+  }
+}
+
+@keyframes po-weg {
+  to {
+    opacity: 0.25;
+    transform: translate(40px, -24px) scale(0.94) rotate(2deg);
+  }
+}
+
+@keyframes po-da {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+}
+
+.po-stapel .platsch {
+  bottom: 0;
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .po-stapel .faellt {
+    animation: po-fall 0.55s ease-in;
+  }
+
+  .po-stapel .platsch {
+    animation: po-platsch 0.8s ease-in forwards;
+  }
+
+  .po-mail.po-fort {
+    animation: po-weg 0.6s forwards;
+  }
+
+  .po-brieflein.po-frisch,
+  .po-anschreiben .po-frisch {
+    animation: po-da 0.45s;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .po-flyer,
+  .po-fl,
+  .po-umschlag {
+    transition: none;
+  }
+}
+
+.po-mail.po-fort {
+  opacity: 0.25;
+}
+
+/* ---------- Große Spiele: Die Spalte links wird schmaler, damit alles nebeneinander passt ---------- */
+@media (min-width: 900px) and (min-height: 520px) {
+  .folie:has(.po-weit) .seite {
+    width: 22%;
+    min-width: 232px;
+  }
+
+  .folie:has(.po-weit) .seite h2 {
+    font-size: 26px;
+  }
+
+  .folie:has(.po-weit) .feld > .inhalt {
+    padding: 16px 24px;
+  }
+}
+
+/* ---------- Wenig Platz ---------- */
+/* Kleines Tablet quer, schmales Fenster */
+@container spiel (max-width: 700px) {
+  /* Textfelder: Sprechblase ganz oben, darunter das Blatt und rechts die Einstellungen */
+  .po-textfeld {
+    grid-template-columns: minmax(0, 250px) minmax(0, 1fr);
+    gap: 0 22px;
+  }
+
+  .po-rechts {
+    display: contents;
+  }
+
+  .po-rechts .po-ruf {
+    grid-column: 1 / -1;
+    order: -1;
+    margin-bottom: 10px;
+  }
+
+  .po-rechts .po-ruf > img {
+    height: 78px;
+  }
+
+  .po-rechts .po-blase {
+    min-height: 66px;
+    font-size: 17px;
+  }
+
+  .po-titel {
+    height: 358px;
+  }
+
+  .po-feld {
+    font-size: 15px;
+  }
+
+  .po-feld b {
+    font-size: 21px;
+  }
+
+  .po-art-anzeige {
+    padding: 12px 18px;
+    font-size: 15.5px;
+    line-height: 1.52;
+  }
+
+  .po-kaertchen {
+    gap: 6px;
+  }
+
+  .inhalt .po-kaertchen button {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    min-height: 38px;
+    padding: 2px 10px;
+  }
+
+  /* Neben dem langen Blatt ist kein Platz für die Figur */
+  .po-frager .po-ruf {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .po-frager .po-ruf > img {
+    display: none;
+  }
+
+  .inhalt .po-frager .sp-wahl button {
+    flex-basis: 40px;
+    padding-inline: 4px;
+  }
+}
+
+@container spiel (max-width: 600px) {
+  .po-pruef,
+  .po-falten,
+  .po-wahlen,
+  .po-post,
+  .po-zeilen,
+  .po-brief {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .inhalt .po-funde {
+    max-height: none;
+  }
+
+  .po-felder li {
+    grid-template-columns: minmax(0, 1fr) auto;
+    padding-block: 6px;
+  }
+
+  .po-felder li p {
+    grid-row: 2;
+    font-size: 17px;
+  }
+
+  .po-felder [role="group"] {
+    grid-row: 1 / 3;
+    grid-column: 2;
+  }
+
+  .po-din {
+    max-width: 400px;
+  }
+
+  .po-kaertchen {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .inhalt .po-kaertchen button {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+    min-height: 44px;
+  }
+
+  .po-kaertchen span {
+    max-height: 1.25em;
+  }
+
+  .po-anschreiben,
+  .po-chat {
+    min-height: 120px;
+  }
+}
+
+@container spiel (max-width: 560px) {
+  .po-vergleich,
+  .po-paar {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .po-kugel {
+    grid-template-columns: 74px minmax(0, 1fr);
+    gap: 14px;
+  }
+
+  .po-turm > img,
+  .po-stapel img {
+    width: 62px;
+  }
+
+  .po-stapel {
+    bottom: 68px;
+  }
+
+  .inhalt .po-paar button {
+    min-height: 70px;
+    font-size: 19px;
+  }
+
+  /* Vier Ausrichtungen passen nicht nebeneinander: zwei mal zwei */
+  .po-wahl [role="group"]:first-child {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    width: 100%;
+  }
+
+  .inhalt .po-wahl [role="group"]:first-child button:nth-child(2) {
+    border-right: 0;
+  }
+
+  .inhalt .po-wahl [role="group"]:first-child button:nth-child(-n + 2) {
+    border-bottom: 2px solid var(--ink);
+  }
+
+  .po-zettel {
+    min-height: 0;
+    padding: 10px 12px;
+    font-size: 17px;
+  }
+
+  .po-text {
+    font-size: 12.5px;
+  }
+
+  .po-seite {
+    padding-inline: 12px;
+  }
+
+  .po-skala {
+    margin-inline: -12px;
+    border-width: 0 12px;
+  }
+
+  .po-skala > b {
+    font-size: 10px;
+  }
+
+  .po-papier {
+    padding: 14px;
+    font-size: 15px;
+  }
+
+  .po-art-lebenslauf .po-lz {
+    grid-template-columns: 92px minmax(0, 1fr);
+  }
+
+  .po-liste > div {
+    margin-left: calc(var(--e) * 30px);
+  }
+
+  .po-ruf > img {
+    height: 78px;
+  }
+
+  .po-blase {
+    font-size: 16.5px;
+  }
+
+  .po-seiten {
+    gap: 10px;
+    padding: 10px;
+  }
+
+  .po-satz {
+    font-size: 20px;
+  }
+}
+
+/* Niedriger Bildschirm, zum Beispiel ein Notebook mit Leisten oben und unten: Die hohen Blätter werden etwas kürzer */
+@media (min-width: 900px) and (max-height: 690px) {
+  .inhalt .po-mail textarea {
+    height: 178px;
+  }
+
+  .po-raum {
+    height: 296px;
+  }
+
+  .po-din {
+    height: 488px;
+  }
+
+  .po-kaertchen {
+    gap: 6px;
+  }
+
+  .inhalt .po-kaertchen button {
+    min-height: 37px;
+    padding-block: 1px;
+  }
+
+  .inhalt .po-ort {
+    font-size: clamp(8.5px, 2.7cqw, 11px);
+  }
+
+  .po-din.lang {
+    height: 508px;
+  }
+
+  .po-din.lang,
+  .po-feld11 > small {
+    line-height: 17px;
+  }
+
+  .po-din.lang p {
+    min-height: 17px;
+  }
+
+  .po-feld11 {
+    height: 187px;
+    padding-top: 68px;
+  }
+}
+
+@media (min-width: 900px) and (max-height: 610px) {
+  .inhalt .po-mail textarea {
+    height: 134px;
+  }
+
+  .po-raum {
+    height: 250px;
+  }
+
+  .po-din {
+    height: 440px;
+  }
+
+  .po-hin {
+    margin-bottom: 6px;
+  }
+
+  .inhalt .po-kaertchen button {
+    min-height: 33px;
+  }
+
+  .po-kaertchen button > b {
+    white-space: nowrap;
+  }
+
+  .po-kaertchen span {
+    max-height: 1.25em;
+  }
+
+  .inhalt .po-ort {
+    font-size: 10px;
+  }
+
+  .po-din.lang {
+    height: 456px;
+    padding-block: 9px;
+  }
+
+  .po-din.lang,
+  .po-feld11 > small {
+    line-height: 15.4px;
+  }
+
+  .po-din.lang p {
+    min-height: 15.4px;
+    font-size: 12.5px;
+  }
+
+  .po-feld11 {
+    height: 169.4px;
+    padding-top: 61.6px;
+    font-size: 12px;
+  }
+
+  .po-art-anzeige {
+    padding-block: 12px;
+    line-height: 1.52;
+  }
+
+  .po-seiten {
+    min-height: 240px;
+    margin-bottom: 8px;
+    padding-block: 8px;
+  }
+}
+
+/* Handy */
+@container spiel (max-width: 460px) {
+  .po-textfeld,
+  .po-felder li {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .po-titel {
+    max-width: 290px;
+    height: 414px;
+    margin-bottom: 16px;
+  }
+
+  .po-felder li p,
+  .po-felder [role="group"] {
+    grid-row: auto;
+    grid-column: auto;
+  }
+}
+
+@media (max-width: 720px) {
+  .inhalt .po-tafel {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .po-tafel > div {
+    display: grid;
+    grid-template-columns: 84px minmax(0, 1fr);
+    gap: 14px;
+    align-items: center;
+  }
+
+  .po-tafel > div::after {
+    content: none;
+  }
+
+  .po-tafel img {
+    grid-row: 1 / 9;
+    height: 96px;
+    margin: 0;
+  }
+}

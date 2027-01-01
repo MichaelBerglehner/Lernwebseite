@@ -16,7 +16,7 @@ Jeder Ordner hat eine eigene kurze Anleitung. Sie erscheint, wenn du ihn anklick
 | [`bilder/`](bilder) | Bilder der Kacheln, Zeichnungen und Fotos |
 | [`arbeitsblaetter/`](arbeitsblaetter) | Arbeitsblätter als PDF, dazu die QR-Codes |
 | `excel/` | Excel-Dateien zum Herunterladen. Modul 1.6: Gelbe Zellen werden grün, wenn das Ergebnis stimmt. Unter den Aufgaben steht das Tier der Kachel. Modul 2.4.6: Was kostet Edis Klemmast, was kostet das eigene Produkt? Richtige Formeln werden auch hier grün. Modul 2.8.5: Preisrechner, Turnierplan und Auswertung einer Umfrage als Vorlage. |
-| [`word/`](word) | Word-Dateien zum Herunterladen (Module 1.1, 1.3 und 2.8.5) |
+| [`word/`](word) | Word-Dateien zum Herunterladen (Module 1.1, 1.3, 2.1.1 und 2.8.5) |
 | [`powerpoint/`](powerpoint) | PowerPoint-Dateien zum Herunterladen (Module 1.7 und 2.8.5) |
 | [`uebung/`](uebung) | Probeprüfung zu Modul 2.8.4 und Dateien für das Training zur IT-Prüfung |
 | [`druckteile/`](druckteile) | Teile aus den Modulen 2.4.1, 2.4.2 und 2.4.6 für den 3D-Drucker |
@@ -62,7 +62,7 @@ Die Seiten selbst liegen hier oben:
 | Welches Modul kommt in welcher Klasse? | [`inhalte/informatik/klassen.js`](inhalte/informatik/klassen.js) |
 | Texte, Aufgaben und Tipps in Informatik | [`inhalte/informatik/`](inhalte/informatik), eine Datei je Modul |
 | Aufträge in PowerPoint und was der Folien-Check prüft | [`inhalte/informatik/modul-1-7.js`](inhalte/informatik/modul-1-7.js): nach `auftraege` suchen |
-| Aufträge in Word und was der Word-Check prüft | [`inhalte/informatik/modul-1-3.js`](inhalte/informatik/modul-1-3.js): nach `auftraege` suchen |
+| Aufträge in Word und was der Word-Check prüft | [`inhalte/informatik/modul-1-3.js`](inhalte/informatik/modul-1-3.js) und [`modul-2-1-1.js`](inhalte/informatik/modul-2-1-1.js): nach `auftraege` suchen |
 | Aufgaben in der Blockwerkstatt | [`inhalte/informatik/modul-1-2.js`](inhalte/informatik/modul-1-2.js): nach `karte` suchen |
 | Aufträge in Vektorwerkstatt und Pixelwerkstatt | [`inhalte/informatik/modul-1-5.js`](inhalte/informatik/modul-1-5.js) und [`modul-2-8-1.js`](inhalte/informatik/modul-2-8-1.js): nach `auftraege` suchen |
 | Verdächtige und Spuren in Modul 1.5 | [`js/bilder/pixakothek.js`](js/bilder/pixakothek.js): ganz oben `LEUTE` und `SPUREN` |
@@ -72,9 +72,11 @@ Die Seiten selbst liegen hier oben:
 | Projekte zur Auswahl und Beispiele in der Python-Werkstatt | [`projekte-2-6-1.js`](inhalte/informatik/projekte-2-6-1.js) und [`beispiele-2-6-1.js`](inhalte/informatik/beispiele-2-6-1.js) |
 | Pythias Erklärungen zu den Fehlermeldungen | [`js/python/pythia.js`](js/python/pythia.js): nach dem Wortlaut suchen |
 | Terrarien und die Zeilen in station.py (Modul 2.6.1) | [`js/geschichten/pythia.js`](js/geschichten/pythia.js): ganz oben `TERRARIEN` |
+| Eissorten und was die Gäste in der Kalten Flosse sagen (Modul 2.1.1) | [`js/geschichten/pola.js`](js/geschichten/pola.js): ganz oben `SORTEN` und `GAESTE` |
+| Spiele mit den Pinguinen in Modul 2.1.1 | [`inhalte/informatik/modul-2-1-1.js`](inhalte/informatik/modul-2-1-1.js): nach `pola-` suchen. Was hinter `daten` stehen kann, steht oben in [`werkzeuge-2-1-1.js`](js/werkzeuge/werkzeuge-2-1-1.js) und [`werkzeuge-2-1-1-briefe.js`](js/werkzeuge/werkzeuge-2-1-1-briefe.js) |
 | Webseite, Wünsche der Mäuse und Flughöhen in Modul 2.8.4 | [`js/geschichten/justina.js`](js/geschichten/justina.js): ganz oben `HOEHE`, `NEU` und `CREW`, darunter `seite` und `stil` |
 | Spiele mit den Mäusen in Modul 2.8.4 | [`inhalte/informatik/modul-2-8-4.js`](inhalte/informatik/modul-2-8-4.js): nach `justina-` suchen. Was hinter `daten` stehen kann, steht oben in [`werkzeuge-2-8-4.js`](js/werkzeuge/werkzeuge-2-8-4.js) |
-| Tier links neben den Aufgaben (Module 1.1 bis 1.9, 2.4.1, 2.4.2, 2.4.6, 2.6.1, 2.8.4 und 2.8.5) | [`inhalte/informatik/`](inhalte/informatik): bei der Kachel oder beim Schritt hinter `figur`. Die Tiere liegen in [`bilder/figuren/`](bilder/figuren). |
+| Tier links neben den Aufgaben (Module 1.1 bis 1.9, 2.1.1, 2.4.1, 2.4.2, 2.4.6, 2.6.1, 2.8.4 und 2.8.5) | [`inhalte/informatik/`](inhalte/informatik): bei der Kachel oder beim Schritt hinter `figur`. Die Tiere liegen in [`bilder/figuren/`](bilder/figuren). |
 | Link zur Webseite der Schule | [`index.html`](index.html): nach `gbr.m-bildung.de` suchen, die Adresse kommt dreimal vor |
 | Vögel und Nachricht in Modul 1.4 | [`js/geschichten/vogelpost.js`](js/geschichten/vogelpost.js): ganz oben `NACHRICHT` und `VOEGEL` |
 | Spiele, Dateien und Programme in Modul 1.8 | [`inhalte/informatik/modul-1-8.js`](inhalte/informatik/modul-1-8.js): nach `daten` suchen |

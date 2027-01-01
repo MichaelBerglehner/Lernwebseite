@@ -32,6 +32,7 @@ MODULE = {
     "i17": "1.7 Linie 1.7",
     "i18": "1.8 Café Kabelsalat",
     "i19": "1.9 Digitaler Dschungel",
+    "i211": "2.1.1 Pola bleibt cool",
     "i241": "2.4.1 Murmelbahn",
     "i242": "2.4.2 Filomena spinnt",
     "i246": "2.4.6 Edi erfindet",

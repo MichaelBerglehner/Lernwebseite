@@ -11,7 +11,7 @@
    kopfzeile      Kopf- und Fußzeile auf vier Seiten
    blicktest      Plakat drei Sekunden lang ansehen, danach eine Frage
    layoutlabor    Plakat mit fünf Schaltern verbessern
-   abschrift      Vorlage und Uhr für die 10-Minuten-Abschrift
+   abschrift      Vorlage und Uhr für die 10-Minuten-Abschrift. Mit thema: "i211" steht die Vorlage in einem anderen Modul
 
    In den Inhalten heißt der Schritt { art: "spiel", name: "kuerzel", daten: {...} }. Er zählt als Aufgabe, sobald
    alles gelöst ist. tipps(daten) liefert zusätzliche Hilfen. */
@@ -28,7 +28,8 @@
 
   /* ---------- Tastenkombinationen ---------- */
   // "Strg+Umschalt+F" als Liste, wie sie der Browser meldet
-  const NAMEN = { Control: "Strg", Shift: "Umschalt", Alt: "Alt", " ": "Leertaste", Enter: "Enter" };
+  const NAMEN = { " ": "Leertaste", Enter: "Enter", Home: "Pos1", End: "Ende", Delete: "Entf" };
+  const HALTEN = ["Control", "Meta", "Shift", "Alt", "AltGraph", "CapsLock"];
   neu("kuerzel", {
     titel: "Tastenkombinationen",
     bau(el, d, gut) {
@@ -47,7 +48,12 @@
       const zeig = () => {
         q(".kz-stand").innerHTML = punkte(L.length, L.length - offen().length);
         q(".kz-was").textContent = L[i].was;
-        q(".kz-tasten").innerHTML = "<kbd>Strg</kbd><i>+</i><kbd>?</kbd>";
+        q(".kz-tasten").innerHTML = kappen(
+          L[i].tasten
+            .split("+")
+            .map((t, j) => (j ? "?" : t))
+            .join("+"),
+        );
         q(".kz-tasten").className = "kz-tasten";
         patzer = 0;
         // Ohne Tastatur (zum Beispiel am Tablet) tippt man die Lösung an
@@ -118,7 +124,7 @@
         if (e.target.closest?.("input,textarea")) return;
         e.preventDefault();
         e.stopPropagation();
-        if (e.repeat || NAMEN[e.key]) return;
+        if (e.repeat || HALTEN.includes(e.key)) return;
         const k = NAMEN[e.key] || e.key.toUpperCase();
         pruefe(["Strg", e.shiftKey ? "Umschalt" : "", k].filter(Boolean).join("+"));
       };
@@ -907,7 +913,7 @@
   neu("abschrift", {
     titel: "10-Minuten-Abschrift",
     bau(el, d, gut) {
-      const T = THEMEN.i13.vorlagen[d.vorlage];
+      const T = THEMEN[d.thema || "i13"].vorlagen[d.vorlage];
       const uhr = s => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, "0")}`;
       let ende = 0;
       let takt = 0;

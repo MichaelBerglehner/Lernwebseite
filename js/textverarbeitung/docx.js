@@ -3,9 +3,12 @@
    Eine .docx-Datei ist ein ZIP-Archiv mit XML-Dateien. DOCX.lies(datei) macht daraus eine Beschreibung:
    name        Dateiname ohne Endung
    absaetze    alle Absätze außerhalb von Tabellen: { text, leer, ausrichtung, vor, nach, zeile, links, erste, liste,
-               rahmen, fuellung, umbruch, zeichen }
+               ebene, nummer, tabs, rahmen, fuellung, umbruch, davor, felder, zeichen }
                ausrichtung: links, rechts, mitte oder block. vor und nach in Punkt. zeile: 1.5 = 1,5 Zeilen
                links und erste: Einzug in cm. liste: punkt, nummer oder leer. umbruch: davor beginnt eine neue Seite
+               ebene: 1 bis 9 bei Listen, nummer: die Zahl, die Word davor schreibt. felder: Anweisungen der Felder
+               tabs: gesetzte Tabstopps { pos in cm, art: links, rechts, mitte oder dezimal, fuell: punkte, striche, linie }
+               davor: Umbrüche direkt vor dem Absatz, zum Beispiel ["spalte"] oder ["seite", "abschnitt"]
    zeichen     gleich formatierte Stücke: { text, schrift, groesse, farbe, fett, kursiv, unter, gross, effekt,
                rahmen }
    tabellen    { spalten, zeilen: [{ hoehe, zellen: [{ text, absaetze, spannt, senkrecht, fuellung, vAus, breite }] }],
@@ -16,8 +19,10 @@
                links: Abstand vom linken Rand des Papiers, auch bei Formen. null = steht in der Zeile
    formen      { art, text, farbe, breite, hoehe, textfeld, ebene, linie, zeichen, absaetze }
    kopf, fuss  { text, seitenzahl, absaetze } und kopf1, fuss1 für die erste Seite, falls sie anders ist
+   fussVorn    Fußzeile im ersten Abschnitt
    ersteAnders true, wenn „Erste Seite anders“ eingeschaltet ist
-   seite       { oben, unten, links, rechts, breite, hoehe, quer, rahmen } in cm
+   seite       { oben, unten, links, rechts, breite, hoehe, quer, rahmen, spalten, abstand, linie, mitte } in cm
+   abschnitte  dasselbe für jeden Abschnitt, dazu beginn: nextPage, continuous … seite ist der letzte Abschnitt
    silben      true, wenn die automatische Silbentrennung an ist
    seiten      Anzahl der Seiten beim letzten Speichern, 0 = unbekannt
 
@@ -156,14 +161,34 @@ const DOCX = (() => {
       return z;
     }
 
-    const nummerArt = (id, ebene) => {
+    const listeVon = id => {
       const n = alle(NUMMERN, "num").find(x => att(x, "numId") == id);
-      const a = alle(NUMMERN, "abstractNum").find(
-        x => att(x, "abstractNumId") == att(kind(n, "abstractNumId")),
-      );
-      const l = [...(a?.children || [])].find(x => x.localName == "lvl" && att(x, "ilvl") == ebene);
-      return att(kind(l, "numFmt")) == "bullet" ? "punkt" : "nummer";
+      const nr = att(kind(n, "abstractNumId"));
+      return { n, nr, a: alle(NUMMERN, "abstractNum").find(x => att(x, "abstractNumId") == nr) };
     };
+    const ebeneVon = (x, ebene, name = "lvl") =>
+      [...(x?.children || [])].find(y => y.localName == name && att(y, "ilvl") == ebene);
+    const nummerArt = (id, ebene) =>
+      att(kind(ebeneVon(listeVon(id).a, ebene), "numFmt")) == "bullet" ? "punkt" : "nummer";
+    // Welche Zahl schreibt Word davor? Listen mit derselben Vorlage zählen weiter, außer sie beginnen neu
+    function zaehle(P) {
+      const stand = {};
+      const neu = new Set();
+      P.forEach(a => {
+        if (a.liste != "nummer") return;
+        const { n, nr, a: vorlage } = listeVon(a.num);
+        const Z = (stand[nr] = stand[nr] || []);
+        const e = a.ebene - 1;
+        const start = kind(ebeneVon(n, e, "lvlOverride"), "startOverride");
+        if (start && !neu.has(a.num + "/" + e)) {
+          Z[e] = zahl(start, "val", 1) - 1;
+          neu.add(a.num + "/" + e);
+        }
+        if (Z[e] === undefined) Z[e] = zahl(kind(ebeneVon(vorlage, e), "start"), "val", 1) - 1;
+        a.nummer = ++Z[e];
+        Z.length = e + 1;
+      });
+    }
 
     function absatzArt(quellen) {
       const a = {
@@ -177,6 +202,7 @@ const DOCX = (() => {
         rahmen: false,
         fuellung: null,
         umbruch: false,
+        tabs: [],
       };
       let num = null;
       let ebene = "0";
@@ -201,6 +227,14 @@ const DOCX = (() => {
           } else if (n == "ind") {
             a.links = zahl(e, "left", zahl(e, "start", a.links * CM)) / CM;
             a.erste = att(e, "hanging") ? -zahl(e, "hanging") / CM : zahl(e, "firstLine", a.erste * CM) / CM;
+          } else if (n == "tabs") {
+            for (const t of e.children) {
+              const pos = zahl(t, "pos") / CM;
+              a.tabs = a.tabs.filter(x => Math.abs(x.pos - pos) > 0.02);
+              if (att(t) != "clear")
+                a.tabs.push({ pos, art: TABART[att(t)] || "links", fuell: TABFUELL[att(t, "leader")] || "" });
+            }
+            a.tabs.sort((x, y) => x.pos - y.pos);
           } else if (n == "numPr") {
             num = att(kind(e, "numId")) ?? num;
             ebene = att(kind(e, "ilvl")) ?? ebene;
@@ -213,9 +247,29 @@ const DOCX = (() => {
           else if (n == "pageBreakBefore") a.umbruch = an(e);
         }
       }
-      if (num && num != "0") a.liste = nummerArt(num, ebene);
+      if (num && num != "0") {
+        a.liste = nummerArt(num, ebene);
+        a.ebene = +ebene + 1;
+        a.num = num;
+      }
       return a;
     }
+    const TABART = {
+      left: "links",
+      start: "links",
+      right: "rechts",
+      end: "rechts",
+      center: "mitte",
+      decimal: "dezimal",
+      bar: "linie",
+    };
+    const TABFUELL = {
+      dot: "punkte",
+      middleDot: "punkte",
+      hyphen: "striche",
+      underscore: "linie",
+      heavy: "linie",
+    };
     const fuellung = e => {
       const w = (att(e, "fill") || "auto").toUpperCase();
       return w == "AUTO" ? null : w;
@@ -240,6 +294,8 @@ const DOCX = (() => {
       a.felder = "";
       let text = "";
       let neu = false;
+      a.davor = a.umbruch ? ["seite"] : [];
+      a.dahinter = []; // Umbrüche am Ende dieses Absatzes gelten für den nächsten
       const grund = [pfad(VOR, "rPrDefault", "rPr"), tab.rPr, ...K.map(s => kind(s, "rPr"))];
       for (const r of alle(p, "r")) {
         if (!imAbsatz(r, p)) continue;
@@ -251,10 +307,13 @@ const DOCX = (() => {
           else if (n == "tab") t += "\t";
           else if (n == "noBreakHyphen") t += "\u2011";
           else if (n == "br" || n == "cr") {
+            const mitten = text.trim() || t.trim();
             if (att(e, "type") == "page") {
-              if (text.trim() || t.trim()) neu = true;
+              if (mitten) neu = true;
               else a.umbruch = true;
-            } else t += "\n";
+              (mitten ? a.dahinter : a.davor).push("seite");
+            } else if (att(e, "type") == "column") (mitten ? a.dahinter : a.davor).push("spalte");
+            else t += "\n";
           } else if (n == "instrText") a.felder += " " + e.textContent;
           else if (n == "drawing" || n == "pict" || n == "object") a.objekte++;
           else if (n == "sym") t += "•";
@@ -271,6 +330,7 @@ const DOCX = (() => {
       a.text = text;
       a.leer = !text.trim() && !a.objekte;
       a.danach = neu; // Der Seitenumbruch steht am Ende dieses Absatzes
+      if (kind(pp, "sectPr")) a.dahinter.push("abschnitt");
       return a;
     }
 
@@ -478,10 +538,13 @@ const DOCX = (() => {
       ...(await objekte(body, R)),
     };
     let neueSeite = false;
+    let offen = []; // Umbrüche seit dem letzten Absatz mit Text
     const lauf = e => {
       for (const k of e.children) {
         if (k.localName == "p") {
           const a = absatz(k);
+          a.davor = [...offen, ...a.davor];
+          offen = a.leer ? [...a.davor, ...a.dahinter] : a.dahinter;
           if (neueSeite) a.umbruch = true;
           neueSeite = a.danach;
           // Ein Seitenumbruch in einem sonst leeren Absatz gilt für den nächsten
@@ -500,21 +563,33 @@ const DOCX = (() => {
       }
     };
     lauf(body);
+    zaehle(d.absaetze);
 
     /* ---------- Seite, Kopf- und Fußzeile ---------- */
-    const A = alle(body, "sectPr").pop();
-    const m = kind(A, "pgMar");
-    const g = kind(A, "pgSz");
-    d.seite = {
-      oben: zahl(m, "top") / CM,
-      unten: zahl(m, "bottom") / CM,
-      links: zahl(m, "left") / CM,
-      rechts: zahl(m, "right") / CM,
-      breite: zahl(g, "w") / CM,
-      hoehe: zahl(g, "h") / CM,
-      quer: zahl(g, "w") > zahl(g, "h"),
-      rahmen: !!kind(A, "pgBorders")?.children.length,
+    const abschnitt = s => {
+      const m = kind(s, "pgMar");
+      const g = kind(s, "pgSz");
+      const c = kind(s, "cols");
+      return {
+        oben: zahl(m, "top") / CM,
+        unten: zahl(m, "bottom") / CM,
+        links: zahl(m, "left") / CM,
+        rechts: zahl(m, "right") / CM,
+        breite: zahl(g, "w") / CM,
+        hoehe: zahl(g, "h") / CM,
+        quer: zahl(g, "w") > zahl(g, "h"),
+        rahmen: !!kind(s, "pgBorders")?.children.length,
+        spalten: Math.max(1, zahl(c, "num", 1), [...(c?.children || [])].length),
+        abstand: zahl([...(c?.children || [])].find(x => att(x, "space")) || c, "space") / CM,
+        linie: /^(1|true|on)$/.test(att(c, "sep") || ""),
+        mitte: att(kind(s, "vAlign")) == "center",
+        beginn: att(kind(s, "type")) || "nextPage",
+      };
     };
+    const TEILE = alle(body, "sectPr").filter(s => !innenIn(s, "txbxContent"));
+    const A = TEILE[TEILE.length - 1];
+    d.abschnitte = TEILE.map(abschnitt);
+    d.seite = d.abschnitte[d.abschnitte.length - 1];
     // Wo steht ein Bild oder eine Form auf dem Blatt? Word rechnet vom Papier, vom Seitenrand oder von der Spalte aus
     const blatt = d.seite;
     [...d.bilder, ...d.formen].forEach(o => {
@@ -529,11 +604,21 @@ const DOCX = (() => {
             ab + o.x);
     });
     d.ersteAnders = an(kind(A, "titlePg"));
-    const leer = () => ({ text: "", seitenzahl: false, datum: false, absaetze: [], bilder: [], formen: [] });
-    const rand = async (art, typ) => {
-      const v = [...(A?.children || [])].find(
-        k => k.localName == art && (att(k, "type") || "default") == typ,
-      );
+    const leer = () => ({
+      text: "",
+      seitenzahl: false,
+      datum: false,
+      felder: "",
+      absaetze: [],
+      bilder: [],
+      formen: [],
+    });
+    const rand = async (art, typ, woher = TEILE) => {
+      // Ein Abschnitt ohne eigene Kopfzeile übernimmt die vom Abschnitt davor
+      const v = [...woher]
+        .reverse()
+        .map(s => [...s.children].find(k => k.localName == art && (att(k, "type") || "default") == typ))
+        .find(Boolean);
       const ziel = v && R[att(v, "id")]?.ziel;
       const x = ziel && (await xml(ziel));
       if (!x) return leer();
@@ -554,18 +639,20 @@ const DOCX = (() => {
           .trim(),
         seitenzahl: /\bPAGE\b/.test(felder) || !!eins(x, "pgNum"),
         datum: /\b(DATE|TIME|SAVEDATE|CREATEDATE|PRINTDATE)\b/.test(felder),
+        felder,
         absaetze: P,
         ...o,
       };
     };
-    const innenIn = (e, n) => {
+    function innenIn(e, n) {
       for (let k = e.parentNode; k; k = k.parentNode) if (k.localName == n) return true;
       return false;
-    };
+    }
     d.kopf = await rand("headerReference", "default");
     d.fuss = await rand("footerReference", "default");
     d.kopf1 = d.ersteAnders ? await rand("headerReference", "first") : d.kopf;
     d.fuss1 = d.ersteAnders ? await rand("footerReference", "first") : d.fuss;
+    d.fussVorn = await rand("footerReference", "default", TEILE.slice(0, 1));
     d.silben = an(eins(EINST, "autoHyphenation"));
     d.seiten = +(eins(await xml("docProps/app.xml"), "Pages")?.textContent || 0);
     d.text = [

@@ -1,11 +1,14 @@
-"""Baut Word-Dateien (.docx) Stück für Stück, ohne fremde Vorlage. Helfer für word-1-3.py.
+"""Baut Word-Dateien (.docx) Stück für Stück, ohne fremde Vorlage. Helfer für word-1-3.py und word-2-1-1.py.
 
     d = Dokument("Einladung", design="studio")
     d.absatz("Einladung", schrift="Georgia", groesse=48, farbe=ROT, fett=True, ausrichtung="mitte", nach=6)
     d.tabelle([["Stand", "Klasse"], ["1", "5a"]], breiten=[3, 4])
     d.bild("bilder/studio/torwand.jpg", breite=9, umbruch="quadrat", x=8, y=0, alt="Torwand")
     d.form("rect", 6, 3, x=2, y=1, farbe=BLAU, text="Bühne")
-    d.kopf("Sommerfest", ausrichtung="rechts"); d.fuss(["Seite ", SEITE])
+    d.kopf("Sommerfest", ausrichtung="rechts"); d.fuss(["Seite ", SEITE, " von ", SEITEN])
+    d.absatz("Vanille\\t1,80 €", tabs=[(14, "dezimal", "punkte")])
+    d.absatz("Milch", liste="punkt", ebene=1)
+    d.abschnitt(art="continuous"); d.spalten = 3      bis hierher ein Abschnitt, danach drei Spalten
     d.speichere("word/einladung.docx")
 
 Maße in Zentimetern, Schriftgrößen und Abstände in Punkt. Mit design="studio" stehen die Schulfarben oben in der
@@ -22,6 +25,7 @@ from PIL import Image
 HIER = Path(__file__).resolve().parent.parent
 GRUEN, BLAU, ROT, GOLD = "3AA01E", "1D7CA1", "860A05", "E3A83C"
 SEITE = ("feld", "PAGE")
+SEITEN = ("feld", "NUMPAGES")
 W = "http://schemas.openxmlformats.org/wordprocessingml/2006/main"
 NS = (
     f'xmlns:w="{W}" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" '
@@ -33,7 +37,8 @@ NS = (
     'xmlns:w14="http://schemas.microsoft.com/office/word/2010/wordml" mc:Ignorable="w14"'
 )
 KOPF = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n'
-RICHTUNG = {"links": "left", "rechts": "right", "mitte": "center", "block": "both"}
+RICHTUNG = {"links": "left", "rechts": "right", "mitte": "center", "block": "both", "dezimal": "decimal"}
+FUELLUNG = {"punkte": "dot", "striche": "hyphen", "linie": "underscore"}
 
 
 def tw(cm):
@@ -69,12 +74,14 @@ def rpr(
 
 
 def lauf(t, **z):
-    """Ein Stück Text. \\t ist ein Tabulator, \\n ein Zeilenwechsel, \\f ein Seitenumbruch."""
+    """Ein Stück Text. \\t ist ein Tabulator, \\n ein Zeilenwechsel, \\f ein Seitenumbruch, \\v ein Spaltenumbruch.
+    ("feld", Anweisung, Ergebnis) ist ein Feld, zum Beispiel ("feld", 'DATE \\\\@ "dd.MM.yyyy"', "01.01.2027")"""
     if isinstance(t, tuple) and t[0] == "feld":
         p = rpr(**z)
+        ergebnis = escape(t[2]) if len(t) > 2 else "1"
         return (
             f'<w:r>{p}<w:fldChar w:fldCharType="begin"/></w:r><w:r>{p}<w:instrText xml:space="preserve"> {t[1]} </w:instrText></w:r>'
-            f'<w:r>{p}<w:fldChar w:fldCharType="separate"/></w:r><w:r>{p}<w:t>1</w:t></w:r><w:r>{p}<w:fldChar w:fldCharType="end"/></w:r>'
+            f'<w:r>{p}<w:fldChar w:fldCharType="separate"/></w:r><w:r>{p}<w:t>{ergebnis}</w:t></w:r><w:r>{p}<w:fldChar w:fldCharType="end"/></w:r>'
         )
     if isinstance(t, tuple):
         return lauf(t[0], **{**z, **t[1]})
@@ -93,6 +100,7 @@ def lauf(t, **z):
             "\t": "<w:tab/>",
             "\n": "<w:br/>",
             "\f": '<w:br w:type="page"/>',
+            "\v": '<w:br w:type="column"/>',
             "\u2011": "<w:noBreakHyphen/>",
         }.get(c)
         if zeichen:
@@ -118,8 +126,13 @@ def ppr(
     neue_seite=False,
     stil=None,
     zusammen=False,
+    tabs=None,
+    ebene=0,
+    nummer=None,
     **_,
 ):
+    """tabs: [(cm, "links", "rechts", "mitte" oder "dezimal", dahinter auf Wunsch "punkte", "striche" oder "linie")]
+    ebene: 0 bis 2 bei Listen. nummer: Liste aus Dokument.neue_nummern(), die wieder bei 1 beginnt"""
     t = ""
     if stil:
         t += f'<w:pStyle w:val="{stil}"/>'
@@ -128,7 +141,9 @@ def ppr(
     if neue_seite:
         t += "<w:pageBreakBefore/>"
     if liste:
-        t += f'<w:numPr><w:ilvl w:val="0"/><w:numId w:val="{1 if liste == "punkt" else 2}"/></w:numPr>'
+        t += (
+            f'<w:numPr><w:ilvl w:val="{ebene}"/><w:numId w:val="{nummer or (1 if liste == "punkt" else 2)}"/></w:numPr>'
+        )
     if rahmen:
         farbe, dick = rahmen
         t += (
@@ -141,6 +156,12 @@ def ppr(
         )
     if fuellung:
         t += f'<w:shd w:val="clear" w:color="auto" w:fill="{fuellung}"/>'
+    if tabs:
+        t += "<w:tabs>"
+        for cm, art, *fuell in tabs:
+            fuell = f' w:leader="{FUELLUNG[fuell[0]]}"' if fuell else ""
+            t += f'<w:tab w:val="{RICHTUNG[art]}"{fuell} w:pos="{tw(cm)}"/>'
+        t += "</w:tabs>"
     if vor is not None or nach is not None or zeile:
         t += (
             "<w:spacing"
@@ -149,7 +170,7 @@ def ppr(
         )
         t += (f' w:line="{round(zeile * 240)}" w:lineRule="auto"' if zeile else "") + "/>"
     if liste and links is None:
-        links, erste = 1.27, -0.63
+        links, erste = 1.27 * (ebene + 1), -0.63
     if links is not None or rechts is not None or erste is not None:
         t += (
             "<w:ind"
@@ -168,7 +189,7 @@ def absatz_xml(teile, **f):
     teile = teile if isinstance(teile, list) else [teile]
     z = {k: f.get(k) for k in ("schrift", "groesse", "farbe", "fett", "kursiv", "unter", "gross", "ungeprueft")}
     p = ppr(**f)
-    marke = rpr(**z)
+    marke = rpr(**z) + f.get("ende", "")
     return f"<w:p>{f'<w:pPr>{p}{marke}</w:pPr>' if p or marke else ''}{''.join(lauf(t, **z) for t in teile if t)}</w:p>"
 
 
@@ -180,18 +201,52 @@ STILE = f"""{KOPF}<w:styles {NS}><w:docDefaults><w:rPrDefault><w:rPr><w:rFonts w
 <w:style w:type="numbering" w:default="1" w:styleId="KeineListe"><w:name w:val="No List"/><w:uiPriority w:val="99"/><w:semiHidden/><w:unhideWhenUsed/></w:style>
 <w:style w:type="table" w:styleId="Tabellenraster"><w:name w:val="Table Grid"/><w:basedOn w:val="NormaleTabelle"/><w:uiPriority w:val="39"/><w:pPr><w:spacing w:after="0" w:line="240" w:lineRule="auto"/></w:pPr><w:tblPr><w:tblBorders><w:top w:val="single" w:sz="4" w:space="0" w:color="auto"/><w:left w:val="single" w:sz="4" w:space="0" w:color="auto"/><w:bottom w:val="single" w:sz="4" w:space="0" w:color="auto"/><w:right w:val="single" w:sz="4" w:space="0" w:color="auto"/><w:insideH w:val="single" w:sz="4" w:space="0" w:color="auto"/><w:insideV w:val="single" w:sz="4" w:space="0" w:color="auto"/></w:tblBorders></w:tblPr></w:style>
 <w:style w:type="paragraph" w:styleId="Listenabsatz"><w:name w:val="List Paragraph"/><w:basedOn w:val="Standard"/><w:uiPriority w:val="34"/><w:qFormat/><w:pPr><w:ind w:left="720"/><w:contextualSpacing/></w:pPr></w:style>
+<w:style w:type="paragraph" w:styleId="KeinLeerraum"><w:name w:val="No Spacing"/><w:uiPriority w:val="1"/><w:qFormat/><w:pPr><w:spacing w:after="0" w:line="240" w:lineRule="auto"/></w:pPr></w:style>
 <w:style w:type="paragraph" w:styleId="Kopfzeile"><w:name w:val="header"/><w:basedOn w:val="Standard"/><w:uiPriority w:val="99"/><w:unhideWhenUsed/><w:pPr><w:tabs><w:tab w:val="center" w:pos="4536"/><w:tab w:val="right" w:pos="9072"/></w:tabs><w:spacing w:after="0" w:line="240" w:lineRule="auto"/></w:pPr></w:style>
 <w:style w:type="paragraph" w:styleId="Fuzeile"><w:name w:val="footer"/><w:basedOn w:val="Standard"/><w:uiPriority w:val="99"/><w:unhideWhenUsed/><w:pPr><w:tabs><w:tab w:val="center" w:pos="4536"/><w:tab w:val="right" w:pos="9072"/></w:tabs><w:spacing w:after="0" w:line="240" w:lineRule="auto"/></w:pPr></w:style>
 </w:styles>"""
 
-NUMMERN = f"""{KOPF}<w:numbering {NS}><w:abstractNum w:abstractNumId="0"><w:multiLevelType w:val="hybridMultilevel"/><w:lvl w:ilvl="0"><w:start w:val="1"/><w:numFmt w:val="bullet"/><w:lvlText w:val="&#61623;"/><w:lvlJc w:val="left"/><w:pPr><w:ind w:left="720" w:hanging="360"/></w:pPr><w:rPr><w:rFonts w:ascii="Symbol" w:hAnsi="Symbol" w:hint="default"/></w:rPr></w:lvl></w:abstractNum>
-<w:abstractNum w:abstractNumId="1"><w:multiLevelType w:val="hybridMultilevel"/><w:lvl w:ilvl="0"><w:start w:val="1"/><w:numFmt w:val="decimal"/><w:lvlText w:val="%1."/><w:lvlJc w:val="left"/><w:pPr><w:ind w:left="720" w:hanging="360"/></w:pPr></w:lvl></w:abstractNum>
-<w:num w:numId="1"><w:abstractNumId w:val="0"/></w:num><w:num w:numId="2"><w:abstractNumId w:val="1"/></w:num></w:numbering>"""
+
+def _ebenen(art):
+    """Drei Ebenen einer Liste, so wie Word sie anlegt"""
+    t = ""
+    for i in range(3):
+        if art == "punkt":
+            zeichen, schrift = (("&#61623;", "Symbol"), ("o", "Courier New"), ("&#61607;", "Wingdings"))[i]
+            form, dazu = (
+                "bullet",
+                f'<w:rPr><w:rFonts w:ascii="{schrift}" w:hAnsi="{schrift}" w:hint="default"/></w:rPr>',
+            )
+        else:
+            form, zeichen, dazu = (("decimal", "%1."), ("lowerLetter", "%2."), ("lowerRoman", "%3."))[i] + ("",)
+        t += (
+            f'<w:lvl w:ilvl="{i}"><w:start w:val="1"/><w:numFmt w:val="{form}"/><w:lvlText w:val="{zeichen}"/><w:lvlJc w:val="left"/>'
+            f'<w:pPr><w:ind w:left="{720 * (i + 1)}" w:hanging="360"/></w:pPr>{dazu}</w:lvl>'
+        )
+    return t
+
+
+def nummern_xml(neue=0):
+    """Nummer 1 ist die Aufzählung, 2 die Nummerierung, ab 3 stehen Nummerierungen, die wieder bei 1 beginnen"""
+    t = "".join(
+        f'<w:abstractNum w:abstractNumId="{i}"><w:multiLevelType w:val="hybridMultilevel"/>{_ebenen(art)}</w:abstractNum>'
+        for i, art in enumerate(("punkt", "nummer"))
+    )
+    t += (
+        '<w:num w:numId="1"><w:abstractNumId w:val="0"/></w:num><w:num w:numId="2"><w:abstractNumId w:val="1"/></w:num>'
+    )
+    t += "".join(
+        f'<w:num w:numId="{3 + i}"><w:abstractNumId w:val="1"/><w:lvlOverride w:ilvl="0"><w:startOverride w:val="1"/></w:lvlOverride></w:num>'
+        for i in range(neue)
+    )
+    return f"{KOPF}<w:numbering {NS}>{t}</w:numbering>"
+
 
 FARBEN = {
     # Reihenfolge in Word: Text, Hintergrund, Text 2, Hintergrund 2, sechs Akzentfarben, Link, besuchter Link
     "office": ("Office", "000000 FFFFFF 44546A E7E6E6 4472C4 ED7D31 A5A5A5 FFC000 5B9BD5 70AD47 0563C1 954F72"),
     "studio": ("Studio GBR", f"000000 FFFFFF 17212B EEF1EF {ROT} {GRUEN} {BLAU} {GOLD} 5A6672 F6EEDF {BLAU} 5A6672"),
+    "flosse": ("Kalte Flosse", f"000000 FFFFFF 22303B E6F6FD {BLAU} A5140D 63B898 FFD23F F7839B 7CC4E4 {BLAU} 5A6672"),
 }
 
 
@@ -225,13 +280,52 @@ class Dokument:
         """raender: oben, rechts, unten, links. standard: Angaben, die für jeden Absatz gelten"""
         self.titel, self.art, self.quer, self.raender, self.standard = titel, design, quer, raender, standard
         self.inhalt, self.medien, self.raender_teile = [], [], {}
-        self.nr = 0
+        self.nr = self.neue = 0
         self.erste_anders = self.silben = False
         self.seitenrahmen = None
+        # Spalten, Abstand dazwischen in cm, Zwischenlinie. mitte: Text steht senkrecht in der Mitte der Seite
+        self.spalten, self.abstand, self.linie, self.mitte = 1, 1.25, False, False
+        self.beginn = None  # so beginnt dieser Abschnitt: None (neue Seite) oder "continuous"
 
     # ---------- Text ----------
     def absatz(self, *teile, **f):
         self.inhalt.append(absatz_xml(list(teile) or [""], **{**self.standard, **f}))
+        return self
+
+    def neue_nummern(self):
+        """Nummerierung, die wieder bei 1 beginnt: d.absatz("…", liste="nummer", nummer=n)"""
+        self.neue += 1
+        return 2 + self.neue
+
+    def _sect(self, verweise=""):
+        """Eigenschaften des Abschnitts, so wie sie gerade eingestellt sind"""
+        b, h = (29.7, 21.0) if self.quer else (21.0, 29.7)
+        o, r, u, l = map(tw, self.raender)
+        rahmen = ""
+        if self.seitenrahmen:
+            farbe, dick = self.seitenrahmen
+            rahmen = (
+                '<w:pgBorders w:offsetFrom="page">'
+                + "".join(
+                    f'<w:{k} w:val="single" w:sz="{round(dick * 8)}" w:space="24" w:color="{farbe}"/>'
+                    for k in ("top", "left", "bottom", "right")
+                )
+                + "</w:pgBorders>"
+            )
+        spalten = f' w:num="{self.spalten}"' if self.spalten > 1 else ""
+        spalten += ' w:sep="1"' if self.linie else ""
+        return (
+            f'<w:sectPr>{verweise}{f"<w:type w:val={chr(34)}{self.beginn}{chr(34)}/>" if self.beginn else ""}'
+            f'<w:pgSz w:w="{tw(b)}" w:h="{tw(h)}"{" w:orient=" + chr(34) + "landscape" + chr(34) if self.quer else ""}/><w:pgMar w:top="{o}" w:right="{r}" w:bottom="{u}" w:left="{l}" w:header="708" w:footer="708" w:gutter="0"/>'
+            f'{rahmen}<w:cols{spalten} w:space="{tw(self.abstand) if self.spalten > 1 else 708}"/>{"<w:vAlign w:val=" + chr(34) + "center" + chr(34) + "/>" if self.mitte else ""}{"<w:titlePg/>" if self.erste_anders else ""}<w:docGrid w:linePitch="360"/></w:sectPr>'
+        )
+
+    def abschnitt(self, art=None, rand=True, **f):
+        """Hier endet ein Abschnitt. Danach lassen sich quer, raender, spalten … für den nächsten neu einstellen.
+        art: None beginnt den nächsten auf einer neuen Seite, "continuous" auf derselben. rand: mit Kopf- und Fußzeile
+        """
+        self.inhalt.append(absatz_xml([""], **{**self.standard, **f, "ende": "@RAND@" * rand + self._sect("@@")}))
+        self.beginn = art
         return self
 
     def tabelle(self, zeilen, breiten, hoehe=None, aussen=None, kopf=None, ausrichtung=None, linien="auto", **f):
@@ -372,11 +466,14 @@ class Dokument:
 
     # ---------- Kopf- und Fußzeile ----------
     def _rand(self, art, stil, teile, erste, f):
+        """zeilen=True: teile ist eine Liste von Absätzen, jeder ein Text, eine Liste oder (Text, {Format})"""
         bez = f.pop("bilder", [])
-        self.raender_teile[(art, "first" if erste else "default")] = (
-            absatz_xml(teile if isinstance(teile, list) else [teile], stil=stil, **f),
-            bez,
-        )
+        if f.pop("zeilen", False):
+            P = [t if isinstance(t, tuple) and isinstance(t[-1], dict) else (t, {}) for t in teile]
+            xml = "".join(absatz_xml(t if isinstance(t, list) else [t], stil=stil, **{**f, **o}) for t, o in P)
+        else:
+            xml = absatz_xml(teile if isinstance(teile, list) else [teile], stil=stil, **f)
+        self.raender_teile[(art, "first" if erste else "default")] = (xml, bez)
         return self
 
     def kopf(self, teile, erste=False, **f):
@@ -408,27 +505,15 @@ class Dokument:
             Z[f"word/{n}"] = f"{KOPF}<w:{k} {NS}>{x}</w:{k}>"
             verweise += f'<w:{art}Reference w:type="{typ}" r:id="rIdRand{i}"/>'
             teile += f'<Override PartName="/word/{n}" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.{art}+xml"/>'
-        b, h = (29.7, 21.0) if self.quer else (21.0, 29.7)
-        o, r, u, l = map(tw, self.raender)
-        rahmen = ""
-        if self.seitenrahmen:
-            farbe, dick = self.seitenrahmen
-            rahmen = (
-                '<w:pgBorders w:offsetFrom="page">'
-                + "".join(
-                    f'<w:{k} w:val="single" w:sz="{round(dick * 8)}" w:space="24" w:color="{farbe}"/>'
-                    for k in ("top", "left", "bottom", "right")
-                )
-                + "</w:pgBorders>"
-            )
-        abschnitt = (
-            f'<w:sectPr>{verweise}<w:pgSz w:w="{tw(b)}" w:h="{tw(h)}"{" w:orient=" + chr(34) + "landscape" + chr(34) if self.quer else ""}/><w:pgMar w:top="{o}" w:right="{r}" w:bottom="{u}" w:left="{l}" w:header="708" w:footer="708" w:gutter="0"/>'
-            f'{rahmen}<w:cols w:space="708"/>{"<w:titlePg/>" if self.erste_anders else ""}<w:docGrid w:linePitch="360"/></w:sectPr>'
+        # Abschnitte mitten im Text bekommen dieselben Kopf- und Fußzeilen, wenn sie welche haben sollen
+        text = (
+            "".join(self.inhalt)
+            .replace("@RAND@<w:sectPr>@@", f"<w:sectPr>{verweise}")
+            .replace("<w:sectPr>@@", "<w:sectPr>")
         )
-        Z["word/document.xml"] = (
-            f"{KOPF}<w:document {NS}><w:body>{''.join(self.inhalt)}{abschnitt}</w:body></w:document>"
-        )
-        Z["word/styles.xml"], Z["word/numbering.xml"], Z["word/theme/theme1.xml"] = STILE, NUMMERN, design(self.art)
+        Z["word/document.xml"] = f"{KOPF}<w:document {NS}><w:body>{text}{self._sect(verweise)}</w:body></w:document>"
+        Z["word/styles.xml"], Z["word/theme/theme1.xml"] = STILE, design(self.art)
+        Z["word/numbering.xml"] = nummern_xml(self.neue)
         Z["word/settings.xml"] = (
             f'{KOPF}<w:settings {NS}><w:zoom w:percent="100"/>{"<w:autoHyphenation/>" if self.silben else ""}<w:defaultTabStop w:val="708"/><w:hyphenationZone w:val="425"/><w:characterSpacingControl w:val="doNotCompress"/>'
             '<w:compat><w:compatSetting w:name="compatibilityMode" w:uri="http://schemas.microsoft.com/office/word" w:val="15"/><w:compatSetting w:name="overrideTableStyleFontSizeAndJustification" w:uri="http://schemas.microsoft.com/office/word" w:val="1"/>'

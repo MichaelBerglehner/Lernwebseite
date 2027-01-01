@@ -16,6 +16,7 @@
 | `vogelpost/` | Modul 1.4: die Vögel der Vogelpost und Zeichnungen zu den Erklärungen. Alles ist selbst gezeichnet. |
 | `dschungel/` | Modul 1.9: die Tiere im digitalen Dschungel. Bilder mit `-nacht` am Ende zeigen nur den Schatten und die leuchtenden Augen. Alles ist selbst gezeichnet. |
 | `bienen/` | Modul 1.6: die Tiere der Bienen-AG und Zeichnungen zu den Erklärungen. Alles ist selbst gezeichnet. |
+| `pola/` | Modul 2.1.1: die Eisdiele, 14 Sorten als Kugel (`kugel-…`) und als Eis in der Waffel (`eis-…`), fertige Schriftstücke (`ziel-….jpg`) und Bilder zum Einfügen in Word (`.png`). Alles ist selbst gezeichnet. Pola, Pit und die anderen liegen in `figuren/`. |
 | `murmelbahn/` | Modul 2.4.1: technische Zeichnungen und Szenen aus dem Baubüro. Die Zeichnungen sind aus den Maßen der Teile berechnet, nicht von Hand gemalt. |
 | `filomena/` | Modul 2.4.2: Szenen am Olympiaberg, 3D-Modelle, Zeichen für die Befehle (`befehle/`). Alles ist selbst gezeichnet, ohne das Logo und die Zeichen von Onshape. |
 | `edi/` | Modul 2.4.6: Maschinen im Erfinderwerk (`werk-1.svg` bis `werk-14.svg`), der Einfall auf dem Fließband (`band-…`), das Lösungsbuffet (`kasten-…` und `wahl-…`) und Zeichnungen zu den Erklärungen. Alles ist selbst gezeichnet. |

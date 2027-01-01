@@ -1,21 +1,23 @@
 /* Das gemeinsame Gerüst für die Geschichten in den Modulen 1.4 (Vogelpost), 1.6 (Bienen-AG), 1.9 (Dschungel),
-   2.4.1 (Murmelbahn), 2.4.2 (Filomena spinnt), 2.4.6 (Edi erfindet), 2.6.1 (Pythia versteht dich), 2.8.4 (Justina will zum
-   Mond) und 2.8.5 (Vier im Bau).
+   2.1.1 (Pola bleibt cool), 2.4.1 (Murmelbahn), 2.4.2 (Filomena spinnt), 2.4.6 (Edi erfindet), 2.6.1 (Pythia versteht dich),
+   2.8.4 (Justina will zum Mond) und 2.8.5 (Vier im Bau).
    Hier stehen Fortschritt, Code zum Weitermachen, Merken im Browser, letzte Seite einer Kachel und Urkunde.
-   Was man sieht, steht in vogelpost.js, bienen.js, dschungel.js, murmelbahn.js, filomena.js, edi.js, pythia.js, justina.js und
-   bau.js.
+   Was man sieht, steht in vogelpost.js, bienen.js, dschungel.js, pola.js, murmelbahn.js, filomena.js, edi.js, pythia.js,
+   justina.js und bau.js.
    Aussehen: css/geschichten.css
 
    Eine Kachel gilt als geschafft, wenn man 70 Prozent ihrer Aufgaben gelöst hat. Aufgaben „Für Schnelle“ zählen
    nicht mit, und Aufgaben auf dem Arbeitsblatt kann die Webseite nicht prüfen.
-   Der Code hat sieben Zeichen. Er enthält nur, welche Kacheln geschafft sind. Gespeichert wird nur, wenn man das
-   Häkchen setzt.
+   Der Code hat sieben Zeichen. Er enthält nur, welche Kacheln geschafft sind, in Modul 2.1.1 dazu das beste Tempo beim
+   Tippen. Gespeichert wird nur, wenn man das Häkchen setzt.
 
    GESCHICHTE({
      thema        Kürzel des Moduls, zum Beispiel "i14"
      ort          Name, unter dem sich der Browser den Stand merkt
      klasse       CSS-Klasse der Geschichte
      mal, dazu    zwei große Zahlen, damit jedes Modul andere Codes hat. mal darf nicht durch 29 teilbar sein.
+     zahl         so viele Werte darf eine Zahl haben, die auch im Code steckt: G.S.zahl von 0 bis zahl - 1. Die größere
+                  bleibt. Nach einer Änderung G.merke() aufrufen (muss nicht sein)
      schild       Text auf einer geschafften Kachel
      oben(p, G)   HTML der Übersicht. p ist die Klasse in der Adresse, zum Beispiel "8-i"
      an(el, G)    danach: Knöpfe in der Übersicht zum Laufen bringen (muss nicht sein)
@@ -43,6 +45,11 @@ const GESCHICHTE = (() => {
     const T = THEMEN[o.thema];
     const N = T.kapitel.length;
     const S = { fertig: Array(N).fill(false) };
+    const Z = BigInt(o.zahl || 1);
+    if (o.zahl) S.zahl = 0;
+    const groesser = x => {
+      if (o.zahl) S.zahl = Math.max(S.zahl, Math.min(o.zahl - 1, Math.round(+x) || 0));
+    };
     let merkt = false;
     const zaehl = () => S.fertig.filter(Boolean).length;
 
@@ -59,6 +66,7 @@ const GESCHICHTE = (() => {
       const d = JSON.parse(localStorage.getItem(o.ort) || "null");
       if (d) {
         S.fertig = S.fertig.map((_, i) => !!d.fertig?.[i]);
+        groesser(d.zahl);
         merkt = true;
       }
     } catch (e) {
@@ -78,7 +86,7 @@ const GESCHICHTE = (() => {
     /* ---------- Code zum Weitermachen ---------- */
     const pruefziffer = x => (x * 41n + 23n) % PROBE;
     function code() {
-      let x = S.fertig.reduce((a, f) => a * 2n + BigInt(f), 0n);
+      let x = S.fertig.reduce((a, f) => a * 2n + BigInt(f), 0n) * Z + BigInt(S.zahl || 0);
       x = rest((x * PROBE + pruefziffer(x)) * o.mal + o.dazu);
       let t = "";
       for (let i = 0; i < LANG; i++) {
@@ -95,7 +103,9 @@ const GESCHICHTE = (() => {
       x = rest(rest(x - o.dazu) * umkehr(o.mal));
       const p = x % PROBE;
       x /= PROBE;
-      if (pruefziffer(x) != p || x >= 2n ** BigInt(N)) return false;
+      if (pruefziffer(x) != p || x >= 2n ** BigInt(N) * Z) return false;
+      groesser(Number(x % Z));
+      x /= Z;
       for (let i = N - 1; i >= 0; i--) {
         S.fertig[i] = S.fertig[i] || x % 2n == 1n;
         x /= 2n;
@@ -137,7 +147,8 @@ const GESCHICHTE = (() => {
     }
 
     /* ---------- Übersicht, Kachel, letzte Seite ---------- */
-    const G = { N, S, zaehl, code, lies, eingabe, urkundenknopf, drucken };
+    const merke = () => merkt && schreib();
+    const G = { N, S, zaehl, code, lies, merke, eingabe, urkundenknopf, drucken };
     const oben = p => `<section class="ge ${o.klasse}">${o.oben(p, G)}</section>`;
     const kachel = n => (S.fertig[n - 1] ? o.schild : "");
     // stand: { geloest, von } zählt die Aufgaben der Stunde ohne „Für Schnelle“

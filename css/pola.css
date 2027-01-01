@@ -1,0 +1,485 @@
+/* Pola bleibt cool: Übersicht von Modul 2.1.1 und die Bühne beim Tippen. Das gemeinsame Gerüst (Code, letzte Seite, Urkunde)
+   steht in geschichten.css, die Spiele stehen in pola-werkzeuge.css. Alle Klassen beginnen mit pola-. */
+
+.pola {
+  --hell: #e6f6fd;
+  --rand: #1d7ca1;
+}
+
+/* ---------- Der Laden ----------
+   Das Bild hat zwei Hälften, am Handy stehen sie untereinander. Alle Maße in den Hälften hängen an ihrer Breite:
+   --e ist ein Fünfhundertstel davon, das Bild ist 500 breit und 460 hoch. */
+.pola-laden {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  overflow: hidden;
+}
+
+.pola-links,
+.pola-rechts {
+  position: relative;
+  container: pola / inline-size;
+  aspect-ratio: 500/460;
+  background: url(../bilder/pola/laden.svg) 0 0 / 200% 100% no-repeat;
+}
+
+.pola-rechts {
+  background-position-x: 100%;
+}
+
+.pola-links > *,
+.pola-rechts > * {
+  --e: 0.2cqw;
+}
+
+/* Eisturm: Jede Kugel sitzt 20 Einheiten über der vorigen */
+.pola-turm {
+  position: absolute;
+  bottom: calc(14 * var(--e));
+  left: calc(26 * var(--e));
+  width: calc(104 * var(--e));
+  height: calc(430 * var(--e));
+}
+
+.pola-turm > img {
+  position: absolute;
+  left: 50%;
+  translate: -50% 0;
+}
+
+.pola-staender {
+  z-index: 30;
+  bottom: 0;
+  width: 100%;
+}
+
+.pola-waffel {
+  bottom: calc(24 * var(--e));
+  width: calc(66 * var(--e));
+}
+
+.pola-turm a {
+  position: absolute;
+  z-index: calc(var(--k) + 1);
+  bottom: calc((92 + 20 * var(--k)) * var(--e));
+  left: calc(50% + (mod(var(--k), 2) * 4 - 2) * var(--e));
+  width: calc(58 * var(--e));
+  line-height: 0;
+  translate: -50% 0;
+}
+
+.pola-turm a img {
+  width: 100%;
+}
+
+.pola-turm a b {
+  position: absolute;
+  top: 6%;
+  left: calc(100% + 1 * var(--e));
+  color: #11181b;
+  font:
+    700 calc(13.5 * var(--e)) / 1 Poppins,
+    sans-serif;
+  opacity: 0;
+}
+
+.pola-turm a:is(.hier, :hover, :focus-visible) b {
+  padding: calc(3 * var(--e)) calc(6 * var(--e));
+  border: 2px solid var(--ink);
+  border-radius: 99px;
+  background: #ffe15c;
+  opacity: 1;
+}
+
+.pola-turm a:hover {
+  translate: -50% calc(-5 * var(--e));
+}
+
+/* Offene Kugeln stören den Blick auf den fertigen Turm nicht */
+.pola-turm a:not(.da, .hier) img {
+  opacity: 0.42;
+}
+
+.pola-pola {
+  position: absolute;
+  bottom: calc(108 * var(--e));
+  left: calc(331 * var(--e));
+  height: calc(232 * var(--e));
+  translate: -50% 0;
+}
+
+.pola-theke {
+  position: absolute;
+  bottom: calc(46 * var(--e));
+  left: calc(186 * var(--e));
+  width: calc(290 * var(--e));
+}
+
+.pola .pola-blase {
+  position: absolute;
+  top: calc(14 * var(--e));
+  left: calc(272 * var(--e));
+  display: flow-root;
+  align-content: center;
+  box-sizing: border-box;
+  width: calc(216 * var(--e));
+  min-height: calc(84 * var(--e));
+  margin: 0;
+  padding: calc(8 * var(--e)) calc(13 * var(--e));
+  border: 3px solid var(--ink);
+  border-radius: calc(16 * var(--e));
+  background: #fff;
+  font-size: clamp(12.5px, calc(15 * var(--e)), 18px);
+  line-height: 1.38;
+}
+
+.pola-blase::after {
+  content: "";
+  position: absolute;
+  bottom: -11px;
+  left: 34%;
+  width: 15px;
+  height: 15px;
+  rotate: 45deg;
+  border: solid var(--ink);
+  border-width: 0 3px 3px 0;
+  background: #fff;
+}
+
+.pola .pola-los {
+  position: absolute;
+  z-index: 40;
+  right: calc(16 * var(--e));
+  bottom: calc(6 * var(--e));
+  min-height: 44px;
+  border: 3px solid var(--ink);
+  background: #a5140d;
+  font-size: 17px;
+}
+
+.pola .pola-los[hidden] {
+  display: none;
+}
+
+.pola .pola-los:disabled {
+  opacity: 0.55;
+}
+
+.pola .vb-text .ziele {
+  margin-top: 12px;
+}
+
+@container pola (max-width: 430px) {
+  .pola .pola-blase {
+    left: calc(190 * var(--e));
+    width: calc(298 * var(--e));
+    min-height: 0;
+  }
+
+  .pola-blase::after {
+    left: 44%;
+  }
+}
+
+/* ---------- Die Schlange ---------- */
+.pola-schlange {
+  position: absolute;
+  inset: calc(212 * var(--e)) calc(6 * var(--e)) calc(8 * var(--e));
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  grid-template-rows: repeat(2, minmax(0, 1fr));
+}
+
+.inhalt .pola-gast,
+.pola .pola-gast {
+  position: relative;
+  min-width: 0;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+/* Die Figuren dürfen sich ein wenig überlappen, so sieht es nach einer Schlange aus */
+.pola-gast > img:first-child {
+  position: absolute;
+  bottom: 0;
+  left: -14%;
+  width: 128%;
+  height: 100%;
+  object-fit: contain;
+  object-position: 50% 100%;
+  filter: grayscale(1) brightness(1.12);
+  opacity: 0.72;
+  transition: translate 0.2s;
+}
+
+.pola-gast:nth-child(even) > img:first-child {
+  bottom: calc(7 * var(--e));
+}
+
+.pola-gast.satt > img:first-child {
+  filter: none;
+  opacity: 1;
+}
+
+.pola-gast.wartet > .pola-tuete {
+  opacity: 0;
+}
+
+.pola-gast:is(:hover, [aria-pressed="true"]) > img:first-child {
+  translate: 0 -7%;
+}
+
+.pola-gast:focus-visible {
+  outline: 3px solid var(--ink);
+}
+
+.pola-tuete {
+  position: absolute;
+  right: -4%;
+  bottom: 26%;
+  width: 42%;
+}
+
+.pola .pola-sagt {
+  position: absolute;
+  z-index: 5;
+  top: calc(16 * var(--e));
+  left: 4%;
+  right: 4%;
+  box-sizing: border-box;
+  min-height: calc(80 * var(--e));
+  margin: 0;
+  padding: calc(10 * var(--e)) calc(16 * var(--e));
+  border: 3px solid var(--ink);
+  border-radius: calc(16 * var(--e));
+  background: #fff;
+  font-size: clamp(13.5px, calc(16.5 * var(--e)), 19px);
+  line-height: 1.4;
+}
+
+.pola-sagt::after {
+  content: "";
+  position: absolute;
+  bottom: -12px;
+  left: clamp(18px, calc(var(--x) * 108% - 4% - 8px), calc(100% - 36px));
+  width: 16px;
+  height: 16px;
+  rotate: 45deg;
+  border: solid var(--ink);
+  border-width: 0 3px 3px 0;
+  background: #fff;
+}
+
+.pola .pola-sagt[hidden] {
+  display: none;
+}
+
+/* ---------- Servieren und Fest ---------- */
+.pola-flug {
+  position: absolute;
+  z-index: 50;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+}
+
+.pola-fest {
+  position: absolute;
+  z-index: 60;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.pola-fest i {
+  position: absolute;
+  width: 9px;
+  height: 14px;
+  border-radius: 2px;
+  rotate: var(--w);
+}
+
+.pola-fest img {
+  position: absolute;
+  bottom: 1%;
+  left: 42%;
+  width: 21%;
+}
+
+@keyframes pola-hopp {
+  40% {
+    transform: translateY(-20%) rotate(-4deg);
+  }
+
+  70% {
+    transform: translateY(0) scale(1.06, 0.92);
+  }
+}
+
+@keyframes pola-regen {
+  from {
+    opacity: 0;
+    transform: translateY(-340px) rotate(0);
+  }
+
+  20% {
+    opacity: 1;
+  }
+}
+
+@keyframes pola-rutsch {
+  from {
+    left: -24%;
+  }
+
+  to {
+    left: 102%;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .pola-gast.hopp > img {
+    animation: pola-hopp 0.6s;
+  }
+
+  .pola-fest i {
+    animation: pola-regen 1.9s var(--d) both ease-out;
+  }
+
+  .pola-fest img {
+    left: 102%;
+    animation: pola-rutsch 2.6s 0.5s both linear;
+  }
+}
+
+/* ---------- Kasten mit dem Thermometer ---------- */
+.pola-dazu {
+  padding: 16px 20px 14px;
+  border: 3px solid var(--ink);
+  border-radius: 14px;
+  background: var(--hell);
+}
+
+.pola-dazu h4 {
+  margin: 0 0 4px;
+  font-size: 18px;
+}
+
+.pola-dazu p {
+  margin: 4px 0 8px;
+}
+
+.pola-dazu .ziele {
+  margin: 0;
+}
+
+.pola-thermo {
+  display: block;
+  width: 100%;
+  max-width: 430px;
+  overflow: visible;
+}
+
+.pola-thermo .rohr {
+  fill: #fff;
+  stroke: var(--ink);
+  stroke-width: 4;
+}
+
+.pola-thermo .kugel {
+  fill: #e8483b;
+  stroke: var(--ink);
+  stroke-width: 4;
+}
+
+.pola-thermo .saeule {
+  fill: none;
+  stroke: #e8483b;
+  stroke-width: 18;
+  stroke-linecap: round;
+}
+
+.pola-thermo :is(.strich, .mast, .bestes) {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 3;
+}
+
+.pola-thermo .bestes {
+  stroke-width: 4;
+  stroke-dasharray: 6 4;
+}
+
+.pola-thermo .fahne {
+  fill: #6bbf3a;
+  stroke: var(--ink);
+  stroke-width: 3;
+  stroke-linejoin: round;
+}
+
+.pola-thermo text {
+  fill: var(--ink);
+  font:
+    700 14px Poppins,
+    sans-serif;
+  text-anchor: middle;
+}
+
+/* ---------- Tippen: Pit rutscht auf dem Bauch und sammelt Kugeln ein ---------- */
+.pola-tippen {
+  background: #e6f6fd;
+}
+
+.pola-tippen .tb-seil {
+  height: 9px;
+  border: 2px solid var(--ink);
+  background: #a9dcf3;
+}
+
+.pola-pit img {
+  display: block;
+  width: 100%;
+}
+
+.tb-spur .pola-pit {
+  position: absolute;
+  z-index: 1;
+  bottom: 13px;
+  width: 74px;
+  transform: translateX(-62%);
+  transition: left 0.18s linear;
+}
+
+.pola-tippen .tb-nuss {
+  width: 32px;
+}
+
+.tb-schild .pola-pit.tb-figur {
+  width: 13em;
+  transform: none;
+}
+
+.pola-tippen .tb-schild .pola-thermo {
+  flex: 0 1 430px;
+}
+
+/* ---------- Urkunde ---------- */
+.pola .ge-urkunde .ge-bildchen {
+  height: 132px;
+}
+
+/* ---------- Am Handy steht die Schlange unter der Theke ---------- */
+@media (max-width: 760px) {
+  .pola-laden {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .pola-links {
+    border-bottom: 3px solid var(--ink);
+  }
+}

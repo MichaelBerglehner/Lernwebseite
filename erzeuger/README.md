@@ -16,7 +16,7 @@ Mit diesen Programmen hat Claude die Bilder, Arbeitsblätter, Excel-Dateien und 
 | `bilder-1-2.py` | Tiere, Dinge und Titelbilder in Modul 1.2 |
 | `bild-blockwerkstatt.py` | Bildschirmfoto der Blockwerkstatt für „Entdecke“ in Modul 1.2, Stunde 2. Nötig, wenn sich ihr Aussehen ändert. |
 | `strecke-1-2.py` | Strecke für den Ardubot als PDF |
-| `word-1-3.py`, `docx_bau.py` | Startdateien in Modul 1.3 und die fertigen Beispiele, aus denen Bilder werden |
+| `word-1-3.py`, `docx_bau.py` | Startdateien in Modul 1.3 und die fertigen Beispiele, aus denen Bilder werden. `docx_bau.py` baut die Word-Dateien, auch für Modul 2.1.1. |
 | `bilder-1-3.py` | Modul 1.3: Titelbilder, Erklärbilder und Bilder zum Einfügen in Word (Bühne, Torwand, Schule und andere) |
 | `druckstuecke-1-3.py` | „So kann es aussehen“ und Bilder für den Schaukasten in Modul 1.3. Vorher muss `word-1-3.py` laufen. |
 | `auftragsmappe-1-3.py` | Auftragsmappe mit Spickzettel als PDF |
@@ -31,6 +31,9 @@ Mit diesen Programmen hat Claude die Bilder, Arbeitsblätter, Excel-Dateien und 
 | `bilder-figuren.py` | Die Tiere aus `bilder/figuren`, die links neben den Aufgaben stehen. Braucht `bilder-1-8.py` als Baukasten. Mit Namen dahinter nur diese Bilder. |
 | `bilder-1-8.py` | Modul 1.8: Meister Heinz, Bauteile, Geräte, Titelbilder und `js/rechner/bauteile.js`. Braucht `bilder-1-5.py` als Baukasten. Mit Namen dahinter nur diese Bilder. |
 | `rollenkarten-1-8.py` | Rollenkarten zum Von-Neumann-Rechner als PDF |
+| `bilder-2-1-1.py` | Modul 2.1.1: Pola, Pit, Dora, Alma und Erik, die Eisdiele, Kugeln, Titelbilder und Bilder zum Einfügen in Word. Braucht `bilder-2-8-4-maeuse.py` als Baukasten. Mit Namen dahinter nur diese Bilder. |
+| `word-2-1-1.py` | Startdateien in Modul 2.1.1, dazu die fertigen Beispiele und ihre Bilder „So kann es aussehen“. Die fertigen Dateien landen nur in `/tmp/kalte-flosse`, damit prüft `tests/modul-2-1-1.py` den Word-Check. |
+| `blaetter-2-1-1.py` | Polas Spickzettel und das Planungsblatt für die Bewerbung als PDF |
 | `zeichnungen-2-4-1.js` | Modul 2.4.1: alle technischen Zeichnungen. Die Maße stehen in `inhalte/informatik/modul-2-4-1.js` bei `TEILE`. |
 | `bilder-2-4-1.py` | Modul 2.4.1: Burgi, Mauritz, Konrad, Szenen und Titelbilder. Braucht `bilder-1-8.py` als Baukasten. |
 | `zeichenblaetter-2-4-1.py`, `zeichenblaetter-2-4-1.js` | Zeichenblätter und Lösungen in Originalgröße als PDF. Vorher muss `zeichnungen-2-4-1.js` laufen. |
