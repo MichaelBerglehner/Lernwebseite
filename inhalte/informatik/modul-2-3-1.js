@@ -160,7 +160,7 @@ THEMEN.i231.kapitel = [
       { art: "frei", zwei: true, titel: "Dein eigenes Modell", min: 8, info: "Du planst eine App, in der man seine Lieblingslieder sammelt.",
         felder: [
           ["Zeichne oder schreibe die Klassenkarte für LIED. Welche fünf bis sieben Attribute hat sie?", "LIED: Nr, Titel, Interpret, Album, Dauer, Jahr, Genre"],
-          ["Füll dazu eine Objektkarte für dein Lieblingslied aus.", "lied1: LIED – Nr = 1, Titel = …, Interpret = …, Dauer = 03:25, Jahr = 2024, Genre = Pop"],
+          ["Füll dazu eine Objektkarte für dein Lieblingslied aus.", "lied1: LIED, darunter Nr = 1, Titel = …, Interpret = …, Dauer = 03:25, Jahr = 2024, Genre = Pop"],
         ],
         hilfe: ["Überlege, wonach man später suchen oder sortieren möchte.", "Steht „feat.“ im Titel, kann der zweite Name ein eigenes Attribut sein."],
       },
@@ -430,7 +430,7 @@ THEMEN.i231.kapitel = [
       { art: "daten", titel: "Was geschah am Marienplatz?", min: 8, text: "<p>102 Hinweise sind zu viele. Jetzt kommt die Bedingung dazu: Bei <b>Welche?</b> legst du fest, welche Zeilen du willst.</p>",
         bank: "fall", nur: ["HINWEISE"], teile: ["abfrage"], fest: ["sql"], bauteile: ["was", "wo"],
         ziele: [
-          { t: "Zeig alles vom <b>Marienplatz</b>.", abfrage: "SELECT * FROM HINWEISE WHERE Ort = 'Marienplatz'", tipp: "Auf „+ Bedingung“ tippen: Ort – ist gleich – Marienplatz." },
+          { t: "Zeig alles vom <b>Marienplatz</b>.", abfrage: "SELECT * FROM HINWEISE WHERE Ort = 'Marienplatz'", tipp: "Tipp auf „+ Bedingung“. Wähl „Ort“ und „ist gleich“, dann schreib Marienplatz dahinter." },
           { t: "Vom Marienplatz nur <b>Tag</b>, <b>Zeit</b> und <b>Gesehen</b>.", abfrage: "SELECT Tag, Zeit, Gesehen FROM HINWEISE WHERE Ort = 'Marienplatz'" },
           { t: "Am 15. Juni um 4:40 Uhr ging die Tür am Turm auf. Von welcher Seite?", frage: ["von außen", "*von innen"] },
           { t: "Welche Hinweise haben bei <b>Sicher</b> genau eine <b>5</b>? Zeig nur Ort und Gesehen.", abfrage: "SELECT Ort, Gesehen FROM HINWEISE WHERE Sicher = 5", tipp: "Du kannst in der alten Bedingung die Spalte ändern. Stimmen die Spalten bei „Was?“ noch?" },

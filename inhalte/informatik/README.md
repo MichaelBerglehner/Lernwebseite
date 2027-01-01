@@ -174,7 +174,7 @@ Zeilen eines Programms trennst du mit `\n` oder schreibst sie zwischen zwei Zeic
 - `bank`: `"fall"` ist die Datenbank zum Fall, `"danach"` dieselbe ab Kachel 12. Eine eigene kleine Datenbank geht auch, die Schreibweise steht oben in [`kern.js`](../../js/daten/kern.js).
 - `nur`: Diese Tabellen sind zu sehen. `teile`: Was man öffnen kann, nämlich `tabelle`, `abfrage`, `formular`, `bericht` und `brief`.
 - `start`: Was beim Öffnen schon dasteht, zum Beispiel `{ abfrage: { sicht: "sql", sql: "SELECT " } }`.
-- `ziele`: die Aufträge. Jeder hat einen Text `t`, auf Wunsch einen `tipp` und eine Prüfung. Bei `abfrage` zählt nur das Ergebnis, nicht der Weg: Die Datenwerkstatt führt deine Musterlösung und die Abfrage des Kindes aus und vergleicht beide, auch mit veränderten Daten. Alle anderen Prüfungen stehen oben in [`pruefen.js`](../../js/daten/pruefen.js).
+- `ziele`: die Aufträge. Jeder hat einen Text `t`, auf Wunsch einen `tipp` und eine Prüfung. Bei `abfrage` zählt nur das Ergebnis, nicht der Weg: Die Datenwerkstatt führt deine Musterlösung und die eingetippte Abfrage aus und vergleicht beide, auch mit veränderten Daten. Alle anderen Prüfungen stehen oben in [`pruefen.js`](../../js/daten/pruefen.js).
 - `loesung`: baut die Lösung ein, zum Beispiel eine fertige Tabelle oder einen Bericht. Der letzte Tipp benutzt sie, und der Test rechnet damit nach. Bei reinen Abfragen bleibt sie leer, denn dort steht die Lösung schon beim Auftrag.
 
 Alle weiteren Angaben stehen oben in [`aufgabe.js`](../../js/daten/aufgabe.js).
