@@ -7,6 +7,8 @@ Diese Programme bedienen die Webseite automatisch und melden, wenn etwas nicht s
 | `alle-aufgaben.py` | jede Aufgabe in Mathematik und Informatik mit leerer, falscher und richtiger Antwort, dazu Pfeile und Schlösser |
 | `seiten-passen.py` | Passt jede Seite auf den Bildschirm? Sieben Größen vom Handy bis zum großen Monitor |
 | `text-im-kasten.py` | Ragt irgendwo ein Wort über den Rand seines Kastens? Sechs Größen, mit `NUR=i18` davor nur dieses Modul |
+| `mathe-uebungen.js` | rechnet die Übungen mit drei Stufen in Mathematik nach, jede Stufe 3000 Mal mit eigenem Rechenweg. Dauert Sekunden: `node tests/mathe-uebungen.js` |
+| `mathe-5-nat.py` | Mathematik, Klasse 5, „Natürliche Zahlen“: spielt alle fertigen Kacheln durch, zuerst mit Fehlern, dann richtig. Dazu Seekarte, Sterne und Merken. Mit Zahlen dahinter nur diese Kacheln, mit `1024x690` in dieser Bildschirmgröße, mit `bilder` gibt es Bilder. |
 | `pruefungstraining.py` | Üben für die Abschlussprüfungen: jede Auswahl und jede Aufgabe mit falscher und richtiger Antwort, dazu Hilfen und Fahnen |
 | `pruefung-it-bedienen.py` | Python, Netzwerk, Datenbank und Excel-Formeln im IT-Training |
 | `loesungsvideos.py` | alle Fenster mit Lösungsvideos, alle Knöpfe und Links |

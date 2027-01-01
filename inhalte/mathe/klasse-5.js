@@ -1,8 +1,10 @@
-/* Mathematik, Klasse 5: Grundwissen · Natürliche Zahlen · Ganze Zahlen · Geometrische Grundvorstellungen und Grundbegriffe · Größen · Umfang und Flächeninhalt ebener Figuren · Auswertung von Daten
+/* Mathematik, Klasse 5: Grundwissen · Ganze Zahlen · Geometrische Grundvorstellungen und Grundbegriffe · Größen · Umfang und Flächeninhalt ebener Figuren · Auswertung von Daten
 
    merke      Hefteintrag, jede Zeile ein Punkt
    beispiel   [Aufgabe, Schritt, Schritt, ...]
-   aufgaben   [Frage, Antwort, Lösungsweg]. Mehr dazu in der README.md im Ordner inhalte. */
+   aufgaben   [Frage, Antwort, Lösungsweg]. Mehr dazu in der README.md im Ordner inhalte.
+
+   Der Lernbereich Natürliche Zahlen hat eine eigene Datei: klasse-5-natuerliche-zahlen.js */
 Object.assign(THEMEN, {
 gw5: {
   titel: "Grundwissen", bild: "bilder/mathe/gw5.svg", info: "Das kannst du schon aus der Grundschule", zeichen: "7 · 8",
@@ -16,21 +18,6 @@ gw5: {
     ["Berechne schriftlich 457 + 268", "725", "Einer: 7 + 8 = 15. Zehner: 5 + 6 + 1 = 12. Hunderter: 4 + 2 + 1 = 7. Ergebnis: 725."],
     ["Berechne schriftlich 702 − 348", "354", "Probe: 354 + 348 = 702."],
     ["Berechne 7 · 8", "56", "7 · 8 = 56."],
-  ],
-  videos: [],
-},
-nat: {
-  titel: "Natürliche Zahlen", bild: "bilder/mathe/nat.svg", info: "Stellenwerte, Grundrechenarten, Rechengesetze", zeichen: "1 2 3",
-  merke: [
-    "Reihenfolge: zuerst Klammern, dann Punkt vor Strich, sonst von links nach rechts.",
-    "Bei Summen und Produkten darfst du vertauschen und Klammern anders setzen.",
-    "Verteilen: a · (b + c) = a · b + a · c",
-  ],
-  beispiel: ["Rechne geschickt: 25 · 17 · 4", "Vertauschen: 25 · 4 · 17", "100 · 17 = 1700"],
-  aufgaben: [
-    ["Berechne 48 + 12 · 5", "108", "Punkt vor Strich: 12 · 5 = 60, dann 48 + 60 = 108."],
-    ["Berechne geschickt 25 · 13 · 4", "1300", "25 · 4 = 100 und 100 · 13 = 1300."],
-    ["Wie viele zweistellige Zahlen kannst du aus den Ziffern 1, 2 und 3 bilden, wenn keine Ziffer doppelt vorkommt?", "6", "3 Möglichkeiten für den Zehner, dann noch 2 für den Einer: 3 · 2 = 6."],
   ],
   videos: [],
 },

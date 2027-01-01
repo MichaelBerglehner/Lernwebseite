@@ -1,0 +1,96 @@
+/* Zahlen schreiben, lesen und in Worte fassen, dazu Zufallszahlen für die Übungen in Mathematik.
+
+   MZ.de(47380)      "47 380" mit festem Leerzeichen, damit nichts umbricht. Vierstellige Zahlen bleiben zusammen,
+                     wie im Schulbuch.
+   MZ.lies("47 380") 47380. Leerzeichen und Tausenderpunkte sind erlaubt. NaN, wenn es keine Zahl ist.
+   MZ.wort(47380)    "siebenundvierzigtausenddreihundertachtzig", bis zu den Billionen
+   MZ.STELLEN        alle Stellen von den Einern bis zu den Billionen: [Abkürzung, Name, „auf Tausender“] */
+const MZ = (() => {
+  const z = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
+  const aus = L => L[z(0, L.length - 1)];
+
+  const misch = L => {
+    L = [...L];
+    for (let i = L.length - 1; i > 0; i--) {
+      const j = z(0, i);
+      [L[i], L[j]] = [L[j], L[i]];
+    }
+    return L;
+  };
+
+  // Neu ziehen, bis es passt
+  const bis = (f, ok) => {
+    let x = f();
+    for (let n = 0; !ok(x) && n < 2000; n++) x = f();
+    return x;
+  };
+
+  const de = n => {
+    const s = String(Math.abs(n));
+    return (n < 0 ? "−" : "") + (s.length < 5 ? s : s.replace(/\B(?=(\d{3})+$)/g, "\u00a0"));
+  };
+
+  const lies = s => {
+    s = String(s).trim();
+    if (/^\d{1,3}(\.\d{3})+$/.test(s)) s = s.replace(/\./g, "");
+    s = s.replace(/[\s\u00a0\u202f\u2009]/g, "");
+    return /^\d+$/.test(s) ? +s : NaN;
+  };
+
+  const EINER =
+    " ein zwei drei vier fünf sechs sieben acht neun zehn elf zwölf dreizehn vierzehn fünfzehn sechzehn siebzehn achtzehn neunzehn".split(
+      " ",
+    );
+  const ZEHNER = "  zwanzig dreißig vierzig fünfzig sechzig siebzig achtzig neunzig".split(" ");
+
+  // 1 bis 999. Ganz am Ende heißt es „eins“, davor „ein“
+  const dreier = (n, ende) => {
+    const h = Math.floor(n / 100);
+    const r = n % 100;
+    const vorn = h ? EINER[h] + "hundert" : "";
+    if (r < 20) return vorn + (r == 1 && ende ? "eins" : EINER[r]);
+    return vorn + (r % 10 ? EINER[r % 10] + "und" : "") + ZEHNER[Math.floor(r / 10)];
+  };
+
+  function wort(n) {
+    if (!n) return "null";
+    const T = [];
+    [
+      [1e12, "Billion", "Billionen"],
+      [1e9, "Milliarde", "Milliarden"],
+      [1e6, "Million", "Millionen"],
+    ].forEach(([w, eine, viele]) => {
+      const k = Math.floor(n / w) % 1000;
+      if (k) T.push(k == 1 ? "eine " + eine : dreier(k) + " " + viele);
+    });
+    const t = Math.floor(n / 1000) % 1000;
+    const r = n % 1000;
+    const s = (t ? dreier(t) + "tausend" : "") + (r ? dreier(r, true) : "");
+    if (s) T.push(s);
+    return T.join(" ");
+  }
+
+  const STELLEN = [
+    ["E", "Einer"],
+    ["Z", "Zehner"],
+    ["H", "Hunderter"],
+    ["T", "Tausender"],
+    ["ZT", "Zehntausender"],
+    ["HT", "Hunderttausender"],
+    ["Mio", "Millionen"],
+    ["ZMio", "Zehnmillionen"],
+    ["HMio", "Hundertmillionen"],
+    ["Mrd", "Milliarden"],
+    ["ZMrd", "Zehnmilliarden"],
+    ["HMrd", "Hundertmilliarden"],
+    ["Bio", "Billionen"],
+  ];
+
+  const ziffer = (n, s) => Math.floor(n / 10 ** s) % 10; // s = 0 sind die Einer
+  const quer = n => [...String(n)].reduce((s, c) => s + +c, 0);
+  const runde = (n, s) => Math.floor((n + 10 ** s / 2) / 10 ** s) * 10 ** s; // s = 2 heißt auf Hunderter
+
+  return { z, aus, misch, bis, de, lies, wort, STELLEN, ziffer, quer, runde };
+})();
+
+if (typeof module != "undefined") module.exports = MZ;
