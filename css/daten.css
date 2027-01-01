@@ -566,6 +566,11 @@
   width: 100%;
 }
 
+/* Auch lange Namen sollen ganz zu sehen sein */
+.dw-e td:first-child {
+  min-width: 8.2em;
+}
+
 .dw-e input[data-was="laenge"] {
   width: 62px;
 }
@@ -1340,6 +1345,28 @@
 /* ---------- Schmal: alles untereinander ---------- */
 .dw[data-b="schmal"] :is(.dw-fentwurf, .dw-bentwurf, .dw-briefwerk, .dw-entwurf) {
   grid-template-columns: minmax(0, 1fr);
+}
+
+/* Tablet: Die Klassenkarte steht unter der Tabelle, damit keine Spalte abgeschnitten ist */
+.dw[data-b="mittel"] .dw-entwurf {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.inhalt .dw[data-b="mittel"] .dw-entwurf .dw-karte ul {
+  columns: 2;
+  column-gap: 28px;
+}
+
+.dw[data-b="mittel"] .dw-e :is(th, td) {
+  padding-inline: 4px;
+}
+
+.dw[data-b="mittel"] .dw-e select {
+  width: 116px;
+}
+
+.dw[data-b="mittel"] .dw-e input[data-was="laenge"] {
+  width: 48px;
 }
 
 .dw[data-b="schmal"] .dw-teile button:not([aria-pressed="true"]) span {

@@ -108,7 +108,7 @@
       }
       const felder = E.spalten.map(s => [s.name, s.name]);
       const zahlen = E.spalten.filter(s => D.istZahl(s.typ) && s.typ != "AutoWert").map(s => s.name);
-      const kopf = `<div class="dw-kopf">${W.bank.berichte.length > 1 || W.frei ? `<select data-k="bwahl" data-bwahl aria-label="Bericht">${W.bank.berichte.map((x, i) => `<option value="${i}"${i == st.nr ? " selected" : ""}>${esc(x.titel || "Bericht " + (i + 1))}</option>`).join("")}</select>` : `<b class="dw-tname">Bericht</b>`}<span class="dw-luft"></span>${W.frei ? '<button type="button" data-bneu>Neuer Bericht</button><button type="button" data-bweg>Löschen</button>' : ""}<button type="button" data-druck>Drucken</button></div>`;
+      const kopf = `<div class="dw-kopf">${W.bank.berichte.length > 1 || W.frei ? `<select data-k="bwahl" data-bwahl aria-label="Bericht">${W.bank.berichte.map((x, i) => `<option value="${i}"${i == st.nr ? " selected" : ""}>${esc(x.titel || "Bericht " + (i + 1))}</option>`).join("")}</select>` : `<b class="dw-tname">Bericht</b>`}<span class="dw-luft"></span>${W.frei ? '<button type="button" data-bneu>Neuer Bericht</button><button type="button" data-bweg>Löschen</button>' : ""}${W.s.pruefung ? "" : '<button type="button" data-druck>Drucken</button>'}</div>`;
       return `${kopf}<div class="dw-bentwurf"><div class="dw-eig" data-rollt="eig">
         ${wahl(D.quellen(W.bank), B.quelle, "quelle", "Daten aus")}
         <label>Überschrift<input type="text" data-k="r.titel" data-r="titel" value="${esc(B.titel || "")}" maxlength="70" autocomplete="off"></label>

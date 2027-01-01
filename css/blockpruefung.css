@@ -141,14 +141,14 @@
   font-size: 15px;
 }
 
-.bp nav {
+.bp > header nav {
   display: flex;
   flex: 1;
   justify-content: center;
   gap: 8px;
 }
 
-.bp nav button {
+.bp > header nav button {
   position: relative;
   width: 46px;
   height: 46px;
@@ -160,16 +160,16 @@
   font-size: 19px;
 }
 
-.bp nav .teil {
+.bp > header nav .teil {
   background: linear-gradient(to top, #ffffff66 50%, #0000 50%);
 }
 
-.bp nav .voll {
+.bp > header nav .voll {
   background: #fff;
   color: var(--ink);
 }
 
-.bp nav [aria-current] {
+.bp > header nav [aria-current] {
   border-color: var(--ink);
   background: #ffe14d;
   color: var(--ink);
@@ -645,12 +645,12 @@
     flex-wrap: wrap;
     padding-inline: 12px;
   }
-  .bp nav {
+  .bp > header nav {
     order: 3;
     flex: 1 0 100%;
     gap: 5px;
   }
-  .bp nav button {
+  .bp > header nav button {
     flex: 1;
     height: 42px;
     max-width: 60px;

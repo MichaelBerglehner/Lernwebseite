@@ -329,6 +329,8 @@
       const ein = w.querySelector("input"),
         aus = () => L.fensterEl()?.querySelector(`.nl-konsole[data-g="${g.id}"] .nl-zeilen`);
       const schreib = (t, art) => {
+        // In einer Prüfung steht hier nur, was auch ein echter Computer ausgibt
+        if (art == "tipp" && L.s.pruefung) return;
         const z = { t, art };
         K.zeilen.push(z);
         if (K.zeilen.length > 300) K.zeilen.shift();

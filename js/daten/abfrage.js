@@ -139,10 +139,12 @@
   const eng = t => (t || "").replace(/\s+/g, " ").trim();
   const ergebnis = (st, W) => {
     if (st.fehler)
-      return `<div class="dw-antwort-fehler" role="alert"><img src="bilder/daten/kopf-debbie.svg" alt="Debbie:"><p>${st.fehler.satz}${st.fehler.tipp ? `<small>${esc(st.fehler.tipp)}</small>` : ""}</p></div>`;
+      return `<div class="dw-antwort-fehler" role="alert"><img src="${DATENSTAND.bild("kopf-debbie")}" alt="Debbie:"><p>${st.fehler.satz}${st.fehler.tipp && !W.s.pruefung ? `<small>${esc(st.fehler.tipp)}</small>` : ""}</p></div>`;
     if (!st.lief)
       return `<p class="dw-still">${W.s.still || "Hier erscheint Debbies Antwort, sobald du auf „Ausführen“ tippst."}</p>`;
-    const hin = (st.lief.hinweise || []).map(h => `<p class="dw-hinweis">${h}</p>`).join("");
+    const hin = (W.s.pruefung ? [] : st.lief.hinweise || [])
+      .map(h => `<p class="dw-hinweis">${h}</p>`)
+      .join("");
     if (st.lief.art != "auswahl") return `<div class="dw-erledigt"><p><b>${st.lief.satz}</b></p>${hin}</div>`;
     let E;
     try {
