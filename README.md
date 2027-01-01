@@ -15,7 +15,7 @@ Jeder Ordner hat eine eigene kurze Anleitung. Sie erscheint, wenn du ihn anklick
 | [`inhalte/`](inhalte) | **Texte, Aufgaben, Termine und Videos.** Hier änderst du am häufigsten etwas. |
 | [`bilder/`](bilder) | Bilder der Kacheln, Zeichnungen und Fotos |
 | [`arbeitsblaetter/`](arbeitsblaetter) | Arbeitsblätter als PDF, dazu die QR-Codes |
-| `excel/` | Excel-Dateien zum Herunterladen. Modul 1.6: Gelbe Zellen werden grün, wenn das Ergebnis stimmt. Unter den Aufgaben steht das Tier der Kachel. Modul 2.2.1: Startdateien zu den Aufträgen in Excel (`wiebke-…`), die Lösungen liegen nicht hier. Modul 2.4.6: Was kostet Edis Klemmast, was kostet das eigene Produkt? Richtige Formeln werden auch hier grün. Modul 2.8.5: Preisrechner, Turnierplan und Auswertung einer Umfrage als Vorlage. |
+| `excel/` | Excel-Dateien zum Herunterladen. Modul 1.6: Gelbe Zellen werden grün, wenn das Ergebnis stimmt. Unter den Aufgaben steht das Tier der Kachel. Module 2.2.1 und 2.2.2: Startdateien zu den Aufträgen in Excel (`wiebke-…` und `hulda-…`), die Lösungen liegen nicht hier. Modul 2.4.6: Was kostet Edis Klemmast, was kostet das eigene Produkt? Richtige Formeln werden auch hier grün. Modul 2.8.5: Preisrechner, Turnierplan und Auswertung einer Umfrage als Vorlage. |
 | [`word/`](word) | Word-Dateien zum Herunterladen (Module 1.1, 1.3, 2.1.1 und 2.8.5) |
 | [`powerpoint/`](powerpoint) | PowerPoint-Dateien zum Herunterladen (Module 1.7 und 2.8.5) |
 | [`uebung/`](uebung) | Probeprüfung zu Modul 2.8.4 und Dateien für das Training zur IT-Prüfung |
@@ -63,7 +63,7 @@ Die Seiten selbst liegen hier oben:
 | Texte, Aufgaben und Tipps in Informatik | [`inhalte/informatik/`](inhalte/informatik), eine Datei je Modul |
 | Aufträge in PowerPoint und was der Folien-Check prüft | [`inhalte/informatik/modul-1-7.js`](inhalte/informatik/modul-1-7.js): nach `auftraege` suchen |
 | Aufträge in Word und was der Word-Check prüft | [`inhalte/informatik/modul-1-3.js`](inhalte/informatik/modul-1-3.js) und [`modul-2-1-1.js`](inhalte/informatik/modul-2-1-1.js): nach `auftraege` suchen |
-| Aufträge in Excel und was der Excel-Check prüft | [`inhalte/informatik/modul-2-2-1.js`](inhalte/informatik/modul-2-2-1.js): nach `auftraege` suchen. Alle Regeln stehen oben in [`js/tabelle/pruefen.js`](js/tabelle/pruefen.js). |
+| Aufträge in Excel und was der Excel-Check prüft | [`inhalte/informatik/modul-2-2-1.js`](inhalte/informatik/modul-2-2-1.js) und [`modul-2-2-2.js`](inhalte/informatik/modul-2-2-2.js): nach `auftraege` suchen. Alle Regeln stehen oben in [`js/tabelle/pruefen.js`](js/tabelle/pruefen.js). |
 | Aufgaben in der Blockwerkstatt | [`inhalte/informatik/modul-1-2.js`](inhalte/informatik/modul-1-2.js): nach `karte` suchen |
 | Aufträge in Vektorwerkstatt und Pixelwerkstatt | [`inhalte/informatik/modul-1-5.js`](inhalte/informatik/modul-1-5.js) und [`modul-2-8-1.js`](inhalte/informatik/modul-2-8-1.js): nach `auftraege` suchen |
 | Verdächtige und Spuren in Modul 1.5 | [`js/bilder/pixakothek.js`](js/bilder/pixakothek.js): ganz oben `LEUTE` und `SPUREN` |
@@ -77,9 +77,11 @@ Die Seiten selbst liegen hier oben:
 | Spiele mit den Pinguinen in Modul 2.1.1 | [`inhalte/informatik/modul-2-1-1.js`](inhalte/informatik/modul-2-1-1.js): nach `pola-` suchen. Was hinter `daten` stehen kann, steht oben in [`werkzeuge-2-1-1.js`](js/werkzeuge/werkzeuge-2-1-1.js) und [`werkzeuge-2-1-1-briefe.js`](js/werkzeuge/werkzeuge-2-1-1-briefe.js) |
 | Beweisstücke und was die Leute im Gericht sagen (Modul 2.2.1) | [`js/geschichten/wiebke.js`](js/geschichten/wiebke.js): ganz oben `BEWEISE` und `REDEN` |
 | Spiele mit Tabellen und Formeln in Modul 2.2.1 | [`inhalte/informatik/modul-2-2-1.js`](inhalte/informatik/modul-2-2-1.js): nach `daten` suchen. Was dort stehen kann, steht oben in [`werkzeuge-2-2-1.js`](js/werkzeuge/werkzeuge-2-2-1.js) und [`werkzeuge-2-2-1-daten.js`](js/werkzeuge/werkzeuge-2-2-1-daten.js) |
+| Was die Gäste auf dem Leuchtfest sagen und das Bild am Himmel (Modul 2.2.2) | [`js/geschichten/hulda.js`](js/geschichten/hulda.js): ganz oben `BILD`, `RATEN` und `REDEN` |
+| Spiele auf dem Leuchtfest in Modul 2.2.2 | [`inhalte/informatik/modul-2-2-2.js`](inhalte/informatik/modul-2-2-2.js): nach `daten` suchen. Was dort stehen kann, steht oben in [`werkzeuge-2-2-2.js`](js/werkzeuge/werkzeuge-2-2-2.js) und [`werkzeuge-2-2-2-daten.js`](js/werkzeuge/werkzeuge-2-2-2-daten.js) |
 | Webseite, Wünsche der Mäuse und Flughöhen in Modul 2.8.4 | [`js/geschichten/justina.js`](js/geschichten/justina.js): ganz oben `HOEHE`, `NEU` und `CREW`, darunter `seite` und `stil` |
 | Spiele mit den Mäusen in Modul 2.8.4 | [`inhalte/informatik/modul-2-8-4.js`](inhalte/informatik/modul-2-8-4.js): nach `justina-` suchen. Was hinter `daten` stehen kann, steht oben in [`werkzeuge-2-8-4.js`](js/werkzeuge/werkzeuge-2-8-4.js) |
-| Tier links neben den Aufgaben (Module 1.1 bis 1.9, 2.1.1, 2.2.1, 2.4.1, 2.4.2, 2.4.6, 2.6.1, 2.8.4 und 2.8.5) | [`inhalte/informatik/`](inhalte/informatik): bei der Kachel oder beim Schritt hinter `figur`. Die Tiere liegen in [`bilder/figuren/`](bilder/figuren). |
+| Tier links neben den Aufgaben (Module 1.1 bis 1.9, 2.1.1, 2.2.1, 2.2.2, 2.4.1, 2.4.2, 2.4.6, 2.6.1, 2.8.4 und 2.8.5) | [`inhalte/informatik/`](inhalte/informatik): bei der Kachel oder beim Schritt hinter `figur`. Die Tiere liegen in [`bilder/figuren/`](bilder/figuren). |
 | Link zur Webseite der Schule | [`index.html`](index.html): nach `gbr.m-bildung.de` suchen, die Adresse kommt dreimal vor |
 | Vögel und Nachricht in Modul 1.4 | [`js/geschichten/vogelpost.js`](js/geschichten/vogelpost.js): ganz oben `NACHRICHT` und `VOEGEL` |
 | Spiele, Dateien und Programme in Modul 1.8 | [`inhalte/informatik/modul-1-8.js`](inhalte/informatik/modul-1-8.js): nach `daten` suchen |

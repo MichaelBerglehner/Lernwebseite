@@ -1,8 +1,8 @@
 /* Die Geschichten in den Modulen 1.4 (Vogelpost), 1.6 (Bienen-AG), 1.9 (Dschungel), 2.1.1 (Pola bleibt cool), 2.2.1
-   (Wiebke ist unschuldig), 2.4.1 (Murmelbahn), 2.4.2 (Filomena spinnt), 2.4.6 (Edi erfindet), 2.6.1 (Pythia versteht dich),
-   2.8.4 (Justina will zum Mond) und 2.8.5 (Vier im Bau): Übersicht über den Kacheln, letzte Seite einer Kachel und Urkunde. Was nur zu einem Modul
-   gehört, steht in vogelpost.css, bienen.css, dschungel.css, pola.css, wiebke.css, murmelbahn.css, filomena.css,
-   edi.css, pythia.css, justina.css und bau.css.
+   (Wiebke ist unschuldig), 2.2.2 (Hulda passt auf), 2.4.1 (Murmelbahn), 2.4.2 (Filomena spinnt), 2.4.6 (Edi erfindet),
+   2.6.1 (Pythia versteht dich), 2.8.4 (Justina will zum Mond) und 2.8.5 (Vier im Bau): Übersicht über den Kacheln, letzte
+   Seite einer Kachel und Urkunde. Was nur zu einem Modul gehört, steht in vogelpost.css, bienen.css, dschungel.css, pola.css,
+   wiebke.css, hulda.css, murmelbahn.css, filomena.css, edi.css, pythia.css, justina.css und bau.css.
 
    --hell und --rand sind die Farben der Geschichte. */
 
@@ -225,10 +225,13 @@
   font-size: 15px;
 }
 
+/* Hohe Bilder werden kleiner, sonst passen Datum und Unterschrift nicht mehr aufs Blatt */
 .ge-bildchen {
   display: block;
   width: min(100%, 440px);
+  max-height: 212px;
   margin: 12px auto -2px;
+  object-fit: contain;
 }
 
 .ge-datum {
@@ -295,7 +298,12 @@
 
   .ge-bildchen {
     width: 480px;
+    max-height: 232px;
     margin-top: 22px;
+  }
+
+  .ge-bildchen[src*="figuren/"] {
+    max-height: 156px;
   }
 
   .ge-datum {

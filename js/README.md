@@ -10,10 +10,10 @@ Diese Dateien machen aus den Inhalten die fertigen Seiten. Oben in jeder Datei s
 | `python/` | Modul 2.6.1: die Python-Werkstatt mit eigenem Python, Schildkröte, Futterroboter und Terrarium, dazu Struktogramme |
 | `praesentation/` | Modul 1.7: Aufträge in PowerPoint mit Folien-Check, Straßenbahnlinie über den Kacheln |
 | `textverarbeitung/` | Module 1.3 und 2.1.1: Aufträge in Word mit Word-Check, PDF-Check. Dazu Schaukasten und Tempokurve über den Kacheln von Modul 1.3 |
-| `tabelle/` | Modul 2.2.1: rechnet wie Excel, liest Excel-Dateien, prüft sie mit dem Excel-Check und zeichnet Datenflussdiagramme und Struktogramme |
+| `tabelle/` | Module 2.2.1 und 2.2.2: rechnet wie Excel, liest Excel-Dateien, prüft sie mit dem Excel-Check und zeichnet Datenflussdiagramme und Struktogramme |
 | `bilder/` | Modul 1.5: die Pixakothek mit Museumssaal und Ermittlungsakte über den Kacheln |
 | `rechner/` | Modul 1.8: das Café Kabelsalat mit dem eigenen PC über den Kacheln, Modellrechner, Dateimanager |
-| `geschichten/` | Module 1.4, 1.6, 1.9, 2.1.1, 2.2.1, 2.4.1, 2.4.2, 2.4.6, 2.6.1, 2.8.4 und 2.8.5: die Vogelpost, die Bienen-AG, der digitale Dschungel, die Eisdiele Kalte Flosse, der Gerichtssaal unterm Apfelbaum, die Murmelbahn, das Murmelrennen, das Erfinderwerk, die Reptilienstation, die Weltraum-AG der Mäuse und der Bau der Erdmännchen über den Kacheln |
+| `geschichten/` | Module 1.4, 1.6, 1.9, 2.1.1, 2.2.1, 2.2.2, 2.4.1, 2.4.2, 2.4.6, 2.6.1, 2.8.4 und 2.8.5: die Vogelpost, die Bienen-AG, der digitale Dschungel, die Eisdiele Kalte Flosse, der Gerichtssaal unterm Apfelbaum, das Leuchtfest an der Isar, die Murmelbahn, das Murmelrennen, das Erfinderwerk, die Reptilienstation, die Weltraum-AG der Mäuse und der Bau der Erdmännchen über den Kacheln |
 | `zeichnen/` | Modul 2.4.1: rechnet eckige Körper aus und zeichnet Raumbilder, Ansichten und Dreitafelbilder |
 | `projekt/` | Modul 2.8.5: die Projektmappe mit allen Blättern und das Prägewerk für den 3D-Drucker |
 | `produkt/` | Modul 2.4.6: die Produktakte mit allen Blättern und das Plakat |
@@ -175,6 +175,7 @@ Pythia versteht echtes Python, aber ohne Installation und ohne Internet: Alles h
 | `dschungel.js` | Modul 1.9: die 14 Stationen mit den Augen im Dunkeln und die Nachrichten auf Flos Handy |
 | `pola.js` | Modul 2.1.1: die Eisdiele mit dem Turm aus 14 Kugeln, die Gäste in der Schlange und was sie sagen, „Servieren!“, das Thermometer für das beste Tempo beim Tippen und der Meisterbrief |
 | `wiebke.js` | Modul 2.2.1: das Amtsgericht Apfelbaum mit der Waage und dem Regal für 14 Beweisstücke, was die Leute im Gericht sagen, „Urteil!“ und das Diplom der Verteidigung |
+| `hulda.js` | Modul 2.2.2: das Leuchtfest von 18:00 bis 4:30 Uhr, 14 Glühwürmchen, die Stunde für Stunde ein Bild an den Himmel malen, was die Gäste darin sehen, „Generalprobe!“ und der Gesellenbrief der Nachtwache |
 | `murmelbahn.js` | Modul 2.4.1: die Bahn aus 14 Teilen, erst als Bauplan, dann aus Holz, „Murmel los!“, Burgis Bautagebuch und der Meisterbrief |
 | `filomena.js` | Modul 2.4.2: die Rennstrecke am Olympiaberg mit 14 Teilen, „Rennen starten“ mit vier Murmeln, Filomenas Spinnbuch und das Faden-Diplom |
 | `edi.js` | Modul 2.4.6: das Erfinderwerk mit 14 Stationen am Fließband, „Band läuft!“ mit dem Einfall, der zum Produkt wird, der Stand des eigenen Produkts und das Erfinderpatent |
@@ -182,9 +183,9 @@ Pythia versteht echtes Python, aber ohne Installation und ohne Internet: Alles h
 | `justina.js` | Modul 2.8.4: die Webseite der Mäuse, die mit jeder Stunde ein Stück HTML oder CSS dazubekommt (Knopf `</>` zeigt den Code), die fünf Mäuse mit ihren Wünschen, „Testflug!“ vom Schulhof bis zum Mond und das Diplom |
 | `bau.js` | Modul 2.8.5: der Bau mit 14 Kammern, „Wachwechsel!“ mit vier Erdmännchen, die Tafel mit dem eigenen Projekt und die Urkunde |
 
-**Zeichen leichter oder schwerer verdienen:** In `geschichte.js` steht `GENUG = 0.7`. So viel muss man in einer Stunde lösen, damit sie zählt. Ab wann es die Urkunde gibt, steht in `vogelpost.js`, `bienen.js`, `dschungel.js`, `pola.js`, `wiebke.js` und `justina.js` bei `urkunde` hinter `ab`, in `murmelbahn.js`, `filomena.js`, `edi.js`, `pythia.js` und `bau.js` bei `AB`.
+**Zeichen leichter oder schwerer verdienen:** In `geschichte.js` steht `GENUG = 0.7`. So viel muss man in einer Stunde lösen, damit sie zählt. Ab wann es die Urkunde gibt, steht in `vogelpost.js`, `bienen.js`, `dschungel.js`, `pola.js`, `wiebke.js`, `hulda.js` und `justina.js` bei `urkunde` hinter `ab`, in `murmelbahn.js`, `filomena.js`, `edi.js`, `pythia.js` und `bau.js` bei `AB`.
 
-**Was ein Tier am Ende sagt:** In `vogelpost.js` bei `VOEGEL`, in `bienen.js` bei `KACHELN`, in `dschungel.js` bei `TIERE`, in `pola.js` bei `SORTEN` und `GAESTE`, in `wiebke.js` bei `BEWEISE` und `REDEN`, in `murmelbahn.js` und `filomena.js` bei `TEILE`, in `edi.js` bei `STATIONEN`, in `pythia.js` bei `TERRARIEN`, in `justina.js` bei `NEU`, in `bau.js` bei `KAMMERN`. Dort stehen auch die Zettel am Schwarzen Brett, die Nachrichten an Flo, das Bautagebuch und das Spinnbuch.
+**Was ein Tier am Ende sagt:** In `vogelpost.js` bei `VOEGEL`, in `bienen.js` bei `KACHELN`, in `dschungel.js` bei `TIERE`, in `pola.js` bei `SORTEN` und `GAESTE`, in `wiebke.js` bei `BEWEISE` und `REDEN`, in `hulda.js` bei `RATEN` und `REDEN`, in `murmelbahn.js` und `filomena.js` bei `TEILE`, in `edi.js` bei `STATIONEN`, in `pythia.js` bei `TERRARIEN`, in `justina.js` bei `NEU`, in `bau.js` bei `KAMMERN`. Dort stehen auch die Zettel am Schwarzen Brett, die Nachrichten an Flo, das Bautagebuch und das Spinnbuch.
 
 ## zeichnen
 
@@ -278,5 +279,5 @@ Die Produktakte funktioniert wie die Projektmappe aus Modul 2.8.5, nur gehört s
 ## Gut zu wissen
 
 - Die Seiten laden die Dateien in einer festen Reihenfolge, sie steht unten in jeder HTML-Datei.
-- Hinter jedem Namen steht dort eine Versionsnummer, zum Beispiel `?v=78`. Zählt man sie überall hoch, holen sich alle Browser sofort die neue Fassung. Ohne das dauert es bis zu zehn Minuten.
+- Hinter jedem Namen steht dort eine Versionsnummer, zum Beispiel `?v=79`. Zählt man sie überall hoch, holen sich alle Browser sofort die neue Fassung. Ohne das dauert es bis zu zehn Minuten.
 - Nichts wird verschickt. Auf dem Gerät speichern nur der Tippberg (Spielstand), die Linie 1.7 (Stempel), der Ardubot-Führerschein (Felder, Sterne, Programme), das Studio GBR (Aufträge, Tempo, Sterne), die Pixakothek (Bilder, Spuren), das Café Kabelsalat (Teile, Farben), die Vogelpost, die Bienen-AG, der Dschungel, die Murmelbahn, das Murmelrennen, das Erfinderwerk, die Weltraum-AG und der Bau (Stunden), die Eisdiele (Stunden, bestes Tempo), die Reptilienstation und die Python-Werkstatt (Sterne, Käfer, Programme, Projekt) und das Üben für die Mathematikprüfung (Fahnen) etwas, und auch das nur, wenn man das Häkchen dafür setzt. Mit dem Häkchen merkt sich `lernen/lernstand.js` auch angefangene Stunden. Steckt ein Modul in einem Lernpaket, geht der Stand an den ByCS-Kurs, und auf dem Gerät bleibt nichts. Videos von YouTube laden erst nach einem Klick.

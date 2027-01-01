@@ -295,7 +295,7 @@ const WIEBKE = (() => {
     urkunde: {
       ab: 12,
       knopf: "Diplom drucken",
-      haus: "Amtsgericht Apfelbaum, Schulhof der Georg-Büchner-Realschule, München",
+      haus: "Amtsgericht Apfelbaum, Schulhof der GBR, München",
       titel: "Diplom der Verteidigung",
       satz: (z, N) =>
         `hat in <b>${z} von ${N} Stunden</b> mit Excel bewiesen, dass Streifen kein Verbrechen sind.`,

@@ -36,6 +36,7 @@ const LERNSTAND = (() => {
     dschungel19: "{}",
     pola211: "{}",
     wiebke221: "{}",
+    hulda222: "{}",
     murmelbahn241: "{}",
     filomena242: "{}",
     edi246: "{}",

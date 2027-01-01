@@ -1,0 +1,451 @@
+/* Hulda passt auf: Übersicht von Modul 2.2.2. Das gemeinsame Gerüst (Code, letzte Seite, Urkunde) steht in geschichten.css,
+   die Spiele und die Karten in den Texten stehen in hulda-werkzeuge.css. Klassen der Übersicht beginnen mit hk-. */
+
+.hulda {
+  --hell: #ffe2b0;
+  --rand: #b65a06;
+}
+
+/* ---------- Die Isar bei Nacht ----------
+   Alle Maße hängen an der Breite der Szene: --e ist ein Tausendstel davon. Das Bild ist 1000 breit und 590 hoch, am Handy
+   500 breit und 700 hoch. --n ist die Zahl der geschafften Stunden, damit wandert der Mond. */
+.hk-rahmen {
+  container: hulda / inline-size;
+}
+
+.hk-szene {
+  position: relative;
+  aspect-ratio: 1000/590;
+  overflow: hidden;
+  background:
+    url(../bilder/hulda/himmel.svg) 50% 0 / 100% auto no-repeat,
+    linear-gradient(#1b2850 0, #2f4374 52%, #3b5288 78%);
+}
+
+.hk-szene > * {
+  --e: 0.1cqw;
+}
+
+.hk-szene[data-zeit="abend"] {
+  background:
+    url(../bilder/hulda/himmel.svg) 50% 0 / 100% auto no-repeat,
+    linear-gradient(#22305e 0, #4b4a86 36%, #a3648f 56%, #f08c5b 72%, #ffcf8f 84%);
+}
+
+.hk-szene[data-zeit="morgen"] {
+  background:
+    url(../bilder/hulda/himmel.svg) 50% 0 / 100% auto no-repeat,
+    linear-gradient(#1b2850 0, #33477d 50%, #8a78a8 70%, #f3b38a 82%);
+}
+
+.hk-boden {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: calc(220 * var(--e));
+  background: url(../bilder/hulda/boden.svg) 50% 100% / auto 100% no-repeat;
+}
+
+.hk-mond {
+  position: absolute;
+  top: calc((40 + (var(--n) - 7) * (var(--n) - 7) * 2.6) * var(--e));
+  left: calc((90 + var(--n) * 58) * var(--e));
+  width: calc(56 * var(--e));
+  aspect-ratio: 1;
+  border: 3px solid var(--ink);
+  border-radius: 50%;
+  background: radial-gradient(circle at 32% 36%, #ead98f 0 12%, transparent 13%) #fff6c9;
+  opacity: 0.9;
+}
+
+.hk-tor {
+  position: absolute;
+  bottom: calc(62 * var(--e));
+  left: calc(16 * var(--e));
+  width: calc(232 * var(--e));
+  height: auto;
+}
+
+.hk-buehne {
+  position: absolute;
+  right: calc(14 * var(--e));
+  bottom: calc(66 * var(--e));
+  width: calc(236 * var(--e));
+  height: auto;
+}
+
+/* ---------- Leuchtbild ---------- */
+.hk-bild {
+  position: absolute;
+  top: calc(68 * var(--e));
+  left: 50%;
+  width: calc(326 * var(--e));
+  aspect-ratio: 1;
+  translate: -50% 0;
+}
+
+.hk-linien {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.hk-linien path {
+  fill: none;
+  stroke: #ffe98a;
+  stroke-width: 1.1;
+  opacity: 0;
+  transition: opacity 0.35s;
+}
+
+.hk-linien .an {
+  opacity: 0.8;
+}
+
+.hk-umriss {
+  position: absolute;
+  top: -21.9%;
+  left: -10.25%;
+  width: 120.5%;
+  max-width: none;
+  opacity: 0;
+  transition: opacity 1.6s;
+}
+
+.fertig .hk-umriss {
+  opacity: 0.42;
+}
+
+.hk-licht {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  box-sizing: border-box;
+  width: calc(40 * var(--e));
+  height: calc(40 * var(--e));
+  border: 2.5px dashed #b9c6e6;
+  border-radius: 50%;
+  background: rgb(20 30 62 / 72%);
+  text-decoration: none;
+  translate: -50% -50%;
+}
+
+.hk-licht > b {
+  color: #fff;
+  font:
+    700 calc(17 * var(--e)) / 1 Poppins,
+    sans-serif;
+}
+
+.hk-licht.hier {
+  border: 3px solid var(--ink);
+  background: #ffd21f;
+  animation: hk-pulst 1.7s ease-in-out infinite;
+}
+
+.hk-licht.hier > b {
+  color: #11181b;
+}
+
+@keyframes hk-pulst {
+  50% {
+    box-shadow: 0 0 0 calc(9 * var(--e)) rgb(255 210 31 / 35%);
+  }
+}
+
+.hk-licht.da {
+  border: 0;
+  background: none;
+}
+
+.hk-licht.da > img {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: calc(66 * var(--e));
+  max-width: none;
+  height: auto;
+  margin: calc(-32 * var(--e)) 0 0 calc(-33 * var(--e));
+}
+
+.hk-licht.da > b {
+  position: relative;
+  top: calc(23 * var(--e));
+  left: calc(17 * var(--e));
+  padding: calc(1 * var(--e)) calc(5 * var(--e));
+  border: 2px solid var(--ink);
+  border-radius: 20px;
+  background: #fff;
+  color: #11181b;
+  font-size: calc(13 * var(--e));
+  line-height: 1.3;
+}
+
+.hk-licht:hover {
+  scale: 1.13;
+}
+
+.hk-licht:focus-visible {
+  outline: 3px solid #fff;
+}
+
+.fertig .hk-licht.da > img {
+  animation: hk-schwebt 2.6s ease-in-out infinite;
+}
+
+.fertig .hk-licht:nth-child(even) > img {
+  animation-delay: -1.3s;
+}
+
+@keyframes hk-schwebt {
+  50% {
+    transform: translateY(-9%);
+  }
+}
+
+/* ---------- Figuren ---------- */
+.inhalt .hk-figur,
+.hulda .hk-figur {
+  position: absolute;
+  min-width: 0;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  line-height: 0;
+  cursor: pointer;
+  translate: -50% 0;
+}
+
+.hk-figur > img {
+  width: auto;
+  height: 100%;
+}
+
+.hk-figur:hover > img {
+  filter: brightness(1.08);
+}
+
+.hk-figur:focus-visible {
+  border-radius: 8px;
+  outline: 3px solid #fff;
+}
+
+.hulda .hk-hulda {
+  bottom: calc(10 * var(--e));
+  left: calc(118 * var(--e));
+  height: calc(206 * var(--e));
+}
+
+.hulda .hk-hannes {
+  bottom: calc(8 * var(--e));
+  left: calc(284 * var(--e));
+  height: calc(168 * var(--e));
+}
+
+.hulda .hk-lumi {
+  bottom: calc(6 * var(--e));
+  left: calc(456 * var(--e));
+  height: calc(122 * var(--e));
+}
+
+.hulda .hk-ego {
+  bottom: calc(8 * var(--e));
+  left: calc(742 * var(--e));
+  height: calc(146 * var(--e));
+}
+
+.hulda .hk-knete {
+  bottom: calc(6 * var(--e));
+  left: calc(894 * var(--e));
+  height: calc(126 * var(--e));
+}
+
+.hk-uhr {
+  position: absolute;
+  top: calc(18 * var(--e));
+  left: calc(20 * var(--e));
+  margin: 0;
+  padding: calc(5 * var(--e)) calc(15 * var(--e));
+  border: 3px solid var(--ink);
+  border-radius: 12px;
+  background: #22303b;
+  color: #9ee37c;
+  font-size: max(14px, calc(17 * var(--e)));
+}
+
+.hk-uhr b {
+  font-size: max(20px, calc(27 * var(--e)));
+}
+
+.hulda .hk-los {
+  position: absolute;
+  bottom: calc(16 * var(--e));
+  left: calc(594 * var(--e));
+  min-height: 46px;
+  border: 3px solid var(--ink);
+  background: #ffd21f;
+  color: #11181b;
+  font-size: clamp(16px, calc(19 * var(--e)), 22px);
+  translate: -50% 0;
+}
+
+.hulda .hk-los:disabled {
+  opacity: 0.55;
+}
+
+/* ---------- Wer gerade spricht ---------- */
+.hk-rede {
+  display: grid;
+  grid-template-columns: 76px minmax(0, 1fr);
+  gap: 16px;
+  align-items: center;
+  min-height: 82px;
+  padding: 6px 20px;
+  border-top: 4px solid var(--ink);
+  background: #ffe9c4;
+}
+
+.hk-rede img {
+  display: block;
+  width: 76px;
+  height: 74px;
+  object-fit: contain;
+}
+
+.hulda .hk-rede p {
+  max-width: none;
+  margin: 0;
+  font-size: 18.5px;
+  line-height: 1.42;
+}
+
+.hk-dazu h4 {
+  margin: 0 0 8px;
+}
+
+.hulda .hk-dazu ul {
+  margin: 0 0 14px;
+  padding-left: 22px;
+}
+
+.hulda .hk-dazu li {
+  margin: 0 0 4px;
+}
+
+/* ---------- Handy: hoch statt breit ---------- */
+@container hulda (max-width: 640px) {
+  .hk-szene {
+    aspect-ratio: 500/744;
+  }
+
+  .hk-szene > * {
+    --e: 0.2cqw;
+  }
+
+  .hk-szene,
+  .hk-szene[data-zeit] {
+    background-size:
+      auto 74%,
+      auto;
+  }
+
+  .hk-tor {
+    left: calc(-34 * var(--e));
+    bottom: calc(96 * var(--e));
+    width: calc(178 * var(--e));
+  }
+
+  .hk-buehne {
+    right: calc(-34 * var(--e));
+    bottom: calc(98 * var(--e));
+    width: calc(178 * var(--e));
+  }
+
+  .hk-mond {
+    left: calc((26 + var(--n) * 30) * var(--e));
+    top: calc((20 + (var(--n) - 7) * (var(--n) - 7) * 1.4) * var(--e));
+    width: calc(44 * var(--e));
+  }
+
+  .hk-bild {
+    top: calc(96 * var(--e));
+    width: calc(388 * var(--e));
+  }
+
+  .hk-licht {
+    width: calc(50 * var(--e));
+    height: calc(50 * var(--e));
+  }
+
+  .hk-licht > b {
+    font-size: calc(21 * var(--e));
+  }
+
+  .hk-licht.da > img {
+    width: calc(80 * var(--e));
+    margin: calc(-39 * var(--e)) 0 0 calc(-40 * var(--e));
+  }
+
+  .hk-licht.da > b {
+    top: calc(27 * var(--e));
+    left: calc(20 * var(--e));
+    font-size: calc(16 * var(--e));
+  }
+
+  .hulda .hk-hulda {
+    left: calc(74 * var(--e));
+    bottom: calc(66 * var(--e));
+    height: calc(140 * var(--e));
+  }
+
+  .hulda .hk-hannes {
+    left: calc(186 * var(--e));
+    bottom: calc(66 * var(--e));
+    height: calc(114 * var(--e));
+  }
+
+  .hulda .hk-lumi {
+    left: calc(276 * var(--e));
+    bottom: calc(68 * var(--e));
+    height: calc(88 * var(--e));
+  }
+
+  .hulda .hk-ego {
+    left: calc(366 * var(--e));
+    bottom: calc(66 * var(--e));
+    height: calc(104 * var(--e));
+  }
+
+  .hulda .hk-knete {
+    left: calc(454 * var(--e));
+    bottom: calc(66 * var(--e));
+    height: calc(84 * var(--e));
+  }
+
+  .hk-uhr {
+    top: calc(12 * var(--e));
+    left: calc(12 * var(--e));
+  }
+
+  .hulda .hk-los {
+    bottom: calc(8 * var(--e));
+    left: 50%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hk-licht,
+  .hk-licht img {
+    animation: none !important;
+  }
+
+  .hk-linien path,
+  .hk-umriss {
+    transition: none;
+  }
+}

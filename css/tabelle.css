@@ -481,6 +481,32 @@
   fill: #a5140d;
 }
 
+/* Mehrseitige Auswahl, mit freien Feldern zum Anklicken */
+.pl-faelle .st-fall {
+  fill: #fff3c4;
+  stroke: var(--ink);
+  stroke-width: 3;
+}
+
+.pl-faelle [data-f] {
+  cursor: pointer;
+}
+
+.pl-faelle text {
+  pointer-events: none;
+}
+
+.pl-faelle .st-frei {
+  fill: #e3f3e7;
+  stroke: #1f7a3d;
+}
+
+.pl-faelle [data-f]:focus-visible {
+  outline: none;
+  stroke: #b0408f;
+  stroke-width: 5;
+}
+
 .ab-start,
 .ab-raute,
 .ab-aus {

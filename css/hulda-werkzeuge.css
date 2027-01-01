@@ -1,0 +1,1618 @@
+/* Spiele von Modul 2.2.2 (js/werkzeuge/werkzeuge-2-2-2.js und werkzeuge-2-2-2-daten.js) und die Karten in den Texten.
+   Alle Klassen beginnen mit hu-. Tabellen, Formeln und Pläne: tabelle.css, Bausteine: spielkasten.css, Chips und Knöpfe:
+   wiebke-werkzeuge.css. Jedes Spiel richtet sich nach seinem Platz (@container spiel), Regeln dafür stehen unten. */
+
+.w222 {
+  --gelb: #ffe066;
+  --orange: #ffb366;
+  --gruen: #b9e6a3;
+  --nachtblau: #1d2b4f;
+}
+
+.w222 b.ja {
+  color: #216b10;
+}
+
+.w222 b.nein {
+  color: #a5140d;
+}
+
+/* ---------- Zwei Wachen ---------- */
+.hu-wachen {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 18px 24px;
+  align-items: center;
+}
+
+.hu-wachen + .sp-fuss .sp-stand {
+  max-width: 310px;
+}
+
+.hu-tor {
+  display: grid;
+  grid-template-columns: minmax(92px, 1fr) minmax(0, 138px) minmax(92px, 1fr);
+  gap: 4px;
+  align-items: end;
+  padding: 14px 9px 10px;
+  border: var(--rand);
+  border-radius: 18px;
+  background: linear-gradient(#223560 0 74%, #4f7f3a 74%);
+}
+
+.hu-tor.eine {
+  grid-template-columns: minmax(92px, 1fr) minmax(0, 170px) minmax(92px, 1fr);
+}
+
+.hu-wache {
+  display: grid;
+  justify-items: center;
+  align-content: end;
+}
+
+.hu-wache[hidden] {
+  display: none;
+}
+
+.hu-wache img {
+  width: 100%;
+  max-width: 168px;
+  height: auto;
+}
+
+.hu-wache p {
+  box-sizing: border-box;
+  width: 100%;
+  margin: 4px 0 0;
+  padding: 4px 2px 6px;
+  border: 2.5px solid var(--ink);
+  border-radius: 10px;
+  background: #fff;
+  line-height: 1.2;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.hu-wache small {
+  display: block;
+  font-size: 13.5px;
+  letter-spacing: -0.02em;
+}
+
+.hu-wtafel {
+  max-width: 372px;
+}
+
+.hu-torbild {
+  display: block;
+  width: 100%;
+}
+
+.hu-torbild path {
+  fill: #b98350;
+  stroke: #11181b;
+  stroke-width: 3.4;
+  stroke-linejoin: round;
+}
+
+.hu-torbild .hu-weg {
+  fill: #ffe98a;
+  stroke: none;
+}
+
+.hu-fluegel {
+  transition: transform 0.35s ease-in-out;
+}
+
+.hu-fluegel.l {
+  transform-origin: 14px 100px;
+}
+
+.hu-fluegel.r {
+  transform-origin: 136px 100px;
+}
+
+.hu-tor.auf222 .hu-fluegel {
+  transform: scaleX(0.16);
+}
+
+.inhalt .hu-wahr {
+  width: auto;
+  margin: 6px 0 0;
+  border: var(--rand);
+  border-collapse: separate;
+  border-spacing: 0;
+  border-radius: 12px;
+  background: #fff;
+  font-size: 17px;
+  overflow: hidden;
+}
+
+.inhalt .hu-wahr th,
+.inhalt .hu-wahr td {
+  height: 46px;
+  padding: 4px 7px;
+  border: 0;
+  border-bottom: 1px solid #c3ccd1;
+  background: #fff;
+  font-weight: 700;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.inhalt .hu-wahr th {
+  height: 38px;
+  border-bottom: 2px solid var(--ink);
+  font-size: 15.5px;
+  background: #ffe2b0;
+  color: #11181b;
+}
+
+.inhalt .hu-wahr td.ja {
+  color: #216b10;
+}
+
+.inhalt .hu-wahr td.nein {
+  color: #a5140d;
+}
+
+.inhalt .hu-wahr .hier td {
+  background: #fff6c9;
+}
+
+.inhalt .hu-wahr button {
+  min-width: 64px;
+  min-height: 38px;
+  margin: 0 1px;
+  padding: 2px 6px;
+  border: 2.5px solid var(--ink);
+  border-radius: 10px;
+  background: #fff;
+  color: #11181b;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.inhalt .hu-wahr button:hover:not(:disabled) {
+  background: #ffe98a;
+}
+
+.inhalt .hu-wahr button:disabled {
+  background: #eceff0;
+  color: #69757b;
+}
+
+/* ---------- Am Tor ---------- */
+.hu-einlass {
+  display: grid;
+  grid-template-columns: minmax(260px, 0.8fr) minmax(0, 1.2fr);
+  gap: 16px 34px;
+  align-items: center;
+}
+
+.hu-gast {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  padding: 12px 14px 14px;
+  border: var(--rand);
+  border-radius: 18px;
+  background: linear-gradient(#223560 0 46%, #4f7f3a 46%);
+  transition: background-color 0.3s;
+}
+
+.hu-gast > img {
+  height: 132px;
+}
+
+.hu-gast .hu-name {
+  margin: 4px 0 6px;
+  padding: 1px 14px;
+  border: 2.5px solid var(--ink);
+  border-radius: 9px;
+  background: #fff;
+}
+
+.hu-gast.rein {
+  box-shadow: 0 0 0 5px #6bbf3a;
+}
+
+.hu-gast.raus {
+  box-shadow: 0 0 0 5px #d3493f;
+}
+
+.hu-gast .hu-ruf {
+  box-sizing: border-box;
+  width: 100%;
+  margin: 0 0 6px;
+  padding: 6px 12px;
+  border: 2.5px solid var(--ink);
+  border-radius: 12px;
+  background: #fff;
+  font-size: 16px;
+  line-height: 1.3;
+  text-align: center;
+}
+
+.hu-rechnung p {
+  margin: 0 0 6px;
+}
+
+.hu-rechnung {
+  margin-bottom: 14px;
+  padding: 10px 16px 6px;
+  border: var(--rand);
+  border-radius: 14px;
+  background: #fff;
+}
+
+.hu-schritt {
+  padding-top: 5px;
+  border-top: 1px dashed #98a4ab;
+  animation: hu-da 0.3s calc(var(--n, 0) * 0.35s) both;
+}
+
+@keyframes hu-da {
+  from {
+    opacity: 0;
+  }
+}
+
+/* ---------- Leuchtwand ---------- */
+.hu-lw {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(290px, 1fr);
+  gap: 16px 34px;
+  align-items: center;
+}
+
+.hu-wand {
+  display: grid;
+  grid-template-columns: 26px repeat(10, 1fr);
+  gap: 5px;
+  align-items: center;
+  padding: 10px 16px 16px 8px;
+  border: var(--rand);
+  border-radius: 18px;
+  background: var(--nachtblau);
+}
+
+.hu-wand > b {
+  color: #fff;
+  font-size: 15px;
+  text-align: center;
+}
+
+.hu-wand > span {
+  display: block;
+  box-sizing: border-box;
+  aspect-ratio: 1;
+  border: 3px solid #33467a;
+  border-radius: 50%;
+  background: #16213f;
+}
+
+.hu-wand > .soll {
+  border: 3px dashed #ffe98a;
+}
+
+.hu-wand > .soll.an {
+  border: 3px solid #fff6c9;
+  background: #ffe34d;
+  box-shadow: 0 0 12px 3px rgb(255 227 77 / 75%);
+}
+
+.hu-wand > .an:not(.soll) {
+  border-color: #ffd0c9;
+  background: #e0574b;
+}
+
+.hu-lwform p {
+  margin: 0 0 8px;
+  font-weight: 700;
+}
+
+.hu-lwteil,
+.hu-lwart {
+  display: flex;
+  gap: 8px;
+}
+
+.hu-lwart {
+  margin: 8px 0 8px 26px;
+}
+
+.inhalt .hu-lwform select {
+  min-height: 46px;
+  padding: 3px 10px;
+  border: 2.5px solid var(--ink);
+  border-radius: 10px;
+  background: #fff;
+  color: #11181b;
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.inhalt .hu-lwart select {
+  background: #ffe2b0;
+}
+
+.hu-lwf {
+  margin: 12px 0;
+}
+
+/* ---------- Türkette ---------- */
+.hu-tueren {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  justify-content: center;
+  gap: 10px 6px;
+}
+
+.inhalt .hu-tuer {
+  display: flex;
+  flex: 1 1 150px;
+  flex-direction: column;
+  align-items: center;
+  box-sizing: border-box;
+  max-width: 218px;
+  padding: 10px 8px 12px;
+  border: var(--rand);
+  border-radius: 16px 16px 6px 6px;
+  background: linear-gradient(#223560 0 102px, #e5c396 102px);
+  color: #11181b;
+  font-size: 17px;
+  text-align: center;
+}
+
+.hu-tuer > img {
+  height: 92px;
+}
+
+.hu-frage {
+  box-sizing: border-box;
+  display: grid;
+  place-content: center;
+  width: 100%;
+  min-height: 52px;
+  margin: 6px 0;
+  padding: 3px 6px;
+  border: 2.5px solid var(--ink);
+  border-radius: 9px;
+  background: #fff;
+  font-size: 16.5px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.hu-band {
+  padding: 2px 18px;
+  border: 2.5px solid var(--ink);
+  border-radius: 20px;
+  font-weight: 700;
+}
+
+.b-gelb .hu-band,
+.inhalt td.b-gelb {
+  background: #ffe066;
+}
+
+.b-orange .hu-band,
+.inhalt td.b-orange {
+  background: #ffb366;
+}
+
+.b-grün .hu-band,
+.inhalt td.b-grün {
+  background: #b9e6a3;
+}
+
+.b-blau .hu-band,
+.inhalt td.b-blau {
+  background: #aed8f2;
+}
+
+.inhalt button.hu-tuer:hover {
+  box-shadow: 0 0 0 4px #ffe066;
+}
+
+.inhalt .hu-tuer.da {
+  box-shadow: 0 0 0 5px #6bbf3a;
+}
+
+.hu-nein {
+  position: relative;
+  align-self: center;
+  padding: 0 16px 0 4px;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.hu-nein::after {
+  content: "";
+  position: absolute;
+  top: calc(50% - 7px);
+  right: 0;
+  border: 7px solid transparent;
+  border-left: 11px solid var(--ink);
+  border-right: 0;
+}
+
+.hu-schieb {
+  display: flex;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.inhalt .hu-schieb button {
+  min-width: 46px;
+  min-height: 40px;
+  padding: 0;
+  border: 2.5px solid var(--ink);
+  border-radius: 10px;
+  background: #fff;
+  color: #11181b;
+  font-size: 17px;
+}
+
+.inhalt .hu-schieb button:disabled {
+  opacity: 0.3;
+}
+
+.hu-wartet {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 12px 24px;
+  min-height: 92px;
+  margin-top: 14px;
+}
+
+.hu-token {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 6px 20px 6px 12px;
+  border: var(--rand);
+  border-radius: 16px;
+  background: #fff3b0;
+}
+
+.hu-token img {
+  height: 78px;
+}
+
+.hu-token p {
+  margin: 0;
+  font-size: 18.5px;
+}
+
+.inhalt .hu-proben {
+  width: auto;
+  margin: 0;
+  border: var(--rand);
+  border-collapse: separate;
+  border-spacing: 0;
+  border-radius: 12px;
+  background: #fff;
+  overflow: hidden;
+}
+
+.inhalt .hu-proben th,
+.inhalt .hu-proben td {
+  height: 34px;
+  padding: 2px 13px;
+  border: 0;
+  border-right: 1px solid #c3ccd1;
+  border-bottom: 1px solid #c3ccd1;
+  color: #11181b;
+  font-size: 16px;
+  font-weight: 700;
+  text-align: center;
+}
+
+.inhalt .hu-proben th {
+  background: #eef2f4;
+  text-align: left;
+}
+
+.inhalt .hu-proben td.falsch {
+  outline: 3px dashed #b3261e;
+  outline-offset: -3px;
+}
+
+/* ---------- Theke ---------- */
+.hu-theke-bild {
+  margin: 0 0 14px;
+}
+
+.hu-zettel {
+  max-width: 660px;
+  margin: 0 0 12px;
+  padding: 10px 18px;
+  border: var(--rand);
+  border-radius: 4px;
+  background: #fffbe0;
+  font-family: "Comic Relief", "Comic Sans MS", cursive;
+  font-size: 18px;
+  line-height: 1.45;
+  rotate: -0.6deg;
+}
+
+/* ---------- Suchlauf ---------- */
+.hu-such {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 16px 34px;
+  align-items: center;
+}
+
+.inhalt .hu-such .xt-blatt td.hu-licht {
+  background: #ffe98a;
+  box-shadow: inset 0 0 0 3px #e09a00;
+}
+
+.hu-such-f {
+  margin: 0 0 10px;
+}
+
+.hu-teile {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 3px 14px;
+  margin: 0 0 14px;
+  font-size: 16.5px;
+}
+
+.hu-teile dt {
+  font: 700 16.5px/1.5 var(--fest);
+}
+
+.hu-teile dd {
+  margin: 0;
+}
+
+.inhalt .hu-nv {
+  min-height: 48px;
+  padding: 6px 16px;
+  border: var(--rand);
+  border-radius: 12px;
+  background: #fff;
+  color: #11181b;
+  font-size: 17px;
+}
+
+.inhalt .hu-nv:hover {
+  background: #ffe98a;
+}
+
+/* ---------- Zaun ---------- */
+.hu-zaun {
+  display: grid;
+  grid-template-columns: minmax(260px, 0.75fr) minmax(0, 1.25fr);
+  gap: 16px 32px;
+  align-items: start;
+}
+
+.hu-dialog {
+  display: grid;
+  gap: 10px;
+  padding: 12px 18px 18px;
+  border: var(--rand);
+  border-radius: 14px;
+  background: #eef2f4;
+}
+
+.inhalt .hu-dialog h4 {
+  margin: 0 0 2px;
+  padding-bottom: 7px;
+  border-bottom: 2px solid #98a4ab;
+  font-size: 18px;
+}
+
+.hu-dialog label {
+  display: grid;
+  gap: 3px;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.inhalt .hu-dialog select,
+.inhalt .hu-dialog input {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 42px;
+  padding: 3px 12px;
+  border: 2.5px solid var(--ink);
+  border-radius: 9px;
+  background: #fff;
+  color: #11181b;
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.hu-dialog .laden {
+  justify-self: start;
+  margin-top: 4px;
+}
+
+.hu-wuerfe {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(128px, 1fr));
+  gap: 12px;
+}
+
+.hu-wurf {
+  display: grid;
+  gap: 1px;
+  padding: 9px 8px 10px;
+  border: var(--rand);
+  border-radius: 12px;
+  background: #fff;
+  text-align: center;
+}
+
+.hu-wurf b {
+  font: 700 21px/1.25 var(--schrift);
+  overflow-wrap: anywhere;
+}
+
+.hu-wurf small {
+  font-size: 15px;
+}
+
+.hu-wurf.darf {
+  border-color: #2f8a18;
+}
+
+.hu-wurf.unsinn {
+  border-style: dashed;
+}
+
+.hu-wurf.durch {
+  background: #c9ecb6;
+  animation: hu-durch 0.35s calc(var(--n) * 0.1s) both;
+}
+
+.hu-wurf.ab {
+  background: #dfe5e8;
+  animation: hu-ab 0.35s calc(var(--n) * 0.1s) both;
+}
+
+.hu-wurf.falsch {
+  outline: 4px dashed #b3261e;
+  outline-offset: 2px;
+}
+
+@keyframes hu-durch {
+  from {
+    opacity: 0.2;
+    transform: translateY(-16px);
+  }
+}
+
+@keyframes hu-ab {
+  40% {
+    transform: translateY(10px) rotate(3deg);
+  }
+
+  70% {
+    transform: translateY(-7px) rotate(-2deg);
+  }
+}
+
+.hu-zaunbild .xt-ruf {
+  margin: 20px 0 0;
+}
+
+/* ---------- Hannes-Test ---------- */
+.hu-test222 {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 16px 28px;
+  align-items: center;
+}
+
+.inhalt .hu-test222 .xt-blatt td > button {
+  position: relative;
+  min-width: 88px;
+  min-height: 42px;
+  padding-right: 32px;
+  cursor: pointer;
+}
+
+/* Das Schloss ist gezeichnet: Bügel und Kasten */
+.hu-test222 td.zu222 > button::after,
+.hu-test222 td.auf222 > button::after {
+  content: "";
+  position: absolute;
+  top: 11px;
+  right: 8px;
+  width: 16px;
+  height: 20px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 20'%3E%3Cpath d='M4 9V6a4 4 0 0 1 8 0v3' fill='none' stroke='%2311181b' stroke-width='2.4'/%3E%3Crect x='1.2' y='9' width='13.6' height='10' rx='2' fill='%23f2c230' stroke='%2311181b' stroke-width='2'/%3E%3C/svg%3E")
+    center / contain no-repeat;
+  opacity: 0.4;
+}
+
+.hu-test222.schutz td.zu222 > button::after {
+  opacity: 1;
+}
+
+.hu-test222 td.auf222 > button::after {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 20'%3E%3Cpath d='M1.6 9V5.4a3.6 3.6 0 0 1 7.2 0' fill='none' stroke='%2311181b' stroke-width='2.2'/%3E%3Crect x='1.2' y='9' width='13.6' height='10' rx='2' fill='%239ed37c' stroke='%2311181b' stroke-width='2'/%3E%3C/svg%3E");
+  opacity: 1;
+}
+
+.inhalt .hu-test222 td.leer222 > button {
+  cursor: default;
+}
+
+.inhalt .hu-schalter {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 0 0 14px;
+  font-size: 18.5px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.hu-schalter input {
+  position: absolute;
+  opacity: 0;
+}
+
+.hu-schalter span {
+  position: relative;
+  display: block;
+  flex: none;
+  box-sizing: border-box;
+  width: 72px;
+  height: 36px;
+  border: var(--rand);
+  border-radius: 20px;
+  background: #cfd7db;
+  transition: background-color 0.2s;
+}
+
+.hu-schalter span::after {
+  content: "";
+  position: absolute;
+  top: 3px;
+  left: 4px;
+  box-sizing: border-box;
+  width: 24px;
+  height: 24px;
+  border: 2.5px solid var(--ink);
+  border-radius: 50%;
+  background: #fff;
+  transition: left 0.2s;
+}
+
+.hu-schalter input:checked + span {
+  background: #6bbf3a;
+}
+
+.hu-schalter input:checked + span::after {
+  left: 38px;
+}
+
+.hu-schalter input:focus-visible + span {
+  outline: 4px solid #b0408f;
+  outline-offset: 2px;
+}
+
+/* ---------- Nachtuhr ---------- */
+.hu-nacht {
+  display: grid;
+  grid-template-columns: minmax(200px, 0.8fr) minmax(0, 1.2fr);
+  gap: 14px 36px;
+  align-items: center;
+}
+
+.hu-ring svg {
+  display: block;
+  width: 100%;
+  max-width: 310px;
+  margin: 0 auto;
+}
+
+.hu-ring .tag {
+  fill: #cdeaf8;
+}
+
+.hu-ring .nacht {
+  fill: #2b3c6d;
+}
+
+.hu-ring .rand {
+  fill: none;
+  stroke: #11181b;
+  stroke-width: 6;
+}
+
+.hu-ring .strich {
+  stroke: #11181b;
+  stroke-width: 3;
+}
+
+.hu-ring text {
+  fill: #11181b;
+  font: 700 17px var(--schrift);
+  text-anchor: middle;
+}
+
+.hu-ring .dunkel {
+  fill: #fff;
+}
+
+.hu-ring .mitternacht {
+  stroke: #ffe34d;
+  stroke-width: 6;
+}
+
+.hu-ring .null {
+  display: none;
+}
+
+.hu-ring .bogen {
+  fill: none;
+  stroke: #ffb000;
+  stroke-width: 17;
+  stroke-linecap: round;
+}
+
+.hu-ring .von,
+.hu-ring .bis {
+  fill: #fff;
+  stroke: #11181b;
+  stroke-width: 4;
+}
+
+.hu-ring .bis {
+  fill: #e0574b;
+}
+
+.hu-ring .mitte1,
+.hu-ring .mitte2 {
+  paint-order: stroke;
+  stroke: #fff;
+  stroke-width: 7px;
+  font-size: 27px;
+}
+
+.hu-ring .mitte2 {
+  font-size: 20px;
+}
+
+.hu-nacht-rechnung p {
+  margin: 0 0 6px;
+}
+
+.hu-nacht-rechnung:not(:empty) {
+  margin-top: 14px;
+  padding: 10px 16px 6px;
+  border: var(--rand);
+  border-radius: 14px;
+  background: #fff;
+}
+
+.hu-dauer label {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-weight: 700;
+}
+
+.hu-ergebnis {
+  margin: 0;
+  font-size: 30px;
+  font-weight: 800;
+}
+
+/* ---------- Filter-Detektiv ---------- */
+.inhalt .hu-gaeste {
+  width: 100%;
+  overflow: visible;
+}
+
+.inhalt .hu-gaeste th {
+  position: relative;
+  padding: 0;
+}
+
+.inhalt .hu-gaeste th:first-child,
+.inhalt .hu-gaeste th:first-child > button {
+  border-radius: 9px 0 0 0;
+}
+
+.inhalt .hu-gaeste th:last-child,
+.inhalt .hu-gaeste th:last-child > button {
+  border-radius: 0 9px 0 0;
+}
+
+.inhalt .hu-gaeste th > button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 9px;
+  width: 100%;
+  min-height: 40px;
+  padding: 3px 9px 3px 14px;
+  border: 0;
+  border-radius: 0;
+  background: #ffe2b0;
+  color: #11181b;
+  font: 700 16.5px/1.3 var(--schrift);
+}
+
+.inhalt .hu-gaeste th > button i {
+  padding: 0 5px;
+  border: 2px solid var(--ink);
+  border-radius: 6px;
+  background: #fff;
+  font-size: 15px;
+  font-style: normal;
+  line-height: 1.2;
+}
+
+.inhalt .hu-gaeste th > button.an i {
+  background: #6bbf3a;
+}
+
+.inhalt .hu-gaeste th > button:hover {
+  background: #ffcf85;
+}
+
+.inhalt .hu-gaeste td {
+  height: 28px;
+}
+
+.hu-menue {
+  position: absolute;
+  z-index: 5;
+  top: calc(100% + 2px);
+  left: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 10px;
+  box-sizing: border-box;
+  width: max-content;
+  min-width: 190px;
+  max-width: 270px;
+  padding: 12px 14px;
+  border: var(--rand);
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 8px 18px rgb(17 24 27 / 30%);
+  text-align: left;
+}
+
+.hu-gaeste th:nth-last-child(-n + 2) .hu-menue {
+  right: 0;
+  left: auto;
+}
+
+.hu-menue label {
+  display: flex;
+  flex: 1 0 100%;
+  align-items: center;
+  gap: 9px;
+  font: 400 16.5px/1.25 var(--schrift);
+  cursor: pointer;
+}
+
+.inhalt .hu-menue input[type="checkbox"] {
+  width: 20px;
+  height: 20px;
+  margin: 0;
+  accent-color: #1f7a3d;
+}
+
+.inhalt .hu-menue select,
+.inhalt .hu-menue input[type="text"] {
+  box-sizing: border-box;
+  flex: 1 0 100%;
+  width: 100%;
+  min-height: 42px;
+  padding: 3px 10px;
+  border: 2.5px solid var(--ink);
+  border-radius: 9px;
+  background: #fff;
+  font-size: 16.5px;
+  font-weight: 700;
+}
+
+.inhalt .hu-menue button {
+  min-height: 40px;
+  padding: 3px 16px;
+  font-size: 16px;
+}
+
+.inhalt .hu-menue .hu-alle {
+  border: 2.5px solid var(--ink);
+  border-radius: 10px;
+  background: #fff;
+  color: #11181b;
+  font-weight: 700;
+}
+
+.hu-zaehlt {
+  margin: 8px 0 0;
+  font-weight: 700;
+}
+
+.inhalt .hu-gaeste .taeter222 td {
+  background: #ffe34d;
+  font-weight: 700;
+}
+
+.hu-filterblatt {
+  min-height: 300px;
+}
+
+/* ---------- Taschenlampe ---------- */
+/* Die kleinsten Werte stehen links, dort ist über den Säulen immer Platz für die beiden Anzeigen */
+.hu-lampe {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 14px;
+}
+
+.hu-saeulen {
+  display: flex;
+  align-items: flex-end;
+  gap: 5px;
+  height: 236px;
+  padding: 12px 12px 8px;
+  border: var(--rand);
+  border-radius: 18px;
+  background: var(--nachtblau);
+  color: #fff;
+}
+
+.hu-saeule {
+  hyphens: manual;
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  min-width: 0;
+  height: 100%;
+  font-size: 14.5px;
+  line-height: 1.2;
+  text-align: center;
+}
+
+.hu-saeule b {
+  font-size: 15.5px;
+}
+
+.hu-saeule i {
+  display: block;
+  flex: 0 1 auto;
+  box-sizing: border-box;
+  width: 68%;
+  max-height: calc(100% - 42px);
+  border: 2.5px solid #fff6c9;
+  border-radius: 8px 8px 0 0;
+  background: #ffe34d;
+}
+
+.hu-saeule.hannes i {
+  border-color: #ffd0c9;
+  background: #ff8a3d;
+}
+
+.hu-saeule.mitte222 span {
+  outline: 2.5px solid #9ed37c;
+  border-radius: 5px;
+}
+
+/* Platz für zwei Zeilen, damit alle Säulen auf derselben Höhe beginnen */
+.hu-saeule span {
+  flex: none;
+  box-sizing: border-box;
+  height: 38px;
+  max-width: 100%;
+  padding: 1px 2px 0;
+}
+
+.hu-lampe-werte {
+  position: absolute;
+  top: 16px;
+  left: 18px;
+  display: flex;
+  gap: 12px;
+}
+
+.hu-lampe-werte p {
+  min-width: 116px;
+  margin: 0;
+  padding: 4px 12px 5px;
+  border: var(--rand);
+  border-radius: 12px;
+  background: #fff;
+  text-align: center;
+}
+
+.hu-lampe-werte .hu-md {
+  background: #dff3d3;
+}
+
+.hu-lampe-werte small {
+  display: block;
+  font-size: 16px;
+}
+
+.hu-lampe-werte b {
+  font: 700 28px/1.15 var(--schrift);
+}
+
+.hu-regler {
+  font-weight: 700;
+}
+
+.hu-regler[hidden] {
+  display: none;
+}
+
+.inhalt .hu-regler input {
+  display: block;
+  width: 100%;
+  height: 34px;
+  margin: 0;
+  accent-color: #e07a1a;
+}
+
+/* ---------- Münzrollen ---------- */
+.hu-rollen {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  gap: 16px 34px;
+  align-items: center;
+}
+
+.hu-tisch222 {
+  display: grid;
+  gap: 10px;
+  align-content: center;
+  min-height: 210px;
+  padding: 14px 18px;
+  border: var(--rand);
+  border-radius: 18px;
+  background: #e5c396;
+}
+
+.hu-tisch222 p {
+  margin: 0;
+  font-weight: 700;
+  text-align: center;
+}
+
+.hu-haufen {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 3px;
+}
+
+.hu-haufen i {
+  box-sizing: border-box;
+  width: 15px;
+  height: 15px;
+  border: 2px solid #11181b;
+  border-radius: 50%;
+  background: #f2c230;
+}
+
+.hu-rollenreihe {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}
+
+.hu-rolle {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 74px;
+  border: var(--rand);
+  border-radius: 10px;
+  background: repeating-linear-gradient(#f7d56a 0 7px, #d9a51c 7px 9px);
+  animation: hu-durch 0.3s calc(var(--n) * 0.12s) both;
+}
+
+.hu-rolle b {
+  padding: 0 5px;
+  border: 2px solid var(--ink);
+  border-radius: 6px;
+  background: #fff;
+}
+
+.hu-rform {
+  display: grid;
+  gap: 12px;
+  justify-items: start;
+}
+
+.hu-rform label {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px 16px;
+  width: 100%;
+  font-weight: 700;
+}
+
+.inhalt .hu-rform input {
+  box-sizing: border-box;
+  width: 92px;
+  min-height: 48px;
+  padding: 3px 12px;
+  border: var(--rand);
+  border-radius: 12px;
+  background: #fff;
+  font-size: 21px;
+  font-weight: 700;
+}
+
+/* ---------- Funk ---------- */
+.hu-funk .xt-ruf > img {
+  height: 134px;
+}
+
+.hu-funkwahl {
+  margin-top: 4px;
+}
+
+/* ---------- Karten in den Texten ---------- */
+.hu-team {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin: 4px 0 14px;
+}
+
+.hu-team > div {
+  padding: 12px 14px;
+  border: 3px solid var(--ink);
+  border-radius: 16px;
+  background: #fff;
+  font-size: 17px;
+  line-height: 1.42;
+}
+
+.hu-team img {
+  display: block;
+  height: 118px;
+  margin: 0 auto 8px;
+}
+
+.hu-regel1 {
+  width: fit-content;
+  margin: 8px auto 14px;
+  padding: 10px 30px;
+  border: 4px solid var(--ink);
+  border-radius: 10px;
+  background: #ffd08a;
+  font-size: 22px;
+  font-weight: 800;
+  text-align: center;
+  rotate: -1deg;
+}
+
+/* Der letzte Text: links der Himmel, rechts die Geschichte */
+.hu-ende {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  gap: 20px 28px;
+  align-items: center;
+}
+
+.hu-ende img {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  border: var(--rand);
+  border-radius: 18px;
+}
+
+.inhalt .hu-ende p {
+  margin: 0 0 12px;
+}
+
+@media (max-width: 1100px) {
+  .hu-team {
+    gap: 10px;
+  }
+
+  .hu-team > div {
+    padding: 9px 10px;
+    font-size: 15px;
+    line-height: 1.36;
+  }
+
+  .hu-team img {
+    height: 84px;
+    margin-bottom: 5px;
+  }
+
+  .hu-regel1 {
+    padding: 8px 18px;
+    font-size: 19px;
+  }
+
+  .hu-ende {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .hu-ende img {
+    width: auto;
+    height: 190px;
+  }
+}
+
+@media (max-width: 560px) {
+  .hu-team {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .hu-team img {
+    float: left;
+    margin: 0 10px 0 0;
+  }
+}
+
+/* ---------- Weniger Platz ---------- */
+@media (max-height: 660px) {
+  .inhalt .hu-gaeste td {
+    height: 21px;
+    padding-top: 0;
+    padding-bottom: 0;
+    font-size: 15px;
+    line-height: 1.2;
+  }
+
+  .hu-filter .xt-ruf {
+    margin-bottom: 8px;
+  }
+
+  .hu-filter .xt-ruf > img {
+    height: 74px;
+  }
+
+  .hu-filter .xt-blase {
+    min-height: 54px;
+  }
+}
+
+@container spiel (max-width: 660px) {
+  .hu-such {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@container spiel (max-width: 700px) {
+  .hu-wachen,
+  .hu-einlass,
+  .hu-lw,
+  .hu-nacht,
+  .hu-rollen,
+  .hu-test222 {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .hu-zaun {
+    grid-template-columns: minmax(190px, 0.8fr) minmax(0, 1fr);
+    gap: 14px 18px;
+  }
+
+  .hu-dialog {
+    gap: 7px;
+    padding: 10px 12px 14px;
+  }
+
+  .hu-wuerfe {
+    grid-template-columns: repeat(auto-fill, minmax(104px, 1fr));
+    gap: 8px;
+  }
+
+  .hu-wurf {
+    padding: 5px 4px 6px;
+  }
+
+  .hu-wand {
+    max-width: 380px;
+  }
+
+  /* Bedingung in zwei Zeilen: Spalte < 5 ODER und darunter Zeile < 3 */
+  .hu-lwform {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    max-width: 330px;
+  }
+
+  .hu-lwform p {
+    flex: 1 0 100%;
+    margin: 0;
+  }
+
+  .hu-lwart {
+    margin: 0;
+  }
+
+  .inhalt .hu-gaeste th > button {
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 2px;
+    height: 100%;
+    min-height: 62px;
+    padding: 4px 4px 4px 9px;
+    font-size: 14.5px;
+    line-height: 1.2;
+    text-align: left;
+    white-space: normal;
+  }
+
+  .inhalt .hu-gaeste th {
+    height: 62px;
+  }
+
+  .inhalt .hu-gaeste td {
+    height: 24px;
+    padding: 1px 4px 1px 9px;
+    font-size: 14.5px;
+  }
+
+  .hu-wache img {
+    max-width: 120px;
+  }
+
+  .hu-ring svg {
+    max-width: 210px;
+  }
+
+  .hu-gast > img {
+    height: 104px;
+  }
+}
+
+/* Am Handy stehen die Namen hochkant */
+@container spiel (max-width: 560px) {
+  .hu-saeulen {
+    gap: 2px;
+    height: 262px;
+    padding: 10px 6px 8px;
+  }
+
+  .hu-saeule b {
+    font-size: 14px;
+  }
+
+  .hu-saeule i {
+    max-height: calc(100% - 104px);
+  }
+
+  .hu-saeule span {
+    height: 80px;
+    padding: 4px 1px 0;
+    writing-mode: vertical-rl;
+    hyphens: none;
+    white-space: nowrap;
+  }
+
+  .hu-lampe-werte {
+    top: 12px;
+    left: 12px;
+    gap: 8px;
+  }
+
+  .hu-lampe-werte p {
+    min-width: 96px;
+    padding: 3px 8px;
+  }
+
+  .hu-lampe-werte b {
+    font-size: 23px;
+  }
+}
+
+@container spiel (max-width: 460px) {
+  .hu-wand {
+    grid-template-columns: 18px repeat(10, 1fr);
+    gap: 3px;
+    padding: 6px 8px 8px 3px;
+  }
+
+  .hu-wand > b {
+    font-size: 13px;
+  }
+
+  .hu-wand > span {
+    border-width: 2px;
+  }
+
+  .inhalt .hu-wahr th,
+  .inhalt .hu-wahr td {
+    padding: 3px 4px;
+    font-size: 14px;
+  }
+
+  .inhalt .hu-wahr button {
+    min-width: 52px;
+    padding: 3px 4px;
+    font-size: 14px;
+  }
+
+  .inhalt .hu-tuer {
+    flex-basis: 100%;
+    max-width: none;
+  }
+
+  .hu-nein {
+    flex: 0 0 100%;
+    padding: 0;
+    text-align: center;
+  }
+
+  .hu-nein::after {
+    content: none;
+  }
+
+  .hu-zaun {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .inhalt .hu-test222 .xt-blatt td > button {
+    min-width: 50px;
+    padding-right: 17px;
+    padding-left: 3px;
+    font-size: 13.5px;
+  }
+
+  .hu-test222 td.zu222 > button::after,
+  .hu-test222 td.auf222 > button::after {
+    top: 13px;
+    right: 2px;
+    width: 13px;
+    height: 16px;
+  }
+
+  .inhalt .hu-gaeste th > button,
+  .inhalt .hu-gaeste td {
+    padding-right: 1px;
+    padding-left: 5px;
+    font-size: 13px;
+  }
+
+  .inhalt .hu-proben th,
+  .inhalt .hu-proben td {
+    padding: 2px 1px;
+    font-size: 12.5px;
+  }
+
+  .hu-funk .xt-ruf > img {
+    height: 92px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hu-fluegel,
+  .hu-schritt,
+  .hu-wurf,
+  .hu-rolle {
+    animation: none !important;
+    transition: none;
+  }
+}

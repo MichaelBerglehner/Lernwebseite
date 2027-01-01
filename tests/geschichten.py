@@ -1,8 +1,8 @@
 """Die Geschichten in den Modulen 1.4 (Vogelpost), 1.6 (Bienen-AG), 1.9 (Dschungel), 2.1.1 (Pola bleibt cool),
-2.2.1 (Wiebke ist unschuldig), 2.4.1 (Murmelbahn), 2.4.2 (Filomena spinnt), 2.4.6 (Edi erfindet), 2.6.1 (Pythia versteht dich), 2.8.4 (Justina will zum
-Mond) und 2.8.5 (Vier im Bau): spielt alle Spiele durch, zuerst mit Fehlern, dann richtig. Danach sind Übersicht, Code,
-Merken und Urkunde dran. Die Spiele der Module, die mit 2 anfangen, prüfen modul-2-1-1.py, modul-2-2-1.py, modul-2-4-1.py, modul-2-4-2.py,
-modul-2-4-6.py, modul-2-6-1.py, modul-2-8-4.py und modul-2-8-5.py, hier ist nur ihre Übersicht dran.
+2.2.1 (Wiebke ist unschuldig), 2.2.2 (Hulda passt auf), 2.4.1 (Murmelbahn), 2.4.2 (Filomena spinnt), 2.4.6 (Edi erfindet),
+2.6.1 (Pythia versteht dich), 2.8.4 (Justina will zum Mond) und 2.8.5 (Vier im Bau): spielt alle Spiele durch, zuerst mit
+Fehlern, dann richtig. Danach sind Übersicht, Code, Merken und Urkunde dran. Die Spiele der Module, die mit 2 anfangen,
+prüfen modul-2-1-1.py, modul-2-2-1.py, modul-2-2-2.py und so weiter, hier ist nur ihre Übersicht dran.
 
 python3 tests/geschichten.py               alle
 python3 tests/geschichten.py 1.4           nur dieses Modul
@@ -13,6 +13,7 @@ python3 tests/geschichten.py 1.4 bilder    dazu nach jedem Spiel ein Bild in /tm
 
 import os
 import re
+import subprocess
 import sys
 
 from playwright.sync_api import sync_playwright
@@ -26,6 +27,7 @@ MODULE = {
     "1.9": ("i19", "DSCHUNGEL", "dschungel19", ".dj-weg .da"),
     "2.1.1": ("i211", "POLA", "pola211", ".pola-turm a.da"),
     "2.2.1": ("i221", "WIEBKE", "wiebke221", ".wk-regal a.da"),
+    "2.2.2": ("i222", "HULDA", "hulda222", ".hk-bild a.da"),
     "2.4.1": ("i241", "MURMELBAHN", "murmelbahn241", ".mb-szene a.da"),
     "2.4.2": ("i242", "FILOMENA", "filomena242", ".fo-szene a.da"),
     "2.4.6": ("i246", "EDI", "edi246", ".ei-szene a.da"),
@@ -38,6 +40,7 @@ WELCHE = [m for m in WAS if m in MODULE] or DA
 KLASSE = {
     "i211": "9-i",
     "i221": "9-i",
+    "i222": "9-i",
     "i246": "9-i",
     "i261": "9-i",
     "i284": "9-i",
@@ -233,7 +236,13 @@ def uebersicht(b, modul):
     s.emulate_media(media="print")
     s.pdf(path=f"{AUS}{kurz}-urkunde.pdf", format="A4", print_background=True)
     seiten = len(re.findall(rb"/Type\s*/Page[^s]", open(f"{AUS}{kurz}-urkunde.pdf", "rb").read()))
-    pruef(f"{modul}: Urkunde passt auf ein Blatt", seiten, 1)
+    # Die Zeile für die Unterschrift muss ganz auf dem Blatt stehen, mit Platz für den Rahmen darunter
+    text = subprocess.run(
+        ["pdftotext", "-bbox", f"{AUS}{kurz}-urkunde.pdf", "-"], capture_output=True, text=True
+    ).stdout
+    hoch = float(re.search(r'<page [^>]*height="([\d.]+)"', text)[1])
+    unten = [float(y) for y in re.findall(r'yMax="([\d.]+)">Unterschrift', text)]
+    pruef(f"{modul}: Urkunde passt auf ein Blatt", [seiten, bool(unten) and unten[0] < 0.96 * hoch], [1, True])
     s.close()
 
 

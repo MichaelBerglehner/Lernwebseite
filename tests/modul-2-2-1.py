@@ -11,17 +11,15 @@ python3 tests/modul-2-2-1.py bilder 5    dazu Bilder vom Anfang, aus der Mitte u
 python3 tests/modul-2-2-1.py 390x664     anderer Bildschirm
 """
 
-import base64
-import datetime as dt
 import os
 import re
 import sys
 
-from openpyxl import load_workbook
 from openpyxl.formatting.rule import CellIsRule, FormulaRule
 from openpyxl.styles import PatternFill
 from playwright.sync_api import sync_playwright
 
+from excelhilfe import Check, Spielhand, angaben, kern, pr, regeln, reihe, setze, sortiere_nur, spiele, zahl
 from seite import *
 
 WAS = sys.argv[1:]
@@ -31,77 +29,25 @@ B, H = next((map(int, x.split("x")) for x in WAS if re.fullmatch(r"\d+x\d+", x))
 ORT = "/tmp/w/m221"
 LOESUNG = "/tmp/wiebke/"
 os.makedirs(ORT, exist_ok=True)
-gut = schlecht = 0
-
-
-def pr(name, ok, dazu=""):
-    global gut, schlecht
-    if ok:
-        gut += 1
-    else:
-        schlecht += 1
-        print("FEHLER", name, str(dazu)[:400])
 
 
 # ---------- Angaben in den Kapiteln ----------
-TEXTE = r"""() => {
-  const A = [];
-  const klag = (wo, t) => A.push(wo + ": " + t);
-  THEMEN.i221.kapitel.forEach((K, k) => {
-    const zeit = K.schritte.filter(s => !s.zusatz).reduce((a, s) => a + s.min, 0);
-    if (!(zeit >= 40 && zeit <= 45)) klag(K.titel, "dauert " + zeit + " Minuten");
-    if (!K.figur) klag(K.titel, "keine Figur");
-    if (!K.schritte.some(s => s.art == "arbeitsmappe")) klag(K.titel, "nichts in Excel");
-    if (!K.schritte.some(s => s.zusatz)) klag(K.titel, "nichts für Schnelle");
-    K.schritte.forEach((s, n) => {
-      const wo = k + 1 + "/" + (n + 1) + " " + s.titel;
-      (s.hilfe || []).forEach(h => /[.?!“)]$/.test(h.replace(/<[^>]+>/g, "").trim()) || klag(wo, "Tipp ist kein Satz: " + h));
-      if (s.art == "arbeitsmappe") {
-        s.auftraege.forEach((a, i) => a.tipp || klag(wo, "Auftrag " + (i + 1) + " ohne Tipp"));
-        if (s.auftraege.length > 6) klag(wo, "zu viele Aufträge");
-        if (s.bild && !s.alt) klag(wo, "Bild ohne Beschreibung");
-        s.auftraege.forEach((a, i) => {
-          for (const r of Object.keys(a.p || {})) if (!EXCELCHECK.REGELN[r]) klag(wo, "Regel fehlt: " + r);
-        });
-      }
-      if (s.art == "aufgaben") s.aufgaben.forEach((a, i) => {
-        if (!a[2]) klag(wo, "Aufgabe " + (i + 1) + " ohne Lösungsweg");
-        if (Array.isArray(a[1]) && a[1].filter(x => x[0] == "*").length != 1) klag(wo, "Aufgabe " + (i + 1) + ": nicht genau eine richtige Antwort");
-      });
-      if (s.art != "spiel") return;
-      if (!WERKZEUGE[s.name]) return klag(wo, "Spiel fehlt: " + s.name);
-      const d = s.daten || {};
-      if (s.name == "luegendetektor") {
-        const w = TABSPIEL.werkAus(d.blatt);
-        d.runden.forEach(r => {
-          const v = TABSPIEL.zeig(w, d.blatt, r.z);
-          if (v != r.sagt && !r.wahl?.length) klag(wo, r.z + " ist " + v + ", es fehlt eine Auswahl");
-          if (v == r.sagt && r.wahl) klag(wo, r.z + " stimmt, die Auswahl ist überflüssig");
-          if (r.wahl?.includes(v)) klag(wo, r.z + ": Die Auswahl enthält das richtige Ergebnis");
-        });
-      }
-      if (s.name == "formatcode") d.runden.forEach(r => {
-        const w = Array.isArray(r.w) ? TABELLE.eingabe(r.w[0]).w : r.w;
-        const t = TABELLE.zeig(w, r.code).t;
-        if (t != r.soll) klag(wo, r.code + " liefert " + t + " statt " + r.soll);
-        (r.proben || []).forEach(([p, soll]) => {
-          const x = TABELLE.zeig(Array.isArray(p) ? TABELLE.eingabe(p[0]).w : p, r.code).t;
-          if (x != soll) klag(wo, r.code + " liefert bei " + p + " " + x + " statt " + soll);
-        });
-      });
-      if (s.name == "register") d.runden.forEach(r => {
-        const [b, z] = r.ziel.split("!");
-        if (d.blaetter[b.replace(/'/g, "")]?.zellen[z] === undefined) klag(wo, r.ziel + " ist leer");
-      });
+# Was für alle Excel-Module gilt, prüft angaben() in excelhilfe.py. Hier stehen die Spiele dieses Moduls
+SPIELE = r"""(s, klag, wo) => {
+  const d = s.daten || {};
+  if (s.name == "formatcode") d.runden.forEach(r => {
+    const w = Array.isArray(r.w) ? TABELLE.eingabe(r.w[0]).w : r.w;
+    const t = TABELLE.zeig(w, r.code).t;
+    if (t != r.soll) klag(wo, r.code + " liefert " + t + " statt " + r.soll);
+    (r.proben || []).forEach(([p, soll]) => {
+      const x = TABELLE.zeig(Array.isArray(p) ? TABELLE.eingabe(p[0]).w : p, r.code).t;
+      if (x != soll) klag(wo, r.code + " liefert bei " + p + " " + x + " statt " + soll);
     });
   });
-  // Die Lösung des Spiels „Gegenüberstellung“ muss zur Excel-Datei passen
-  return A;
-}"""
-
-LIES = """async ([b64, k, n]) => {
-  const d = await EXCELDATEI.lies(new File([Uint8Array.from(atob(b64), c => c.charCodeAt(0))], "Datei.xlsx"));
-  return DATEICHECK.pruefe(d, THEMEN.i221.kapitel[k - 1].schritte[n - 1].auftraege, EXCELCHECK.REGELN);
+  if (s.name == "register") d.runden.forEach(r => {
+    const [b, z] = r.ziel.split("!");
+    if (d.blaetter[b.replace(/'/g, "")]?.zellen[z] === undefined) klag(wo, r.ziel + " ist leer");
+  });
 }"""
 
 # Rechenkern: Formel, Ergebnis wie in der deutschen Version von Excel
@@ -126,79 +72,18 @@ KERN = [
 ]
 
 
-def pruefe(s, datei, k, n):
-    return s.evaluate(LIES, [base64.b64encode(open(datei, "rb").read()).decode(), k, n])
-
-
 def excel(s):
     """Lösungen müssen alles erfüllen, Startdateien fast nichts. Dazu andere richtige Wege und typische Fehler"""
     if not os.path.exists(LOESUNG + "wiebke-14-himbeereis.xlsx"):
         sys.exit("Es fehlen die Lösungen: python3 erzeuger/excel-2-2-1.py")
-    for f, soll in KERN:
-        ist = s.evaluate(
-            """f => { const w = new TABELLE.Werk({ B: { A1: 4, A2: "x", A3: 8 } }); try { const v = w.rechne(TABELLE.lies(f), "B"); return v instanceof TABELLE.Fehler ? v.code : v } catch (e) { return e.code || String(e) } }""",
-            f,
-        )
-        pr(f"Kern {f}", ist == soll or isinstance(soll, float) and abs(ist - soll) < 1e-9, ist)
-    K = s.evaluate(
-        "THEMEN.i221.kapitel.map(k => k.schritte.map((s, i) => [s.art, i + 1, s.dateien?.[0][1], s.auftraege?.length, !!s.zusatz]).filter(x => x[0] == 'arbeitsmappe'))"
-    )
+    kern(s, KERN, {"A1": 4, "A2": "x", "A3": 8})
     # Diese Aufträge verlangen eine Änderung, die in der Lösung nicht steht
     ANDERS = {(1, 5, 3), (8, 6, 1), (11, 3, 6)}
-    for k, S in enumerate(K, 1):
-        for _, n, datei, anzahl, _z in S:
-            name = os.path.basename(datei)
-            E = pruefe(s, LOESUNG + name, k, n)
-            for i, e in enumerate(E, 1):
-                if (k, n, i) not in ANDERS:
-                    pr(f"{k}/{n} Lösung erfüllt Auftrag {i}", e is True or e is None, e)
-            E = pruefe(s, SEITE + datei, k, n)
-            pr(f"{k}/{n} Startdatei: nichts ist schon fertig", not any(e is True for e in E), E)
-            pr(f"{k}/{n} Hinweise sind Sätze", all(re.search(r"[.?!}:]$", e) for e in E if isinstance(e, str)), E)
-
-    schritt = {(k, x[2]): x[1] for k, S in enumerate(K, 1) for x in reversed(S)}
-
-    def probe(k, datei, n, a, aendern, soll):
-        """Lösung verändern und Auftrag a prüfen. soll: True oder das, was im Hinweis stehen muss"""
-        wb = load_workbook(LOESUNG + datei)
-        aendern(wb)
-        ziel = f"{ORT}/probe.xlsx"
-        wb.save(ziel)
-        e = pruefe(s, ziel, k, n)[a - 1]
-        ok = e is True if soll is True else isinstance(e, str) and re.search(soll, e)
-        pr(f"{k}/{n} Auftrag {a}: {soll if soll is not True else 'anderer Weg'}", ok, e)
-
-    def setze(blatt, **zellen):
-        def f(wb):
-            for a, v in zellen.items():
-                wb[blatt][a] = v
-
-        return f
-
-    def reihe(blatt, spalte, von, bis, formel):
-        """formel mit {z} für die Zeile"""
-        return setze(blatt, **{f"{spalte}{z}": formel.format(z=z, v=z - 1) for z in range(von, bis + 1)})
+    C = Check(s, "i221", LOESUNG, ORT)
+    C.alle(ANDERS)
 
     rot = PatternFill("solid", start_color="FFC7CE", end_color="FFC7CE")
     gruen = PatternFill("solid", start_color="C6EFCE", end_color="C6EFCE")
-
-    def regeln(blatt, *R):
-        def f(wb):
-            w = wb[blatt]
-            w.conditional_formatting = type(w.conditional_formatting)()
-            for bereich, r in R:
-                w.conditional_formatting.add(bereich, r)
-
-        return f
-
-    def sortiere_nur(blatt, spalte, von, bis):
-        def f(wb):
-            w = wb[blatt]
-            L = sorted((w[f"{spalte}{z}"].value for z in range(von, bis + 1)), reverse=True)
-            for z, v in zip(range(von, bis + 1), L):
-                w[f"{spalte}{z}"] = v
-
-        return f
 
     def filtere(wb):
         w = wb["Zeugen"]
@@ -391,62 +276,14 @@ def excel(s):
         ),
     ]
     for k, datei, n, a, f, soll in V:
-        probe(k, datei, n, a, f, soll)
-    assert schritt, dt  # beide werden für Proben gebraucht, die man hier ergänzt
+        C.probe(k, datei, n, a, f, soll)
 
 
 # ---------- Spiele ----------
-class Spiel:
-    def __init__(self, s, d, wo):
-        self.s, self.d, self.wo = s, d or {}, wo
-        self.g = s.locator(".folie:not([hidden])")
-        self.nr = 0
-
-    def bild(self):
-        if BILDER:
-            self.nr += 1
-            self.s.screenshot(path=f"{ORT}/{self.wo.split()[0].replace('/', '-')}-{self.nr}.png")
-
-    def klick(self, wo, **k):
-        self.g.locator(wo).first.click(**k)
-
-    def weiter(self):
-        self.klick(".sp-fuss .weiter")
-
-    def satz(self):
-        return self.g.locator(".satz").first.inner_text()
-
-    def nein(self, was=""):
-        pr(f"{self.wo}: falsch wird bemerkt {was}", self.g.locator(".satz.nein").count() == 1, self.satz())
-
-    def fertig(self):
-        return "Überspringen" not in self.s.locator(".vor").inner_text()
-
-    def stand(self, n):
-        pr(f"{self.wo}: Runde {n}", self.g.locator(".sp-stand .ja").count() == n, self.satz())
-
-    def js(self, t, *a):
-        return self.s.evaluate(t, *a)
+class Spiel(Spielhand):
+    ort = ORT if BILDER else None
 
     # Jedes Spiel hat eine Methode mit seinem Namen
-    def luegendetektor(self):
-        R = self.d["runden"]
-        for i, r in enumerate(R):
-            wahr = self.js("([b, z]) => TABSPIEL.zeig(TABSPIEL.werkAus(b), b, z)", [self.d["blatt"], r["z"]])
-            luegt = wahr != r["sagt"]
-            if i < 2:
-                self.klick(f'[data-w="{int(not luegt)}"]')
-                self.nein()
-            self.klick(f'[data-w="{int(luegt)}"]')
-            if luegt:
-                self.klick(f'[data-t="{r["wahl"][0]}"]')
-                self.nein("bei der Auswahl")
-                self.bild()
-                self.klick(f'[data-t="{wahr}"]')
-            self.stand(i + 1)
-            if i + 1 < len(R):
-                self.weiter()
-
     def datenfluss(self):
         A = self.d["aufgaben"]
         for i, a in enumerate(A):
@@ -561,60 +398,6 @@ class Spiel:
             self.bild()
             self.klick('rect[data-st="frage"]')
             lege(T[0], "frage")
-            self.bild()
-            self.stand(i + 1)
-            if i + 1 < len(R):
-                self.weiter()
-
-    def wennbau(self):
-        R = self.d["runden"]
-        for i, r in enumerate(R):
-            frei = self.g.locator(".wi-chip:not([disabled])")
-            chip = lambda t: frei.nth([x.strip() for x in frei.all_inner_texts()].index(t)).click()
-            loch = lambda n: self.klick(f'.wi-geruest [data-l="{n}"]')
-            T = r["teile"]
-            # Erst mit einem falschen Teil an der Stelle, zu der es am besten passt
-            f = r["falsch"][0]
-            j = next(
-                (
-                    n
-                    for n, t in enumerate(T)
-                    if t.strip('"') == f.strip('"') or t.replace("$", "") == f.replace("$", "") or t.strip("()") == f
-                ),
-                0,
-            )
-            for n, t in enumerate(T):
-                chip(f if n == j else t)
-                if n + 1 < len(T):
-                    loch(n)
-            self.nein("falsches Teil")
-            self.bild()
-            loch(j)
-            chip(T[j])
-            self.bild()
-            self.stand(i + 1)
-            if i + 1 < len(R):
-                self.weiter()
-
-    def tippformel(self):
-        R = self.d["runden"]
-        ein = self.g.locator(".xt-eingabe input")
-        for i, r in enumerate(R):
-            if not i:
-                ein.fill("=C4-")
-                ein.press("Enter")
-                self.nein("unfertige Formel")
-                # Zelle anklicken statt tippen
-                ein.fill("=")
-                self.klick('[data-z="C4"]')
-                pr(f"{self.wo}: Klick schreibt die Adresse", ein.input_value() == "=C4", ein.input_value())
-            else:
-                ein.fill("=C4*2")
-                ein.press("Enter")
-                self.nein("falsche Formel")
-            ein.fill(r["soll"])
-            self.bild()
-            ein.press("Enter")
             self.bild()
             self.stand(i + 1)
             if i + 1 < len(R):
@@ -758,36 +541,13 @@ with sync_playwright() as p:
     u = server() + "informatik.html"
     s.goto(u)
     if "excel" not in WAS:
-        klagen = s.evaluate(TEXTE)
+        klagen = angaben(s, "i221", SPIELE)
         pr("Angaben", not klagen, "\n  ".join(klagen))
     if "excel" in WAS or not WAS:
         excel(s)
-    kapitel = s.evaluate(
-        "THEMEN.i221.kapitel.map(K => K.schritte.map(s => ({ art: s.art, name: s.name, titel: s.titel, daten: s.daten && JSON.parse(JSON.stringify(s.daten)) })))"
-    )
     if "texte" not in WAS and "excel" not in WAS:
-        for k in KAPITEL:
-            for n, t in enumerate(kapitel[k - 1], 1):
-                if t["art"] != "spiel":
-                    continue
-                wo = f"{k}/{n} {t['titel']}"
-                s.goto("about:blank")
-                s.goto(u + f"#9-i-i221-{k}/{n}")
-                s.wait_for_timeout(350)
-                S = Spiel(s, t["daten"], wo)
-                S.bild()
-                pr(wo + ": am Anfang offen", not S.fertig())
-                try:
-                    getattr(S, t["name"])()
-                except Exception as e:
-                    pr(wo + " läuft durch", False, e)
-                    s.screenshot(path=f"{ORT}/fehler-{k}-{n}.png")
-                    continue
-                S.bild()
-                pr(wo + ": gelöst", S.fertig(), S.satz())
-                pr(wo + ": keine Fehler im Browser", not fehler, fehler)
-                fehler.clear()
+        spiele(s, u + "#9-i-i221", "i221", KAPITEL, Spiel, fehler, ORT)
     pr("keine Fehler im Browser", not fehler, fehler)
     b.close()
-print(gut, "gut,", schlecht, "Fehler")
-sys.exit(bool(schlecht))
+print(zahl["gut"], "gut,", zahl["schlecht"], "Fehler")
+sys.exit(bool(zahl["schlecht"]))

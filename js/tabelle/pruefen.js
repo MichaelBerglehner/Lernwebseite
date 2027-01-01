@@ -29,7 +29,11 @@
    diagramm     { art: "saeule", namen: "A4:A8", werte: "B4:B8", titel, x, y, null }   null: Die Achse beginnt bei 0
    gueltig      { z: "B4:B20", gut: [1, 50], schlecht: [0, 51], liste, meldung, fehler }   Datenüberprüfung
    filter       { z: "A5:F30", zeigt: "=C5=\"Falter\"" }   Nur diese Zeilen sind noch zu sehen (z ohne Überschriften)
-   schutz       { frei: "B4:B9", gesperrt: "D4:D9", versteckt: "D4:D9" }   Blattschutz ist an
+   schutz       { frei: "B4:B9,D2", gesperrt: "D4:D9", versteckt: "D4:D9", kennwort: false }   Blattschutz ist an.
+                                                    Mit blatt: false zählt nur, wie die Zellen eingestellt sind
+   struktur     true                                Der Aufbau der Arbeitsmappe ist geschützt
+   zufall       { z: "B5:B9", von: 1, bis: 200 }    Die Formel zieht ganze Zahlen aus diesem Bereich
+   fest         { z: "C5:C9", von: 1, bis: 200 }    Dort stehen ganze Zahlen ohne Formel
    zellen       { B2: /^Wespe/i }                   Text passt zu einem Muster */
 const EXCELCHECK = (() => {
   const T = TABELLE;
@@ -728,17 +732,56 @@ const EXCELCHECK = (() => {
     },
     schutz: (d, w) => {
       const s = a => EXCELDATEI.stil(d, d.B, a);
-      for (const a of w.frei ? T.zellen(w.frei) : [])
+      const Z = t => (t ? t.split(",").flatMap(x => T.zellen(x)) : []);
+      for (const a of Z(w.frei))
         if (s(a).gesperrt)
           return `${a} ist noch gesperrt. Dort soll man tippen können: {Zellen formatieren > Schutz > Gesperrt} ausschalten.`;
-      for (const a of w.gesperrt ? T.zellen(w.gesperrt) : [])
+      for (const a of Z(w.gesperrt))
         if (!s(a).gesperrt) return `${a} ist nicht gesperrt. Hier steht etwas, das niemand ändern soll.`;
-      for (const a of w.versteckt ? T.zellen(w.versteckt) : [])
+      for (const a of Z(w.versteckt))
         if (!s(a).versteckt)
           return `Die Formel in ${a} ist noch zu sehen: {Zellen formatieren > Schutz > Ausgeblendet}`;
+      if (w.blatt === false) return true;
       if (!d.B.schutz) return "Der Blattschutz ist noch nicht an. {Überprüfen > Blatt schützen}";
       if (w.kennwort === false && d.B.schutz.kennwort)
         return "Nimm hier bitte kein Kennwort, sonst kommt später niemand mehr hinein.";
+      return true;
+    },
+    struktur: d =>
+      d.strukturschutz ||
+      "Der Aufbau der Arbeitsmappe ist noch nicht geschützt. {Überprüfen > Arbeitsmappe schützen}",
+    zufall: (d, w) => {
+      for (const a of T.zellen(w.z)) {
+        const q = d.B.zellen.get(a);
+        if (!q?.f) return `In ${a} fehlt noch die Formel.`;
+        const o = T.ort(a);
+        const L = [];
+        for (let i = 0; i < 200; i++) {
+          d.werk.neu();
+          L.push(d.werk.roh(d.B.name, o.s, o.z));
+        }
+        d.werk.neu();
+        const fehler = L.find(v => v instanceof T.Fehler);
+        if (fehler) return `In ${a} steht ${fehler.code}. ${FEHLER[fehler.code] || ""}`;
+        if (new Set(L).size < 2) return `In ${a} kommt immer dasselbe heraus. Nimm ZUFALLSBEREICH.`;
+        if (L.some(v => !Number.isInteger(v)))
+          return `In ${a} kommen Kommazahlen heraus. Es sollen ganze Zahlen sein.`;
+        const [lo, hi] = [Math.min(...L), Math.max(...L)];
+        const weite = w.bis - w.von;
+        if (lo < w.von || hi > w.bis || lo > w.von + weite * 0.25 || hi < w.bis - weite * 0.25)
+          return `${a} zieht Zahlen von ungefähr ${lo} bis ${hi}. Es sollen Zahlen von ${w.von} bis ${w.bis} sein.`;
+      }
+      return true;
+    },
+    fest: (d, w) => {
+      for (const a of T.zellen(w.z)) {
+        const q = d.B.zellen.get(a);
+        if (q?.f)
+          return `In ${a} steht noch eine Formel, die Zahl ändert sich also weiter. Füge nur die Werte ein.`;
+        if (q?.w == null || q.w === "") return `${a} ist noch leer.`;
+        if (!Number.isInteger(q.w) || q.w < w.von || q.w > w.bis)
+          return `In ${a} soll eine ganze Zahl von ${w.von} bis ${w.bis} stehen.`;
+      }
       return true;
     },
     verbunden: (d, b) =>

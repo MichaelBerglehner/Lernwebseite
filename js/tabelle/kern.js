@@ -959,6 +959,21 @@ const TABELLE = (() => {
           return this.ruf(e, W, E, b, s, z);
       }
     }
+    // SUMMENPRODUKT rechnet auch mit ganzen Bereichen: (D5:D14>=8)*(E5:E14>=8)
+    feld(e, b, s, z) {
+      if (e.n == "kl") return this.feld(e.a, b, s, z);
+      if (!["op", "vz", "pz"].includes(e.n)) return this.rechne(e, b, s, z);
+      const x = this.feld(e.a, b, s, z);
+      const y = e.b && this.feld(e.b, b, s, z);
+      const M = Array.isArray(x) ? x : Array.isArray(y) ? y : [[0]];
+      const teil = (v, j, i) => ({
+        n: "text",
+        w: fehlerfrei(Array.isArray(v) ? v[v.length == 1 ? 0 : j][v[0].length == 1 ? 0 : i] : v),
+      });
+      return M.map((Z, j) =>
+        Z.map((_, i) => this.rechne({ ...e, a: teil(x, j, i), b: teil(y, j, i) }, b, s, z)),
+      );
+    }
     ruf(e, W, E, b, s, z) {
       const A = e.A;
       const gut = (x, nur) => {
@@ -1009,6 +1024,8 @@ const TABELLE = (() => {
           if (o < u) F("#ZAHL!", "Die kleinste Zahl kommt zuerst.");
           return u + Math.floor(this.zufall() * (o - u + 1));
         }
+        case "SUMMENPRODUKT":
+          return FN.SUMMENPRODUKT(A.map(a => this.feld(a, b, s, z)));
         case "ZEILE":
           return A.length ? (A[0].n == "bereich" ? A[0].a.z : A[0].z) : z;
         case "SPALTE":

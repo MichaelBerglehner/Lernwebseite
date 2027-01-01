@@ -7,6 +7,8 @@
    PLAENE.struktogramm("=WENN(B5<=74;\"ja\";\"nein\")", { namen, breite })   Struktogramm, auch für verschachteltes WENN
      luecken   ["frage", "ja", "nein"] zeigt Fragezeichen
    PLAENE.ablauf(Formel, { namen })   Programmablaufplan mit Rauten
+   PLAENE.fallauswahl("Art", [["Falter", "Nektar"], …], "Wasser", { breite, voll })   Struktogramm für die mehrseitige Auswahl
+     voll      Liste mit den Ausgaben, null bleibt eine Lücke zum Anklicken. Ohne voll steht alles da
    Alle liefern SVG-Text. PLAENE.knoten(Formel, o) liefert die Knoten des Diagramms mit ihren Plätzen. */
 const PLAENE = (() => {
   const T = TABELLE;
@@ -247,6 +249,39 @@ const PLAENE = (() => {
     return `<svg class="pl-struktogramm" viewBox="0 0 ${B} ${(h + 4).toFixed(0)}" style="--b:${B}px" font-size="${g}" role="img" aria-label="Struktogramm: ${esc(worte(e, namen))}">${S.map(s => s.t(s.h)).join("")}</svg>`;
   }
 
+  /* ---------- Struktogramm für die mehrseitige Auswahl ---------- */
+  function fallauswahl(frage, faelle, sonst, o = {}) {
+    const g = o.schrift || 17;
+    const L = [...faelle, ["sonst", sonst]];
+    const n = L.length;
+    const B = o.breite || Math.max(360, n * 130);
+    const b = (B - 4) / n;
+    const HK = 58;
+    const HF = 36;
+    const Z = g * 1.35;
+    const ecke = 2 + b * (n - 1);
+    const t = (x, y, s, k = "") =>
+      `<text x="${x.toFixed(1)}" y="${y.toFixed(1)}" text-anchor="middle" class="${k}">${esc(s)}</text>`;
+    const texte = L.map((f, j) => {
+      const leer = o.voll && o.voll[j] == null;
+      return leer ? ["?"] : umbruch((o.ausgabe ?? "") + (o.voll ? o.voll[j] : f[1]), b - 12, g * 0.56);
+    });
+    const HA = Math.max(50, Math.max(...texte.map(x => x.length)) * Z + 22);
+    const H = HK + HF + HA;
+    const S = [
+      `<rect x="2" y="2" width="${B - 4}" height="${HK}" class="st-frage"/><path class="st-linie" d="M2 2L${ecke.toFixed(1)} ${HK + 2}L${B - 2} 2"/>${t(2 + (B - 4) * 0.52, 2 + g * 1.25, frage + "?")}`,
+    ];
+    L.forEach((f, j) => {
+      const x = 2 + b * j;
+      const leer = o.voll && o.voll[j] == null;
+      S.push(
+        `<rect x="${x.toFixed(1)}" y="${HK + 2}" width="${b.toFixed(1)}" height="${HF}" class="st-fall"/>${t(x + b / 2, HK + 2 + HF / 2 + g * 0.35, f[0], j == n - 1 ? "st-nein" : "st-ja")}`,
+        `<rect x="${x.toFixed(1)}" y="${HK + HF + 2}" width="${b.toFixed(1)}" height="${HA.toFixed(1)}" class="st-aus${leer ? " st-leer" : ""}${leer && o.frei ? " st-frei" : ""}"${leer ? ` data-f="${j}" role="button" tabindex="0" aria-label="Platz für ${esc(f[0])}"` : ""}/>${texte[j].map((s, i) => t(x + b / 2, HK + HF + 2 + HA / 2 + (i - (texte[j].length - 1) / 2) * Z + g * 0.35, s)).join("")}`,
+      );
+    });
+    return `<svg class="pl-struktogramm pl-faelle" viewBox="0 0 ${B} ${(H + 4).toFixed(0)}" style="--b:${B}px" font-size="${g}" role="img" aria-label="Struktogramm mit mehreren Fällen: ${esc(frage)}">${S.join("")}</svg>`;
+  }
+
   /* ---------- Programmablaufplan ---------- */
   function ablauf(f, o = {}) {
     const g = o.schrift || 16;
@@ -307,7 +342,7 @@ const PLAENE = (() => {
     return `<svg class="pl-ablauf" viewBox="0 0 ${Math.ceil(B)} ${Math.ceil(y + 82)}" style="--b:${Math.ceil(B)}px" font-size="${g}" role="img" aria-label="Programmablaufplan">${S.join("")}</svg>`;
   }
 
-  return { fluss, knoten, struktogramm, ablauf, worte, breit };
+  return { fluss, knoten, struktogramm, fallauswahl, ablauf, worte, breit };
 })();
 
 // Klickwege wie {Start > Sortieren} in allen Texten der beiden Module zeigen

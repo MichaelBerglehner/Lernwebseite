@@ -15,6 +15,7 @@
 | `modul-1-9.js` | Digitale Medien (Der digitale Dschungel), 14 Kacheln |
 | `modul-2-1-1.js` | Textverarbeitung I (Pola bleibt cool), 14 Kacheln |
 | `modul-2-2-1.js` | Tabellenkalkulation I (Wiebke ist unschuldig), 14 Kacheln |
+| `modul-2-2-2.js` | Tabellenkalkulation II (Hulda passt auf), 14 Kacheln |
 | `modul-2-4-1.js` | Grundlagen des Technischen Zeichnens (Die Murmelbahn), 14 Kacheln |
 | `modul-2-4-2.js` | Grundlagen des Computer Aided Design mit Onshape (Filomena spinnt), 14 Kacheln |
 | `modul-2-4-6.js` | Produktentwicklung (Edi erfindet), 14 Kacheln |

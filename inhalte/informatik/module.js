@@ -63,20 +63,8 @@ i221: {
   // Die Kacheln stehen in modul-2-2-1.js.
 },
 i222: {
-  nr: "2.2.2", titel: "Tabellenkalkulation II", bild: "bilder/informatik/i222.svg", info: "Mehrstufige Auswahl, UND/ODER, Filter", zeichen: "=UND(…)",
-  merke: [
-    "Mehrstufige Auswahl: In eine WENN-Funktion setzt du eine weitere WENN-Funktion.",
-    "UND ist wahr, wenn alle Bedingungen stimmen. ODER ist wahr, wenn mindestens eine stimmt.",
-    "Ein Filter zeigt nur passende Zeilen. Die anderen sind ausgeblendet, nicht gelöscht.",
-    "Die Gültigkeitsprüfung verhindert falsche Eingaben, der Zellschutz verhindert Änderungen.",
-  ],
-  beispiel: ["Rabatt nach Menge (Menge in A2)", "=WENN(A2>=100;10%;WENN(A2>=50;5%;0%))", "Bei 60 Stück: nicht ab 100, aber ab 50. Ergebnis: 5%"],
-  aufgaben: [
-    ["A1 = 8 und B1 = 3. Was ergibt =UND(A1>5;B1>5)?", ["WAHR", "*FALSCH"], "A1 ist größer als 5, B1 aber nicht. Bei UND müssen beide Bedingungen stimmen."],
-    ["A2 = 120. Wie viel Prozent zeigt =WENN(A2>=100;10%;WENN(A2>=50;5%;0%))?", "10%~10", "120 ist mindestens 100, also gilt gleich der erste Fall."],
-    ["Du filterst eine Liste nach „Klasse 9“. Was passiert mit den anderen Zeilen?", ["Sie werden gelöscht", "*Sie werden ausgeblendet", "Sie werden rot"], "Wenn du den Filter entfernst, sind alle Zeilen wieder da."],
-  ],
-  videos: [],
+  nr: "2.2.2", titel: "Tabellenkalkulation II", bild: "bilder/informatik/i222.svg", rahmen: "Hulda passt auf", info: "UND und ODER, SVERWEIS, Filter, Schutz", zeichen: "=UND(…)",
+  // Die Kacheln stehen in modul-2-2-2.js.
 },
 i231: {
   nr: "2.3.1", titel: "Datenbanksysteme I", bild: "bilder/informatik/i231.svg", info: "Tabelle, Abfrage, Formular, Bericht", zeichen: "DB",
