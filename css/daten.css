@@ -1188,6 +1188,23 @@
   font-size: 15px;
 }
 
+/* „aufsteigend“ muss ganz zu lesen sein, deshalb stehen die beiden Felder bei wenig Platz untereinander */
+.dw-eig .dw-ordnung select {
+  padding-inline: 5px 0;
+  font-size: 14px;
+}
+
+@container raum (max-width: 999px) {
+  .dw-ordnung {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 4px;
+  }
+
+  .dw-ordnung label + label {
+    font-size: 0;
+  }
+}
+
 .dw-knopfreihe {
   display: flex;
   gap: 5px;

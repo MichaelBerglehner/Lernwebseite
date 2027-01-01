@@ -114,7 +114,7 @@
         <label>Überschrift<input type="text" data-k="r.titel" data-r="titel" value="${esc(B.titel || "")}" maxlength="70" autocomplete="off"></label>
         <div class="dw-feldwahl"><span>Spalten</span><div class="dw-chips">${felder.map(([f]) => `<button type="button" data-spalte="${esc(f)}" aria-pressed="${B.spalten.some(x => gleichName(x, f))}">${esc(f)}</button>`).join("")}</div></div>
         ${wahl([["", "nicht gruppieren"], ...felder], B.gruppe, "gruppe", "Gruppieren nach")}
-        <div class="dw-zwei">${wahl([["", "nicht sortieren"], ...felder], B.ordnung?.[0]?.feld, "sort", "Sortieren nach")}${wahl(
+        <div class="dw-zwei dw-ordnung">${wahl([["", "nicht sortieren"], ...felder], B.ordnung?.[0]?.feld, "sort", "Sortieren nach")}${wahl(
           [
             ["", "aufsteigend"],
             ["ab", "absteigend"],
@@ -125,7 +125,7 @@
         )}</div>
         ${
           B.ordnung?.[0]
-            ? `<div class="dw-zwei">${wahl([["", "–"], ...felder], B.ordnung[1]?.feld, "dann", "Dann nach")}${wahl(
+            ? `<div class="dw-zwei dw-ordnung">${wahl([["", "–"], ...felder], B.ordnung[1]?.feld, "dann", "Dann nach")}${wahl(
                 [
                   ["", "aufsteigend"],
                   ["ab", "absteigend"],

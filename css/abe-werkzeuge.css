@@ -673,6 +673,13 @@
   border-radius: 50%;
 }
 
+.dz-knopfreihe {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 10px;
+}
+
 .dz-knopf {
   justify-self: start;
   background: #3aa01e;
@@ -1201,8 +1208,30 @@
 
 /* ---------- Wenig Platz ---------- */
 @container spiel (max-width: 620px) {
-  :is(.dz-wuehlen, .dz-karten, .dz-murks, .dz-zwei, .dz-reise) {
+  :is(.dz-wuehlen, .dz-karten, .dz-zwei, .dz-reise) {
     grid-template-columns: minmax(0, 1fr);
+  }
+
+  .dz-murks {
+    gap: 12px;
+  }
+
+  .dz-blatt {
+    gap: 5px;
+    padding: 9px 10px;
+  }
+
+  .dz-blatt [data-m] {
+    padding-inline: 4px;
+  }
+
+  .dz-funde li {
+    padding: 4px 8px 4px 30px;
+    font-size: 0.86em;
+  }
+
+  .dz .dz-funde li::before {
+    margin-left: -22px;
   }
 
   .dz-drei {
@@ -1216,6 +1245,12 @@
 
   .inhalt .dz-karton button {
     width: 34%;
+  }
+}
+
+@container spiel (max-width: 460px) {
+  .dz-murks {
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 
