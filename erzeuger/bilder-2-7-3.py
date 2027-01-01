@@ -1174,7 +1174,7 @@ def _():
         innen = brett(36, 44, feld, 44) + "".join(pfeil_(58 + 44 * a, 66 + 44 * c - 12, 58 + 44 * p, 66 + 44 * q + 14, "#1971c2", 8) for a, c, p, q in pf)
         if i == 2:
             innen += '<circle cx="58" cy="66" r="25" fill="none" stroke="#ffd21f" stroke-width="6"/>'
-        o += karte_(x, 6, 204, 202, txt(102, 30, t, 15) + innen)
+        o += karte_(x, 6, 204, 202, txt(102, 30, t, 13.5) + innen)
     return o
 
 

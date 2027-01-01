@@ -19,7 +19,7 @@ const KILABOR = (el, s, { gut = () => {}, ort, neben = "" } = {}) => {
               : z.antwort
                 ? `<form class="ki-antwort" data-a="${i}"><input type="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Deine Antwort"><button>OK</button></form>`
                 : ""
-          }${z.tipp ? ` <button type="button" class="ki-tipp" data-t="${i}" aria-expanded="false">Tipp</button><p hidden>${z.tipp} <em class="ki-offen"></em></p>` : ""}<p class="ki-woran" hidden></p></div></li>`,
+          }${z.tipp ? ` <button type="button" class="ki-tipp" data-t="${i}" aria-expanded="false">Tipp</button><p hidden>${z.tipp} <em class="ki-offen"></em></p>` : ""} <button type="button" class="ki-auf" title="Schon jetzt lesen" aria-label="Dieses Ziel schon jetzt lesen">…</button><p class="ki-woran" hidden></p></div></li>`,
       ).join("")}</ol>
       <p class="ki-fertig" role="status" hidden></p>
       ${neben}
@@ -97,6 +97,8 @@ const KILABOR = (el, s, { gut = () => {}, ort, neben = "" } = {}) => {
       else fehlt(li, i);
     });
     W.offen = J.flatMap((ok, i) => (ok ? [] : [i]));
+    // Ganz zu lesen ist nur das Ziel, das gerade dran ist. Die anderen öffnet ein Klick
+    Z.forEach((li, i) => li.classList.toggle("dran", i == W.offen[0]));
     const f = q(".ki-fertig");
     const fertig = !W.offen.length;
     const da = J.filter(Boolean).length;
@@ -125,6 +127,11 @@ const KILABOR = (el, s, { gut = () => {}, ort, neben = "" } = {}) => {
     if (t) zeige(p.closest("li"));
   };
   auftrag.addEventListener("click", e => {
+    const zu = e.target.closest(".ki-ziele > li:not(.dran, .auf)");
+    if (zu) {
+      zu.classList.add("auf");
+      zeige(zu);
+    }
     const t = e.target.closest("[data-t]");
     if (t) {
       const p = t.nextElementSibling;
@@ -174,6 +181,7 @@ const KILABOR = (el, s, { gut = () => {}, ort, neben = "" } = {}) => {
     el.querySelectorAll(".ki-frage button, .ki-antwort input").forEach(k => k.classList.remove("ja", "nein"));
     el.querySelectorAll(".ki-antwort input").forEach(k => (k.value = ""));
     el.querySelectorAll(".ki-woran").forEach(w => (w.hidden = true));
+    el.querySelectorAll(".ki-ziele .auf").forEach(li => li.classList.remove("auf"));
     baue();
     W.pruefe();
   };

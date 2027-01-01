@@ -291,7 +291,7 @@ THEMEN.i273.kapitel = [
       { art: "paare", titel: "So heißt das bei Profis", min: 3, paare: [["Agent", "Kilian, der etwas tut"], ["Umgebung", "das Spielbrett mit der Katze"], ["Zustand", "die Stellung, in der er gerade steckt"], ["Aktion", "ein Zug"], ["Belohnung", "das Leckerli am Ende"]] },
       { art: "lies", titel: "Vom Schuhkarton zum Weltmeister", min: 4,
         text: [
-          `<div class="kg-drei"><div><b>1961: Streichhölzer.</b> Donald Michie in England hat keinen Computer zur Hand. Er nimmt 304 Streichholzschachteln mit bunten Perlen. Nach gut 200 Partien Tic-Tac-Toe ist der Schachtelturm kaum noch zu schlagen.</div><div><b>2016: AlphaGo.</b> Beim Brettspiel Go gibt es mehr Stellungen als Atome im Weltall. Durchrechnen geht nicht. AlphaGo lernt und schlägt den Profi Lee Sedol mit 4 zu 1.</div><div><b>2017: AlphaZero.</b> Dieses Programm kennt nur die Regeln. Es spielt gegen sich selbst und überholt nach wenigen Stunden das beste Schachprogramm seiner Zeit.</div></div>`,
+          `<div class="kg-drei"><div><b>1961: Streichhölzer.</b> Donald Michie in England hat keinen Computer zur Hand. Er nimmt 304 Streichholz&shy;schachteln mit bunten Perlen. Nach gut 200 Partien Tic-Tac-Toe ist der Schachtelturm kaum noch zu schlagen.</div><div><b>2016: AlphaGo.</b> Beim Brettspiel Go gibt es mehr Stellungen als Atome im Weltall. Durchrechnen geht nicht. AlphaGo lernt und schlägt den Profi Lee Sedol mit 4 zu 1.</div><div><b>2017: AlphaZero.</b> Dieses Programm kennt nur die Regeln. Es spielt gegen sich selbst und überholt nach wenigen Stunden das beste Schach&shy;programm seiner Zeit.</div></div>`,
           "Das Prinzip ist überall dasselbe wie bei Kilian: ausprobieren, Belohnung bekommen, besser werden.",
         ],
       },
@@ -453,7 +453,7 @@ THEMEN.i273.kapitel = [
         loesung: w => { w.teile("", "Halsband?"); w.teile("n", "Lange Beine?"); },
         ende: "Genau denselben Baum findet auch der Computer, nur in weniger als einer Tausendstelsekunde.",
       },
-      { art: "ki", titel: "300 Hunde auf einen Streich", min: 8, programm: "baum", text: "<p>Jetzt arbeitet der Computer. Er kennt auch Alter und Gewicht und probiert dort jede Grenze aus.</p><p>Klick auf Fragen und Blätter, um mehr zu erfahren.</p>", daten: { modus: "automat", satz: "muenchen", training: 200, pruefung: 100, tiefe: 2, tiefeWahl: true },
+      { art: "ki", titel: "300 Hunde auf einen Streich", min: 8, programm: "baum", text: "<p>Jetzt rechnet der Computer. Er probiert alle Fragen aus, auch jede Grenze bei Alter und Gewicht.</p>", daten: { modus: "automat", satz: "muenchen", training: 200, pruefung: 100, tiefe: 2, tiefeWahl: true },
         ziele: [
           { t: "Welche Frage steht an der <b>Wurzel</b>?", frage: ["Halsband?", "*Lange Beine?", "Alter?"], falsch: "Die Wurzel ist ganz oben." },
           { t: "Stell die Tiefe auf <b>3</b>.", wenn: w => w.probiert.includes(3) },
@@ -463,8 +463,8 @@ THEMEN.i273.kapitel = [
         loesung: w => w.stellTiefe(3),
       },
       { art: "tabelle", titel: "Gibt es hitzefrei?", min: 6, info: "Sechs Tage an einer Schule. Zähl die Fehler, die nach jeder Frage übrig bleiben.",
-        kopf: ["Tag", "über 27 Grad", "windig", "hitzefrei"],
-        zeilen: [["Mo", "ja", "nein", "ja"], ["Di", "ja", "ja", "ja"], ["Mi", "nein", "nein", "nein"], ["Do", "ja", "nein", "ja"], ["Fr", "nein", "ja", "nein"], ["Mo", "ja", "ja", "nein"], ["<b>Fehler nach der Frage</b>", "[[1]]", "[[2]]", ""]],
+        kopf: ["Tag", "über 27°", "windig", "hitzefrei"],
+        zeilen: [["Mo", "ja", "nein", "ja"], ["Di", "ja", "ja", "ja"], ["Mi", "nein", "nein", "nein"], ["Do", "ja", "nein", "ja"], ["Fr", "nein", "ja", "nein"], ["Mo", "ja", "ja", "nein"], ["<b>Fehler</b>", "[[1]]", "[[2]]", ""]],
         hilfe: ["Über 27 Grad, ja: Mo, Di, Do und noch einmal Mo. Dreimal hitzefrei, einmal nicht. Die Mehrheit gewinnt, also bleibt 1 Fehler. Bei „nein“ gab es nie hitzefrei, das ist kein Fehler.", "Windig, ja: Di hitzefrei, Fr und der zweite Mo nicht. Das ist 1 Fehler. Nicht windig: Mo und Do hitzefrei, Mi nicht. Noch 1 Fehler."],
       },
       { art: "luecke", titel: "In einem Satz", min: 4, text: "Der Algorithmus probiert alle möglichen [[Fragen]] aus und zählt bei jeder die [[Fehler]]. Er nimmt die mit den [[wenigsten]] und macht mit jeder [[Teilgruppe]] genauso weiter. Ob der Baum gut ist, zeigen erst die [[Testdaten]]." },

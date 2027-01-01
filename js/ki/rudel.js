@@ -93,7 +93,7 @@ KI.RUDEL = {
      modus: "hand"      Man zieht die Näpfe selbst, daneben steht, wie weit alle Hunde zusammen laufen
             "schritte"  Knöpfe für jeden Schritt des Algorithmus
             "farben"    sucht die wichtigsten Farben eines Bildes, bild: "bilder/….svg"
-     kWahl: true        Zahl der Näpfe zum Verstellen      namen: ["…"]  Namen für die Gruppen zur Auswahl
+     kWahl: true        Zahl der Näpfe zum Verstellen      namen: [["…", x, y]]  Namen für die Gruppen zur Auswahl
      saat: 1            Startplätze der Näpfe
    Zustand: k, naepfe, zu (Napf je Hund), runden, fertig, summe (Laufweg), beste (kleinster Laufweg von Hand), geworfen (so oft neu
    geworfen), probiert ({ k: kleinster Laufweg }), namen (je Gruppe), passend (so viele Namen stimmen) */
@@ -173,7 +173,11 @@ KI.PROGRAMME.rudel = {
         d.kWahl
           ? `<label class="ki-regler"><span>Zahl der Näpfe <b>k = ${w.k}</b></span><input type="range" min="1" max="6" value="${w.k}" aria-label="Zahl der Näpfe"></label>`
           : ""
-      }<button type="button" data-tun="zuordnen"${w.fertig || w.dran != "zuordnen" ? " disabled" : ""}>1. Zum nächsten Napf</button><button type="button" data-tun="schieben"${w.fertig || w.dran != "schieben" ? " disabled" : ""}>2. Näpfe in die Mitte</button><button type="button" class="ki-haupt" data-tun="alles"${w.fertig ? " disabled" : ""}>Bis nichts mehr passiert</button><button type="button" data-tun="werfen">Näpfe neu werfen</button><p>${
+      }${
+        d.kWahl || d.namen
+          ? ""
+          : `<button type="button" data-tun="zuordnen"${w.fertig || w.dran != "zuordnen" ? " disabled" : ""}>1. Zum nächsten Napf</button><button type="button" data-tun="schieben"${w.fertig || w.dran != "schieben" ? " disabled" : ""}>2. Näpfe in die Mitte</button>`
+      }<button type="button" class="ki-haupt" data-tun="alles"${w.fertig ? " disabled" : ""}>Bis nichts mehr passiert</button><button type="button" data-tun="werfen">Näpfe neu werfen</button><p>${
         w.fertig
           ? `<b>Fertig nach ${w.runden} ${w.runden == 1 ? "Runde" : "Runden"}.</b> Laufweg: ${meter} Meter`
           : leer
@@ -287,6 +291,8 @@ KI.PROGRAMME.rudel = {
     };
     w.nenne = (k, name) => {
       w.namen[k] = name;
+      const wahl = q(`[data-gruppe="${k}"]`);
+      if (wahl) wahl.value = name;
       // d.namen: [Name, x, y]: So liegt die Mitte dieser Gruppe ungefähr
       w.passend = w.naepfe.filter((n, i) => {
         const soll = d.namen.reduce((a, b) =>

@@ -67,7 +67,7 @@ KI.PROGRAMME.regeln = {
     const patient = () => PATIENTEN[w.patient] || { name: "Dein Hund", fakten: w.eigene };
 
     const regel = (r, i, mehr = "") =>
-      `<li data-r="${i}"${mehr}><b>Regel ${i + 1}</b><span><em>WENN</em> ${r.wenn.map(kurz).join(" <em>UND</em> ")}</span><span><em>DANN</em> ${kurz(r.dann)}</span></li>`;
+      `<li data-r="${i}"${mehr}><b title="Regel ${i + 1}">${i + 1}</b><span><em>WENN</em> ${r.wenn.map(kurz).join(" <em>UND</em> ")}</span><span><em>DANN</em> ${kurz(r.dann)}</span></li>`;
 
     /* ---------- Sprechstunde ---------- */
     const zeige = () => (bauen ? baukasten() : sprechstunde());

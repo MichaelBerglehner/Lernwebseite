@@ -434,12 +434,16 @@ KI.PROGRAMME.baum = {
       const wurzel = geh(w.baum, 0, "");
       const tief = Math.max(1, KI.Baum.tiefe(w.baum));
       const sx = (B - 16) / blaetter.length,
-        oben = 34,
-        sy = (H - oben - 44) / tief;
+        n0 = lehr.length;
+      const groesse = p => KI.klemme(5 + 17 * Math.sqrt(p.k.z.length / n0), 4, Math.max(4, sx * 0.47));
+      // Passt unter jedes Blatt ein Wort? Sonst erklärt eine Zeile darunter die Farben
+      const beschriftet = sx > Math.max(...T.klassen.map(k => k.length)) * 8 + 6;
+      const oben = 34,
+        unten = beschriftet ? Math.max(...blaetter.map(groesse)) * 1.7 + 22 : 44,
+        sy = (H - oben - unten) / tief;
       const ort = p => [8 + p.x * sx, oben + p.t * sy];
       let linien = "",
         knoten = "";
-      const n0 = lehr.length;
       const zeichne = p => {
         const [x, y] = ort(p);
         if (p.k.f) {
@@ -463,12 +467,15 @@ KI.PROGRAMME.baum = {
           }</g>`;
         } else {
           const kl = KI.Baum.mehrheit(p.k.z, T.klassen);
-          const r = KI.klemme(5 + 17 * Math.sqrt(p.k.z.length / n0), 4, Math.max(4, sx * 0.47));
-          knoten += `<g class="blatt${gewaehlt == p.pfad ? " an" : ""}" data-knoten="${p.pfad}" tabindex="0" role="button" aria-label="${kl}, ${p.k.z.length} Trainingsdaten"><path style="fill:${farbe(kl)}" d="M0 ${-r}C${r} ${-r * 0.9} ${r * 1.05} ${r * 0.4} 0 ${r * 1.15}C${-r * 1.05} ${r * 0.4} ${-r} ${-r * 0.9} 0 ${-r}Z" transform="translate(${x.toFixed(1)} ${(y + r * 0.5).toFixed(1)})"/>${sx > 54 ? `<text x="${x.toFixed(1)}" y="${(y + r * 1.7 + 15).toFixed(1)}">${kl}</text>` : ""}</g>`;
+          const r = groesse(p);
+          knoten += `<g class="blatt${gewaehlt == p.pfad ? " an" : ""}" data-knoten="${p.pfad}" tabindex="0" role="button" aria-label="${kl}, ${p.k.z.length} Trainingsdaten"><path style="fill:${farbe(kl)}" d="M0 ${-r}C${r} ${-r * 0.9} ${r * 1.05} ${r * 0.4} 0 ${r * 1.15}C${-r * 1.05} ${r * 0.4} ${-r} ${-r * 0.9} 0 ${-r}Z" transform="translate(${x.toFixed(1)} ${(y + r * 0.5).toFixed(1)})"/>${beschriftet ? `<text x="${x.toFixed(1)}" y="${(y + r * 1.7 + 15).toFixed(1)}">${kl}</text>` : ""}</g>`;
         }
       };
       zeichne(wurzel);
-      K.innerHTML = `<svg viewBox="0 0 ${B} ${H}" style="height:${H}px" class="ki-gestruepp"><g class="aeste">${linien}</g>${knoten}</svg>`;
+      const legende = beschriftet
+        ? ""
+        : `<text class="legende" x="${B / 2}" y="${H - 6}">${T.klassen.map(k => `<tspan style="fill:${farbe(k)}">●</tspan> ${KI.esc(k)}`).join("  ")}</text>`;
+      K.innerHTML = `<svg viewBox="0 0 ${B} ${H}" style="height:${H}px" class="ki-gestruepp"><g class="aeste">${linien}</g>${knoten}${legende}</svg>`;
     };
 
     /* ---------- Rechte Spalte ---------- */

@@ -418,6 +418,8 @@ KI.PROGRAMME.auge = {
       if (testen) ergebnis(jetzt && erkenne(jetzt));
       else klassen();
     };
+    // Das Bild füllt den Platz, den die Knöpfe übrig lassen
+    const sicht = x => `<div class="ki-blick"><div class="ki-sicht">${x}</div></div>`;
     const etiketten = () =>
       `<div class="ki-etiketten">${w.quelle == "album" ? "" : "<p>Speichern als</p>"}${w.klassen.map((k, i) => `<button type="button" data-klasse="${i}" style="--f:${FARBEN[i]}">${KI.esc(k.name)}</button>`).join("")}</div>`;
     const links = () => {
@@ -428,7 +430,7 @@ KI.PROGRAMME.auge = {
           ? `<div class="ki-reiter">${quellen.map(x => `<button type="button" data-quelle="${x}" aria-pressed="${x == w.quelle}">${QUELLEN[x]}</button>`).join("")}</div>`
           : "";
       if (w.quelle == "malen") {
-        L.innerHTML = `${wahl}<div class="ki-sicht"><canvas class="ki-leinwand" width="300" height="300" role="img" aria-label="Zeichenfläche"></canvas></div><div class="ki-knoepfe"><button type="button" data-tun="leeren">Leeren</button>${!testen && w.klassen.every(k => form(k.name)) ? '<button type="button" data-tun="beispiele">Fünf Beispiele von Lea</button>' : ""}</div>${testen ? "" : etiketten()}`;
+        L.innerHTML = `${wahl}${sicht('<canvas class="ki-leinwand" width="300" height="300" role="img" aria-label="Zeichenfläche"></canvas>')}<div class="ki-knoepfe"><button type="button" data-tun="leeren">Leeren</button>${!testen && w.klassen.every(k => form(k.name)) ? '<button type="button" data-tun="beispiele">Fünf Beispiele von Lea</button>' : ""}</div>${testen ? "" : etiketten()}`;
         leinwand();
       } else if (w.quelle == "album") {
         const NAMEN = Object.keys(testen ? TESTS : ALBEN);
@@ -440,16 +442,16 @@ KI.PROGRAMME.auge = {
         if (testen) {
           const B = TESTS[an];
           const b = B[nr % B.length];
-          L.innerHTML = `${wahl}${pakete}<div class="ki-sicht">${b.svg}</div><div class="ki-knoepfe"><button type="button" data-tun="naechstes">Nächstes Bild</button><button type="button" data-tun="alletesten">Alle ${B.length} testen</button></div>`;
+          L.innerHTML = `${wahl}${pakete}${sicht(b.svg)}<div class="ki-knoepfe"><button type="button" data-tun="naechstes">Nächstes Bild</button><button type="button" data-tun="alletesten">Alle ${B.length} testen</button></div>`;
           if (!gruppe) lies(b.svg).then(x => raum.isConnected && w.ansicht == "testen" && schau(x, false));
         } else {
           const B = offen();
-          L.innerHTML = `${wahl}${pakete}<div class="ki-sicht">${B[0] ? B[0].svg : "<p>Alle Bilder haben ein Etikett.</p>"}</div>${B[0] ? `<p class="ki-zeile"><b>Was ist das?</b> Noch ${B.length} ${B.length == 1 ? "Bild" : "Bilder"}. ${d.alle ? '<button type="button" data-tun="alle">Lea beschriftet alle</button>' : ""}</p>${etiketten()}` : ""}`;
+          L.innerHTML = `${wahl}${pakete}${sicht(B[0] ? B[0].svg : "<p>Alle Bilder haben ein Etikett.</p>")}${B[0] ? `<p class="ki-zeile"><b>Was ist das?</b> Noch ${B.length} ${B.length == 1 ? "Bild" : "Bilder"}. ${d.alle ? '<button type="button" data-tun="alle">Lea beschriftet alle</button>' : ""}</p>${etiketten()}` : ""}`;
         }
       } else if (w.quelle == "kamera") {
-        L.innerHTML = `${wahl}<div class="ki-sicht"><video playsinline muted autoplay></video><p class="ki-aus"><b>Nur Dinge, keine Gesichter!</b><br>Die Bilder bleiben auf deinem Gerät.<br><button type="button" class="ki-haupt" data-tun="kamera">Kamera einschalten</button></p></div>${testen ? "" : etiketten()}`;
+        L.innerHTML = `${wahl}${sicht('<video playsinline muted autoplay></video><p class="ki-aus"><b>Nur Dinge, keine Gesichter!</b><br>Die Bilder bleiben auf deinem Gerät.<br><button type="button" class="ki-haupt" data-tun="kamera">Kamera einschalten</button></p>')}${testen ? "" : etiketten()}`;
       } else {
-        L.innerHTML = `${wahl}<div class="ki-sicht">${jetzt && testen ? `<img src="${jetzt.url}" alt="">` : `<p>Nur Dinge, keine Gesichter! Die Bilder bleiben auf deinem Gerät.</p>`}</div>${
+        L.innerHTML = `${wahl}${sicht(jetzt && testen ? `<img src="${jetzt.url}" alt="">` : "<p>Nur Dinge, keine Gesichter! Die Bilder bleiben auf deinem Gerät.</p>")}${
           testen
             ? '<label class="ki-datei">Bild wählen <input type="file" accept="image/*"></label>'
             : w.klassen

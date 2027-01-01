@@ -372,7 +372,7 @@ KI.PROGRAMME.neuron = {
       const knopf = (l, n) =>
         `<span>Schicht ${l + 1}<button type="button" data-n="${l}.-1" aria-label="Schicht ${l + 1}: ein Neuron weniger">−</button><b>${n}</b><button type="button" data-n="${l}.1" aria-label="Schicht ${l + 1}: ein Neuron mehr">+</button></span>`;
       q(".ki-schaltplan").innerHTML =
-        `<h3>${w.netz.length ? `${KI.summe(w.netz)} Neuronen in ${w.netz.length == 1 ? "einer Zwischenschicht" : w.netz.length + " Zwischenschichten"}` : "Keine Zwischenschicht"}</h3><svg viewBox="0 0 280 124" aria-hidden="true">${s}</svg>${d.umbau ? `<div class="ki-umbau">${w.netz.map((n, l) => knopf(l, n)).join("")}${w.netz.length < 3 ? '<button type="button" data-tun="schicht">+ Schicht</button>' : ""}</div>` : ""}`;
+        `<h3>${w.netz.length ? `${KI.summe(w.netz)} ${KI.summe(w.netz) == 1 ? "Neuron" : "Neuronen"} in ${w.netz.length == 1 ? "einer Zwischenschicht" : w.netz.length + " Zwischenschichten"}` : "Keine Zwischenschicht"}</h3><svg viewBox="0 0 280 124" aria-hidden="true">${s}</svg>${d.umbau ? `<div class="ki-umbau">${w.netz.map((n, l) => knopf(l, n)).join("")}${w.netz.length < 3 ? '<button type="button" data-tun="schicht">+ Schicht</button>' : ""}</div>` : ""}`;
     };
     // Sofort lernen, für die Tests und die Lösung
     w.lerne = n => {
