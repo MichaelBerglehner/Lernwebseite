@@ -7,6 +7,7 @@
           ["router", "Ruth", 500, 300, { ip: ["192.168.1.1/24", "10.0.0.1/8"] }] ],
      k: [ "Ada|Sven", "Ruth:2|Kai", ["Sven", "Ruth:1", { art: "glas", kaputt: true }] ],
      massstab: 2      so viele Meter ist ein Schritt auf der Zeichenfläche lang. Ohne Angabe ist jedes Kabel kurz genug
+     einfach: true    Jeder kennt schon alle MAC-Adressen: keine ARP-Fragen, kein Lernen. Für die ersten Stunden
    })
    Die Zeichenfläche ist 1000 breit und 600 hoch. Geräte: pc, laptop, tablet, handy, server, drucker, switch, hub, router, ap.
 
@@ -88,6 +89,7 @@ const NETZ = {};
       this.spuren = new WeakMap();
       this.lauf = 0;
       this.massstab = plan.massstab || 0;
+      this.einfach = !!plan.einfach;
       this.reichweite = plan.reichweite || 270;
       this.mss = plan.mss || 1000;
       this.geraete = [];
@@ -185,7 +187,7 @@ const NETZ = {};
     }
     json() {
       return JSON.parse(
-        JSON.stringify({ v: 1, massstab: this.massstab, reichweite: this.reichweite, mss: this.mss, g: this.geraete, k: this.kabel }),
+        JSON.stringify({ v: 1, massstab: this.massstab, einfach: this.einfach || undefined, reichweite: this.reichweite, mss: this.mss, g: this.geraete, k: this.kabel }),
       );
     }
     kopie() {
@@ -329,6 +331,14 @@ const NETZ = {};
       }
       return raus.filter(z => !ARTEN[z.g.art].verteiler);
     }
+    // Steckt hinter diesem Anschluss eines Switches die MAC-Adresse?
+    dahinter(g, p, mac) {
+      const n = this.an.get(g.id + ":" + p);
+      if (!n) return false;
+      const y = this.g(n.g);
+      if (!ARTEN[y.art].verteiler) return y.karten[n.p]?.mac == mac;
+      return [...this.an.keys()].some(s => s.startsWith(y.id + ":") && s != y.id + ":" + n.p && this.dahinter(y, s.slice(y.id.length + 1), mac));
+    }
     // Zwei Geräte im selben Netz mit derselben IP-Adresse
     doppelte() {
       const raus = [];
@@ -408,7 +418,7 @@ const NETZ = {};
           g.r.tabelle.set(r.von, p);
           this.sage("gelernt", g, r.von, p);
         }
-        const q = g.r.tabelle.get(r.an);
+        const q = this.einfach ? andere.find(s => this.dahinter(g, s, r.an)) : g.r.tabelle.get(r.an);
         if (r.an != ALLE && q != null) return String(q) == String(p) ? undefined : raus(String(q));
         return andere.forEach(raus);
       }
@@ -463,7 +473,8 @@ const NETZ = {};
     }
     zumNachbarn(g, i, ip, paket, sonst, ms) {
       const s = i + "|" + ip;
-      const mac = g.r.arp.get(s);
+      const da = this.einfach && this.segment(g, i).find(z => this.konfig(z.g, z.p).ip == ip);
+      const mac = da ? da.g.karten[da.p].mac : g.r.arp.get(s);
       if (mac) return this.rahmen(g, i, mac, "IP", paket, ms);
       let w = g.r.sucht.get(s);
       if (!w) {
