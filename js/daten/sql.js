@@ -1253,10 +1253,7 @@
           b.t,
         );
       if (a.typ == "Text" && istZahl(b.typ))
-        throw F(
-          `${name} ist ein Text-Feld. Der Wert braucht Hochkommas: ${code("'" + bx.t.w + "'")}`,
-          b.t,
-        );
+        throw F(`${name} ist ein Text-Feld. Der Wert braucht Hochkommas: ${code("'" + bx.t.w + "'")}`, b.t);
       if (a.typ == "Ja/Nein" && b.typ != "Ja/Nein") {
         if (/^(ja|wahr|true|1|-1)$/i.test(String(w))) return fest(true, "Ja/Nein");
         if (/^(nein|falsch|false|0)$/i.test(String(w))) return fest(false, "Ja/Nein");

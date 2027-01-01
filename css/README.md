@@ -20,7 +20,7 @@
 | `kabelsalat.css` | Modul 1.8: Werkbank mit dem eigenen PC, Einschalten und Gesellenbrief |
 | `kabelsalat-werkzeuge.css` | Spiele in Modul 1.8 |
 | `kabelsalat-rechner.css` | Modellrechner, Dateimanager und Eingabeaufforderung in Modul 1.8 |
-| `geschichten.css` | Übersicht, Code und Urkunde in den Modulen 1.4, 1.6, 1.9, 2.1.1, 2.2.1, 2.2.2, 2.4.1, 2.4.2, 2.4.6, 2.5.1, 2.6.1, 2.8.4 und 2.8.5 |
+| `geschichten.css` | Übersicht, Code und Urkunde in den Modulen 1.4, 1.6, 1.9, 2.1.1, 2.2.1, 2.2.2, 2.3.1, 2.4.1, 2.4.2, 2.4.6, 2.5.1, 2.6.1, 2.8.4 und 2.8.5 |
 | `vogelpost.css` | Spiele in Modul 1.4 |
 | `bienen.css` | Spiele in Modul 1.6 |
 | `dschungel.css` | Spiele in Modul 1.9 |
@@ -29,6 +29,8 @@
 | `tabelle.css` | kleine Tabellen, farbige Formeln, Datenflussdiagramme und Struktogramme in den Modulen 2.2.1 und 2.2.2 |
 | `wiebke.css`, `wiebke-werkzeuge.css` | Modul 2.2.1: der Gerichtssaal über den Kacheln, Karten in den Texten und die Spiele |
 | `hulda.css`, `hulda-werkzeuge.css` | Modul 2.2.2: das Leuchtfest an der Isar über den Kacheln, Karten in den Texten und die Spiele |
+| `abe.css`, `abe-werkzeuge.css` | Modul 2.3.1: die Ermittlungswand der Detektei über den Kacheln, Karten in den Texten und die Spiele |
+| `daten.css` | die Datenwerkstatt in Modul 2.3.1 und die Seite `datenwerkstatt.html` |
 | `murmelbahn.css` | Modul 2.4.1: die Murmelbahn über den Kacheln, dazu die Seiten „Murmelbahn vorbereiten“ und „Murmelrennen vorbereiten“ |
 | `murmelbahn-werkzeuge.css` | Spiele und Zeichnungen in Modul 2.4.1 |
 | `filomena.css` | Modul 2.4.2: die Rennstrecke über den Kacheln |

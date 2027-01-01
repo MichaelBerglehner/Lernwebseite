@@ -1210,8 +1210,8 @@ def _():
     b += frauenkirche(338, 212, 0.62) + turm_(204, 214, 0.84)
     for a, f, h_ in ((290, "#8b6b4a", 1), (322, "#5b7f92", 0.94), (356, "#b4602f", 1.06), (126, "#7d5638", 0.9)):
         b += Gr(f"translate({a} 251) scale({h_})", P("M-20 10C-22 -18 22 -18 20 10Z", f, 4) + ci(0, -28, 15, f, 4))
-    b += blase_(64, 50, 88, 46, txt(0, 7, "Nanu?", 21), (4, 18))
-    return b + abe(66, 256, 0.64, arme=("huefte", "zeigt"), haelt=("", ""), blick=(1, -1), mund="o")
+    b += blase_(64, 88, 88, 38, txt(0, 7, "Nanu?", 20), (4, 13))
+    return b + abe(66, 256, 0.57, arme=("huefte", "zeigt"), haelt=("", ""), blick=(1, -1), mund="o")
 
 
 @titel("i231-2")
@@ -1294,9 +1294,9 @@ def _():
     b += debbie(286, 232, 0.84, arme=("ab", "winkt"), mund="offen", schwanz=False)
     b += P("M196 196H376V256H196Z", "#a8683a", 4.6) + P("M188 188H384V202H188Z", "#d99a5b", 4.4)
     b += blase_(
-        132, 46, 176, 54, txt(0, -4, "SELECT Gesehen", 16, "#0b4f9e") + txt(0, 15, "FROM HINWEISE", 16), (-34, 22)
+        100, 92, 172, 48, txt(0, -4, "SELECT Gesehen", 16, "#0b4f9e") + txt(0, 15, "FROM HINWEISE", 16), (-24, 13)
     )
-    return b + abe(74, 250, 0.72, arme=("huefte", "hoch"), haelt=("", ""), blick=(1, 0), mund="offen")
+    return b + abe(74, 252, 0.58, arme=("huefte", "hoch"), haelt=("", ""), blick=(1, 0), mund="offen")
 
 
 @titel("i231-7")
@@ -1322,7 +1322,7 @@ def _():
     b += zettel(276, 190, 40, 30, -8, "#ffd21f", 2) + P(
         "M275 155C272 162 272 168 276 168C280 168 280 162 277 155Z", GOLDF, 2.8
     )
-    return b + phil(112, 242, 0.78, blick=(1, 0))
+    return b + phil(112, 242, 0.68, blick=(1, 0))
 
 
 @titel("i231-8")
@@ -1444,7 +1444,7 @@ def _():
     b += (
         P("M128 190H252V256H128Z", "#a8683a", 4.6)
         + P("M120 182H260V196H120Z", "#d99a5b", 4.4)
-        + abe(190, 236, 0.84, arme=("weg", "hoch"), haelt=("", brief(0, -16, 0.9, "#ffd21f", 8)), mund="offen")
+        + abe(190, 236, 0.75, arme=("weg", "hoch"), haelt=("", brief(0, -16, 0.9, "#ffd21f", 8)), mund="offen")
     )
     return (
         b
@@ -1475,7 +1475,7 @@ def _():
             (286, 146, 0.8, "#f7a8b0"),
         )
     )
-    b += gustl(188, 246, 1.02, schlaeft=True)
+    b += gustl(188, 246, 0.89, schlaeft=True)
     b += "".join(
         rose(a, c, k_, f)
         for a, c, k_, f in (
