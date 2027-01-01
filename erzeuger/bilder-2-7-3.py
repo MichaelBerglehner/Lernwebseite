@@ -1324,6 +1324,190 @@ def _():
     return o + L("M122 100L104 116M178 100L196 114", 10, TINTE) + L("M122 100L104 116M178 100L196 114", 5, ROT)
 
 
+# ================= Übersicht: der Übungsplatz =================
+def spur(punkte, b=46):
+    """Sandweg durch alle Punkte, an den Enden der Reihen mit Kurve"""
+    d = f"M{punkte[0][0]} {punkte[0][1]}"
+    for (x1, y1), (x2, y2) in zip(punkte, punkte[1:]):
+        if abs(y1 - y2) < 12:
+            d += f"L{x2} {y2}"
+        else:  # eine Reihe höher, außen herum
+            s = 1 if x1 > 0.5 * max(a for a, _ in punkte) else -1
+            a = (max if s > 0 else min)(x1, x2) + s * 34
+            d += f"C{a} {y1} {a} {y2} {x2} {y2}"
+    return L(d, b + 9, "#8a7a4e") + L(d, b, "#ecd9a6") + f'<path d="{d}" fill="none" stroke="#d6bd80" stroke-width="3" stroke-dasharray="3 17"/>'
+
+
+def bueschel(x, y, k=1):
+    return Gr(f"translate({x} {y}) scale({k})", L("M-8 0L-11 -11M-2 0V-15M5 0L9 -12", 3.4, "#5f9e45"))
+
+
+def pfote(x, y, w=0, k=1):
+    return Gr(f"translate({x} {y}) rotate({w}) scale({k})", ell(0, 4, 6, 5, "#cdb477", 0) + "".join(ci(a, c, 2.6, "#cdb477", 0) for a, c in ((-7, -3), (-2.5, -7), (2.5, -7), (7, -3))))
+
+
+def zaun(x1, x2, y):
+    x2 = x1 + 24 * ((x2 - x1) // 24)
+    o = L(f"M{x1 - 8} {y - 15}H{x2 + 8}M{x1 - 8} {y - 5}H{x2 + 8}", 4, "#fff")
+    return o + "".join(P(f"M{a - 4} {y + 3}V{y - 20}L{a} {y - 25}L{a + 4} {y - 20}V{y + 3}Z", "#fff", 2.6) for a in range(int(x1), int(x2) + 1, 24))
+
+
+def huette(x, y, k=1):
+    """Vereinsheim der Hundeschule"""
+    o = r(-62, -58, 124, 58, "#e8c48f", 3, 4.6) + "".join(L(f"M-60 {c}H60", 2.4, "#b98d52") for c in (-46, -33, -20, -8))
+    o += P("M-76 -56L0 -104L76 -56Z", ROT, 5) + r(-16, -40, 32, 40, "#7a4a21", 3, 4) + ci(9, -19, 2.6, "#ffd21f", 1.6)
+    o += r(-52, -44, 24, 20, "#dff3fd", 2, 3.6) + r(28, -44, 24, 20, "#dff3fd", 2, 3.6) + leckerli(0, -75, 0.72, "#fff6e0")
+    return Gr(f"translate({x} {y}) scale({k})", o)
+
+
+def platz_(b, h, himmel, punkte, k=1, wo=(0.3, 0.58, 0.9)):
+    """wo: Frauenkirche, Olympiaturm, Sonne"""
+    o = f'<rect width="{b}" height="{h}" fill="#cfeefc"/>' + ci(b * wo[2], himmel * 0.34, 24 * k, "#ffe14d", 0)
+    o += "".join(Gr(f"translate({b * a:.0f} {himmel * c:.0f}) scale({q * k})", P("M-40 10C-56 10 -54 -10 -38 -10C-34 -28 -6 -28 0 -14C10 -24 34 -18 32 -4C48 -4 46 10 34 10Z", "#fff", 0)) for a, c, q in ((0.43, 0.3, 1), (0.74, 0.2, 0.8)))
+    o += frauenkirche(b * wo[0], himmel + 2, himmel * 0.0036) + olympiaturm(b * wo[1], himmel + 2, himmel * 0.0039)
+    o += "".join(r(b * a, himmel - q * k, w * k, q * k + 4, "#e9dcc3", 1, 3) for a, w, q in ((0.16, 40, 26), (0.2, 28, 38), (0.37, 40, 24), (0.42, 26, 34), (0.47, 42, 20), (0.64, 34, 32), (0.7, 44, 20), (0.78, 30, 36), (0.83, 40, 22)))
+    o += P(f"M-5 {himmel}C{b * 0.3} {himmel - 6} {b * 0.7} {himmel + 7} {b + 5} {himmel - 3}V{h + 5}H-5Z", "#b7dc92", 4)
+    a = himmel + 14 * k
+    o += P(f"M-5 {a}C{b * 0.25} {a - 7} {b * 0.6} {a + 14} {b + 5} {a - 2}V{a + 26 * k}C{b * 0.6} {a + 44 * k} {b * 0.25} {a + 18 * k} -5 {a + 30 * k}Z", "#7cc4e2", 4)
+    o += L(f"M{b * 0.08} {a + 13 * k}H{b * 0.15}M{b * 0.4} {a + 20 * k}H{b * 0.5}M{b * 0.78} {a + 14 * k}H{b * 0.88}", 3.4, "#fff")
+    o += P(f"M-5 {a + 38 * k}C{b * 0.3} {a + 30 * k} {b * 0.6} {a + 52 * k} {b + 5} {a + 36 * k}V{h + 5}H-5Z", "#9bd06f", 4)
+    return o + spur(punkte, 44 * k)
+
+
+@teil("platz", 1000, 590)
+def _():
+    Q = [(90, 507), (270, 507), (450, 507), (630, 507), (810, 507), (910, 366), (730, 366), (550, 366), (370, 366), (190, 366), (100, 236), (310, 236), (520, 236), (750, 230)]
+    o = platz_(1000, 590, 104, Q)
+    o += baum(846, 176, 0.9) + huette(912, 232, 0.92) + baum(968, 486, 1.2) + baum(24, 436, 1.05)
+    o += zaun(150, 380, 300) + zaun(620, 852, 300) + zaun(250, 500, 438) + zaun(560, 740, 438)
+    for x, y, k in ((60, 318, 1), (452, 292, 1.1), (560, 300, 0.9), (884, 290, 1), (190, 446, 1), (530, 440, 1.1), (778, 436, 1), (356, 572, 1), (180, 576, 1.1), (560, 574, 1), (728, 576, 1), (910, 570, 1.1), (420, 196, 0.9), (640, 186, 0.9)):
+        o += bueschel(x, y, k)
+    for x, y, w in ((180, 500, 84), (360, 512, 92), (540, 500, 86), (640, 372, -92), (460, 360, -86), (280, 372, -94), (210, 230, 88), (416, 242, 92)):
+        o += pfote(x, y, w, 1.1)
+    return o
+
+
+@teil("platz-hoch", 500, 760)
+def _():
+    Q = [(85, 699), (250, 699), (415, 699), (415, 578), (250, 578), (85, 578), (85, 456), (250, 456), (415, 456), (415, 334), (250, 334), (85, 334), (85, 213), (280, 213)]
+    o = platz_(500, 760, 92, Q, 0.78, (0.67, 0.88, 0.53))
+    o += huette(432, 206, 0.72) + zaun(120, 380, 276) + zaun(120, 380, 398) + zaun(120, 380, 520) + zaun(120, 380, 642)
+    for x, y, k in ((30, 288, 1), (470, 276, 1), (30, 516, 1), (470, 400, 1), (30, 650, 1), (474, 640, 1), (180, 748, 1), (350, 750, 1)):
+        o += bueschel(x, y, k)
+    return o
+
+
+def geraet(nr):
+    return teil(f"geraet-{nr}", 120, 120)
+
+
+@geraet(1)
+def _():
+    return koerbchen(60, 88, 0.52, False) + P("M18 62C26 46 94 46 102 62L96 78H24Z", "#e24a3b", 4.4) + koerbchen(60, 94, 0.52) + leckerli(60, 56, 0.8, "#fff6e0", -14)
+
+
+@geraet(2)
+def _():
+    o = "".join(r(x - 6, 20, 12, 92, "#fff", 3, 4.4) + r(x - 6, 34, 12, 14, ROT, 0, 0) + r(x - 6, 64, 12, 14, ROT, 0, 0) + r(x - 6, 20, 12, 92, "none", 3, 4.4) for x in (16, 104))
+    o += r(20, 32, 80, 26, "#fff3c4", 4, 4.4) + txt(60, 51, "WENN", 18) + r(20, 68, 80, 26, "#dff1f8", 4, 4.4) + txt(60, 87, "DANN", 18, BLAU)
+    return o
+
+
+@geraet(3)
+def _():
+    return r(8, 82, 104, 12, "#c98544", 4, 4.6) + L("M22 94V114M98 94V114", 8) + brett(33, 26, "H.H.H.K.K", 18)
+
+
+@geraet(4)
+def _():
+    o = P("M22 30C14 50 14 76 22 98H98C106 76 106 50 98 30Z", "#c98544", 5) + L("M40 30V98M80 30V98", 7, "#6b4a33")
+    o += ell(60, 30, 38, 11, "#8a5a33", 4.6) + leckerli(46, 26, 0.72, "#f08a1d", -12) + leckerli(70, 22, 0.72, "#2f6fd0", 14) + leckerli(59, 14, 0.66, "#2f9e44", 4)
+    return o + leckerli(60, 66, 1, "#fff6e0")
+
+
+@geraet(5)
+def _():
+    gras = L("M14 104L10 84M26 106L24 82M40 104L44 84M80 104L76 82M94 106L97 82M108 104L112 86", 5.4, "#3f7d3a")
+    return "".join(L(f"M{60 + 38 * math.cos(a):.0f} {52 + 38 * math.sin(a):.0f}L{60 + 49 * math.cos(a):.0f} {52 + 49 * math.sin(a):.0f}", 5, "#e0a100") for a in [math.pi / 4 * i + 0.4 for i in range(8)]) + stock(60, 58, 1.06, -26) + gras
+
+
+@geraet(6)
+def _():
+    return grill(60, 114, 1.12)
+
+
+@geraet(7)
+def _():
+    w = "M60 114V76M60 80C60 62 34 64 34 46M60 80C60 62 86 64 86 46M34 46C34 36 20 36 20 24M34 46C34 36 47 36 47 24M86 46C86 36 73 36 73 24M86 46C86 36 100 36 100 24"
+    o = L(w, 13, TINTE) + L(w, 7, "#8a5a33")
+    for x, f in ((20, "#d9480f"), (47, "#2b8a3e"), (73, "#2b8a3e"), (100, "#d9480f")):
+        o += P(f"M{x} 30C{x - 13} 24 {x - 11} 9 {x} 3C{x + 11} 9 {x + 13} 24 {x} 30Z", f, 3.8)
+    return o + r(44, 72, 32, 20, "#fff3c4", 6, 3.8) + txt(60, 87, "?", 17)
+
+
+@geraet(8)
+def _():
+    o = "".join(Gr(f"translate({60 + d_} {96 - 19 * i})", r(-44, 0, 88, 18, f, 3, 4.4) + r(28, 4, 15, 10, "#fff", 1, 0)) for i, (d_, f) in enumerate(((0, ROT), (-5, BLAU), (4, GRUEN), (-3, "#e8b54a"))))
+    return o + Gr("translate(58 36) rotate(-6)", P("M0 -4C-12 -14 -30 -14 -38 -8V-30C-28 -36 -10 -34 0 -25C10 -34 28 -36 38 -30V-8C30 -14 12 -14 0 -4Z", "#fff", 4.2) + L("M0 -25V-5", 3.4) + L("M-29 -24L-9 -21M-29 -16L-9 -13M29 -24L9 -21M29 -16L9 -13", 2.8, "#8fa3b0"))
+
+
+@geraet(9)
+def _():
+    o = L("M60 62L32 114M60 62L88 114M60 62V112", 8) + r(22, 24, 76, 46, "#39474f", 9, 5) + r(44, 13, 30, 14, "#39474f", 4, 4.6)
+    return o + ci(60, 47, 19, "#8fa3b0", 4.6) + ci(60, 47, 11.5, LICHT, 4) + ci(56, 43, 3.6, "#fff", 0) + ci(88, 33, 4, "#ff4b3e", 2.6)
+
+
+@geraet(10)
+def _():
+    """Schneehund"""
+    o = ell(60, 110, 46, 8, "#dbe9f2", 4) + ci(60, 84, 27, "#fff", 5) + P("M36 32L30 8L50 22ZM84 32L90 8L70 22Z", "#fff", 5) + ci(60, 42, 25, "#fff", 5)
+    o += P("M39 28L36 17L47 24ZM81 28L84 17L73 24Z", "#f2b6b0", 0) + ci(50, 40, 3.6, TINTE, 0) + ci(70, 40, 3.6, TINTE, 0) + ell(60, 48, 5, 3.8, TINTE, 0) + L("M60 51V54M53 54Q57 59 60 54Q63 59 67 54", 3)
+    return o + P("M38 60C50 68 70 68 82 60V69C70 77 50 77 38 69Z", ROT, 4) + r(70, 66, 11, 24, ROT, 3, 4) + ci(60, 86, 3, TINTE, 0) + ci(60, 97, 3, TINTE, 0)
+
+
+@geraet(11)
+def _():
+    o = ""
+    for x, y, f, l_ in ((34, 48, "#1971c2", "#2f6fd0"), (86, 48, "#2f9e44", "#2f9e44"), (34, 98, "#e8590c", "#f08a1d"), (86, 98, "#9c36b5", "#c77ddb")):
+        o += leckerli(x - 6, y - 23, 0.56, l_, -16) + leckerli(x + 8, y - 25, 0.56, l_, 20)
+        o += P(f"M{x - 24} {y - 20}H{x + 24}L{x + 18} {y + 4}C{x + 16} {y + 9} {x - 16} {y + 9} {x - 18} {y + 4}Z", f, 4.4)
+    return o
+
+
+@geraet(12)
+def _():
+    o = r(52, 66, 16, 50, "#8a5a33", 2, 4.6) + r(28, 12, 64, 62, "#e6eef2", 9, 5) + ci(60, 38, 16, "#ffd21f", 4.6) + ci(55, 33, 4, "#fff6c8", 0) + txt(60, 68, "Ron", 13)
+    return o + L("M19 27C14 34 14 44 19 51M11 20C3 32 3 46 11 58M101 27C106 34 106 44 101 51M109 20C117 32 117 46 109 58", 4.6, "#e08a00")
+
+
+@geraet(13)
+def _():
+    o = L("M38 114V30M14 34H62M20 114H56", 9) + L("M38 112V32M16 34H60", 4, "#c98544") + P("M22 30C18 20 24 12 32 14C28 20 28 26 30 31Z", "#3fae8a", 3.4)
+    return o + L("M88 62V104M70 110H106", 8) + r(72, 12, 32, 48, "#39474f", 16, 5) + L("M76 26H100M76 36H100M76 46H100", 3, "#8fa3b0") + P("M64 42C64 74 112 74 112 42", "none", 5)
+
+
+@geraet(14)
+def _():
+    o = r(6, 78, 36, 36, "#eef4f7", 3, 4.6) + r(78, 88, 36, 26, "#eef4f7", 3, 4.6) + r(42, 60, 36, 54, "#fff", 3, 4.6) + txt(24, 103, "2", 20) + txt(60, 97, "1", 27, ROT) + txt(96, 108, "3", 17)
+    o += P("M44 14H76C76 34 70 42 60 44C50 42 44 34 44 14Z", "#ffd21f", 4.6) + L("M44 20C32 20 34 34 47 34M76 20C88 20 86 34 73 34", 4.4) + L("M60 44V54M50 57H70", 6)
+    return o + txt(60, 33, "KI", 14)
+
+
+@teil("kilian-steht", 240, 200)
+def _():
+    return kilian(119, 184, 0.92, "froh", nase="#5fd13a")
+
+
+@teil("kilian-sitzt", 240, 200)
+def _():
+    return kilian(119, 184, 0.92, "stern", nase="#5fd13a", sitzt=True, schwanz=-10)
+
+
+@teil("kilian-lauf", 240, 200)
+def _():
+    return kilian(119, 180, 0.92, "auf", nase="#ffd21f", schwanz=-22, beine=(34, -30, 28, -34), kopfw=-6)
+
+
 # ================= Ausgabe =================
 def main():
     import os

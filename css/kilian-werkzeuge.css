@@ -185,7 +185,7 @@
 }
 .kg-nase i {
   position: absolute;
-  top: 57.5%;
+  top: 64.8%;
   left: 50%;
   width: 17%;
   height: 13%;
@@ -241,7 +241,7 @@
 .kg-karte img {
   width: 116px;
 }
-.kg-karte.weg {
+.kg-karte.kg-weg {
   transform: translateY(14px) scale(0.96);
   opacity: 0.55;
 }

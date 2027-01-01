@@ -53,7 +53,7 @@ SPIELKASTEN("kg", "ki-sieb", {
       const [bild, text] = d.dinge[offen[0]];
       q(".kg-karte").innerHTML =
         `${bild ? `<img src="${KISPIEL.bild("ding-" + bild)}" alt="">` : ""}<b>${text}</b>`;
-      q(".kg-karte").classList.remove("weg");
+      q(".kg-karte").classList.remove("kg-weg");
       el.querySelectorAll(".kg-kisten button").forEach(b => ((b.disabled = false), (b.className = "")));
       licht(null);
     };
@@ -61,7 +61,7 @@ SPIELKASTEN("kg", "ki-sieb", {
     q(".kg-kisten").onclick = e => {
       const b = e.target.closest("button");
       if (!b || b.disabled) return;
-      const [, text, soll, warum] = d.dinge[offen[0]];
+      const [, , soll, warum] = d.dinge[offen[0]];
       if (+b.dataset.k != soll) {
         if (!schon) fehler++;
         schon = true;
@@ -75,10 +75,10 @@ SPIELKASTEN("kg", "ki-sieb", {
       licht(soll);
       offen.shift();
       k.stand(++geschafft);
-      q(".kg-karte").classList.add("weg");
+      q(".kg-karte").classList.add("kg-weg");
       el.querySelectorAll(".kg-kisten button").forEach(x => (x.disabled = true));
       if (offen.length) {
-        k.melde(`<b>${text}:</b> ${warum}`, "ja");
+        k.melde(`<b>Stimmt!</b> ${warum}`, "ja");
         k.weiter("Weiter", () => {
           k.melde(d.frage);
           zeige();
