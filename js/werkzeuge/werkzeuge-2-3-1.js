@@ -66,7 +66,7 @@ SPIELKASTEN("dz", "schuhkarton", {
       ([wann, wo], n) => {
         const x = ((n * 37) % 100) * 0.72 + wurf(-3, 3),
           y = Math.floor((n * 37) / 100) * 11 + wurf(0, 12);
-        return `<button type="button" data-n="${n}" style="left:${Math.max(0, Math.min(72, x)).toFixed(1)}%;top:${Math.max(0, Math.min(64, y)).toFixed(1)}%;rotate:${wurf(-22, 22).toFixed(0)}deg"><b>${wann}</b>${wo}</button>`;
+        return `<button type="button" data-n="${n}" style="left:${Math.max(0, Math.min(72, x)).toFixed(1)}%;top:${Math.max(0, Math.min(64, y)).toFixed(1)}%;rotate:${wurf(-22, 22).toFixed(0)}deg"><b>${wann}</b>${wo.replace("nmarkt", "n&shy;markt")}</button>`;
       },
     ).join(
       "",
@@ -83,7 +83,7 @@ SPIELKASTEN("dz", "schuhkarton", {
       const b = e.target.closest("button");
       if (!b) return;
       offen = +b.dataset.n;
-      el.querySelectorAll(".dz-karton button").forEach(x => x.classList.toggle("oben", x == b));
+      el.querySelectorAll(".dz-karton button").forEach(x => x.classList.toggle("dz-vorn", x == b));
       const [wann, wo, was] = Z[offen];
       q(".dz-lesen").innerHTML =
         `<div class="dz-zettel"><b>${wann}, ${wo}</b><p>${was}</p></div><button type="button" class="dz-der">Das ist er!</button>`;
@@ -100,7 +100,10 @@ SPIELKASTEN("dz", "schuhkarton", {
         k.melde("Gefunden!", "ja");
         return k.warte(700, frage);
       }
-      k.melde(`Geschafft! Für ${F.length} Fragen hast du ${Math.round(dauer)} Sekunden gewühlt.`, "ja");
+      k.melde(
+        `Geschafft! Für ${F.length} Fragen hast du ${Math.max(2, Math.round(dauer))} Sekunden gewühlt.`,
+        "ja",
+      );
       k.weiter("Dieselben Fragen an Debbie", () => DATENSPIEL.mit(el, debbie));
     };
     const debbie = D => {
@@ -146,7 +149,7 @@ SPIELKASTEN("dz", "schuhkarton", {
           x.toLocaleString("de-DE", { maximumSignificantDigits: 1, maximumFractionDigits: 6 });
         if (da < F.length) return k.melde(`Antwort nach ${zahl(s)} Sekunden.`, "ja");
         k.melde(
-          `Du: ${Math.round(dauer)} Sekunden. Debbie: ${zahl(schnell)} Sekunden. Und sie könnte das auch bei einer Million Zetteln.`,
+          `Du: ${Math.max(2, Math.round(dauer))} Sekunden. Debbie: ${zahl(schnell)} Sekunden. Und sie könnte das auch bei einer Million Zetteln.`,
           "ja",
         );
         gut();
@@ -303,7 +306,7 @@ SPIELKASTEN("dz", "zerlegen", {
             ? '</div><div class="dz-stueck">'
             : offen.size > da.size
               ? `<button type="button" data-j="${j}" aria-label="Zwischen ${w} und ${worte[j + 1]} schneiden">${SCHERE}</button>`
-              : " ";
+              : "<span>&nbsp;</span>";
         });
         q(".dz-schneiden").innerHTML =
           `<div class="dz-streifen">${h}</div></div><div class="dz-namen"></div>`;
@@ -459,7 +462,7 @@ SPIELKASTEN("dz", "foerderband", {
     let i = 0,
       fehler = 0,
       erst = true;
-    el.innerHTML = `<div class="dz-band"><div class="dz-kiste" aria-live="polite"></div><i></i></div><div class="dz-faecher">${d.typen.map(t => `<button type="button" data-t="${t}"><span>${BILD[t]}</span><b>${t}</b><small>0</small></button>`).join("")}</div>${k.fuss(Q.length, "In welches Fach gehört das?")}`;
+    el.innerHTML = `<div class="dz-band"><div class="dz-kiste" aria-live="polite"></div><i></i></div><div class="dz-faecher">${d.typen.map(t => `<button type="button" data-t="${t}"><span>${BILD[t]}</span><b>${t.replace("mmaz", "mma&shy;z")}</b><small>0</small></button>`).join("")}</div>${k.fuss(Q.length, "In welches Fach gehört das?")}`;
     const q = s => el.querySelector(s);
     const zeige = () => {
       const b = q(".dz-kiste");

@@ -503,7 +503,8 @@ for name, felder, zeilen in TABELLEN:
     aus.append("      ] },")
 aus += ["    ],", "  },", "};"]
 # Nach Kapitel 11: Gretas Hinweis ist da, Flederikes Uhrzeit verbessert, und was nur geraten war, ist gelöscht
-aus.append("""// Nach Kapitel 11: Gretas Hinweis ist eingetragen, Flederikes Uhrzeit ist verbessert, geratene Hinweise sind gelöscht
+aus.append(
+    """// Nach Kapitel 11: Gretas Hinweis ist eingetragen, Flederikes Uhrzeit ist verbessert, geratene Hinweise sind gelöscht
 DATENBANKEN.danach = () => {
   const j = JSON.parse(JSON.stringify(DATENBANKEN.fall));
   const H = j.tabellen.find(t => t.name == "HINWEISE");
@@ -513,7 +514,12 @@ DATENBANKEN.danach = () => {
   return j;
 };
 if (typeof module != "undefined") module.exports = DATENBANKEN;
-""".replace("NR_KOFFER", str(next(h[0] for h in hinweise if "packt jemand einen Koffer" in h[5]))).replace("NR_NEU", str(len(hinweise) + 1)).replace("NR_GRETA", str(nr["Greta Fink"])))
+""".replace(
+        "NR_KOFFER", str(next(h[0] for h in hinweise if "packt jemand einen Koffer" in h[5]))
+    )
+    .replace("NR_NEU", str(len(hinweise) + 1))
+    .replace("NR_GRETA", str(nr["Greta Fink"]))
+)
 ziel = Path("inhalte/informatik/daten-2-3-1.js")
 ziel.write_text("\n".join(aus), encoding="utf-8")
 print(ziel, ziel.stat().st_size, "Bytes,", ", ".join(f"{n}: {len(z)}" for n, _, z in TABELLEN))

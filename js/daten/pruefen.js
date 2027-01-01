@@ -9,7 +9,8 @@
      tabelle: { name: "SPUREN", felder: ["Nr AutoWert schluessel", "Fund Text 40 pflicht"] }      diese Felder müssen da sein
      gibt: "SELECT …"               liefert mindestens eine Zeile, mit mindestens: 3 oder genau: 0 auch eine andere Anzahl
      formular: { tabelle, felder: { Ort: "liste", Zeit: "" }, pflicht: ["Ort"], werte: { Ort: 3 }, titel: true }
-     bericht: { quelle, spalten: […], gruppe, sort, ab, zaehl, rechne, rechnefeld, titel: true, fuss: true }
+     bericht: { quelle, spalten: […], ohne: […], gruppe, sort, ab, dann, zaehl, rechne, rechnefeld, titel: true, fuss: true }
+                                    sort und dann: erst nach diesem Feld sortiert, dann nach jenem
      brief: { quelle, felder: ["Vorname"], regel: "Fluegel", lang: 80 }
      ausgabe: "xlsx"                so eine Datei wurde heruntergeladen
      wahr: (W, D) => …              eigene Prüfung: true oder ein Satz, was noch fehlt
@@ -98,16 +99,19 @@
                       !!B.ordnung[0].ab == !!soll.ab
                     )
                   ? "Die Sortierung stimmt noch nicht."
-                  : soll.zaehl && !B.zaehl
-                    ? "Es fehlt noch die Anzahl der Datensätze."
-                    : soll.rechne &&
-                        !(B.rechne == soll.rechne && gleichName(B.rechnefeld || "", soll.rechnefeld))
-                      ? "Die Rechnung am Ende stimmt noch nicht."
-                      : soll.titel && !B.titel?.trim()
-                        ? "Dem Bericht fehlt noch die Überschrift."
-                        : soll.fuss && !B.fuss?.trim()
-                          ? "Die Fußzeile ist noch leer."
-                          : "";
+                  : soll.dann &&
+                      !(B.ordnung[1] && gleichName(B.ordnung[1].feld, soll.dann) && !B.ordnung[1].ab)
+                    ? `Bei gleichem Wert in „${soll.sort}“ soll „${soll.dann}“ entscheiden.`
+                    : soll.zaehl && !B.zaehl
+                      ? "Es fehlt noch die Anzahl der Datensätze."
+                      : soll.rechne &&
+                          !(B.rechne == soll.rechne && gleichName(B.rechnefeld || "", soll.rechnefeld))
+                        ? "Die Rechnung am Ende stimmt noch nicht."
+                        : soll.titel && !B.titel?.trim()
+                          ? "Dem Bericht fehlt noch die Überschrift."
+                          : soll.fuss && !B.fuss?.trim()
+                            ? "Die Fußzeile ist noch leer."
+                            : "";
       if (!satz) return true;
     }
     return satz;

@@ -199,7 +199,7 @@
   display: block;
 }
 
-.inhalt .dz-karton button.oben {
+.inhalt .dz-karton button.dz-vorn {
   z-index: 2;
   outline: 4px solid #e0a800;
 }
@@ -288,9 +288,9 @@
 .dz-streifen {
   display: flex;
   flex-wrap: wrap;
-  gap: 12px 16px;
+  gap: 32px 16px;
   justify-content: center;
-  padding: 22px 12px;
+  padding: 34px 12px 16px;
   border: 3px solid var(--ink);
   border-radius: 12px;
   background: #e9dfc8;
@@ -318,7 +318,7 @@
   right: 0;
   bottom: 100%;
   left: 0;
-  margin-bottom: -7px;
+  margin: 0 -14px 3px;
   color: var(--ok);
   font-size: 0.72em;
   text-align: center;
@@ -515,10 +515,10 @@
   display: grid;
   justify-items: center;
   gap: 1px;
-  padding: 7px 4px;
+  padding: 7px 2px;
   border-radius: 11px;
   background: #fff3d3;
-  font-size: 15px;
+  font-size: 14.5px;
   line-height: 1.2;
 }
 
@@ -555,6 +555,7 @@
 
 .dz-zeigen [data-p].an {
   background: #ffe066;
+  color: var(--ink);
 }
 
 .dz-murks {
@@ -581,12 +582,18 @@
 
 .dz-blatt [data-m].rot {
   background: #ffc9c2;
+  color: var(--ink);
   text-decoration: line-through;
   text-decoration-thickness: 2px;
 }
 
 .dz-blatt table [data-m] {
   padding: 2px 6px;
+}
+
+.dz-blatt td {
+  padding-inline: 6px;
+  white-space: nowrap;
 }
 
 .inhalt .dz-funde {
@@ -635,7 +642,7 @@
   background: #fff;
 }
 
-.dz-feld > span.pfeil::after {
+.dz-feld > span.dz-pfeil::after {
   content: "▾";
   float: right;
 }
@@ -654,11 +661,15 @@
   border: 2px solid var(--ink);
   border-radius: 5px;
   background: #fff;
-  font: 700 17px/1 Poppins, sans-serif;
-  vertical-align: -5px;
+  font:
+    700 17px/1 Poppins,
+    sans-serif;
+  position: relative;
+  top: -2px;
+  vertical-align: middle;
 }
 
-.dz-haken i.rund {
+.dz-haken i.dz-rund {
   border-radius: 50%;
 }
 
@@ -669,7 +680,7 @@
   font-weight: 700;
 }
 
-.dz-knopf.grau {
+.dz-knopf.dz-grau {
   min-height: 0;
   padding: 1px 7px;
   background: #e3e7e9;
@@ -693,6 +704,19 @@
     Menlo,
     monospace;
   white-space: pre-wrap;
+}
+
+.inhalt .dz-sql + p {
+  margin-top: 14px;
+}
+
+/* In der schmalen Spalte neben der Datenwerkstatt */
+.dw-text .dz-sql {
+  margin: 8px 0;
+  padding: 7px 10px;
+  border-width: 2px;
+  font-size: 0.86em;
+  overflow-x: auto;
 }
 
 .dz-sql :is(b, .w) {
@@ -988,7 +1012,7 @@
 /* ---------- Die goldene Spur ---------- */
 .dz-reise {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 2.3fr);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2.6fr);
   gap: 16px;
   align-items: start;
 }
@@ -1014,6 +1038,21 @@
   border: 0;
   background: none;
   transform: translate(-50%, -14px);
+}
+
+.inhalt .dz-karte button.dz-rechts {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  transform: translate(-15px, -50%);
+}
+
+.inhalt .dz-karte button.dz-drueber {
+  transform: translate(-50%, calc(14px - 100%));
+}
+
+.dz-karte .dz-drueber span {
+  order: -1;
 }
 
 .inhalt .dz-karte button:hover {
@@ -1083,6 +1122,11 @@
   width: 100%;
   max-width: 700px;
   margin: 0 auto;
+}
+
+.dz-bild.dz-szene {
+  border: 3px solid var(--ink);
+  border-radius: 14px;
 }
 
 .inhalt .dz-merk {

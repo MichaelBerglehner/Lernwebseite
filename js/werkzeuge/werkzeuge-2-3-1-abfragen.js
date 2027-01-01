@@ -12,7 +12,8 @@
                  runden: [["<b>A</b> AND <b>B</b>", [3], "Satz"]] }
                  Die Felder heißen nach den Kreisen, in denen sie liegen: 0 außen, 1 nur A, 2 nur B, 3 A und B, 4 nur C …
    rangieren     Zeilen in der Reihenfolge antippen, in der ORDER BY sie ausgibt: Angaben wie bei seidebbie
-   strecke       Der Spur auf der Karte folgen: { orte: { Marienplatz: [x, y] }, spur: [["15.6., 4:40 Uhr", "Marienplatz", "Text"]] } */
+   strecke       Der Spur auf der Karte folgen: { orte: { Marienplatz: [x, y] }, spur: [["15.6., 4:40 Uhr", "Marienplatz", "Text"]] }
+                 x und y in Prozent. [x, y, "rechts"] oder "drueber": Der Name steht neben oder über dem Punkt statt darunter */
 
 /* ---------- Heute bist du Debbie ---------- */
 SPIELKASTEN("dz", "seidebbie", {
@@ -493,8 +494,8 @@ SPIELKASTEN("dz", "strecke", {
       O,
     )
       .map(
-        ([n, [x, y]]) =>
-          `<button type="button" data-o="${n}" style="left:${x}%;top:${y}%"><i></i><span>${n}</span></button>`,
+        ([n, [x, y, wo]]) =>
+          `<button type="button" data-o="${n}"${wo ? ` class="dz-${wo}"` : ""} style="left:${x}%;top:${y}%"><i></i><span>${n}</span></button>`,
       )
       .join(
         "",

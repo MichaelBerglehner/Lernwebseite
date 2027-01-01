@@ -123,6 +123,19 @@
           "ab",
           "Richtung",
         )}</div>
+        ${
+          B.ordnung?.[0]
+            ? `<div class="dw-zwei">${wahl([["", "–"], ...felder], B.ordnung[1]?.feld, "dann", "Dann nach")}${wahl(
+                [
+                  ["", "aufsteigend"],
+                  ["ab", "absteigend"],
+                ],
+                B.ordnung[1]?.ab ? "ab" : "",
+                "dannab",
+                "Richtung",
+              )}</div>`
+            : ""
+        }
         <label class="dw-hk"><input type="checkbox" data-k="r.zaehl" data-r="zaehl"${B.zaehl ? " checked" : ""}> Datensätze zählen</label>
         ${
           zahlen.length
@@ -172,8 +185,11 @@
         const b = B();
         const w = x.type == "checkbox" ? x.checked : x.value;
         const was = x.dataset.r;
-        if (was == "sort") b.ordnung = w ? [{ feld: w, ab: !!b.ordnung?.[0]?.ab }] : [];
-        else if (was == "ab") b.ordnung = b.ordnung?.length ? [{ ...b.ordnung[0], ab: w == "ab" }] : [];
+        const O = b.ordnung || [];
+        if (was == "sort") b.ordnung = w ? [{ feld: w, ab: !!O[0]?.ab }, ...O.slice(1)] : [];
+        else if (was == "dann") b.ordnung = w ? [O[0], { feld: w, ab: !!O[1]?.ab }] : O.slice(0, 1);
+        else if (was == "ab" || was == "dannab")
+          b.ordnung = O.map((o, i) => (i == (was == "ab" ? 0 : 1) ? { ...o, ab: w == "ab" } : o));
         else b[was] = w;
         if (was == "quelle")
           Object.assign(b, { spalten: [], gruppe: "", ordnung: [], rechne: "", rechnefeld: "" });

@@ -111,9 +111,9 @@
       const offen = this.T.find(t => t.typ == "offen");
       if (offen)
         throw F(
-          `Das Anführungszeichen vor „${esc(offen.kurz)}“ wird nie geschlossen.`,
+          `Das Hochkomma vor „${esc(offen.kurz)}“ wird nie geschlossen.`,
           { a: offen.a, e: offen.a + 1 },
-          "Jeder Text hat zwei Anführungszeichen, eins davor und eins dahinter.",
+          "Jeder Text hat zwei Hochkommas, eins davor und eins dahinter.",
         );
     }
     get t() {
@@ -153,7 +153,7 @@
         return t;
       }
       if (t.typ == "ende") throw F(`Hier fehlt ${was}.`, t);
-      if (t.typ == "text") throw F(`Hier gehört ${was} hin. Namen stehen ohne Anführungszeichen.`, t);
+      if (t.typ == "text") throw F(`Hier gehört ${was} hin. Namen stehen ohne Hochkommas.`, t);
       throw F(`Hier fehlt ${was}, gefunden habe ich „${esc(t.w)}“.`, t);
     }
 
@@ -207,7 +207,7 @@
           throw F(
             `Zwischen „${esc(davor.w)}“ und „${esc(t.w)}“ fehlt etwas.`,
             t,
-            "Ein Text aus mehreren Wörtern braucht Anführungszeichen. Zwei Bedingungen verbindet man mit AND oder OR.",
+            "Ein Text aus mehreren Wörtern braucht Hochkommas. Zwei Bedingungen verbindet man mit AND oder OR.",
           );
         throw F("Zwischen zwei Bedingungen fehlt <code>AND</code> oder <code>OR</code>.", t);
       }
@@ -561,7 +561,7 @@
       if (t.typ == "nackt") {
         const zahlWort = !/[:.-]/.test(t.w);
         throw F(
-          `${zahlWort ? "Texte" : t.w.includes(":") ? "Uhrzeiten" : "Ein Datum"} ${zahlWort || t.w.includes(":") ? "stehen" : "steht"} in Anführungszeichen: ${code("'" + (D.datum(t.w) || D.uhrzeit(t.w) || t.w) + "'")}`,
+          `${zahlWort ? "Texte" : t.w.includes(":") ? "Uhrzeiten" : "Ein Datum"} ${zahlWort || t.w.includes(":") ? "stehen" : "steht"} in Hochkommas: ${code("'" + (D.datum(t.w) || D.uhrzeit(t.w) || t.w) + "'")}`,
           t,
         );
       }
@@ -1134,7 +1134,7 @@
       for (; S; S = S.aussen) Q.push(...S.Q);
       return Q;
     }
-    // Rechte Seite eines Vergleichs: Ein unbekanntes Wort ist hier meistens ein Text ohne Anführungszeichen
+    // Rechte Seite eines Vergleichs: Ein unbekanntes Wort ist hier meistens ein Text ohne Hochkommas
     wert(x, S, links, lx) {
       try {
         return this.u(x, S);
@@ -1142,7 +1142,7 @@
         if (x.k == "spalte" && f.spalte && !x.tab && (links.typ != "Text" ? !f.aehnlich : true))
           throw F(
             links.typ == "Text" || !links.typ
-              ? `„${esc(x.name)}“ ist keine Spalte. Ein Text steht in Anführungszeichen: ${code("'" + x.name + "'")}`
+              ? `„${esc(x.name)}“ ist keine Spalte. Ein Text steht in Hochkommas: ${code("'" + x.name + "'")}`
               : `„${esc(x.name)}“ passt nicht zu „${esc(lx.name || "dieser Spalte")}“. Dort steht ${{ Datum: "ein Datum", Uhrzeit: "eine Uhrzeit", "Ja/Nein": "TRUE oder FALSE" }[links.typ] || "eine Zahl"}.`,
             x.t,
           );
@@ -1248,13 +1248,13 @@
       if (istZahl(a.typ) && b.typ == "Text")
         throw F(
           D.zahl(w) !== null
-            ? `${name} ist eine Zahl. Zahlen stehen ohne Anführungszeichen: ${code(String(D.zahl(w)))}`
+            ? `${name} ist eine Zahl. Zahlen stehen ohne Hochkommas: ${code(String(D.zahl(w)))}`
             : `${name} ist eine Zahl, „${esc(w)}“ aber nicht.`,
           b.t,
         );
       if (a.typ == "Text" && istZahl(b.typ))
         throw F(
-          `${name} ist ein Text-Feld. Der Wert braucht Anführungszeichen: ${code("'" + bx.t.w + "'")}`,
+          `${name} ist ein Text-Feld. Der Wert braucht Hochkommas: ${code("'" + bx.t.w + "'")}`,
           b.t,
         );
       if (a.typ == "Ja/Nein" && b.typ != "Ja/Nein") {
@@ -1322,7 +1322,7 @@
         m = this.wert(x.m, S, { typ: "Text" }, x.x);
       if (m.fest && typeof m.w != "string")
         throw F(
-          "Nach <code>LIKE</code> kommt ein Muster in Anführungszeichen, zum Beispiel <code>'M%'</code>.",
+          "Nach <code>LIKE</code> kommt ein Muster in Hochkommas, zum Beispiel <code>'M%'</code>.",
           x.m.t,
         );
       const bau = t => {
@@ -1501,7 +1501,7 @@
           return { n, ab: o.ab };
         }
         if (o.x.k == "wert")
-          throw F("Nach <code>ORDER BY</code> kommt ein Spaltenname, ohne Anführungszeichen.", o.x.t);
+          throw F("Nach <code>ORDER BY</code> kommt ein Spaltenname, ohne Hochkommas.", o.x.t);
         const n =
           o.x.k == "spalte" && !o.x.tab
             ? felder.findIndex(f => f.alias && gleichName(f.alias, o.x.name))
@@ -1716,7 +1716,7 @@
               const v = w.f({ r: [] });
               if (v !== null && f.typ == "Text" && typeof v == "number")
                 throw F(
-                  `„${esc(f.name)}“ ist ein Text-Feld. Der Wert braucht Anführungszeichen: ${code("'" + x.t.w + "'")}`,
+                  `„${esc(f.name)}“ ist ein Text-Feld. Der Wert braucht Hochkommas: ${code("'" + x.t.w + "'")}`,
                   x.t,
                 );
               return mit(x.t, () => D.lies(f, v));

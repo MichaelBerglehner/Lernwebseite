@@ -1511,3 +1511,87 @@
     display: none;
   }
 }
+
+/* ---------- Seite datenwerkstatt.html ---------- */
+.dw-frei header.b {
+  padding-inline: max(20px, calc((100vw - 1640px) / 2));
+}
+
+.dw-frei .oben {
+  max-width: none;
+}
+
+.dw-frei footer {
+  align-items: center;
+}
+
+.dw-frei .bf-feld {
+  min-height: 0;
+}
+
+.dw-fleiste {
+  display: flex;
+  flex: 1;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-left: 18px;
+}
+
+.dw-fleiste :is(button, select) {
+  min-height: 42px;
+  padding: 4px 14px;
+  border: 2.5px solid #fff;
+  border-radius: 10px;
+  background: none;
+  color: #fff;
+  font:
+    700 16px Poppins,
+    sans-serif;
+  cursor: pointer;
+}
+
+.dw-fleiste select {
+  max-width: 230px;
+}
+
+.dw-fleiste option {
+  background: #fff;
+  color: var(--ink);
+}
+
+.dw-fleiste :is(button, select):hover {
+  background: rgb(255 255 255 / 18%);
+}
+
+.dw-fleiste :is(button, select):focus-visible {
+  outline: 3px solid #ffd21f;
+  outline-offset: 2px;
+}
+
+.dw-merk {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin-right: 14px;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.dw-merk input {
+  width: 18px;
+  height: 18px;
+}
+
+@media (max-width: 899px) {
+  .dw-fleiste {
+    order: 3;
+    flex: 1 0 100%;
+    margin: 0;
+  }
+
+  .dw-fleiste :is(button, select) {
+    flex: 1 1 auto;
+    padding-inline: 8px;
+    font-size: 14.5px;
+  }
+}
