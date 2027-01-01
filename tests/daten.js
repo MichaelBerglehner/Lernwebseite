@@ -720,5 +720,32 @@ const KLEIN = {
   }
 }
 
+// ---------- Spickzettel: Jedes Beispiel darauf muss laufen ----------
+{
+  const text = fs.readFileSync(path.join(ORT, "erzeuger/blaetter-2-3-1.py"), "utf8");
+  const j = JSON.parse(JSON.stringify(DB.fall));
+  j.tabellen.push({
+    name: "SPUREN",
+    felder: ["Nr AutoWert schluessel", "Fund Text", "Fundort Text", "Geklaert Ja/Nein"],
+    zeilen: [1, 2, 3, 4].map(i => [i, "Ding", "Turm", false]),
+  });
+  const b = new D.Bank(j);
+  const B = [...text.matchAll(/^ {4}"((?:SELECT|INSERT|UPDATE|DELETE) [^"…]+)",$/gm)].map(m => m[1]);
+  ist("Spickzettel: sieben ganze Befehle", B.length, 7);
+  for (const q of B) {
+    const r = D.sql(b, q);
+    ist("Spickzettel: " + q, [(r.zeilen?.length ?? r.anzahl) > 0, r.hinweise], [true, []]);
+  }
+  const wo = text.match(/VERGLEICHE = \[([\s\S]*?)\n\]/)[1];
+  for (const [, c] of wo.matchAll(/, "([^"]+)"\),$/gm)) {
+    const t = /Gewicht/.test(c) ? "TIERE" : "HINWEISE";
+    ist(
+      "Spickzettel: " + c,
+      satz(() => D.sql(b, `SELECT * FROM ${t} WHERE ${c}`).art),
+      "auswahl",
+    );
+  }
+}
+
 console.log(`${gut} gut, ${fehler} Fehler`);
 process.exit(fehler ? 1 : 0);
