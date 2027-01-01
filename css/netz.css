@@ -118,6 +118,11 @@
   gap: 8px;
 }
 
+.nl-wort {
+  hyphens: manual;
+  -webkit-hyphens: manual;
+}
+
 .nl-ziele li {
   display: grid;
   grid-template-columns: 26px minmax(0, 1fr);

@@ -23,9 +23,12 @@ const NETZLABOR = (el, s, { gut = () => {}, ort = "", folie = null } = {}) => {
   };
   const svg = n => `<svg viewBox="0 0 24 24" aria-hidden="true">${zeichen[n]}</svg>`;
   const ZIELE = s.ziele || [];
-  // Lange Webadressen dürfen nach einem Punkt umbrechen, aber nicht mitten im Namen
+  // Lange Webadressen dürfen nach einem Punkt umbrechen, aber nicht mitten im Namen. Die zwei längsten Wörter bekommen eine
+  // feste Trennstelle, weil nicht jeder Browser deutsche Silben kennt
   const sanft = t =>
-    t.replace(/[\w-]+(?:\.[\w-]+){2,}/g, m => (/[a-z]/.test(m) ? m.replace(/\./g, ".<wbr>") : m));
+    t
+      .replace(/[\w-]+(?:\.[\w-]+){2,}/g, m => (/[a-z]/.test(m) ? m.replace(/\./g, ".<wbr>") : m))
+      .replace(/\b(Standard|Transport)(gateway|protokoll)/g, '<span class="nl-wort">$1&shy;$2</span>');
 
   const werkzeug = (n, t) =>
     `<button type="button" data-w="${n}" aria-pressed="${n == "zeigen"}" title="${t}">${svg(n)}<span>${t}</span></button>`;
