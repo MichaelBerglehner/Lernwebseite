@@ -593,6 +593,17 @@
   background: #e8483b;
 }
 
+.tippfeld .ma-tafel .ma-punkte {
+  gap: 2px;
+  width: 31px;
+}
+
+.tippfeld .ma-tafel .ma-punkte i {
+  width: 9px;
+  height: 9px;
+  border-width: 1.5px;
+}
+
 .ma-karten {
   display: flex;
   flex-wrap: wrap;
