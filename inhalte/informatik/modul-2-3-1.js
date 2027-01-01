@@ -165,6 +165,7 @@ THEMEN.i231.kapitel = [
         hilfe: ["Überlege, wonach man später suchen oder sortieren möchte.", "Steht „feat.“ im Titel, kann der zweite Name ein eigenes Attribut sein."],
       },
       { art: "aufgaben", titel: "Eine Klasse oder zwei?", min: 8, zusatz: "Für Schnelle", info: "Micha Kauz hat drei Hinweise gemeldet. In jeder Zeile stehen auch Name, Straße und Telefonnummer.",
+        hilfe: ["Micha hat drei Hinweise gemeldet. In jeder dieser Zeilen steht seine Adresse noch einmal.", "Redundanz kommt vom lateinischen Wort für Überfluss."],
         aufgaben: [
           ["Micha zieht um. Wie viele Zeilen muss man ändern, wenn seine Adresse in jedem Hinweis steht?", "3", "Alle 3. Und wenn man eine vergisst, hat Micha plötzlich zwei Adressen."],
           ["Wie löst man das am besten?", ["Man löscht drei Hinweise.", "*Man macht zwei Klassen: TIER und HINWEIS.", "Man schreibt die Adresse kleiner."], "Beim Hinweis steht dann nur noch die Nummer des Tieres. Name und Adresse gibt es genau einmal."],
@@ -235,6 +236,7 @@ THEMEN.i231.kapitel = [
         ende: "Ab jetzt reicht eine Nummer, und jeder weiß, wer gemeint ist.",
       },
       { art: "aufgaben", titel: "Kurz nachgefragt", min: 8,
+        hilfe: ["Rechnet jemand mit der Angabe? Wenn nicht, ist Text meistens richtig.", "Ein Primärschlüssel ist in jedem Datensatz da, und jeder Wert kommt nur einmal vor."],
         aufgaben: [
           ["Welcher Datentyp passt zu einer Telefonnummer?", ["Ganze Zahl", "*Text", "Währung"], "Die Null am Anfang muss bleiben, und rechnen will man damit auch nicht."],
           ["Was taugt in einer Schule am besten als Primärschlüssel für Schülerinnen und Schüler?", ["der Nachname", "das Geburtsdatum", "*eine eigene Nummer für jede Person"], "Namen und Geburtstage können doppelt vorkommen."],
@@ -309,6 +311,7 @@ THEMEN.i231.kapitel = [
         loesung: W => { W.bank.feldAendern("RAEDER", 2, { typ: "Datum" }); W.bank.feldAendern("RAEDER", 3, { typ: "Währung" }); W.bank.feldAendern("RAEDER", 4, { typ: "Ja/Nein" }); W.bank.feldAendern("RAEDER", 1, { schluessel: false }); W.bank.feldAendern("RAEDER", 0, { schluessel: true }); },
       },
       { art: "aufgaben", titel: "Linie für Linie", min: 5,
+        hilfe: ["Eine Zeile gehört zu einem Objekt, eine Spalte zu einem Feld.", "Alle Werte zählst du mit Zeilen mal Spalten."],
         aufgaben: [
           ["Eine Tabelle hat 6 Felder und 50 Datensätze. Wie viele Werte passen hinein?", "300", "6 · 50 = 300"],
           ["Wie heißt eine Zeile in einer Tabelle?", "Datensatz", "Eine Zeile ist ein Datensatz. Eine Spalte heißt Attribut oder Feld."],
@@ -375,7 +378,7 @@ THEMEN.i231.kapitel = [
         ende: "Die Nummer vergibt Debbie selbst. Im Formular muss sie gar nicht vorkommen.",
       },
       { art: "spiel", name: "murks", wort: "Ullas Albtraum", titel: "Hier stimmt fast nichts", min: 7, info: "Dieses Formular hat Ulla im Traum gesehen. Seitdem schläft sie schlecht.", daten: {
-        html: `<b data-m="titel">Formular</b><div class="dz-feld" data-m="name"><b>Name, Adresse, Telefon</b><span>&nbsp;</span></div><div class="dz-feld" data-m="mail"><b>E-Mail für Rückfragen</b><span>&nbsp;</span></div><div class="dz-feld" data-m="tag"><b>Tag (irgendwie)</b><span>letzten Dienstag oder so</span></div><div class="dz-feld" data-m="geld"><b>Kontostand *</b><span>&nbsp;</span></div><p class="dz-haken" data-m="werbung"><i>✓</i>Ich will jeden Tag Werbung bekommen.</p><div class="dz-knopfreihe"><span class="dz-knopf" data-m="weg">Alles löschen</span><span class="dz-knopf dz-grau" data-m="senden">senden</span></div>`,
+        html: `<b data-m="titel">Formular</b><div class="dz-feld" data-m="name"><b>Name, Adresse, Telefon</b><span>&nbsp;</span></div><div class="dz-feld" data-m="mail"><b>E-Mail für Rückfragen</b><span>&nbsp;</span></div><div class="dz-feldpaar"><div class="dz-feld" data-m="tag"><b>Tag (etwa)</b><span>neulich</span></div><div class="dz-feld" data-m="geld"><b>Kontostand *</b><span>&nbsp;</span></div></div><p class="dz-haken" data-m="werbung"><i>✓</i>Ich will jeden Tag Werbung bekommen.</p><div class="dz-knopfreihe"><span class="dz-knopf" data-m="weg">Alles löschen</span><span class="dz-knopf dz-grau" data-m="senden">senden</span></div>`,
         stellen: { titel: "Die Überschrift sagt nicht, worum es geht.", name: "Drei Angaben in einem Feld. Das ist nicht atomar.", tag: "Ein Datumsfeld würde nur echte Tage zulassen.", geld: "Das geht die Detektei nichts an, und dann ist es auch noch Pflicht.", werbung: "Das Häkchen ist schon gesetzt. Zustimmen muss man selbst.", weg: "„Alles löschen“ sieht aus wie der wichtigste Knopf. „senden“ findet niemand." },
         gut: { mail: "Das Feld ist klar beschriftet und hat einen Zweck.", senden: "Der Knopf ist richtig, nur viel zu klein. Was daneben steht, ist das größere Problem." },
         satz: "Alle sechs gefunden. Ulla kann wieder schlafen.",
@@ -454,6 +457,7 @@ THEMEN.i231.kapitel = [
       },
       { art: "luecke", titel: "In einem Satz", min: 3, text: "Hinter [[SELECT]] stehen die Spalten. Welche Tabelle gemeint ist, steht hinter [[FROM]]. Die Bedingung für die Zeilen folgt auf [[WHERE]]. Spalten auswählen heißt [[Projektion]], Zeilen auswählen heißt [[Selektion]]." },
       { art: "aufgaben", titel: "Frag dich selbst", min: 5,
+        hilfe: ["SELECT sagt, welche Spalten du siehst. WHERE sagt, welche Zeilen.", "Texte stehen immer zwischen Hochkommas."],
         aufgaben: [
           [`Was liefert diese Abfrage? ${sql("SELECT Nachname\nFROM TIERE\nWHERE Tierart = 'Elster'")}`, ["alle Elstern mit allen Angaben", "*die Nachnamen aller Elstern", "alle Tiere, die Nachname heißen"], "Hinter SELECT steht nur eine Spalte: Nachname. WHERE lässt nur Elstern durch."],
           [`Was fehlt hier? ${sql("SELECT Ort\nFROM HINWEISE\nWHERE Ort = Laim")}`, ["ein Komma", "*die Hochkommas um Laim", "ein Stern"], "Ohne Hochkommas sucht Debbie eine Spalte mit dem Namen Laim."],
@@ -522,6 +526,7 @@ THEMEN.i231.kapitel = [
         runden: [["SELECT Fahrgast\nFROM FAHRTEN\nWHERE Preis > 3.8", "3,80 € selbst ist nicht dabei. Größer heißt wirklich größer."], ["SELECT Fahrgast, Zeit\nFROM FAHRTEN\nWHERE Zeit <= '06:00'", "6 Uhr zählt mit: kleiner oder gleich."], ["SELECT *\nFROM FAHRTEN\nWHERE Linie <> 'S6'", "Alles außer der S6."]],
       } },
       { art: "aufgaben", titel: "Fein gefiltert", min: 5,
+        hilfe: ["Setz die Zahl ein und schau, ob der Satz stimmt: Ist 3 größer als 3?", "„Höchstens 2“ heißt: Auch genau 2 ist noch erlaubt."],
         aufgaben: [
           ["Auf welchen Hinweis passt <code>Sicher &gt; 3</code>?", ["Sicher = 2", "Sicher = 3", "*Sicher = 4"], "Größer als 3 heißt: Die 3 selbst ist nicht dabei."],
           ["Wie findest du alle Tiere, die <b>höchstens</b> 2 kg wiegen?", ["Gewicht < 2", "*Gewicht <= 2", "Gewicht = 2"], "Genau 2 kg sollen dabei sein."],

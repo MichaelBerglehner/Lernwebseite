@@ -673,6 +673,13 @@
   border-radius: 50%;
 }
 
+.dz-feldpaar {
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+  align-items: end;
+  gap: 4px;
+}
+
 .dz-knopfreihe {
   display: flex;
   flex-wrap: wrap;
@@ -1223,6 +1230,10 @@
 
   .dz-blatt [data-m] {
     padding-inline: 4px;
+  }
+
+  .dz-feldpaar {
+    font-size: 0.9em;
   }
 
   .dz-funde li {

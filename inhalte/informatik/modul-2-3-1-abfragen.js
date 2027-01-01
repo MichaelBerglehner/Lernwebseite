@@ -53,6 +53,7 @@ THEMEN.i231.kapitel.push(
       },
       { art: "paare", titel: "Was heißt dieses Muster?", min: 4, paare: [["'A%'", "fängt mit A an"], ["'%a'", "hört mit a auf"], ["'%a%'", "irgendwo steht ein a"], ["'_a%'", "der zweite Buchstabe ist ein a"], ["'A_'", "genau zwei Zeichen, vorn ein A"]] },
       { art: "aufgaben", titel: "Joker für alle Fälle", min: 6,
+        hilfe: ["Das Prozentzeichen steht für beliebig viele Zeichen, der Unterstrich für genau eines.", "Bei '%platz' darf nach „platz“ nichts mehr kommen."],
         aufgaben: [
           ["Welcher Ort passt <b>nicht</b> auf <code>'%platz'</code>?", ["Marienplatz", "Odeonsplatz", "*Platzl"], "Das Wort muss mit platz enden."],
           [`Warum findet das hier nichts? ${sql("SELECT *\nFROM TIERE\nWHERE Tierart = '%fink'")}`, ["Es gibt keine Finken.", "*Platzhalter funktionieren nur mit LIKE.", "Das Prozentzeichen muss nach hinten."], "Mit = sucht Debbie ein Tier, das wirklich „%fink“ heißt."],
@@ -123,6 +124,7 @@ THEMEN.i231.kapitel.push(
         runden: [["SELECT Vorname\nFROM TIERE\nWHERE Fliegt = TRUE AND Gewicht < 1", "Ludwig fliegt zwar, ist aber zu schwer."], ["SELECT Vorname\nFROM TIERE\nWHERE Wohnort = 'Pasing' OR Wohnort = 'Altstadt'", "Alle aus Pasing und alle aus der Altstadt."], ["SELECT Vorname, Wohnort\nFROM TIERE\nWHERE Fliegt = TRUE AND (Wohnort = 'Pasing' OR Wohnort = 'Lehel')", "Erst die Klammer, dann das AND."]],
       } },
       { art: "aufgaben", titel: "Logisch!", min: 8,
+        hilfe: ["AND ist streng: Beides muss bei demselben Tier stimmen. Bei OR reicht eines.", "Zeichne zwei Kreise. Trag zuerst die Zahl in der Mitte ein, dann den Rest links und rechts."],
         aufgaben: [
           ["Welches Wort fehlt? Abe sucht Tiere, die in Laim <b>oder</b> in Pasing wohnen: <code>Wohnort = 'Laim' ___ Wohnort = 'Pasing'</code>", "OR", "Es reicht, wenn eine der beiden Bedingungen stimmt. Das ist OR."],
           ["Was liefert <code>Wohnort = 'Laim' AND Wohnort = 'Pasing'</code>?", ["alle aus Laim und alle aus Pasing", "*gar nichts"], "Niemand wohnt in einer Zeile an zwei Orten zugleich."],
@@ -192,6 +194,7 @@ THEMEN.i231.kapitel.push(
         ende: "Grottenolme werden rund hundert Jahre alt. Debbie hat also noch ein bisschen Zeit.",
       },
       { art: "aufgaben", titel: "Ordentlich gefragt", min: 6,
+        hilfe: ["DESC heißt absteigend: Das Größte oder Neueste steht oben.", "Texte vergleicht Debbie Zeichen für Zeichen. Zuerst zählt nur das erste Zeichen."],
         aufgaben: [
           ["Wo steht ORDER BY in einer Abfrage?", ["direkt nach SELECT", "zwischen FROM und WHERE", "*ganz am Ende"], "Erst suchen, dann sortieren. Deshalb steht es nach WHERE."],
           ["Sören will die neuesten Hinweise zuerst sehen. Was schreibt er?", ["ORDER BY Tag", "*ORDER BY Tag DESC, Zeit DESC", "ORDER BY Neu"], "Neu ist spät, und spät ist groß. Also absteigend."],
@@ -200,6 +203,7 @@ THEMEN.i231.kapitel.push(
         ],
       },
       { art: "aufgaben", titel: "Richtig oder Quatsch?", min: 6,
+        hilfe: ["Die Reihenfolge ist immer: Was? Woher? Welche? Sortiert?", "COUNT zählt nur. Die Zeilen selbst siehst du dann nicht."],
         aufgaben: [
           [`Was ist hier falsch? ${sql("SELECT Ort\nFROM HINWEISE\nORDER BY Ort\nWHERE Sicher = 5")}`, ["Nichts, das läuft.", "*WHERE muss vor ORDER BY stehen.", "ORDER BY braucht Hochkommas."], "Die Reihenfolge ist immer SELECT, FROM, WHERE, ORDER BY."],
           ["Abe fragt: <code>SELECT COUNT(*) FROM HINWEISE WHERE Sicher = 5</code> Was bekommt er?", ["alle Hinweise mit einer 5", "*eine einzige Zahl", "fünf Hinweise"], "COUNT(*) zählt nur. Die Hinweise selbst sieht man dabei nicht."],
@@ -292,7 +296,7 @@ THEMEN.i231.kapitel.push(
         hilfe: ["Berichte kennst du: das Zeugnis, die Rechnung, die Starterliste beim Sportfest."],
       },
       { art: "ordnen", titel: "Wer macht was?", min: 5, gruppen: ["Tabelle", "Formular", "Abfrage", "Bericht"],
-        dinge: [["speichert alle Datensätze", 0], ["hilft beim Eintippen", 1], ["sucht passende Zeilen heraus", 2], ["sieht gedruckt gut aus", 3], ["zeigt immer nur einen Datensatz zum Ausfüllen", 1], ["hat Felder mit Datentypen", 0], ["rechnet Summen für jede Gruppe aus und schreibt sie darunter", 3], ["fängt mit SELECT an", 2]],
+        dinge: [["speichert alle Datensätze", 0], ["hilft beim Eintippen", 1], ["sucht passende Zeilen heraus", 2], ["sieht gedruckt gut aus", 3], ["zeigt immer nur einen Datensatz zum Ausfüllen", 1], ["rechnet für jede Gruppe eine Summe aus", 3], ["fängt mit SELECT an", 2]],
         hilfe: ["Merksatz: Die Tabelle speichert, das Formular füttert, die Abfrage findet, der Bericht berichtet."],
       },
       { art: "daten", titel: "Alle Hinweise nach Ort", min: 11, text: "<p>Bea will eine Liste zum Nachschlagen. Stell links ein, rechts siehst du sofort das Ergebnis.</p>",
@@ -350,7 +354,7 @@ THEMEN.i231.kapitel.push(
     schritte: [
       { art: "lies", titel: "Daten gehen auf Reisen", min: 4,
         text: [
-          "Andere Programme brauchen Daten aus der Datenbank: Word für Briefe, Excel zum Rechnen, eine App zum Anzeigen. Die Stelle, an der Programme Daten austauschen, heißt <b>Schnittstelle</b>.",
+          "Word braucht Daten für Briefe, Excel zum Rechnen, eine App zum Anzeigen. Die Stelle, an der Programme Daten austauschen, heißt <b>Schnittstelle</b>.",
           `<img class="dz-bild" src="${B}schnittstelle.svg" alt="Aus dem Datenbestand gibt Debbie Daten als Excel-Datei, als CSV-Datei und für einen Serienbrief weiter.">`,
           "Gern nimmt man dafür Excel-Dateien oder <b>CSV</b>. CSV ist reiner Text: eine Zeile pro Datensatz, dazwischen ein Trennzeichen.",
           `<pre class="dz-sql">Vorname;Nachname;Wohnort\nElse;Elster;Pasing\nFalk;Turm;Altstadt</pre>`,
@@ -454,6 +458,7 @@ THEMEN.i231.kapitel.push(
         ],
       },
       { art: "schloesser", titel: "Die Meisterprüfung", min: 13, info: "Acht Fragen, acht Schlösser. Primo hält die Schlüssel bereit.", ende: "Alle acht Schlösser sind offen. An der Tür der Detektei steht ab heute ein zweiter Name: <b>deiner</b>.",
+        hilfe: ["Alles, was du brauchst, steht auf dem <a href=\"arbeitsblaetter/IT-2-3-1-spickzettel.pdf\" target=\"_blank\" rel=\"noopener\">Spickzettel</a>."],
         aufgaben: [
           ["Woraus besteht ein Datenbanksystem?", ["*aus Datenbestand und DBMS", "aus Tabelle und Bericht", "aus Server und Kabel"], "Der Datenbestand sind die Daten, das DBMS ist das Programm, das sie verwaltet."],
           ["In einem Feld steht „Nestgasse 7, 81241 München“. Was ist falsch?", ["Nestgasse schreibt man klein.", "*Das Feld ist nicht atomar.", "Es fehlt der Primärschlüssel."], "Vier Angaben, vier Felder."],

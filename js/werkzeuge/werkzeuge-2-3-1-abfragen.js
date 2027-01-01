@@ -351,10 +351,16 @@ SPIELKASTEN("dz", "mengen", {
       const ziel = new Set(soll),
         wahl = new Set();
       let erst = true;
+      // Name eines Felds: „ganz außen“, „nur in A“, „nur in A und B“, „in A, B und C“
+      const wo = f => {
+        const in_ = ["A", "B", "C"].filter((_, j) => f & (1 << j));
+        if (!f) return "ganz außen";
+        return `${f == (1 << namen.length) - 1 ? "" : "nur "}in ${in_.join(", ").replace(/, (.)$/, " und $1")}`;
+      };
       const feld = (x, y) =>
         K.reduce((s, [a, b, r], j) => s + (Math.hypot(x - a, y - b) < r ? 1 << j : 0), 0);
       q(".dz-mengen").innerHTML =
-        `<p class="dz-frage">Male aus, was Debbie findet: <code>${ausdruck}</code></p><div class="dz-kreise"><canvas width="580" height="${H}" tabindex="-1"></canvas><svg viewBox="0 0 580 ${H}" aria-hidden="true">${K.map(([x, y, r]) => `<circle cx="${x}" cy="${y}" r="${r}"/>`).join("")}</svg><ul>${namen.map((n, j) => `<li class="k${j}"><b>${"ABC"[j]}</b> ${n}</li>`).join("")}</ul></div><div class="dz-felder" role="group" aria-label="Felder">${Array.from({ length: 1 << namen.length }, (_, f) => `<button type="button" data-f="${f}" aria-pressed="false">${f ? `in ${["A", "B", "C"].filter((_, j) => f & (1 << j)).join(" und ")}${f == (1 << namen.length) - 1 ? "" : ", sonst nirgends"}` : "ganz außen"}${namen.length == 2 && d.tiere ? `: ${d.tiere[f]}` : ""}</button>`).join("")}</div><button type="button" class="dz-los">Prüfen</button>`;
+        `<p class="dz-frage">Male aus, was Debbie findet: <code>${ausdruck}</code></p><div class="dz-kreise"><canvas width="580" height="${H}" tabindex="-1"></canvas><svg viewBox="0 0 580 ${H}" aria-hidden="true">${K.map(([x, y, r]) => `<circle cx="${x}" cy="${y}" r="${r}"/>`).join("")}</svg><ul>${namen.map((n, j) => `<li class="k${j}"><b>${"ABC"[j]}</b> ${n}</li>`).join("")}</ul></div><div class="dz-felder" role="group" aria-label="Felder">${Array.from({ length: 1 << namen.length }, (_, f) => `<button type="button" data-f="${f}" aria-pressed="false">${wo(f)}${namen.length == 2 && d.tiere ? `: ${d.tiere[f]}` : ""}</button>`).join("")}</div><button type="button" class="dz-los">Prüfen</button>`;
       const c = q("canvas");
       const g = c.getContext("2d");
       const male = () => {
