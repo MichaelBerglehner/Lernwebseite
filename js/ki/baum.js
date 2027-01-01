@@ -184,7 +184,7 @@ KI.DATEN = {
   /* Die Hundestaffel. Geeignet ist, wer gut riecht und mutig ist. Früher hat die Jury aber fast nie einen Hund mit kurzen Beinen
      genommen, und genau das steht in den alten Listen. Hunde mit kurzen Beinen schlafen in kleinen Körbchen.
      fair: eine neue Jury, die nur auf Nase und Mut achtet */
-  staffel(fair = false, n = 400, saat = 5) {
+  staffel(fair = false, n = 400, saat = 12) {
     const z = KI.wuerfel(saat);
     const zeilen = Array.from({ length: n }, (_, i) => {
       const lang = z() < 0.5;

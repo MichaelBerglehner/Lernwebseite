@@ -618,6 +618,10 @@
 .ki-urteile .k-nein {
   color: #a5140d;
 }
+.ki-angesehen {
+  color: #41525b;
+  font-size: 14px;
+}
 .ki-ergebnis {
   padding: 8px 11px;
   border-radius: 9px;

@@ -80,13 +80,17 @@ KI.Schach = class {
     merk.set(key, best);
     return best;
   }
-  // Jeder Zug mit seiner Bewertung
+  // Jeder Zug mit seiner Bewertung, angesehen: so viele Stellungen waren dafür nötig
   bewerte(wer, tiefe = Infinity) {
-    const merk = new Map();
-    return this.zuege(wer).map(z => {
+    const merk = new Map(),
+      zahl = { n: 1 };
+    const B = this.zuege(wer).map(z => {
       const n = this.zieh(z);
-      return { zug: z, wert: n.sieg(wer) ? 1 : -n.suche(3 - wer, tiefe - 1, merk) };
+      if (n.sieg(wer)) return (zahl.n++, { zug: z, wert: 1 });
+      return { zug: z, wert: -n.suche(3 - wer, tiefe - 1, merk, zahl) };
     });
+    B.angesehen = zahl.n;
+    return B;
   }
   // Wie viele Stellungen gibt es überhaupt? Spielt alles durch
   static alle(b, h, grenze = 2e6) {
@@ -198,7 +202,7 @@ KI.Naepfe.prototype.partieGegen = function (katze, b = 3, h = 3, lernt = true) {
      training: true    Knöpfe für das Nachttraining mit Kurve. regelWahl: true dazu die Art der Erziehung
      wahl: true        Gegner und Brett zum Auswählen (freie Seite)
    Zustand: gespielt, siege (deine), folge (so oft gewinnt der Hund gerade hintereinander), hundSiege, arten (womit du gewonnen
-   hast: "ziel", "alle", "fest"), tiefe, geschlagen { tiefe: wie oft besiegt }, trainiert, gegen { zufall, profi }, erzogen,
+   hast: "ziel", "alle", "fest"), tiefe, geschlagen { tiefe: wie oft besiegt }, jeTiefe { tiefe: Partien }, trainiert, gegen { zufall, profi }, erzogen,
    laeufe { beides, lob, strafe }: Ergebnisse im Training, quote(regel): Anteil der Siege in den letzten 20 Partien im Training */
 KI.PROGRAMME.schach = {
   name: "Bauernschach",
@@ -223,6 +227,7 @@ KI.PROGRAMME.schach = {
       arten: [],
       tiefe: d.tiefe || 0, // 0: bis zum Ende
       geschlagen: {},
+      jeTiefe: {},
       ansicht: d.training ? "nacht" : "spiel",
       trainiert: 0,
       gegen: { zufall: 0, profi: 0 },
@@ -359,7 +364,7 @@ KI.PROGRAMME.schach = {
           blick.s,
           blick.B.map(x => x.zug),
           i => (i == griff ? "dran" : ""),
-        )}<ul class="ki-urteile">${blick.B.map((x, i) => `<li class="${art[x.wert][0]}"><i style="--f:${FARBEN[i]}"></i>${art[x.wert][1]}</li>`).join("")}</ul></div>`;
+        )}<ul class="ki-urteile">${blick.B.map((x, i) => `<li class="${art[x.wert][0]}"><i style="--f:${FARBEN[i]}"></i>${art[x.wert][1]}</li>`).join("")}</ul></div><p class="ki-angesehen">Angesehen: <b>${KI.zahl(blick.B.angesehen)}</b> ${blick.B.angesehen == 1 ? "Stellung" : "Stellungen"}</p>`;
       } else if (!ende)
         html = `<h3>So gewinnst du</h3><ul class="ki-regelliste"><li>Eine Katze erreicht die oberste Reihe.</li><li>Alle Hunde sind geschlagen.</li><li>Die Hunde können nicht mehr ziehen.</li></ul>`;
       if (d.tiefeWahl)
@@ -474,6 +479,7 @@ KI.PROGRAMME.schach = {
     const fertig = (du, wie) => {
       ende = wie;
       w.gespielt++;
+      if (w.gegner == "professor") w.jeTiefe[w.tiefe] = (w.jeTiefe[w.tiefe] || 0) + 1;
       w.verlauf.push(+du);
       if (du) {
         w.siege++;
