@@ -34,6 +34,10 @@ Mit diesen Programmen hat Claude die Bilder, Arbeitsblätter, Excel-Dateien und 
 | `bilder-2-1-1.py` | Modul 2.1.1: Pola, Pit, Dora, Alma und Erik, die Eisdiele, Kugeln, Titelbilder und Bilder zum Einfügen in Word. Braucht `bilder-2-8-4-maeuse.py` als Baukasten. Mit Namen dahinter nur diese Bilder. |
 | `word-2-1-1.py` | Startdateien in Modul 2.1.1, dazu die fertigen Beispiele und ihre Bilder „So kann es aussehen“. Die fertigen Dateien landen nur in `/tmp/kalte-flosse`, damit prüft `tests/modul-2-1-1.py` den Word-Check. |
 | `blaetter-2-1-1.py` | Polas Spickzettel und das Planungsblatt für die Bewerbung als PDF |
+| `bilder-2-2-1.py` | Modul 2.2.1: Wiebke, Libby Bell, Dr. Brummer, Richter Zwick, Amei, Kuno und Zenzi, der Gerichtssaal, Beweisstücke, Titelbilder. Braucht `bilder-2-1-1.py` als Baukasten. Mit Namen dahinter nur diese Bilder. |
+| `excel-2-2-1.py`, `excel_bau.py` | Startdateien in Modul 2.2.1. Die Lösungen landen nur in `/tmp/wiebke`, damit prüft `tests/modul-2-2-1.py` den Excel-Check. |
+| `excelbilder.py` | Bilder „So sieht es fertig aus“ aus den Lösungen |
+| `blaetter-2-2-1.py` | Spickzettel zu Modul 2.2.1 als PDF |
 | `zeichnungen-2-4-1.js` | Modul 2.4.1: alle technischen Zeichnungen. Die Maße stehen in `inhalte/informatik/modul-2-4-1.js` bei `TEILE`. |
 | `bilder-2-4-1.py` | Modul 2.4.1: Burgi, Mauritz, Konrad, Szenen und Titelbilder. Braucht `bilder-1-8.py` als Baukasten. |
 | `zeichenblaetter-2-4-1.py`, `zeichenblaetter-2-4-1.js` | Zeichenblätter und Lösungen in Originalgröße als PDF. Vorher muss `zeichnungen-2-4-1.js` laufen. |

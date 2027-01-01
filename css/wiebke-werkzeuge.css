@@ -1,0 +1,1113 @@
+/* Spiele von Modul 2.2.1 (js/werkzeuge/werkzeuge-2-2-1.js und werkzeuge-2-2-1-daten.js). Alle Klassen beginnen mit wi-.
+   Tabellen, Formeln und Pläne: tabelle.css. Bausteine: spielkasten.css. Jedes Spiel richtet sich nach seinem Platz
+   (@container spiel), Regeln dafür stehen unten. */
+
+.w22 .wi-auftrag {
+  margin: 0 0 12px;
+  font-size: 18.5px;
+  line-height: 1.42;
+}
+
+.wi-frage {
+  margin: 0 0 10px;
+  font-weight: 700;
+}
+
+.wi-klein {
+  margin: 0 0 6px;
+  font-size: 16px;
+}
+
+/* Bausteine zum Antippen */
+.wi-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+}
+
+.inhalt .wi-chip {
+  min-height: 46px;
+  padding: 6px 14px;
+  border: var(--rand);
+  border-radius: 12px;
+  background: #fff;
+  color: #11181b;
+  font: 700 17px/1.3 var(--fest);
+  white-space: nowrap;
+}
+
+.wi-chip i,
+.wi-loch i,
+.wi-reihe i {
+  font-style: normal;
+}
+
+.inhalt .wi-chip:hover:not(:disabled) {
+  background: #ffe98a;
+}
+
+.inhalt .wi-chip[aria-pressed="true"] {
+  background: #ffd84d;
+  box-shadow: 0 0 0 3px var(--wahl);
+}
+
+.inhalt .wi-chip:disabled {
+  border-color: #c3ccd1;
+  background: #f1f4f5;
+  color: #b4bdc2;
+}
+
+.inhalt .wi-chip:disabled * {
+  color: inherit;
+}
+
+.inhalt .wi-loch {
+  display: inline-block;
+  box-sizing: border-box;
+  min-width: 74px;
+  min-height: 38px;
+  margin: 3px 2px;
+  padding: 3px 10px;
+  border: 2.5px dashed #6f7b82;
+  border-radius: 9px;
+  background: #fff;
+  color: #5a666c;
+  font: 700 17px/1.4 var(--fest);
+  text-align: center;
+}
+
+.inhalt .wi-loch.voll {
+  border-style: solid;
+  border-color: var(--ink);
+  background: #fff6c9;
+  color: #11181b;
+}
+
+.inhalt .wi-loch.frei {
+  border-color: var(--wahl);
+  background: #e3f3e7;
+}
+
+/* ---------- Lügendetektor ---------- */
+.wi-lueg {
+  display: grid;
+  grid-template-columns: fit-content(66%) minmax(230px, 1fr);
+  gap: 18px 26px;
+  align-items: center;
+}
+
+.wi-lueg .xt-blatt {
+  font-size: 15px;
+}
+
+.inhalt .wi-lueg .xt-blatt th,
+.inhalt .wi-lueg .xt-blatt td {
+  padding-right: 7px;
+  padding-left: 7px;
+}
+
+.wi-geraet {
+  padding: 14px 14px 18px;
+  border: var(--rand);
+  border-radius: 18px;
+  background: #dfe9ee;
+  text-align: center;
+}
+
+.wi-geraet svg {
+  display: block;
+  width: 200px;
+  margin: 0 auto 4px;
+}
+
+.wi-skala,
+.wi-gruen,
+.wi-rot {
+  fill: none;
+  stroke: #11181b;
+  stroke-width: 20;
+}
+
+.wi-skala {
+  stroke: #fff;
+}
+
+.wi-gruen {
+  stroke: #7cc35a;
+}
+
+.wi-rot {
+  stroke: #e0574b;
+}
+
+.wi-nadel {
+  transform-origin: 120px 116px;
+  transition: transform 0.5s cubic-bezier(0.3, 1.8, 0.5, 1);
+}
+
+.wi-geraet circle {
+  fill: #11181b;
+}
+
+.wi-aussage {
+  margin: 0 0 12px;
+  padding: 9px 12px;
+  border: var(--rand);
+  border-radius: 12px;
+  background: #fff;
+  font-size: 18.5px;
+}
+
+.wi-geraet .sp-wahl {
+  justify-content: center;
+}
+
+.wi-unten {
+  min-height: 54px;
+}
+
+/* ---------- Datenfluss ---------- */
+.wi-fluss {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(280px, 1fr);
+  gap: 18px 30px;
+  align-items: center;
+}
+
+.wi-fluss-bild {
+  padding: 14px;
+  border: var(--rand);
+  border-radius: 18px;
+  background: #f6f9fa;
+}
+
+.wi-fluss-bild .pl-fluss {
+  max-height: 380px;
+}
+
+.inhalt .pl-c-ein {
+  background: #cfeafa;
+}
+
+.inhalt .pl-c-fn {
+  border-radius: 24px;
+  background: #ffd9a1;
+}
+
+.inhalt .pl-c-konst {
+  background: #e6ebed;
+}
+
+.inhalt .pl-c-aus {
+  background: #c9ecb6;
+}
+
+.w22 .fliesst .pl-wert {
+  animation: wi-da 0.35s both;
+}
+
+.w22 .fliesst .pl-pfeil {
+  stroke-dasharray: 9 7;
+  animation: wi-fliesst 0.9s linear 3;
+}
+
+@keyframes wi-da {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes wi-fliesst {
+  to {
+    stroke-dashoffset: -32;
+  }
+}
+
+.wi-formeln {
+  display: grid;
+  gap: 10px;
+}
+
+.inhalt .wi-formeln button {
+  min-height: 52px;
+  padding: 8px 16px;
+  border: var(--rand);
+  border-radius: 12px;
+  background: #fff;
+  text-align: left;
+}
+
+.inhalt .wi-formeln button:hover:not(:disabled) {
+  background: #fff3b0;
+}
+
+.inhalt .wi-formeln button.ja,
+.inhalt .wi-formeln button.ja:hover {
+  background: #c9ecb6;
+}
+
+.inhalt .wi-formeln button:disabled {
+  opacity: 0.45;
+}
+
+/* ---------- Lupe ---------- */
+.wi-lupe {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 18px 36px;
+  align-items: center;
+}
+
+.wi-lupe .xt-blatt {
+  font-size: 21px;
+}
+
+.inhalt .wi-lupe .xt-blatt td > .wi-glas {
+  min-width: 190px;
+  cursor: zoom-in;
+}
+
+.inhalt .wi-glas.an {
+  background: #e3effb;
+  font-weight: 700;
+}
+
+.wi-glas small {
+  color: #4a555b;
+  font-size: 0.66em;
+  font-weight: 400;
+}
+
+.wi-merk {
+  padding: 14px 18px;
+  border: var(--rand);
+  border-radius: 14px;
+  background: #fff3b0;
+}
+
+/* ---------- Zählwerk ---------- */
+.wi-zaehl {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 16px 30px;
+  align-items: center;
+}
+
+.wi-reihe {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.wi-reihe > span {
+  flex: 0 0 100%;
+  margin-bottom: -4px;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.inhalt .wi-reihe button {
+  min-height: 44px;
+  padding: 5px 13px;
+  border: var(--rand);
+  border-radius: 11px;
+  background: #fff;
+  color: #11181b;
+  font: 700 17px/1.3 var(--fest);
+}
+
+.inhalt .wi-reihe button[aria-pressed="true"] {
+  background: #ffd84d;
+}
+
+.wi-bau p {
+  margin: 14px 0 0;
+}
+
+.wi-zaehler {
+  display: inline-grid;
+  place-items: center;
+  box-sizing: border-box;
+  min-width: 128px;
+  height: 78px;
+  margin-top: 12px;
+  border: 4px solid var(--ink);
+  border-radius: 14px;
+  background: #22303b;
+  color: #ffe066;
+  font: 700 44px/1 var(--fest);
+}
+
+.wi-zaehler[hidden] {
+  display: none;
+}
+
+.wi-zaehler.hopp > span {
+  animation: wi-hopp 0.16s;
+}
+
+@keyframes wi-hopp {
+  from {
+    transform: translateY(-9px);
+  }
+}
+
+/* ---------- Stempel ---------- */
+.wi-stempel {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(280px, 1fr);
+  gap: 18px 34px;
+  align-items: center;
+}
+
+.wi-st-tisch {
+  padding: 18px;
+  border: var(--rand);
+  border-radius: 18px;
+  background: #e5c396;
+}
+
+.wi-st-karte {
+  position: relative;
+  box-sizing: border-box;
+  min-height: 128px;
+  margin: 0 auto 16px;
+  padding: 16px 18px;
+  border: var(--rand);
+  border-radius: 8px;
+  background: #fffdf4;
+  text-align: center;
+}
+
+.wi-st-karte small {
+  display: block;
+  font-size: 16px;
+}
+
+.wi-st-karte b {
+  font: 700 40px/1.25 var(--schrift);
+}
+
+.wi-abdruck {
+  position: absolute;
+  right: 12px;
+  bottom: 10px;
+  padding: 3px 14px;
+  border: 4px solid currentcolor;
+  border-radius: 10px;
+  background: rgb(255 253 244 / 82%);
+  font-size: 22px;
+  font-weight: 800;
+  rotate: -8deg;
+  animation: wi-drauf 0.22s ease-in;
+}
+
+.wi-abdruck.ja {
+  color: #216b10;
+}
+
+.wi-abdruck.nein {
+  color: #a5140d;
+}
+
+@keyframes wi-drauf {
+  from {
+    opacity: 0;
+    transform: scale(2.1);
+  }
+}
+
+.wi-st-knoepfe {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.inhalt .wi-st-knoepfe button {
+  min-height: 66px;
+  padding: 6px 10px;
+  border: var(--rand);
+  border-radius: 14px;
+  background: #fff;
+  color: #11181b;
+  font-size: 19px;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.inhalt .wi-st-knoepfe button:hover:not(:disabled) {
+  background: #ffe98a;
+}
+
+.inhalt .wi-st-knoepfe button:disabled {
+  background: #eceff0;
+  color: #69757b;
+}
+
+.wi-st-knoepfe small {
+  display: block;
+  font-size: 15px;
+  font-weight: 400;
+}
+
+/* ---------- Struktogramm füllen ---------- */
+.wi-plan-zwei {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  gap: 16px 34px;
+  align-items: center;
+}
+
+.inhalt .wi-chips-hoch {
+  flex-direction: column;
+  align-items: stretch;
+}
+
+.inhalt .wi-chips-hoch .wi-chip {
+  font-family: var(--schrift);
+  white-space: normal;
+}
+
+.wi-plan rect[role] {
+  cursor: pointer;
+}
+
+/* Ein Klick auf das Fragezeichen meint das Feld darunter */
+.wi-plan text,
+.wi-plan .st-linie {
+  pointer-events: none;
+}
+
+.wi-plan rect[role]:focus-visible {
+  outline: none;
+  stroke: #b0408f;
+  stroke-width: 5;
+}
+
+.wi-plan .st-frei {
+  fill: #e3f3e7;
+  stroke: var(--wahl);
+}
+
+/* ---------- Formel aus Teilen ---------- */
+.wi-wenn {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 16px 30px;
+  align-items: center;
+}
+
+.inhalt .wi-geruest {
+  display: block;
+  margin-bottom: 14px;
+  font-size: 19px;
+  line-height: 1.9;
+}
+
+.inhalt .wi-geruest .wi-loch {
+  font-size: 18px;
+}
+
+.wi-wenn-plan {
+  max-width: 470px;
+}
+
+/* ---------- Formel tippen ---------- */
+.wi-tipp-blatt {
+  margin-top: 14px;
+}
+
+/* ---------- Uhrwerk ---------- */
+.wi-uhr-oben {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 14px 44px;
+}
+
+.wi-zifferblatt {
+  flex: none;
+  width: 158px;
+}
+
+.wi-zifferblatt > * {
+  fill: none;
+  stroke: #11181b;
+  stroke-width: 7;
+  stroke-linecap: round;
+}
+
+.wi-zifferblatt > circle:first-child {
+  fill: #fff;
+}
+
+.wi-zifferblatt .std {
+  stroke-width: 12;
+}
+
+.wi-zifferblatt .mint {
+  stroke: #a5140d;
+}
+
+.wi-zifferblatt .mitte {
+  fill: #11181b;
+}
+
+.wi-uhr-werte {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+.wi-uhr-werte p {
+  box-sizing: border-box;
+  min-width: 210px;
+  margin: 0;
+  padding: 10px 18px 12px;
+  border: var(--rand);
+  border-radius: 14px;
+  background: #fff;
+  text-align: center;
+}
+
+.wi-uhr-werte small {
+  display: block;
+  font-size: 15.5px;
+}
+
+.wi-uhr-werte b {
+  font: 700 36px/1.2 var(--schrift);
+}
+
+.wi-uhr-werte .wi-zahl {
+  color: #6b3fa0;
+}
+
+.wi-tag {
+  margin: 14px 0 16px;
+}
+
+.wi-himmel {
+  position: relative;
+  height: 34px;
+  border: var(--rand);
+  border-radius: 12px 12px 0 0;
+  background: linear-gradient(
+    90deg,
+    #26365c 0 20%,
+    #f5b56a 26%,
+    #bfe6f7 33% 78%,
+    #f2995e 84%,
+    #26365c 90% 100%
+  );
+}
+
+.wi-himmel i {
+  position: absolute;
+  top: 3px;
+  width: 24px;
+  height: 24px;
+  margin-left: -13px;
+  border: 2.5px solid #11181b;
+  border-radius: 50%;
+  background: #ffd21f;
+}
+
+.nacht .wi-himmel i {
+  background: #f1f4f5;
+}
+
+.inhalt .wi-tag input {
+  display: block;
+  width: 100%;
+  height: 34px;
+  margin: 2px 0 0;
+  accent-color: #1d7ca1;
+}
+
+.wi-tag-skala {
+  display: flex;
+  justify-content: space-between;
+  font: 700 15px var(--schrift);
+}
+
+/* ---------- Umsortieren ---------- */
+.wi-sort {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 16px 32px;
+  align-items: start;
+}
+
+.inhalt .wi-kartei {
+  width: auto;
+  margin: 0;
+  border: var(--rand);
+  border-collapse: separate;
+  border-spacing: 0;
+  border-radius: 12px;
+  background: #fff;
+  font: 16.5px/1.3 var(--schrift);
+  overflow: hidden;
+}
+
+.inhalt .wi-kartei th,
+.inhalt .wi-kartei td {
+  height: 34px;
+  padding: 3px 14px;
+  border: 0;
+  border-bottom: 1px solid var(--gitter);
+  background: #fff;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.inhalt .wi-kartei th {
+  border-bottom: 2px solid var(--ink);
+  background: #ffe98a;
+  color: #11181b;
+}
+
+.inhalt .wi-kartei td.n {
+  text-align: right;
+}
+
+.wi-ebenen {
+  display: grid;
+  gap: 9px;
+  margin-bottom: 12px;
+}
+
+.wi-ebene {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 12px;
+  border: var(--rand);
+  border-radius: 13px;
+  background: #eef4f7;
+}
+
+.wi-ebene > b {
+  flex: 0 0 122px;
+  font-size: 16px;
+}
+
+.inhalt .wi-ebene select,
+.inhalt .wi-ebene button {
+  min-height: 42px;
+  padding: 4px 10px;
+  border: 2.5px solid var(--ink);
+  border-radius: 10px;
+  background: #fff;
+  color: #11181b;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.inhalt .wi-ebene .wi-weg {
+  min-width: 42px;
+}
+
+/* ---------- Färben ---------- */
+.wi-farb {
+  display: grid;
+  grid-template-columns: auto auto minmax(0, 1fr);
+  gap: 14px 28px;
+  align-items: start;
+}
+
+.inhalt .wi-farb h4 {
+  margin: 0 0 8px;
+  font-size: 17px;
+}
+
+.wi-regelform {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 12px 14px;
+  padding: 13px 16px 15px;
+  border: var(--rand);
+  border-radius: 16px;
+  background: #eef4f7;
+}
+
+.wi-regelform label {
+  display: grid;
+  flex: 1 1 200px;
+  gap: 5px;
+  font-weight: 700;
+}
+
+.wi-regelform label:nth-child(2) {
+  flex: 1 1 120px;
+}
+
+.inhalt .wi-regelform select,
+.inhalt .wi-regelform input {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 46px;
+  padding: 4px 12px;
+  border: 2.5px solid var(--ink);
+  border-radius: 10px;
+  background: #fff;
+  color: #11181b;
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.wi-farben {
+  display: flex;
+  gap: 10px;
+}
+
+.inhalt .wi-farben button {
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  border: var(--rand);
+  border-radius: 12px;
+}
+
+.inhalt .wi-farben button[aria-pressed="true"] {
+  outline: 4px solid #11181b;
+  outline-offset: 2px;
+}
+
+.inhalt .wi-farben .fa-gruen {
+  background: #b9e6a3;
+}
+
+.inhalt .wi-farben .fa-gelb {
+  background: #ffe066;
+}
+
+.inhalt .wi-farben .fa-rot {
+  background: #f9b4ab;
+}
+
+.inhalt .wi-farben .fa-blau {
+  background: #aed8f2;
+}
+
+/* ---------- Zahlenformate ---------- */
+.wi-code-zeile {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  gap: 12px 16px;
+  margin-bottom: 16px;
+}
+
+.wi-code-zeile > i {
+  align-self: center;
+  font-size: 30px;
+  font-style: normal;
+  font-weight: 700;
+}
+
+.wi-code-zelle {
+  flex: 1 1 190px;
+  box-sizing: border-box;
+  min-width: 0;
+  padding: 10px 16px 12px;
+  border: var(--rand);
+  border-radius: 14px;
+  background: #fff;
+  text-align: center;
+}
+
+.wi-code-zelle small {
+  display: block;
+  margin-bottom: 2px;
+  font-size: 15.5px;
+}
+
+.wi-code-zelle b {
+  display: block;
+  min-height: 1.3em;
+  font: 700 25px/1.3 var(--schrift);
+  overflow-wrap: anywhere;
+}
+
+.wi-code-zelle.soll {
+  background: #dff3d3;
+}
+
+.wi-code .wi-chips {
+  margin-top: 14px;
+}
+
+/* ---------- Register ---------- */
+.wi-mappe {
+  border: var(--rand);
+  border-radius: 14px;
+  background: #fff;
+  overflow: hidden;
+}
+
+.wi-mappe .xt-leiste .xt-formel {
+  flex: 1;
+}
+
+.inhalt .wi-mappe .wi-enter {
+  min-height: 40px;
+  padding: 4px 18px;
+}
+
+.wi-strich {
+  display: inline-block;
+  width: 2px;
+  height: 1.1em;
+  margin-left: 2px;
+  background: #11181b;
+  vertical-align: text-bottom;
+  animation: wi-blinkt 1s steps(2) infinite;
+}
+
+@keyframes wi-blinkt {
+  50% {
+    opacity: 0;
+  }
+}
+
+.wi-mappe-blatt {
+  min-height: 262px;
+  overflow: auto;
+}
+
+.wi-mappe-blatt .xt-blatt {
+  display: block;
+  border: 0;
+  border-radius: 0;
+}
+
+.wi-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  padding: 0 10px;
+  border-top: 2px solid var(--ink);
+  background: #e6ebee;
+}
+
+.inhalt .wi-tabs button {
+  min-height: 42px;
+  padding: 4px 18px;
+  border: 0;
+  border-radius: 0 0 10px 10px;
+  background: none;
+  color: #2b363c;
+  font: 700 16px var(--schrift);
+}
+
+.inhalt .wi-tabs button[aria-selected="true"] {
+  background: #fff;
+  box-shadow: inset 0 -4px 0 var(--wahl);
+  color: #14592b;
+}
+
+/* ---------- Gegenüberstellung ---------- */
+.wi-reihe-leute {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px 10px;
+  padding: 10px 12px 12px;
+  border: var(--rand);
+  border-radius: 18px;
+  background: repeating-linear-gradient(0deg, #e9eef0 0 32px, #d3dcdf 32px 35px);
+}
+
+.inhalt .wi-reihe-leute button {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  min-height: 178px;
+  padding: 8px 6px;
+  border: 3px solid transparent;
+  border-radius: 14px;
+  background: none;
+  color: #11181b;
+  text-align: center;
+}
+
+.wi-reihe-leute img {
+  display: block;
+  width: 100%;
+  height: 102px;
+  object-fit: contain;
+  object-position: center bottom;
+}
+
+.wi-reihe-leute b {
+  margin-top: 6px;
+  font-size: 16px;
+  line-height: 1.2;
+}
+
+.wi-reihe-leute small {
+  display: grid;
+  min-height: 2.5em;
+  font-size: 15px;
+  line-height: 1.25;
+  place-content: center;
+}
+
+.wi-nr {
+  position: absolute;
+  top: 6px;
+  left: 8px;
+  min-width: 26px;
+  border: 2px solid var(--ink);
+  border-radius: 7px;
+  background: #fff;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.inhalt .wi-reihe-leute button:hover:not(:disabled) {
+  background: rgb(255 255 255 / 60%);
+}
+
+.inhalt .wi-reihe-leute button[aria-pressed="true"] {
+  border-color: #b3261e;
+  background: #fbe3e0;
+}
+
+.inhalt .wi-reihe-leute .raus {
+  opacity: 0.32;
+  filter: grayscale(1);
+}
+
+.inhalt .wi-reihe-leute .taeter {
+  border-color: #b3261e;
+  background: #fff3b0;
+  scale: 1.06;
+}
+
+.wi-gegen-knopf {
+  margin: 12px 0 0;
+}
+
+/* ---------- Weniger Platz ---------- */
+@container spiel (max-width: 860px) {
+  .wi-farb {
+    grid-template-columns: auto auto;
+  }
+
+  .wi-regel {
+    grid-column: 1 / -1;
+  }
+
+  .wi-lueg {
+    gap: 14px 18px;
+  }
+}
+
+@container spiel (max-width: 720px) {
+  .wi-lueg,
+  .wi-fluss,
+  .wi-lupe,
+  .wi-zaehl,
+  .wi-stempel,
+  .wi-wenn,
+  .wi-plan-zwei,
+  .wi-sort {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .wi-geraet svg {
+    width: 150px;
+  }
+
+  .xt-ruf > img {
+    height: 84px;
+  }
+}
+
+@container spiel (max-width: 460px) {
+  .inhalt .xt-blatt th,
+  .inhalt .xt-blatt td,
+  .inhalt .xt-blatt td > button {
+    padding-right: 6px;
+    padding-left: 6px;
+  }
+
+  .xt-blatt {
+    font-size: 14.5px;
+  }
+
+  .xt-ruf {
+    gap: 14px;
+  }
+
+  .xt-ruf > img {
+    height: 70px;
+  }
+
+  .xt-blase {
+    padding: 8px 13px;
+    font-size: 17px;
+  }
+
+  .wi-farb {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .wi-lupe .xt-blatt {
+    font-size: 17px;
+  }
+
+  .inhalt .wi-lupe .xt-blatt td > .wi-glas {
+    min-width: 128px;
+  }
+
+  .wi-glas small {
+    display: block;
+  }
+
+  .wi-reihe-leute {
+    gap: 6px;
+    padding: 8px 6px;
+  }
+
+  .inhalt .wi-reihe-leute button {
+    min-height: 138px;
+    padding: 4px 2px;
+  }
+
+  .wi-reihe-leute img {
+    height: 66px;
+  }
+
+  .wi-reihe-leute b,
+  .wi-reihe-leute small {
+    font-size: 13.5px;
+  }
+
+  .inhalt .wi-kartei th,
+  .inhalt .wi-kartei td {
+    padding: 3px 7px;
+    font-size: 15px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wi-nadel,
+  .wi-abdruck,
+  .wi-strich,
+  .w22 .fliesst .pl-pfeil,
+  .w22 .fliesst .pl-wert,
+  .wi-zaehler.hopp > span {
+    animation: none;
+    transition: none;
+  }
+}

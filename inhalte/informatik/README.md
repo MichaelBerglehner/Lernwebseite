@@ -14,6 +14,7 @@
 | `modul-1-8.js` | Grundlagen elektronischer Datenverarbeitung (Café Kabelsalat), 14 Kacheln |
 | `modul-1-9.js` | Digitale Medien (Der digitale Dschungel), 14 Kacheln |
 | `modul-2-1-1.js` | Textverarbeitung I (Pola bleibt cool), 14 Kacheln |
+| `modul-2-2-1.js` | Tabellenkalkulation I (Wiebke ist unschuldig), 14 Kacheln |
 | `modul-2-4-1.js` | Grundlagen des Technischen Zeichnens (Die Murmelbahn), 14 Kacheln |
 | `modul-2-4-2.js` | Grundlagen des Computer Aided Design mit Onshape (Filomena spinnt), 14 Kacheln |
 | `modul-2-4-6.js` | Produktentwicklung (Edi erfindet), 14 Kacheln |
@@ -80,6 +81,7 @@ Die Zeiten bei `min` ergeben zusammen etwa 45 Minuten. Zusätzliches für Schnel
 | `powerpoint` | Aufträge in PowerPoint mit Folien-Check | `auftraege`, dazu `bild`, `dateien` und `infotext`, siehe unten |
 | `word` | Aufträge in Word mit Word-Check | genauso wie `powerpoint` |
 | `pdf` | Aufträge zu einer PDF-Datei mit PDF-Check | genauso wie `powerpoint`, die vier Regeln stehen in [`js/textverarbeitung/pdf.js`](../../js/textverarbeitung/pdf.js) |
+| `arbeitsmappe` | Aufträge in Excel mit Excel-Check | genauso wie `powerpoint`, alle Regeln stehen oben in [`js/tabelle/pruefen.js`](../../js/tabelle/pruefen.js) |
 | `spiel` | Werkzeug, das als Aufgabe zählt | `name: "reihe"`, `daten: {dinge: ["Titelfolie", "Quellen"]}`, dazu `wort` für die Überschrift |
 | `werkzeug` | etwas zum Ausprobieren | `name: "morse"`, die Namen stehen in [`js/werkzeuge/`](../../js/werkzeuge) |
 | `vektor`, `pixel`, `web` | Aufträge in den drei Programmen | `start`, `ziel` und `auftraege` |

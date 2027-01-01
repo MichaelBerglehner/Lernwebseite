@@ -1,0 +1,502 @@
+/* Kleine Tabellen, Formeln und Pläne für die Module 2.2.1 und 2.2.2 (js/tabelle/, js/werkzeuge/werkzeuge-2-2-1.js).
+   .xt-blatt       Tabelle mit Spaltenbuchstaben und Zeilennummern
+   .xt-formel      Formel mit farbigen Adressen, .xt-leiste und .xt-eingabe die Bearbeitungsleiste dazu
+   .xt-ruf         Figur mit Sprechblase
+   .pl-…, .st-…, .ab-…   Datenflussdiagramm, Struktogramm, Ablaufplan aus plaene.js */
+
+.w22,
+.xt-blatt,
+.xt-formel,
+.pl-fluss,
+.pl-struktogramm,
+.pl-ablauf {
+  --r1: #1f5fbf;
+  --r2: #b3261e;
+  --r3: #6b3fa0;
+  --r4: #0b7a43;
+  --r5: #a8327f;
+  --r1h: #dbe8fb;
+  --r2h: #fbdedb;
+  --r3h: #e9def6;
+  --r4h: #d5f0df;
+  --r5h: #f8dbee;
+  --gitter: #c3ccd1;
+  --wahl: #1f7a3d;
+  --schrift: Arial, "Liberation Sans", Helvetica, sans-serif;
+  --fest: Consolas, "Courier New", "Liberation Mono", monospace;
+}
+
+/* ---------- Tabelle ---------- */
+.xt-blatt {
+  display: inline-block;
+  max-width: 100%;
+  overflow: auto;
+  border: 3px solid var(--ink);
+  border-radius: 12px;
+  background: #fff;
+  font: 16px/1.3 var(--schrift);
+}
+
+.xt-blatt table {
+  border-collapse: separate;
+  border-spacing: 0;
+  font: inherit;
+}
+
+.inhalt .xt-blatt th,
+.inhalt .xt-blatt td {
+  box-sizing: border-box;
+  height: 30px;
+  padding: 3px 9px;
+  border: 0;
+  border-right: 1px solid var(--gitter);
+  border-bottom: 1px solid var(--gitter);
+  background: #fff;
+  color: #1d2529;
+  font: inherit;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.inhalt .xt-blatt th {
+  height: 26px;
+  background: #e9edef;
+  color: #4a555b;
+  font-size: 0.86em;
+  text-align: center;
+}
+
+.xt-blatt tbody th {
+  min-width: 30px;
+}
+
+.inhalt .xt-blatt tr > :last-child {
+  border-right: 0;
+}
+
+.inhalt .xt-blatt tbody tr:last-child > * {
+  border-bottom: 0;
+}
+
+.inhalt .xt-blatt td.n {
+  text-align: right;
+}
+
+.inhalt .xt-blatt td.k {
+  background: #f4f6f7;
+  font-weight: 700;
+}
+
+.inhalt .xt-blatt td.r1 {
+  background: var(--r1h);
+  box-shadow: inset 0 0 0 2px var(--r1);
+}
+
+.inhalt .xt-blatt td.r2 {
+  background: var(--r2h);
+  box-shadow: inset 0 0 0 2px var(--r2);
+}
+
+.inhalt .xt-blatt td.r3 {
+  background: var(--r3h);
+  box-shadow: inset 0 0 0 2px var(--r3);
+}
+
+.inhalt .xt-blatt td.r4 {
+  background: var(--r4h);
+  box-shadow: inset 0 0 0 2px var(--r4);
+}
+
+.inhalt .xt-blatt td.r5 {
+  background: var(--r5h);
+  box-shadow: inset 0 0 0 2px var(--r5);
+}
+
+.inhalt .xt-blatt td.ziel {
+  background: #fff3b0;
+  box-shadow: inset 0 0 0 3px var(--wahl);
+  font-weight: 700;
+}
+
+.inhalt .xt-blatt td.gewaehlt {
+  background: #e3f3e7;
+  outline: 2px dashed var(--wahl);
+  outline-offset: -3px;
+}
+
+.inhalt .xt-blatt td.richtig {
+  background: #c9ecb6;
+  box-shadow: inset 0 0 0 3px var(--ok);
+  font-weight: 700;
+}
+
+.inhalt .xt-blatt td.anders {
+  outline: 3px dashed #b3261e;
+  outline-offset: -3px;
+}
+
+.inhalt .xt-blatt td.treffer {
+  background: #ffe066;
+  font-weight: 700;
+}
+
+.inhalt .xt-blatt td.daneben {
+  color: #7b868b;
+}
+
+.inhalt .xt-blatt td.fa-gruen {
+  background: #b9e6a3;
+}
+
+.inhalt .xt-blatt td.fa-gelb {
+  background: #ffe066;
+}
+
+.inhalt .xt-blatt td.fa-rot {
+  background: #f9b4ab;
+}
+
+.inhalt .xt-blatt td.fa-blau {
+  background: #aed8f2;
+}
+
+/* Zellen zum Anklicken */
+.inhalt .xt-blatt td:has(> button) {
+  padding: 0;
+}
+
+.inhalt .xt-blatt td > button {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 42px;
+  height: 100%;
+  min-height: 32px;
+  padding: 3px 9px;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+  color: inherit;
+  font: inherit;
+  text-align: inherit;
+  white-space: nowrap;
+  cursor: cell;
+}
+
+.inhalt .xt-blatt td > button:hover {
+  background: rgb(31 122 61 / 12%);
+}
+
+.inhalt .xt-blatt td > button:focus-visible {
+  outline: 3px solid var(--wahl);
+  outline-offset: -3px;
+}
+
+/* ---------- Bearbeitungsleiste und Formeln ---------- */
+.xt-leiste,
+.xt-eingabe {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 40px;
+  padding: 5px 12px;
+  border-bottom: 2px solid var(--ink);
+  background: #f4f6f7;
+  font-family: var(--schrift);
+}
+
+.xt-leiste > b,
+.xt-eingabe > b {
+  min-width: 34px;
+  text-align: center;
+}
+
+.xt-leiste .fx,
+.xt-eingabe .fx {
+  color: #5a666c;
+  font:
+    italic 700 17px Georgia,
+    serif;
+}
+
+.inhalt .xt-formel,
+.inhalt code.xt-formel {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #1d2529;
+  font: 700 17px/1.5 var(--fest);
+  letter-spacing: 0;
+  overflow-wrap: break-word;
+}
+
+.xt-formel i,
+.xt-formel b {
+  font-style: normal;
+  font-weight: 700;
+}
+
+.xt-formel .f-f {
+  color: #11181b;
+}
+
+.xt-formel .f-t {
+  color: #7a4a06;
+}
+
+.xt-formel .r1,
+.wi-loch.r1 {
+  color: var(--r1);
+}
+
+.xt-formel .r2,
+.wi-loch.r2 {
+  color: var(--r2);
+}
+
+.xt-formel .r3,
+.wi-loch.r3 {
+  color: var(--r3);
+}
+
+.xt-formel .r4,
+.wi-loch.r4 {
+  color: var(--r4);
+}
+
+.xt-formel .r5,
+.wi-loch.r5 {
+  color: var(--r5);
+}
+
+.xt-eingabe {
+  border: 3px solid var(--ink);
+  border-radius: 12px;
+}
+
+.inhalt .xt-eingabe input {
+  flex: 1 1 200px;
+  box-sizing: border-box;
+  min-width: 0;
+  min-height: 42px;
+  padding: 4px 12px;
+  border: 2px solid #8d999f;
+  border-radius: 8px;
+  background: #fff;
+  color: #11181b;
+  font: 700 18px/1.3 var(--fest);
+}
+
+.inhalt .xt-eingabe input:focus {
+  border-color: var(--wahl);
+  outline: 3px solid rgb(31 122 61 / 30%);
+}
+
+/* ---------- Figur mit Sprechblase ---------- */
+.xt-ruf {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 20px;
+  align-items: center;
+  margin-bottom: 14px;
+}
+
+.xt-ruf > img {
+  width: auto;
+  height: 104px;
+}
+
+.xt-blase {
+  position: relative;
+  box-sizing: border-box;
+  min-height: 70px;
+  margin: 0;
+  padding: 10px 20px;
+  border: 3px solid var(--ink);
+  border-radius: 16px;
+  background: #fff;
+  font-size: 18.5px;
+  line-height: 1.42;
+  align-content: center;
+}
+
+.xt-blase::before {
+  content: "";
+  position: absolute;
+  top: calc(50% - 9px);
+  left: -11px;
+  width: 16px;
+  height: 16px;
+  rotate: 45deg;
+  border: solid var(--ink);
+  border-width: 0 0 3px 3px;
+  background: #fff;
+}
+
+/* ---------- Pläne ---------- */
+.pl-fluss,
+.pl-struktogramm,
+.pl-ablauf {
+  display: block;
+  width: 100%;
+  max-width: var(--b, 620px);
+  height: auto;
+  margin: 0 auto;
+  font-family: var(--schrift);
+}
+
+.pl-fluss text,
+.pl-struktogramm text,
+.pl-ablauf text {
+  fill: #11181b;
+  stroke: none;
+  font-weight: 700;
+}
+
+.pl-fluss text {
+  font-size: 18px;
+  text-anchor: middle;
+}
+
+.pl-fluss .pl-op text {
+  font-size: 27px;
+}
+
+.pl-pfeil {
+  fill: none;
+  stroke: #37434a;
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.pl-spitze {
+  fill: #37434a;
+  stroke: none;
+}
+
+.pl-k > :first-child {
+  stroke: var(--ink);
+  stroke-width: 3;
+}
+
+.pl-ein > :first-child {
+  fill: #a9d8f2;
+}
+
+.pl-fn > :first-child {
+  fill: #ffc069;
+}
+
+.pl-konst > :first-child {
+  fill: #dfe5e8;
+}
+
+.pl-aus > :first-child {
+  fill: #a8dc8c;
+}
+
+.pl-leer > :first-child {
+  fill: #fff;
+  stroke-dasharray: 8 6;
+}
+
+.pl-leer.pl-ein > :first-child {
+  stroke: #1d7ca1;
+}
+
+.pl-leer.pl-fn > :first-child {
+  stroke: #b76a00;
+}
+
+.pl-leer.pl-aus > :first-child {
+  stroke: #2f8a18;
+}
+
+.pl-leer.pl-konst > :first-child {
+  stroke: #66737a;
+}
+
+.pl-fluss [data-k][tabindex] {
+  cursor: pointer;
+}
+
+.pl-fluss [data-k]:focus-visible {
+  outline: none;
+}
+
+.pl-fluss [data-k]:focus-visible > :first-child {
+  stroke: #b0408f;
+  stroke-width: 5;
+}
+
+.pl-passt > :first-child {
+  fill: #fff6c9;
+}
+
+.pl-falsch > :first-child {
+  stroke: #b3261e;
+  stroke-width: 5;
+}
+
+.pl-wert rect {
+  fill: #fff;
+  stroke: #7a1fa2;
+  stroke-width: 2;
+}
+
+.pl-fluss .pl-wert text {
+  fill: #7a1fa2;
+  font-size: 15px;
+}
+
+.st-aus,
+.st-frage,
+.st-leer {
+  fill: #fff;
+  stroke: var(--ink);
+  stroke-width: 3;
+}
+
+.st-frage {
+  fill: #fff3c4;
+}
+
+.st-linie {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 3;
+}
+
+.st-leer {
+  stroke-dasharray: 8 6;
+}
+
+.pl-struktogramm .st-ja {
+  fill: #216b10;
+}
+
+.pl-struktogramm .st-nein {
+  fill: #a5140d;
+}
+
+.ab-start,
+.ab-raute,
+.ab-aus {
+  fill: #fff;
+  stroke: var(--ink);
+  stroke-width: 3;
+}
+
+.ab-start {
+  fill: #dfe5e8;
+}
+
+.ab-raute {
+  fill: #fff3c4;
+}
+
+.ab-aus {
+  fill: #cfeebd;
+}

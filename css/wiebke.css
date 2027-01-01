@@ -1,0 +1,576 @@
+/* Wiebke ist unschuldig: Übersicht von Modul 2.2.1 und Karten in den Texten. Das gemeinsame Gerüst (Code, letzte Seite, Urkunde)
+   steht in geschichten.css, die Spiele stehen in wiebke-werkzeuge.css. Klassen der Übersicht beginnen mit wk-. */
+
+.wiebke {
+  --hell: #fff3b0;
+  --rand: #b07a00;
+}
+
+/* ---------- Der Gerichtssaal ----------
+   Das Bild hat zwei Hälften, am Handy stehen sie untereinander. Alle Maße in den Hälften hängen an ihrer Breite:
+   --e ist ein Fünfhundertstel davon, jede Hälfte ist 500 breit und 460 hoch. */
+.wk-saal {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  overflow: hidden;
+}
+
+.wk-links,
+.wk-rechts {
+  position: relative;
+  container: wiebke / inline-size;
+  aspect-ratio: 500/460;
+  background: url(../bilder/wiebke/gericht.svg) 0 0 / 200% 100% no-repeat;
+}
+
+.wk-rechts {
+  background-position-x: 100%;
+}
+
+.wk-links > *,
+.wk-rechts > * {
+  --e: 0.2cqw;
+}
+
+/* ---------- Waage ---------- */
+.wk-waage {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.wk-waage .seil {
+  fill: none;
+  stroke: #11181b;
+  stroke-width: 3.4;
+}
+
+.wk-waage .teller {
+  fill: #f2c230;
+  stroke: #11181b;
+  stroke-width: 4.6;
+}
+
+.wk-waage .blatt {
+  fill: #fff;
+  stroke: #11181b;
+  stroke-width: 3.4;
+}
+
+.wk-waage text {
+  font:
+    700 14px Poppins,
+    sans-serif;
+}
+
+.wk-balken path {
+  fill: none;
+  stroke: #11181b;
+  stroke-width: 13;
+  stroke-linecap: round;
+}
+
+.wk-balken circle {
+  fill: #f2c230;
+  stroke: #11181b;
+  stroke-width: 4.6;
+}
+
+.wk-balken {
+  transform-origin: 318px 112px;
+  transition: transform 0.45s ease-in-out;
+}
+
+.wk-links-schale,
+.wk-rechts-schale {
+  transition: transform 0.45s ease-in-out;
+}
+
+/* ---------- Figuren ---------- */
+.inhalt .wk-figur,
+.wiebke .wk-figur {
+  position: absolute;
+  bottom: calc(14 * var(--e));
+  min-width: 0;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  line-height: 0;
+  cursor: pointer;
+  translate: -50% 0;
+}
+
+.wk-figur > img:first-child {
+  width: auto;
+  height: 100%;
+}
+
+.wk-figur:hover > img:first-child {
+  filter: brightness(1.08);
+}
+
+.wk-figur:focus-visible {
+  border-radius: 8px;
+  outline: 3px solid var(--ink);
+}
+
+.wiebke .wk-brummer {
+  left: calc(196 * var(--e));
+  height: calc(150 * var(--e));
+}
+
+.wiebke .wk-zwick {
+  bottom: calc(44 * var(--e));
+  left: calc(320 * var(--e));
+  height: calc(196 * var(--e));
+}
+
+.wiebke .wk-libby {
+  left: calc(437 * var(--e));
+  height: calc(158 * var(--e));
+}
+
+.wk-pult {
+  position: absolute;
+  bottom: calc(6 * var(--e));
+  left: calc(318 * var(--e));
+  width: calc(138 * var(--e));
+  translate: -50% 0;
+  pointer-events: none;
+}
+
+/* Der Arm mit dem Hammer dreht sich um die Schulter */
+.wiebke .wk-arm {
+  position: absolute;
+  bottom: 37.5%;
+  left: 44%;
+  width: calc(101 * var(--e));
+  height: auto;
+  transform: rotate(-24deg);
+  transform-origin: 13% 67%;
+}
+
+.schlag .wk-arm {
+  animation: wk-schlag 0.52s ease-in;
+}
+
+.schlag .wk-pult {
+  animation: wk-wackel 0.2s 0.3s;
+}
+
+@keyframes wk-schlag {
+  30% {
+    transform: rotate(-58deg);
+  }
+
+  62% {
+    transform: rotate(46deg);
+  }
+
+  74% {
+    transform: rotate(40deg);
+  }
+}
+
+@keyframes wk-wackel {
+  50% {
+    transform: translateY(3px);
+  }
+}
+
+/* Wiebke im Einmachglas */
+.wk-haft {
+  position: absolute;
+  bottom: calc(8 * var(--e));
+  left: calc(12 * var(--e));
+  width: calc(112 * var(--e));
+  height: calc(178 * var(--e));
+}
+
+.wk-haft .wk-figur,
+.wiebke .wk-haft .wk-figur {
+  bottom: 5%;
+  left: 50%;
+  height: 72%;
+}
+
+.wk-haft .wk-figur > img {
+  max-width: none;
+}
+
+.wk-glas {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: auto;
+  pointer-events: none;
+  transition:
+    transform 0.9s ease-in-out,
+    opacity 0.9s;
+}
+
+.frei .wk-glas {
+  opacity: 0;
+  transform: translateY(-70%) rotate(-24deg);
+}
+
+.frei .wk-haft .wk-figur {
+  animation: wk-schwebt 2.4s ease-in-out infinite;
+}
+
+@keyframes wk-schwebt {
+  50% {
+    transform: translateY(-16%);
+  }
+}
+
+/* ---------- Regal ---------- */
+.wk-regal {
+  position: absolute;
+  top: calc(84 * var(--e));
+  right: calc(28 * var(--e));
+  left: calc(28 * var(--e));
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  height: calc(276 * var(--e));
+}
+
+.wk-fach {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  height: calc(84 * var(--e));
+  text-decoration: none;
+}
+
+.wk-fach > img {
+  width: calc(76 * var(--e));
+  height: calc(76 * var(--e));
+}
+
+.wk-fach > b {
+  position: absolute;
+  top: calc(3 * var(--e));
+  left: calc(3 * var(--e));
+  box-sizing: border-box;
+  min-width: calc(23 * var(--e));
+  padding: 0 calc(5 * var(--e));
+  border: 2px solid var(--ink);
+  border-radius: 99px;
+  background: #fff;
+  color: #11181b;
+  font:
+    700 calc(14 * var(--e)) / 1.45 Poppins,
+    sans-serif;
+  text-align: center;
+}
+
+.wk-fach.hier > b {
+  background: #ffd21f;
+}
+
+.wk-fach.hier > img {
+  animation: wk-blinkt 1.6s ease-in-out infinite;
+}
+
+.wk-fach:hover > img {
+  scale: 1.07;
+}
+
+.wk-fach:focus-visible {
+  border-radius: 8px;
+  outline: 3px solid #fff;
+}
+
+@keyframes wk-blinkt {
+  50% {
+    filter: brightness(2.2);
+  }
+}
+
+/* In der dritten Reihe stehen nur vier, darum ein wenig eingerückt */
+.wk-fach:nth-child(n + 11) {
+  translate: 50% 0;
+}
+
+.wiebke .wk-amei {
+  bottom: calc(4 * var(--e));
+  left: calc(62 * var(--e));
+  height: calc(92 * var(--e));
+}
+
+.wiebke .wk-kuno {
+  bottom: calc(4 * var(--e));
+  left: calc(150 * var(--e));
+  height: calc(98 * var(--e));
+}
+
+.wiebke .wk-los {
+  position: absolute;
+  right: calc(22 * var(--e));
+  bottom: calc(18 * var(--e));
+  min-height: 46px;
+  border: 3px solid var(--ink);
+  background: #a5140d;
+  font-size: clamp(17px, calc(20 * var(--e)), 24px);
+}
+
+.wiebke .wk-los[hidden] {
+  display: none;
+}
+
+.wiebke .wk-los:disabled {
+  opacity: 0.55;
+}
+
+/* ---------- Wer gerade spricht ---------- */
+.wk-rede {
+  display: grid;
+  grid-template-columns: 76px minmax(0, 1fr);
+  gap: 16px;
+  align-items: center;
+  min-height: 78px;
+  padding: 6px 20px;
+  border-top: 4px solid var(--ink);
+  background: #fff3b0;
+}
+
+.wk-rede img {
+  display: block;
+  width: 76px;
+  height: 70px;
+  object-fit: contain;
+}
+
+.wiebke .wk-rede p {
+  max-width: none;
+  margin: 0;
+  font-size: 18.5px;
+  line-height: 1.42;
+}
+
+.wk-dazu h4 {
+  margin: 0 0 8px;
+}
+
+.wiebke .wk-dazu ul {
+  margin: 0 0 14px;
+  padding-left: 22px;
+}
+
+.wiebke .wk-dazu li {
+  margin: 0 0 4px;
+}
+
+/* ---------- Urteil und Fest ---------- */
+.wk-flug {
+  position: absolute;
+  z-index: 50;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+}
+
+.wk-fest {
+  position: absolute;
+  z-index: 40;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.wk-fest i {
+  position: absolute;
+  width: 9px;
+  height: 14px;
+  border: 1.5px solid rgb(17 24 27 / 40%);
+  border-radius: 2px;
+  rotate: var(--w);
+  animation: wk-regen 1.8s var(--d) both ease-out;
+}
+
+.wk-fest img {
+  position: absolute;
+  bottom: 1.5%;
+  left: 66%;
+  width: 17%;
+  animation: wk-kommt 1.2s 0.6s both ease-out;
+}
+
+@keyframes wk-regen {
+  from {
+    opacity: 0;
+    transform: translateY(-340px);
+  }
+}
+
+@keyframes wk-kommt {
+  from {
+    transform: translateX(260%);
+  }
+}
+
+/* ---------- Karten in den Texten ---------- */
+.inhalt .wi-tafel {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+  margin: 0 0 18px;
+}
+
+.wi-tafel > div {
+  padding: 12px 15px 15px;
+  border: 3px solid var(--ink);
+  border-radius: 18px;
+  background: #fff8d6;
+  font-size: 17px;
+  line-height: 1.42;
+}
+
+.wi-tafel img {
+  display: block;
+  width: auto;
+  height: 138px;
+  margin: 0 auto 8px;
+}
+
+.inhalt .wi-zwei {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+  gap: 20px 40px;
+  align-items: center;
+  margin: 0 0 16px;
+}
+
+.wi-zwei > div {
+  padding: 14px 10px;
+  border: 3px solid var(--ink);
+  border-radius: 18px;
+  background: #f6f9fa;
+}
+
+.inhalt .wi-legende {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.inhalt .wi-legende li {
+  position: relative;
+  margin: 0 0 12px;
+  padding-left: 66px;
+}
+
+.inhalt .wi-legende li::before {
+  content: none;
+}
+
+.wi-legende i {
+  position: absolute;
+  top: 1px;
+  left: 0;
+  box-sizing: border-box;
+  width: 50px;
+  height: 30px;
+  border: 3px solid var(--ink);
+  border-radius: 5px;
+  background: #a9d8f2;
+}
+
+.wi-legende .fn {
+  border-radius: 50%;
+  background: #ffc069;
+}
+
+.wi-legende .konst {
+  border-radius: 99px;
+  background: #dfe5e8;
+}
+
+.wi-legende .aus {
+  background: #a8dc8c;
+}
+
+.inhalt .wi-merktab {
+  width: auto;
+  margin: 0 0 16px;
+  border-collapse: collapse;
+  background: #fff;
+}
+
+.inhalt .wi-merktab th,
+.inhalt .wi-merktab td {
+  padding: 7px 18px;
+  border: 2px solid var(--ink);
+  font-size: 18px;
+  text-align: left;
+}
+
+.inhalt .wi-merktab th {
+  background: #ffe98a;
+  color: #11181b;
+}
+
+@media (max-width: 860px) {
+  .wk-saal {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .inhalt .wi-tafel {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 620px) {
+  .wk-rede {
+    grid-template-columns: 56px minmax(0, 1fr);
+    gap: 12px;
+    padding: 8px 12px;
+  }
+
+  .wk-rede img {
+    width: 56px;
+    height: 58px;
+  }
+
+  .wiebke .wk-rede p {
+    font-size: 16.5px;
+  }
+
+  .inhalt .wi-zwei {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .wi-tafel img {
+    height: 92px;
+  }
+
+  .wi-tafel > div {
+    padding: 9px 11px 11px;
+    font-size: 15.5px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wk-fest i,
+  .wk-fest img,
+  .wk-fach.hier > img,
+  .frei .wk-haft .wk-figur,
+  .schlag .wk-arm,
+  .schlag .wk-pult {
+    animation: none;
+  }
+
+  .wk-balken,
+  .wk-glas,
+  .wk-links-schale,
+  .wk-rechts-schale {
+    transition: none;
+  }
+}

@@ -59,20 +59,8 @@ i211: {
   // Die Kacheln stehen in modul-2-1-1.js.
 },
 i221: {
-  nr: "2.2.1", titel: "Tabellenkalkulation I", bild: "bilder/informatik/i221.svg", info: "WENN-Funktion, Sortieren, bedingte Formatierung", zeichen: "=WENN(…)",
-  merke: [
-    "Relativer Bezug (A1) wandert beim Kopieren mit, absoluter ($A$1) bleibt fest.",
-    "Zweiseitige Auswahl: =WENN(Bedingung; Dann; Sonst)",
-    "Bedingte Formatierung färbt Zellen automatisch, zum Beispiel alle Werte unter 0 rot.",
-    "Auf ein anderes Tabellenblatt greifst du so zu: =Tabelle2!A1",
-  ],
-  beispiel: ["Bestanden ab 50 Punkten (Punkte in B2)", "=WENN(B2>=50;\"ja\";\"nein\")", "Bei 62 Punkten erscheint: ja"],
-  aufgaben: [
-    ["In C1 steht =A1+B1. Du kopierst sie nach C2. Was steht dort?", ["=A1+B1", "*=A2+B2", "=B1+C1"], "Relative Bezüge wandern eine Zeile mit."],
-    ["Wie schreibst du A1 als absoluten Bezug?", "$A$1", "Vor Spalte und Zeile steht ein Dollarzeichen."],
-    ["B2 = 30. Was zeigt =WENN(B2>25;\"hoch\";\"tief\")?", "hoch", "30 ist größer als 25, also „hoch“."],
-  ],
-  videos: [],
+  nr: "2.2.1", titel: "Tabellenkalkulation I", bild: "bilder/informatik/i221.svg", rahmen: "Wiebke ist unschuldig", info: "WENN, Sortieren, Zahlenformate, mehrere Blätter", zeichen: "=WENN(…)",
+  // Die Kacheln stehen in modul-2-2-1.js.
 },
 i222: {
   nr: "2.2.2", titel: "Tabellenkalkulation II", bild: "bilder/informatik/i222.svg", info: "Mehrstufige Auswahl, UND/ODER, Filter", zeichen: "=UND(…)",
