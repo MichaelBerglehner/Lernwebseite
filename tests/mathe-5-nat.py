@@ -84,8 +84,23 @@ ANTWORTE = """([falsch]) => {
     });
     pruefe();
   }
+  // Schriftlich: Ziffer für Ziffer, ein Fehler sitzt immer in der ersten Spalte von rechts
+  if (art == "schrift" || art == "neben") {
+    const ziffer = (n, i) => Math.floor(n / 10 ** i) % 10;
+    e.kaestchen.forEach((i, j) => {
+      const [r, k] = i.dataset.p.split(",");
+      const n = r == "e" ? t.a : t.z[r];
+      i.value = !t.offen && k >= String(n).length ? "" : (ziffer(n, k) + (j ? 0 : d)) % 10;
+    });
+    pruefe();
+  }
+  if (art == "mauer") { I.forEach((i, j) => (i.value = +i.dataset.a + (j ? 0 : d))); pruefe(); }
+  if (art == "klammer") {
+    (falsch ? [0, 1] : t.k).forEach(k => e.querySelector(`[data-k="${k}"]`).click());
+    pruefe();
+  }
   if (art == "strahl") { e.griff.setze(falsch ? (t.a == t.s.bis ? t.s.von : t.s.bis) : t.a); pruefe(); }
-  return (t.w || t.z || []).length;
+  return (t.w || (t.links && t.z) || []).length;
 }"""
 
 
@@ -121,7 +136,7 @@ class Hand:
         self.g.locator(F + s).nth(i).click()
 
     def text(self, s):
-        return self.g.locator(F + s).first.inner_text()
+        return self.g.locator(F + s).first.inner_text().replace("\u00a0", " ")
 
     def bereit(self):
         return self.g.evaluate("document.querySelector('.vor').classList.contains('bereit')")
@@ -129,6 +144,12 @@ class Hand:
     def zahl(self, *w):
         for i, n in enumerate(w):
             self.g.locator(F + ".ma-ort input").nth(i).fill(str(n))
+        self.klick(".ma-ort button[type=submit]")
+
+    def ziffern(self, n):
+        """Schriftliches Ergebnis von rechts nach links tippen. Der Cursor springt von selbst weiter."""
+        self.g.locator(F + ".ma-ort [data-p='e,0']").click()
+        self.g.keyboard.type(str(n)[::-1])
         self.klick(".ma-ort button[type=submit]")
 
     def weiter(self):
@@ -745,6 +766,200 @@ def haendler(h, s):
     h.weiter()
 
 
+# ---------- Summatra ----------
+def wahl(h, was, falsch, richtig=0):
+    """Auswahlfrage: erst daneben, dann richtig"""
+    h.klick(".ma-wahl button", falsch)
+    h.soll(h.g.locator(F + ".ma-hinweis.falsch").count() == 1, f"{was}: Fehler nicht gemeldet")
+    h.schau(f"{was} falsch")
+    h.klick(".ma-wahl button", richtig)
+    h.schau(f"{was} richtig")
+
+
+def mauer(h, s):
+    wahl(h, "Regel", 1)
+    h.weiter()
+    h.schau("Sturm")
+    h.zahl(89, 48, 59)
+    h.soll("kleinere Zahl" in h.text(".ma-echo"), "zu großer Stein nicht gemeldet")
+    h.schau("Sturm falsch")
+    h.zahl(89, 48, 23)
+    h.weiter()
+    wahl(h, "Minus", 1)
+    h.weiter()
+    tausche = lambda a, b: (h.klick(f"[data-c='{a}']"), h.klick(f"[data-c='{b}']"))
+    h.klick("[data-c='0']")
+    h.klick("[data-c='0']")  # zweimal derselbe Stein: nichts passiert
+    tausche(1, 2)
+    h.soll("35, 38 …" in h.text(".ma-echo") and h.g.locator(F + ".ma-weiter").count() == 0, f"falscher Deckstein: {h.text('.ma-echo')}")
+    h.schau("38")
+    tausche(0, 1)
+    h.soll("43" in h.text(".ma-mauer"), "43 nicht erreicht")
+    h.schau("43")
+    h.weiter()
+    wahl(h, "Mitte", 1)
+
+
+def entbuendeln(h, s):
+    wahl(h, "Fehler", 1)
+    h.weiter()
+    h.zahl(62)
+    h.soll("recht hätte" in h.text(".ma-echo"), "62 nicht gemeldet")
+    h.schau("Probe falsch")
+    h.zahl(74)
+    h.weiter()
+    h.schau("Lager")
+    h.klick("[data-w=m]")
+    h.soll("nur 2 einzelne" in h.text(".ma-echo"), "zu wenige Muscheln nicht gemeldet")
+    h.klick("[data-w=auf]")
+    h.soll("12 einzelne" in h.text(".ma-lager"), "Beutel nicht aufgemacht")
+    h.schau("Beutel offen")
+    h.klick("[data-w=auf]")
+    h.soll("Einer reicht" in h.text(".ma-echo"), "zweiter Beutel geht auf")
+    h.klick("[data-w=m]")
+    h.klick("[data-w=b]")
+    h.soll("1 Beutel" in h.text(".ma-lager") and "4 einzelne" in h.text(".ma-lager"), "es bleiben nicht 14")
+    h.schau("14 übrig")
+    h.weiter()
+    klein = lambda: h.g.evaluate("s => [...document.querySelectorAll(s)].map(k => k.textContent).join('|')", F + ".ma-schrift > .klein")
+    h.ziffern(26)
+    h.soll("8 − 2 gerechnet" in h.text(".ma-echo"), f"Ham Sters Fehler nicht erkannt: {h.text('.ma-echo')}")
+    h.schau("62 − 48 falsch")
+    h.klick("[data-h='0']")
+    h.soll("von der du holst" in h.text(".ma-echo"), "Einer angetippt: kein Hinweis")
+    h.klick("[data-h='1']")
+    h.soll(klein() == "|5|12", f"Entbündeln zeigt {klein()}")
+    h.ziffern(14)
+    h.schau("62 − 48 richtig")
+    h.weiter()
+    h.klick("[data-h='1']")
+    h.soll("nichts zu holen" in h.text(".ma-echo"), "leere Stelle nicht gemeldet")
+    h.klick("[data-h='2']")
+    h.klick("[data-h='1']")
+    h.soll(klein() == "|7|9|15", f"Entbündeln zeigt {klein()}")
+    h.klick("[data-h='2']")
+    h.soll("Gib zuerst zurück" in h.text(".ma-echo"), "verschobener Hunderter kommt einfach zurück")
+    h.schau("805 entbündelt")
+    h.ziffern(553)
+    h.schau("805 falsch")
+    h.ziffern(447)
+
+
+def streifen(h, s):
+    paar = lambda a, b: (h.klick(f"[data-s='{a}'][data-r='0']"), h.klick(f"[data-s='{b}'][data-r='1']"))
+    paar(3, 3)
+    h.soll("womit fängst du" in h.text(".ma-echo"), "von links angefangen: kein Hinweis")
+    paar(0, 1)
+    h.soll("verschiedenen Stellen" in h.text(".ma-echo"), "falsches Paar nicht gemeldet")
+    h.schau("falsches Paar")
+    paar(0, 0)
+    h.schau("Einer")
+    paar(2, 2)
+    h.soll("nur eine Stelle weiter" in h.text(".ma-echo"), "Zehner übersprungen: kein Hinweis")
+    paar(1, 1)
+    h.schau("Zehner")
+    h.weiter()
+    wahl(h, "von links", 1)
+    h.weiter()
+    h.ziffern(13348)
+    h.soll("Übertrag" in h.text(".ma-echo"), "vergessener Übertrag nicht erkannt")
+    h.klick("[data-s='2'][data-r='1']")
+    h.soll(h.g.locator(F + "[data-s='2'][data-r='1'] small").inner_text() == "1", "Übertrag nicht gemerkt")
+    h.schau("plus falsch")
+    h.ziffern(13448)
+    h.schau("plus richtig")
+    h.weiter()
+    h.ziffern(5633)
+    h.soll("6 − 3 gerechnet" in h.text(".ma-echo"), "vertauschte Ziffern nicht erkannt")
+    h.schau("minus falsch")
+    h.ziffern(4427)
+
+
+def klammern(h, s):
+    setze = lambda a, b: (h.klick(f"[data-k='{a}']"), h.klick(f"[data-k='{b}']"))
+    h.zahl(22)
+    h.schau("Kasse falsch")
+    h.zahl(38)
+    h.weiter()
+    h.klick(".ma-ort button[type=submit]")
+    h.soll("erste und die letzte" in h.text(".ma-echo"), "fehlende Klammer nicht gemeldet")
+    setze(0, 1)
+    h.klick(".ma-ort button[type=submit]")
+    h.soll("kommt 22 heraus" in h.text(".ma-echo"), "falsche Klammer nicht erklärt")
+    h.schau("Klammer falsch")
+    setze(2, 1)  # auch von rechts nach links
+    h.klick(".ma-ort button[type=submit]")
+    h.schau("Klammer richtig")
+    h.weiter()
+    for (a, b), n in (((0, 1), 27), ((1, 2), 43), ((1, 2), 43), ((2, 3), 17), ((1, 3), 33)):
+        h.soll(h.g.locator(F + ".ma-weiter").count() == 0, "zu früh fertig")
+        setze(a, b)
+        h.soll(f"= {n}" in h.text(".ma-echo"), f"Klammer {a} bis {b}: {h.text('.ma-echo')}")
+        h.schau(f"Ergebnis {n}")
+    h.weiter()
+    wahl(h, "Wann", 1)
+
+
+def blitz(h, s):
+    h.klick(".ma-uhrlos")
+    h.zahl(190)
+    h.schau("Uhr läuft")
+    h.zahl(200)
+    h.soll("Sekunden" in h.text(".ma-sprech"), "keine Zeit genannt")
+    h.schau("geschafft")
+    h.weiter()
+    paar = lambda a, b: (h.klick(".ma-paare button", a), h.klick(".ma-paare button", b))
+    paar(0, 1)
+    h.soll("= 133" in h.text(".ma-echo"), "unpassendes Paar nicht gemeldet")
+    h.schau("unpassend")
+    paar(2, 0)
+    paar(1, 3)
+    h.schau("zwei Paare")
+    h.weiter()
+    wahl(h, "Bänder", 1)
+    h.weiter()
+    h.zahl(70)
+    h.schau("Minus falsch")
+    h.zahl(30)
+
+
+def bordkasse(h, s):
+    wahl(h, "400 €", 2, 0)
+    h.weiter()
+    wahl(h, "300 €", 0, 2)
+    h.zahl(286)
+    h.soll("gemerkt" in h.text(".ma-echo"), "Übertrag 2 nicht erklärt")
+    h.schau("genau falsch")
+    h.zahl(296)
+    h.schau("genau richtig")
+    h.weiter()
+    wahl(h, "drei Sachen", 0, 1)
+    h.weiter()
+    wahl(h, "aufrunden", 1)
+
+
+def textknacker(h, s):
+    wort = lambda w: h.g.locator(F + ".ma-satz button", has_text=re.compile(f"^{w}$")).first.click()
+    wort("145")
+    h.soll("Zahlen kommen später" in h.text(".ma-echo"), "Zahl angetippt: kein Hinweis")
+    wort("von")
+    h.schau("kein Fachwort")
+    for w in ("Summe", "Differenz", "Subtrahiere"):
+        h.soll(h.g.locator(F + ".ma-weiter").count() == 0, "zu früh fertig")
+        wort(w)
+    h.schau("Fachwörter")
+    h.weiter()
+    wahl(h, "Kernsatz", 1)
+    h.weiter()
+    wahl(h, "Ausdruck", 1)
+    h.weiter()
+    h.zahl(70)
+    h.schau("Rechnung falsch")
+    h.zahl(150)
+    h.weiter()
+    wahl(h, "andersherum", 1)
+
+
 def ordnen(h, s):
     """Diese Art gehört zu js/lernen/stunde.js: jede Zeile antippen, dann prüfen"""
     h.schau("Anfang")
@@ -772,6 +987,11 @@ def kette(h, s):
             h.klick(".ma-wahl button", (t["a"] + 1) % len(t["w"]) if falsch else t["a"])
         elif t.get("art") == "tasten":
             h.zahl(t["tasten"][-1] if falsch else t["a"])
+        elif t.get("art") == "schrift":
+            h.ziffern(t["a"] + falsch)
+        elif t.get("art") == "mauer":
+            W = [t["m"][int(r)][int(c)] for r, c in (o.split(",") for o in sorted(t["offen"]))]
+            h.zahl(W[0] + falsch, *W[1:])
         else:
             h.zahl(t["a"] + falsch)
 
@@ -919,6 +1139,44 @@ def karte(h, K):
     h.soll("★ 0" in g.locator(".mr-summe").inner_text() and g.evaluate("localStorage.length") == 0, "nicht alles gelöscht")
 
 
+# Rechnungen, die mit Absicht falsch sind: Fehler von Ham Ster und Aufgaben, bei denen noch eine Klammer fehlt
+FALSCH = {
+    "524 − 187 = 463",
+    "80 − 50 − 30 = 80 − 20 = 60",
+    "64 − 24 − 10 + 5 = 45",
+    "3648 + 2977 = 6624",
+    "3648 + 2977 = 5626",
+}
+
+
+def rechnungen(h, K):
+    """Jede Rechnung, die in einem Text steht, wird nachgerechnet"""
+    h.wo = "Rechnungen im Text"
+
+    def texte(x):
+        if isinstance(x, str):
+            yield x
+        elif isinstance(x, (list, dict)):
+            for y in x.values() if isinstance(x, dict) else x:
+                yield from texte(y)
+
+    teil = r"[(\[]*\d[\d\u202f]*[)\]]*"
+    term = rf"{teil}(?: [+−·:] {teil})*"
+    kette_ = re.compile(rf"(?<![\d\u202f])(?<![+−·=?] )(?<! : ){term}(?: = {term})+(?! [+−·:] )(?![\d₂])")
+    n = 0
+    for t in texte(K):
+        t = re.sub(r"<sub>2</sub>", "₂", t)
+        t = re.sub(r"<br>", " ", re.sub(r"\[\[([^|\]]*)\|.*?\]\]", r"\1", t))
+        t = re.sub(r"<[^>]*>|\{[bgp]:|\}", "", t).replace("&lt;", "<")
+        t = re.sub(r"(?<=\d)\u00a0(?=\d{3})", "\u202f", t)
+        for m in kette_.findall(t):
+            klar = m.replace("\u202f", "").replace("−", "-").replace("·", "*").replace(":", "/").replace("[", "(").replace("]", ")")
+            W = {eval(x) for x in klar.split(" = ")}
+            n += 1
+            h.soll(len(W) == 1 or m in FALSCH, f"{m} stimmt nicht")
+    h.soll(n > 100, f"nur {n} Rechnungen gefunden")
+
+
 def zum_anfassen(h, K):
     """Seiten mit Material zum Anfassen: verlinkt, nichts ragt hinaus, alle Dateien sind da"""
     h.wo = "zum Anfassen"
@@ -981,6 +1239,7 @@ with sync_playwright() as p:
     g.goto(SEITE_M + "#5-nat")
     ALLE = json.loads(g.evaluate("JSON.stringify(THEMEN.nat.kapitel)"))
     if not NUR:
+        rechnungen(h, ALLE)
         karte(h, ALLE)
         zum_anfassen(h, ALLE)
     for i, k in enumerate(ALLE, 1):

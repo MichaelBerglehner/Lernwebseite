@@ -448,6 +448,110 @@ def _():
     return s
 
 
+# ================= Summatra =================
+def summatra(himmel_="#d8f1fb", boden=430):
+    """Insel mit Vulkan und Urwald, vorn Sand"""
+    s = f'<rect width="780" height="526" fill="{himmel_}"/>'
+    s += "".join(f'<ellipse cx="{x}" cy="{y}" rx="{a}" ry="{b}" fill="#fff" opacity=".85"/>' for x, y, a, b in ((560, 84, 46, 20), (604, 66, 40, 20), (640, 88, 40, 17)))
+    s += P("M400 330L540 138Q562 124 586 138L760 330Z", "#a98a72", 5) + P("M517 170L540 138Q562 124 586 138L612 168Q592 186 578 168Q564 190 548 168Q534 184 517 170Z", ROT, 4)
+    s += P("M-10 330Q90 236 220 282Q330 232 440 290Q580 246 680 292Q740 272 790 290V540H-10Z", GRUEN, 5)
+    s += palme(70, 322, 0.8) + palme(716, 318, 0.9, False)
+    return s + P(f"M-10 {boden}Q200 {boden - 26} 420 {boden - 8}Q620 {boden + 8} 790 {boden - 18}V540H-10Z", SAND, 5)
+
+
+def zahlkiste(x, y, t, farbe="#dca466", b=116, h=92):
+    """Kiste mit einer Zahl, der Punkt ist unten in der Mitte"""
+    s = r(x - b / 2, y - h, b, h, farbe, 6, 8) + L(f"M{x - b / 2} {y - h + 20}H{x + b / 2}M{x - b / 2} {y - 20}H{x + b / 2}", 4)
+    return s + r(x - b / 2 + 15, y - h + 14, b - 30, h - 28, "#fffdf5", 4, 7) + txt(x, y - h / 2 + 17, t, 48)
+
+
+def mitte(inhalt, links, rechts, boden=512):
+    """Kacheln mit nur einer Stunde zeigen vom Bild nur die Mitte (x von 100 bis 680): passend verkleinern"""
+    k = min(1, 572 / (rechts - links))
+    return Gr(f"translate({390 - k * (links + rechts) / 2:.1f} {boden * (1 - k):.1f}) scale({k:.3f})", inhalt)
+
+
+@bild("nat-12", 780, 526)
+def _():
+    s = ""
+    for reihe, (y, x0, zahlen) in enumerate(((430, 96, ("8", "14", "9")), (346, 166, ("22", "23")), (262, 236, ("45",)))):
+        for i, t in enumerate(zahlen):
+            s += r(x0 + i * 140, y, 134, 78, "#f3c98b" if reihe % 2 == 0 else "#eebd79", 7, 12) + txt(x0 + i * 140 + 67, y + 58, t, 52)
+    return summatra() + mitte(s + an(618, 500, 1.06, ham("denkt")), 96, 702)
+
+
+@bild("nat-13", 780, 526)
+def _():
+    s = summatra()
+    # Tafel mit Kästchen: 62 − 48 mit Entbündeln
+    s += r(112, 470, 18, 60, HOLZ_D, 4, 2) + r(374, 470, 18, 60, HOLZ_D, 4, 2)
+    s += r(62, 178, 380, 318, "#fff", 8, 12)
+    s += L("M157 182V492M252 182V492M347 182V492M66 242H438M66 326H438M66 410H438", 3, "#bcd6e0")
+    s += txt(300, 228, "5", 40, BLAU) + txt(394, 228, "12", 40, BLAU)
+    for x, y, t in ((300, 308, "6"), (394, 308, "2"), (110, 392, "−"), (300, 392, "4"), (394, 392, "8")):
+        s += txt(x, y, t, 68)
+    s += L("M284 306L318 262M376 306L412 262", 8, ROT) + L("M66 410H438", 8)
+    s += txt(300, 480, "1", 68, "#2f7d1c") + txt(394, 480, "4", 68, "#2f7d1c")
+    return s + an(612, 486, 1.08, deka("zeigt"))
+
+
+@bild("nat-14", 780, 526)
+def _():
+    # Zwei gebogene Palmen sind die Klammern
+    def klammerpalme(x, k):
+        t = rohr("M0 0Q-58 -112 0 -214", HOLZ, 22)
+        for d in ("M0 -214Q-34 -240 -66 -208Q-38 -214 -4 -206Z", "M0 -214Q34 -244 68 -212Q38 -216 2 -206Z", "M0 -214Q-34 -204 -46 -168Q-22 -192 2 -204Z", "M0 -214Q34 -204 46 -168Q22 -192 0 -204Z", "M0 -216Q-8 -254 18 -268Q14 -240 6 -210Z"):
+            t += P(d, GRUEN_D, 4.5)
+        return Gr(f"translate({x} 502) scale({k} 1)", t)
+
+    s = klammerpalme(252, 1) + klammerpalme(600, -1)
+    s += zahlkiste(84, 500, "50") + zahlkiste(326, 500, "20") + zahlkiste(520, 500, "8")
+    s += L("M162 452H196M408 452H440", 13)
+    return summatra(boden=440) + mitte(s + an(708, 502, 0.98, ham("ups")), 24, 786)
+
+
+@bild("nat-15", 780, 526)
+def _():
+    s = ""
+    # Je zwei Kisten, die zusammen 100 ergeben, hängen an einem Seil
+    for x0, x1, hoch, farbe in ((84, 356, 216, BLAU), (220, 492, 276, "#2f7d1c")):
+        s += L(f"M{x0} 408Q{(x0 + x1) / 2} {hoch} {x1} 408", 15) + L(f"M{x0} 408Q{(x0 + x1) / 2} {hoch} {x1} 408", 8, farbe)
+    for x, t, farbe in ((84, "47", "#8ed6f8"), (220, "86", "#b7e39b"), (356, "53", "#8ed6f8"), (492, "14", "#b7e39b")):
+        s += zahlkiste(x, 500, t, farbe)
+    for x, y, farbe in ((220, 312, BLAU), (356, 342, "#2f7d1c")):
+        s += r(x - 47, y - 30, 94, 52, farbe, 5, 26) + txt(x, y + 11, "100", 36, "#fff")
+    return summatra(boden=440) + mitte(s + an(654, 500, 1.04, Gr("scale(-1 1)", alba("zeigt"))), 24, 726)
+
+
+@bild("nat-16", 780, 526)
+def _():
+    s = summatra()
+    # Einkaufszettel, Schild mit dem Überschlag, Kasse
+    zettel = r(-108, -262, 216, 268, "#fff6c9", 6, 4) + "".join(L(f"M-92 {y}H92", 3, "#d6c684") for y in (-196, -134, -72))
+    for y, t in ((-212, "38 €"), (-150, "127 €"), (-88, "89 €"), (-26, "72 €")):
+        zettel += txt(88, y, t, 43, anker="end")
+    s += an(158, 498, 1, zettel, -4)
+    s += r(390, 350, 16, 150, HOLZ_D, 4, 2) + r(296, 250, 210, 118, "#21483a", 7, 12) + txt(401, 331, "≈ 330 €", 47, GOLD)
+    s += r(330, 430, 150, 74, "#8ba3b0", 6, 8) + r(322, 414, 166, 26, "#a9bdc8", 6, 7) + r(385, 424, 40, 32, GOLD, 5, 5)
+    return s + an(630, 490, 1.06, ham("denkt"))
+
+
+@bild("nat-17", 780, 526)
+def _():
+    s = f'<rect width="780" height="526" fill="#ffd3b0"/><circle cx="196" cy="222" r="52" fill="#ff9d5c"/><rect y="236" width="780" height="300" fill="{MEER}"/>' + L("M0 236H780", 4)
+    s += P("M450 238L554 104Q570 94 588 104L714 238Z", "#a98a72", 5) + P("M533 130L554 104Q570 94 588 104L610 128Q592 142 580 128Q570 146 558 130Q546 142 533 130Z", ROT, 4)
+    s += P("M400 240Q470 188 560 210Q660 180 790 222V240Z", GRUEN, 5) + palme(458, 220, 0.55) + palme(676, 214, 0.6, False)
+    s += wellen(20, 400, 268, "#ffe9c4") + wellen(470, 760, 290) + wellen(330, 760, 490, MEER_D)
+    s += an(544, 428, 1.12, schiff()) + wellen(386, 700, 444, MEER_H, 34, 6)
+    # Steintafel mit dem magischen Quadrat am Strand
+    s += P("M-10 420Q150 388 300 416Q390 436 410 540H-10Z", SAND, 5)
+    s += r(112, 276, 226, 226, STEIN, 7, 16) + r(130, 294, 190, 190, "#fffdf5", 5, 6)
+    s += L("M193.3 294V484M256.6 294V484M130 357.3H320M130 420.6H320", 4)
+    for i, t in enumerate("49235 8 6"):  # Zwei Zahlen fehlen, sie sind in der Kachel gesucht
+        s += txt(round(130 + 31.7 + (i % 3) * 63.3), round(294 + 48 + (i // 3) * 63.3), t, 44)
+    return s
+
+
 def svg_datei(inhalt, b, h):
     return f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {b} {h}"><g stroke-linecap="round" stroke-linejoin="round">{inhalt}</g></svg>\n'
 

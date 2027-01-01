@@ -135,24 +135,30 @@ Pythia versteht echtes Python, aber ohne Installation und ohne Internet: Alles h
 | `raster.js` | streut viele Punkte oder Vögel und legt ein Zählgitter darüber, für das Schätzen |
 | `saeulen.js` | zeichnet Säulendiagramme |
 | `systeme.js` | rechnet und prüft Dualzahlen und römische Zahlen, zeichnet Lampen, Uhr, Hafentor und Hölzchen. Kommt beim Rechnen ohne Webseite aus |
+| `rechnen.js` | rechnet mit Klammern, Überträgen und Entbündeln, findet typische Fehler und zeichnet schriftliche Rechnungen, Zahlenmauern und Rechenbäume. Kommt beim Rechnen ohne Webseite aus |
+| `rechnen-felder.js` | Antwortfelder dazu: Ziffer für Ziffer untereinander oder nebeneinander, Zahlenmauer, Klammer setzen |
 | `training.js` | Übungen mit drei Stufen: Tipp beim ersten Fehler, Lösung beim zweiten, dann neue Zahlen. Fünf richtige Antworten ergeben einen Stern. Dazu das Aufwärmen mit fünf schnellen Aufgaben |
-| `uebungen-5-nat.js`, `uebungen-5-nat-folgen.js`, `uebungen-5-nat-systeme.js` | die Übungen zu „Natürliche Zahlen“ in Klasse 5 mit ihren typischen Fehlern. In der zweiten Datei stehen Folgen, Mengen, Schätzen und Säulendiagramm, in der dritten Dualsystem und römische Zahlen |
+| `uebungen-5-nat.js`, `uebungen-5-nat-folgen.js`, `uebungen-5-nat-systeme.js`, `uebungen-5-nat-strich.js` | die Übungen zu „Natürliche Zahlen“ in Klasse 5 mit ihren typischen Fehlern. In der zweiten Datei stehen Folgen, Mengen, Schätzen und Säulendiagramm, in der dritten Dualsystem und römische Zahlen, in der vierten Addieren, Subtrahieren, Klammern und Sachaufgaben |
 | `ankerplatz.js` | Selbsttest und Übungszirkel am Ende eines Abschnitts. Der Test zeigt zu jedem Thema, ob es sitzt, und führt zu Hefteintrag und Übung |
 | `kino.js` | Video mit Fragen. YouTube wird erst nach einem Klick geladen |
 | `heft.js` | Hefteintrag mit Lücken, Zeile für Zeile aufdecken, drucken |
 | `entdecken.js` | der Rahmen für die Werkstätten: Sprechblase, Abschnitte, Hilfe |
-| `entdecken-5-nat.js`, `entdecken-5-nat-folgen.js`, `entdecken-5-nat-systeme.js` | die Werkstätten zu „Natürliche Zahlen“, zum Beispiel Muscheln packen, das Zählwerk drehen, Lampen schalten oder die Stelle suchen, an der die Rundung kippt |
+| `entdecken-5-nat.js`, `entdecken-5-nat-folgen.js`, `entdecken-5-nat-systeme.js`, `entdecken-5-nat-strich.js` | die Werkstätten zu „Natürliche Zahlen“, zum Beispiel Muscheln packen, das Zählwerk drehen, Lampen schalten, Kisten zum Abziehen öffnen oder gegen den Taschenrechner antreten |
 | `reise.js` | die Seekarte über den Kacheln: Inseln, Schiff, Sterne, ein Knopf für jede Stunde, Merken im Browser |
 
 **Mehrere Stunden in einer Kachel:** In den Inhalten statt `schritte` eine Liste `stunden: [{ titel, start, material, lehrer, schritte }, ...]` angeben. Jede Stunde bekommt einen Knopf auf der Kachel und eine eigene Adresse, zum Beispiel `mathe.html#5-nat-6-2`. Das geht auch mit zehn Stunden.
 
-**Hefteintrag, Video oder mehr Übung?** Nicht jede Stunde hat alles. Einen Hefteintrag gibt es dort, wo im Schulbuch ein Merkkasten steht. Gehört der Eintrag zu zwei Kacheln, steht bei der anderen `eintrag: 2`, also die Nummer der Kachel, in der er zu finden ist. Von den Übungen aus führt dann ein Knopf dorthin.
+**Hefteintrag, Video oder mehr Übung?** Nicht jede Stunde hat alles. Einen Hefteintrag gibt es dort, wo im Schulbuch ein Merkkasten steht. Gehört der Eintrag zu zwei Kacheln, steht bei der anderen `eintrag: 2`, also die Nummer der Kachel, in der er zu finden ist. Von den Übungen aus führt dann ein Knopf dorthin. Gilt das nur für eine Übung, steht `eintrag` bei diesem Schritt.
 
 **Etwas zum Anfassen:** Gehört zu einer Stunde Material aus dem 3D-Drucker, steht bei `lehrer` zusätzlich `anfassen: ["Zählwerk aus dem 3D-Drucker", "zaehlwerk.html"]`. Der Link erscheint auf der Startseite der Stunde unter „Für Lehrkräfte“.
 
 **Neue Übung:** In `uebungen-….js` mit `TRAINING.neu("kürzel", { titel, stufen: [f1, f2, f3] })` anmelden. Jede der drei Funktionen liefert eine Aufgabe mit neuen Zahlen. Oben in `training.js` steht, was eine Aufgabe enthalten kann. Danach in `tests/mathe-uebungen.js` eintragen, wie man sie nachrechnet.
 
 **Antwort mit eigenen Tasten:** Mit `art: "tasten"` und `tasten: ["I", "V", "X"]` tippt man die Antwort aus wenigen Zeichen zusammen, zum Beispiel eine römische Zahl. Mit `art: "bits"` und `stufen: [16, 8, 4, 2, 1]` stellt man unter jeder Stufenzahl 0 oder 1 ein. Beschrieben ist das in `training.js` bei den Antwortfeldern.
+
+**Schriftlich rechnen:** Mit `art: "schrift"`, `z: [3482, 1657]`, `op: "+"` und `a: 5139` tippt man das Ergebnis Ziffer für Ziffer ein, von rechts nach links. Dazu kommen Kästchen für die Überträge, beim Subtrahieren kann man oben Ziffern antippen und entbündeln. `art: "neben"` zeigt dieselbe Rechnung in einer Zeile. Zahlenmauer und Klammersetzen heißen `mauer` und `klammer`. Alles dazu steht oben in `rechnen.js`.
+
+**Kurze Rechnungen nicht umbrechen:** `MZ.fest("38 + 62 = 100")` setzt feste Leerzeichen. Fragen, Antworten und Tipps laufen von selbst durch diese Funktion.
 
 **Typischer Fehler mit eigenem Tipp:** In der Aufgabe bei `x` eine Zeile ergänzen: `[falsche Antwort, "Tipp"]`.
 

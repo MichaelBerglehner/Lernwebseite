@@ -350,7 +350,7 @@ const PRUEFE = {
       const L = t.w.map(w => w.split(" und ").reduce((s, n) => s + +n, 0));
       return L[t.a] == 100 && L.every((n, i) => i == t.a || n % 10) && m[1].split(" + ").length == 3;
     }
-    m = /^(.*) = (.*) Welches Gesetz/.exec(f);
+    m = /^(.*) = (.*?) ?Welches Gesetz/.exec(f);
     if (!m) return rechne(/Kopf: (.*)$/.exec(f)[1]) == t.a;
     const gleich = rechne(m[1]) == rechne(m[2]);
     const folge = s => s.match(/\d+/g).join();

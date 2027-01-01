@@ -62,6 +62,7 @@
       i.value = k < lang(a) ? ziffer(a, k) : "";
       i.classList.remove("nein");
       i.classList.toggle("ja", k < lang(a));
+      i.classList.toggle("leer", k >= lang(a));
     });
   }
 
@@ -275,10 +276,13 @@
   /* ---------- Zahlenmauer ---------- */
   const mauerfeld = {
     html: t =>
-      `<form class="ma-form ma-mauerform">${steine(t.m, (x, r, c) =>
-        t.offen.includes(`${r},${c}`)
-          ? `<input type="text" inputmode="numeric" autocomplete="off" data-a="${x}" aria-label="Stein ${c + 1} in Reihe ${r + 1} von oben">`
-          : `<span>${de(x)}</span>`,
+      `<form class="ma-form ma-mauerform">${steine(
+        t.m,
+        (x, r, c) =>
+          t.offen.includes(`${r},${c}`)
+            ? `<input type="text" inputmode="numeric" autocomplete="off" data-a="${x}" aria-label="Stein ${c + 1} in Reihe ${r + 1} von oben">`
+            : `<span>${de(x)}</span>`,
+        t.quadrat,
       )}${KNOPF}</form>`,
     an(el, t, pruef) {
       const I = ganz(el, "input");
@@ -288,10 +292,10 @@
         const leer = I.find(i => !i.value.trim());
         if (leer) {
           leer.focus();
-          return pruef(null, "Fülle alle leeren Steine aus.");
+          return pruef(null, `Fülle alle leeren ${t.quadrat ? "Felder" : "Steine"} aus.`);
         }
         const W = I.map(i => lies(i.value));
-        if (W.some(isNaN)) return pruef(null, "Schreib nur Ziffern auf die Steine.");
+        if (W.some(isNaN)) return pruef(null, "Schreib nur Ziffern hinein.");
         pruef(
           I.every((i, k) => W[k] == i.dataset.a),
           W,
@@ -311,7 +315,7 @@
         i.value = de(+i.dataset.a);
         i.className = "ja";
       }),
-    bild: t => RECHNEN.mauer({ m: t.m }),
+    bild: t => RECHNEN.mauer({ m: t.m, quadrat: t.quadrat }),
   };
 
   /* ---------- Klammer setzen ---------- */
@@ -362,6 +366,7 @@
           .join(" ");
       });
     },
+    bild: t => `<b>${t.d} = ${de(t.a)}</b>`,
   };
 
   Object.assign(TRAINING.FELDER, {

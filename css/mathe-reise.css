@@ -406,3 +406,8 @@
     padding: 16px 16px 18px;
   }
 }
+
+/* Lange Namen von Kacheln gleichmäßig auf zwei Zeilen verteilen, damit „1.“ und „Stunde“ zusammenbleiben */
+.mathe .leiste h1 {
+  text-wrap: balance;
+}

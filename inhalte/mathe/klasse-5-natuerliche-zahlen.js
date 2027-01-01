@@ -15,7 +15,7 @@
    dort, wo etwas Neues dazukommt, das man nicht selbst herausfinden kann. In den anderen Stunden ist mehr Zeit zum Üben.
 
    stunden: Hat eine Kachel mehrere Stunden, hat jede ihre eigenen Schritte und einen eigenen Knopf auf der Kachel.
-   eintrag: Nummer der Kachel, in der der Hefteintrag dazu steht, wenn es nicht die eigene ist.
+   eintrag: Nummer der Kachel, in der der Hefteintrag dazu steht, wenn es nicht die eigene ist. Geht auch bei einer Übung.
    lehrer: Aufteilung und Aufgaben richten sich nach dem Schulbuch „Mathematik 5“ (Westermann, Ausgabe 2016),
    dazu Arbeitsheft und Thema bei Bettermarks, zu sehen auf der Startseite der Stunde.
 
@@ -2070,12 +2070,1030 @@
       },
 
       /* ================= 3 Summatra: addieren und subtrahieren ================= */
-      baustelle("3.1 Summe und Differenz", "a + b", 1, [V.begriffe]),
-      baustelle("3.2 Schriftlich addieren und subtrahieren", "+ −", 2, [V.strich, V.strich2]),
-      baustelle("3.3 Mit Klammern rechnen", "(   )", 1, [V.klammern]),
-      baustelle("3.4 Vorteilhaft rechnen", "47 + 53", 1, [V.vorteil]),
-      baustelle("3.5 Überschlag und Sachaufgaben", "≈ €", 2),
-      baustelle("3.6 Ankerplatz", ANKER, 1),
+      {
+        titel: "3.1 Summe und Differenz",
+        ohne: true,
+        bild: B + "nat-12.svg",
+        start:
+          "Auf Summatra ist jede Mauer beschriftet. Auf jedem Stein steht eine Zahl, vom Boden bis ganz nach oben. „Da hatte jemand viel Zeit“, staunt Ham Ster. „Oder einen Plan“, sagt Alba. Welcher Plan steckt dahinter?",
+        material: "Papier und Stift",
+        lehrer: {
+          buch: "S. 37, S. 38, Nr. 2 bis 7, und S. 39, Nr. 8 bis 13",
+          heft: "S. 13 und S. 15, Nr. 8",
+        },
+        schritte: [
+          {
+            art: "warm",
+            titel: "Fünf schnelle Aufgaben",
+            min: 5,
+            info: LOS,
+            aus: [
+              ["plus"],
+              ["plus"],
+              ["minus"],
+              ["minus"],
+              ["doppelt"],
+              ["roem-lesen", 0],
+              ["dual-lesen", 0],
+            ],
+          },
+          {
+            art: "entdecken",
+            was: "mauer",
+            titel: "Die Mauer von Summatra",
+            min: 12,
+            info: RATE,
+          },
+          {
+            art: "kino",
+            titel: "Alles hat einen Namen",
+            min: 5,
+            info: "Lies zuerst die Fragen. Die Wörter für Mal und Geteilt kommen später dran, in 4.1.",
+            film: V.begriffe,
+            bis: 118,
+            fragen: [
+              ["Wie heißt das Ergebnis einer Addition?", ["Summand", "*Summenwert"]],
+              [
+                "Womit merkst du dir, ob Minuend oder Subtrahend vorn steht?",
+                ["*M kommt im Alphabet vor S.", "Die kleinere Zahl steht vorn."],
+              ],
+              [
+                "„Addiere zur Zahl 12 die Summe aus 20 und 38.“ Was rechnest du zuerst?",
+                ["12 + 20", "*20 + 38"],
+              ],
+            ],
+          },
+          {
+            art: "heftseite",
+            titel: "Für deinen Hefter",
+            min: 9,
+            info: HEFTER,
+            ueber: "Summe und Differenz",
+            zeilen: [
+              {
+                kasten: [
+                  "{b:1. Summand} + {b:2. Summand} = {g:Summenwert}. Die Rechnung heißt [[Summe|Differenz]].",
+                  "{p:Minuend} − {p:Subtrahend} = {g:Differenzwert}. Die Rechnung heißt [[Differenz|Summe]].",
+                  "Addieren und Subtrahieren sind {b:Umkehrungen}: Das eine macht das andere [[rückgängig|schwieriger]].",
+                ],
+              },
+              { bild: RECHNEN.pfeile(36, 45) },
+              { bsp: ["Subtrahiere von der Zahl 90 die Zahl 35: [[90 − 35|35 − 90]] = 55"] },
+            ],
+          },
+          { art: "training", was: "fachwort", titel: "Fachbegriffe", min: 7, info: STERNE },
+          {
+            art: "training",
+            was: "umkehr",
+            titel: "Rückwärts rechnen",
+            min: 7,
+            info: "Nach oben plus, nach unten minus. Das hilft auch bei Aufgaben ohne Mauer.",
+          },
+          {
+            art: "entdecken",
+            was: "kette",
+            titel: "Vier Steine unten",
+            min: 6,
+            zusatz: "Für Schnelle",
+            info: "Je breiter die Mauer, desto spannender wird die Mitte.",
+            wer: "ham",
+            sagt: "Jetzt baue ich breiter! Unten liegen <b>vier Steine</b>: 1, 2, 3 und 4. Zeichne die Mauer auf und rechne mit.",
+            kette: [
+              {
+                f: "Welche Zahl steht ganz oben?",
+                b: RECHNEN.mauer({
+                  m: RECHNEN.ganzeMauer([1, 2, 3, 4]),
+                  offen: ["0,0", "1,0", "1,1", "2,0", "2,1", "2,2"],
+                }),
+                a: 20,
+                h: "Rechne Reihe für Reihe: In der zweiten Reihe von unten stehen 3, 5 und 7.",
+                x: [[10, "Das ist die Summe der vier Steine unten. Die mittleren zählen aber mehrmals."]],
+                l: "Über 1, 2, 3, 4 stehen 3, 5, 7, darüber 8 und 12, und ganz oben 20.",
+              },
+              {
+                f: "Du darfst die vier Steine vertauschen. Welche ist die größte Zahl, die oben stehen kann?",
+                a: 24,
+                h: "Bei drei Steinen hat der mittlere am meisten gezählt. Hier gibt es zwei Plätze in der Mitte.",
+                x: [
+                  [20, "Mit 1, 2, 3, 4 kommt 20 heraus. Es geht noch höher!"],
+                  [22, "Das ist schon mehr. Liegen die beiden größten Steine in der Mitte?"],
+                ],
+                l: "Die 3 und die 4 gehören in die Mitte, zum Beispiel 1, 3, 4, 2. Dann steht oben 24.",
+              },
+              {
+                f: "Wie oft steckt ein Stein aus der Mitte ganz oben drin?",
+                a: 3,
+                h: "Ein Trick: Leg unten 0, 1, 0, 0 hin. Was kommt ganz oben heraus?",
+                x: [[2, "Bei drei Steinen war es zweimal. Hier ist die Mauer eine Reihe höher."]],
+                l: "Aus 0, 1, 0, 0 wird 1, 1, 0, dann 2, 1 und oben 3. Er zählt also dreimal.",
+              },
+            ],
+            ende: [
+              "deka-jubelt",
+              "Außen zählt jeder Stein <b>einmal</b>, in der Mitte <b>dreimal</b>. Ich habe das auch für andere Mauern aufgeschrieben. Siehst du, wie jede Zeile aus der darüber entsteht?",
+            ],
+            schluss: `<div class="ma-dreieck">${["1 1", "1 2 1", "1 3 3 1", "1 4 6 4 1"]
+              .map(
+                z =>
+                  `<p>${z
+                    .split(" ")
+                    .map(n => `<span>${n}</span>`)
+                    .join("")}</p>`,
+              )
+              .join("")}</div>`,
+          },
+          {
+            art: "blatt",
+            wort: "Baue auf Papier",
+            titel: "Deine eigene Mauer",
+            zusatz: "Hausaufgabe",
+            hilfe: [
+              "Zu b): Such ein Dreieck, in dem du schon zwei Zahlen kennst. Fehlt unten etwas, rechnest du minus.",
+              "Zu d): Fang oben mit der 50 an und zerlege sie in zwei Zahlen. Dann machst du nach unten weiter.",
+            ],
+            text: [
+              "<b>a)</b> Zeichne eine Mauer mit 16, 27 und 35 in der untersten Reihe. Fülle sie aus.",
+              "<b>b)</b> Ganz oben steht 100, darunter links 58. Ganz unten rechts steht 19. Finde die drei fehlenden Zahlen.",
+              "<b>c)</b> Subtrahiere von der Zahl 402 die Zahl 187. Schreibe über jede Zahl ihren Namen.",
+              "<b>d)</b> Erfinde eine Mauer, bei der ganz oben 50 steht. Wie viele verschiedene findest du?",
+            ],
+            kontrolle: {
+              frage: "Zähle die Zahl ganz oben aus a) und die Zahl ganz unten links aus b) zusammen:",
+              code: "140",
+            },
+            loesung:
+              "<p><b>a)</b> 43 und 62, ganz oben 105</p><p><b>b)</b> rechts neben der 58 steht 42, ganz unten 35 und 23</p><p><b>c)</b> 402 − 187 = 215: Minuend 402, Subtrahend 187, Differenzwert 215</p><p><b>d)</b> zum Beispiel unten 10, 15, 10</p>",
+          },
+        ],
+      },
+
+      {
+        titel: "3.2 Schriftlich addieren und subtrahieren",
+        ohne: true,
+        bild: B + "nat-13.svg",
+        stunden: [
+          {
+            titel: "Untereinander",
+            start:
+              "„Alles schriftlich gerechnet!“, ruft Ham Ster und wedelt mit drei Zetteln. Alba wirft einen Blick darauf und legt den Kopf schief. Kann 62 − 48 wirklich 26 sein?",
+            material: "Papier und Stift, am besten kariert",
+            lehrer: { buch: "S. 40, Nr. 1 bis 4", heft: "S. 14" },
+            schritte: [
+              {
+                art: "warm",
+                titel: "Fünf schnelle Aufgaben",
+                min: 5,
+                info: LOS,
+                aus: [["plus"], ["minus"], ["fachwort", 0], ["fachwort", 0], ["umkehr", 0], ["stellen", 0]],
+              },
+              {
+                art: "entdecken",
+                was: "entbuendeln",
+                titel: "Ham Sters Rechenzettel",
+                min: 13,
+                info: "Finde den Fehler. Danach zeigt dir Deka im Lager, was dahintersteckt.",
+              },
+              {
+                art: "heftseite",
+                titel: "Für deinen Hefter",
+                min: 10,
+                info: HEFTER,
+                ueber: "Schriftlich addieren und subtrahieren",
+                zeilen: [
+                  {
+                    kasten: [
+                      "{b:Einer unter Einer}, Zehner unter Zehner. Fang immer [[rechts|links]] an.",
+                      "Ab 10 merkst du dir einen {g:Übertrag} für die Stelle [[links|rechts]] daneben.",
+                      "Reicht es oben nicht, wird {p:entbündelt}: 1 Zehner = [[10 Einer|100 Einer]].",
+                    ],
+                  },
+                  {
+                    bild: `<div class="ma-zweigitter">${RECHNEN.schrift({ z: [1468, 357], op: "+" })}${RECHNEN.schrift({ z: [5234, 1718], op: "−" })}</div>`,
+                  },
+                  { bsp: ["Probe: 3516 + 1718 = [[5234|1798]]"] },
+                ],
+              },
+              {
+                art: "training",
+                was: "schrift-plus",
+                titel: "Schriftlich addieren",
+                min: 7,
+                info: "Die kleinen Kästchen sind für den Übertrag. Tippe sie an, wenn du dir etwas merken willst.",
+              },
+              {
+                art: "training",
+                was: "schrift-minus",
+                titel: "Schriftlich subtrahieren",
+                min: 10,
+                info: "Tippe oben auf die Ziffer, von der du einen holst.",
+              },
+              {
+                art: "entdecken",
+                was: "kette",
+                titel: "Spiegelzahlen",
+                min: 6,
+                zusatz: "Für Schnelle",
+                info: "Nach zwei Rechnungen kannst du die dritte vorhersagen.",
+                wer: "deka",
+                sagt: "<b>7337</b> liest sich von vorn und von hinten gleich. Tausche ich die beiden Ziffern, wird daraus <b>3773</b>. Zieh die kleinere von der größeren ab!",
+                kette: [
+                  {
+                    f: "7337 − 3773",
+                    art: "schrift",
+                    z: [7337, 3773],
+                    op: "−",
+                    a: 3564,
+                    h: "Bei den Zehnern geht 3 − 7 nicht. Hol dir einen Hunderter.",
+                    x: [[() => true, n => RECHNEN.fehler([7337, 3773], "−", n)]],
+                    l: "7337 − 3773 = 3564",
+                  },
+                  {
+                    f: "5225 − 2552",
+                    art: "schrift",
+                    z: [5225, 2552],
+                    op: "−",
+                    a: 2673,
+                    h: "Auch hier klappt es bei den Zehnern erst, wenn du einen Hunderter holst.",
+                    x: [[() => true, n => RECHNEN.fehler([5225, 2552], "−", n)]],
+                    l: "5225 − 2552 = 2673",
+                  },
+                  {
+                    sagt: [
+                      "deka-denkt",
+                      "Bei 5225 sind die Ziffern 5 und 2, ihr Abstand ist 3. Bei <b>8558</b> sind es 8 und 5, der Abstand ist wieder 3.",
+                    ],
+                    f: "Was kommt wohl bei 8558 − 5885 heraus? Vermute zuerst!",
+                    a: 2673,
+                    h: "Derselbe Abstand wie bei 5225 − 2552. Rechne nach, wenn du unsicher bist.",
+                    l: "8558 − 5885 = 2673, genau wie bei 5225 − 2552.",
+                  },
+                ],
+                ende: [
+                  "deka-jubelt",
+                  "Es kommt nur auf den Abstand der beiden Ziffern an! Beim Abstand 1 ist es immer <b>891</b>, beim Abstand 2 das Doppelte, beim Abstand 3 das Dreifache.",
+                ],
+              },
+              {
+                art: "blatt",
+                wort: "Rechne auf Papier",
+                titel: "Sauber untereinander",
+                zusatz: "Hausaufgabe",
+                hilfe: [
+                  "Nimm kariertes Papier, jede Ziffer bekommt ein eigenes Kästchen. Lass eine Zeile frei für Übertrag und Striche.",
+                  "Zu d): Bei den Zehnern, Hundertern und Tausendern liegt nichts. Fang bei den Zehntausendern an zu holen.",
+                ],
+                text: [
+                  "<b>a)</b> 2684 + 759",
+                  "<b>b)</b> 45 307 + 8964 + 12 580",
+                  "<b>c)</b> 7412 − 3856",
+                  "<b>d)</b> 30 002 − 4715",
+                  "<b>e)</b> Ham Ster schreibt: 524 − 187 = 463. Erkläre ihm seinen Fehler und rechne richtig.",
+                ],
+                kontrolle: { frage: "Zähle deine Ergebnisse aus a) und c) zusammen:", code: "6999" },
+                loesung:
+                  "<p><b>a)</b> 3443 <b>b)</b> 66 851 <b>c)</b> 3556 <b>d)</b> 25 287</p><p><b>e)</b> Er zieht immer die kleinere Ziffer von der größeren ab, zum Beispiel 7 − 4 statt 14 − 7. Richtig ist 337.</p>",
+              },
+            ],
+          },
+          {
+            titel: "Nebeneinander",
+            start:
+              "Der Hafenmeister von Summatra schreibt seine Rechnungen auf lange, schmale Zettel. „Papier sparen“, brummt er. Untereinander passt da nichts. Aber wer sagt denn, dass es untereinander sein muss?",
+            material: "Papier und Stift",
+            lehrer: { buch: "S. 40, Nr. 5, und S. 41, Nr. 7 bis 9", heft: "S. 15, Nr. 5 bis 7" },
+            schritte: [
+              {
+                art: "warm",
+                titel: "Fünf schnelle Aufgaben",
+                min: 5,
+                info: LOS,
+                aus: [["plus"], ["plus"], ["minus"], ["minus"], ["fachwort", 1], ["runden", 1]],
+              },
+              {
+                art: "entdecken",
+                was: "streifen",
+                titel: "Der schmale Zettel",
+                min: 10,
+                info: "Welche Ziffern gehören zusammen, wenn nichts mehr untereinandersteht?",
+              },
+              {
+                art: "kino",
+                titel: "Eine Zeile reicht",
+                min: 5,
+                info: "Der Kiwi zählt den Strich unten dazu. Du kannst ihn auch oben abziehen, beides stimmt.",
+                film: V.strich2,
+                fragen: [
+                  [
+                    "Auf welcher Seite fängt der Kiwi an?",
+                    ["*rechts, bei den Einern", "links, bei der größten Stelle"],
+                  ],
+                  [
+                    "Wohin schreibt er den Übertrag?",
+                    ["hinter das Ergebnis", "*über die nächste Ziffer links"],
+                  ],
+                  [
+                    "Was bedeutet der Strich beim Subtrahieren?",
+                    ["*Von hier hat er einen geholt.", "Diese Ziffer ist falsch."],
+                  ],
+                ],
+              },
+              { art: "training", was: "neben", titel: "Nebeneinander rechnen", min: 9, info: STERNE },
+              {
+                art: "training",
+                was: "ziffern",
+                titel: "Verwischte Ziffern",
+                min: 9,
+                info: "Regen auf dem Rechenzettel! Fang rechts an und finde eine Ziffer nach der anderen.",
+              },
+              {
+                art: "training",
+                was: "kartenrechnen",
+                titel: "Ziffernkarten",
+                min: 7,
+                info: "Leg die Karten in Gedanken und rechne schriftlich auf Papier.",
+              },
+              {
+                art: "entdecken",
+                was: "kette",
+                titel: "Die Zahl, bei der alles endet",
+                min: 7,
+                zusatz: "Für Schnelle",
+                info: "Rechne schriftlich auf Papier. Was passiert nach ein paar Runden?",
+                wer: "deka",
+                sagt: "Nimm die Ziffern <b>8, 3 und 1</b>. Bilde daraus die größte und die kleinste dreistellige Zahl und subtrahiere.",
+                kette: [
+                  {
+                    f: "Größte minus kleinste Zahl aus 8, 3 und 1:",
+                    a: 693,
+                    h: "Die größte ist 831, die kleinste 138.",
+                    l: "831 − 138 = 693",
+                  },
+                  {
+                    f: "Jetzt dasselbe mit den Ziffern von 693:",
+                    a: 594,
+                    h: "Die größte Zahl aus 6, 9 und 3 ist 963.",
+                    l: "963 − 369 = 594",
+                  },
+                  {
+                    f: "Und noch einmal mit den Ziffern von 594:",
+                    a: 495,
+                    h: "Die größte Zahl aus 5, 9 und 4 ist 954.",
+                    l: "954 − 459 = 495",
+                  },
+                  {
+                    f: "Was kommt in der nächsten Runde heraus?",
+                    a: 495,
+                    h: "Die Ziffern 4, 9 und 5 hattest du gerade eben schon.",
+                    l: "Es sind dieselben Ziffern, also wieder 954 − 459 = 495.",
+                  },
+                ],
+                ende: [
+                  "deka-jubelt",
+                  "Bei <b>495</b> bleibt es für immer stehen! Mit vier verschiedenen Ziffern landest du immer bei <b>6174</b>, nach höchstens sieben Runden. Das hat Kaprekar entdeckt, ein Lehrer aus Indien.",
+                ],
+              },
+              {
+                art: "blatt",
+                wort: "Rechne auf Papier",
+                titel: "Zettel für den Hafenmeister",
+                zusatz: "Hausaufgabe",
+                hilfe: [
+                  "Mach unter jede Ziffer, die du gerade benutzt, einen kleinen Punkt. Dann verrutschst du nicht.",
+                  "Zu c): Fang bei den Einern an. 7 und wie viel ergibt etwas mit einer 2 am Ende?",
+                ],
+                text: [
+                  "<b>a)</b> Rechne nebeneinander: 3476 + 815 und 6230 − 1548",
+                  "<b>b)</b> Rechne nebeneinander: 18 + 467 + 2905",
+                  "<b>c)</b> Welche Ziffern fehlen? 5 ▢ 7 + 2 8 ▢ = ▢ 3 2",
+                  "<b>d)</b> Lege aus 2, 5, 7 und 8 zwei zweistellige Zahlen. Ihr Unterschied soll möglichst klein sein.",
+                ],
+                kontrolle: { frage: "Zähle deine beiden Ergebnisse aus a) zusammen:", code: "8973" },
+                loesung:
+                  "<p><b>a)</b> 4291 und 4682 <b>b)</b> 3390</p><p><b>c)</b> 547 + 285 = 832</p><p><b>d)</b> 82 − 75 = 7</p>",
+              },
+            ],
+          },
+        ],
+      },
+
+      {
+        titel: "3.3 Mit Klammern rechnen",
+        ohne: true,
+        bild: B + "nat-14.svg",
+        start:
+          "Nudeln im Angebot! Ham Ster tippt seinen Einkauf in den Taschenrechner und schimpft: „Der verrechnet sich!“ Alba schaut ihm über die Schulter. „Nein, du hast ihm nur nicht gesagt, was zusammengehört.“",
+        material: "Papier und Stift",
+        lehrer: { buch: "S. 42", heft: "S. 16, Nr. 2, und S. 17, Nr. 3" },
+        schritte: [
+          {
+            art: "warm",
+            titel: "Fünf schnelle Aufgaben",
+            min: 5,
+            info: LOS,
+            aus: [["plus"], ["minus"], ["minus"], ["fachwort", 1], ["umkehr", 0], ["doppelt"]],
+          },
+          {
+            art: "entdecken",
+            was: "klammern",
+            titel: "Vier Ergebnisse, eine Rechnung",
+            min: 11,
+            info: RATE,
+          },
+          {
+            art: "kino",
+            titel: "Kiwi gegen Kiwi",
+            min: 4,
+            info: FILM,
+            film: V.klammern,
+            fragen: [
+              [
+                "Warum bekommen die beiden Kiwis verschiedene Ergebnisse?",
+                ["Einer hat sich verrechnet.", "*Nur einer hat eine Klammer."],
+              ],
+              [
+                "Eine Klammer steckt in einer anderen. Welche kommt zuerst dran?",
+                ["*die innere", "die äußere"],
+              ],
+              [
+                "Und wenn keine Klammer mehr da ist?",
+                ["*von links nach rechts rechnen", "mit der größten Zahl anfangen"],
+              ],
+            ],
+          },
+          {
+            art: "heftseite",
+            titel: "Für deinen Hefter",
+            min: 9,
+            info: HEFTER,
+            ueber: "Mit Klammern rechnen",
+            zeilen: [
+              {
+                kasten: [
+                  "Ohne Klammer rechnest du von [[links nach rechts|rechts nach links]].",
+                  "Was in der {b:Klammer} steht, rechnest du [[zuerst|zuletzt]].",
+                  "Steckt eine Klammer in einer anderen, kommt zuerst die {g:innere} dran.",
+                ],
+              },
+              {
+                bsp: [
+                  "75 − (28 − 9) = 75 − 19 = [[56|38]]",
+                  "60 − [30 − (12 + 8)]<br>= 60 − [30 − 20]<br>= 60 − 10 = [[50|10]]",
+                ],
+              },
+            ],
+          },
+          { art: "training", was: "klammern", titel: "Zuerst die Klammer", min: 8, info: STERNE },
+          {
+            art: "training",
+            was: "klammer-setzen",
+            titel: "Klammern setzen",
+            min: 8,
+            info: "Manchmal musst du ein bisschen probieren. Rechne auf Papier mit.",
+          },
+          {
+            art: "entdecken",
+            was: "kette",
+            titel: "Klammern sparen",
+            min: 6,
+            zusatz: "Für Schnelle",
+            info: "Wann darf man eine Klammer einfach weglassen?",
+            wer: "ham",
+            sagt: "Klammern machen nur Arbeit. Ich lasse ab jetzt alle weg, bei denen es <b>egal</b> ist. Aber welche sind das?",
+            kette: [
+              {
+                f: "Bei welchen Rechnungen ändert sich nichts, wenn die Klammer wegfällt? Tippe alle an.",
+                art: "mehrfach",
+                w: ["34 + (7 + 5)", "34 − (7 + 5)", "34 + (7 − 5)", "34 − (7 − 5)"],
+                a: [0, 2],
+                h: "Rechne jede einmal mit und einmal ohne Klammer. Achte auf das Zeichen vor der Klammer.",
+                l: "Steht vor der Klammer ein Plus, darf sie weg.",
+              },
+              {
+                f: "Welche Rechnung ohne Klammer hat denselben Wert wie <b class='ma-term'>34 − (7 + 5)</b>?",
+                w: ["34 − 7 − 5", "34 − 7 + 5", "34 + 7 − 5"],
+                a: 0,
+                h: "34 − (7 + 5) = 22. Beide Zahlen werden abgezogen.",
+                l: "Du nimmst 7 weg und 5 auch noch: 34 − 7 − 5 = 22.",
+              },
+              {
+                f: "Und welche hat denselben Wert wie <b class='ma-term'>34 − (7 − 5)</b>?",
+                w: ["34 − 7 + 5", "34 − 7 − 5", "34 + 7 − 5"],
+                a: 0,
+                h: "34 − (7 − 5) = 32. Nimmst du 7 weg, ist das zu viel. Um wie viel?",
+                l: "Mit der 7 nimmst du 5 zu viel weg, also gibst du sie zurück: 34 − 7 + 5 = 32.",
+              },
+            ],
+            ende: [
+              "deka",
+              "Nach einem <b>Plus</b> darf die Klammer weg. Nach einem <b>Minus</b> dreht sich in der Klammer jedes Rechenzeichen um. Das triffst du in Klasse 7 wieder!",
+            ],
+          },
+          {
+            art: "blatt",
+            wort: "Rechne auf Papier",
+            titel: "Klammer auf, Klammer zu",
+            zusatz: "Hausaufgabe",
+            hilfe: [
+              "Schreib jede neue Zeile unter die alte und fang sie mit = an. Was nicht dran ist, schreibst du einfach ab.",
+              "Zu d): Ohne Klammer kommt 35 heraus. Die Klammer muss gleich nach einem Minus beginnen.",
+            ],
+            text: [
+              "<b>a)</b> 84 − (36 − 19)",
+              "<b>b)</b> (120 − 45) − (18 + 27)",
+              "<b>c)</b> 200 − [80 − (25 + 15)]",
+              "<b>d)</b> Setze eine Klammer, damit es stimmt: 64 − 24 − 10 + 5 = 45",
+              "<b>e)</b> Erfinde eine kleine Geschichte, zu der 50 − (12 + 8) passt.",
+            ],
+            kontrolle: { frage: "Zähle deine Ergebnisse aus a), b) und c) zusammen:", code: "257" },
+            loesung:
+              "<p><b>a)</b> 84 − 17 = 67 <b>b)</b> 75 − 45 = 30 <b>c)</b> 200 − 40 = 160</p><p><b>d)</b> 64 − (24 − 10 + 5) = 64 − 19 = 45</p><p><b>e)</b> zum Beispiel: Du hast 50 € und kaufst ein Buch für 12 € und einen Ball für 8 €.</p>",
+          },
+        ],
+      },
+
+      {
+        titel: "3.4 Vorteilhaft rechnen",
+        ohne: true,
+        bild: B + "nat-15.svg",
+        start:
+          "„47 + 86 + 53 + 14? Zweihundert“, sagt Alba, bevor Ham Ster die zweite Zahl eingetippt hat. Kann sie zaubern? „Nein“, sagt sie, „ich bin nur faul.“ Wie meint sie das?",
+        material: "Papier und Stift, kein Taschenrechner",
+        lehrer: { buch: "S. 43 und S. 44, Nr. 2", heft: "S. 16, Nr. 1" },
+        schritte: [
+          {
+            art: "warm",
+            titel: "Fünf schnelle Aufgaben",
+            min: 5,
+            info: LOS,
+            aus: [["klammern", 0], ["klammern", 0], ["plus"], ["minus"], ["doppelt"], ["fachwort", 1]],
+          },
+          {
+            art: "entdecken",
+            was: "blitz",
+            titel: "Alba gegen den Taschenrechner",
+            min: 10,
+            info: "Starte die Uhr erst, wenn du bereit bist.",
+          },
+          {
+            art: "kino",
+            titel: "Zwei Gesetze",
+            min: 3,
+            info: FILM,
+            film: V.vorteil,
+            bis: 123,
+            fragen: [
+              [
+                "Warum tauscht der Piraten-Kiwi zwei Zahlen?",
+                ["*14 + 86 ergibt glatt 100.", "Die größte Zahl muss vorn stehen."],
+              ],
+              ["Was bedeutet kommutativ?", ["verbinden", "*vertauschen"]],
+              ["Was bedeutet assoziativ?", ["*verbinden", "vertauschen"]],
+            ],
+          },
+          {
+            art: "heftseite",
+            titel: "Für deinen Hefter",
+            min: 9,
+            info: HEFTER,
+            ueber: "Vorteilhaft rechnen",
+            zeilen: [
+              {
+                kasten: [
+                  "{b:Kommutativgesetz}: Beim Addieren darfst du die Summanden [[vertauschen|weglassen]].",
+                  "{g:Assoziativgesetz}: Beim Addieren darfst du Klammern [[setzen, wo du willst|nur ganz vorn setzen]].",
+                  "Beim Subtrahieren gelten beide Gesetze [[nicht|auch]].",
+                ],
+              },
+              {
+                bsp: ["37 + 58 + 63 + 42", "= (37 + 63) + (58 + 42)", "= 100 + 100 = [[200|190]]"],
+              },
+            ],
+          },
+          { art: "training", was: "freunde", titel: "Zahlen, die zusammenpassen", min: 9, info: STERNE },
+          {
+            art: "training",
+            was: "fast-rund",
+            titel: "Fast rund",
+            min: 9,
+            info: "99, 198, 297: Solche Zahlen sind fast rund. Das kannst du ausnutzen.",
+          },
+          {
+            art: "entdecken",
+            was: "kette",
+            titel: "Von 1 bis 100",
+            min: 6,
+            zusatz: "Für Schnelle",
+            info: "Hundert Zahlen zusammenzählen, ohne hundertmal zu rechnen",
+            wer: "alba",
+            sagt: "<b>1 + 2 + 3 + … + 10.</b> Nicht gleich losrechnen! Nimm immer die erste und die letzte Zahl zusammen: 1 + 10, 2 + 9, 3 + 8 …",
+            kette: [
+              {
+                f: "Jedes Paar ergibt 11. Wie viele Paare sind es von 1 bis 10?",
+                a: 5,
+                h: "1 und 10, 2 und 9, 3 und 8 … Zähle weiter, bis alle verbraucht sind.",
+                x: [[10, "Zehn Zahlen sind es, aber immer zwei bilden ein Paar."]],
+                l: "1 + 10, 2 + 9, 3 + 8, 4 + 7, 5 + 6: Das sind fünf Paare.",
+              },
+              {
+                f: "Wie viel ist also 1 + 2 + 3 + … + 10?",
+                a: 55,
+                h: "Fünf Paare, und jedes ergibt 11.",
+                l: "5 · 11 = 55",
+              },
+              {
+                sagt: ["alba", "Und jetzt richtig: <b>1 + 2 + 3 + … + 100</b>."],
+                f: "Wie viel ergeben hier die erste und die letzte Zahl zusammen?",
+                a: 101,
+                h: "Die erste ist 1, die letzte 100.",
+                l: "1 + 100 = 101, und 2 + 99 ergibt dasselbe.",
+              },
+              {
+                f: "Wie viel ist 1 + 2 + 3 + … + 100?",
+                a: 5050,
+                h: "Es sind 50 Paare, und jedes ergibt 101. Rechne 50 · 100 und dann noch 50 · 1.",
+                x: [
+                  [10100, "Das wären hundert Paare. Es sind aber nur halb so viele."],
+                  [5000, "50 · 100 stimmt schon. Jedes Paar ergibt aber 101."],
+                ],
+                l: "50 · 101 = 5050",
+              },
+            ],
+            ende: [
+              "alba-jubelt",
+              "5050! Der Mathematiker <b>Carl Friedrich Gauß</b> soll das schon als Schulkind so gerechnet haben. Sein Lehrer hatte auf eine ruhige Stunde gehofft.",
+            ],
+          },
+          {
+            art: "blatt",
+            wort: "Rechne im Kopf",
+            titel: "Faul rechnen",
+            zusatz: "Hausaufgabe",
+            hilfe: [
+              "Zu a): Unterstreiche Zahlen, die zusammenpassen, in derselben Farbe.",
+              "Zu b): Rechne mit 100 statt 99. Musst du danach 1 dazuzählen oder abziehen?",
+            ],
+            text: [
+              "Schreibe nur die Ergebnisse auf, gerechnet wird im Kopf.",
+              "<b>a)</b> 38 + 75 + 62 und 29 + 84 + 71 + 16",
+              "<b>b)</b> 456 + 99 und 456 − 99 und 734 − 298",
+              "<b>c)</b> 382 + 457 − 82",
+              "<b>d)</b> Ham Ster rechnet: 80 − 50 − 30 = 80 − 20 = 60. Was hat er falsch gemacht?",
+            ],
+            kontrolle: {
+              frage: "Zähle deine beiden Ergebnisse aus a) und das aus c) zusammen:",
+              code: "1132",
+            },
+            loesung:
+              "<p><b>a)</b> 175 und 200 <b>b)</b> 555, 357 und 436 <b>c)</b> 757</p><p><b>d)</b> Er hat zuerst 50 − 30 gerechnet. Beim Subtrahieren darf man nicht einfach zusammenfassen. Richtig: 80 − 50 = 30 und 30 − 30 = 0.</p>",
+          },
+        ],
+      },
+
+      {
+        titel: "3.5 Überschlag und Sachaufgaben",
+        ohne: true,
+        bild: B + "nat-16.svg",
+        eintrag: 12, // Die Fachbegriffe für die Texte stehen im Hefteintrag zu 3.1
+        stunden: [
+          {
+            titel: "Reicht das Geld?",
+            start:
+              "Markttag auf Summatra! Ham Ster hat eine lange Einkaufsliste und eine kleine Kasse. „Reicht das?“, fragt er. Alba schaut nur kurz auf den Zettel. „Ungefähr weiß ich es schon.“",
+            material: "Papier und Stift",
+            lehrer: { buch: "S. 39, Nr. 10, S. 44, Nr. 3, und S. 48, Nr. 6", heft: "S. 13" },
+            schritte: [
+              {
+                art: "warm",
+                titel: "Fünf schnelle Aufgaben",
+                min: 5,
+                info: LOS,
+                aus: [["runden", 0], ["runden", 1], ["rund-sinn", 0], ["freunde", 0], ["plus"], ["minus"]],
+              },
+              {
+                art: "entdecken",
+                was: "bordkasse",
+                titel: "Ein Blick auf den Zettel",
+                min: 12,
+                info: "Entscheide erst aus dem Bauch. Wann lohnt es sich, genau zu rechnen?",
+              },
+              {
+                art: "training",
+                was: "ueberschlag",
+                titel: "Überschlagen",
+                min: 8,
+                info: STERNE,
+                eintrag: 6, // Runden
+              },
+              {
+                art: "training",
+                was: "kannsein",
+                titel: "Kann das stimmen?",
+                min: 8,
+                info: "Zwei schnelle Proben reichen: ungefähr rechnen und auf die letzte Ziffer schauen.",
+                eintrag: 6,
+              },
+              {
+                art: "training",
+                was: "sach",
+                titel: "Sachaufgaben",
+                min: 12,
+                info: "Lies den Text zweimal. Was ist gegeben, und was ist gefragt?",
+                eintrag: 13, // schriftlich rechnen
+              },
+              {
+                art: "entdecken",
+                was: "kette",
+                titel: "Die letzte Ziffer verrät alles",
+                min: 6,
+                zusatz: "Für Schnelle",
+                info: "Ganz lange Rechnungen prüfen, ohne sie zu rechnen",
+                wer: "ham",
+                sagt: "Auf dem Kassenzettel steht: 18 € + 23 € + 39 € = 71 €. Ich bin mir <b>ganz sicher</b>, dass das falsch ist. Dabei habe ich nur auf die letzten Ziffern geschaut!",
+                kette: [
+                  {
+                    f: "Mit welcher Ziffer muss 18 + 23 + 39 enden?",
+                    a: 0,
+                    h: "Rechne nur 8 + 3 + 9.",
+                    x: [[20, "8 + 3 + 9 = 20, das stimmt. Gefragt ist nur die letzte Ziffer davon."]],
+                    l: "8 + 3 + 9 = 20, das Ergebnis endet also mit 0 und nicht mit 1.",
+                  },
+                  {
+                    f: "Mit welcher Ziffer endet 4386 + 2759 + 1204?",
+                    a: 9,
+                    h: "Rechne nur 6 + 9 + 4.",
+                    x: [[19, "Das ist die Summe der Einer. Mit welcher Ziffer hört sie auf?"]],
+                    l: "6 + 9 + 4 = 19",
+                  },
+                  {
+                    f: "Und 7 + 17 + 117 + 1117 + 11 117?",
+                    a: 5,
+                    h: "Hier stehen fünf Siebener an der letzten Stelle.",
+                    x: [[35, "So viel sind die fünf Siebener zusammen. Gefragt ist nur die letzte Ziffer."]],
+                    l: "7 + 7 + 7 + 7 + 7 = 35",
+                  },
+                  {
+                    f: "Welche dieser Rechnungen könnte stimmen?",
+                    w: ["3648 + 2977 = 6625", "3648 + 2977 = 6624", "3648 + 2977 = 5626"],
+                    a: 0,
+                    h: "8 + 7 = 15. Und wie groß ist das Ergebnis ungefähr?",
+                    l: "8 + 7 = 15, also endet das Ergebnis mit 5.",
+                  },
+                ],
+                ende: [
+                  "ham-jubelt",
+                  "So finde ich viele Fehler in zwei Sekunden. Aber Vorsicht: Passt die letzte Ziffer, kann trotzdem weiter vorn etwas falsch sein!",
+                ],
+              },
+              {
+                art: "blatt",
+                wort: "Sieh zu Hause nach",
+                titel: "Der Kassenzettel",
+                zusatz: "Hausaufgabe",
+                hilfe: [
+                  "Zu a): 2,79 € sind rund 3 €. Schreib alle gerundeten Preise untereinander.",
+                  "Zu c): Rechne zuerst aus, wie viele Karten insgesamt verkauft wurden.",
+                ],
+                text: [
+                  "<b>a)</b> Such zu Hause einen Kassenzettel mit mindestens fünf Preisen. Runde jeden auf ganze Euro und überschlage. Wie nah kommst du an den echten Betrag?",
+                  "<b>b)</b> In der Klassenkasse sind 185 €. Der Bus kostet 96 €, der Eintritt 64 €. Reicht das? Wie viel Geld bleibt übrig?",
+                  "<b>c)</b> Ein Stadion hat 12 500 Plätze. 8740 Karten sind schon verkauft, heute kommen noch 1895 dazu. Wie viele Plätze bleiben leer?",
+                ],
+                kontrolle: { frage: "Zähle deine Ergebnisse aus b) und c) zusammen:", code: "1890" },
+                loesung:
+                  "<p><b>b)</b> 96 + 64 = 160, und 185 − 160 = 25. Es reicht, 25 € bleiben übrig.</p><p><b>c)</b> 8740 + 1895 = 10 635, und 12 500 − 10 635 = 1865. So viele Plätze bleiben leer.</p>",
+              },
+            ],
+          },
+          {
+            titel: "Texte knacken",
+            start:
+              "Post von der Hafenbehörde: „Subtrahiere von der Summe der Zahlen 145 und 55 die Differenz …“ Ham Ster dreht das Blatt um. „Hinten steht auch nichts Leichteres.“ Deka spitzt schon den Stift.",
+            material: "Papier und Stift",
+            lehrer: { buch: "S. 45, Nr. 7, und S. 46, Nr. 9 und 12", heft: "S. 13 und S. 17, Nr. 4 und 5" },
+            schritte: [
+              {
+                art: "warm",
+                titel: "Fünf schnelle Aufgaben",
+                min: 5,
+                info: LOS,
+                aus: [
+                  ["klammern", 1],
+                  ["fachwort", 1],
+                  ["fachwort", 1],
+                  ["ueberschlag", 0],
+                  ["freunde", 1],
+                  ["minus"],
+                ],
+              },
+              {
+                art: "entdecken",
+                was: "textknacker",
+                titel: "Ein Brief voller Fachwörter",
+                min: 12,
+                info: "Schritt für Schritt wird aus dem Satz eine ganz normale Rechnung.",
+              },
+              { art: "training", was: "text-term", titel: "Vom Text zur Rechnung", min: 12, info: STERNE },
+              {
+                art: "training",
+                was: "wertaendert",
+                titel: "Was passiert mit dem Wert?",
+                min: 8,
+                info: "Such dir einfache Zahlen aus und probiere es damit. Das klappt fast immer.",
+              },
+              {
+                art: "training",
+                was: "sach",
+                titel: "Noch mehr Sachaufgaben",
+                min: 8,
+                info: "Mach dort weiter, wo du in der letzten Stunde aufgehört hast.",
+                eintrag: 13,
+              },
+              {
+                art: "entdecken",
+                was: "kette",
+                titel: "In die Zukunft schauen",
+                min: 6,
+                zusatz: "Für Schnelle",
+                info: "Ein Zaubertrick mit Plus",
+                wer: "ham",
+                sagt: "Ich beginne mit <b>437</b> und lege einen Zettel verdeckt hin. Jetzt darfst du eine dreistellige Zahl sagen. Du nimmst <b>285</b>? Dann schreibe ich <b>714</b> darunter.",
+                kette: [
+                  {
+                    f: "Rechne zuerst deine und meine Zahl zusammen: 285 + 714",
+                    a: 999,
+                    h: "5 + 4, 8 + 1 und 2 + 7: Es gibt keinen einzigen Übertrag.",
+                    l: "285 + 714 = 999",
+                  },
+                  {
+                    f: "Wie viel ergeben alle drei Zahlen? 437 + 285 + 714",
+                    a: 1436,
+                    h: "437 + 999: Rechne mit 1000 und gleiche dann aus.",
+                    x: [[1437, "Das ist 437 + 1000. Es kamen aber nur 999 dazu."]],
+                    l: "437 + 1000 − 1 = 1436. Genau das steht auf dem verdeckten Zettel!",
+                  },
+                  {
+                    sagt: [
+                      "ham",
+                      "Noch eine Runde! Ich beginne wieder mit 437, und du sagst diesmal <b>608</b>.",
+                    ],
+                    f: "Welche Zahl muss ich darunterschreiben, damit wieder 1436 herauskommt?",
+                    a: 391,
+                    h: "Deine Zahl und meine Zahl müssen zusammen wieder 999 ergeben.",
+                    x: [[392, "608 + 392 = 1000. Das ist eins zu viel."]],
+                    l: "999 − 608 = 391",
+                  },
+                ],
+                ende: [
+                  "ham-jubelt",
+                  "Ich ergänze deine Zahl immer auf 999. Dann steht das Ergebnis von Anfang an fest. Probier den Trick heute noch an jemandem aus!",
+                ],
+              },
+              {
+                art: "blatt",
+                wort: "Schreibe auf Papier",
+                titel: "Briefe an die Hafenbehörde",
+                zusatz: "Hausaufgabe",
+                hilfe: [
+                  "Streich zuerst die Fachwörter an. Lies den Satz dann ohne Zahlen: Was steht vorn?",
+                  "Zu d): Such dir zwei einfache Zahlen aus, zum Beispiel 80 und 30, und probiere es damit.",
+                ],
+                text: [
+                  "<b>a)</b> Addiere zur Summe aus 48 und 27 die Differenz aus 90 und 35. Schreibe den Rechenausdruck auf und berechne ihn.",
+                  "<b>b)</b> Subtrahiere von der Zahl 500 die Summe aus 135 und 215.",
+                  "<b>c)</b> Schreibe einen passenden Satz zu (70 − 25) + 15.",
+                  "<b>d)</b> Der Minuend wird um 20 kleiner, der Subtrahend um 5 größer. Wie ändert sich der Differenzwert?",
+                ],
+                kontrolle: { frage: "Zähle deine Ergebnisse aus a) und b) zusammen:", code: "280" },
+                loesung:
+                  "<p><b>a)</b> (48 + 27) + (90 − 35) = 75 + 55 = 130</p><p><b>b)</b> 500 − (135 + 215) = 500 − 350 = 150</p><p><b>c)</b> Addiere zur Differenz aus 70 und 25 die Zahl 15.</p><p><b>d)</b> Er wird um 25 kleiner. Zum Beispiel 80 − 30 = 50, danach 60 − 35 = 25.</p>",
+              },
+            ],
+          },
+        ],
+      },
+
+      {
+        titel: "3.6 Ankerplatz",
+        ohne: true,
+        bild: B + "nat-17.svg",
+        start:
+          "Anker werfen vor Summatra! Alba geht mit der Liste durchs Schiff: Was ist gut verstaut, was wackelt noch? In den Kisten und auch in den Köpfen. Danach nimmt die „Plusminus“ Kurs auf die Malediven.",
+        material: "Papier und Stift",
+        lehrer: { buch: "S. 44 bis 48", heft: "S. 13 bis 17" },
+        schritte: [
+          {
+            art: "test",
+            titel: "Bist du startklar?",
+            min: 16,
+            info: "Zehn Aufgaben, jede nur einmal. Nimm Papier und Stift dazu.",
+            themen: [
+              ["Fachbegriffe", "fachwort", 1],
+              ["Rückwärts rechnen", "umkehr", 1],
+              ["Schriftlich addieren", "schrift-plus", 1],
+              ["Schriftlich subtrahieren", "schrift-minus", 1],
+              ["Nebeneinander rechnen", "neben", 1],
+              ["Klammern", "klammern", 1],
+              ["Geschickt rechnen", "freunde", 1],
+              ["Überschlag", "ueberschlag", 1],
+              ["Vom Text zur Rechnung", "text-term", 1],
+              ["Sachaufgaben", "sach", 1],
+            ],
+          },
+          {
+            art: "zirkel",
+            titel: "Übungszirkel",
+            min: 25,
+            info: "Fang mit dem an, was im Test noch nicht geklappt hat. Jede geschaffte Stufe bringt einen Stern.",
+            gruppen: [
+              ["Fachwörter und Texte", ["fachwort", "umkehr", "text-term", "wertaendert"]],
+              ["Schriftlich rechnen", ["schrift-plus", "schrift-minus", "neben", "ziffern", "kartenrechnen"]],
+              ["Klammern und Tricks", ["klammern", "klammer-setzen", "freunde", "fast-rund"]],
+              ["Überschlag und Sachaufgaben", ["ueberschlag", "kannsein", "sach"]],
+            ],
+          },
+          {
+            art: "entdecken",
+            was: "kette",
+            titel: "Das magische Quadrat",
+            min: 8,
+            zusatz: "Für Schnelle",
+            info: "Jede Zeile, jede Spalte und beide Diagonalen ergeben dieselbe Zahl.",
+            wer: "alba-denkt",
+            sagt: "Auf dem Anker ist ein Quadrat eingeritzt. Zähle eine Zeile zusammen, dann eine Spalte, dann schräg: Immer kommt <b>24</b> heraus! Nur vier Zahlen sind abgerostet.",
+            kette: [
+              {
+                f: "Welche Zahlen fehlen?",
+                art: "mauer",
+                quadrat: true,
+                m: [
+                  [5, 10, 9],
+                  [12, 8, 4],
+                  [7, 6, 11],
+                ],
+                offen: ["0,2", "1,0", "2,1", "2,2"],
+                h: "Fang dort an, wo in einer Zeile oder Spalte nur noch eine Zahl fehlt: 5 + 10 + ? = 24.",
+                l: "5 + 10 + 9 = 24, 5 + 12 + 7 = 24, 10 + 8 + 6 = 24 und 5 + 8 + 11 = 24.",
+              },
+              {
+                sagt: [
+                  "ham-ups",
+                  "Ich habe es abgeschrieben, aber zwei Zahlen <b>vertauscht</b>. Findest du sie?",
+                ],
+                f: "Die magische Zahl ist 15. Welche zwei Zahlen stehen falsch?",
+                b: RECHNEN.mauer({
+                  quadrat: true,
+                  m: [
+                    [4, 9, 2],
+                    [3, 5, 1],
+                    [8, 7, 6],
+                  ],
+                }),
+                art: "mehrfach",
+                w: ["1", "2", "3", "4", "5", "6", "7", "8", "9"],
+                a: [0, 6],
+                h: "Rechne alle Zeilen und Spalten aus. Wo sich eine falsche Zeile und eine falsche Spalte treffen, steht eine falsche Zahl.",
+                l: "Die 1 und die 7: In der Mitte muss 3 + 5 + 7 stehen, unten 8 + 1 + 6.",
+              },
+              {
+                sagt: [
+                  "deka-denkt",
+                  "Was passiert, wenn ich im ersten Quadrat zu <b>jeder</b> Zahl 10 addiere?",
+                ],
+                f: "Welche magische Zahl hat das neue Quadrat?",
+                a: 54,
+                h: "In jeder Zeile stehen drei Zahlen, und jede wird um 10 größer.",
+                x: [[34, "So wäre es, wenn nur eine Zahl in der Zeile größer wird. Es sind aber drei."]],
+                l: "24 + 10 + 10 + 10 = 54. Magisch bleibt es trotzdem.",
+              },
+            ],
+            ende: [
+              "alba-jubelt",
+              "Das magische Quadrat mit den Zahlen von <b>1 bis 9</b> kommt aus China und ist uralt. Zeichne es richtig ab: Oben steht 4, 9, 2, in der Mitte 3, 5, 7 und unten 8, 1, 6.",
+            ],
+          },
+          {
+            art: "blatt",
+            wort: "Rechne auf Papier",
+            titel: "Die Probe ohne Tablet",
+            zusatz: "Hausaufgabe",
+            hilfe: [
+              "Zu jeder Aufgabe gehört ein Eintrag in deinem Hefter. Such ihn heraus, bevor du anfängst.",
+              "Zu e): Streich die Fachwörter an. Was steht in der Rechnung vorn?",
+            ],
+            text: [
+              "<b>a)</b> 246 310 + 7485 + 91 068",
+              "<b>b)</b> 70 040 − 6857",
+              "<b>c)</b> Geschickt im Kopf: 78 + 145 + 22 + 55",
+              "<b>d)</b> 640 − (285 − 96)",
+              "<b>e)</b> Subtrahiere von der Summe aus 235 und 165 die Differenz aus 120 und 45.",
+              "<b>f)</b> Auf einer Insel leben 4380 Menschen. In einem Jahr ziehen 265 weg und 418 neu dazu. Wie viele leben danach dort?",
+            ],
+            kontrolle: { frage: "Zähle deine Ergebnisse aus c), d) und e) zusammen:", code: "1076" },
+            loesung:
+              "<p><b>a)</b> 344 863 <b>b)</b> 63 183 <b>c)</b> 300</p><p><b>d)</b> 640 − 189 = 451</p><p><b>e)</b> (235 + 165) − (120 − 45) = 400 − 75 = 325</p><p><b>f)</b> 4380 − 265 + 418 = 4533</p>",
+          },
+        ],
+      },
 
       /* ================= 4 Malediven: multiplizieren und dividieren ================= */
       baustelle("4.1 Produkt und Quotient", "a · b", 1, [V.begriffe]),
@@ -2151,7 +3169,7 @@
         st.schritte
           .filter(s => s.art == "training")
           .forEach(s => {
-            s.heft = heft[(THEMEN.nat.kapitel[i].eintrag || i + 1) - 1];
+            s.heft = heft[(s.eintrag || THEMEN.nat.kapitel[i].eintrag || i + 1) - 1];
             ANKERPLATZ.wo[s.was] = { heft: s.heft, uebe: ort(i, j, s) };
           }),
       ),

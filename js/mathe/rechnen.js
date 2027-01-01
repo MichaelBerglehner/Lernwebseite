@@ -12,7 +12,8 @@
    Bilder:
      RECHNEN.schrift({ z: [862, 1751], op: "+" })   fertige Rechnung mit Überträgen, op "−" mit Entbündeln
      RECHNEN.neben({ z: [862, 1751], op: "+" })     dieselbe Rechnung in einer Zeile
-     RECHNEN.mauer({ m, offen })                    Zahlenmauer, offene Steine bleiben leer
+     RECHNEN.mauer({ m, offen })                    Zahlenmauer, offene Steine bleiben leer. Mit quadrat: true ein Quadrat
+     RECHNEN.pfeile(36, 45)                         36 und 81 mit den Pfeilen + 45 und − 45
      RECHNEN.baum("(783 + 157) − 811", { leer: 1 }) Rechenbaum
 
    Antwortfelder für die Übungen, anzugeben als art:
@@ -146,9 +147,10 @@ const RECHNEN = (() => {
     );
   }
 
-  // Fertige Rechnung. merken: false lässt Überträge weg, leer: true auch das Ergebnis
-  function schrift({ z: L, op, kopf = true, merken = true, leer = false }) {
-    const a = ergebnis(L, op);
+  // Fertige Rechnung. merken: false lässt Überträge weg, leer: true auch das Ergebnis. da ist ein anderes Ergebnis, zum
+  // Beispiel ein falsches
+  function schrift({ z: L, op, kopf = true, merken = true, leer = false, da }) {
+    const a = da ?? ergebnis(L, op);
     const n = Math.max(lang(a), ...L.map(lang));
     const M = op == "+" ? merk(L) : [];
     const E = op == "−" && L.length == 2 ? entbuendelt(L[0], L[1]) : [];
@@ -183,10 +185,15 @@ const RECHNEN = (() => {
     return M;
   }
 
-  const steine = (M, f) =>
-    `<div class="ma-mauer" style="--n:${M[M.length - 1].length}">${M.map((R, r) => `<div>${R.map((x, c) => f(x, r, c)).join("")}</div>`).join("")}</div>`;
-  const mauer = ({ m, offen = [] }) =>
-    steine(m, (x, r, c) => `<span>${offen.includes(`${r},${c}`) ? "" : de(x)}</span>`);
+  const steine = (M, f, quadrat) =>
+    `<div class="ma-mauer${quadrat ? " ma-quadrat" : ""}" style="--n:${M[M.length - 1].length}">${M.map((R, r) => `<div>${R.map((x, c) => f(x, r, c)).join("")}</div>`).join("")}</div>`;
+  // quadrat: gleich lange Reihen ohne Versatz, für magische Quadrate
+  const mauer = ({ m, offen = [], quadrat }) =>
+    steine(m, (x, r, c) => `<span>${offen.includes(`${r},${c}`) ? "" : de(x)}</span>`, quadrat);
+
+  // Umkehrung: oben führt ein Pfeil mit + d nach rechts, unten einer mit − d zurück
+  const pfeile = (a, d) =>
+    `<svg class="ma-pfeile" viewBox="0 0 330 150" role="img" aria-label="${a} plus ${d} ist ${a + d}, und ${a + d} minus ${d} ist wieder ${a}"><g class="hin"><path d="M62 62Q165 6 268 62M259.5 48.3L268 62L251.9 62.3"/><text x="165" y="25">+ ${d}</text></g><g class="her"><path d="M268 92Q165 148 62 92M70.5 105.7L62 92L78.1 91.7"/><text x="165" y="145">− ${d}</text></g><text x="36" y="87">${a}</text><text x="294" y="87">${a + d}</text></svg>`;
 
   /* ---------- Rechenbaum ---------- */
   // Ausdruck in einen Baum verwandeln: { n } oder { op, l, r }
@@ -260,6 +267,7 @@ const RECHNEN = (() => {
     ganzeMauer,
     steine,
     mauer,
+    pfeile,
     lesen,
     baum,
     lang,

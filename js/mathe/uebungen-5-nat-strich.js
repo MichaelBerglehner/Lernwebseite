@@ -11,7 +11,14 @@
   const waehle = (L, rest = {}) => {
     const w = misch(L);
     const { x, ...t } = rest;
-    return { w, a: w.indexOf(L[0]), ...t, ...(x ? { x: x.map(([k, h]) => [w.indexOf(L[k]), h]) } : {}) };
+    const kurz = L.every(x => /^[\d\s()+−]+$/.test(x)); // Rechenausdrücke stehen nebeneinander
+    return {
+      w,
+      a: w.indexOf(L[0]),
+      kurz,
+      ...t,
+      ...(x ? { x: x.map(([k, h]) => [w.indexOf(L[k]), h]) } : {}),
+    };
   };
   const verschieden = L => new Set(L).size == L.length;
   // Typischer Fehler beim schriftlichen Rechnen
@@ -744,7 +751,7 @@
     );
     const w = ["Kommutativgesetz", "Assoziativgesetz", "Das stimmt gar nicht."];
     return {
-      f: `<span class="ma-term">${L[1]}</span> Welches Gesetz steckt dahinter?`,
+      f: `<span class="ma-term">${L[1]}</span><br>Welches Gesetz steckt dahinter?`,
       w,
       a: L[0],
       h: "Kommutativ heißt vertauschen, assoziativ heißt verbinden. Und achte auf das Rechenzeichen!",

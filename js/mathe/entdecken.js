@@ -16,6 +16,7 @@
      { art: "entdecken", was: "kette", wer: "ham", sagt: "…", kette: [Aufgabe, ...], ende: ["alba", "…"], schluss: "HTML" }
      Aufgabe wie in training.js. dann: ["deka", "…"] ändert danach die Sprechblase. */
 const ENTDECKEN = (() => {
+  const { fest } = MZ;
   const F = "bilder/mathe/figuren/";
   const WERK = {};
   const neu = (name, bau) => {
@@ -34,7 +35,7 @@ const ENTDECKEN = (() => {
     const B = {
       sag(wer, text) {
         el.querySelector(".ma-sprech img").src = `${F}${wer}.svg`;
-        el.querySelector(".ma-sprech p").innerHTML = text;
+        el.querySelector(".ma-sprech p").innerHTML = fest(text);
         passt();
       },
       tipp(text) {
@@ -68,18 +69,19 @@ const ENTDECKEN = (() => {
           );
           if (!ok && ++v < (t.versuche || 3)) {
             f.zeig(q, t, w);
-            echo.innerHTML = `<p class="ma-hinweis falsch">${x ? (typeof x[1] == "function" ? x[1](w) : x[1]) : t.h}</p>`;
+            echo.innerHTML = `<p class="ma-hinweis falsch">${fest(x ? (typeof x[1] == "function" ? x[1](w) : x[1]) : t.h)}</p>`;
             return passt();
           }
           zu = true;
           f.loese(q, t);
           tipp = "";
           q.querySelectorAll("input, button").forEach(b => (b.disabled = true));
-          echo.innerHTML = ok || t.l == "" ? "" : `<p class="ma-hinweis">${t.l || "So ist es richtig."}</p>`;
+          echo.innerHTML =
+            ok || t.l == "" ? "" : `<p class="ma-hinweis">${fest(t.l || "So ist es richtig.")}</p>`;
           danach?.(ok, w);
           passt();
         });
-        const i = q.querySelector("input");
+        const i = q.kaestchen?.[0] || q.querySelector("input");
         if (i && matchMedia("(hover:hover)").matches && el.closest(".folie:not([hidden])"))
           i.focus({ preventScroll: true });
         passt();
