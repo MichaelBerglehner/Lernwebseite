@@ -572,6 +572,20 @@ FORM = {
         ],
         [(0.18, 0.4), (0.5, 0.5), (0.82, 0.4)],
     ],
+    "ei": [
+        [
+            (0.5, 0.3),
+            (0.8, 0.35),
+            (0.9, 0.5),
+            (0.8, 0.65),
+            (0.5, 0.7),
+            (0.2, 0.65),
+            (0.1, 0.5),
+            (0.2, 0.35),
+            (0.5, 0.3),
+        ],
+    ],
+    "kreuz": [[(0.2, 0.2), (0.8, 0.8)], [(0.8, 0.2), (0.2, 0.8)]],
     "haus": [
         [(0.2, 0.85), (0.2, 0.45), (0.5, 0.15), (0.8, 0.45), (0.8, 0.85), (0.2, 0.85)],
         [(0.45, 0.85), (0.45, 0.6), (0.58, 0.6), (0.58, 0.85)],
@@ -687,15 +701,13 @@ def h9_7(l):
     l.s.wait_for_function("document.querySelector('.folie:not([hidden]) .ki').w.zahl('Wurst') == 5")
     l.knopf("2 Trainieren")
     l.ziel(1)
-    for i in range(40):
-        male(
-            l, ("haus", "ball", "knochen")[i % 3], (0.03 * (i % 4) - 0.05, 0.04 * (i % 3) - 0.04), 0.35 + 0.1 * (i % 6)
-        )
+    # Was der Tipp vorschlägt, soll spätestens nach ein paar Versuchen klappen
+    for i in range(12):
+        male(l, ("ei", "kreuz")[i % 2], (0.02 * (i % 4) - 0.03, 0), 1 - 0.06 * (i % 5))
         l.s.wait_for_timeout(120)
         if not l.offen():
             break
-        if i % 2:
-            l.knopf("Leeren")
+        l.knopf("Leeren")
     l.ziel(2)
 
 
@@ -1116,18 +1128,18 @@ class Spiel(Spielhand):
 def frei(s, u):
     wo = "KI-Labor ohne Aufgabe"
     w = lambda t: s.evaluate(f"(() => {{ const el = document.querySelector('.ki'), w = el.w; return {t} }})()")
-    datei = lambda p: s.locator('.kf-auf input[type="file"]').set_input_files(p)
+    datei = lambda p: s.locator('.kilab-auf input[type="file"]').set_input_files(p)
     s.goto("about:blank")
     s.goto(u)
-    L = s.locator(".kf-wahl button")
+    L = s.locator(".kilab-wahl button")
     pr(wo + ": acht Programme", L.count() == 8)
     for i in range(8):
         L.nth(i).click()
         s.wait_for_function("document.querySelector('.ki')?.w")
-        arten = s.locator(".kf-arten button").count() or 1
+        arten = s.locator(".kilab-arten button").count() or 1
         for j in range(arten):
             if arten > 1:
-                s.locator(".kf-arten button").nth(j).click()
+                s.locator(".kilab-arten button").nth(j).click()
                 s.wait_for_function("document.querySelector('.ki')?.w")
             s.wait_for_timeout(120)
             name = L.nth(i).inner_text() + f" {j + 1}"

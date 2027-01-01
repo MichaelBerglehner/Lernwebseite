@@ -118,7 +118,7 @@ THEMEN.i273.kapitel.push(
       { art: "ki", titel: "Überliste Kilian", min: 10, zusatz: "Für Schnelle", programm: "auge", text: "<p>Bring ihm <b>drei</b> Formen bei und such dann seine Schwächen.</p><p>Forschende haben einmal Aufkleber auf Stoppschilder geklebt. Eine KI hielt sie danach für Schilder zum Tempolimit.</p>", daten: { klassen: ["Knochen", "Ball", "Wurst"], quellen: ["malen"], mindestens: 4 },
         ziele: [
           { t: "Trainiere alle drei Formen.", wenn: w => w.trainiert > 0 && w.klassen.length == 3 },
-          { t: "Mal etwas, bei dem Kilian <b>unsicher</b> wird: unter 60 %.", wenn: w => w.unsicher > 0, tipp: "Eine Mischung hilft: ein Ball mit Zipfel, eine sehr dicke Wurst, ein halber Knochen." },
+          { t: "Mal etwas, bei dem Kilian <b>unsicher</b> wird: unter 60 %.", wenn: w => w.unsicher > 0, tipp: "Mal etwas zwischen zwei Formen, zum Beispiel ein Ei: halb Ball, halb Wurst. Auch ein Kreuz bringt ihn durcheinander." },
         ],
         loesung: async w => { await w.beispiele(5); w.trainiere(); for (let i = 1; i < 90 && !w.unsicher; i++) await w.schau(KI.Auge.kritzel(["herz", "haus", "stern"][i % 3], KI.wuerfel(i))); },
       },

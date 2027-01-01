@@ -386,7 +386,7 @@
 
   const q = x => document.querySelector(x);
   const feld = q(".ki-seite");
-  const leiste = q(".kf-wahl");
+  const leiste = q(".kilab-wahl");
   const esc = t =>
     String(t).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
   const art = {}; // je Programm die zuletzt gewählte Art
@@ -479,7 +479,7 @@
     }
     if (!el.isConnected) return; // schon weitergeklickt
     const datei = P.datei === nr;
-    const neben = `${P.arten.length > 1 ? `<div class="kf-arten">${P.arten.map(([n], i) => `<button type="button" data-nr="${i}" aria-pressed="${i == nr}">${esc(n)}</button>`).join("")}</div>` : ""}<h3>Probier aus</h3><ul class="kf-ideen">${P.ideen.map(t => `<li>${t}</li>`).join("")}</ul>${datei ? '<div class="kf-datei"><button type="button" data-d="sichern">Speichern</button><label class="kf-auf">Öffnen<input type="file" accept=".json,application/json"></label></div>' : ""}`;
+    const neben = `${P.arten.length > 1 ? `<div class="kilab-arten">${P.arten.map(([n], i) => `<button type="button" data-nr="${i}" aria-pressed="${i == nr}">${esc(n)}</button>`).join("")}</div>` : ""}<h3>Probier aus</h3><ul class="kilab-ideen">${P.ideen.map(t => `<li>${t}</li>`).join("")}</ul>${datei ? '<div class="kilab-datei"><button type="button" data-d="sichern">Speichern</button><label class="kilab-auf">Öffnen<input type="file" accept=".json,application/json"></label></div>' : ""}`;
     L = KILABOR(
       el,
       { programm: P.was, daten: P.arten[nr][1], text: `<p>${P.text}</p>`, frei: true },
@@ -497,7 +497,7 @@
     else if (k.dataset.d == "sichern") sichern();
   });
   feld.addEventListener("change", e => {
-    if (!e.target.matches('.kf-auf input[type="file"]')) return;
+    if (!e.target.matches('.kilab-auf input[type="file"]')) return;
     const [datei] = e.target.files;
     e.target.value = "";
     oeffnen(datei);

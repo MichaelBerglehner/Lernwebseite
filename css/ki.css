@@ -2816,14 +2816,14 @@ p.ki-klein {
 }
 
 /* ---------- Seite ki-labor.html: Reiter oben, Ideen links ---------- */
-.kf-wahl {
+.kilab-wahl {
   display: flex;
   flex: 1;
   gap: 6px;
   justify-content: center;
   margin: 0 10px;
 }
-.kf-wahl button {
+.kilab-wahl button {
   display: grid;
   justify-items: center;
   min-width: 0;
@@ -2838,53 +2838,53 @@ p.ki-klein {
     sans-serif;
   cursor: pointer;
 }
-.kf-wahl img {
+.kilab-wahl img {
   width: 36px;
   height: 36px;
 }
-.kf-wahl button:hover {
+.kilab-wahl button:hover {
   background: rgb(255 255 255 / 18%);
 }
-.kf-wahl button[aria-pressed="true"] {
+.kilab-wahl button[aria-pressed="true"] {
   border-color: var(--ink);
   background: #fff;
   color: var(--ink);
 }
-.kf-wahl button:focus-visible {
+.kilab-wahl button:focus-visible {
   outline: 3px solid #ffd21f;
   outline-offset: 2px;
 }
-.kf header.b {
+.kilab header.b {
   padding-inline: max(14px, calc((100vw - 1640px) / 2));
 }
-.kf .oben {
+.kilab .oben {
   max-width: none;
 }
-.kf-arten {
+.kilab-arten {
   display: grid;
   gap: 5px;
   margin: 4px 0 14px;
 }
-.inhalt .ki .kf-arten button {
+.inhalt .ki .kilab-arten button {
   min-height: 34px;
   padding: 3px 11px;
   text-align: left;
   font-size: 14.5px;
 }
-.ki .kf-ideen {
+.ki .kilab-ideen {
   margin: 6px 0 0;
   padding-left: 19px;
 }
-.ki .kf-ideen li {
+.ki .kilab-ideen li {
   margin: 0 0 6px;
 }
-.kf-datei {
+.kilab-datei {
   display: flex;
   flex-wrap: wrap;
   gap: 7px;
   margin-top: 14px;
 }
-.kf-auf {
+.kilab-auf {
   display: grid;
   place-items: center;
   min-height: 38px;
@@ -2895,14 +2895,14 @@ p.ki-klein {
   font-size: 15px;
   cursor: pointer;
 }
-.kf-auf:hover {
+.kilab-auf:hover {
   background: #eef7e6;
 }
-.kf-auf:focus-within {
+.kilab-auf:focus-within {
   outline: 3px solid #e08a00;
   outline-offset: 1px;
 }
-.kf-auf input {
+.kilab-auf input {
   position: absolute;
   width: 1px;
   height: 1px;
@@ -2910,20 +2910,20 @@ p.ki-klein {
 }
 
 @media (max-width: 1239px) {
-  .kf .oben h1 {
+  .kilab .oben h1 {
     font-size: 21px;
   }
-  .kf-wahl button {
+  .kilab-wahl button {
     padding-inline: 4px;
     font-size: 11.5px;
   }
 }
 
 @media (max-width: 1099px) {
-  .kf-wahl {
+  .kilab-wahl {
     gap: 2px;
   }
-  .kf-wahl button {
+  .kilab-wahl button {
     font-size: 10.5px;
   }
 }
@@ -2942,7 +2942,7 @@ p.ki-klein {
   }
 }
 @media (max-width: 899px) {
-  .kf-wahl {
+  .kilab-wahl {
     display: grid;
     flex: 1 0 100%;
     grid-template-columns: repeat(4, minmax(0, 1fr));
