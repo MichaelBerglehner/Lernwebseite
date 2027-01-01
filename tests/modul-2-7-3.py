@@ -60,6 +60,11 @@ LABOR = r"""() => {
   return A;
 }"""
 
+# So etwas darf nirgends im Text stehen: Reste aus dem Programm
+REST = r"""() => { const e = document.querySelector('.folie:not([hidden])') || document.body;
+  const T = e.innerText + [...e.querySelectorAll('[aria-label], [title], [alt], [placeholder]')].map(x => [x.ariaLabel, x.title, x.alt, x.placeholder].join(' ')).join(' ');
+  return T.match(/.{0,30}(\$\{|undefined|NaN|\[object|Infinity).{0,30}/)?.[0] || ''; }"""
+
 # Der beste Zug der Katze, wenn der Hund irgendwie zieht (oder wie der Professor mit dieser Tiefe)
 BESTER = r"""([b, h, f, tiefe, abwechslung]) => {
   const merk = new Map();
@@ -813,7 +818,7 @@ def dreh(l, soll):
     """Gewichte und Schwelle mit − und + einstellen: {"0": 1, "1": 1, "s": 2}"""
     for k, ziel in soll.items():
         for _ in range(20):
-            ist = l.js("return a == 's' ? w.schwelle : w.gewichte[+a]", k)
+            ist = l.js("const S = w.staende[w.aufgabe]; return a == 's' ? S.schwelle : S.gewichte[+a]", k)
             if ist == ziel:
                 break
             l.klick(f'[data-k="{k}.{1 if ist < ziel else -1}"]')
@@ -1221,6 +1226,11 @@ with sync_playwright() as p:
     if "texte" in TEILE:
         klagen = [x for x in angaben(s, "i273", SPIELE) if not x.endswith("nichts in Excel")] + s.evaluate(LABOR)
         pr("Angaben", not klagen, "\n  ".join(klagen))
+        for k, n in s.evaluate("THEMEN.i273.kapitel.flatMap((k, i) => k.schritte.map((x, j) => [i + 1, j + 1]))"):
+            if k in KAPITEL:
+                s.evaluate("h => (location.hash = h)", f"#10-i-i273-{k}/{n}")
+                s.wait_for_timeout(60)
+                pr(f"{k}/{n}: keine Programmreste im Text", not s.evaluate(REST), s.evaluate(REST))
     L = s.evaluate(
         "THEMEN.i273.kapitel.flatMap((k, i) => k.schritte.flatMap((x, j) => x.art == 'ki' ? [{ k: i + 1, n: j + 1, titel: x.titel, programm: x.programm, ziele: x.ziele.map(z => ({ frage: z.frage, antwort: z.antwort })) }] : []))"
     )
@@ -1255,6 +1265,7 @@ with sync_playwright() as p:
                     pr(wo + " läuft durch", False, str(e)[:700])
                     s.screenshot(path=f"{ORT}/fehler-{x['k']}-{x['n']}.png")
                 l.bild("ende")
+            pr(wo + ": keine Programmreste im Text", not s.evaluate(REST), s.evaluate(REST))
             pr(wo + ": keine Fehler im Browser", not fehler, fehler)
             fehler.clear()
     if "spiele" in TEILE:

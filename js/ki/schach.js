@@ -268,7 +268,7 @@ KI.PROGRAMME.schach = {
             : `<img src="${KISTAND.bild("kopf-" + bild)}" alt=""><p><b>${name}:</b> <span class="ki-spruch">${satz}</span></p>`,
       ).replace(
         '<span class="ki-luft">',
-        `${d.training && w.gegner == "naepfe" ? '<span class="ki-reiter"><button type="button" data-ansicht="nacht">Nachttraining</button><button type="button" data-ansicht="spiel">${d.wahl ? "Selbst spielen" : "Selbst gegen ihn spielen"}</button></span>' : ""}$&`,
+        `${d.training && w.gegner == "naepfe" ? `<span class="ki-reiter"><button type="button" data-ansicht="nacht">Nachttraining</button><button type="button" data-ansicht="spiel">${d.wahl ? "Selbst spielen" : "Selbst gegen ihn spielen"}</button></span>` : ""}$&`,
       )}<div class="ki-flaeche"></div>`;
       if (d.wahl) {
         q(".ki-gegnerwahl").value = w.gegner;

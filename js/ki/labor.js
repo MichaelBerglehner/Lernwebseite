@@ -57,11 +57,7 @@ const KILABOR = (el, s, { gut = () => {}, ort, neben = "" } = {}) => {
   };
   // Der nächste Klick räumt sie weg, auch ein Klick auf die Meldung selbst
   ["click", "change"].forEach(n =>
-    el.addEventListener(
-      n,
-      e => !meldung.hidden && e.target.closest(".ki-mitte") && W.melde(""),
-      true,
-    ),
+    el.addEventListener(n, e => !meldung.hidden && e.target.closest(".ki-mitte") && W.melde(""), true),
   );
   // Ein neuer Aufbau macht alle alten Uhren ungültig
   let lauf = 0;

@@ -335,6 +335,7 @@ KI.PROGRAMME.rudel = {
         ];
         if (!n || !um) return;
         e.preventDefault();
+        e.stopPropagation(); // sonst blättert die Seite um
         const i = +n.dataset.napf;
         w.setzeNapf(i, ...w.naepfe[i].map((v, j) => KI.klemme(v + um[j], 0, 10)));
         q(`[data-napf="${i}"]`).focus();
