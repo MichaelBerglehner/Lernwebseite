@@ -38,9 +38,10 @@ Die Seiten selbst liegen hier oben:
 | [`informatik.html`](informatik.html) | Informatik |
 | [`spiele.html`](spiele.html) | Lernspiele |
 | [`pruefungen.html`](pruefungen.html) | Abschlussprüfungen |
-| [`werkstatt.html`](werkstatt.html) | Blockwerkstatt, Python-Werkstatt, Vektorwerkstatt, Pixelwerkstatt und Webwerkstatt zum freien Arbeiten |
+| [`werkstatt.html`](werkstatt.html) | Blockwerkstatt, Python-Werkstatt, Netzlabor, Vektorwerkstatt, Pixelwerkstatt und Webwerkstatt zum freien Arbeiten |
 | [`blockwerkstatt.html`](blockwerkstatt.html) | Blockwerkstatt ohne Aufgabe: Ardubot, Strand, Disco und Schnecke |
 | [`pythonwerkstatt.html`](pythonwerkstatt.html) | Python-Werkstatt ohne Aufgabe: 14 Beispiele zum Umbauen, eigene Programme als Link verschicken, Struktogramme zeichnen |
+| [`netzlabor.html`](netzlabor.html) | Netzlabor ohne Aufgabe: Netzwerke bauen und ausprobieren, sechs Beispiele, Netze als Datei speichern und öffnen, Störungen suchen |
 | [`ardubot.html`](ardubot.html) | Ardubots vorbereiten, testen und einstellen. Für Lehrkräfte, der Link steht in Modul 1.2 unter den Kacheln. |
 | [`murmelbahn.html`](murmelbahn.html) | Murmelbahn vorbereiten: Zeichenblätter, Lösungen und Teile für den 3D-Drucker. Für Lehrkräfte, der Link steht in Modul 2.4.1 über den Kacheln. |
 | [`murmelrennen.html`](murmelrennen.html) | Murmelrennen vorbereiten: Konten bei Onshape, Planungsblätter, Druckdateien und Aufbau der Klassenbahn. Für Lehrkräfte, der Link steht in Modul 2.4.2 über den Kacheln. |
@@ -81,7 +82,7 @@ Die Seiten selbst liegen hier oben:
 | Spiele auf dem Leuchtfest in Modul 2.2.2 | [`inhalte/informatik/modul-2-2-2.js`](inhalte/informatik/modul-2-2-2.js): nach `daten` suchen. Was dort stehen kann, steht oben in [`werkzeuge-2-2-2.js`](js/werkzeuge/werkzeuge-2-2-2.js) und [`werkzeuge-2-2-2-daten.js`](js/werkzeuge/werkzeuge-2-2-2-daten.js) |
 | Webseite, Wünsche der Mäuse und Flughöhen in Modul 2.8.4 | [`js/geschichten/justina.js`](js/geschichten/justina.js): ganz oben `HOEHE`, `NEU` und `CREW`, darunter `seite` und `stil` |
 | Spiele mit den Mäusen in Modul 2.8.4 | [`inhalte/informatik/modul-2-8-4.js`](inhalte/informatik/modul-2-8-4.js): nach `justina-` suchen. Was hinter `daten` stehen kann, steht oben in [`werkzeuge-2-8-4.js`](js/werkzeuge/werkzeuge-2-8-4.js) |
-| Tier links neben den Aufgaben (Module 1.1 bis 1.9, 2.1.1, 2.2.1, 2.2.2, 2.4.1, 2.4.2, 2.4.6, 2.6.1, 2.8.4 und 2.8.5) | [`inhalte/informatik/`](inhalte/informatik): bei der Kachel oder beim Schritt hinter `figur`. Die Tiere liegen in [`bilder/figuren/`](bilder/figuren). |
+| Tier links neben den Aufgaben (Module 1.1 bis 1.9, 2.1.1, 2.2.1, 2.2.2, 2.4.1, 2.4.2, 2.4.6, 2.5.1, 2.6.1, 2.8.4 und 2.8.5) | [`inhalte/informatik/`](inhalte/informatik): bei der Kachel oder beim Schritt hinter `figur`. Die Tiere liegen in [`bilder/figuren/`](bilder/figuren). |
 | Link zur Webseite der Schule | [`index.html`](index.html): nach `gbr.m-bildung.de` suchen, die Adresse kommt dreimal vor |
 | Vögel und Nachricht in Modul 1.4 | [`js/geschichten/vogelpost.js`](js/geschichten/vogelpost.js): ganz oben `NACHRICHT` und `VOEGEL` |
 | Spiele, Dateien und Programme in Modul 1.8 | [`inhalte/informatik/modul-1-8.js`](inhalte/informatik/modul-1-8.js): nach `daten` suchen |
@@ -93,6 +94,9 @@ Die Seiten selbst liegen hier oben:
 | Kundschaft, Edis Klemmast und die Bauhilfen in Modul 2.4.6 | [`inhalte/informatik/kundschaft-2-4-6.js`](inhalte/informatik/kundschaft-2-4-6.js). Nach neuen Maßen müssen auch die Druckteile neu erzeugt werden, das macht am besten Claude. |
 | Fragen und Blätter in der Produktakte (Modul 2.4.6) | [`js/produkt/blaetter.js`](js/produkt/blaetter.js) |
 | Stationen im Erfinderwerk und was Edi sagt (Modul 2.4.6) | [`js/geschichten/edi.js`](js/geschichten/edi.js): ganz oben `STATIONEN` |
+| Aufgaben im Netzlabor (Modul 2.5.1) | [`inhalte/informatik/modul-2-5-1.js`](inhalte/informatik/modul-2-5-1.js) und [`modul-2-5-1-netze.js`](inhalte/informatik/modul-2-5-1-netze.js): nach `"netz"` suchen. Wie eine Aufgabe aufgebaut ist, steht in der [Anleitung daneben](inhalte/informatik/README.md). |
+| Plätze im Riff und was die Tiere sagen (Modul 2.5.1) | [`js/geschichten/annette.js`](js/geschichten/annette.js): ganz oben `PLAETZE` und `SAETZE` |
+| Fertige Netze auf der Seite „Netzlabor“ | [`inhalte/informatik/beispiele-2-5-1.js`](inhalte/informatik/beispiele-2-5-1.js) |
 | Projekte zur Auswahl in Modul 2.8.5: Ziele, Pakete, Bauhilfe | [`inhalte/informatik/auftraege-2-8-5.js`](inhalte/informatik/auftraege-2-8-5.js). Die Aushänge als PDF ändern sich nicht von selbst mit, die erzeugt am besten Claude neu. |
 | Fragen und Blätter in der Projektmappe (Modul 2.8.5) | [`js/projekt/blaetter.js`](js/projekt/blaetter.js) |
 | Kammern im Bau und was die Erdmännchen sagen (Modul 2.8.5) | [`js/geschichten/bau.js`](js/geschichten/bau.js): ganz oben `KAMMERN` |

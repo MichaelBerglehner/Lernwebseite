@@ -15,20 +15,129 @@ const ANNETTE = (() => {
   const F = "bilder/figuren/";
   const ORT = "netz251";
   const PLAETZE = [
-    { x: 10, y: 45, a: 14, b: 33, bild: "kopf-annette", name: "Annettes Werkstatt", antwort: "Werkstatt läuft!" },
+    {
+      x: 10,
+      y: 45,
+      a: 14,
+      b: 33,
+      bild: "kopf-annette",
+      name: "Annettes Werkstatt",
+      antwort: "Werkstatt läuft!",
+    },
     { x: 10.5, y: 80, a: 13, b: 50, von: 1, bild: "kopf-klaas", name: "Klaas’ Kabellager", antwort: "Moin!" },
-    { x: 25, y: 86, a: 14, b: 67, von: 2, bild: "kopf-nele", name: "Neles Wrack-Kino", antwort: "Ruhe, der Film läuft!" },
-    { x: 25, y: 60, a: 37, b: 42, von: 1, bild: "kopf-kurt", name: "Kurts Beißtest-Becken", antwort: "Mmpf. Kabel im Mund." },
+    {
+      x: 25,
+      y: 86,
+      a: 14,
+      b: 67,
+      von: 2,
+      bild: "kopf-nele",
+      name: "Neles Wrack-Kino",
+      antwort: "Ruhe, der Film läuft!",
+    },
+    {
+      x: 25,
+      y: 60,
+      a: 37,
+      b: 42,
+      von: 1,
+      bild: "kopf-kurt",
+      name: "Kurts Beißtest-Becken",
+      antwort: "Mmpf. Kabel im Mund.",
+    },
     { x: 26, y: 36, a: 37, b: 26, von: 1, bild: "kopf-pauline", name: "Paulines Echolot", antwort: "Pong!" },
-    { x: 39.5, y: 73, a: 36, b: 58, von: 4, bild: "kopf-ada", name: "Adas Ballsaal", antwort: "Nur mit Maske!" },
-    { x: 42, y: 47, a: 58, b: 37, von: 4, bild: "kopf-sven", name: "Svens Verteiler", antwort: "Anschluss 7, bitte." },
-    { x: 61, y: 32, a: 60, b: 21.5, von: 7, bild: "kopf-ruth", name: "Ruths Sandbank", antwort: "Hier geht’s lang!" },
-    { x: 55, y: 63, a: 58, b: 53, von: 7, bild: "kopf-pichler", name: "Amt für Adressen", antwort: "Bitte eine Nummer ziehen." },
-    { x: 67.5, y: 51, a: 57, b: 69, von: 9, bild: "kopf-dennis", name: "Dennis’ Auskunft", antwort: "Ach, du bist das!" },
-    { x: 62, y: 84, a: 36, b: 75, von: 9, bild: "kopf-muschel", name: "Muschelbank", antwort: "Moin im Riff!" },
-    { x: 46, y: 88, a: 14, b: 84, von: 11, bild: "paket", name: "Adas Packstation", antwort: "Vierfach verpackt!" },
-    { x: 50, y: 11, a: 37, b: 9, von: 8, art: "funk", bild: "kopf-waldemar", name: "Waldemars Mast", antwort: "Empfang: fünf Federn." },
-    { x: 91, y: 11, a: 88, b: 9, von: 8, art: "glas", bild: "schule", name: "GBR München", antwort: "Servus!" },
+    {
+      x: 39.5,
+      y: 73,
+      a: 36,
+      b: 58,
+      von: 4,
+      bild: "kopf-ada",
+      name: "Adas Ballsaal",
+      antwort: "Nur mit Maske!",
+    },
+    {
+      x: 42,
+      y: 47,
+      a: 58,
+      b: 37,
+      von: 4,
+      bild: "kopf-sven",
+      name: "Svens Verteiler",
+      antwort: "Anschluss 7, bitte.",
+    },
+    {
+      x: 61,
+      y: 32,
+      a: 60,
+      b: 21.5,
+      von: 7,
+      bild: "kopf-ruth",
+      name: "Ruths Sandbank",
+      antwort: "Hier geht’s lang!",
+    },
+    {
+      x: 55,
+      y: 63,
+      a: 58,
+      b: 53,
+      von: 7,
+      bild: "kopf-pichler",
+      name: "Amt für Adressen",
+      antwort: "Bitte eine Nummer ziehen.",
+    },
+    {
+      x: 67.5,
+      y: 51,
+      a: 57,
+      b: 69,
+      von: 9,
+      bild: "kopf-dennis",
+      name: "Dennis’ Auskunft",
+      antwort: "Ach, du bist das!",
+    },
+    {
+      x: 62,
+      y: 84,
+      a: 36,
+      b: 75,
+      von: 9,
+      bild: "kopf-muschel",
+      name: "Muschelbank",
+      antwort: "Moin im Riff!",
+    },
+    {
+      x: 46,
+      y: 88,
+      a: 14,
+      b: 84,
+      von: 11,
+      bild: "paket",
+      name: "Adas Packstation",
+      antwort: "Vierfach verpackt!",
+    },
+    {
+      x: 50,
+      y: 11,
+      a: 37,
+      b: 9,
+      von: 8,
+      art: "funk",
+      bild: "kopf-waldemar",
+      name: "Waldemars Mast",
+      antwort: "Empfang: fünf Federn.",
+    },
+    {
+      x: 91,
+      y: 11,
+      a: 88,
+      b: 9,
+      von: 8,
+      art: "glas",
+      bild: "schule",
+      name: "GBR München",
+      antwort: "Servus!",
+    },
   ];
   const N = PLAETZE.length;
   const SAETZE = [
@@ -36,7 +145,11 @@ const ANNETTE = (() => {
     ["ada", "Ada Pter", "Das erste Kabel liegt! Ich habe es kurz gestreichelt."],
     ["klaas", "Klaas Faser", "Kupfer, Glas oder Luft, Hauptsache, die Mütze sitzt."],
     ["sven", "Sven Witsch", "Im Kino ruckelt nichts mehr. Jetzt fällt auf, wie schlecht der Film ist."],
-    ["kurt", "Kurt Schluss", "Ich habe siebenmal zugebissen, und alle haben sich bedankt. Schönster Tag meines Lebens."],
+    [
+      "kurt",
+      "Kurt Schluss",
+      "Ich habe siebenmal zugebissen, und alle haben sich bedankt. Schönster Tag meines Lebens.",
+    ],
     ["pauline", "Pauline Ing.", "Ping! … Pong! Ich könnte das den ganzen Tag."],
     ["ada", "Ada Pter", "Der Maskenball war voll. In Saal 192.168.2 tanzte Kurt ganz allein."],
     ["sven", "Sven Witsch", "Ich merke mir jeden. Zwölf Arme, null Notizzettel."],
@@ -46,7 +159,11 @@ const ANNETTE = (() => {
     ["ada", "Ada Pter", "Die Muschelbank hatte schon drei Besucher. Zwei davon war ich."],
     ["ada", "Ada Pter", "Vier Umschläge, eine Nachricht und kein Klebeband mehr."],
     ["waldemar", "Waldemar Lan", "Nie wieder Flaschen schleppen. Mein Rücken sagt Danke."],
-    ["annette", "Annette Werk", "Vom Riff bis nach München. Alle acht Daumen hoch! Ach so, ich habe ja gar keine."],
+    [
+      "annette",
+      "Annette Werk",
+      "Vom Riff bis nach München. Alle acht Daumen hoch! Ach so, ich habe ja gar keine.",
+    ],
   ];
 
   /* ---------- Was im Netzlabor gebaut wurde ---------- */
@@ -84,12 +201,14 @@ const ANNETTE = (() => {
   };
   const plan = (da, hoch) => {
     const H = hoch ? 760 : 590;
-    return `<svg class="nt-plan ${hoch ? "hoch" : "breit"}" viewBox="0 0 ${hoch ? 500 : 1000} ${H}" preserveAspectRatio="none" aria-hidden="true">${PLAETZE.map((p, i) => {
-      if (!p.von) return "";
-      const d = weg(p, PLAETZE[p.von - 1], hoch, H);
-      const an = da[i] ? " an" : "";
-      return `<g class="${p.art || "kupfer"}${an}" data-k="${i}"><path class="rand" d="${d}"/><path class="ader" d="${d}"/></g>`;
-    }).join("")}</svg>`;
+    return `<svg class="nt-plan ${hoch ? "hoch" : "breit"}" viewBox="0 0 ${hoch ? 500 : 1000} ${H}" preserveAspectRatio="none" aria-hidden="true">${PLAETZE.map(
+      (p, i) => {
+        if (!p.von) return "";
+        const d = weg(p, PLAETZE[p.von - 1], hoch, H);
+        const an = da[i] ? " an" : "";
+        return `<g class="${p.art || "kupfer"}${an}" data-k="${i}"><path class="rand" d="${d}"/><path class="ader" d="${d}"/></g>`;
+      },
+    ).join("")}</svg>`;
   };
   const sag = (el, bild, text) => {
     const r = el.querySelector(".nt-rede");
@@ -102,7 +221,12 @@ const ANNETTE = (() => {
   function ping(el, G) {
     const da = PLAETZE.map((_, i) => i).filter(i => G.S.fertig[i]);
     const nr = ++laeuft;
-    if (!da.length) return sag(el, F + "pauline.svg", "<b>Pauline Ing.:</b> „Ping! … Hallo? … Noch ist niemand angeschlossen.“");
+    if (!da.length)
+      return sag(
+        el,
+        F + "pauline.svg",
+        "<b>Pauline Ing.:</b> „Ping! … Hallo? … Noch ist niemand angeschlossen.“",
+      );
     da.sort((a, b) => tiefe(a) - tiefe(b) || a - b);
     const ruhig = matchMedia("(prefers-reduced-motion: reduce)").matches;
     let n = 0;
@@ -111,7 +235,11 @@ const ANNETTE = (() => {
       el.querySelectorAll(".pong, .blitz").forEach(x => x.classList.remove("pong", "blitz"));
       if (n == da.length) {
         const alle = da.length == N;
-        return sag(el, F + "pauline.svg", `<b>Pauline Ing.:</b> „${da.length} von ${N} antworten. ${alle ? "Vom Riff bis nach München, kein einziges Paket verloren!" : `Es fehlen noch ${N - da.length}.`}“`);
+        return sag(
+          el,
+          F + "pauline.svg",
+          `<b>Pauline Ing.:</b> „${da.length} von ${N} antworten. ${alle ? "Vom Riff bis nach München, kein einziges Paket verloren!" : `Es fehlen noch ${N - da.length}.`}“`,
+        );
       }
       const i = da[n++],
         p = PLAETZE[i];
@@ -138,11 +266,18 @@ const ANNETTE = (() => {
       const hier = da.indexOf(false);
       const K = THEMEN.i251.kapitel;
       const [wer, name, satz] = SAETZE[n];
-      const weiter = hier < 0 ? "" : ` <a href="#${p}-i251-${hier + 1}">${n ? `Weiter mit Stunde ${hier + 1}` : "Los mit Stunde 1"}</a>`;
-      return `<div class="nt-rahmen"><div class="nt-szene${n == N ? " fertig" : ""}">${plan(da, false)}${plan(da, true)}${PLAETZE.map((q, i) => {
-        const lage = da[i] ? "angeschlossen" : i == hier ? "kommt als Nächstes" : "noch offen";
-        return `<a href="#${p}-i251-${i + 1}" data-k="${i}" class="nt-platz${da[i] ? " da" : i == hier ? " hier" : ""}" style="--x:${q.x}%;--y:${q.y}%;--a:${q.a}%;--b:${q.b}%" title="${i + 1}: ${K[i].titel}" aria-label="${i + 1}: ${K[i].titel}, ${q.name}, ${lage}">${da[i] ? `<img src="${B}${q.bild}.svg" alt="">` : ""}<b>${i + 1}</b></a>`;
-      }).join("")}<button type="button" class="laden nt-los">Ping!</button></div></div><div class="nt-rede" role="status"><img src="${F}${wer}.svg" alt=""><p><b>${name}:</b> „${satz}“${weiter}</p></div><div class="vb-unten"><div class="vb-text"><h3>Meer Netz!</h3><p>${
+      const weiter =
+        hier < 0
+          ? ""
+          : ` <a href="#${p}-i251-${hier + 1}">${n ? `Weiter mit Stunde ${hier + 1}` : "Los mit Stunde 1"}</a>`;
+      return `<div class="nt-rahmen"><div class="nt-szene${n == N ? " fertig" : ""}">${plan(da, false)}${plan(da, true)}${PLAETZE.map(
+        (q, i) => {
+          const lage = da[i] ? "angeschlossen" : i == hier ? "kommt als Nächstes" : "noch offen";
+          return `<a href="#${p}-i251-${i + 1}" data-k="${i}" class="nt-platz${da[i] ? " da" : i == hier ? " hier" : ""}" style="--x:${q.x}%;--y:${q.y}%;--a:${q.a}%;--b:${q.b}%" title="${i + 1}: ${K[i].titel}" aria-label="${i + 1}: ${K[i].titel}, ${q.name}, ${lage}">${da[i] ? `<img src="${B}${q.bild}.svg" alt="">` : ""}<b>${i + 1}</b></a>`;
+        },
+      ).join(
+        "",
+      )}<button type="button" class="laden nt-los">Ping!</button></div></div><div class="nt-rede" role="status"><img src="${F}${wer}.svg" alt=""><p><b>${name}:</b> „${satz}“${weiter}</p></div><div class="vb-unten"><div class="vb-text"><h3>Meer Netz!</h3><p>${
         n == N
           ? "14 Plätze, ein Netz und eine sehr stolze Krake. <b>Dein Betriebspraktikum ist geschafft!</b>"
           : n
@@ -183,7 +318,8 @@ const ANNETTE = (() => {
       knopf: "Praktikumszeugnis drucken",
       haus: "Meer Netz, Annette Werk, am Grund der Nordsee",
       titel: "Praktikumszeugnis",
-      satz: (z, N) => `hat in <b>${z} von ${N} Stunden</b> beim Aufbau des ersten Netzes in der Nordsee geholfen. Kein Kabel blieb unversorgt, kein Paket liegen.`,
+      satz: (z, N) =>
+        `hat in <b>${z} von ${N} Stunden</b> beim Aufbau des ersten Netzes in der Nordsee geholfen. Kein Kabel blieb unversorgt, kein Paket liegen.`,
       liste: [
         "Übertragungsmedien und Netzwerkgeräte auswählen und verbinden",
         "Topologien vergleichen und Übertragungszeiten berechnen",

@@ -28,6 +28,7 @@ Herr Berglehner hat ein Paket am 31.12.2026 am Computer in ByCS ausprobiert: Das
 | 8 | 2.8.5 IT-Projekt | [Vier im Bau](https://www.herrberglehner.de/lernpakete/lernpaket-2-8-5-vier-im-bau.zip) |
 | 9 | 2.1.1 Textverarbeitung I | [Pola bleibt cool](https://www.herrberglehner.de/lernpakete/lernpaket-2-1-1-pola-bleibt-cool.zip) |
 | 9 | 2.2.1 Tabellenkalkulation I | [Wiebke ist unschuldig](https://www.herrberglehner.de/lernpakete/lernpaket-2-2-1-wiebke-ist-unschuldig.zip) |
+| 9 II, IIIa, IIIb, 10 I | 2.5.1 Datennetze I | [Meer Netz](https://www.herrberglehner.de/lernpakete/lernpaket-2-5-1-meer-netz.zip) |
 | 9 I | 2.2.2 Tabellenkalkulation II | [Hulda passt auf](https://www.herrberglehner.de/lernpakete/lernpaket-2-2-2-hulda-passt-auf.zip) |
 | 9 | 2.6.1 Modellieren und Codieren von Algorithmen | [Pythia versteht dich](https://www.herrberglehner.de/lernpakete/lernpaket-2-6-1-pythia-versteht-dich.zip) |
 | 9 I | 2.4.6 Produktentwicklung | [Edi erfindet](https://www.herrberglehner.de/lernpakete/lernpaket-2-4-6-edi-erfindet.zip) |
@@ -58,7 +59,7 @@ Jede Kachel zählt gleich viel. Eine geschaffte Stunde zählt ganz, eine angefan
 ## Was wird gespeichert?
 
 - **Ja:** geschaffte Stunden, gelöste Aufgaben, die letzte Seite und was es im Modul zu sammeln gibt, zum Beispiel Stempel, Sterne, Tempo, die Programme für den Ardubot oder in 2.6.1 alle Python-Programme samt Projekt
-- **Nein:** Texte in den Antwortfeldern, Dateien aus Word, Excel und PowerPoint, Bilder und Webseiten aus den Werkstätten, eigene Bilder für den Museumssaal (1.5), die Produktakte (2.4.6) und die Projektmappe (2.8.5). Solche Dateien speichern die Kinder wie bisher selbst.
+- **Nein:** Texte in den Antwortfeldern, Dateien aus Word, Excel und PowerPoint, Bilder und Webseiten aus den Werkstätten, eigene Bilder für den Museumssaal (1.5), die Produktakte (2.4.6), halb fertige Netze aus dem Netzlabor (2.5.1) und die Projektmappe (2.8.5). Solche Dateien speichern die Kinder wie bisher selbst.
 
 ## Gut zu wissen
 

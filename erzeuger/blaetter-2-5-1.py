@@ -19,7 +19,9 @@ _s.loader.exec_module(_m)
 drucke, fuss, kopf, tabelle = (getattr(_m, n) for n in ("drucke", "fuss", "kopf", "tabelle"))
 
 c = lambda t: f"<code>{t}</code>"
-bild = lambda n, h: f'<img src="file://{SEITE}bilder/netz/{n}.svg" alt="" style="height:{h}mm;display:block;margin:0 auto">'
+bild = (
+    lambda n, h: f'<img src="file://{SEITE}bilder/netz/{n}.svg" alt="" style="height:{h}mm;display:block;margin:0 auto">'
+)
 
 GERAETE = [
     ("pc", "Endgerät", "PC, Laptop, Tablet, Drucker, Server: Hier sitzt jemand, oder hier wird etwas angeboten."),
@@ -69,8 +71,15 @@ def seite_1(P):
         f'<div style="display:grid;grid-template-columns:15mm 1fr;gap:2.5mm;align-items:center"><div>{p}</div><p><b>{n}</b> {t}</p></div>'
         for p, (_, n, t) in zip(P, GERAETE)
     )
-    zahl = lambda t, f: f'<b style="display:inline-block;min-width:13mm;padding:.6mm 1mm;border-radius:1mm;text-align:center;background:{f};font:700 11pt Liberation Mono,monospace">{t}</b>'
-    reihe = lambda a, n, was: "".join(zahl(x, "#ffe17a" if i < n else "#cfe8ff") + (" " if i < 3 else "") for i, x in enumerate(a.split("."))) + f' <span style="margin-left:2mm">{was}</span>'
+    zahl = (
+        lambda t, f: f'<b style="display:inline-block;min-width:13mm;padding:.6mm 1mm;border-radius:1mm;text-align:center;background:{f};font:700 11pt Liberation Mono,monospace">{t}</b>'
+    )
+    reihe = (
+        lambda a, n, was: "".join(
+            zahl(x, "#ffe17a" if i < n else "#cfe8ff") + (" " if i < 3 else "") for i, x in enumerate(a.split("."))
+        )
+        + f' <span style="margin-left:2mm">{was}</span>'
+    )
     return f"""<section>{kopf("Annettes Spickzettel", "Kabel, Geräte und Adressen", "annette", "b")}
 <div><h2>Worüber reisen die Daten?</h2>{tabelle(("Medium", "Signal", "Reichweite", "Gut zu wissen"), MEDIEN, (30, 36, 36, None))}</div>
 <div class="karte blau"><h2>Wer macht was?</h2><div style="display:grid;grid-template-columns:1fr 1fr;gap:2mm 6mm">{geraete}</div></div>

@@ -8,12 +8,13 @@ Diese Dateien machen aus den Inhalten die fertigen Seiten. Oben in jeder Datei s
 | `tippen/` | der Tippberg in Modul 1.1 und der Tipptest |
 | `bloecke/` | Modul 1.2: Blockwerkstatt mit Python-Ansicht, virtueller und echter Ardubot, Ardubot-Führerschein |
 | `python/` | Modul 2.6.1: die Python-Werkstatt mit eigenem Python, Schildkröte, Futterroboter und Terrarium, dazu Struktogramme |
+| `netz/` | Modul 2.5.1: das Netzlabor, eine Simulation von Netzwerken mit Kabeln, WLAN, Switch, Router, DHCP, DNS, Web und E-Mail |
 | `praesentation/` | Modul 1.7: Aufträge in PowerPoint mit Folien-Check, Straßenbahnlinie über den Kacheln |
 | `textverarbeitung/` | Module 1.3 und 2.1.1: Aufträge in Word mit Word-Check, PDF-Check. Dazu Schaukasten und Tempokurve über den Kacheln von Modul 1.3 |
 | `tabelle/` | Module 2.2.1 und 2.2.2: rechnet wie Excel, liest Excel-Dateien, prüft sie mit dem Excel-Check und zeichnet Datenflussdiagramme und Struktogramme |
 | `bilder/` | Modul 1.5: die Pixakothek mit Museumssaal und Ermittlungsakte über den Kacheln |
 | `rechner/` | Modul 1.8: das Café Kabelsalat mit dem eigenen PC über den Kacheln, Modellrechner, Dateimanager |
-| `geschichten/` | Module 1.4, 1.6, 1.9, 2.1.1, 2.2.1, 2.2.2, 2.4.1, 2.4.2, 2.4.6, 2.6.1, 2.8.4 und 2.8.5: die Vogelpost, die Bienen-AG, der digitale Dschungel, die Eisdiele Kalte Flosse, der Gerichtssaal unterm Apfelbaum, das Leuchtfest an der Isar, die Murmelbahn, das Murmelrennen, das Erfinderwerk, die Reptilienstation, die Weltraum-AG der Mäuse und der Bau der Erdmännchen über den Kacheln |
+| `geschichten/` | Module 1.4, 1.6, 1.9, 2.1.1, 2.2.1, 2.2.2, 2.4.1, 2.4.2, 2.4.6, 2.5.1, 2.6.1, 2.8.4 und 2.8.5: die Vogelpost, die Bienen-AG, der digitale Dschungel, die Eisdiele Kalte Flosse, der Gerichtssaal unterm Apfelbaum, das Leuchtfest an der Isar, die Murmelbahn, das Murmelrennen, das Erfinderwerk, das Netz in der Nordsee, die Reptilienstation, die Weltraum-AG der Mäuse und der Bau der Erdmännchen über den Kacheln |
 | `zeichnen/` | Modul 2.4.1: rechnet eckige Körper aus und zeichnet Raumbilder, Ansichten und Dreitafelbilder |
 | `projekt/` | Modul 2.8.5: die Projektmappe mit allen Blättern und das Prägewerk für den 3D-Drucker |
 | `produkt/` | Modul 2.4.6: die Produktakte mit allen Blättern und das Plakat |
@@ -106,6 +107,25 @@ Pythia versteht echtes Python, aber ohne Installation und ohne Internet: Alles h
 
 **Neuer Befehl für Happs, Hilde oder das Terrarium:** In `buehne.js` bei `PY.module` eintragen, die Erklärung für den Plan bei `RUF` in `plan.js`.
 
+## netz
+
+| Datei | Aufgabe |
+| --- | --- |
+| `aufgabe.js` | kommt mit der Seite und lädt den Rest erst, wenn jemand eine Kachel mit dem Netzlabor öffnet. Oben stehen alle Angaben für eine Aufgabe |
+| `kern.js` | die Simulation: Adressen, Kabel, Switch, Router, WLAN, ARP, DHCP, DNS, TCP, Webseiten und E-Mail. Kommt ohne Webseite aus |
+| `paket.js` | erklärt jedes Paket in einem Satz und zerlegt es in seine Schichten |
+| `befehle.js` | die Befehlszeile: `ping`, `ipconfig`, `arp`, `tracert`, `nslookup`, `route`, `hostname`, `help` |
+| `pruefen.js` | Ist ein Auftrag erledigt? Oben stehen alle Prüfungen, zum Beispiel `erreicht: ["Ada", "Klaas"]` |
+| `bilder.js` | zeichnet die Geräte |
+| `fenster.js` | das Fenster eines Geräts mit seinen Reitern: Adresse, Anschlüsse, WLAN, Befehle, Browser, E-Mail, Dienste, Tabelle, Mitschrift |
+| `labor.js` | der Rahmen: Zeichenfläche, Auftrag, Kabel stecken, Pakete fahren lassen, Paketlupe, Rückgängig |
+| `stoerung.js` | Kurt baut auf der freien Seite Fehler ein und merkt, wann alles wieder läuft |
+| `frei.js` | Seite `netzlabor.html`: Beispiele, Netze als Datei, Störungen |
+
+**So genau ist die Simulation:** Ein Ping fragt erst mit ARP nach der MAC-Adresse, Switches lernen mit, Router ziehen die TTL herunter, DHCP läuft über Discover, Offer, Request und Ack. Es fehlen NAT, Firewall und Verschlüsselung, die gehören zu Modul 2.5.2.
+
+**Neuer Befehl:** In `befehle.js` eintragen. **Neue Störung:** In `stoerung.js` bei `stellen` eine Zeile mit dem Satz für die Auflösung und der Änderung ergänzen. `node tests/netz.js` rechnet danach alles nach.
+
 ## praesentation
 
 | Datei | Aufgabe |
@@ -179,13 +199,14 @@ Pythia versteht echtes Python, aber ohne Installation und ohne Internet: Alles h
 | `murmelbahn.js` | Modul 2.4.1: die Bahn aus 14 Teilen, erst als Bauplan, dann aus Holz, „Murmel los!“, Burgis Bautagebuch und der Meisterbrief |
 | `filomena.js` | Modul 2.4.2: die Rennstrecke am Olympiaberg mit 14 Teilen, „Rennen starten“ mit vier Murmeln, Filomenas Spinnbuch und das Faden-Diplom |
 | `edi.js` | Modul 2.4.6: das Erfinderwerk mit 14 Stationen am Fließband, „Band läuft!“ mit dem Einfall, der zum Produkt wird, der Stand des eigenen Produkts und das Erfinderpatent |
+| `annette.js` | Modul 2.5.1: das wachsende Netz mit 14 Plätzen vom Riff bis München, „Ping!“, das alle angeschlossenen Plätze antworten lässt, und das Praktikumszeugnis |
 | `pythia.js` | Modul 2.6.1: die Reptilienstation mit 14 Terrarien, das Programm `station.py`, „Nachtschicht!“, Eckis Käfersammlung und das Diplom in Schlangensprache |
 | `justina.js` | Modul 2.8.4: die Webseite der Mäuse, die mit jeder Stunde ein Stück HTML oder CSS dazubekommt (Knopf `</>` zeigt den Code), die fünf Mäuse mit ihren Wünschen, „Testflug!“ vom Schulhof bis zum Mond und das Diplom |
 | `bau.js` | Modul 2.8.5: der Bau mit 14 Kammern, „Wachwechsel!“ mit vier Erdmännchen, die Tafel mit dem eigenen Projekt und die Urkunde |
 
-**Zeichen leichter oder schwerer verdienen:** In `geschichte.js` steht `GENUG = 0.7`. So viel muss man in einer Stunde lösen, damit sie zählt. Ab wann es die Urkunde gibt, steht in `vogelpost.js`, `bienen.js`, `dschungel.js`, `pola.js`, `wiebke.js`, `hulda.js` und `justina.js` bei `urkunde` hinter `ab`, in `murmelbahn.js`, `filomena.js`, `edi.js`, `pythia.js` und `bau.js` bei `AB`.
+**Zeichen leichter oder schwerer verdienen:** In `geschichte.js` steht `GENUG = 0.7`. So viel muss man in einer Stunde lösen, damit sie zählt. Ab wann es die Urkunde gibt, steht in `vogelpost.js`, `bienen.js`, `dschungel.js`, `pola.js`, `wiebke.js`, `hulda.js`, `annette.js` und `justina.js` bei `urkunde` hinter `ab`, in `murmelbahn.js`, `filomena.js`, `edi.js`, `pythia.js` und `bau.js` bei `AB`.
 
-**Was ein Tier am Ende sagt:** In `vogelpost.js` bei `VOEGEL`, in `bienen.js` bei `KACHELN`, in `dschungel.js` bei `TIERE`, in `pola.js` bei `SORTEN` und `GAESTE`, in `wiebke.js` bei `BEWEISE` und `REDEN`, in `hulda.js` bei `RATEN` und `REDEN`, in `murmelbahn.js` und `filomena.js` bei `TEILE`, in `edi.js` bei `STATIONEN`, in `pythia.js` bei `TERRARIEN`, in `justina.js` bei `NEU`, in `bau.js` bei `KAMMERN`. Dort stehen auch die Zettel am Schwarzen Brett, die Nachrichten an Flo, das Bautagebuch und das Spinnbuch.
+**Was ein Tier am Ende sagt:** In `vogelpost.js` bei `VOEGEL`, in `bienen.js` bei `KACHELN`, in `dschungel.js` bei `TIERE`, in `pola.js` bei `SORTEN` und `GAESTE`, in `wiebke.js` bei `BEWEISE` und `REDEN`, in `hulda.js` bei `RATEN` und `REDEN`, in `murmelbahn.js` und `filomena.js` bei `TEILE`, in `edi.js` bei `STATIONEN`, in `annette.js` bei `PLAETZE`, in `pythia.js` bei `TERRARIEN`, in `justina.js` bei `NEU`, in `bau.js` bei `KAMMERN`. Dort stehen auch die Zettel am Schwarzen Brett, die Nachrichten an Flo, das Bautagebuch und das Spinnbuch.
 
 ## zeichnen
 

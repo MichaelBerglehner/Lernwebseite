@@ -128,7 +128,9 @@
   border: 2.5px solid #11181b;
   border-radius: 50%;
   background: #dfe9ed;
-  font: 700 max(13px, 1.55cqw) / 1 Poppins, sans-serif;
+  font:
+    700 max(13px, 1.55cqw) / 1 Poppins,
+    sans-serif;
 }
 
 .nt-platz:not(.da) b {

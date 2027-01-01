@@ -20,7 +20,8 @@ const NETZSPIEL = {
       M = maske.split(".");
     return M.every((m, i) => (A[i] & m) == (B[i] & m));
   },
-  tempo: m => (m >= 1000 ? (m / 1000).toLocaleString("de-DE") + " Gbit/s" : m.toLocaleString("de-DE") + " Mbit/s"),
+  tempo: m =>
+    m >= 1000 ? (m / 1000).toLocaleString("de-DE") + " Gbit/s" : m.toLocaleString("de-DE") + " Mbit/s",
   wackel(e) {
     e.classList.remove("nz-wackel");
     void e.offsetWidth;
@@ -31,8 +32,14 @@ const NETZSPIEL = {
 /* ---------- Acht Adern, acht Arme ---------- */
 {
   const ADERN = [
-    ["weiß-orange", "#f08a1d", 1], ["orange", "#f08a1d"], ["weiß-grün", "#35a853", 1], ["blau", "#2f6fd0"],
-    ["weiß-blau", "#2f6fd0", 1], ["grün", "#35a853"], ["weiß-braun", "#8a5a2b", 1], ["braun", "#8a5a2b"],
+    ["weiß-orange", "#f08a1d", 1],
+    ["orange", "#f08a1d"],
+    ["weiß-grün", "#35a853", 1],
+    ["blau", "#2f6fd0"],
+    ["weiß-blau", "#2f6fd0", 1],
+    ["grün", "#35a853"],
+    ["weiß-braun", "#8a5a2b", 1],
+    ["braun", "#8a5a2b"],
   ];
   const farbe = ([, f, s]) => (s ? `repeating-linear-gradient(0deg, #fff 0 9px, ${f} 9px 15px)` : f);
   SPIELKASTEN("nz", "aderspiel", {
@@ -54,16 +61,27 @@ const NETZSPIEL = {
           k.melde(satz, "ja");
           return k.weiter("Weiter", runde);
         }
-        k.melde(`${satz} ${k.sterne(1 - fehler / 12)} ${d.ende || "Dieses Kabel würde Annette sofort verlegen."}`, "ja");
+        k.melde(
+          `${satz} ${k.sterne(1 - fehler / 12)} ${d.ende || "Dieses Kabel würde Annette sofort verlegen."}`,
+          "ja",
+        );
         gut();
       };
       const stecken = r => {
         let n = 0;
-        q(".nz-adern").innerHTML = `${r.hilfe ? `<div class="nz-armband"><img src="bilder/netz/krake.svg" alt=""><ol>${ADERN.map(a => `<li><i style="background:${farbe(a)}"></i></li>`).join("")}</ol><p>So trägt Annette ihre Armbänder.</p></div>` : ""}<div class="nz-stecker"><div class="nz-nase"></div><ol>${ADERN.map((_, j) => `<li><i></i><b>${j + 1}</b></li>`).join("")}</ol></div><div class="nz-bund">${k
-          .misch(ADERN.map((_, j) => j))
-          .map(j => `<button type="button" data-a="${j}"><i style="background:${farbe(ADERN[j])}"></i>${ADERN[j][0]}</button>`)
-          .join("")}</div>`;
-        k.melde(r.hilfe ? "Steck die Adern von links nach rechts ein. Annette zeigt dir die Reihenfolge." : "Jetzt ohne Annette. Welche Ader kommt an Platz 1?");
+        q(".nz-adern").innerHTML =
+          `${r.hilfe ? `<div class="nz-armband"><img src="bilder/netz/krake.svg" alt=""><ol>${ADERN.map(a => `<li><i style="background:${farbe(a)}"></i></li>`).join("")}</ol><p>So trägt Annette ihre Armbänder.</p></div>` : ""}<div class="nz-stecker"><div class="nz-nase"></div><ol>${ADERN.map((_, j) => `<li><i></i><b>${j + 1}</b></li>`).join("")}</ol></div><div class="nz-bund">${k
+            .misch(ADERN.map((_, j) => j))
+            .map(
+              j =>
+                `<button type="button" data-a="${j}"><i style="background:${farbe(ADERN[j])}"></i>${ADERN[j][0]}</button>`,
+            )
+            .join("")}</div>`;
+        k.melde(
+          r.hilfe
+            ? "Steck die Adern von links nach rechts ein. Annette zeigt dir die Reihenfolge."
+            : "Jetzt ohne Annette. Welche Ader kommt an Platz 1?",
+        );
         q(".nz-bund").onclick = e => {
           const b = e.target.closest("button");
           if (!b || b.disabled) return;
@@ -71,7 +89,12 @@ const NETZSPIEL = {
           if (a != n) {
             fehler++;
             NETZSPIEL.wackel(b);
-            return k.melde(ADERN[a][2] != ADERN[n][2] ? `An Platz ${n + 1} gehört eine ${ADERN[n][2] ? "weiß gestreifte" : "einfarbige"} Ader.` : `${ADERN[a][0]} kommt später. Platz ${n + 1} ist ${ADERN[n][0].replace("weiß-", "weiß und ")}.`, "nein");
+            return k.melde(
+              ADERN[a][2] != ADERN[n][2]
+                ? `An Platz ${n + 1} gehört eine ${ADERN[n][2] ? "weiß gestreifte" : "einfarbige"} Ader.`
+                : `${ADERN[a][0]} kommt später. Platz ${n + 1} ist ${ADERN[n][0].replace("weiß-", "weiß und ")}.`,
+              "nein",
+            );
           }
           b.disabled = true;
           const p = q(".nz-stecker ol").children[n];
@@ -84,10 +107,17 @@ const NETZSPIEL = {
         };
       };
       const tester = r => {
-        const reihe = s => `<ol data-s="${s}">${ADERN.map((_, j) => `<li><i></i><b>${j + 1}</b></li>`).join("")}</ol>`;
-        q(".nz-adern").innerHTML = `<div class="nz-tester"><div><b>Anfang des Kabels</b>${reihe("v")}</div><button type="button" class="nz-los">Test starten</button><div><b>Ende des Kabels</b>${reihe("h")}</div></div><div class="nz-wahl" hidden>${r.wahl.map((w, j) => `<button type="button" data-w="${j}">${w.replace(/^\*/, "")}</button>`).join("")}</div>`;
-        k.melde("Der Tester schickt Strom durch eine Ader nach der anderen. Schau, welche Lämpchen leuchten.");
-        const an = (s, j) => q(`[data-s="${s}"]`).querySelectorAll("li").forEach((l, x) => l.classList.toggle("an", x == j - 1));
+        const reihe = s =>
+          `<ol data-s="${s}">${ADERN.map((_, j) => `<li><i></i><b>${j + 1}</b></li>`).join("")}</ol>`;
+        q(".nz-adern").innerHTML =
+          `<div class="nz-tester"><div><b>Anfang des Kabels</b>${reihe("v")}</div><button type="button" class="nz-los">Test starten</button><div><b>Ende des Kabels</b>${reihe("h")}</div></div><div class="nz-wahl" hidden>${r.wahl.map((w, j) => `<button type="button" data-w="${j}">${w.replace(/^\*/, "")}</button>`).join("")}</div>`;
+        k.melde(
+          "Der Tester schickt Strom durch eine Ader nach der anderen. Schau, welche Lämpchen leuchten.",
+        );
+        const an = (s, j) =>
+          q(`[data-s="${s}"]`)
+            .querySelectorAll("li")
+            .forEach((l, x) => l.classList.toggle("an", x == j - 1));
         let lauf = 0;
         q(".nz-los").onclick = () => {
           const nr = ++lauf;
@@ -114,7 +144,10 @@ const NETZSPIEL = {
           if (!r.wahl[b.dataset.w].startsWith("*")) {
             fehler++;
             b.classList.add("nein");
-            return k.melde("Das ist es nicht. Starte den Test noch einmal und vergleiche die Nummern.", "nein");
+            return k.melde(
+              "Das ist es nicht. Starte den Test noch einmal und vergleiche die Nummern.",
+              "nein",
+            );
           }
           b.classList.add("ja");
           el.querySelectorAll(".nz-wahl button").forEach(x => (x.disabled = true));
@@ -147,7 +180,8 @@ SPIELKASTEN("nz", "engpass", {
       const M = r.strecken.map(s => s[1]);
       const min = Math.min(...M),
         eng = M.indexOf(min);
-      q(".nz-eng").innerHTML = `<div class="nz-rand"><b>${r.von}</b></div>${r.strecken.map(([n, m], j) => `<button type="button" class="nz-rohr" data-j="${j}"><span>${n}</span><i style="--dick:${Math.round(12 + Math.log10(m) * 15)}px;--zeit:${(3.4 - Math.log10(m) * 0.6).toFixed(2)}s"><em></em></i><b>${NETZSPIEL.tempo(m)}</b></button>`).join("")}<div class="nz-rand"><b>${r.nach}</b></div>`;
+      q(".nz-eng").innerHTML =
+        `<div class="nz-rand"><b>${r.von}</b></div>${r.strecken.map(([n, m], j) => `<button type="button" class="nz-rohr" data-j="${j}"><span>${n}</span><i style="--dick:${Math.round(12 + Math.log10(m) * 15)}px;--zeit:${(3.4 - Math.log10(m) * 0.6).toFixed(2)}s"><em></em></i><b>${NETZSPIEL.tempo(m)}</b></button>`).join("")}<div class="nz-rand"><b>${r.nach}</b></div>`;
       q(".nz-wahl").hidden = true;
       k.melde(r.frage || "Tippe auf die Stelle, an der es sich staut.");
       q(".nz-eng").onclick = e => {
@@ -156,13 +190,18 @@ SPIELKASTEN("nz", "engpass", {
         if (+b.dataset.j != eng) {
           fehler++;
           NETZSPIEL.wackel(b);
-          return k.melde(`Hier passen ${NETZSPIEL.tempo(M[b.dataset.j])} durch. Es gibt eine engere Stelle.`, "nein");
+          return k.melde(
+            `Hier passen ${NETZSPIEL.tempo(M[b.dataset.j])} durch. Es gibt eine engere Stelle.`,
+            "nein",
+          );
         }
         q(".nz-eng").onclick = null;
         b.classList.add("stau");
         const falsch = [Math.max(...M), M.reduce((a, c) => a + c, 0)];
         const W = k.misch([...new Set([min, ...falsch])]);
-        q(".nz-wahl").innerHTML = W.map(w => `<button type="button" data-m="${w}">höchstens ${NETZSPIEL.tempo(w)}</button>`).join("");
+        q(".nz-wahl").innerHTML = W.map(
+          w => `<button type="button" data-m="${w}">höchstens ${NETZSPIEL.tempo(w)}</button>`,
+        ).join("");
         q(".nz-wahl").hidden = false;
         k.melde(`Richtig, das ist der Engpass. Wie viel kommt bei „${r.nach}“ an?`, "ja");
         k.passt();
@@ -195,11 +234,78 @@ SPIELKASTEN("nz", "engpass", {
 {
   // Plätze auf einer Fläche von 600 x 330. Namen ohne Gesicht sind Verteiler oder Anschlüsse am Buskabel. kurt: Da schwimmt er
   const PLAENE = {
-    stern: { kurt: [385, 90], n: { Ada: [90, 62], Klaas: [300, 42], Pauline: [510, 62], Dennis: [140, 258], Nele: [460, 258], Sven: [300, 180] }, k: ["Ada|Sven", "Klaas|Sven", "Pauline|Sven", "Dennis|Sven", "Nele|Sven"] },
-    bus: { kurt: [320, 250], n: { Ada: [85, 62], Klaas: [215, 262], Pauline: [330, 62], Dennis: [430, 262], Nele: [530, 62], a: [85, 165], b: [215, 165], c: [330, 165], d: [430, 165], e: [530, 165] }, k: ["Ada|a", "Klaas|b", "Pauline|c", "Dennis|d", "Nele|e", "a|b", "b|c", "c|d", "d|e"], bus: true },
-    ring: { kurt: [320, 150], n: { Ada: [300, 42], Klaas: [500, 120], Pauline: [420, 260], Dennis: [180, 260], Nele: [100, 120] }, k: ["Ada|Klaas", "Klaas|Pauline", "Pauline|Dennis", "Dennis|Nele", "Nele|Ada"] },
-    baum: { kurt: [320, 205], n: { Ada: [75, 262], Klaas: [215, 262], Pauline: [395, 262], Dennis: [535, 262], Nele: [500, 48], Sven: [145, 160], Svenja: [465, 160], Oben: [300, 50] }, k: ["Ada|Sven", "Klaas|Sven", "Pauline|Svenja", "Dennis|Svenja", "Sven|Oben", "Svenja|Oben", "Nele|Oben"] },
-    vermascht: { kurt: [205, 95], n: { Ada: [110, 48], Klaas: [490, 48], Pauline: [535, 200], Dennis: [300, 262], Nele: [65, 200] }, k: ["Ada|Klaas", "Ada|Pauline", "Ada|Dennis", "Ada|Nele", "Klaas|Pauline", "Klaas|Dennis", "Klaas|Nele", "Pauline|Dennis", "Pauline|Nele", "Dennis|Nele"] },
+    stern: {
+      kurt: [385, 90],
+      n: {
+        Ada: [90, 62],
+        Klaas: [300, 42],
+        Pauline: [510, 62],
+        Dennis: [140, 258],
+        Nele: [460, 258],
+        Sven: [300, 180],
+      },
+      k: ["Ada|Sven", "Klaas|Sven", "Pauline|Sven", "Dennis|Sven", "Nele|Sven"],
+    },
+    bus: {
+      kurt: [320, 250],
+      n: {
+        Ada: [85, 62],
+        Klaas: [215, 262],
+        Pauline: [330, 62],
+        Dennis: [430, 262],
+        Nele: [530, 62],
+        a: [85, 165],
+        b: [215, 165],
+        c: [330, 165],
+        d: [430, 165],
+        e: [530, 165],
+      },
+      k: ["Ada|a", "Klaas|b", "Pauline|c", "Dennis|d", "Nele|e", "a|b", "b|c", "c|d", "d|e"],
+      bus: true,
+    },
+    ring: {
+      kurt: [320, 150],
+      n: { Ada: [300, 42], Klaas: [500, 120], Pauline: [420, 260], Dennis: [180, 260], Nele: [100, 120] },
+      k: ["Ada|Klaas", "Klaas|Pauline", "Pauline|Dennis", "Dennis|Nele", "Nele|Ada"],
+    },
+    baum: {
+      kurt: [320, 205],
+      n: {
+        Ada: [75, 262],
+        Klaas: [215, 262],
+        Pauline: [395, 262],
+        Dennis: [535, 262],
+        Nele: [500, 48],
+        Sven: [145, 160],
+        Svenja: [465, 160],
+        Oben: [300, 50],
+      },
+      k: [
+        "Ada|Sven",
+        "Klaas|Sven",
+        "Pauline|Svenja",
+        "Dennis|Svenja",
+        "Sven|Oben",
+        "Svenja|Oben",
+        "Nele|Oben",
+      ],
+    },
+    vermascht: {
+      kurt: [205, 95],
+      n: { Ada: [110, 48], Klaas: [490, 48], Pauline: [535, 200], Dennis: [300, 262], Nele: [65, 200] },
+      k: [
+        "Ada|Klaas",
+        "Ada|Pauline",
+        "Ada|Dennis",
+        "Ada|Nele",
+        "Klaas|Pauline",
+        "Klaas|Dennis",
+        "Klaas|Nele",
+        "Pauline|Dennis",
+        "Pauline|Nele",
+        "Dennis|Nele",
+      ],
+    },
   };
   const GESICHT = { Ada: "ada", Klaas: "klaas", Pauline: "pauline", Dennis: "dennis", Nele: "nele" };
   const verteiler = n => ["Sven", "Svenja", "Oben"].includes(n);
@@ -242,7 +348,8 @@ SPIELKASTEN("nz", "engpass", {
         const linie = c => {
           const [a, b] = c.split("|").map(n => P.n[n]);
           const art = P.bus && c == c.toLowerCase() ? " dick" : "";
-          if (!weg.has(c)) return `<path class="nz-rand2${art}" d="M${a}L${b}"/><path class="nz-ader${art}" d="M${a}L${b}"/>`;
+          if (!weg.has(c))
+            return `<path class="nz-rand2${art}" d="M${a}L${b}"/><path class="nz-ader${art}" d="M${a}L${b}"/>`;
           const m = t => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t];
           const [x, y] = m(0.5);
           return `<path class="nz-rand2${art}" d="M${a}L${m(0.4)}M${m(0.6)}L${b}"/><path class="nz-ader tot${art}" d="M${a}L${m(0.4)}M${m(0.6)}L${b}"/><path class="nz-funke" transform="translate(${x} ${y})" d="M-12-10l-7-9M0-14v-11M12-10l7-9M-12 10l-7 9M0 14v11M12 10l7 9"/>`;
@@ -251,7 +358,8 @@ SPIELKASTEN("nz", "engpass", {
           P.k.map(linie).join("") +
           Object.entries(P.n)
             .map(([n, [x, y]]) => {
-              if (verteiler(n)) return `<g class="nz-vert${r.aus == n ? " aus" : ""}" transform="translate(${x} ${y})"><rect x="-38" y="-17" width="76" height="34" rx="7"/>${[-24, -8, 8, 24].map(p => `<circle cx="${p}" r="4.500"/>`).join("")}${r.aus == n ? '<path d="M-30-26 30 26M30-26-30 26"/>' : ""}</g>`;
+              if (verteiler(n))
+                return `<g class="nz-vert${r.aus == n ? " aus" : ""}" transform="translate(${x} ${y})"><rect x="-38" y="-17" width="76" height="34" rx="7"/>${[-24, -8, 8, 24].map(p => `<circle cx="${p}" r="4.500"/>`).join("")}${r.aus == n ? '<path d="M-30-26 30 26M30-26-30 26"/>' : ""}</g>`;
               if (!GESICHT[n]) return `<circle class="nz-punkt" cx="${x}" cy="${y}" r="7"/>`;
               const ich = n == "Ada";
               return `<g class="nz-tier${ich ? " ich" : ""}" data-n="${n}" transform="translate(${x} ${y})" ${ich ? "" : 'tabindex="0" role="checkbox" aria-checked="false"'} aria-label="${n}"><circle r="35"/><clipPath id="nzk-${n}"><circle r="33"/></clipPath><image href="${NETZSPIEL.kopf(GESICHT[n])}" x="-33" y="-33" width="66" height="66" clip-path="url(#nzk-${n})"/><text y="52">${n}</text></g>`;
@@ -271,7 +379,9 @@ SPIELKASTEN("nz", "engpass", {
           g.classList.toggle("an", gewaehlt.has(n));
           g.classList.remove("falsch");
           g.setAttribute("aria-checked", gewaehlt.has(n));
-          q(".nz-pruef").textContent = gewaehlt.size ? "Diese Tiere erreicht Ada noch" : "Ada erreicht niemanden mehr";
+          q(".nz-pruef").textContent = gewaehlt.size
+            ? "Diese Tiere erreicht Ada noch"
+            : "Ada erreicht niemanden mehr";
         };
         q(".nz-pruef").textContent = "Ada erreicht niemanden mehr";
         q("svg").onclick = tippe;
@@ -281,11 +391,18 @@ SPIELKASTEN("nz", "engpass", {
           if (falsch.length) {
             fehler++;
             falsch.forEach(n => q(`[data-n="${n}"]`).classList.add("falsch"));
-            return k.melde(falsch.length == 1 ? `Schau dir ${falsch[0]} noch einmal an.` : `Bei ${falsch.slice(0, -1).join(", ")} und ${falsch.at(-1)} stimmt es noch nicht.`, "nein");
+            return k.melde(
+              falsch.length == 1
+                ? `Schau dir ${falsch[0]} noch einmal an.`
+                : `Bei ${falsch.slice(0, -1).join(", ")} und ${falsch.at(-1)} stimmt es noch nicht.`,
+              "nein",
+            );
           }
           q("svg").onclick = null;
           q(".nz-pruef").hidden = true;
-          namen.forEach(n => q(`[data-n="${n}"]`).classList.add(soll.has(n) || n == "Ada" ? "gut" : "allein"));
+          namen.forEach(n =>
+            q(`[data-n="${n}"]`).classList.add(soll.has(n) || n == "Ada" ? "gut" : "allein"),
+          );
           k.stand(++i);
           if (i < R.length) {
             k.melde(r.satz, "ja");
@@ -319,8 +436,10 @@ SPIELKASTEN("nz", "maskenball", {
       const r = R[i];
       const ip = r.ip.split("."),
         M = r.maske.split(".");
-      const zeile = (wer, a) => `<img src="${NETZSPIEL.kopf(wer)}" alt=""><ol class="nz-ip">${a.map((z, j) => `<li class="${M[j] == "255" ? "nz-vorn" : "nz-hinten"}">${z}</li>`).join("")}</ol>`;
-      q(".nz-ball").innerHTML = `<div class="nz-tanz"><img src="${NETZSPIEL.kopf(r.wer)}" alt=""><ol class="nz-ip nz-tipp">${ip.map((z, j) => `<li><button type="button" data-j="${j}" aria-pressed="false">${z}</button><small>${M[j]}</small></li>`).join("")}</ol><p>IP-Adresse<br>Netzmaske</p></div><div class="nz-knopfzeile"><button type="button" class="nz-pruef">Das gehört zum Netz</button></div><div class="nz-gaeste" hidden></div>`;
+      const zeile = (wer, a) =>
+        `<img src="${NETZSPIEL.kopf(wer)}" alt=""><ol class="nz-ip">${a.map((z, j) => `<li class="${M[j] == "255" ? "nz-vorn" : "nz-hinten"}">${z}</li>`).join("")}</ol>`;
+      q(".nz-ball").innerHTML =
+        `<div class="nz-tanz"><img src="${NETZSPIEL.kopf(r.wer)}" alt=""><ol class="nz-ip nz-tipp">${ip.map((z, j) => `<li><button type="button" data-j="${j}" aria-pressed="false">${z}</button><small>${M[j]}</small></li>`).join("")}</ol><p>IP-Adresse<br>Netzmaske</p></div><div class="nz-knopfzeile"><button type="button" class="nz-pruef">Das gehört zum Netz</button></div><div class="nz-gaeste" hidden></div>`;
       k.melde("Tippe die Zahlen an, die zum <b>Netz</b> gehören.");
       q(".nz-ip.nz-tipp").onclick = e => {
         const b = e.target.closest("button");
@@ -341,7 +460,12 @@ SPIELKASTEN("nz", "maskenball", {
         q(".nz-pruef").parentElement.hidden = true;
         q(".nz-gaeste").hidden = false;
         let offen = r.gaeste.length;
-        q(".nz-gaeste").innerHTML = r.gaeste.map(([wer, a], j) => `<div data-g="${j}">${zeile(wer, a.split("."))}<span><button type="button" data-w="1">tanzt mit</button><button type="button" data-w="0">anderer Saal</button></span></div>`).join("");
+        q(".nz-gaeste").innerHTML = r.gaeste
+          .map(
+            ([wer, a], j) =>
+              `<div data-g="${j}">${zeile(wer, a.split("."))}<span><button type="button" data-w="1">tanzt mit</button><button type="button" data-w="0">anderer Saal</button></span></div>`,
+          )
+          .join("");
         k.melde(`Wer ist im selben Netz wie ${r.name || "das Gerät oben"} und darf mittanzen?`, "ja");
         k.passt();
         q(".nz-gaeste").onclick = e => {
@@ -354,7 +478,12 @@ SPIELKASTEN("nz", "maskenball", {
             fehler++;
             b.disabled = true;
             const j = a.split(".").findIndex((z, x) => M[x] == "255" && z != ip[x]);
-            return k.melde(ja ? "Doch: Im Netzteil ist alles gleich. Hinten dürfen die Zahlen verschieden sein." : `Vergleiche die ${["erste", "zweite", "dritte", "vierte"][j]} Zahl. Sie gehört zum Netz und ist verschieden.`, "nein");
+            return k.melde(
+              ja
+                ? "Doch: Im Netzteil ist alles gleich. Hinten dürfen die Zahlen verschieden sein."
+                : `Vergleiche die ${["erste", "zweite", "dritte", "vierte"][j]} Zahl. Sie gehört zum Netz und ist verschieden.`,
+              "nein",
+            );
           }
           g.className = ja ? "mit" : "fremd";
           g.querySelector("span").innerHTML = `<b>${ja ? "tanzt mit" : "anderer Saal"}</b>`;

@@ -12,7 +12,8 @@ const NETZLABOR = (el, s, { gut = () => {}, ort = "", folie = null } = {}) => {
   const ruhig = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const zeichen = {
     zeigen: '<path d="M10 4v12l3.5-3 2.5 6 3-1.3-2.5-5.7H21z" fill="#fff"/>',
-    kabel: '<path d="M4 20c6 0 2-10 9-10" fill="none"/><path d="m13 7 5-4 3 4-5 6z" fill="#8fa3ad"/><path d="m18 4 3-2M20 7l3-2"/>',
+    kabel:
+      '<path d="M4 20c6 0 2-10 9-10" fill="none"/><path d="m13 7 5-4 3 4-5 6z" fill="#8fa3ad"/><path d="m18 4 3-2M20 7l3-2"/>',
     glas: '<path d="M4 20c6 0 2-10 9-10" fill="none" stroke="#e08a00"/><path d="m13 7 5-4 3 4-5 6z" fill="#ffd21f"/><path d="m18 4 3-2M20 7l3-2"/>',
     weg: '<path d="m5 5 14 14M19 5 5 19" stroke="#a5140d" stroke-width="4"/>',
     zurueck: '<path d="M9 5 4 10l5 5M5 10h9a5 5 0 0 1 0 10h-3" fill="none"/>',
@@ -23,9 +24,11 @@ const NETZLABOR = (el, s, { gut = () => {}, ort = "", folie = null } = {}) => {
   const svg = n => `<svg viewBox="0 0 24 24" aria-hidden="true">${zeichen[n]}</svg>`;
   const ZIELE = s.ziele || [];
   // Lange Webadressen dürfen nach einem Punkt umbrechen, aber nicht mitten im Namen
-  const sanft = t => t.replace(/[\w-]+(?:\.[\w-]+){2,}/g, m => (/[a-z]/.test(m) ? m.replace(/\./g, ".<wbr>") : m));
+  const sanft = t =>
+    t.replace(/[\w-]+(?:\.[\w-]+){2,}/g, m => (/[a-z]/.test(m) ? m.replace(/\./g, ".<wbr>") : m));
 
-  const werkzeug = (n, t) => `<button type="button" data-w="${n}" aria-pressed="${n == "zeigen"}" title="${t}">${svg(n)}<span>${t}</span></button>`;
+  const werkzeug = (n, t) =>
+    `<button type="button" data-w="${n}" aria-pressed="${n == "zeigen"}" title="${t}">${svg(n)}<span>${t}</span></button>`;
   const neue = Object.keys(A).filter(a => bau.has(a));
   const mitWerkzeug = ["kabel", "glas", "weg"].some(w => bau.has(w));
   el.classList.toggle("nl-ohne", !ZIELE.length && !s.text);
@@ -33,7 +36,8 @@ const NETZLABOR = (el, s, { gut = () => {}, ort = "", folie = null } = {}) => {
     <aside class="nl-auftrag">
       ${s.text ? `<div class="nl-text">${s.text}</div>` : ""}
       <ol class="nl-ziele">${ZIELE.map(
-        (z, i) => `<li data-z="${i}"><i aria-hidden="true"></i><div><span>${sanft(z.t)}</span>${z.frage ? `<div class="nl-frage">${z.frage.map((f, j) => `<button type="button" data-f="${i}.${j}">${f.replace(/^\*/, "")}</button>`).join("")}</div>` : ""}${z.tipp ? ` <button type="button" class="nl-tipp" data-t="${i}" aria-expanded="false">Tipp</button><p hidden>${z.tipp}</p>` : ""}</div></li>`,
+        (z, i) =>
+          `<li data-z="${i}"><i aria-hidden="true"></i><div><span>${sanft(z.t)}</span>${z.frage ? `<div class="nl-frage">${z.frage.map((f, j) => `<button type="button" data-f="${i}.${j}">${f.replace(/^\*/, "")}</button>`).join("")}</div>` : ""}${z.tipp ? ` <button type="button" class="nl-tipp" data-t="${i}" aria-expanded="false">Tipp</button><p hidden>${z.tipp}</p>` : ""}</div></li>`,
       ).join("")}</ol>
       <p class="nl-fertig" role="status" hidden></p>
     </aside>
@@ -51,10 +55,21 @@ const NETZLABOR = (el, s, { gut = () => {}, ort = "", folie = null } = {}) => {
   const flaeche = q(".nl-flaeche"),
     bild = q(".nl-flaeche > svg"),
     blase = q(".nl-blase");
-  const E = Object.fromEntries(["grund", "kabel", "gummi", "geraete", "marken", "pakete", "zeichen"].map(n => [n, q(".nl-" + n)]));
+  const E = Object.fromEntries(
+    ["grund", "kabel", "gummi", "geraete", "marken", "pakete", "zeichen"].map(n => [n, q(".nl-" + n)]),
+  );
 
   const L = {
-    s, n: null, wahl: "", reiter: "", modus: "zeigen", erst: null, rueck: [], antworten: {}, pause: false, gezeigt: false,
+    s,
+    n: null,
+    wahl: "",
+    reiter: "",
+    modus: "zeigen",
+    erst: null,
+    rueck: [],
+    antworten: {},
+    pause: false,
+    gezeigt: false,
     fensterEl: () => q(".nl-inhalt"),
   };
 
@@ -75,7 +90,13 @@ const NETZLABOR = (el, s, { gut = () => {}, ort = "", folie = null } = {}) => {
   };
   const fahrten = new Map();
   const merke = () => {
-    if (ort) NETZSTAND.netz[ort] = { j: L.n.json(), antworten: L.antworten, getan: L.n.getan.slice(-60), gezeigt: L.gezeigt };
+    if (ort)
+      NETZSTAND.netz[ort] = {
+        j: L.n.json(),
+        antworten: L.antworten,
+        getan: L.n.getan.slice(-60),
+        gezeigt: L.gezeigt,
+      };
     s.merke?.(L.n);
   };
   // Alles, was sich zurücknehmen lässt, läuft hier durch
@@ -121,7 +142,11 @@ const NETZLABOR = (el, s, { gut = () => {}, ort = "", folie = null } = {}) => {
       return `<path class="nl-funk" d="M${c.a.x} ${c.a.y}L${c.b.x} ${c.b.y}"/>`;
     });
     const w = L.n.g(L.wahl);
-    const ring = (w?.art == "ap" ? [w] : zieh?.g && A[zieh.g.art].funk ? n.geraete.filter(g => g.art == "ap") : []).filter(g => g.an).map(g => `<circle cx="${g.x}" cy="${g.y}" r="${n.reichweite}" class="nl-ring"/>`);
+    const ring = (
+      w?.art == "ap" ? [w] : zieh?.g && A[zieh.g.art].funk ? n.geraete.filter(g => g.art == "ap") : []
+    )
+      .filter(g => g.an)
+      .map(g => `<circle cx="${g.x}" cy="${g.y}" r="${n.reichweite}" class="nl-ring"/>`);
     E.kabel.innerHTML =
       ring.join("") +
       funk.join("") +
@@ -134,7 +159,9 @@ const NETZLABOR = (el, s, { gut = () => {}, ort = "", folie = null } = {}) => {
           const t = Math.min(0.42, 62 / Math.max(1, c.weit));
           const lang = n.massstab && k.art == "kupfer" && n.meter(k) > 100;
           const [x, y] = punkt(c, 0.5);
-          const schild = n.massstab ? `<g transform="translate(${x} ${y})"><g class="nl-sch"><rect x="-44" y="-15" width="88" height="28" rx="8" fill="${lang ? "#ffd9d4" : "#fff"}" stroke="#11181b" stroke-width="2.500"/><text y="6" class="nl-meter">${n.meter(k) >= 1000 ? (n.meter(k) / 1000).toLocaleString("de-DE", { maximumFractionDigits: 1 }) + " km" : n.meter(k) + " m"}</text></g></g>` : "";
+          const schild = n.massstab
+            ? `<g transform="translate(${x} ${y})"><g class="nl-sch"><rect x="-44" y="-15" width="88" height="28" rx="8" fill="${lang ? "#ffd9d4" : "#fff"}" stroke="#11181b" stroke-width="2.500"/><text y="6" class="nl-meter">${n.meter(k) >= 1000 ? (n.meter(k) / 1000).toLocaleString("de-DE", { maximumFractionDigits: 1 }) + " km" : n.meter(k) + " m"}</text></g></g>`
+            : "";
           return `<g class="nl-k${k == L.kabelWahl ? " wahl" : ""}" data-k="${i}"><path d="${d}" class="nl-hof"/><path d="${d}" class="nl-rand"/><path d="${d}" class="nl-ader ${k.art}"/>${lampe(c, t, farbe)}${lampe(c, 1 - t, farbe)}${schild}</g>`;
         })
         .join("");
@@ -149,7 +176,9 @@ const NETZLABOR = (el, s, { gut = () => {}, ort = "", folie = null } = {}) => {
       const b = ip.length * 10.4 + 12;
       return `<g transform="translate(${g.x + ux * d} ${g.y + uy * d - (Math.abs(ux) > 0.6 ? 42 : 0)})"><g class="nl-sch"><rect x="${-b / 2}" y="-12" width="${b}" height="23" rx="6"/><text y="5" class="nl-ip">${esc(ip)}</text></g></g>`;
     };
-    E.marken.innerHTML = n.kabel.map(k => marke(n.g(k.von), k.vp, n.g(k.zu)) + marke(n.g(k.zu), k.zp, n.g(k.von))).join("");
+    E.marken.innerHTML = n.kabel
+      .map(k => marke(n.g(k.von), k.vp, n.g(k.zu)) + marke(n.g(k.zu), k.zp, n.g(k.von)))
+      .join("");
   };
   const unterschrift = new Map();
   const maleGeraete = () => {
@@ -160,7 +189,18 @@ const NETZLABOR = (el, s, { gut = () => {}, ort = "", folie = null } = {}) => {
       da.add(g.id);
       const ports = Array.from({ length: n.ports(g) }, (_, i) => n.an.has(g.id + ":" + i));
       const ip = s.ohneAdressen || A[g.art].router || A[g.art].verteiler ? "" : n.konfig(g).ip;
-      const sig = JSON.stringify([g.art, g.an, ports, g.wer, g.name, ip, L.wahl == g.id, L.erst == g, doppelt.has(g.id), g.art == "ap" && g.wlan.name]);
+      const sig = JSON.stringify([
+        g.art,
+        g.an,
+        ports,
+        g.wer,
+        g.name,
+        ip,
+        L.wahl == g.id,
+        L.erst == g,
+        doppelt.has(g.id),
+        g.art == "ap" && g.wlan.name,
+      ]);
       let e = E.geraete.querySelector(`[data-id="${g.id}"]`);
       if (!e) {
         e = document.createElementNS("http://www.w3.org/2000/svg", "g");
@@ -173,16 +213,37 @@ const NETZLABOR = (el, s, { gut = () => {}, ort = "", folie = null } = {}) => {
       e.setAttribute("transform", `translate(${g.x} ${g.y})`);
       if (unterschrift.get(g.id) == sig) continue;
       unterschrift.set(g.id, sig);
-      e.setAttribute("class", `nl-g${L.wahl == g.id ? " wahl" : ""}${L.erst == g ? " erst" : ""}${g.an ? "" : " aus"}`);
-      e.setAttribute("aria-label", `${A[g.art].name} ${g.name}${ip ? ", " + ip : ""}${g.an ? "" : ", ausgeschaltet"}`);
+      e.setAttribute(
+        "class",
+        `nl-g${L.wahl == g.id ? " wahl" : ""}${L.erst == g ? " erst" : ""}${g.an ? "" : " aus"}`,
+      );
+      e.setAttribute(
+        "aria-label",
+        `${A[g.art].name} ${g.name}${ip ? ", " + ip : ""}${g.an ? "" : ", ausgeschaltet"}`,
+      );
       const breit = Math.max(ip.length * 10.4, g.name.length * 11.5) + 18;
       e.innerHTML = `<rect x="-58" y="-62" width="116" height="${ip ? 138 : 118}" rx="18" class="nl-hof"/>${NETZ.bild(g.art, { an: g.an, ports, wer: g.wer })}<g transform="translate(0 ${g.art == "router" || g.art == "ap" ? 50 : 48})"><g class="nl-sch"><rect x="${-breit / 2}" y="-13" width="${breit}" height="${ip ? 46 : 26}" rx="9" class="nl-schild"/><text y="6" class="nl-name">${esc(g.name)}</text>${ip ? `<text y="26" class="nl-ip">${esc(ip)}</text>` : ""}</g></g>${doppelt.has(g.id) ? '<g transform="translate(0 -62)"><g class="nl-sch"><rect x="-66" y="-14" width="132" height="26" rx="8" fill="#a5140d" stroke="#11181b" stroke-width="2.500"/><text y="5" class="nl-warn">Adresse doppelt!</text></g></g>' : ""}`;
     }
-    E.geraete.querySelectorAll("[data-id]").forEach(e => da.has(e.dataset.id) || (e.remove(), unterschrift.delete(e.dataset.id)));
+    E.geraete
+      .querySelectorAll("[data-id]")
+      .forEach(e => da.has(e.dataset.id) || (e.remove(), unterschrift.delete(e.dataset.id)));
   };
   const maleGrund = () => {
-    E.grund.innerHTML = `<rect x="-1500" width="4000" height="${H}" fill="url(#${see})"/><rect x="-1500" y="${H - 1}" width="4000" height="1500" fill="#f6e3b4"/><rect x="-1500" y="-1500" width="4000" height="1501" fill="#e9f9fe"/><path d="M-1500 ${H - 30}H-200q100 0 200-6 120-24 260-6t280-4 250 2 210-8 200 6H2500V${H}H-1500z" fill="#f6e3b4"/><path d="M-1500 ${H - 30}H-200q100 0 200-6 120-24 260-6t280-4 250 2 210-8 200 6H2500" fill="none" stroke="#e0c98c" stroke-width="3"/><g fill="#fff" opacity=".75">${[[60, 90, 7], [86, 60, 4], [930, 140, 8], [906, 108, 5], [520, 40, 5], [300, 470, 6], [720, 480, 5]].map(([x, y, r]) => `<circle cx="${x}" cy="${y}" r="${r}"/>`).join("")}</g>${(s.zonen || [])
-      .map(([t, x, y, b, h, f]) => `<rect x="${x}" y="${y}" width="${b}" height="${h}" rx="22" fill="${f || "#fff6cf"}" fill-opacity=".8" stroke="#11181b" stroke-width="2.500" stroke-dasharray="9 7"/><text x="${x + 18}" y="${y + 28}" class="nl-zone">${esc(t)}</text>`)
+    E.grund.innerHTML = `<rect x="-1500" width="4000" height="${H}" fill="url(#${see})"/><rect x="-1500" y="${H - 1}" width="4000" height="1500" fill="#f6e3b4"/><rect x="-1500" y="-1500" width="4000" height="1501" fill="#e9f9fe"/><path d="M-1500 ${H - 30}H-200q100 0 200-6 120-24 260-6t280-4 250 2 210-8 200 6H2500V${H}H-1500z" fill="#f6e3b4"/><path d="M-1500 ${H - 30}H-200q100 0 200-6 120-24 260-6t280-4 250 2 210-8 200 6H2500" fill="none" stroke="#e0c98c" stroke-width="3"/><g fill="#fff" opacity=".75">${[
+      [60, 90, 7],
+      [86, 60, 4],
+      [930, 140, 8],
+      [906, 108, 5],
+      [520, 40, 5],
+      [300, 470, 6],
+      [720, 480, 5],
+    ]
+      .map(([x, y, r]) => `<circle cx="${x}" cy="${y}" r="${r}"/>`)
+      .join("")}</g>${(s.zonen || [])
+      .map(
+        ([t, x, y, b, h, f]) =>
+          `<rect x="${x}" y="${y}" width="${b}" height="${h}" rx="22" fill="${f || "#fff6cf"}" fill-opacity=".8" stroke="#11181b" stroke-width="2.500" stroke-dasharray="9 7"/><text x="${x + 18}" y="${y + 28}" class="nl-zone">${esc(t)}</text>`,
+      )
       .join("")}`;
   };
   L.male = () => {
@@ -203,7 +264,8 @@ const NETZLABOR = (el, s, { gut = () => {}, ort = "", folie = null } = {}) => {
     if (!g || !R) return;
     const w = L.fensterEl();
     if (R.frisch) return R.frisch(w, g, L);
-    if (w.contains(document.activeElement) && document.activeElement.matches("input, select, textarea")) return;
+    if (w.contains(document.activeElement) && document.activeElement.matches("input, select, textarea"))
+      return;
     L.fenster();
   });
 
@@ -301,7 +363,14 @@ const NETZLABOR = (el, s, { gut = () => {}, ort = "", folie = null } = {}) => {
     const warPause = L.pause;
     halte(true);
     const wer = ip => L.n.geraete.find(g => L.n.eigene(g).includes(ip))?.name;
-    const mit = ip => (wer(ip) ? `${esc(wer(ip))} <code>${esc(ip)}</code>` : ip == "0.0.0.0" ? "ein Gerät ohne Adresse" : ip == "255.255.255.255" || ip == "alle" ? "alle im Netz" : `<code>${esc(ip)}</code>`);
+    const mit = ip =>
+      wer(ip)
+        ? `${esc(wer(ip))} <code>${esc(ip)}</code>`
+        : ip == "0.0.0.0"
+          ? "ein Gerät ohne Adresse"
+          : ip == "255.255.255.255" || ip == "alle"
+            ? "alle im Netz"
+            : `<code>${esc(ip)}</code>`;
     const huelle = (S, i = S.length - 1) =>
       i < 0
         ? ""
@@ -336,7 +405,8 @@ const NETZLABOR = (el, s, { gut = () => {}, ort = "", folie = null } = {}) => {
     const b = blase.offsetWidth,
       h = blase.offsetHeight;
     blase.style.left = Math.max(6, Math.min(flaeche.clientWidth - b - 6, px - b / 2)) + "px";
-    blase.style.top = Math.max(6, Math.min(flaeche.clientHeight - h - 6, py - h - 14 < 6 ? py + 18 : py - h - 14)) + "px";
+    blase.style.top =
+      Math.max(6, Math.min(flaeche.clientHeight - h - 6, py - h - 14 < 6 ? py + 18 : py - h - 14)) + "px";
     if (!bleibt) blaseUhr = setTimeout(() => (blase.hidden = true), 3800);
   };
   const stumm = () => {
@@ -349,7 +419,10 @@ const NETZLABOR = (el, s, { gut = () => {}, ort = "", folie = null } = {}) => {
   };
 
   /* ---------- Gerätefenster ---------- */
-  const reiter = g => Object.entries(NETZ.REITER).filter(([n, r]) => r.wann(g, L) && (s.frei ? n != "ping" : (s.reiter || ["adresse", "befehle"]).includes(n)));
+  const reiter = g =>
+    Object.entries(NETZ.REITER).filter(
+      ([n, r]) => r.wann(g, L) && (s.frei ? n != "ping" : (s.reiter || ["adresse", "befehle"]).includes(n)),
+    );
   L.fenster = () => {
     const g = L.n.g(L.wahl);
     const F = q(".nl-fenster");
@@ -358,14 +431,24 @@ const NETZLABOR = (el, s, { gut = () => {}, ort = "", folie = null } = {}) => {
     if (!g) return;
     const R = reiter(g);
     if (!R.some(([n]) => n == L.reiter)) L.reiter = R[0]?.[0] || "";
-    F.querySelector("header").innerHTML = `${NETZ.symbol(g.art, { an: g.an, wer: g.wer, ports: [1, 1] })}<div>${s.frei ? `<input class="nl-titel" aria-label="Name des Geräts" value="${esc(g.name)}" maxlength="18">` : `<b>${esc(g.name)}</b>`}<small>${A[g.art].name}</small></div>${bau.has("strom") ? `<button type="button" class="nl-schalter" data-strom aria-pressed="${g.an}"><i></i>${g.an ? "an" : "aus"}</button>` : ""}<button type="button" class="nl-zu" aria-label="Fenster schließen">×</button>`;
-    F.querySelector("nav").innerHTML = R.length > 1 ? R.map(([n, r]) => `<button type="button" data-r="${n}" aria-pressed="${n == L.reiter}">${r.name}</button>`).join("") : "";
+    F.querySelector("header").innerHTML =
+      `${NETZ.symbol(g.art, { an: g.an, wer: g.wer, ports: [1, 1] })}<div>${s.frei ? `<input class="nl-titel" aria-label="Name des Geräts" value="${esc(g.name)}" maxlength="18">` : `<b>${esc(g.name)}</b>`}<small>${A[g.art].name}</small></div>${bau.has("strom") ? `<button type="button" class="nl-schalter" data-strom aria-pressed="${g.an}"><i></i>${g.an ? "an" : "aus"}</button>` : ""}<button type="button" class="nl-zu" aria-label="Fenster schließen">×</button>`;
+    F.querySelector("nav").innerHTML =
+      R.length > 1
+        ? R.map(
+            ([n, r]) =>
+              `<button type="button" data-r="${n}" aria-pressed="${n == L.reiter}">${r.name}</button>`,
+          ).join("")
+        : "";
     const alt = L.fensterEl();
     const w = alt.cloneNode(false); // alte Knöpfe ganz vergessen
     w.className = "nl-inhalt r-" + L.reiter;
     alt.replaceWith(w);
     const r = NETZ.REITER[L.reiter];
-    if (!r) return void (w.innerHTML = g.an ? `<p>${{ switch: "Ein Switch verteilt Pakete an das richtige Gerät. Hier gibt es nichts einzustellen.", hub: "Ein Hub schickt alles an alle. Hier gibt es nichts einzustellen." }[g.art] || "Hier gibt es gerade nichts einzustellen."}</p>` : "<p>Das Gerät ist aus.</p>");
+    if (!r)
+      return void (w.innerHTML = g.an
+        ? `<p>${{ switch: "Ein Switch verteilt Pakete an das richtige Gerät. Hier gibt es nichts einzustellen.", hub: "Ein Hub schickt alles an alle. Hier gibt es nichts einzustellen." }[g.art] || "Hier gibt es gerade nichts einzustellen."}</p>`
+        : "<p>Das Gerät ist aus.</p>");
     if (!g.an) return void (w.innerHTML = "<p>Das Gerät ist ausgeschaltet.</p>");
     w.innerHTML = r.html(g, L);
     r.an?.(w, g, L);
@@ -410,7 +493,11 @@ const NETZLABOR = (el, s, { gut = () => {}, ort = "", folie = null } = {}) => {
     const a = q(".nl-auftrag");
     const oben = e.offsetTop - a.offsetTop;
     const passt = oben >= a.scrollTop && oben + e.offsetHeight <= a.scrollTop + a.clientHeight;
-    if (!passt) a.scrollTo({ top: Math.max(0, oben + e.offsetHeight + 14 - a.clientHeight), behavior: ruhig ? "auto" : "smooth" });
+    if (!passt)
+      a.scrollTo({
+        top: Math.max(0, oben + e.offsetHeight + 14 - a.clientHeight),
+        behavior: ruhig ? "auto" : "smooth",
+      });
   };
   const pruefe = () => {
     if (!ZIELE.length || !L.n) return;
@@ -430,7 +517,9 @@ const NETZLABOR = (el, s, { gut = () => {}, ort = "", folie = null } = {}) => {
     L.da = da;
     if (!L.fertig && zu) zeigeAuftrag(zu);
     if (!L.fertig) return;
-    f.innerHTML = L.gezeigt ? "So sieht die Lösung aus. Mit „Von vorn“ kannst du es selbst probieren." : `<b>Alles erledigt!</b> ${s.ende || ""}`;
+    f.innerHTML = L.gezeigt
+      ? "So sieht die Lösung aus. Mit „Von vorn“ kannst du es selbst probieren."
+      : `<b>Alles erledigt!</b> ${s.ende || ""}`;
     zeigeAuftrag(f);
     if (L.gezeigt) return;
     if (ort) NETZSTAND.sterne[ort] = 1;
@@ -469,12 +558,21 @@ const NETZLABOR = (el, s, { gut = () => {}, ort = "", folie = null } = {}) => {
   };
   const rund = (v, a, b) => Math.round(Math.max(a, Math.min(b, v)));
   const platz = () => {
-    for (let y = 90; y < 520; y += 110) for (let x = 90; x < 930; x += 130) if (L.n.geraete.every(g => Math.hypot(g.x - x, (g.y - y) * 1.2) > 125)) return [x, y];
+    for (let y = 90; y < 520; y += 110)
+      for (let x = 90; x < 930; x += 130)
+        if (L.n.geraete.every(g => Math.hypot(g.x - x, (g.y - y) * 1.2) > 125)) return [x, y];
     return [500, 300];
   };
   const dazu = (art, x, y) => {
     const grenze = s.hoechstens?.[art];
-    if (grenze && L.n.geraete.filter(g => g.neu && g.art == art).length >= grenze) return sag(grenze == 1 ? `Für diese Aufgabe reicht ein ${A[art].name}.` : `Mehr als ${grenze} brauchst du hier nicht.`, x ?? 500, y ?? 120);
+    if (grenze && L.n.geraete.filter(g => g.neu && g.art == art).length >= grenze)
+      return sag(
+        grenze == 1
+          ? `Für diese Aufgabe reicht ein ${A[art].name}.`
+          : `Mehr als ${grenze} brauchst du hier nicht.`,
+        x ?? 500,
+        y ?? 120,
+      );
     if (L.n.geraete.length >= 40) return sag("Mehr Geräte passen hier nicht her.", 500, 120);
     if (x == null) [x, y] = platz();
     let g;
@@ -501,7 +599,9 @@ const NETZLABOR = (el, s, { gut = () => {}, ort = "", folie = null } = {}) => {
       const belegt = new Set(L.n.kabel.flatMap(k => [k.von == g.id ? k.vp : -1, k.zu == g.id ? k.zp : -1]));
       sag(
         `<b>In welchen Anschluss von ${esc(g.name)}?</b><div class="nl-ports">${g.karten.map((k, i) => `<button type="button" data-p="${i}" ${belegt.has(i) ? "disabled" : ""}>${i + 1}${k.ip ? ` <small>${esc(k.ip)}</small>` : ""}</button>`).join("")}</div>`,
-        g.x, g.y - 40, true,
+        g.x,
+        g.y - 40,
+        true,
       );
       blase.onclick = e => {
         const p = e.target.closest("[data-p]");
@@ -513,14 +613,26 @@ const NETZLABOR = (el, s, { gut = () => {}, ort = "", folie = null } = {}) => {
       return;
     }
     let e;
-    L.tu(() => (e = L.n.verbinden(a, b, { art: L.modus == "glas" ? "glas" : "kupfer", vp: ports[a.id], zp: ports[b.id] })));
+    L.tu(
+      () =>
+        (e = L.n.verbinden(a, b, {
+          art: L.modus == "glas" ? "glas" : "kupfer",
+          vp: ports[a.id],
+          zp: ports[b.id],
+        })),
+    );
     L.erst = null;
     E.gummi.innerHTML = "";
     L.male();
     if (typeof e == "string") return sag(e, (a.x + b.x) / 2, (a.y + b.y) / 2);
     const f = L.n.kabelFehler(e);
     if (f) sag(f, (a.x + b.x) / 2, (a.y + b.y) / 2);
-    else if (L.n.gesperrt.has(e)) sag("Jetzt gibt es einen Kreis. Die Switches sperren dieses Kabel, damit Pakete nicht ewig herumfahren.", (a.x + b.x) / 2, (a.y + b.y) / 2);
+    else if (L.n.gesperrt.has(e))
+      sag(
+        "Jetzt gibt es einen Kreis. Die Switches sperren dieses Kabel, damit Pakete nicht ewig herumfahren.",
+        (a.x + b.x) / 2,
+        (a.y + b.y) / 2,
+      );
     L.lauf();
   };
   const entferne = g => {
@@ -535,14 +647,20 @@ const NETZLABOR = (el, s, { gut = () => {}, ort = "", folie = null } = {}) => {
     L.kabelWahl = k;
     maleKabel();
     const f = L.n.kabelFehler(k);
-    const wie = f || (L.n.gesperrt.has(k) ? "Dieses Kabel ist gesperrt, weil es sonst einen Kreis gäbe. Fällt ein anderes aus, springt es ein." : "Alles in Ordnung, die Lämpchen leuchten.");
+    const wie =
+      f ||
+      (L.n.gesperrt.has(k)
+        ? "Dieses Kabel ist gesperrt, weil es sonst einen Kreis gäbe. Fällt ein anderes aus, springt es ein."
+        : "Alles in Ordnung, die Lämpchen leuchten.");
     sag(
       `<b>${k.art == "glas" ? "Glasfaserkabel" : "Kupferkabel"}</b> von ${esc(c.a.name)} zu ${esc(c.b.name)}<p>${wie}</p>${bau.has("weg") ? '<button type="button" data-zieh>Abziehen</button>' : ""}${k.kaputt && bau.has("tausch") ? '<button type="button" data-tausch>Kabel tauschen</button>' : ""}`,
-      x, y, true,
+      x,
+      y,
+      true,
     );
     blase.onclick = e => {
       if (e.target.closest("[data-zieh]")) L.tu(() => L.n.trennen(k));
-      else if (e.target.closest("[data-tausch]")) L.tu(() => delete k.kaputt), L.n.dhcpNeu();
+      else if (e.target.closest("[data-tausch]")) (L.tu(() => delete k.kaputt), L.n.dhcpNeu());
       else return;
       blase.onclick = null;
       stumm();
@@ -717,7 +835,14 @@ const NETZLABOR = (el, s, { gut = () => {}, ort = "", folie = null } = {}) => {
       k.dataset.gezogen = "1";
       setTimeout(() => delete k.dataset.gezogen, 50);
       const r = flaeche.getBoundingClientRect();
-      if (ev.type == "pointerup" && ev.clientX > r.left && ev.clientX < r.right && ev.clientY > r.top && ev.clientY < r.bottom) dazu(art, ...ort_(ev));
+      if (
+        ev.type == "pointerup" &&
+        ev.clientX > r.left &&
+        ev.clientX < r.right &&
+        ev.clientY > r.top &&
+        ev.clientY < r.bottom
+      )
+        dazu(art, ...ort_(ev));
     };
     addEventListener("pointermove", mit, { passive: false });
     addEventListener("pointerup", weg);
@@ -732,7 +857,16 @@ const NETZLABOR = (el, s, { gut = () => {}, ort = "", folie = null } = {}) => {
   const vonVorn = () => {
     L.rueck.length = 0;
     q('[data-a="zurueck"]').disabled = true;
-    Object.assign(L, { antworten: {}, gezeigt: false, konsole: {}, echo: {}, browser: {}, mail: {}, dienst: "", datei: "" });
+    Object.assign(L, {
+      antworten: {},
+      gezeigt: false,
+      konsole: {},
+      echo: {},
+      browser: {},
+      mail: {},
+      dienst: "",
+      datei: "",
+    });
     el.querySelectorAll(".nl-frage button").forEach(k => k.classList.remove("ja", "nein"));
     setze(JSON.parse(JSON.stringify(s.netz || {})));
     anfang();
@@ -800,11 +934,17 @@ const NETZLABOR = (el, s, { gut = () => {}, ort = "", folie = null } = {}) => {
 
   maleGrund();
   const alt = ort && NETZSTAND.netz[ort];
-  if (alt) {
-    setze(alt.j, alt.getan);
-    Object.assign(L, { antworten: alt.antworten, gezeigt: alt.gezeigt });
-  } else setze(JSON.parse(JSON.stringify(s.netz || {})));
-  anfang();
+  try {
+    if (alt && !alt.j?.g) throw new Error("ohne Geräte");
+    setze(alt ? alt.j : JSON.parse(JSON.stringify(s.netz || {})), alt?.getan || []);
+    if (alt) Object.assign(L, { antworten: alt.antworten || {}, gezeigt: !!alt.gezeigt });
+    anfang();
+  } catch (e) {
+    // Ein gemerktes Netz kann aus einer älteren Fassung der Aufgabe stammen. Passt es nicht mehr, geht es von vorn los
+    if (!alt) throw e;
+    console.warn("Gemerktes Netz passt nicht mehr:", e);
+    vonVorn();
+  }
   addEventListener("folie", () => sichtbar() && L.lauf());
 };
 

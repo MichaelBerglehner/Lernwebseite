@@ -20,6 +20,8 @@
 | `modul-2-4-2.js` | Grundlagen des Computer Aided Design mit Onshape (Filomena spinnt), 14 Kacheln |
 | `modul-2-4-6.js` | Produktentwicklung (Edi erfindet), 14 Kacheln |
 | `kundschaft-2-4-6.js` | die Kundschaft zur Auswahl in Modul 2.4.6, Edis Klemmast und die sechs Bauhilfen für Onshape |
+| `modul-2-5-1.js`, `modul-2-5-1-netze.js` | Datennetze I (Meer Netz!), 14 Kacheln. In der ersten Datei stehen die Kacheln 1 bis 7, in der zweiten 8 bis 14 |
+| `beispiele-2-5-1.js` | die sechs Beispiele auf der Seite „Netzlabor“ |
 | `modul-2-6-1.js` | Modellieren und Codieren von Algorithmen mit Python (Pythia versteht dich), 14 Kacheln |
 | `projekte-2-6-1.js` | die sieben Projekte zur Auswahl in Modul 2.6.1: Beschreibung, Eingabe, Verarbeitung, Ausgabe, Grundgerüst |
 | `beispiele-2-6-1.js` | die 14 Beispiele auf der Seite „Python-Werkstatt“ |
@@ -67,7 +69,7 @@ Die Zeiten bei `min` ergeben zusammen etwa 45 Minuten. Zusätzliches für Schnel
 | `finde` | Fehler suchen | `teile: [["=B2*C2", ""], ["B3*C3", "Das Gleichheitszeichen fehlt."]]`, leer bedeutet richtig. Mit `fliess: true` läuft alles als Text in einer Zeile weiter. |
 | `memo` | Paare aufdecken | `paare: [["3₁₀", "11₂"]]` |
 | `schloesser` | Aufgaben, die nacheinander aufgehen | `aufgaben` wie oben, dazu `ende` |
-| `frei` | Schreibfelder | `felder: [["Frage", "Beispiel-Lösung"]]` |
+| `frei` | Schreibfelder | `felder: [["Frage", "Beispiel-Lösung"]]`. Mit `zwei: true` stehen auf breiten Bildschirmen zwei nebeneinander |
 | `auftrag` | Liste mit Aufträgen | `liste: ["Erstens", "Zweitens"]`, dazu auf Wunsch `text`, `bild` und `alt` |
 | `check` | Liste zum Abhaken | `liste: ["Die Datei ist gespeichert."]` |
 | `blatt` | Aufgabe auf dem Arbeitsblatt | `text`, dazu `loesung`, `bild` und `alt` |
@@ -76,6 +78,7 @@ Die Zeiten bei `min` ergeben zusammen etwa 45 Minuten. Zusätzliches für Schnel
 | `film` | Film von YouTube direkt auf der Seite | `filme: [["Name", "Nummer aus dem YouTube-Link", "2:10"]]`, `von` |
 | `bloecke` | Aufgabe in der Blockwerkstatt | `welt`, `bloecke` und `stufen`, siehe unten |
 | `python` | Aufgabe in der Python-Werkstatt | `stufen`, siehe unten |
+| `netz` | Aufgabe im Netzlabor | `netz`, `ziele` und `loesung`, siehe unten |
 | `planer` | Struktogramm zusammensetzen | `loesung` als Python-Programm, dazu `text` und auf Wunsch `falsch` |
 | `tippen` | Level zum Tippen | `level`, `runden`, `ziel`, siehe unten |
 | `probetest` | Übung für den Tipptest | `level`, `text`, `minuten` |
@@ -149,6 +152,33 @@ Bei jedem Schritt möglich:
 Zeilen eines Programms trennst du mit `\n` oder schreibst sie zwischen zwei Zeichen `` ` `` einfach untereinander. Alle weiteren Angaben stehen oben in [`aufgabe.js`](../../js/python/aufgabe.js) und [`pruefen.js`](../../js/python/pruefen.js).
 
 `python3 tests/modul-2-6-1.py texte` rechnet alle Musterlösungen nach und meldet, wenn der Anfang schon als Lösung durchgeht. Das dauert nur Sekunden.
+
+## Aufgaben im Netzlabor ändern
+
+```js
+{ art: "netz", titel: "Der Drucker antwortet nicht", min: 8, text: "<p>Ada will drucken.</p>",
+  netz: {
+    g: [["laptop", "Ada", 200, 300, { ip: "192.168.1.10", wer: "ada" }],
+        ["switch", "Sven", 500, 300],
+        ["drucker", "Drucker", 800, 300, { ip: "192.168.7.20" }]],
+    k: ["Ada|Sven", "Drucker|Sven"] },
+  reiter: ["adresse", "befehle"], felder: ["ip", "maske"], auswahl: "Ada", zeigt: "befehle",
+  ziele: [
+    { t: "Ada erreicht den Drucker.", erreicht: ["Ada", "Drucker"], tipp: "Vergleiche die dritte Zahl der beiden Adressen." },
+  ],
+  loesung: n => { n.g("Drucker").karten[0].ip = "192.168.1.20"; },
+},
+```
+
+- `netz`: Bei `g` stehen die Geräte mit Art, Name und Platz auf einer Fläche von 1000 mal 600, bei `k` die Kabel. `"Ruth:2"` ist der zweite Anschluss am Router. `wer` setzt ein Gesicht auf den Bildschirm.
+- `reiter` und `felder`: Was sich im Fenster eines Geräts öffnen und ändern lässt.
+- `bau`: Womit man bauen darf, zum Beispiel `["kabel", "weg", "switch"]`.
+- `ziele`: die Aufträge. Jeder hat einen Text `t`, auf Wunsch einen `tipp` und eine Prüfung. Alle Prüfungen stehen oben in [`pruefen.js`](../../js/netz/pruefen.js). Mit `frage: ["falsch", "*richtig"]` wird daraus eine kleine Frage.
+- `loesung`: baut die Lösung ein. Der letzte Tipp benutzt sie, und der Test rechnet damit nach.
+
+Alle weiteren Angaben stehen oben in [`aufgabe.js`](../../js/netz/aufgabe.js) und [`kern.js`](../../js/netz/kern.js).
+
+`python3 tests/modul-2-5-1.py texte` rechnet alle Lösungen nach und meldet, wenn ein Auftrag schon am Anfang erledigt ist. Das dauert nur Sekunden.
 
 ## Level zum Tippen ändern
 

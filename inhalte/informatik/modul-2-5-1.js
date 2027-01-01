@@ -149,7 +149,7 @@ THEMEN.i251.kapitel = [
       },
       { art: "frei", zwei: true, titel: "Sind die Haie schuld?", min: 10, zusatz: "Für Schnelle", info: "Kurt hat einen schlechten Ruf. Zeit für Fakten.",
         felder: [
-          ["Such auf <a href='https://www.submarinecablemap.com/' target='_blank' rel='noopener'>submarinecablemap.com</a> ein Kabel, das in Deutschland an Land kommt. Wohin führt es?", "Zum Beispiel nach Dänemark oder Norwegen. Tippe auf einen Punkt an der Nord- oder Ostsee."],
+          ["Such auf <a href='https://www.submarinecablemap.com/' target='_blank' rel='noopener'>submarinecablemap.com</a> ein Kabel, das in Deutschland an Land kommt. Wohin führt es?", "Zum Beispiel von Rostock nach Helsinki in Finnland. Tippe auf einen Punkt an der Nord- oder Ostsee."],
           ["Rund 200-mal im Jahr geht ein Seekabel kaputt, in 70 von 100 Fällen durch Fischerei und Anker. Wie oft ist das?", "Etwa 140-mal. Die Zahlen sammelt ein Verband der Kabelfirmen, das ICPC."],
           ["Und wie viele gehen auf Haie?", "Bis 2006 war es weniger als einer von hundert, danach wurde lange gar keiner mehr gemeldet. Kurt findet, das gehört auf ein T-Shirt."],
         ],
@@ -206,11 +206,11 @@ THEMEN.i251.kapitel = [
       },
       { art: "frei", zwei: true, titel: "Miss nach!", min: 8, info: "Ein Versuch für die ganze Klasse. Frag vorher deine Lehrkraft.",
         felder: [
-          ["Erst misst nur eine Person auf <a href='https://breitbandmessung.de/' target='_blank' rel='noopener'>breitbandmessung.de</a> (Bundesnetzagentur). Was kommt beim Download heraus?", "Zum Beispiel 180 Mbit/s über Kabel"],
+          ["Erst misst nur eine Person auf <a href='https://breitbandmessung.de/test' target='_blank' rel='noopener'>breitbandmessung.de/test</a> (Bundesnetzagentur). Was kommt beim Download heraus?", "Zum Beispiel 180 Mbit/s über Kabel"],
           ["Jetzt messen alle gleichzeitig. Was steht nun bei dir?", "Viel weniger, zum Beispiel 9 Mbit/s. Alle teilen sich dieselbe Leitung."],
           ["Zählt alle Werte zusammen. Was fällt euch auf?", "Die Summe liegt ungefähr beim ersten Wert. Die Leitung ist gleich schnell, nur wird sie geteilt."],
         ],
-        hilfe: ["Die Seite ist gesperrt oder es ist kein Netz da? Dann rechne: Eine Leitung mit 200 Mbit/s teilen sich 25 Tablets. Für jedes bleiben höchstens 8 Mbit/s."],
+        hilfe: ["Fragt die Seite nach deinem Standort? Lehn ab, den Test kannst du trotzdem starten. Bei den Cookies reichen die notwendigen.", "Die Seite ist gesperrt oder es ist kein Netz da? Dann rechne: Eine Leitung mit 200 Mbit/s teilen sich 25 Tablets. Für jedes bleiben höchstens 8 Mbit/s."],
       },
       { art: "aufgaben", titel: "Einmal um die Welt", min: 9, zusatz: "Für Schnelle", info: "Auch Licht braucht Zeit. In der Glasfaser schafft es rund 200 000 km in einer Sekunde.",
         aufgaben: [

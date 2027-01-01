@@ -153,11 +153,11 @@ THEMEN.i251.kapitel.push(
   {
     titel: "Dennis kennt jeden", bild: "bilder/informatik/i251-10.svg", figur: F + "dennis.svg", info: "DNS, Domain, nslookup",
     material: PC,
-    start: "„Wie komme ich zum Kino?“ – „Ganz einfach, 192.168.1.21.“ – „Und zum Kiosk?“ – „10.0.0.20.“ Nele hat sich schon den ganzen Arm vollgeschrieben. Ein Delfin schaut zu und lacht.",
+    start: "„Wie komme ich zum Kino?“ „Ganz einfach, 192.168.1.21.“ „Und zum Kiosk?“ „10.0.0.20.“ Nele hat sich schon den ganzen Arm vollgeschrieben. Ein Delfin schaut zu und lacht.",
     schritte: [
       { art: "lies", titel: "Namen statt Nummern", min: 4,
         text: [
-          "Delfine rufen sich beim Namen: Jeder Tümmler hat einen eigenen Pfiff, und die anderen antworten darauf. <b>Dennis</b> kennt sie alle.",
+          "Delfine rufen sich beim Namen: Jeder Tümmler hat einen eigenen Pfiff. Hört er ihn, pfeift er zurück. <b>Dennis</b> kennt sie alle.",
           "Im Netz heißt diese Auskunft <b>DNS</b>, Domain Name System. Du tippst <b>www.herrberglehner.de</b>, und dein Computer fragt zuerst einen <b>DNS-Server</b>: „Welche IP-Adresse gehört dazu?“ Erst dann kann er die Seite holen.",
           "<div class='nz-merke'>Menschen merken sich Namen, Computer brauchen Nummern. DNS übersetzt.</div>",
         ],
@@ -188,7 +188,7 @@ THEMEN.i251.kapitel.push(
         ],
       },
       { art: "spiel", name: "reihe", wort: "Reihenfolge", titel: "Eine Suche in fünf Schritten", min: 4,
-        daten: { dinge: ["Dein Computer fragt seinen DNS-Server.", "Der Wurzel-Server rät ihm: „Frag bei .de nach!“", "Der Server für .de rät: „Frag bei herrberglehner.de!“", "Dort kennt man die IP-Adresse von www.", "Dein DNS-Server merkt sie sich und gibt sie weiter."], spalten: 3, fertig: "Das alles dauert meistens weniger als eine Zehntelsekunde." },
+        daten: { dinge: ["Dein Computer fragt seinen DNS-Server.", "Die Wurzel rät ihm: „Frag bei .de!“", "Der Server für .de rät: „Frag bei herrberglehner.de!“", "Dort kennt man die IP-Adresse.", "Dein DNS-Server gibt sie dir weiter."], spalten: 3, fertig: "Das alles dauert meistens weniger als eine Zehntelsekunde." },
       },
       { art: "netz", titel: "Dennis macht Ordnung", min: 9, text: "<p>Das Kino fehlt in der Liste, wer zum Museum will, landet am Kiosk, und den Kiosk selbst findet niemand. Bring das in Ordnung.</p>",
         netz: { einfach: true, g: [["laptop", "Ada", 170, 300, { ip: "192.168.1.10", dns: "192.168.1.5", wer: "ada" }], ["switch", "Sven", 450, 300, { wer: "sven" }], ["server", "Dennis", 450, 110, { ip: "192.168.1.5", wer: "dennis", dienste: { dns: { liste: [["www.watt.riff", "192.168.1.22"], ["www.kiosc.riff", "192.168.1.22"]] } } }], ["server", "Museum", 820, 130, { ip: "192.168.1.20", dienste: { web: { seiten: { "index.html": "<h1>Watt-Museum</h1>\n<p>Heute: 300 Sorten Schlick.</p>" } } } }], ["server", "Kino", 820, 310, { ip: "192.168.1.21", wer: "nele", dienste: { web: { seiten: { "index.html": "<h1>Wrack-Kino</h1>\n<p>Popcorn mit Algen oder ohne.</p>" } } } }], ["server", "Kiosk", 820, 490, { ip: "192.168.1.22", dienste: { web: { seiten: { "index.html": "<h1>Kiosk am Strand</h1>\n<p>Pommes, bewacht gegen Möwen.</p>" } } } }]], k: ["Ada|Sven", "Dennis|Sven", "Museum|Sven", "Kino|Sven", "Kiosk|Sven"] },
@@ -269,7 +269,7 @@ THEMEN.i251.kapitel.push(
       { art: "aufgaben", titel: "Lies die Adresse", min: 7, info: "<span class='nz-url'><span>https://<small>Protokoll</small></span><span>www.kino.riff<small>Server</small></span><span>/filme/heute.html<small>Pfad zur Datei</small></span></span>So eine ganze Adresse heißt <b>URL</b>.",
         aufgaben: [
           ["https://www.watt.riff/museum/preise.html: Welcher Teil geht an den DNS-Server?", ["https", "*www.watt.riff", "/museum/preise.html"], "DNS kennt nur Namen von Servern. Den Pfad versteht der Webserver."],
-          ["Bei einer URL steht nur www.kino.riff, ohne Pfad. Welche Datei schickt der Server meistens?", "index.html", "index.html ist die Startseite. Deshalb heißt sie in Modul 2.8.4 auch so."],
+          ["Bei einer URL steht nur www.kino.riff, ohne Pfad. Welche Datei schickt der Server meistens?", "index.html", "index.html ist die Startseite. Sie kommt, wenn man nichts anderes verlangt."],
           ["Ada tippt www.kino.riff/heute.html und bekommt 404. Was stimmt?", ["Der Server ist aus", "*Der Server läuft, aber diese Datei gibt es nicht", "DNS ist kaputt"], "Ohne DNS und ohne Server käme gar keine Nummer zurück."],
           ["Dein Browser meldet, dass der Server nicht gefunden wurde. Du hast www.herrberglener.de getippt. Wo ging es schief?", ["*schon beim DNS", "erst beim Webserver", "beim Anzeigen"], "Da fehlt ein h. Den falschen Namen kennt kein DNS-Server."],
         ],

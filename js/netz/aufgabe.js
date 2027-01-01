@@ -29,12 +29,22 @@ const NETZSTAND = {
 };
 {
   const VERSION = (document.currentScript?.src.match(/\?.*$/) || [""])[0];
-  const DATEIEN = ["kern", "paket", "befehle", "pruefen", "bilder", "fenster", "labor"].map(n => "js/netz/" + n);
+  const DATEIEN = ["kern", "paket", "befehle", "pruefen", "bilder", "fenster", "labor"].map(
+    n => "js/netz/" + n,
+  );
   let geholt = false;
   NETZSTAND.hole = () => {
     if (geholt) return;
     geholt = true;
-    DATEIEN.forEach(f => document.head.append(Object.assign(document.createElement("link"), { rel: "preload", as: "script", href: f + ".js" + VERSION })));
+    DATEIEN.forEach(f =>
+      document.head.append(
+        Object.assign(document.createElement("link"), {
+          rel: "preload",
+          as: "script",
+          href: f + ".js" + VERSION,
+        }),
+      ),
+    );
   };
   let geladen = null;
   const da = new Set();
@@ -65,7 +75,8 @@ const NETZSTAND = {
         .then(() => NETZLABOR(el.querySelector(".nl"), s, { gut, ort, folie: el.closest(".folie") }))
         .catch(e => {
           const p = el.querySelector(".nl");
-          p.innerHTML = '<p class="nl-warten">Das Netzlabor konnte nicht geladen werden. Prüfe die Internetverbindung. <button type="button">Noch einmal versuchen</button></p>';
+          p.innerHTML =
+            '<p class="nl-warten">Das Netzlabor konnte nicht geladen werden. Prüfe die Internetverbindung. <button type="button">Noch einmal versuchen</button></p>';
           p.querySelector("button").onclick = () => bau(el, s, ort, gut);
           console.error(e);
         });
@@ -74,7 +85,10 @@ const NETZSTAND = {
       folie: "netz",
       pruefbar: true,
       html: () => '<div class="nl"><p class="nl-warten">Das Netzlabor wird geladen …</p></div>',
-      tipps: s => (s.loesung ? [() => 'Soll ich es dir zeigen? <button type="button" data-nl-loese>Lösung einbauen</button>'] : []),
+      tipps: s =>
+        s.loesung
+          ? [() => 'Soll ich es dir zeigen? <button type="button" data-nl-loese>Lösung einbauen</button>']
+          : [],
       aktiv(el, s, h, gut, ort) {
         if (NETZSTAND.sterne[ort]) setTimeout(gut);
         // Erst aufbauen, wenn die Seite dran ist

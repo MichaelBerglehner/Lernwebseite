@@ -28,7 +28,13 @@ SPIELKASTEN("nz", "duswitch", {
     const q = s => el.querySelector(s);
     const P = [...el.querySelectorAll("[data-p]")];
     const tabelle = neu =>
-      (q("tbody").innerHTML = [...kennt].map(([j, p]) => `<tr class="${j == neu ? "neu" : ""}"><td><code>${T[j][2]}</code></td><td>${p + 1}</td></tr>`).join("") || '<tr><td colspan="2">noch leer</td></tr>');
+      (q("tbody").innerHTML =
+        [...kennt]
+          .map(
+            ([j, p]) =>
+              `<tr class="${j == neu ? "neu" : ""}"><td><code>${T[j][2]}</code></td><td>${p + 1}</td></tr>`,
+          )
+          .join("") || '<tr><td colspan="2">noch leer</td></tr>');
     const runde = () => {
       const r = R[i];
       const neu = !kennt.has(r.von);
@@ -36,14 +42,17 @@ SPIELKASTEN("nz", "duswitch", {
       tabelle(neu ? r.von : -1);
       const alle = r.an == "alle" || !kennt.has(r.an);
       const soll = new Set(alle ? T.map((_, j) => j).filter(j => j != r.von) : [r.an]);
-      q(".nz-post").innerHTML = `<p>von <code>${T[r.von][2]}</code></p><p>an <code>${r.an == "alle" ? "FF, an alle" : T[r.an][2]}</code></p>`;
+      q(".nz-post").innerHTML =
+        `<p>von <code>${T[r.von][2]}</code></p><p>an <code>${r.an == "alle" ? "FF, an alle" : T[r.an][2]}</code></p>`;
       P.forEach((b, j) => {
         b.setAttribute("aria-pressed", false);
         b.className = j == r.von ? "von" : "";
         b.disabled = j == r.von;
       });
       q(".nz-pruef").hidden = false;
-      k.melde(`Ein Paket kommt an Anschluss ${r.von + 1} herein. ${neu ? `Sven merkt sich: ${T[r.von][2]} steckt an ${r.von + 1}.` : "Den Absender kennt Sven schon."} Wohin schickst du es?`);
+      k.melde(
+        `Ein Paket kommt an Anschluss ${r.von + 1} herein. ${neu ? `Sven merkt sich: ${T[r.von][2]} steckt an ${r.von + 1}.` : "Den Absender kennt Sven schon."} Wohin schickst du es?`,
+      );
       q(".nz-tiere").onclick = e => {
         const b = e.target.closest("[data-p]");
         if (b && !b.disabled) b.setAttribute("aria-pressed", b.getAttribute("aria-pressed") != "true");
@@ -66,7 +75,13 @@ SPIELKASTEN("nz", "duswitch", {
         q(".nz-pruef").hidden = true;
         P.forEach((b, j) => soll.has(j) && b.classList.add(r.an == "alle" || j == r.an ? "ja" : "egal"));
         k.stand(++i);
-        const satz = r.satz || (alle ? (r.an == "alle" ? "Rundrufe gehen immer an alle." : `Nur ${T[r.an][0]} nimmt das Paket an. Die anderen werfen es weg.`) : `Direkt zu ${T[r.an][0]}. Die anderen merken gar nichts davon.`);
+        const satz =
+          r.satz ||
+          (alle
+            ? r.an == "alle"
+              ? "Rundrufe gehen immer an alle."
+              : `Nur ${T[r.an][0]} nimmt das Paket an. Die anderen werfen es weg.`
+            : `Direkt zu ${T[r.an][0]}. Die anderen merken gar nichts davon.`);
         if (i < R.length) {
           k.melde(satz, "ja");
           return k.weiter("Nächstes Paket", runde);
@@ -129,7 +144,11 @@ SPIELKASTEN("nz", "durouter", {
         b.classList.add(a < 0 ? "futsch" : "los");
         if (a >= 0) b.querySelector("small:last-child").textContent = `TTL ${ttl - 1}`;
         k.stand(++i);
-        const satz = r.satz || (a < 0 ? "Weg damit. Der Absender bekommt eine Meldung." : `Weiter zu „${A[a].name}“, mit TTL ${ttl - 1}.`);
+        const satz =
+          r.satz ||
+          (a < 0
+            ? "Weg damit. Der Absender bekommt eine Meldung."
+            : `Weiter zu „${A[a].name}“, mit TTL ${ttl - 1}.`);
         if (i < R.length) {
           k.melde(satz, "ja");
           return k.weiter("Nächstes Paket", runde);
@@ -175,7 +194,10 @@ SPIELKASTEN("nz", "umschlag", {
       q(".nz-reise i").style.left = ((r.ort + 0.5) / ORTE.length) * 100 + "%";
       el.querySelectorAll(".nz-reise div").forEach((x, j) => x.classList.toggle("hier", j == r.ort));
       q(".nz-frage p").innerHTML = r.t;
-      q(".nz-wahl").innerHTML = k.misch(r.wahl).map(w => `<button type="button" data-r="${w[0] == "*" ? 1 : ""}">${w.replace(/^\*/, "")}</button>`).join("");
+      q(".nz-wahl").innerHTML = k
+        .misch(r.wahl)
+        .map(w => `<button type="button" data-r="${w[0] == "*" ? 1 : ""}">${w.replace(/^\*/, "")}</button>`)
+        .join("");
       k.melde(r.ort ? "" : "Pack die Nachricht ein.");
       q(".nz-wahl").onclick = e => {
         const b = e.target.closest("button");
@@ -192,7 +214,7 @@ SPIELKASTEN("nz", "umschlag", {
         for (const t of [].concat(r.dann || [])) {
           if (t[0] == "+") da.push((neu = +t[1]));
           else if (t[0] == "-") da = da.filter(j => j != +t[1]);
-          else (mac = t), (neu = 3);
+          else ((mac = t), (neu = 3));
         }
         male(neu);
         k.stand(++i);
@@ -241,7 +263,10 @@ SPIELKASTEN("nz", "kacheln", {
       let n = 0;
       const schritt = () => {
         if (n == plan.length) {
-          p.textContent = art == "UDP" ? `${N} Pakete geschickt, ${N - weg.size} angekommen. Nach den Lücken fragt niemand.` : `${plan.length} Pakete geschickt, alle ${N} Teile sind da. Es hat etwas länger gedauert.`;
+          p.textContent =
+            art == "UDP"
+              ? `${N} Pakete geschickt, ${N - weg.size} angekommen. Nach den Lücken fragt niemand.`
+              : `${plan.length} Pakete geschickt, alle ${N} Teile sind da. Es hat etwas länger gedauert.`;
           b.disabled = false;
           b.textContent = "Noch einmal";
           war[art] = true;
@@ -253,7 +278,11 @@ SPIELKASTEN("nz", "kacheln", {
         }
         const [j, da, nochmal] = plan[n++];
         K[j].className = da ? "da" : "fehlt";
-        p.textContent = nochmal ? `Teil ${j + 1} fehlt noch. TCP schickt es noch einmal.` : da ? `Teil ${j + 1} ist da${art == "TCP" ? " und wird quittiert" : ""}.` : `Teil ${j + 1} ging verloren.`;
+        p.textContent = nochmal
+          ? `Teil ${j + 1} fehlt noch. TCP schickt es noch einmal.`
+          : da
+            ? `Teil ${j + 1} ist da${art == "TCP" ? " und wird quittiert" : ""}.`
+            : `Teil ${j + 1} ging verloren.`;
         k.warte(art == "UDP" ? 170 : nochmal ? 620 : 250, schritt);
       };
       schritt();
@@ -280,7 +309,10 @@ SPIELKASTEN("nz", "kacheln", {
           fehler++;
           b.disabled = true;
           b.className = "nein";
-          return k.melde("Überleg noch einmal: Muss hier alles ankommen, oder muss es schnell gehen?", "nein");
+          return k.melde(
+            "Überleg noch einmal: Muss hier alles ankommen, oder muss es schnell gehen?",
+            "nein",
+          );
         }
         b.className = "ja";
         q(".nz-faelle .nz-wahl").onclick = null;

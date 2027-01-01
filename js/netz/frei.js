@@ -22,7 +22,10 @@
     const text = (t, n = 60) => (typeof t == "string" || typeof t == "number" ? String(t).slice(0, n) : "");
     const zahl = (x, von, bis, sonst) => (Number.isFinite(+x) ? Math.min(bis, Math.max(von, +x)) : sonst);
     const liste = (x, n) => (Array.isArray(x) ? x.slice(0, n) : []);
-    const n = new NETZ.Netz({ reichweite: zahl(j.reichweite, 60, 600, 270), massstab: zahl(j.massstab, 0, 100, 0) });
+    const n = new NETZ.Netz({
+      reichweite: zahl(j.reichweite, 60, 600, 270),
+      massstab: zahl(j.massstab, 0, 100, 0),
+    });
     n.stumm = true;
     const neu = new Map();
     for (const a of liste(j.g, 40)) {
@@ -43,19 +46,34 @@
       if (g.wlan) g.wlan = { name: text(a.wlan?.name, 32), schluessel: text(a.wlan?.schluessel, 63) };
       if (g.routen) {
         g.auto = a.auto !== false;
-        g.routen = liste(a.routen, 30).map(r => ({ netz: text(r?.netz, 20), maske: text(r?.maske, 20), ueber: text(r?.ueber, 20) }));
+        g.routen = liste(a.routen, 30).map(r => ({
+          netz: text(r?.netz, 20),
+          maske: text(r?.maske, 20),
+          ueber: text(r?.ueber, 20),
+        }));
       }
       if (g.post)
         Object.assign(g.post, {
           adresse: text(a.post?.adresse),
           server: text(a.post?.server),
-          eingang: liste(a.post?.eingang, 50).map(m => ({ von: text(m?.von), an: text(m?.an), betreff: text(m?.betreff, 200), text: text(m?.text, 4000) })),
+          eingang: liste(a.post?.eingang, 50).map(m => ({
+            von: text(m?.von),
+            an: text(m?.an),
+            betreff: text(m?.betreff, 200),
+            text: text(m?.text, 4000),
+          })),
         });
       for (const [d, dienst] of Object.entries(g.dienste || {})) {
         const b = a.dienste?.[d] || {};
         dienst.an = b.an === true;
-        if (d == "dhcp") for (const f of ["von", "bis", "maske", "gateway", "dns"]) dienst[f] = text(b[f], 20);
-        if (d == "dns") dienst.liste = liste(b.liste, 100).map(z => ({ name: text(z?.name), wert: text(z?.wert), art: /^(A|MX|CNAME)$/.test(z?.art) ? z.art : "A" }));
+        if (d == "dhcp")
+          for (const f of ["von", "bis", "maske", "gateway", "dns"]) dienst[f] = text(b[f], 20);
+        if (d == "dns")
+          dienst.liste = liste(b.liste, 100).map(z => ({
+            name: text(z?.name),
+            wert: text(z?.wert),
+            art: /^(A|MX|CNAME)$/.test(z?.art) ? z.art : "A",
+          }));
         if (d == "web" && b.seiten && typeof b.seiten == "object")
           dienst.seiten = Object.fromEntries(
             Object.entries(b.seiten)
@@ -63,14 +81,22 @@
               .slice(0, 30)
               .map(([s, t]) => [s, text(t, 20000)]),
           );
-        if (d == "mail") Object.assign(dienst, { domain: text(b.domain), konten: liste(b.konten, 60).map(k => ({ name: text(k?.name, 40), post: [] })) });
+        if (d == "mail")
+          Object.assign(dienst, {
+            domain: text(b.domain),
+            konten: liste(b.konten, 60).map(k => ({ name: text(k?.name, 40), post: [] })),
+          });
       }
     }
     for (const k of liste(j.k, 120)) {
       const a = neu.get(k?.von),
         b = neu.get(k?.zu);
       if (!a || !b) continue;
-      const neues = n.verbinden(a, b, { art: k.art == "glas" ? "glas" : "kupfer", vp: zahl(k.vp, 0, 7, undefined), zp: zahl(k.zp, 0, 7, undefined) });
+      const neues = n.verbinden(a, b, {
+        art: k.art == "glas" ? "glas" : "kupfer",
+        vp: zahl(k.vp, 0, 7, undefined),
+        zp: zahl(k.zp, 0, 7, undefined),
+      });
       if (typeof neues == "object" && k.kaputt === true) neues.kaputt = true;
     }
     return n.json();
@@ -143,7 +169,10 @@
     if (!F.length) {
       const was = S.saetze;
       weg();
-      return sagKurt(`<b>Alles läuft wieder, gut gemacht!</b> ${was.join(" ")} <button type="button" data-k="einladen">Noch einmal</button> <button type="button" data-k="weg">Schließen</button>`, "gut");
+      return sagKurt(
+        `<b>Alles läuft wieder, gut gemacht!</b> ${was.join(" ")} <button type="button" data-k="einladen">Noch einmal</button> <button type="button" data-k="weg">Schließen</button>`,
+        "gut",
+      );
     }
     sagKurt(
       `<b>${S.saetze.length == 1 ? "Ein Fehler ist" : `${S.saetze.length == 2 ? "Zwei" : "Drei"} Fehler sind`} im Netz.</b> ${F.length} von ${S.soll.length} Verbindungen klappen nicht. ${S.tipp || ""} <button type="button" data-k="tipp">Tipp</button> <button type="button" data-k="aufloesen">Auflösen</button>`,
@@ -155,7 +184,10 @@
     if (!b) return;
     if (b.dataset.n) {
       const e = NETZ.stoere(L.n, +b.dataset.n);
-      if (!e) return sagKurt('In diesem Netz klappt noch zu wenig. Lade ein Beispiel oder bau dein Netz erst fertig. <button type="button" data-k="weg">Schließen</button>');
+      if (!e)
+        return sagKurt(
+          'In diesem Netz klappt noch zu wenig. Lade ein Beispiel oder bau dein Netz erst fertig. <button type="button" data-k="weg">Schließen</button>',
+        );
       const vorher = L.n.json();
       lade(e.j);
       L.rueck.length = 0; // sonst wäre „Rückgängig“ die Lösung
@@ -176,7 +208,9 @@
       const { saetze, vorher } = S;
       weg();
       lade(vorher);
-      sagKurt(`${saetze.join(" ")} Jetzt ist alles wieder wie vorher. <button type="button" data-k="einladen">Noch einmal</button> <button type="button" data-k="weg">Schließen</button>`);
+      sagKurt(
+        `${saetze.join(" ")} Jetzt ist alles wieder wie vorher. <button type="button" data-k="einladen">Noch einmal</button> <button type="button" data-k="weg">Schließen</button>`,
+      );
     }
   };
   // Hat jemand etwas repariert?
@@ -190,7 +224,11 @@
   }, 500);
 
   /* ---------- Datei ---------- */
-  const datei = Object.assign(document.createElement("input"), { type: "file", accept: ".json,application/json", hidden: true });
+  const datei = Object.assign(document.createElement("input"), {
+    type: "file",
+    accept: ".json,application/json",
+    hidden: true,
+  });
   document.body.append(datei);
   const oeffne = async f => {
     if (!f) return;
@@ -215,7 +253,9 @@
   });
   const speichere = () => {
     const a = document.createElement("a");
-    a.href = URL.createObjectURL(new Blob([JSON.stringify(L.n.json(), null, 1)], { type: "application/json" }));
+    a.href = URL.createObjectURL(
+      new Blob([JSON.stringify(L.n.json(), null, 1)], { type: "application/json" }),
+    );
     a.download = "Mein Netz.json";
     a.click();
     setTimeout(() => URL.revokeObjectURL(a.href), 4000);
@@ -223,7 +263,10 @@
 
   /* ---------- Leiste ---------- */
   const wahl = q("#beispiel");
-  wahl.insertAdjacentHTML("beforeend", BEISPIELE_251.map(([n], i) => `<option value="${i}">${n}</option>`).join(""));
+  wahl.insertAdjacentHTML(
+    "beforeend",
+    BEISPIELE_251.map(([n], i) => `<option value="${i}">${n}</option>`).join(""),
+  );
   const beispiel = i => {
     const [, satz, plan] = BEISPIELE_251[i];
     weg();
@@ -247,7 +290,11 @@
 
   /* ---------- Los ---------- */
   const skript = f =>
-    new Promise((ja, nein) => document.head.append(Object.assign(document.createElement("script"), { src: f + VERSION, onload: ja, onerror: nein })));
+    new Promise((ja, nein) =>
+      document.head.append(
+        Object.assign(document.createElement("script"), { src: f + VERSION, onload: ja, onerror: nein }),
+      ),
+    );
   NETZSTAND.lade()
     .then(() => skript("js/netz/stoerung.js"))
     .then(() => {
@@ -262,12 +309,24 @@
           // unbrauchbar, dann eben von vorn
         }
       }
-      NETZLABOR(el, { frei: true, schichten: true, netz: start || JSON.parse(JSON.stringify((plan || BEISPIELE_251[0])[2])), merke: merkeBald }, {});
+      NETZLABOR(
+        el,
+        {
+          frei: true,
+          schichten: true,
+          netz: start || JSON.parse(JSON.stringify((plan || BEISPIELE_251[0])[2])),
+          merke: merkeBald,
+        },
+        {},
+      );
       L = el.labor;
-      sagWas(start ? "Willkommen zurück! Hier ist dein Netz vom letzten Mal." : (plan || BEISPIELE_251[0])[1]);
+      sagWas(
+        start ? "Willkommen zurück! Hier ist dein Netz vom letzten Mal." : (plan || BEISPIELE_251[0])[1],
+      );
     })
     .catch(e => {
-      el.innerHTML = '<p class="nl-warten">Das Netzlabor konnte nicht geladen werden. Bitte lade die Seite neu.</p>';
+      el.innerHTML =
+        '<p class="nl-warten">Das Netzlabor konnte nicht geladen werden. Bitte lade die Seite neu.</p>';
       console.error(e);
     });
 }

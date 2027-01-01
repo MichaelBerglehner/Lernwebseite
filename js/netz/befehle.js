@@ -6,19 +6,26 @@
      fertig(ergebnis)        das steht danach auch in netz.getan, zum Beispiel { was: "ping", bei: "Ada", ziel: "192.168.1.11", ok: true } */
 {
   const WARUM = {
-    kabel: "Das Paket konnte gar nicht losfahren. Hat dieses Gerät eine Verbindung und eine gültige IP-Adresse?",
-    route: "Das Ziel liegt in einem anderen Netz, und dieses Gerät weiß keinen Weg dorthin. Dafür ist das Standardgateway da.",
+    kabel:
+      "Das Paket konnte gar nicht losfahren. Hat dieses Gerät eine Verbindung und eine gültige IP-Adresse?",
+    route:
+      "Das Ziel liegt in einem anderen Netz, und dieses Gerät weiß keinen Weg dorthin. Dafür ist das Standardgateway da.",
     still: "Im eigenen Netz hat sich auf die Frage nach dieser Adresse niemand gemeldet.",
     zeit: "Das Paket fuhr los, aber es kam keine Antwort zurück.",
     unerreichbar: "Diese Meldung kommt von einem Router: Er findet das Ziel nicht.",
   };
   const fuell = t => (t + (t.length % 2 ? " " : "") + " .".repeat(20)).slice(0, 36);
   const zeit = ms => (ms < 1 ? "<1ms" : `=${Math.round(ms)}ms`);
-  const NAMEN = { keinServer: "Bei diesem Gerät ist kein DNS-Server eingestellt.", antwortetNicht: "Der eingestellte DNS-Server antwortet nicht.", unbekannt: "Der DNS-Server kennt diesen Namen nicht." };
+  const NAMEN = {
+    keinServer: "Bei diesem Gerät ist kein DNS-Server eingestellt.",
+    antwortetNicht: "Der eingestellte DNS-Server antwortet nicht.",
+    unbekannt: "Der DNS-Server kennt diesen Namen nicht.",
+  };
 
   const BEFEHLE = {
     ping: {
-      hilfe: "ping 192.168.1.11", was: "Ist das Gerät da und antwortet es?",
+      hilfe: "ping 192.168.1.11",
+      was: "Ist das Gerät da und antwortet es?",
       los(n, g, w, aus, fertig) {
         let anzahl = 4;
         w = w.filter((x, i) => {
@@ -36,12 +43,18 @@
         }
         n.loese(g, ziel, a => {
           if (!a.ok) {
-            aus(`Ping-Anforderung konnte Host "${ziel}" nicht finden. Überprüfen Sie den Namen, und versuchen Sie es erneut.`);
+            aus(
+              `Ping-Anforderung konnte Host "${ziel}" nicht finden. Überprüfen Sie den Namen, und versuchen Sie es erneut.`,
+            );
             aus(NAMEN[a.grund] || "", "tipp");
             return fertig({ ziel, ok: false });
           }
           aus("");
-          aus(a.direkt ? `Ping wird ausgeführt für ${a.ip} mit 32 Bytes Daten:` : `Ping wird ausgeführt für ${a.name || ziel} [${a.ip}] mit 32 Bytes Daten:`);
+          aus(
+            a.direkt
+              ? `Ping wird ausgeführt für ${a.ip} mit 32 Bytes Daten:`
+              : `Ping wird ausgeführt für ${a.name || ziel} [${a.ip}] mit 32 Bytes Daten:`,
+          );
           const da = [];
           let offen = anzahl,
             grund = "";
@@ -50,8 +63,10 @@
               if (e.ok) {
                 da.push(e.ms);
                 aus(`Antwort von ${e.von}: Bytes=32 Zeit${zeit(e.ms)} TTL=${e.ttl}`);
-              } else if (e.grund == "still" || e.grund == "unerreichbar") aus(`Antwort von ${e.von}: Zielhost nicht erreichbar.`);
-              else if (e.grund == "TTL") aus(`Antwort von ${e.von}: Die Gültigkeitsdauer wurde bei der Übertragung überschritten.`);
+              } else if (e.grund == "still" || e.grund == "unerreichbar")
+                aus(`Antwort von ${e.von}: Zielhost nicht erreichbar.`);
+              else if (e.grund == "TTL")
+                aus(`Antwort von ${e.von}: Die Gültigkeitsdauer wurde bei der Übertragung überschritten.`);
               else if (e.grund == "zeit") aus("Zeitüberschreitung der Anforderung.");
               else aus("PING: Fehler bei der Übertragung. Allgemeiner Fehler.");
               if (!e.ok) grund = e.grund == "adresse" ? "kabel" : e.grund;
@@ -71,7 +86,8 @@
       },
     },
     ipconfig: {
-      hilfe: "ipconfig", was: "Welche Adresse hat dieses Gerät? Mit /all steht auch die MAC-Adresse dabei.",
+      hilfe: "ipconfig",
+      was: "Welche Adresse hat dieses Gerät? Mit /all steht auch die MAC-Adresse dabei.",
       los(n, g, w, aus, fertig) {
         const o = (w[0] || "").toLowerCase();
         const zeige = alles => {
@@ -117,8 +133,13 @@
           }
           return n.dhcpHole(g, 0, ok => {
             if (!ok) {
-              aus("Beim Aktualisieren ist ein Fehler aufgetreten: Es konnte keine Verbindung mit dem DHCP-Server hergestellt werden.");
-              aus("Kein DHCP-Server hat geantwortet. Das Gerät hat sich selbst eine Adresse gegeben, die mit 169.254 anfängt.", "tipp");
+              aus(
+                "Beim Aktualisieren ist ein Fehler aufgetreten: Es konnte keine Verbindung mit dem DHCP-Server hergestellt werden.",
+              );
+              aus(
+                "Kein DHCP-Server hat geantwortet. Das Gerät hat sich selbst eine Adresse gegeben, die mit 169.254 anfängt.",
+                "tipp",
+              );
             }
             zeige();
             fertig({ option: o, ok });
@@ -133,7 +154,8 @@
       },
     },
     arp: {
-      hilfe: "arp -a", was: "Welche MAC-Adressen hat sich dieses Gerät gemerkt?",
+      hilfe: "arp -a",
+      was: "Welche MAC-Adressen hat sich dieses Gerät gemerkt?",
       los(n, g, w, aus, fertig) {
         if (w[0] == "-d") {
           g.r.arp.clear();
@@ -155,7 +177,8 @@
       },
     },
     tracert: {
-      hilfe: "tracert 10.0.0.5", was: "Über welche Router läuft der Weg?",
+      hilfe: "tracert 10.0.0.5",
+      was: "Über welche Router läuft der Weg?",
       los(n, g, w, aus, fertig) {
         const ziel = w.find(x => !x.startsWith("-"));
         if (!ziel) {
@@ -214,7 +237,8 @@
       },
     },
     nslookup: {
-      hilfe: "nslookup www.watt.riff", was: "Welche IP-Adresse gehört zu diesem Namen?",
+      hilfe: "nslookup www.watt.riff",
+      was: "Welche IP-Adresse gehört zu diesem Namen?",
       los(n, g, w, aus, fertig) {
         const [name, server] = w;
         if (!name) {
@@ -251,27 +275,36 @@
       },
     },
     route: {
-      hilfe: "route print", was: "Welche Wege kennt dieses Gerät?",
+      hilfe: "route print",
+      was: "Welche Wege kennt dieses Gerät?",
       los(n, g, w, aus, fertig) {
         aus("");
         aus("IPv4-Routentabelle");
         aus("     Netzwerkziel      Netzwerkmaske          Gateway");
         n.routen(g)
           .sort((a, b) => a.l - b.l)
-          .forEach(r => aus(NETZ.text(r.netz).padStart(17) + NETZ.maskeText(r.l).padStart(19) + (r.ueber || "Auf Verbindung").padStart(17)));
+          .forEach(r =>
+            aus(
+              NETZ.text(r.netz).padStart(17) +
+                NETZ.maskeText(r.l).padStart(19) +
+                (r.ueber || "Auf Verbindung").padStart(17),
+            ),
+          );
         aus("");
         fertig({ ok: true });
       },
     },
     hostname: {
-      hilfe: "hostname", was: "Wie heißt dieses Gerät?",
+      hilfe: "hostname",
+      was: "Wie heißt dieses Gerät?",
       los(n, g, w, aus, fertig) {
         aus(g.name);
         fertig({ ok: true });
       },
     },
     help: {
-      hilfe: "help", was: "zeigt alle Befehle",
+      hilfe: "help",
+      was: "zeigt alle Befehle",
       los(n, g, w, aus, fertig) {
         aus("Diese Befehle gibt es hier:");
         Object.values(BEFEHLE).forEach(b => aus(`  ${b.hilfe.padEnd(23)}${b.was}`));

@@ -46,7 +46,8 @@
         const passt = ([name, p], g, port) => n.g(name)?.id == g && (!p || p - 1 == port);
         return n.kabel.some(
           k =>
-            ((passt(a, k.von, k.vp) && passt(b, k.zu, k.zp)) || (passt(a, k.zu, k.zp) && passt(b, k.von, k.vp))) &&
+            ((passt(a, k.von, k.vp) && passt(b, k.zu, k.zp)) ||
+              (passt(a, k.zu, k.zp) && passt(b, k.von, k.vp))) &&
             (!z.art || k.art == z.art) &&
             !n.kabelFehler(k),
         );
@@ -63,7 +64,9 @@
           const [i, l] = w.split("/");
           return gleich(c.ip, i) && (!l || NETZ.laenge(c.maske) == +l);
         }
-        return Object.entries(w).every(([f, v]) => (f == "maske" ? NETZ.laenge(c.maske) == NETZ.laenge(v) : f == "dhcp" ? c.dhcp == v : gleich(c[f], v)));
+        return Object.entries(w).every(([f, v]) =>
+          f == "maske" ? NETZ.laenge(c.maske) == NETZ.laenge(v) : f == "dhcp" ? c.dhcp == v : gleich(c[f], v),
+        );
       }),
     imNetz: (n, [netz, ...namen]) => {
       const [adr, l] = netz.split("/");
@@ -73,8 +76,13 @@
         return g ? n.konfig(g, p ? p - 1 : 0) : {};
       });
       return (
-        ips.every(c => c.ip && !NETZ.adressFehler(c.ip, c.maske) && NETZ.laenge(c.maske) == +l && NETZ.netzVon(c.ip, +l) == NETZ.zahl(adr)) &&
-        new Set(ips.map(c => c.ip)).size == ips.length
+        ips.every(
+          c =>
+            c.ip &&
+            !NETZ.adressFehler(c.ip, c.maske) &&
+            NETZ.laenge(c.maske) == +l &&
+            NETZ.netzVon(c.ip, +l) == NETZ.zahl(adr),
+        ) && new Set(ips.map(c => c.ip)).size == ips.length
       );
     },
     erreicht: (n, [a, ...rest]) => rest.every(b => ping(n, a, b)),
@@ -104,7 +112,8 @@
       }),
     dienst: (n, [g, d]) => !!n.g(g)?.dienste?.[d]?.an,
     funk: (n, namen) => namen.every(x => n.funk.some(f => f.zu == n.g(x)?.id)),
-    zahl: (n, soll) => Object.entries(soll).every(([art, z]) => n.geraete.filter(g => g.art == art).length >= z),
+    zahl: (n, soll) =>
+      Object.entries(soll).every(([art, z]) => n.geraete.filter(g => g.art == art).length >= z),
     getan: (n, soll) =>
       n.getan.some(e =>
         Object.entries(soll).every(([f, v]) => {

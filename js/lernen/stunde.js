@@ -180,7 +180,8 @@ const STUNDE = (() => {
 
     // zwei: true legt die Felder auf breiten Bildschirmen paarweise nebeneinander, die Beispiel-Lösung steht dann unter jedem Feld
     frei: s => {
-      const feld = ([f, m]) => `<label class="frei"><b>${f}</b><textarea rows="${s.zeilen || 2}"></textarea></label>`;
+      const feld = ([f, m]) =>
+        `<label class="frei"><b>${f}</b><textarea rows="${s.zeilen || 2}"></textarea></label>`;
       const mit = s.felder.filter(f => f[1]);
       const fuss = `<p class="quelle">Deine Texte werden nicht gespeichert. Schreib sie ab oder drucke diese Seite.</p><div class="knoepfe"><button type="button" class="hell druck">Seite drucken</button></div>`;
       if (s.zwei)

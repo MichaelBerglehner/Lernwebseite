@@ -70,6 +70,25 @@ LABORE = r"""async () => {
     }
     el.remove();
   }
+  // Der Browser merkt sich angefangene Netze. Passt eines nicht mehr zur Aufgabe, muss das Labor trotzdem aufgehen
+  const s = THEMEN.i251.kapitel[0].schritte.find(s => s.art == "netz");
+  const gut = { j: JSON.parse(JSON.stringify(s.netz)), antworten: {}, getan: [], gezeigt: false };
+  const alte = { leer: {}, "ohne Netz": { j: null }, "unbekanntes Gerät": { j: { v: 1, g: [{ id: "x", art: "fax", x: 5, y: 5 }], k: [] } },
+    "Kabel ins Nichts": { j: { v: 1, g: [], k: [{ von: "a", zu: "b", vp: 0, zp: 0 }] } }, "ohne Angaben": { j: gut.j } };
+  for (const [name, alt] of Object.entries(alte)) {
+    const el = document.createElement("div");
+    el.className = "nl";
+    document.body.append(el);
+    NETZSTAND.netz.probe = alt;
+    try {
+      NETZLABOR(el, s, { ort: "probe" });
+      if (!el.labor.n.geraete.length) klagen.push("gemerktes Netz (" + name + "): Das Labor ist leer");
+    } catch (e) {
+      klagen.push("gemerktes Netz (" + name + "): " + e.message);
+    }
+    el.remove();
+  }
+  delete NETZSTAND.netz.probe;
   return klagen;
 }"""
 
@@ -83,7 +102,10 @@ class Labor:
         self.g.locator("[data-tempo]").select_option("12")
 
     def js(self, t, *a):
-        return self.s.evaluate("a => { const el = document.querySelector('.folie:not([hidden]) .nl'), L = el.labor, n = L.n; " + t + " }", a)
+        return self.s.evaluate(
+            "a => { const el = document.querySelector('.folie:not([hidden]) .nl'), L = el.labor, n = L.n; " + t + " }",
+            a,
+        )
 
     def ruhe(self):
         """Warten, bis kein Paket mehr unterwegs ist"""
@@ -94,8 +116,17 @@ class Labor:
                 return
         pr(self.wo + ": kommt zur Ruhe", False)
 
+    def hin(self):
+        """Auf dem Handy liegt die Zeichenfläche oft außerhalb des Bildschirms"""
+        self.js(
+            "const r = el.querySelector('.nl-flaeche').getBoundingClientRect(); if (r.top < 60 || r.bottom > innerHeight - 70) scrollBy(0, r.top - 90); return 0"
+        )
+
     def punkt(self, name):
-        return self.js("const e = el.querySelector(`[data-id='${n.g(a[0]).id}']`).getScreenCTM(); return [e.e, e.f]", name)
+        self.hin()
+        return self.js(
+            "const e = el.querySelector(`[data-id='${n.g(a[0]).id}']`).getScreenCTM(); return [e.e, e.f]", name
+        )
 
     def tippe(self, name):
         self.s.mouse.click(*self.punkt(name))
@@ -113,6 +144,7 @@ class Labor:
 
     def am_kabel(self, a, b):
         """Auf die Mitte eines Kabels tippen"""
+        self.hin()
         x = self.js(
             "const [x, y] = a.map(t => n.g(t).id); const i = n.kabel.findIndex(k => (k.von == x && k.zu == y) || (k.von == y && k.zu == x));"
             "const p = el.querySelector(`.nl-k[data-k='${i}'] .nl-hof`), m = p.getScreenCTM(), q = p.getPointAtLength(p.getTotalLength() * 0.6); return [m.a * q.x + m.e, m.d * q.y + m.f]",
@@ -209,12 +241,14 @@ class Labor:
         self.ruhe()
 
     def frage(self, nr, text):
-        self.g.locator(f'.nl-ziele li:nth-child({nr}) .nl-frage').get_by_role("button", name=text, exact=True).click()
+        self.g.locator(f".nl-ziele li:nth-child({nr}) .nl-frage").get_by_role("button", name=text, exact=True).click()
 
     def lupe(self, name, prot, text):
         """Eine Zeile der Mitschrift öffnen und die Lupe wieder schließen"""
         self.reiter(name, "Mitschrift")
-        self.g.locator(".nl-log tr[data-i]", has=self.s.locator(f'b:text-is("{prot}")')).filter(has_text=text).first.click()
+        self.g.locator(".nl-log tr[data-i]", has=self.s.locator(f'b:text-is("{prot}")')).filter(
+            has_text=text
+        ).first.click()
         t = self.g.locator(".nl-lupe").inner_text()
         self.g.locator(".nl-lupe .nl-zu").last.click()
         return t
@@ -222,7 +256,9 @@ class Labor:
     def soll(self, *nr):
         """Genau diese Aufträge sind erledigt"""
         self.s.wait_for_timeout(120)
-        ist = self.js("return [...el.querySelectorAll('.nl-ziele li')].flatMap((l, i) => l.classList.contains('ok') ? [i + 1] : [])")
+        ist = self.js(
+            "return [...el.querySelectorAll('.nl-ziele li')].flatMap((l, i) => l.classList.contains('ok') ? [i + 1] : [])"
+        )
         pr(f"{self.wo}: erledigt ist {list(nr)}", ist == list(nr), ist)
 
 
@@ -652,7 +688,9 @@ class Spiel(Spielhand):
 
     def auswahl(self, L, nein=True):
         """Knöpfe, bei denen die richtige Antwort in den Daten mit * beginnt"""
-        knopf = lambda t: self.g.get_by_role("button", name=re.sub("<[^>]+>", "", t).lstrip("*"), exact=True).first.click()
+        knopf = lambda t: self.g.get_by_role(
+            "button", name=re.sub("<[^>]+>", "", t).lstrip("*"), exact=True
+        ).first.click()
         if nein:
             knopf(next(x for x in L if x[0] != "*"))
             self.nein()
@@ -809,10 +847,41 @@ class Spiel(Spielhand):
 # ---------- Seite netzlabor.html ----------
 BOESE = {
     "g": [
-        {"id": "a", "art": "pc", "name": "<img src=x onerror=boese=1>", "x": 300, "y": 300, "wer": 'ada" onload="boese=1', "karten": [{"ip": '"><b onclick=1>', "maske": "x", "mac": "<i>"}]},
-        {"id": "b", "art": "server", "name": "S", "x": 9e9, "y": "oben", "karten": [{"ip": "10.0.0.1", "maske": "255.0.0.0"}], "dienste": {"web": {"an": True, "seiten": {"index.html": "<script>boese=1</script><img src=x onerror=boese=1><a href='javascript:boese=1'>Hallo</a>", "../x": "1"}}}},
+        {
+            "id": "a",
+            "art": "pc",
+            "name": "<img src=x onerror=boese=1>",
+            "x": 300,
+            "y": 300,
+            "wer": 'ada" onload="boese=1',
+            "karten": [{"ip": '"><b onclick=1>', "maske": "x", "mac": "<i>"}],
+        },
+        {
+            "id": "b",
+            "art": "server",
+            "name": "S",
+            "x": 9e9,
+            "y": "oben",
+            "karten": [{"ip": "10.0.0.1", "maske": "255.0.0.0"}],
+            "dienste": {
+                "web": {
+                    "an": True,
+                    "seiten": {
+                        "index.html": "<script>boese=1</script><img src=x onerror=boese=1><a href='javascript:boese=1'>Hallo</a>",
+                        "../x": "1",
+                    },
+                }
+            },
+        },
         {"id": "c", "art": "constructor", "name": "C"},
-        {"id": "d", "art": "laptop", "name": "L", "x": 500, "y": 300, "karten": [{"ip": "10.0.0.2", "maske": "255.0.0.0"}]},
+        {
+            "id": "d",
+            "art": "laptop",
+            "name": "L",
+            "x": 500,
+            "y": 300,
+            "karten": [{"ip": "10.0.0.2", "maske": "255.0.0.0"}],
+        },
     ],
     "k": [{"von": "b", "zu": "d", "art": "glas"}, {"von": "a", "zu": "zz"}, None],
 }
@@ -820,8 +889,15 @@ BOESE = {
 
 def frei(s, seite):
     wo = "Netzlabor"
-    js = lambda t, a=None: s.evaluate("a => { const el = document.querySelector('.nl'), L = el.labor, n = L?.n; " + t + " }", a)
-    auf = lambda: (s.goto("about:blank"), s.goto(seite), s.wait_for_function("document.querySelector('.nl')?.labor"), s.wait_for_timeout(200))
+    js = lambda t, a=None: s.evaluate(
+        "a => { const el = document.querySelector('.nl'), L = el.labor, n = L?.n; " + t + " }", a
+    )
+    auf = lambda: (
+        s.goto("about:blank"),
+        s.goto(seite),
+        s.wait_for_function("document.querySelector('.nl')?.labor"),
+        s.wait_for_timeout(200),
+    )
     auf()
     N = s.evaluate("BEISPIELE_251.map(b => [b[0], b[2].g.length, b[2].k.length])")
     for i, (name, g, k) in enumerate(N):
@@ -839,7 +915,9 @@ def frei(s, seite):
     drin(wo, kurt.inner_text(), "Ein Fehler ist im Netz", "2 von 2")
     kurt.locator('[data-k="tipp"]').click()
     drin(wo, kurt.inner_text(), "nicht mehr")
-    m = js("const p = el.querySelector('.nl-k .nl-hof'), m = p.getScreenCTM(), q = p.getPointAtLength(p.getTotalLength() * 0.5); return [m.a * q.x + m.e, m.d * q.y + m.f]")
+    m = js(
+        "const p = el.querySelector('.nl-k .nl-hof'), m = p.getScreenCTM(), q = p.getPointAtLength(p.getTotalLength() * 0.5); return [m.a * q.x + m.e, m.d * q.y + m.f]"
+    )
     s.mouse.click(*m)
     s.locator("[data-tausch]").click()
     s.wait_for_timeout(900)
@@ -872,7 +950,10 @@ def frei(s, seite):
     s.wait_for_timeout(300)
     pr(wo + ": böse Datei, drei Geräte, ein Kabel", js("return [n.geraete.length, n.kabel.length]") == [3, 1])
     for g in range(3):
-        js("el.querySelectorAll('.nl-g')[a].dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true }))", g)
+        js(
+            "el.querySelectorAll('.nl-g')[a].dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true }))",
+            g,
+        )
         for r in range(s.locator(".nl-reiter button").count()):
             s.locator(".nl-reiter button").nth(r).click()
             s.wait_for_timeout(40)
@@ -882,7 +963,10 @@ def frei(s, seite):
     s.locator(".nl-seite a").wait_for(timeout=20000)
     s.locator(".nl-seite a").click()
     s.wait_for_timeout(200)
-    pr(wo + ": nichts ausgeführt", s.evaluate("typeof boese") == "undefined" and s.locator(".nl-seite script, .nl-seite img").count() == 0)
+    pr(
+        wo + ": nichts ausgeführt",
+        s.evaluate("typeof boese") == "undefined" and s.locator(".nl-seite script, .nl-seite img").count() == 0,
+    )
     open(ORT + "/kein-netz.json", "w").write("[1, 2")
     s.locator("input[type=file]").set_input_files(ORT + "/kein-netz.json")
     s.wait_for_timeout(200)

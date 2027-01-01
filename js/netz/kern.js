@@ -46,15 +46,26 @@ const NETZ = {};
     const n = zahl(ip),
       l = laenge(m);
     if (!String(ip ?? "").trim()) return "Es fehlt eine IP-Adresse.";
-    if (n == null) return "Das ist keine IP-Adresse. Sie hat vier Zahlen von 0 bis 255 mit Punkten dazwischen.";
+    if (n == null)
+      return "Das ist keine IP-Adresse. Sie hat vier Zahlen von 0 bis 255 mit Punkten dazwischen.";
     if (l == null) return "Die Netzmaske stimmt nicht. Oft ist es 255.255.255.0.";
-    if (l < 31 && n == netzVon(ip, l)) return "Das ist die Adresse des ganzen Netzes. Ein Gerät darf sie nicht haben.";
-    if (l < 31 && n == broadcast(ip, l)) return "Das ist die Broadcast-Adresse. Ein Gerät darf sie nicht haben.";
+    if (l < 31 && n == netzVon(ip, l))
+      return "Das ist die Adresse des ganzen Netzes. Ein Gerät darf sie nicht haben.";
+    if (l < 31 && n == broadcast(ip, l))
+      return "Das ist die Broadcast-Adresse. Ein Gerät darf sie nicht haben.";
     if (n >>> 24 == 127) return "Adressen mit 127 am Anfang sind für das eigene Gerät reserviert.";
     return "";
   };
   Object.assign(NETZ, {
-    zahl, text, laenge, maskeText, maskenzahl, netzVon, broadcast, gleichesNetz, adressFehler,
+    zahl,
+    text,
+    laenge,
+    maskeText,
+    maskenzahl,
+    netzVon,
+    broadcast,
+    gleichesNetz,
+    adressFehler,
   });
 
   // ---------- Geräte ----------
@@ -133,14 +144,29 @@ const NETZ = {};
         while (this.g(`${A.name} ${i}`)) i++;
         name = `${A.name} ${i}`;
       }
-      const g = { id: "g" + n, art, name, x, y, an: m.an !== false, karten: [], gateway: m.gateway || "", dns: m.dns || "" };
+      const g = {
+        id: "g" + n,
+        art,
+        name,
+        x,
+        y,
+        an: m.an !== false,
+        karten: [],
+        gateway: m.gateway || "",
+        dns: m.dns || "",
+      };
       if (m.wer) g.wer = m.wer;
       this.geraete.push(g);
       const ips = [].concat(m.ip || []);
       const zahlKarten = A.verteiler ? 0 : A.ports || 1;
       for (let i = 0; i < zahlKarten; i++) {
         const [ip, l] = (ips[i] || "").split("/");
-        g.karten.push({ mac: this.naechsteMac(), ip: ip || "", maske: l ? maskeText(+l) : ip ? "255.255.255.0" : "", dhcp: !!m.dhcp });
+        g.karten.push({
+          mac: this.naechsteMac(),
+          ip: ip || "",
+          maske: l ? maskeText(+l) : ip ? "255.255.255.0" : "",
+          dhcp: !!m.dhcp,
+        });
       }
       if (A.router) {
         g.routen = (m.routen || []).map(r => ({ ...r }));
@@ -153,13 +179,28 @@ const NETZ = {};
       if (art == "server" || A.router) {
         const d = m.dienste || {};
         const fertig = (o, vor) => ({ ...vor, ...o, an: o ? o.an !== false : false });
-        g.dienste = { dhcp: fertig(d.dhcp, { von: "", bis: "", maske: "255.255.255.0", gateway: "", dns: "", vergeben: {} }) };
+        g.dienste = {
+          dhcp: fertig(d.dhcp, {
+            von: "",
+            bis: "",
+            maske: "255.255.255.0",
+            gateway: "",
+            dns: "",
+            vergeben: {},
+          }),
+        };
         if (!A.router) {
-          g.dienste.web = fertig(d.web, { seiten: { "index.html": "<h1>Hallo!</h1>\n<p>Diese Seite kommt vom Server.</p>" } });
+          g.dienste.web = fertig(d.web, {
+            seiten: { "index.html": "<h1>Hallo!</h1>\n<p>Diese Seite kommt vom Server.</p>" },
+          });
           g.dienste.dns = fertig(d.dns, { liste: [], weiter: "" });
-          g.dienste.dns.liste = g.dienste.dns.liste.map(z => (Array.isArray(z) ? { name: z[0], wert: z[1], art: z[2] || "A" } : { ...z }));
+          g.dienste.dns.liste = g.dienste.dns.liste.map(z =>
+            Array.isArray(z) ? { name: z[0], wert: z[1], art: z[2] || "A" } : { ...z },
+          );
           g.dienste.mail = fertig(d.mail, { domain: "", konten: [] });
-          g.dienste.mail.konten = g.dienste.mail.konten.map(k => (typeof k == "string" ? { name: k, post: [] } : { ...k }));
+          g.dienste.mail.konten = g.dienste.mail.konten.map(k =>
+            typeof k == "string" ? { name: k, post: [] } : { ...k },
+          );
         }
       }
       if (A.ende && art != "drucker") g.post = { adresse: "", server: "", eingang: [], ...(m.post || {}) };
@@ -177,8 +218,15 @@ const NETZ = {};
     laufzeit(g) {
       Object.defineProperty(g, "r", {
         value: {
-          arp: new Map(), sucht: new Map(), tabelle: new Map(), pings: new Map(), udp: new Map(), tcp: new Map(),
-          port: 49152, log: [], dhcp: new Map(),
+          arp: new Map(),
+          sucht: new Map(),
+          tabelle: new Map(),
+          pings: new Map(),
+          udp: new Map(),
+          tcp: new Map(),
+          port: 49152,
+          log: [],
+          dhcp: new Map(),
         },
         writable: true,
         configurable: true,
@@ -187,7 +235,15 @@ const NETZ = {};
     }
     json() {
       return JSON.parse(
-        JSON.stringify({ v: 1, massstab: this.massstab, einfach: this.einfach || undefined, reichweite: this.reichweite, mss: this.mss, g: this.geraete, k: this.kabel }),
+        JSON.stringify({
+          v: 1,
+          massstab: this.massstab,
+          einfach: this.einfach || undefined,
+          reichweite: this.reichweite,
+          mss: this.mss,
+          g: this.geraete,
+          k: this.kabel,
+        }),
       );
     }
     kopie() {
@@ -216,13 +272,20 @@ const NETZ = {};
       b = this.g(b);
       if (!a || !b) throw new Error("Gerät fehlt: " + JSON.stringify(m));
       if (a == b) return "Ein Kabel braucht zwei verschiedene Geräte.";
-      for (const g of [a, b]) if (ARTEN[g.art].nurFunk) return `${g.name} hat keinen Anschluss für ein Kabel. Hier geht nur WLAN.`;
+      for (const g of [a, b])
+        if (ARTEN[g.art].nurFunk) return `${g.name} hat keinen Anschluss für ein Kabel. Hier geht nur WLAN.`;
       if (this.kabel.some(k => (k.von == a.id && k.zu == b.id) || (k.von == b.id && k.zu == a.id)))
         return `${a.name} und ${b.name} sind schon verbunden.`;
       const vp = m.vp ?? this.freierPort(a),
         zp = m.zp ?? this.freierPort(b);
-      for (const [g, p] of [[a, vp], [b, zp]])
-        if (p < 0) return this.ports(g) == 1 ? `An ${g.name} steckt schon ein Kabel. Es gibt dort nur einen Anschluss.` : `An ${g.name} ist kein Anschluss mehr frei.`;
+      for (const [g, p] of [
+        [a, vp],
+        [b, zp],
+      ])
+        if (p < 0)
+          return this.ports(g) == 1
+            ? `An ${g.name} steckt schon ein Kabel. Es gibt dort nur einen Anschluss.`
+            : `An ${g.name} ist kein Anschluss mehr frei.`;
       const k = { von: a.id, vp, zu: b.id, zp, art: m.art || "kupfer" };
       if (m.kaputt) k.kaputt = true;
       this.kabel.push(k);
@@ -283,7 +346,9 @@ const NETZ = {};
       this.funk = [];
       for (const g of this.geraete) {
         if (!ARTEN[g.art].funk || !g.an || !g.wlan?.name || this.an.has(g.id + ":0")) continue;
-        const nah = this.sender(g).filter(s => s.ap.wlan.name == g.wlan.name && s.ap.wlan.schluessel == g.wlan.schluessel)[0];
+        const nah = this.sender(g).filter(
+          s => s.ap.wlan.name == g.wlan.name && s.ap.wlan.schluessel == g.wlan.schluessel,
+        )[0];
         if (!nah) continue;
         const k = { von: nah.ap.id, vp: "f" + g.id, zu: g.id, zp: 0, art: "funk" };
         this.funk.push(k);
@@ -339,7 +404,12 @@ const NETZ = {};
       if (!n) return false;
       const y = this.g(n.g);
       if (!ARTEN[y.art].verteiler) return y.karten[n.p]?.mac == mac;
-      return [...this.an.keys()].some(s => s.startsWith(y.id + ":") && s != y.id + ":" + n.p && this.dahinter(y, s.slice(y.id.length + 1), mac));
+      return [...this.an.keys()].some(
+        s =>
+          s.startsWith(y.id + ":") &&
+          s != y.id + ":" + n.p &&
+          this.dahinter(y, s.slice(y.id.length + 1), mac),
+      );
     }
     // Zwei Geräte im selben Netz mit derselben IP-Adresse
     doppelte() {
@@ -349,7 +419,13 @@ const NETZ = {};
           const ip = this.konfig(g, i).ip;
           if (!ip || !g.an) return;
           for (const z of this.segment(g, i))
-            if (z.g != g && z.g.an && this.konfig(z.g, z.p).ip == ip && !raus.some(r => r[0] == z.g && r[1] == g)) raus.push([g, z.g, ip]);
+            if (
+              z.g != g &&
+              z.g.an &&
+              this.konfig(z.g, z.p).ip == ip &&
+              !raus.some(r => r[0] == z.g && r[1] == g)
+            )
+              raus.push([g, z.g, ip]);
         });
       return raus;
     }
@@ -358,7 +434,11 @@ const NETZ = {};
     plane(dt, f) {
       const e = { t: this.zeit + dt, n: this.lauf++, f };
       let i = this.schlange.length;
-      while (i && (this.schlange[i - 1].t > e.t || (this.schlange[i - 1].t == e.t && this.schlange[i - 1].n > e.n))) i--;
+      while (
+        i &&
+        (this.schlange[i - 1].t > e.t || (this.schlange[i - 1].t == e.t && this.schlange[i - 1].n > e.n))
+      )
+        i--;
       this.schlange.splice(i, 0, e);
       this.geplant?.(); // weckt die Zeichenfläche
       return e;
@@ -393,7 +473,14 @@ const NETZ = {};
       const start = Math.max(this.zeit, spur[g.id] || 0);
       spur[g.id] = start + 150;
       const ms = n.k.art == "funk" ? 2 : this.massstab ? this.meter(n.k) / 200000 : 0.0001;
-      const f = { k: n.k, von: g.id, nach: n.g, start, ende: start + D, rahmen: { ...rahmen, ms: (rahmen.ms || 0) + ms } };
+      const f = {
+        k: n.k,
+        von: g.id,
+        nach: n.g,
+        start,
+        ende: start + D,
+        rahmen: { ...rahmen, ms: (rahmen.ms || 0) + ms },
+      };
       this.unterwegs.push(f);
       this.plane(f.ende - this.zeit, () => {
         const i = this.unterwegs.indexOf(f);
@@ -412,7 +499,9 @@ const NETZ = {};
     empfange(g, p, r) {
       const A = ARTEN[g.art];
       if (A.verteiler) {
-        const andere = [...this.an.keys()].filter(s => s.startsWith(g.id + ":") && s != g.id + ":" + p).map(s => s.slice(g.id.length + 1));
+        const andere = [...this.an.keys()]
+          .filter(s => s.startsWith(g.id + ":") && s != g.id + ":" + p)
+          .map(s => s.slice(g.id.length + 1));
         const raus = q => this.plane(40, () => this.sende(g, isNaN(q) ? q : +q, r));
         if (g.art == "hub") return andere.forEach(raus);
         // Switch und Access Point merken sich, hinter welchem Anschluss der Absender steckt
@@ -461,7 +550,14 @@ const NETZ = {};
         if (!this.still) this.zeichen.push({ g: g.id, was: "ja", zeit: this.zeit });
         g.r.arp.set(i + "|" + a.vonIp, a.vonMac);
         this.plane(40, () =>
-          this.rahmen(g, i, a.vonMac, "ARP", { art: "ARP", frage: false, vonIp: c.ip, vonMac: g.karten[i].mac, anIp: a.vonIp, anMac: a.vonMac }),
+          this.rahmen(g, i, a.vonMac, "ARP", {
+            art: "ARP",
+            frage: false,
+            vonIp: c.ip,
+            vonMac: g.karten[i].mac,
+            anIp: a.vonIp,
+            anMac: a.vonMac,
+          }),
         );
         return;
       }
@@ -483,7 +579,14 @@ const NETZ = {};
         w = { pakete: [] };
         g.r.sucht.set(s, w);
         const c = this.konfig(g, i);
-        this.rahmen(g, i, ALLE, "ARP", { art: "ARP", frage: true, vonIp: c.ip, vonMac: g.karten[i].mac, anIp: ip, anMac: "" });
+        this.rahmen(g, i, ALLE, "ARP", {
+          art: "ARP",
+          frage: true,
+          vonIp: c.ip,
+          vonMac: g.karten[i].mac,
+          anIp: ip,
+          anMac: "",
+        });
         w.uhr = this.plane(WARTE / 2, () => {
           g.r.sucht.delete(s);
           w.pakete.forEach(z => z.sonst?.("still"));
@@ -505,8 +608,16 @@ const NETZ = {};
     }
     // Alle Einträge der Weiterleitungstabelle
     routen(g, da) {
-      da ||= g.karten.map((k, i) => ({ i, c: this.konfig(g, i) })).filter(x => this.gueltig(x.c) && this.verbunden(g, x.i));
-      const raus = da.map(x => ({ netz: netzVon(x.c.ip, laenge(x.c.maske)), l: laenge(x.c.maske), i: x.i, ueber: "", art: "direkt" }));
+      da ||= g.karten
+        .map((k, i) => ({ i, c: this.konfig(g, i) }))
+        .filter(x => this.gueltig(x.c) && this.verbunden(g, x.i));
+      const raus = da.map(x => ({
+        netz: netzVon(x.c.ip, laenge(x.c.maske)),
+        l: laenge(x.c.maske),
+        i: x.i,
+        ueber: "",
+        art: "direkt",
+      }));
       const karte = ip => da.find(x => gleichesNetz(ip, x.c.ip, x.c.maske));
       if (g.routen)
         for (const r of g.routen) {
@@ -515,7 +626,9 @@ const NETZ = {};
           if (zahl(r.netz) == null || l == null || !k) continue;
           raus.push({ netz: netzVon(r.netz, l), l, i: k.i, ueber: r.ueber, art: "selbst" });
         }
-      if (g.auto) for (const r of this.automatisch(g)) if (!raus.some(x => x.netz == r.netz && x.l == r.l)) raus.push(r);
+      if (g.auto)
+        for (const r of this.automatisch(g))
+          if (!raus.some(x => x.netz == r.netz && x.l == r.l)) raus.push(r);
       const gw = ARTEN[g.art].router ? g.gateway : da[0]?.c.gateway;
       if (gw && karte(gw)) raus.push({ netz: 0, l: 0, i: karte(gw).i, ueber: gw, art: "standard" });
       return raus;
@@ -534,7 +647,8 @@ const NETZ = {};
           if (!this.gueltig(c) || !this.verbunden(r, i)) return;
           const l = laenge(c.maske),
             netz = netzVon(c.ip, l);
-          if (erster && !raus.some(x => x.netz == netz && x.l == l)) raus.push({ netz, l, ...erster, art: "gelernt" });
+          if (erster && !raus.some(x => x.netz == netz && x.l == l))
+            raus.push({ netz, l, ...erster, art: "gelernt" });
           for (const s of this.segment(r, i)) {
             if (!s.g.auto || gesehen.has(s.g.id)) continue;
             const sc = this.konfig(s.g, s.p);
@@ -559,7 +673,11 @@ const NETZ = {};
       this.zumNachbarn(g, w.i, w.ueber || paket.an, paket, sonst, ms);
     }
     ip(g, i, paket, r) {
-      const fuerMich = paket.an == "255.255.255.255" || zahl(paket.an) >>> 24 == 127 || this.eigene(g).includes(paket.an) || (paket.prot == "UDP" && paket.inhalt.ap == 68);
+      const fuerMich =
+        paket.an == "255.255.255.255" ||
+        zahl(paket.an) >>> 24 == 127 ||
+        this.eigene(g).includes(paket.an) ||
+        (paket.prot == "UDP" && paket.inhalt.ap == 68);
       if (!fuerMich) {
         if (ARTEN[g.art].router) this.leiteWeiter(g, i, paket, r);
         return;
@@ -573,13 +691,27 @@ const NETZ = {};
       const melde = typ => {
         // Über Fehlermeldungen gibt es keine weitere Fehlermeldung, sonst ginge das ewig so weiter
         if (paket.prot == "ICMP" && paket.inhalt.typ != "Anfrage") return;
-        this.ipSende(g, { art: "IP", von: this.konfig(g, i).ip, an: paket.von, ttl: 64, prot: "ICMP", inhalt: { art: "ICMP", typ, zu: paket } }, null, r.ms);
+        this.ipSende(
+          g,
+          {
+            art: "IP",
+            von: this.konfig(g, i).ip,
+            an: paket.von,
+            ttl: 64,
+            prot: "ICMP",
+            inhalt: { art: "ICMP", typ, zu: paket },
+          },
+          null,
+          r.ms,
+        );
       };
       if (paket.ttl <= 1) return melde("TTL");
       const neu = { ...paket, ttl: paket.ttl - 1 };
       const w = this.weg(g, paket.an);
       if (w.fehler) return melde("unerreichbar");
-      this.plane(60, () => this.zumNachbarn(g, w.i, w.ueber || paket.an, neu, () => melde("unerreichbar"), r.ms));
+      this.plane(60, () =>
+        this.zumNachbarn(g, w.i, w.ueber || paket.an, neu, () => melde("unerreichbar"), r.ms),
+      );
     }
 
     // ---------- ICMP: ping und tracert ----------
@@ -604,18 +736,37 @@ const NETZ = {};
       const x = paket.inhalt;
       if (x.typ == "Anfrage")
         return void this.plane(40, () =>
-          this.ipSende(g, { art: "IP", von: paket.an, an: paket.von, ttl: ARTEN[g.art].router ? 255 : 128, prot: "ICMP", inhalt: { art: "ICMP", typ: "Antwort", id: x.id } }, null, r.ms),
+          this.ipSende(
+            g,
+            {
+              art: "IP",
+              von: paket.an,
+              an: paket.von,
+              ttl: ARTEN[g.art].router ? 255 : 128,
+              prot: "ICMP",
+              inhalt: { art: "ICMP", typ: "Antwort", id: x.id },
+            },
+            null,
+            r.ms,
+          ),
         );
-      if (x.typ == "Antwort") return g.r.pings.get(x.id)?.({ ok: true, von: paket.von, ttl: paket.ttl, ms: r.ms });
+      if (x.typ == "Antwort")
+        return g.r.pings.get(x.id)?.({ ok: true, von: paket.von, ttl: paket.ttl, ms: r.ms });
       const alt = x.zu;
-      if (alt.prot == "ICMP") g.r.pings.get(alt.inhalt.id)?.({ ok: false, grund: x.typ, von: paket.von, ms: r.ms });
+      if (alt.prot == "ICMP")
+        g.r.pings.get(alt.inhalt.id)?.({ ok: false, grund: x.typ, von: paket.von, ms: r.ms });
       if (alt.prot == "UDP") g.r.udp.get(alt.inhalt.vp)?.fehler?.(x.typ);
-      if (alt.prot == "TCP") g.r.tcp.get([alt.inhalt.vp, alt.an, alt.inhalt.ap].join("|"))?.aus("unerreichbar");
+      if (alt.prot == "TCP")
+        g.r.tcp.get([alt.inhalt.vp, alt.an, alt.inhalt.ap].join("|"))?.aus("unerreichbar");
     }
 
     // ---------- UDP: DNS und DHCP ----------
     udp(g, { vp, an, ap, dienst, daten, von = "", sonst }) {
-      this.ipSende(g, { art: "IP", von, an, ttl: 128, prot: "UDP", inhalt: { art: "UDP", vp, ap, dienst, daten } }, sonst);
+      this.ipSende(
+        g,
+        { art: "IP", von, an, ttl: 128, prot: "UDP", inhalt: { art: "UDP", vp, ap, dienst, daten } },
+        sonst,
+      );
     }
     udpRein(g, i, paket, r) {
       const x = paket.inhalt;
@@ -625,13 +776,21 @@ const NETZ = {};
       if (x.ap == 53 && g.dienste?.dns?.an) return this.dnsServer(g, paket, x);
       const da = g.r.udp.get(x.ap);
       if (da) return da.antwort(x.daten);
-      this.ipSende(g, { art: "IP", von: paket.an, an: paket.von, ttl: 128, prot: "ICMP", inhalt: { art: "ICMP", typ: "Port", zu: paket } });
+      this.ipSende(g, {
+        art: "IP",
+        von: paket.an,
+        an: paket.von,
+        ttl: 128,
+        prot: "ICMP",
+        inhalt: { art: "ICMP", typ: "Port", zu: paket },
+      });
     }
     /* Namen auflösen: fertig({ ok, ip, grund }), grund: "keinServer", "antwortetNicht", "unbekannt" */
     loese(g, name, fertig, { art = "A", server } = {}) {
       name = String(name).trim().toLowerCase();
       if (zahl(name) != null) return void this.plane(1, () => fertig({ ok: true, ip: name, direkt: true }));
-      if (name == "localhost") return void this.plane(1, () => fertig({ ok: true, ip: "127.0.0.1", direkt: true }));
+      if (name == "localhost")
+        return void this.plane(1, () => fertig({ ok: true, ip: "127.0.0.1", direkt: true }));
       const dns = server || g.karten.map((k, i) => this.konfig(g, i).dns).find(Boolean) || "";
       if (zahl(dns) == null) return void this.plane(1, () => fertig({ ok: false, grund: "keinServer" }));
       const vp = g.r.port++;
@@ -641,11 +800,19 @@ const NETZ = {};
         fertig({ server: dns, ...e });
       };
       g.r.udp.set(vp, {
-        antwort: d => ende(d.ok ? { ok: true, ip: d.wert, name: d.ziel } : { ok: false, grund: d.grund || "unbekannt" }),
+        antwort: d =>
+          ende(d.ok ? { ok: true, ip: d.wert, name: d.ziel } : { ok: false, grund: d.grund || "unbekannt" }),
         fehler: () => ende({ ok: false, grund: "antwortetNicht" }),
       });
       const uhr = this.plane(WARTE, () => ende({ ok: false, grund: "antwortetNicht" }));
-      this.udp(g, { vp, an: dns, ap: 53, dienst: "DNS", daten: { frage: true, name, typ: art }, sonst: () => ende({ ok: false, grund: "antwortetNicht" }) });
+      this.udp(g, {
+        vp,
+        an: dns,
+        ap: 53,
+        dienst: "DNS",
+        daten: { frage: true, name, typ: art },
+        sonst: () => ende({ ok: false, grund: "antwortetNicht" }),
+      });
     }
     nachschlagen(liste, name, typ, tiefe = 0) {
       const z = liste.filter(e => String(e.name).trim().toLowerCase() == name);
@@ -659,18 +826,41 @@ const NETZ = {};
     dnsServer(g, paket, x) {
       const d = g.dienste.dns;
       const zurueck = daten =>
-        this.udp(g, { vp: 53, an: paket.von, ap: x.vp, von: paket.an, dienst: "DNS", daten: { frage: false, name: x.daten.name, typ: x.daten.typ, ...daten } });
+        this.udp(g, {
+          vp: 53,
+          an: paket.von,
+          ap: x.vp,
+          von: paket.an,
+          dienst: "DNS",
+          daten: { frage: false, name: x.daten.name, typ: x.daten.typ, ...daten },
+        });
       const e = this.nachschlagen(d.liste, x.daten.name, x.daten.typ);
       if (e) return void this.plane(60, () => zurueck({ ok: true, ...e }));
-      if (zahl(d.weiter) == null) return void this.plane(60, () => zurueck({ ok: false, grund: "unbekannt" }));
-      this.loese(g, x.daten.name, a => zurueck(a.ok ? { ok: true, wert: a.ip, ziel: a.name } : { ok: false, grund: a.grund == "unbekannt" ? "unbekannt" : "antwortetNicht" }), {
-        art: x.daten.typ, server: d.weiter,
-      });
+      if (zahl(d.weiter) == null)
+        return void this.plane(60, () => zurueck({ ok: false, grund: "unbekannt" }));
+      this.loese(
+        g,
+        x.daten.name,
+        a =>
+          zurueck(
+            a.ok
+              ? { ok: true, wert: a.ip, ziel: a.name }
+              : { ok: false, grund: a.grund == "unbekannt" ? "unbekannt" : "antwortetNicht" },
+          ),
+        {
+          art: x.daten.typ,
+          server: d.weiter,
+        },
+      );
     }
 
     // DHCP: Discover, Offer, Request, Ack
     dhcpNeu(liste = this.geraete, immer) {
-      for (const g of liste) g.karten.forEach((k, i) => k.dhcp && this.verbunden(g, i) && (immer || !k.lease || k.lease.notfall) && this.dhcpHole(g, i));
+      for (const g of liste)
+        g.karten.forEach(
+          (k, i) =>
+            k.dhcp && this.verbunden(g, i) && (immer || !k.lease || k.lease.notfall) && this.dhcpHole(g, i),
+        );
     }
     dhcpHole(g, i = 0, fertig) {
       const k = g.karten[i];
@@ -683,7 +873,13 @@ const NETZ = {};
         if (!ok) {
           // Niemand antwortet: Das Gerät gibt sich selbst eine Notfall-Adresse
           const n = parseInt(k.mac.slice(-2), 16);
-          k.lease = { ip: `169.254.${100 + (n % 100)}.${10 + ((n * 37) % 200)}`, maske: "255.255.0.0", gateway: "", dns: "", notfall: true };
+          k.lease = {
+            ip: `169.254.${100 + (n % 100)}.${10 + ((n * 37) % 200)}`,
+            maske: "255.255.0.0",
+            gateway: "",
+            dns: "",
+            notfall: true,
+          };
         }
         this.routenCache = null;
         this.sage("adresse", g);
@@ -695,7 +891,14 @@ const NETZ = {};
       this.dhcpRuf(g, i, { was: "Discover", id, mac: k.mac });
     }
     dhcpRuf(g, i, daten) {
-      this.rahmen(g, i, ALLE, "IP", { art: "IP", von: "0.0.0.0", an: "255.255.255.255", ttl: 128, prot: "UDP", inhalt: { art: "UDP", vp: 68, ap: 67, dienst: "DHCP", daten } });
+      this.rahmen(g, i, ALLE, "IP", {
+        art: "IP",
+        von: "0.0.0.0",
+        an: "255.255.255.255",
+        ttl: 128,
+        prot: "UDP",
+        inhalt: { art: "UDP", vp: 68, ap: 67, dienst: "DHCP", daten },
+      });
     }
     // Welche Adresse hat der Server noch frei? null, wenn sein Bereich nicht zum eigenen Netz passt oder leer ist
     dhcpFrei(g, i, mac) {
@@ -704,13 +907,15 @@ const NETZ = {};
       const von = zahl(d.von),
         bis = zahl(d.bis);
       if (von == null || bis == null || laenge(d.maske) == null || bis < von) return null;
-      if (!this.gueltig(c) || !gleichesNetz(d.von, c.ip, d.maske) || !gleichesNetz(d.bis, c.ip, d.maske)) return null;
+      if (!this.gueltig(c) || !gleichesNetz(d.von, c.ip, d.maske) || !gleichesNetz(d.bis, c.ip, d.maske))
+        return null;
       d.vergeben ||= {};
       const alt = zahl(d.vergeben[mac]);
       if (alt != null && alt >= von && alt <= bis) return text(alt);
       const weg = new Set([...Object.values(d.vergeben), ...this.eigene(g)]);
       const l = laenge(d.maske);
-      for (let n = von; n <= bis; n++) if (!weg.has(text(n)) && n != netzVon(text(n), l) && n != broadcast(text(n), l)) return text(n);
+      for (let n = von; n <= bis; n++)
+        if (!weg.has(text(n)) && n != netzVon(text(n), l) && n != broadcast(text(n), l)) return text(n);
       return null;
     }
     dhcpServer(g, i, d, r) {
@@ -719,10 +924,33 @@ const NETZ = {};
       if (d.was == "Request" && d.server != c.ip) return;
       const ip = this.dhcpFrei(g, i, d.mac);
       if (!ip) return;
-      const daten = { was: d.was == "Discover" ? "Offer" : "Ack", id: d.id, mac: d.mac, ip, maske: s.maske, gateway: s.gateway, dns: s.dns, server: c.ip };
+      const daten = {
+        was: d.was == "Discover" ? "Offer" : "Ack",
+        id: d.id,
+        mac: d.mac,
+        ip,
+        maske: s.maske,
+        gateway: s.gateway,
+        dns: s.dns,
+        server: c.ip,
+      };
       s.vergeben[d.mac] = ip;
       this.plane(60, () =>
-        this.rahmen(g, i, d.mac, "IP", { art: "IP", von: c.ip, an: ip, ttl: 128, prot: "UDP", inhalt: { art: "UDP", vp: 67, ap: 68, dienst: "DHCP", daten } }, r.ms),
+        this.rahmen(
+          g,
+          i,
+          d.mac,
+          "IP",
+          {
+            art: "IP",
+            von: c.ip,
+            an: ip,
+            ttl: 128,
+            prot: "UDP",
+            inhalt: { art: "UDP", vp: 67, ap: 68, dienst: "DHCP", daten },
+          },
+          r.ms,
+        ),
       );
     }
     dhcpClient(g, i, d) {
@@ -730,7 +958,9 @@ const NETZ = {};
       if (!w || w.id != d.id) return;
       if (d.was == "Offer" && w.stufe == 1) {
         w.stufe = 2;
-        this.plane(40, () => this.dhcpRuf(g, i, { was: "Request", id: d.id, mac: d.mac, ip: d.ip, server: d.server }));
+        this.plane(40, () =>
+          this.dhcpRuf(g, i, { was: "Request", id: d.id, mac: d.mac, ip: d.ip, server: d.server }),
+        );
       }
       if (d.was == "Ack" && w.stufe == 2) {
         g.karten[i].lease = { ip: d.ip, maske: d.maske, gateway: d.gateway, dns: d.dns, server: d.server };
@@ -750,12 +980,27 @@ const NETZ = {};
       const schluessel = [eigen, ip, port].join("|");
       const netz = this;
       const v = {
-        g, ip, port, eigen, h, stufe: "zu", seq: 0, ack: 0, rein: "",
+        g,
+        ip,
+        port,
+        eigen,
+        h,
+        stufe: "zu",
+        seq: 0,
+        ack: 0,
+        rein: "",
         schick(flags, daten = "", extra = {}) {
           v.gesendet = true;
           netz.ipSende(
             g,
-            { art: "IP", von: v.von || "", an: ip, ttl: 128, prot: "TCP", inhalt: { art: "TCP", vp: eigen, ap: port, flags, seq: v.seq, ack: v.ack, daten, ...extra } },
+            {
+              art: "IP",
+              von: v.von || "",
+              an: ip,
+              ttl: 128,
+              prot: "TCP",
+              inhalt: { art: "TCP", vp: eigen, ap: port, flags, seq: v.seq, ack: v.ack, daten, ...extra },
+            },
             grund => v.aus(grund),
           );
           v.seq += daten.length + (/SYN|FIN/.test(flags) ? 1 : 0);
@@ -764,7 +1009,13 @@ const NETZ = {};
         sende(t, dienst) {
           const teile = [];
           for (let i = 0; i < t.length || !i; i += netz.mss) teile.push(t.slice(i, i + netz.mss));
-          teile.forEach((s, n) => v.schick(n == teile.length - 1 ? "PSH, ACK" : "ACK", s, { dienst, teil: n + 1, teile: teile.length }));
+          teile.forEach((s, n) =>
+            v.schick(n == teile.length - 1 ? "PSH, ACK" : "ACK", s, {
+              dienst,
+              teil: n + 1,
+              teile: teile.length,
+            }),
+          );
         },
         schliesse() {
           if (v.stufe != "offen") return;
@@ -791,7 +1042,14 @@ const NETZ = {};
         const h = this.dienst(g, x.ap);
         if (!h)
           return void this.plane(40, () =>
-            this.ipSende(g, { art: "IP", von: paket.an, an: paket.von, ttl: 128, prot: "TCP", inhalt: { art: "TCP", vp: x.ap, ap: x.vp, flags: "RST, ACK", seq: 0, ack: 1, daten: "" } }),
+            this.ipSende(g, {
+              art: "IP",
+              von: paket.an,
+              an: paket.von,
+              ttl: 128,
+              prot: "TCP",
+              inhalt: { art: "TCP", vp: x.ap, ap: x.vp, flags: "RST, ACK", seq: 0, ack: 1, daten: "" },
+            }),
           );
         v = this.tcpNeu(g, x.ap, paket.von, x.vp, h);
         v.von = paket.an;
@@ -847,7 +1105,10 @@ const NETZ = {};
     // ---------- Webseiten ----------
     webAntwort(g, t) {
       let [, pfad] = /^GET (\S+)/.exec(t) || [, "/"];
-      pfad = decodeURI(pfad).replace(/^\/+/, "").replace(/[?#].*$/, "") || "index.html";
+      pfad =
+        decodeURI(pfad)
+          .replace(/^\/+/, "")
+          .replace(/[?#].*$/, "") || "index.html";
       const seiten = g.dienste.web.seiten;
       const name = Object.keys(seiten).find(n => n.toLowerCase() == pfad.toLowerCase());
       if (name == null)
@@ -894,7 +1155,8 @@ const NETZ = {};
       const p = g.post;
       const ende = e => fertig(e);
       if (!p?.adresse || !p.server) return void this.plane(1, () => ende({ ok: false, grund: "einrichten" }));
-      if (!/^[^@\s]+@[^@\s]+$/.test(an)) return void this.plane(1, () => ende({ ok: false, grund: "anschrift" }));
+      if (!/^[^@\s]+@[^@\s]+$/.test(an))
+        return void this.plane(1, () => ende({ ok: false, grund: "anschrift" }));
       const mail = { von: p.adresse, an: an.trim().toLowerCase(), betreff, text: inhalt };
       this.loese(g, p.server, a => {
         if (!a.ok) return ende({ ok: false, grund: a.grund });
@@ -903,7 +1165,11 @@ const NETZ = {};
     }
     smtpGib(g, ip, mail, ende) {
       this.verbinde(g, ip, 25, {
-        offen: v => v.sende(`MAIL FROM:<${mail.von}>\nRCPT TO:<${mail.an}>\nDATA\nSubject: ${mail.betreff}\n\n${mail.text}`, "SMTP"),
+        offen: v =>
+          v.sende(
+            `MAIL FROM:<${mail.von}>\nRCPT TO:<${mail.an}>\nDATA\nSubject: ${mail.betreff}\n\n${mail.text}`,
+            "SMTP",
+          ),
         daten: (v, t, ack) => {
           ack();
           v.schliesse();
@@ -930,18 +1196,34 @@ const NETZ = {};
       }
       // Nicht für uns: annehmen und weiterreichen
       const absender = mail.von.split("@");
-      if (absender[1] != d.domain.trim().toLowerCase()) return v.sende("550 Für diese Domain bin ich nicht zuständig", "SMTP");
+      if (absender[1] != d.domain.trim().toLowerCase())
+        return v.sende("550 Für diese Domain bin ich nicht zuständig", "SMTP");
       v.sende("250 Ok, wird weitergereicht", "SMTP");
       const zurueck = warum => {
-        inFach(absender[0], { von: "postmaster@" + d.domain, an: mail.von, betreff: "Nicht zugestellt: " + mail.betreff, text: `Deine Mail an ${mail.an} kam nicht an.\n${warum}` });
+        inFach(absender[0], {
+          von: "postmaster@" + d.domain,
+          an: mail.von,
+          betreff: "Nicht zugestellt: " + mail.betreff,
+          text: `Deine Mail an ${mail.an} kam nicht an.\n${warum}`,
+        });
         this.sage("post", g);
       };
       this.loese(
         g,
         domain,
         a => {
-          if (!a.ok) return zurueck(a.grund == "unbekannt" ? `Der DNS-Server kennt keinen Mailserver für ${domain}.` : "Der Mailserver erreicht keinen DNS-Server.");
-          this.smtpGib(g, a.ip, mail, e => e.ok || zurueck(e.text || `Der Mailserver von ${domain} antwortet nicht.`));
+          if (!a.ok)
+            return zurueck(
+              a.grund == "unbekannt"
+                ? `Der DNS-Server kennt keinen Mailserver für ${domain}.`
+                : "Der Mailserver erreicht keinen DNS-Server.",
+            );
+          this.smtpGib(
+            g,
+            a.ip,
+            mail,
+            e => e.ok || zurueck(e.text || `Der Mailserver von ${domain} antwortet nicht.`),
+          );
         },
         { art: "MX" },
       );
@@ -955,7 +1237,8 @@ const NETZ = {};
     }
     mailAbholen(g, fertig) {
       const p = g.post;
-      if (!p?.adresse || !p.server) return void this.plane(1, () => fertig({ ok: false, grund: "einrichten" }));
+      if (!p?.adresse || !p.server)
+        return void this.plane(1, () => fertig({ ok: false, grund: "einrichten" }));
       this.loese(g, p.server, a => {
         if (!a.ok) return fertig({ ok: false, grund: a.grund });
         this.verbinde(g, a.ip, 110, {

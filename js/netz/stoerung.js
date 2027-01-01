@@ -24,7 +24,13 @@
   };
   const alles = n => {
     const E = n.geraete.filter(g => A[g.art].ende);
-    const seiten = [...new Set(n.geraete.flatMap(g => (g.dienste?.dns?.an ? g.dienste.dns.liste.filter(z => z.art == "A").map(z => z.name) : [])))];
+    const seiten = [
+      ...new Set(
+        n.geraete.flatMap(g =>
+          g.dienste?.dns?.an ? g.dienste.dns.liste.filter(z => z.art == "A").map(z => z.name) : [],
+        ),
+      ),
+    ];
     return E.filter(g => g.art != "drucker").flatMap(g => [
       ...E.filter(x => x != g && n.eigene(x)[0]).map(x => ["ping", g.id, x.id]),
       ...(g.art == "server" ? [] : seiten.map(s => ["seite", g.id, s])),
@@ -40,7 +46,10 @@
     n.laufeAus();
     return soll.filter(z => !geht(n, z));
   };
-  NETZ.sagFehlt = (n, [was, a, b]) => (was == "ping" ? `${name(n, a)} erreicht ${name(n, b)} nicht mehr.` : `Bei ${name(n, a)} öffnet sich ${b} nicht mehr.`);
+  NETZ.sagFehlt = (n, [was, a, b]) =>
+    was == "ping"
+      ? `${name(n, a)} erreicht ${name(n, b)} nicht mehr.`
+      : `Bei ${name(n, a)} öffnet sich ${b} nicht mehr.`;
 
   // Alle Stellen, an denen Kurt etwas anstellen könnte: [Satz für die Auflösung, Änderung]
   const stellen = (n, zufall) => {
@@ -57,7 +66,10 @@
         b = name(n, k.zu);
       if (k.kaputt) continue;
       S.push([`Das Kabel zwischen ${a} und ${b} war kaputt.`, () => (k.kaputt = true)]);
-      S.push([`Das Kabel zwischen ${a} und ${b} war herausgezogen.`, () => (n.kabel = n.kabel.filter(x => x != k))]);
+      S.push([
+        `Das Kabel zwischen ${a} und ${b} war herausgezogen.`,
+        () => (n.kabel = n.kabel.filter(x => x != k)),
+      ]);
     }
     for (const g of n.geraete) {
       if (!g.an) continue;
@@ -67,7 +79,10 @@
         const t = c.ip.split(".");
         t[2] = String((+t[2] + 7) % 250);
         S.push([`${g.name} hatte die Adresse ${t.join(".")} statt ${c.ip}.`, () => (c.ip = t.join("."))]);
-        S.push([`${g.name} hatte die Netzmaske 255.255.255.252 statt ${c.maske}.`, () => (c.maske = "255.255.255.252")]);
+        S.push([
+          `${g.name} hatte die Netzmaske 255.255.255.252 statt ${c.maske}.`,
+          () => (c.maske = "255.255.255.252"),
+        ]);
         if (g.gateway) {
           const neu = anders(g.gateway);
           S.push([`${g.name} hatte das Gateway ${neu} statt ${g.gateway}.`, () => (g.gateway = neu)]);
@@ -81,9 +96,13 @@
         g.karten.forEach((k, i) => {
           if (!k.ip) return;
           const neu = anders(k.ip);
-          S.push([`${g.name} hatte an Anschluss ${i + 1} die Adresse ${neu} statt ${k.ip}.`, () => (k.ip = neu)]);
+          S.push([
+            `${g.name} hatte an Anschluss ${i + 1} die Adresse ${neu} statt ${k.ip}.`,
+            () => (k.ip = neu),
+          ]);
         });
-      if (A[g.art].funk && g.wlan?.name) S.push([`${g.name} hatte den falschen WLAN-Schlüssel.`, () => (g.wlan.schluessel += "x")]);
+      if (A[g.art].funk && g.wlan?.name)
+        S.push([`${g.name} hatte den falschen WLAN-Schlüssel.`, () => (g.wlan.schluessel += "x")]);
       const d = g.dienste || {};
       if (d.web?.an) S.push([`Der Webserver auf ${g.name} war aus.`, () => (d.web.an = false)]);
       if (d.dns?.an) {
@@ -92,7 +111,10 @@
           if (z.art != "A") return;
           const neu = anders(z.wert),
             alt = z.wert;
-          S.push([`${g.name} hatte für ${z.name} die Adresse ${neu} statt ${alt} in der Liste.`, () => (z.wert = neu)]);
+          S.push([
+            `${g.name} hatte für ${z.name} die Adresse ${neu} statt ${alt} in der Liste.`,
+            () => (z.wert = neu),
+          ]);
         });
       }
     }
