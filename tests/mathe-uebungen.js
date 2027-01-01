@@ -11,21 +11,24 @@ const lies = d => fs.readFileSync(ORT + d, "utf8");
 const STRAHL = new Function("MZ", "innerWidth", lies("strahl.js") + ";return STRAHL")(MZ, 1366);
 const RASTER = new Function(lies("raster.js") + ";return RASTER")();
 const SAEULEN = new Function("MZ", lies("saeulen.js") + ";return SAEULEN")(MZ);
+const SYSTEME = require("../js/mathe/systeme.js");
 fs.readdirSync(ORT)
   .filter(d => /^uebungen-/.test(d))
   .forEach(d =>
-    new Function("MZ", "TRAINING", "STRAHL", "RASTER", "SAEULEN", lies(d))(
+    new Function("MZ", "TRAINING", "STRAHL", "RASTER", "SAEULEN", "SYSTEME", lies(d))(
       MZ,
       TRAINING,
       STRAHL,
       RASTER,
       SAEULEN,
+      SYSTEME,
     ),
   );
 
 /* ---------- Eigene Helfer, absichtlich anders gerechnet als in den Übungen ---------- */
 const glatt = h =>
   String(h)
+    .replace(/<sub>2<\/sub>/g, "₂")
     .replace(/<[^>]*>/g, "")
     .replace(/&lt;/g, "<")
     .replace(/\u00ad/g, "")
@@ -109,6 +112,43 @@ function gelesen(s) {
   const t = s.split("tausend");
   return n + (t.length == 2 ? klein(t[0]) * 1000 + klein(t[1]) : klein(s));
 }
+
+// Dualzahl und römische Zahl lesen, beide von rechts nach links
+const ausZwei = s => {
+  let n = 0;
+  for (let i = s.length - 1, w = 1; i >= 0; i--, w += w) if (s[i] == "1") n += w;
+  return n;
+};
+const ausRom = s => {
+  const W = { I: 1, V: 5, X: 10, L: 50, C: 100, D: 500, M: 1000 };
+  let n = 0;
+  for (let i = s.length - 1, hoch = 0; i >= 0; i--) {
+    const w = W[s[i]];
+    n += w < hoch ? -w : w;
+    hoch = Math.max(hoch, w);
+  }
+  return n;
+};
+// Erlaubt sind nur diese Bausteine, in dieser Reihenfolge
+const ROEMISCH = /^M{0,3}(CM|CD|D?C{0,3})(XC|XL|L?X{0,3})(IX|IV|V?I{0,3})$/;
+const DUAL = "([01?]+)₂";
+// Eine Zahl in irgendeiner der drei Schreibweisen
+const jede = s => {
+  s = glatt(s);
+  return /₂$/.test(s)
+    ? ausZwei(s.slice(0, -1))
+    : /^\d/.test(s)
+      ? zahl(s)
+      : ROEMISCH.test(s)
+        ? ausRom(s)
+        : NaN;
+};
+const REGEL = [
+  w => /([IXCM])\1\1\1/.test(w),
+  w => /V[XLCDM]|L[CDM]|DM/.test(w),
+  w => /VV|LL|DD/.test(w),
+  w => /I[LCDM]|X[DM]/.test(w),
+];
 
 // Wo steht das Fähnchen in der Zeichnung? Gerechnet wird mit den Zahlen unter dem Strahl.
 function amStrahl(svg) {
@@ -483,6 +523,78 @@ const PRUEFE = {
     const genau = t.probe[0] * t.probe[1];
     const nah = n => Math.abs(Math.log(n / genau));
     return W.every((n, i) => i == t.a || nah(n) > 1.5) && nah(W[t.a]) < 0.3;
+  },
+  "dual-lesen": t => {
+    const f = glatt(t.f);
+    const m = new RegExp(DUAL).exec(f);
+    if (t.probe) {
+      const n = +/Die Zahl ist (\d+)/.exec(f)[1];
+      const passt = t.w.filter(w => {
+        const L = glatt(w).split(" und ");
+        return ausZwei(m[1].replace(/\?/g, () => L.shift())) == n;
+      });
+      return passt.length == 1 && passt[0] == t.w[t.a];
+    }
+    const zwei = new RegExp(`Aus ${DUAL} wird ${DUAL}`).exec(f);
+    if (zwei) return ausZwei(zwei[2]) - ausZwei(zwei[1]) == t.a;
+    return ausZwei(m[1]) == t.a && m[1][0] == "1";
+  },
+  "dual-schreiben": t => {
+    const f = glatt(t.f);
+    let m = /die (\d+) (?:als|im) Dual/.exec(f);
+    if (m) return t.art == "bits" ? t.a == m[1] && t.a < 32 : ausZwei(t.a) == m[1] && t.gleich("0" + t.a);
+    m = /(größte|kleinste) Dualzahl mit (\d) Stellen/.exec(f);
+    if (m) return t.a.length == m[2] && ausZwei(t.a) + (m[1] == "größte" ? 1 : 0) == 2 ** (m[1] == "größte" ? m[2] : m[2] - 1); // prettier-ignore
+    m = new RegExp(`doppelt so groß wie ${DUAL}`).exec(f);
+    return ausZwei(t.a) == 2 * ausZwei(m[1]);
+  },
+  "dual-vergleich": t => {
+    const f = glatt(t.f);
+    if (t.art == "zeichen") {
+      const [a, b] = [jede(t.links), jede(t.rechts)];
+      return t.a == (a < b ? "<" : a == b ? "=" : ">");
+    }
+    if (t.art == "tasten") {
+      const m = new RegExp(`um 1 (größer|kleiner) als ${DUAL}`).exec(f);
+      return ausZwei(t.a) - ausZwei(m[2]) == (m[1] == "größer" ? 1 : -1);
+    }
+    const g = /größer als (\d+)/.exec(f);
+    const W = t.w.map(jede);
+    const soll = W.map((n, i) => ((g ? n > g[1] : n % 2 == 0) ? i : -1)).filter(i => i >= 0);
+    return soll.join() == t.a.join() && soll.length > 1 && soll.length < W.length;
+  },
+  "roem-lesen": t => {
+    const m = /Zahl ist ([IVXLCDM]+)\?/.exec(glatt(t.f));
+    return ROEMISCH.test(m[1]) && ausRom(m[1]) == t.a;
+  },
+  "roem-schreiben": t => {
+    const m = /die (\d+) mit römischen/.exec(glatt(t.f));
+    return ROEMISCH.test(t.a) && ausRom(t.a) == m[1] && [...t.a].every(c => t.tasten.includes(c));
+  },
+  "roem-pruefen": t => {
+    const f = glatt(t.f);
+    const m = /schreibt man die (\d+) richtig/.exec(f);
+    if (m) {
+      const gut = t.w.map(glatt).filter(w => ROEMISCH.test(w) && ausRom(w) == m[1]);
+      return gut.length == 1 && gut[0] == glatt(t.w[t.a]);
+    }
+    const [, n, s] = /schreibt die (\d+) so: ([IVXLCDM]+)/.exec(f);
+    const verstoesse = REGEL.map((r, i) => (r(s) ? i : -1)).filter(i => i >= 0);
+    return +n == t.probe[0] && !ROEMISCH.test(s) && verstoesse.join() == String(t.a);
+  },
+  systeme: t => {
+    if (t.art == "zeichen") {
+      const [a, b] = [jede(t.links), jede(t.rechts)];
+      return t.a == (a < b ? "<" : a == b ? "=" : ">");
+    }
+    if (t.art == "tasten") {
+      const m = /Schreibe (\S+) (als Dualzahl|mit römischen)/.exec(glatt(t.f));
+      return (m[2] == "als Dualzahl" ? ausZwei(t.a) : ROEMISCH.test(t.a) && ausRom(t.a)) == jede(m[1]);
+    }
+    const W = t.w.map(jede);
+    return (
+      W.length == 4 && W.every((n, i) => (i == t.a ? n != W[(i + 1) % 4] : W.filter(x => x == n).length == 3))
+    );
   },
   "rund-sinn": t => {
     const m = new RegExp(`Rund ${Z} Gäste.*auf (\\S+)\\. Gezählt wurden ${Z}`).exec(glatt(t.f));

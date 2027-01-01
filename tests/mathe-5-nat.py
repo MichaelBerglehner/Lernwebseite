@@ -21,6 +21,7 @@ WAS = sys.argv[1:]
 B, H = next((map(int, x.split("x")) for x in WAS if re.fullmatch(r"\d+x\d+", x)), (1366, 768))
 NUR = [x for x in WAS if re.fullmatch(r"\d+(-\d+)?", x)]
 BILDER = "bilder" in WAS
+INSELN = (1, 9, 12, 18, 27, 32, 35)  # erste Kachel jeder Insel
 ORT = "/tmp/w/mathe5/"
 os.makedirs(ORT, exist_ok=True)
 SEITE_M = "file://" + SEITE + "mathe.html"
@@ -38,7 +39,8 @@ PASST = """was => {
     if (e.scrollHeight > e.clientHeight + 1) m.push(`${name} ragt ${e.scrollHeight - e.clientHeight} px hinaus`);
     else if (z < (was == "Lösung" ? 0.74 : 0.79)) m.push(`${name} ist klein: ${z.toFixed(2)}`);
   }
-  const t = document.querySelector(".folie:not([hidden])").innerText;
+  // Im Hefteintrag zum Dualsystem steht, wie man eine Dualzahl vorliest: eins, null, null, eins
+  const t = document.querySelector(".folie:not([hidden])").innerText.replace(/Lies: [a-z, ]+/, "");
   const x = t.match(/undefined|NaN|\\[object|null/);
   if (x) m.push("Text enthält " + x[0]);
   return m;
@@ -67,6 +69,20 @@ ANTWORTE = """([falsch]) => {
   if (art == "reihe") {
     const L = [...e.querySelectorAll("[data-n]")].sort((a, b) => a.dataset.n - b.dataset.n);
     (falsch ? L.reverse() : L).forEach(b => b.click());
+  }
+  if (art == "tasten") {
+    const letzte = t.tasten[t.tasten.length - 1];
+    I[0].value = falsch ? (t.a == letzte ? t.tasten[0] : letzte) : t.a;
+    pruefe();
+  }
+  if (art == "bits") {
+    let rest = falsch ? (t.a == 1 ? 2 : t.a - 1) : t.a;
+    e.querySelectorAll("[data-n]").forEach(b => {
+      const an = rest >= b.dataset.n;
+      if (an) rest -= b.dataset.n;
+      if ((b.textContent == "1") != an) b.click();
+    });
+    pruefe();
   }
   if (art == "strahl") { e.griff.setze(falsch ? (t.a == t.s.bis ? t.s.von : t.s.bis) : t.a); pruefe(); }
   return (t.w || t.z || []).length;
@@ -575,7 +591,9 @@ def test(h, s):
 def zirkel(h, s):
     g = h.g
     U = [u for _, L in s["gruppen"] for u in L]
-    im_abschnitt = {x["was"] for k in ALLE[:8] for st in stunden(k) for x in st["schritte"] if x["art"] == "training"}
+    n = int(h.wo.split("/")[0])  # Kachel, in der der Zirkel steht, und die erste Kachel ihrer Insel
+    ab = max(a for a in INSELN if a <= n)
+    im_abschnitt = {x["was"] for k in ALLE[ab - 1 : n] for st in stunden(k) for x in st["schritte"] if x["art"] == "training"}
     h.soll(sorted(U) == sorted(im_abschnitt), f"Zirkel und Kacheln passen nicht zusammen: {im_abschnitt ^ set(U)}")
     h.schau("Auswahl")
     h.soll(not h.bereit(), "schon gelöst")
@@ -598,18 +616,170 @@ def zirkel(h, s):
     h.soll("★" in h.text(f"[data-u='{U[0]}'] .ma-sterne"), "Stern fehlt bei der Übung")
 
 
+# ---------- Röm ----------
+def lampen(h, s):
+    an = lambda *L: [h.klick(".ma-lampe", i) for i in L]
+    tafel = lambda: h.text(".ma-schild b")
+    an(0, 1)
+    h.soll(tafel() == "24" and "Mehrere Lampen" in h.text(".ma-echo"), "zwei Lampen: falsche Anzeige")
+    h.schau("zwei Lampen")
+    an(0)
+    for i, w in ((1, 8), (0, 16), (2, 4), (3, 2), (4, 1)):
+        h.soll(h.g.locator(F + ".ma-weiter").count() == 0, "zu früh fertig")
+        if i != 1:
+            an(i)
+        h.soll(tafel() == str(w) and h.g.locator(F + ".ma-turm b").nth(i).inner_text() == str(w), f"Lampe {w} nicht gefunden")
+        an(i)
+    h.schau("alle gefunden")
+    h.weiter()
+    h.zahl(24)
+    h.schau("sechste Lampe falsch")
+    h.zahl(32)
+    h.weiter()
+    for ziel, falsch, mehr in ((13, (1, 2), (4,)), (26, (0, 2), (2, 1, 3))):
+        h.klick(".pr")
+        h.soll("noch keine Lampe" in h.text(".ma-echo"), "dunkler Turm nicht gemeldet")
+        an(*falsch)
+        h.klick(".pr")
+        h.soll(re.search("fehlen noch|zu viel", h.text(".ma-echo")), "falsche Zahl nicht gemeldet")
+        h.schau(f"{ziel} falsch")
+        an(*mehr)
+        h.klick(".pr")
+        h.soll(h.g.locator(F + ".ma-weiter").count() == 1, f"{ziel} nicht erkannt")
+        h.schau(f"{ziel} richtig")
+        h.weiter()
+    h.zahl(16)
+    h.schau("16 falsch")
+    h.zahl(31)
+    h.schau("31 richtig")
+    h.weiter()
+    h.klick(".ma-wahl button", 1)
+    h.schau("Arten falsch")
+    h.klick(".ma-wahl button", 0)
+    h.weiter()
+    h.zahl(3)
+    h.schau("Zettel falsch")
+    h.zahl(22)
+
+
+def dosen(h, s):
+    dose = lambda *L: [h.klick(f"[data-d='{d}']") for d in L]
+    dose(1, 2, 4, 8, 16)
+    h.soll("14 Kekse bleiben" in h.text(".ma-echo"), "Sackgasse nicht gemeldet")
+    h.schau("Sackgasse")
+    dose(32)
+    h.soll("sie würde nicht voll" in h.text(".ma-echo"), "zu große Dose geht auf")
+    h.schau("zu groß")
+    dose(16, 2, 32)
+    h.soll(h.text(".ma-schild b") == "0", "45 geht nicht auf")
+    h.schau("45 verpackt")
+    h.weiter()
+    h.klick(".ma-wahl button", 1)
+    h.schau("Frage falsch")
+    h.klick(".ma-wahl button", 0)
+    h.schau("Frage richtig")
+    h.weiter()
+    dose(16, 4, 2)
+    h.schau("22 verpackt")
+    h.weiter()
+    h.zahl("111")
+    h.soll("leeren Dosen" in h.text(".ma-echo"), "vergessene Nullen nicht gemeldet")
+    h.schau("50 falsch")
+    h.zahl("110012")
+    h.soll("nur die Zeichen" in h.text(".ma-echo"), "Ziffer 2 nicht gemeldet")
+    h.g.locator(F + ".ma-tastform input").fill("")
+    for c in "110011":
+        h.klick(f".ma-tasten [data-z='{c}']")
+    h.klick("[data-weg]")
+    h.klick(".ma-tasten [data-z='0']")
+    h.klick(".ma-ort button[type=submit]")
+
+
+def hafentor(h, s):
+    for i in range(2):
+        h.klick(".ma-wahl button", 1)
+        h.schau(f"Uhr {i + 1} falsch")
+        h.klick(".ma-wahl button", 0)
+        h.schau(f"Uhr {i + 1} richtig")
+        h.weiter()
+    h.zahl("xiiii")  # kleine Buchstaben gelten auch
+    h.soll("heißt auf der Uhr nicht" in h.text(".ma-echo"), "XIIII nicht gemeldet")
+    h.schau("14 falsch")
+    h.zahl("XIV")
+    h.weiter()
+    h.zahl(60, 60, 110)
+    h.schau("Schilder falsch")
+    h.zahl(60, 40, 110)
+    h.weiter()
+    h.schau("Tor")
+    h.zahl(1000, 600, 60, 4)
+    h.schau("Stücke falsch")
+    h.zahl(1000, 700, 60, 4)
+    h.schau("Jahr")
+    h.zahl(1746)
+    h.zahl(1764)
+
+
+def haendler(h, s):
+    h.zahl(32)
+    h.schau("27 + 15 falsch")
+    h.zahl(42)
+    h.weiter()
+    h.zahl("XXXXII")
+    h.schau("römisch falsch")
+    h.zahl("XLII")
+    h.schau("römisch richtig")
+    h.weiter()
+    h.zahl("11")
+    h.schau("1 + 1 falsch")
+    h.zahl("10")
+    h.schau("Rechnung")
+    h.zahl(21)
+    h.zahl(42)
+    h.schau("42 richtig")
+    h.weiter()
+    h.klick(".ma-wahl button", 1)
+    h.schau("Problem falsch")
+    h.klick(".ma-wahl button", 0)
+    h.schau("Problem richtig")
+    h.weiter()
+
+
+def ordnen(h, s):
+    """Diese Art gehört zu js/lernen/stunde.js: jede Zeile antippen, dann prüfen"""
+    h.schau("Anfang")
+    tippe = lambda i, g: h.g.locator(F + ".ordnen li").nth(i).locator("button").nth(g).click()
+    for i, (_, g) in enumerate(s["dinge"]):
+        tippe(i, (g + 1) % len(s["gruppen"]) if not i else g)
+    h.klick(".pr")
+    h.soll(not h.bereit(), "Fehler zählt als richtig")
+    h.schau("ein Fehler")
+    tippe(0, s["dinge"][0][1])
+    h.klick(".pr")
+    h.soll(h.bereit(), "Pfeil nicht bereit")
+    h.schau("richtig")
+
+
 def kette(h, s):
-    for i, t in enumerate(s["kette"]):
-        if "w" in t:
-            h.klick(".ma-wahl button", (t["a"] + 1) % 3)
+    def antworte(t, falsch):
+        if t.get("art") == "mehrfach":
+            for j in [i for i in range(len(t["w"])) if i not in t["a"]][:1] if falsch else t["a"]:
+                h.klick(".ma-wahl button", j)
+            h.klick(".ma-ort button[type=submit]")
+            if falsch:
+                h.klick(".ma-wahl [aria-pressed=true]")
+        elif "w" in t:
+            h.klick(".ma-wahl button", (t["a"] + 1) % len(t["w"]) if falsch else t["a"])
+        elif t.get("art") == "tasten":
+            h.zahl(t["tasten"][-1] if falsch else t["a"])
         else:
-            h.zahl(t["a"] + 1)
+            h.zahl(t["a"] + falsch)
+
+    for i, t in enumerate(s["kette"]):
+        antworte(t, True)
         h.soll(h.g.locator(F + ".ma-hinweis.falsch").count() == 1, f"Aufgabe {i + 1}: Fehler zählt als richtig")
         h.schau(f"Aufgabe {i + 1} falsch")
-        if "w" in t:
-            h.klick(".ma-wahl button", t["a"])
-        else:
-            h.zahl(t["a"])
+        antworte(t, False)
         h.schau(f"Aufgabe {i + 1} richtig")
         h.weiter()
 

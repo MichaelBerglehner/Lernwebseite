@@ -23,6 +23,7 @@
    1.6 Runden und mathe.html#5-nat-6-2 für die zweite Stunde davon. Kacheln ohne Schritte heißen „Kommt bald“. */
 {
   const B = "bilder/mathe/";
+  const { zwei, R, hoelzer } = SYSTEME;
   const KANAL = "Lernen - Leicht gemacht";
 
   // Die Videos der Playlist „Mathematik 5. Klasse (Lehrplan Plus)“: [Name, Nummer bei YouTube, Länge]
@@ -78,6 +79,13 @@
   // Stellenwerttafel mit Dreierpäckchen für den Hefteintrag. z hat zwölf Zeichen, _ bleibt leer.
   const dreier = z =>
     `<table class="ma-tafel dreier"><thead><tr>${["Milliarden", "Millionen", "Tausender", "Einer"].map(n => `<th colspan="3" scope="colgroup">${n}</th>`).join("")}</tr><tr>${[..."HZEHZEHZEHZE"].map(n => `<th scope="col">${n}</th>`).join("")}</tr></thead><tbody><tr>${[...z].map(c => `<td>${c == "_" ? "" : c}</td>`).join("")}</tr></tbody></table>`;
+
+  // Stellenwerttafel für eine Dualzahl und die sieben römischen Zeichen, beide für den Hefteintrag
+  const tafel2 = z =>
+    `<table class="ma-tafel"><thead><tr>${SYSTEME.werte(z)
+      .map(n => `<th scope="col">${n}</th>`)
+      .join("")}</tr></thead><tbody><tr>${[...z].map(c => `<td>${c}</td>`).join("")}</tr></tbody></table>`;
+  const ZEICHEN = `<table class="ma-tafel ma-zeichen"><thead><tr>${[..."IVXLCDM"].map((c, i) => `<th scope="col"><b class="${i % 2 ? "fg" : "fb"}">${c}</b></th>`).join("")}</tr></thead><tbody><tr>${[..."IVXLCDM"].map(c => `<td>${SYSTEME.WERT[c]}</td>`).join("")}</tr></tbody></table>`;
 
   const ANKER =
     '<svg viewBox="0 0 64 66" aria-hidden="true"><g fill="none" stroke="#11181b" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"><circle cx="32" cy="10" r="6"/><path d="M32 17V60M21 27H43M7 38Q9 60 32 60T57 38M3 45L7 37L16 42M61 45L57 37L48 42"/></g></svg>';
@@ -1527,9 +1535,539 @@
       },
 
       /* ================= 2 Röm: andere Zahlensysteme ================= */
-      baustelle("2.1 Dualsystem", "1 0 1 1", 2),
-      baustelle("2.2 Römische Zahlen", "MMXXVI", 1, [V.roemisch]),
-      baustelle("2.3 Ankerplatz: Systeme im Vergleich", ANKER, 1),
+      {
+        titel: "2.1 Dualsystem",
+        ohne: true,
+        bild: B + "nat-9.svg",
+        stunden: [
+          {
+            titel: "An und aus",
+            start:
+              "Nebel über der Insel Röm. Vom Leuchtturm sind nur fünf Lampen zu sehen, manche an, manche aus. „1 0 1 1 0“, murmelt Ham Ster. Das stand doch auf dem Zettel aus der Kiste! „Das ist kein Geflacker“, sagt Deka, „das ist eine Zahl.“",
+            material: "Papier und Stift",
+            lehrer: { buch: "S. 27, Nr. 1, 2a und 3", heft: "S. 11, Nr. 1" },
+            schritte: [
+              {
+                art: "warm",
+                titel: "Fünf schnelle Aufgaben",
+                min: 5,
+                info: LOS,
+                aus: [["doppelt"], ["doppelt"], ["folgen", 1], ["stellen", 0], ["runden", 1], ["worte", 0]],
+              },
+              {
+                art: "entdecken",
+                was: "lampen",
+                titel: "Der Leuchtturm von Röm",
+                min: 13,
+                info: "Tippe auf die Lampen und beobachte, was passiert.",
+              },
+              {
+                art: "heftseite",
+                titel: "Für deinen Hefter",
+                min: 10,
+                info: HEFTER,
+                ueber: "Das Dualsystem",
+                zeilen: [
+                  {
+                    kasten: [
+                      "Das {b:Dualsystem} kommt mit zwei Ziffern aus: [[0 und 1|1 und 2]].",
+                      "Seine {g:Stufenzahlen} sind 1, 2, 4, 8, 16, 32 … Jede ist [[doppelt|zehnmal]] so groß wie die rechts daneben.",
+                    ],
+                  },
+                  { bild: tafel2("10011") },
+                  {
+                    bsp: [
+                      `${zwei("10011")} = 1 · 16 + 0 · 8 + 0 · 4 + 1 · 2 + 1 · 1 = [[19|25]]`,
+                      "Die kleine 2 bedeutet: Das ist eine {p:Dualzahl}.",
+                      "Lies: eins, null, null, eins, eins.",
+                    ],
+                  },
+                ],
+              },
+              { art: "training", was: "dual-lesen", titel: "Dualzahlen lesen", min: 14, info: STERNE },
+              {
+                art: "entdecken",
+                was: "kette",
+                titel: "Die letzte Ziffer",
+                min: 6,
+                zusatz: "Für Schnelle",
+                info: "Manchmal reicht ein Blick ganz nach rechts.",
+                wer: "deka",
+                sagt: "Ob eine Dualzahl gerade ist, sehe ich, ohne zu rechnen. Ich schaue nur auf <b>eine einzige Ziffer</b>.",
+                kette: [
+                  {
+                    f: "Eine einzige Stufenzahl im Dualsystem ist ungerade. Welche?",
+                    a: 1,
+                    h: "1, 2, 4, 8, 16: Welche davon kannst du nicht halbieren?",
+                    l: "Nur die 1 ist ungerade, alle anderen entstehen durch Verdoppeln.",
+                  },
+                  {
+                    f: `Ist ${zwei("101110")} gerade oder ungerade?`,
+                    w: ["gerade", "ungerade"],
+                    a: 0,
+                    h: "Steht an der Stelle für die 1 eine 0 oder eine 1?",
+                    l: "Ganz rechts steht eine 0. Die 1 ist also nicht dabei.",
+                  },
+                  {
+                    sagt: [
+                      "ham",
+                      `Ich hänge an ${zwei("101")} hinten eine 0 an. Wird sie dann zehnmal so groß?`,
+                    ],
+                    f: `Die ${zwei("101")} ist 5. Welche Zahl ist ${zwei("1010")}?`,
+                    a: 10,
+                    h: "Jetzt stehen die Einsen an den Stellen 8 und 2.",
+                    x: [
+                      [
+                        50,
+                        "So wäre es im Zehnersystem. Zähle hier zusammen, was die beiden Einsen wert sind.",
+                      ],
+                    ],
+                    l: "8 + 2 = 10",
+                  },
+                  {
+                    f: "Was macht eine 0 am Ende also mit einer Dualzahl?",
+                    w: ["Sie verdoppelt sie.", "Sie macht sie zehnmal so groß.", "Sie ändert nichts."],
+                    a: 0,
+                    h: `Aus der 5 wurde eine 10. Probier es auch mit ${zwei("11")} und ${zwei("110")}.`,
+                    l: "Alle Einsen rutschen eine Stelle nach links. Dort sind sie doppelt so viel wert.",
+                  },
+                ],
+                ende: [
+                  "deka-jubelt",
+                  "Im Zehnersystem macht eine 0 am Ende alles <b>zehnmal</b> so groß, im Dualsystem <b>doppelt</b> so groß. Beide Systeme funktionieren nach demselben Plan!",
+                ],
+              },
+              {
+                art: "blatt",
+                wort: "Bastle und rechne",
+                titel: "Fünf Karten voller Punkte",
+                zusatz: "Hausaufgabe",
+                hilfe: [
+                  "Zu a): Fang mit der größten Karte an, die in dein Alter passt. Überlege dann, wie viele Punkte noch fehlen.",
+                  "Zu b): Bei jeder 1 zeigt die Karte ihre Punkte, bei jeder 0 liegt sie umgedreht da.",
+                ],
+                text: [
+                  "Schneide fünf Kärtchen aus und male 16, 8, 4, 2 und 1 Punkte darauf, immer nur auf eine Seite. Leg sie nebeneinander, die 16 ganz links.",
+                  "<b>a)</b> Dreh Karten um, bis du so viele Punkte siehst, wie du Jahre alt bist. Schreibe dein Alter als Dualzahl auf.",
+                  `<b>b)</b> Leg diese Dualzahlen. Wie viele Punkte siehst du? ${zwei("1101")}, ${zwei("10101")}, ${zwei("11110")}`,
+                  "<b>c)</b> Leg der Reihe nach 1, 2, 3, 4, 5 und 6. Welche Karte musst du jedes Mal umdrehen?",
+                  "<b>d)</b> Wie viele Punkte hätte die nächste Karte ganz links?",
+                ],
+                kontrolle: { frage: "Zähle deine drei Ergebnisse aus b) zusammen:", code: "64" },
+                loesung: `<p><b>a)</b> Zum Beispiel 10 = 8 + 2, also ${zwei("1010")}</p><p><b>b)</b> 13, 21 und 30</p><p><b>c)</b> Die Karte mit einem Punkt. <b>d)</b> 32 Punkte</p>`,
+              },
+            ],
+          },
+          {
+            titel: "Umrechnen",
+            start:
+              "45 Kekse hat Ham Ster gebacken, und er hat sechs Dosen: für 32, 16, 8, 4, 2 und 1 Keks. „Entweder ganz voll oder ganz leer“, brummt er. „Halb volle Dosen klappern.“ Ob das aufgeht?",
+            material: "Papier und Stift",
+            lehrer: { buch: "S. 27, Nr. 2b und 4", heft: "S. 11, Nr. 2 und 3" },
+            schritte: [
+              {
+                art: "warm",
+                titel: "Fünf schnelle Aufgaben",
+                min: 5,
+                info: LOS,
+                aus: [
+                  ["dual-lesen", 0],
+                  ["dual-lesen", 0],
+                  ["dual-lesen", 1],
+                  ["doppelt"],
+                  ["minus"],
+                  ["plus"],
+                ],
+              },
+              {
+                art: "entdecken",
+                was: "dosen",
+                titel: "Ham Sters Keksdosen",
+                min: 11,
+                info: "Such dir aus, mit welcher Dose du anfängst. Geht es auf?",
+              },
+              {
+                art: "training",
+                was: "dual-schreiben",
+                titel: "Dualzahlen schreiben",
+                min: 14,
+                info: STERNE,
+              },
+              {
+                art: "training",
+                was: "dual-vergleich",
+                titel: "Dualzahlen vergleichen",
+                min: 12,
+                info: "Oft siehst du es schon an der Länge oder an der letzten Ziffer.",
+              },
+              {
+                art: "entdecken",
+                was: "kette",
+                titel: "So zählt ein Computer",
+                min: 7,
+                zusatz: "Für Schnelle",
+                info: "Und warum kommt dort so oft die Zahl 256 vor?",
+                wer: "deka",
+                sagt: "Stell dir mein Zählwerk vor, aber auf jedem Rad stehen nur <b>0</b> und <b>1</b>. So zählt ein Computer.",
+                kette: [
+                  {
+                    f: `${zwei("1")}, ${zwei("10")}, ${zwei("11")} … Was kommt danach?`,
+                    art: "tasten",
+                    tasten: ["0", "1"],
+                    a: "100",
+                    h: "Steht ein Rad auf 1, springt es auf 0, und das Rad links daneben geht weiter.",
+                    x: [["12", "Die Ziffer 2 gibt es hier nicht."]],
+                    l: `Beide Räder springen auf 0, und ein drittes kommt dazu: ${zwei("100")} = 4.`,
+                  },
+                  {
+                    f: "Ein Rad zeigt 2 verschiedene Zahlen, zwei Räder zeigen 4. Wie viele sind es bei fünf Rädern?",
+                    a: 32,
+                    h: "Mit jedem Rad mehr verdoppelt sich die Anzahl: 2, 4, 8 …",
+                    x: [
+                      [31, "31 ist die größte Zahl. Die 0 zählt aber auch mit."],
+                      [10, "Nicht 5 · 2: Mit jedem Rad mehr verdoppelt sich die Anzahl."],
+                    ],
+                    l: "2, 4, 8, 16, 32",
+                  },
+                  {
+                    f: "Acht Stellen nebeneinander heißen beim Computer ein <b>Byte</b>. Wie viele verschiedene Zahlen passen hinein?",
+                    a: 256,
+                    h: "Bei fünf Stellen sind es 32. Verdopple noch dreimal.",
+                    x: [
+                      [255, "255 ist die größte Zahl. Mit der 0 sind es eine mehr."],
+                      [16, "Nicht 8 · 2: Mit jeder Stelle mehr verdoppelt sich die Anzahl."],
+                    ],
+                    l: "32, 64, 128, 256",
+                  },
+                ],
+                ende: [
+                  "ham-jubelt",
+                  "In ein Byte passt zum Beispiel ein Buchstabe. Oder wie stark ein Punkt auf dem Bildschirm rot leuchtet: von <b>0 bis 255</b>.",
+                ],
+              },
+              {
+                art: "blatt",
+                wort: "Rechne auf Papier",
+                titel: "Lauter Nullen und Einsen",
+                zusatz: "Hausaufgabe",
+                hilfe: [
+                  "Zu a): Welche ist die größte Stufenzahl, die hineinpasst? Dort steht die erste 1. Mach mit dem Rest weiter.",
+                  "Zu b): Leg die Zahlen mit deinen Punktekarten, dann vergisst du keine.",
+                ],
+                text: [
+                  "<b>a)</b> Schreibe als Dualzahl: 14, 27 und 40.",
+                  `<b>b)</b> Schreibe alle Dualzahlen von ${zwei("1")} bis ${zwei("1000")} der Reihe nach auf.`,
+                  `<b>c)</b> Ordne mit dem Zeichen &lt;: ${zwei("10010")}, 17, ${zwei("10000")}, 19`,
+                  `<b>d)</b> Ist ${zwei("1100101")} gerade oder ungerade? Woran erkennst du das?`,
+                ],
+                kontrolle: {
+                  frage:
+                    "Wie viele Einsen stehen in deinen drei Dualzahlen aus a)? Zähle dazu, wie viele Zahlen du in b) aufgeschrieben hast:",
+                  code: "17",
+                },
+                loesung: `<p><b>a)</b> ${zwei("1110")}, ${zwei("11011")} und ${zwei("101000")}, zusammen 9 Einsen</p><p><b>b)</b> 1, 10, 11, 100, 101, 110, 111, 1000: Das sind 8 Zahlen.</p><p><b>c)</b> ${zwei("10000")} &lt; 17 &lt; ${zwei("10010")} &lt; 19</p><p><b>d)</b> ungerade, denn ganz rechts steht eine 1</p>`,
+              },
+            ],
+          },
+        ],
+      },
+
+      {
+        titel: "2.2 Römische Zahlen",
+        ohne: true,
+        bild: B + "nat-10.svg",
+        start:
+          "In den Stein über dem alten Hafentor ist etwas eingemeißelt: MDCCLXIV. „Lauter Buchstaben“, sagt Ham Ster, „das kann ja kein Mensch aussprechen!“ Gleich daneben hängt eine Uhr. Kannst du mit ihr die Inschrift entziffern?",
+        material: "Papier und Stift, für Schnelle 15 Zahnstocher",
+        lehrer: { buch: "S. 28", heft: "S. 12" },
+        schritte: [
+          {
+            art: "warm",
+            titel: "Fünf schnelle Aufgaben",
+            min: 5,
+            info: LOS,
+            aus: [["dual-lesen", 0], ["dual-schreiben", 0], ["stellen", 1], ["zehner"], ["plus"], ["minus"]],
+          },
+          {
+            art: "entdecken",
+            was: "hafentor",
+            titel: "Die Inschrift am Hafentor",
+            min: 11,
+            info: "Die Uhr verrät dir fast alles, was du brauchst.",
+          },
+          {
+            art: "kino",
+            titel: "Der Kiwi in Rom",
+            min: 5,
+            info: FILM,
+            film: V.roemisch,
+            fragen: [
+              ["Welche Jahreszahl hat der Kiwi in Rom gesehen?", ["2106", "*1906"]],
+              ["Wie viele gleiche Grundzahlen dürfen höchstens nebeneinanderstehen?", ["*drei", "vier"]],
+              ["Wie schreibt man 40?", [`*${R("XL")}`, R("XXXX")]],
+            ],
+          },
+          {
+            art: "heftseite",
+            titel: "Für deinen Hefter",
+            min: 10,
+            info: HEFTER,
+            ueber: "Römische Zahlen",
+            zeilen: [
+              { bild: ZEICHEN },
+              {
+                kasten: [
+                  "{b:Grundzahlen:} I, X, C, M. Höchstens [[drei|vier]] gleiche nebeneinander.",
+                  "{g:Zwischenzahlen:} V, L, D. Jede kommt nur [[einmal|dreimal]] vor.",
+                  "Kleineres Zeichen rechts: [[dazuzählen|abziehen]], links: [[abziehen|dazuzählen]].",
+                  "Abgezogen wird nur in IV, IX, XL, XC, CD und CM.",
+                ],
+              },
+              {
+                bsp: ["XXVIII = 10 + 10 + 5 + 3 = [[28|32]]", "MCMXLIX = 1000 + 900 + 40 + 9 = 1949"],
+              },
+            ],
+          },
+          {
+            art: "training",
+            was: "roem-lesen",
+            titel: "Römische Zahlen lesen",
+            min: 7,
+            info: "Such zuerst die Paare, bei denen abgezogen wird. Der Rest ist leicht.",
+          },
+          {
+            art: "training",
+            was: "roem-schreiben",
+            titel: "Römische Zahlen schreiben",
+            min: 7,
+            info: "Zerlege die Zahl in Tausender, Hunderter, Zehner und Einer. Dann schreibst du Stück für Stück.",
+          },
+          {
+            art: "training",
+            was: "roem-pruefen",
+            titel: "Richtig geschrieben?",
+            min: 8,
+            zusatz: "Für Schnelle",
+            info: "Hier sind Fehler versteckt. Findest du sie, und kennst du auch die Regel dazu?",
+          },
+          {
+            art: "entdecken",
+            was: "kette",
+            titel: "Ein Hölzchen umlegen",
+            min: 8,
+            zusatz: "Für Schnelle",
+            info: "Leg jede Rechnung mit Zahnstochern nach. Dann knobelt es sich viel leichter.",
+            wer: "ham",
+            sagt: "Diese Rechnungen sind alle falsch! Aber wenn du <b>genau ein Hölzchen</b> woanders hinlegst, stimmen sie.",
+            kette: [
+              {
+                b: hoelzer("IV + III = IX"),
+                f: "Welche Rechnung liegt danach da?",
+                w: [R("VI + III = IX"), R("IV + V = IX"), R("IV + III = VII")],
+                a: 0,
+                h: `4 + 3 ist nicht 9. Was passiert, wenn das ${R("I")} auf die andere Seite vom ${R("V")} rutscht?`,
+                x: [
+                  [1, "Die stimmt zwar, aber dafür musst du mehr als ein Hölzchen bewegen."],
+                  [2, "Die stimmt zwar, aber dafür musst du mehr als ein Hölzchen bewegen."],
+                ],
+                l: `Das ${R("I")} wandert von links nach rechts: Aus 4 wird 6, und 6 + 3 = 9.`,
+              },
+              {
+                b: hoelzer("V + II = IV"),
+                f: "Welche Rechnung liegt danach da?",
+                w: [R("V − II = III"), R("VI − II = IV"), R("V + I = VI")],
+                a: 1,
+                h: "Das Pluszeichen besteht auch aus zwei Hölzchen. Was wird daraus, wenn eines fehlt?",
+                x: [
+                  [0, "Die stimmt zwar, aber dafür musst du mehr als ein Hölzchen bewegen."],
+                  [2, "Die stimmt zwar, aber dafür musst du mehr als ein Hölzchen bewegen."],
+                ],
+                l: `Das senkrechte Hölzchen vom Plus kommt hinter das ${R("V")}: 6 − 2 = 4.`,
+              },
+              {
+                b: hoelzer("XI + I = X"),
+                f: "Hier gibt es sogar zwei Lösungen. Tippe beide an.",
+                art: "mehrfach",
+                w: [R("IX + I = X"), R("X + II = XII"), R("X + I = XI"), R("XI − I = X")],
+                a: [0, 2],
+                h: `Nimm das ${R("I")} aus ${R("XI")} weg. Wo kannst du es wieder hinlegen? Es gibt zwei gute Plätze.`,
+                x: [
+                  [
+                    W => W.includes(3),
+                    `Für ${R("XI − I = X")} musst du ein Hölzchen wegwerfen. Es soll aber liegen bleiben, nur woanders.`,
+                  ],
+                  [W => W.length == 1, "Eine hast du. Such noch die zweite."],
+                ],
+                l: `Das ${R("I")} aus ${R("XI")} kommt vor das ${R("X")} oder auf die andere Seite zum Ergebnis.`,
+              },
+            ],
+            ende: [
+              "ham-jubelt",
+              "So etwas geht nur mit römischen Zahlen! Erfinde selbst ein Rätsel und leg es jemandem aus deiner Familie hin.",
+            ],
+          },
+          {
+            art: "blatt",
+            wort: "Rechne auf Papier",
+            titel: "Auf Spurensuche",
+            zusatz: "Hausaufgabe",
+            hilfe: [
+              "Zu a): Steht irgendwo ein kleineres Zeichen links von einem größeren? Dort wird abgezogen.",
+              "Zu b): 45 ist 40 + 5, und 93 ist 90 + 3.",
+            ],
+            text: [
+              `<b>a)</b> Übertrage ins Zehnersystem: ${R("XXIX")}, ${R("LXXIV")}, ${R("CCXL")} und ${R("MDCCC")}.`,
+              "<b>b)</b> Schreibe mit römischen Zeichen: 18, 45, 93 und 600.",
+              `<b>c)</b> Ham Ster schreibt die 99 so: ${R("IC")}. Wie ist es richtig, und was hat er übersehen?`,
+              "<b>d)</b> Such zu Hause oder auf dem Schulweg eine römische Zahl, zum Beispiel an einer Uhr, an einer Kirche oder in einem Buch. Schreib auf, wo sie steht und welche Zahl es ist.",
+            ],
+            kontrolle: { frage: "Zähle deine vier Ergebnisse aus a) zusammen:", code: "2143" },
+            loesung: `<p><b>a)</b> 29, 74, 240 und 1800</p><p><b>b)</b> ${R("XVIII")}, ${R("XLV")}, ${R("XCIII")} und ${R("DC")}</p><p><b>c)</b> ${R("XCIX")}, also 90 + 9. Ein ${R("I")} darf man nur von ${R("V")} und ${R("X")} abziehen.</p>`,
+          },
+        ],
+      },
+
+      {
+        titel: "2.3 Ankerplatz: Systeme im Vergleich",
+        ohne: true,
+        bild: B + "nat-11.svg",
+        start:
+          "Auf dem Markt von Röm stehen drei Händler und rechnen dieselbe Bestellung aus. Der eine schreibt römisch, der andere nur mit 0 und 1, die dritte so wie du. Wer hat es am leichtesten? Und warum rechnet heute eigentlich niemand mehr römisch?",
+        material: "Papier und Stift",
+        lehrer: { buch: "S. 27, Nr. 4, und S. 28, Nr. 6", heft: "S. 11 und 12" },
+        schritte: [
+          {
+            art: "entdecken",
+            was: "haendler",
+            titel: "Dreimal dieselbe Rechnung",
+            min: 11,
+            info: "Rechne zuerst so, wie du es kennst. Dann schau den anderen über die Schulter.",
+          },
+          {
+            art: "ordnen",
+            titel: "Was passt zu welchem System?",
+            min: 4,
+            info: "Jeder Satz ist ein Vorteil oder ein Nachteil. Von welchem System ist die Rede?",
+            gruppen: ["Zehner", "Dual", "Römisch"],
+            dinge: [
+              ["Zwei Ziffern reichen, das ist ideal für Computer.", 1],
+              ["Es gibt kein Zeichen für die Null.", 2],
+              ["Auch große Zahlen bleiben kurz und leicht zu lesen.", 0],
+              ["Schon kleine Zahlen werden sehr lang.", 1],
+              ["Schriftlich untereinander rechnen klappt nicht.", 2],
+              ["Man muss zehn verschiedene Ziffern lernen.", 0],
+            ],
+            hilfe: [
+              "Schreib die 105 in allen drei Systemen auf: 105, 1101001 und CV. Was fällt dir auf?",
+              "Die Null braucht man für leere Stellen. Welches System hat gar keine Stellen?",
+            ],
+          },
+          {
+            art: "training",
+            was: "systeme",
+            titel: "Drei Schreibweisen",
+            min: 8,
+            info: "Mit dem Zehnersystem als Zwischenstation kommst du überallhin.",
+          },
+          {
+            art: "test",
+            titel: "Bist du startklar?",
+            min: 9,
+            info: "Acht Aufgaben, jede nur einmal. Danach weißt du, was schon sitzt und was du noch üben kannst.",
+            themen: [
+              ["Dualzahlen lesen", "dual-lesen", 1],
+              ["Dualzahlen schreiben", "dual-schreiben", 1],
+              ["Dualzahlen vergleichen", "dual-vergleich", 1],
+              ["Dual für Profis", "dual-vergleich", 2],
+              ["Römische Zahlen lesen", "roem-lesen", 1],
+              ["Römische Zahlen schreiben", "roem-schreiben", 1],
+              ["Richtig geschrieben?", "roem-pruefen", 1],
+              ["Drei Schreibweisen", "systeme", 1],
+            ],
+          },
+          {
+            art: "zirkel",
+            titel: "Übungszirkel",
+            min: 12,
+            info: "Fang mit dem an, was im Test noch nicht geklappt hat. Jede geschaffte Stufe bringt einen Stern.",
+            gruppen: [
+              ["Dualsystem", ["dual-lesen", "dual-schreiben", "dual-vergleich"]],
+              ["Römische Zahlen", ["roem-lesen", "roem-schreiben", "roem-pruefen"]],
+              ["Im Vergleich", ["systeme"]],
+            ],
+          },
+          {
+            art: "entdecken",
+            was: "kette",
+            titel: "So zählt ein Seestern",
+            min: 8,
+            zusatz: "Für Schnelle",
+            info: "Zehn Ziffern, zwei Ziffern: Geht es auch mit fünf?",
+            wer: "deka",
+            sagt: "Ich bündle immer zehn, weil ich zehn Beine habe. Ein Seestern hat nur <b>fünf Arme</b>. Also bündelt er immer fünf.",
+            kette: [
+              {
+                f: "Seine Stufenzahlen sind 1, 5, 25 … Welche kommt danach?",
+                a: 125,
+                h: "Jede Stufenzahl ist fünfmal so groß wie die davor.",
+                x: [
+                  [50, "Nicht verdoppeln: Er bündelt immer fünf."],
+                  [30, "Nicht 5 dazuzählen, sondern mal 5 nehmen."],
+                ],
+                l: "25 · 5 = 125",
+              },
+              {
+                f: "Er schreibt <b>32<sub>5</sub></b>, das sind 3 Fünfer und 2 Einer. Welche Zahl ist das?",
+                a: 17,
+                h: "3 Fünfer sind 15.",
+                x: [[32, "Das wären 3 Zehner. Der Seestern hat aber Fünfer."]],
+                l: "3 · 5 + 2 = 17",
+              },
+              {
+                f: "Und wie schreibt er die 13?",
+                art: "tasten",
+                tasten: ["0", "1", "2", "3", "4"],
+                a: "23",
+                h: "Wie viele ganze Fünfer stecken in der 13, und wie viele Einer bleiben übrig?",
+                x: [["13", "So schreibst du sie. Bündle jetzt immer fünf."]],
+                l: "13 = 2 · 5 + 3, also 23<sub>5</sub>.",
+              },
+              {
+                f: "Wie viele verschiedene Ziffern braucht ein Seestern?",
+                a: 5,
+                h: "Sobald fünf beisammen sind, wird gebündelt. Welche ist dann seine größte Ziffer?",
+                x: [[4, "4 ist seine größte Ziffer. Die 0 kommt noch dazu."]],
+                l: "0, 1, 2, 3 und 4",
+              },
+            ],
+            ende: [
+              "deka-jubelt",
+              "Zehn, zwei oder fünf: Bündeln kann man <b>mit jeder Zahl ab 2</b>. Ihr Menschen nehmt die Zehn, weil ihr zehn Finger habt.",
+            ],
+          },
+          {
+            art: "blatt",
+            wort: "Rechne auf Papier",
+            titel: "Dreimal geschrieben",
+            zusatz: "Hausaufgabe",
+            hilfe: [
+              "Zu a): Trag in jede Zeile zuerst die Zahl im Zehnersystem ein.",
+              "Zu b): Übertrage beide Zahlen ins Zehnersystem und rechne dort.",
+            ],
+            text: [
+              "<b>a)</b> Zeichne die Tabelle ab und fülle sie aus.",
+              `<table class="ma-tabelle"><thead><tr><th scope="col">Zehnersystem</th><th scope="col">Dualsystem</th><th scope="col">römisch</th></tr></thead><tbody><tr><td>26</td><td></td><td></td></tr><tr><td></td><td>${zwei("1111")}</td><td></td></tr><tr><td></td><td></td><td>${R("XLI")}</td></tr></tbody></table>`,
+              `<b>b)</b> Rechne ${R("XXXVI")} + ${R("XIX")} und schreibe das Ergebnis in allen drei Systemen auf.`,
+              "<b>c)</b> Schreibe einen Vorteil und einen Nachteil der römischen Zahlen auf.",
+            ],
+            kontrolle: {
+              frage: "Zähle die drei Zahlen aus a) und dein Ergebnis aus b) im Zehnersystem zusammen:",
+              code: "137",
+            },
+            loesung: `<p><b>a)</b> 26 = ${zwei("11010")} = ${R("XXVI")}, 15 = ${zwei("1111")} = ${R("XV")}, 41 = ${zwei("101001")} = ${R("XLI")}</p><p><b>b)</b> 36 + 19 = 55 = ${zwei("110111")} = ${R("LV")}</p><p><b>c)</b> Zum Beispiel: Sieben Zeichen reichen, aber schriftlich rechnen geht kaum.</p>`,
+          },
+        ],
+      },
 
       /* ================= 3 Summatra: addieren und subtrahieren ================= */
       baustelle("3.1 Summe und Differenz", "a + b", 1, [V.begriffe]),
