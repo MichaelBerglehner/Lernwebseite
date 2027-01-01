@@ -8,13 +8,14 @@
   const D = DATEN;
   const { esc, TYPEN, zeig } = D;
   const SCHLUESSEL =
-    '<svg class="dw-key" viewBox="0 0 24 24" role="img" aria-label="Primärschlüssel"><circle cx="8" cy="8" r="4.500" fill="none"/><path d="m11.500 11.500 8 8m-3-3 2.500-2.500m-5.500-.500 2-2" fill="none"/></svg>';
+    '<svg class="dw-key" viewBox="0 0 24 24" role="img" aria-label="Primärschlüssel"><circle cx="8" cy="8" r="4.5" fill="none"/><path d="m11.5 11.5 8 8m-3-3 2.5-2.5m-5.5-.500 2-2" fill="none"/></svg>';
   D.SCHLUESSELBILD = SCHLUESSEL;
-  const rechts = typ => (D.istZahl(typ) ? ' class="zahl"' : "");
+  const rechts = typ =>
+    D.istZahl(typ) ? ' class="zahl"' : /^(Datum|Uhrzeit)$/.test(typ) ? ' class="eng"' : "";
 
   // Klassenkarte: Name oben, darunter die Attribute, der Primärschlüssel ist unterstrichen
   D.klassenkarte = (t, mitTyp = true) =>
-    `<div class="dw-karte"><b>${esc(t.name || "?")}</b><ul>${t.felder.map(f => `<li${f.schluessel ? ' class="pk"' : ""}><span>${esc(f.name)}</span>${mitTyp ? `<small>${f.typ}</small>` : ""}</li>`).join("") || "<li><small>noch keine Attribute</small></li>"}</ul></div>`;
+    `<div class="dw-karte"><b>${esc(t.name || "?")}</b><ul>${t.felder.map(f => `<li${f.schluessel ? ' class="dw-pk"' : ""}><span>${esc(f.name)}</span>${mitTyp ? `<small>${f.typ}</small>` : ""}</li>`).join("") || "<li><small>noch keine Attribute</small></li>"}</ul></div>`;
 
   // Eine fertige Tabelle als HTML, auch für Ergebnisse von Abfragen
   D.blatt = (spalten, zeilen, { grenze = 300 } = {}) =>
@@ -22,7 +23,7 @@
       .slice(0, grenze)
       .map(
         z =>
-          `<tr>${z.map((w, i) => `<td${rechts(spalten[i].typ)}>${w === null ? '<i class="leer">leer</i>' : esc(zeig(spalten[i].typ, w))}</td>`).join("")}</tr>`,
+          `<tr>${z.map((w, i) => `<td${rechts(spalten[i].typ)}>${w === null ? '<i class="dw-leer">leer</i>' : esc(zeig(spalten[i].typ, w))}</td>`).join("")}</tr>`,
       )
       .join(
         "",
@@ -45,12 +46,12 @@
     const zeilen = t.zeilen
       .map(
         (z, n) =>
-          `<tr data-z="${n}"${st.wahl === n ? ' class="wahl"' : ""}>${fest ? "" : `<th class="dw-griff"><button type="button" data-wahl="${n}" aria-pressed="${st.wahl === n}" aria-label="Datensatz ${n + 1} markieren"></button></th>`}${z
+          `<tr data-z="${n}"${st.wahl === n ? ' class="dw-wahl"' : ""}>${fest ? "" : `<th class="dw-griff"><button type="button" data-wahl="${n}" aria-pressed="${st.wahl === n}" aria-label="Datensatz ${n + 1} markieren"></button></th>`}${z
             .map((w, i) => {
               const f = t.felder[i];
               if (f.typ == "Ja/Nein" && !fest)
                 return `<td class="mitte"><input type="checkbox" data-k="z${n}.${i}" data-z="${n}" data-s="${i}" aria-label="${esc(f.name)}"${w ? " checked" : ""}></td>`;
-              return `<td${rechts(f.typ)}${fest || f.typ == "AutoWert" ? "" : ' tabindex="-1"'} data-s="${i}">${w === null ? "" : esc(zeig(f.typ, w))}</td>`;
+              return `<td${rechts(f.typ)}${fest || f.typ == "AutoWert" ? "" : ` tabindex="${n || t.felder.findIndex(x => x.typ != "AutoWert") != i ? -1 : 0}"`} data-s="${i}">${w === null ? "" : esc(zeig(f.typ, w))}</td>`;
             })
             .join("")}</tr>`,
       )
@@ -60,12 +61,12 @@
       : `<tr class="dw-neu"><th class="dw-griff"><span aria-hidden="true">✱</span></th>${t.felder
           .map((f, i) =>
             f.typ == "AutoWert"
-              ? '<td class="zahl"><i class="leer">(neu)</i></td>'
+              ? '<td class="zahl"><i class="dw-leer">(neu)</i></td>'
               : `<td${f.typ == "Ja/Nein" ? ' class="mitte"' : ""}>${feld(f, i, "neu" + i, st.neu?.[i] || "")}</td>`,
           )
           .join("")}</tr>`;
     return `<div class="dw-rolle" data-rollt="daten"><table class="dw-t${fest ? "" : " dw-tippen"}"><thead><tr>${fest ? "" : '<th class="dw-griff"></th>'}${kopf}</tr></thead><tbody>${zeilen}${neu}</tbody></table></div>
-      <p class="dw-fuss"><span>${t.zeilen.length == 1 ? "1 Datensatz" : t.zeilen.length + " Datensätze"}</span>${fest ? "" : st.wahl === null || st.wahl === undefined || !t.zeilen[st.wahl] ? '<span class="dw-rat">Neue Datensätze trägst du in der letzten Zeile ein und drückst Enter.</span>' : `<button type="button" data-loeschen>Datensatz löschen</button>`}</p>`;
+      <p class="dw-fuss"><span>${t.zeilen.length == 1 ? "1 Datensatz" : t.zeilen.length + " Datensätze"}</span>${fest ? "" : `<button type="button" data-nach-unten>Neuer Datensatz</button>${t.zeilen[st.wahl ?? -1] ? '<button type="button" data-loeschen>Datensatz löschen</button>' : ""}${t.zeilen.length < 4 ? '<span class="dw-rat">Unten eintragen, dann Enter drücken.</span>' : ""}`}</p>`;
   };
 
   const entwurf = (t, st, W) => {
@@ -82,7 +83,7 @@
 
   D.TEILE.tabelle = {
     name: "Tabelle",
-    bild: '<rect x="3" y="4" width="18" height="16" rx="2" fill="none"/><path d="M3 9.500h18M3 14.500h18M9.500 4v16" fill="none"/>',
+    bild: '<rect x="3" y="4" width="18" height="16" rx="2" fill="none"/><path d="M3 9.5h18M3 14.5h18M9.5 4v16" fill="none"/>',
     neu: W => ({ tabelle: W.bank.tabellen[0]?.name || "", sicht: "daten", wahl: null, neu: null }),
 
     html(st, W) {
@@ -149,6 +150,11 @@
         if (k.dataset.wahl) {
           const n = +k.dataset.wahl;
           return W.oeffne("tabelle", s => (s.wahl = s.wahl === n ? null : n));
+        }
+        if (k.dataset.nachUnten !== undefined) {
+          const r = q(".dw-rolle");
+          r.scrollTop = r.scrollHeight;
+          return q(".dw-neu input")?.focus();
         }
         if (k.dataset.loeschen !== undefined)
           return neu(() => {
@@ -251,10 +257,11 @@
         const alt = zeig(f.typ == "Währung" ? "Kommazahl" : f.typ, t.zeilen[z][i]);
         td.style.width = td.offsetWidth + "px";
         td.innerHTML = feld(f, i, "zelle", text ?? alt);
-        td.classList.add("offen");
+        td.classList.add("dw-offenzelle");
         const x = td.firstChild;
         x.focus();
         if (text === undefined) x.select();
+        else if (x.type == "text") x.setSelectionRange(text.length, text.length);
         let zu = false;
         const fertig = (speichern, weiter) => {
           if (zu) return;

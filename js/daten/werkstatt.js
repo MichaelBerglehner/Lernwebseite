@@ -39,7 +39,7 @@ const DATENWERKSTATT = (el, s, { gut = () => {}, ort, merke: merkeFrei } = {}) =
   const q = x => el.querySelector(x);
   const zeichen = {
     zurueck: '<path d="M9 7 4 12l5 5M4 12h10a6 6 0 0 1 0 12" fill="none" transform="translate(0 -3)"/>',
-    vorn: '<path d="M5 12a7 7 0 1 0 2.500-5.400M5 3v5h5" fill="none"/>',
+    vorn: '<path d="M5 12a7 7 0 1 0 2.5-5.4M5 3v5h5" fill="none"/>',
   };
   const svg = p => `<svg viewBox="0 0 24 24" aria-hidden="true">${p}</svg>`;
   W.svg = svg;
@@ -63,7 +63,7 @@ const DATENWERKSTATT = (el, s, { gut = () => {}, ort, merke: merkeFrei } = {}) =
               : z.antwort
                 ? `<form class="dw-antwort" data-a="${i}"><input type="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Deine Antwort"><button>OK</button></form>`
                 : ""
-          }${z.tipp ? ` <button type="button" class="dw-tipp" data-t="${i}" aria-expanded="false">Tipp</button><p hidden>${z.tipp}</p>` : ""}<p class="dw-woran" hidden></p></div></li>`,
+          }${z.tipp ? ` <button type="button" class="dw-tipp" data-t="${i}" aria-expanded="false">Tipp</button><p hidden>${z.tipp} <em class="dw-offen"></em></p>` : ""}<p class="dw-woran" hidden></p></div></li>`,
       ).join("")}</ol>
       <p class="dw-fertig" role="status" hidden></p>
     </aside>
@@ -219,6 +219,13 @@ const DATENWERKSTATT = (el, s, { gut = () => {}, ort, merke: merkeFrei } = {}) =
       });
   };
   W.offen = [];
+  // Im geöffneten Tipp steht auch, was gerade noch fehlt
+  const offen = (li, i) => {
+    const p = li.querySelector(".dw-offen");
+    if (!p || p.parentElement.hidden) return;
+    const satz = ZIELE[i].abfrage ? false : D.stand(W, ZIELE[i], i);
+    p.textContent = typeof satz == "string" ? satz : "";
+  };
   W.pruefe = () => {
     if (!ZIELE.length || !W.bank) return;
     const J = ZIELE.map((z, i) => {
@@ -231,6 +238,7 @@ const DATENWERKSTATT = (el, s, { gut = () => {}, ort, merke: merkeFrei } = {}) =
     const Z = [...q(".dw-ziele").children];
     Z.forEach((li, i) => {
       li.classList.toggle("ok", J[i]);
+      offen(li, i);
       const w = li.querySelector(".dw-woran");
       if (J[i]) w.hidden = true;
     });
@@ -239,6 +247,7 @@ const DATENWERKSTATT = (el, s, { gut = () => {}, ort, merke: merkeFrei } = {}) =
     const f = q(".dw-fertig");
     f.hidden = !W.fertig;
     const da = J.filter(Boolean).length;
+    W.neu = da > (W.da || 0);
     const zu = W.fertig ? f : da > (W.da || 0) ? Z[J.indexOf(false)] : null;
     W.da = da;
     if (!W.fertig && zu) zeige(zu);
@@ -268,6 +277,7 @@ const DATENWERKSTATT = (el, s, { gut = () => {}, ort, merke: merkeFrei } = {}) =
       const p = t.nextElementSibling;
       p.hidden = !p.hidden;
       t.setAttribute("aria-expanded", !p.hidden);
+      offen(t.closest("li"), +t.dataset.t);
     }
     const f = e.target.closest("[data-f]");
     if (f) {
@@ -353,3 +363,25 @@ const DATENWERKSTATT = (el, s, { gut = () => {}, ort, merke: merkeFrei } = {}) =
   }
   return W;
 };
+
+/* Tablet quer: Die Bildschirmtastatur verdeckt die untere Hälfte. Solange sie offen ist, füllen Auftrag und Arbeitsfläche
+   den freien Teil (Klasse dw-tastatur, siehe daten.css) */
+{
+  const sicht = window.visualViewport;
+  const wurzel = document.documentElement;
+  const richte = () => {
+    const f = document.activeElement;
+    const tippt =
+      f?.matches("textarea, input:not([type=checkbox], [type=radio], [type=range])") && f.closest(".dw");
+    const auf = !!tippt && wurzel.clientHeight - sicht.height * sicht.scale > 140;
+    wurzel.classList.toggle("dw-tastatur", auf);
+    if (!auf) return;
+    wurzel.style.setProperty("--frei", Math.round(sicht.height) + "px");
+    wurzel.style.setProperty("--oben", Math.round(sicht.offsetTop) + "px");
+    f.scrollIntoView({ block: "nearest" });
+  };
+  if (sicht) {
+    ["resize", "scroll"].forEach(n => sicht.addEventListener(n, richte));
+    ["focusin", "focusout"].forEach(n => document.addEventListener(n, () => setTimeout(richte, 50)));
+  }
+}
