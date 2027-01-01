@@ -274,6 +274,76 @@ const TRAINING = (() => {
       },
     },
 
+    // Aus wenigen Zeichen zusammensetzen: tasten sind die Zeichen, a die richtige Folge, zum Beispiel "XIV" oder "1011".
+    // gleich(w) lässt auch andere Schreibweisen gelten, zum Beispiel Nullen am Anfang.
+    tasten: {
+      html: t =>
+        `<form class="ma-form ma-tastform"><input type="text" inputmode="none" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-label="Deine Antwort">${KNOPF}<div class="ma-tasten">${t.tasten.map(z => `<button type="button" data-z="${z}">${z}</button>`).join("")}<button type="button" class="hell" data-weg aria-label="Letztes Zeichen löschen"><svg viewBox="0 0 32 24" aria-hidden="true"><path d="M11 3H29V21H11L3 12ZM16 8L24 16M24 8L16 16"/></svg></button></div></form>`,
+      an(el, t, pruef) {
+        const i = el.querySelector("input");
+        const setze = w => {
+          i.value = w.toUpperCase().replace(/\s/g, "");
+          i.classList.remove("nein");
+        };
+        el.querySelectorAll("[data-z]").forEach(b => (b.onclick = () => setze(i.value + b.dataset.z)));
+        el.querySelector("[data-weg]").onclick = () => setze(i.value.slice(0, -1));
+        i.oninput = () => setze(i.value);
+        el.querySelector("form").onsubmit = e => {
+          e.preventDefault();
+          const w = i.value;
+          if (!w) return pruef(null, "Tippe zuerst deine Antwort ein.");
+          if ([...w].some(c => !t.tasten.includes(c)))
+            return pruef(null, `Hier gibt es nur die Zeichen ${t.tasten.join(", ")}.`);
+          pruef(t.gleich ? t.gleich(w) : w == t.a, w);
+        };
+      },
+      zeig: el => el.querySelector("input").classList.add("nein"),
+      loese(el, t) {
+        const i = el.querySelector("input");
+        i.value = t.a;
+        i.className = "ja";
+      },
+    },
+
+    // Dualzahl in der Stellenwerttafel: Jede Spalte springt beim Antippen zwischen 0 und 1. stufen sind die Werte darüber,
+    // a ist die Zahl, die sie zusammen ergeben sollen.
+    bits: {
+      html: t =>
+        `<form class="ma-form"><table class="ma-tafel ma-bits"><thead><tr>${t.stufen.map(n => `<th scope="col">${n}</th>`).join("")}</tr></thead><tbody><tr>${t.stufen.map(n => `<td><button type="button" data-n="${n}" aria-pressed="false" aria-label="Stelle ${n}">0</button></td>`).join("")}</tr></tbody></table>${KNOPF}</form>`,
+      an(el, t, pruef) {
+        const B = [...el.querySelectorAll("[data-n]")];
+        B.forEach(
+          b =>
+            (b.onclick = () => {
+              FELDER.bits.stelle(b, b.textContent == "0");
+              B.forEach(k => k.classList.remove("nein"));
+            }),
+        );
+        el.querySelector("form").onsubmit = e => {
+          e.preventDefault();
+          const n = B.reduce((s, b) => s + b.textContent * b.dataset.n, 0);
+          if (!n) return pruef(null, "Tippe auf eine 0, dann wird daraus eine 1.");
+          pruef(n == t.a, n);
+        };
+      },
+      stelle(b, an) {
+        b.textContent = +an;
+        b.setAttribute("aria-pressed", an);
+      },
+      zeig: el =>
+        el.querySelectorAll("[data-n]").forEach(b => b.classList.toggle("nein", b.textContent == "1")),
+      loese(el, t) {
+        let rest = t.a;
+        el.querySelectorAll("[data-n]").forEach(b => {
+          const an = rest >= b.dataset.n;
+          if (an) rest -= b.dataset.n;
+          FELDER.bits.stelle(b, an);
+          b.classList.remove("nein");
+          b.classList.toggle("ja", an);
+        });
+      },
+    },
+
     // Fähnchen auf den Zahlenstrahl setzen: s ist der Strahl, rast die Genauigkeit
     strahl: {
       html: () => `<form class="ma-form ma-strahlform"><div class="ma-feld"></div>${KNOPF}</form>`,
@@ -370,6 +440,8 @@ const TRAINING = (() => {
 
   const frageKurz = t => t.f + (t.links ? ` ${t.links} ? ${t.rechts}` : "");
   const einmal = t => (t.w || t.z)?.length == 2;
+  // Zwei Aufgaben mit denselben Antworten in anderer Reihenfolge sind auch dieselbe
+  const kennung = t => frageKurz(t) + (t.b || "") + [...(t.w || [])].sort().join() + [t.z, t.m, t.d].join();
 
   /* ---------- Übung mit drei Stufen ---------- */
   const KASTEN = `<div class="ma-training"><div class="ma-kopf"><div class="ma-stufen" role="group" aria-label="Stufe">${STUFEN.map((n, i) => `<button type="button" aria-pressed="false"><i>${"★".repeat(i + 1)}</i>${n}</button>`).join("")}</div><p class="ma-bojen" role="img"></p></div><div class="ma-aufgabe"></div></div>`;
@@ -411,8 +483,8 @@ const TRAINING = (() => {
 
     function naechste() {
       // Nicht zweimal dieselbe Aufgabe hintereinander
-      t = MZ.bis(U.stufen[stufe], x => frageKurz(x) + (x.b || "") != letzte);
-      letzte = frageKurz(t) + (t.b || "");
+      t = MZ.bis(U.stufen[stufe], x => kennung(x) != letzte);
+      letzte = kennung(t);
       stelle(ort, t, {
         versuche: einmal(t) ? 1 : 2, // bei zwei Antworten wäre die zweite geschenkt
         weiter: () => (S[stufe] >= ZIEL && ort.dataset.voll ? geschafft() : naechste()),
@@ -463,8 +535,9 @@ const TRAINING = (() => {
     // Ein anderes Beispiel dieser Stufe mit Zeichnung und Lösung, schmal genug für die Spalte links
     wurzel.beispiel = () =>
       STRAHL.klein(() => {
-        const x = MZ.bis(U.stufen[stufe], x => x.l && frageKurz(x) + (x.b || "") != letzte);
-        const bild = x.b || (x.s ? STRAHL.bild({ ...x.s, marken: [[x.a, "hier"]] }) : "");
+        const x = MZ.bis(U.stufen[stufe], x => x.l && kennung(x) != letzte);
+        const bild =
+          x.b || feld(x).bild?.(x) || (x.s ? STRAHL.bild({ ...x.s, marken: [[x.a, "hier"]] }) : "");
         return `<b>Beispiel:</b> ${frageKurz(x)}${bild ? `<div class="ma-bild">${bild}</div>` : "<br>"}${x.d ? x.a.map(de).join(" &lt; ") + "<br>" : ""}${x.l}`;
       });
     // Erst beim Öffnen eine Aufgabe ziehen, dann passt die Größe

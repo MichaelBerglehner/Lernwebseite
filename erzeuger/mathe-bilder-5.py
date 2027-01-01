@@ -380,6 +380,74 @@ def _():
     return s + an(104, 458, 0.82, anker)
 
 
+def lampe(x, y, k, an_):
+    """Lampe am Leuchtturm, der Punkt ist die Mitte des Glases"""
+    s = ""
+    if an_:
+        s += f'<circle r="44" fill="#ffe14d" opacity=".35"/>' + "".join(Gr(f"rotate({w})", L("M0 -33V-43", 6, GOLD)) for w in range(0, 360, 45))
+    s += ci(0, 0, 25, "#ffe14d" if an_ else "#7d8f99", 6) + L("M-13 -4Q-11 -14 -2 -16", 5, "#fff" if an_ else "#b9c4ca")
+    return an(x, y, k, s)
+
+
+@bild("nat-9", 780, 526)
+def _():
+    # Nebel: Himmel und Meer sind blass, nur die Lampen leuchten
+    s = '<rect width="780" height="526" fill="#cfdde4"/><rect y="340" width="780" height="186" fill="#9fc4d4"/>' + L("M0 340H780", 4, "#6f8792")
+    s += '<rect x="40" y="168" width="270" height="26" rx="13" fill="#fff" opacity=".55"/><rect x="-30" y="216" width="230" height="22" rx="11" fill="#fff" opacity=".5"/>'
+    s += P("M-10 452Q150 430 330 404Q440 330 570 332Q700 334 800 380V540H-10Z", "#b4c4a2", 5)
+    # Der Turm, oben die Laterne, vorn die Galerie mit den fünf Lampen
+    s += r(530, 58, 64, 54, "#ffe9a8", 6, 6) + P("M516 62L562 22L608 62Z", ROT, 6)
+    s += P("M490 476L510 108H614L634 476Z", "#fff", 6)
+    for y0, y1 in ((146, 196), (338, 384), (430, 476)):
+        k0, k1 = (y0 - 108) * 20 / 368, (y1 - 108) * 20 / 368
+        s += P(f"M{510 - k0:.1f} {y0}H{614 + k0:.1f}L{614 + k1:.1f} {y1}H{510 - k1:.1f}Z", ROT, 5)
+    s += r(374, 218, 376, 104, "#16324a", 7, 18)
+    for i, c in enumerate("10110"):
+        s += lampe(414 + i * 74, 270, 1, c == "1")
+    s += r(542, 400, 40, 76, HOLZ, 5, 16)
+    s += an(146, 478, 0.88, deka("zeigt")) + an(300, 482, 0.74, ham("denkt"))
+    # Nebelschwaden
+    for x, y, b, o in ((380, 486, 460, 0.75), (-60, 496, 380, 0.7), (640, 448, 220, 0.6)):
+        s += f'<rect x="{x}" y="{y}" width="{b}" height="24" rx="12" fill="#fff" opacity="{o}"/>'
+    return s
+
+
+@bild("nat-10", 780, 526)
+def _():
+    s = himmel(780, 526, 330)
+    s += wellen(10, 90, 366) + wellen(700, 780, 372)
+    s += f'<rect y="452" width="780" height="80" fill="{SAND}"/>' + L("M0 452H780", 4)
+    # Tor mit Durchblick aufs Meer
+    s += P("M90 470V176H690V470H522V372Q522 276 390 276T258 372V470Z", "#d5dade", 7)
+    s += L("M94 300H254M94 376H256M526 300H686M526 440H686M172 300V376M130 376V460M214 376V460", 4, STEIN_D)
+    s += r(68, 144, 644, 42, STEIN, 7, 4)
+    s += f'<text x="392" y="250" font-family="Georgia,Times New Roman,serif" font-weight="700" font-size="64" letter-spacing="9" text-anchor="middle" fill="#31424c">MDCCLXIV</text>'
+    # Uhr auf dem rechten Pfeiler
+    s += ci(608, 358, 66, BLAU, 7) + ci(608, 358, 52, "#fffdf3", 5)
+    for t, x, y in (("XII", 0, -28), ("III", 33, 7), ("VI", 0, 44), ("IX", -33, 7)):
+        s += f'<text x="{608 + x}" y="{358 + y}" font-family="Georgia,Times New Roman,serif" font-weight="700" font-size="21" text-anchor="middle" fill="{INK}">{t}</text>'
+    s += L("M608 358L591 346", 7) + L("M608 358L630 344", 5)
+    return s + an(390, 474, 0.94, ham("denkt")) + an(170, 478, 0.76, alba("zeigt"))
+
+
+@bild("nat-11", 780, 526)
+def _():
+    s = f'<rect width="780" height="526" fill="#ffe9c4"/><rect y="262" width="780" height="120" fill="{MEER}"/>' + L("M0 262H780", 4)
+    s += f'<rect y="404" width="780" height="130" fill="{SAND}"/>' + L("M0 404H780", 4)
+    # Drei Marktstände, auf jedem Schild steht dieselbe Zahl
+    wer = (an(0, 0, 0.94, ham("zeigt")), an(0, -6, 0.84, deka("zeigt")), an(-6, 0, 0.9, alba("zeigt")))
+    for i, (x, farbe, t, g, serif) in enumerate(((22, ROT, "XLII", 60, True), (276, BLAU, "101010", 47, False), (530, GRUEN, "42", 66, False))):
+        s += r(x + 14, 176, 12, 250, HOLZ_D, 4, 2) + r(x + 202, 176, 12, 250, HOLZ_D, 4, 2)
+        s += an(x + 114, 402, 1, wer[i])
+        s += r(x, 384, 228, 106, HOLZ, 6, 6) + r(x + 24, 398, 180, 78, "#21483a", 5, 10)
+        schrift = "Georgia,Times New Roman,serif" if serif else "Poppins,Verdana,sans-serif"
+        s += f'<text x="{x + 114}" y="{437 + g * 0.36:.0f}" font-family="{schrift}" font-weight="700" font-size="{g}" text-anchor="middle" fill="#fff">{t}</text>'
+        # Markise in Streifen
+        for j in range(6):
+            s += P(f"M{x + j * 38} 128H{x + j * 38 + 38}V184Q{x + j * 38 + 19} 206 {x + j * 38} 184Z", farbe if j % 2 == 0 else "#fff", 5)
+    return s
+
+
 def svg_datei(inhalt, b, h):
     return f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {b} {h}"><g stroke-linecap="round" stroke-linejoin="round">{inhalt}</g></svg>\n'
 

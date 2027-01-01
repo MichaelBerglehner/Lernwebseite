@@ -74,7 +74,7 @@
       Z =>
         r[0] == "+" || r[0] == "−"
           ? `Wie kommst du von ${de(Z[0])} auf ${de(Z[1])}? Und von ${de(Z[1])} auf ${de(Z[2])}?`
-          : `Von ${de(Z[0])} auf ${de(Z[1])} ist der Schritt ein anderer als von ${de(Z[1])} auf ${de(Z[2])}. Vielleicht wird hier ${r[0] == "·" ? "malgenommen" : "geteilt"}?`,
+          : `Die Schritte sind nicht gleich groß. Vielleicht wird hier ${r[0] == "·" ? "malgenommen" : "geteilt"}?`,
       () => `Die Regel ist immer <b>${r.join(" ")}</b>.`,
     );
   };
@@ -87,7 +87,7 @@
         i => ["+", a + i],
         5,
         Z =>
-          `Schreib dir auf, wie viel jedes Mal dazukommt: von ${Z[0]} auf ${Z[1]}, von ${Z[1]} auf ${Z[2]} … Das ist selbst wieder eine Folge.`,
+          `Wie viel kommt jedes Mal dazu? Von ${Z[0]} auf ${Z[1]}, von ${Z[1]} auf ${Z[2]} … Das ist selbst wieder eine Folge.`,
         () => "Es kommt jedes Mal <b>eins mehr</b> dazu als davor.",
       );
     }
@@ -184,7 +184,7 @@
       f: `${ham} hat eine Folge aufgeschrieben und sich bei einer Zahl verrechnet: <b>${liste(F)}</b>. Welche ist falsch?`,
       w: F.map(de),
       a: i,
-      h: "Schreib alle Abstände auf. Zwei davon passen nicht zu den anderen, und zwischen ihnen steht die falsche Zahl.",
+      h: "Schreib alle Abstände auf. Zwei passen nicht zu den anderen. Zwischen ihnen steht die falsche Zahl.",
       x: [
         [i + 1, `Diese Zahl passt, sie ist ${de(s)} + ${i + 1} · ${k}. Der Fehler steckt direkt daneben.`],
         [i - 1, `Diese Zahl passt, sie ist ${de(s)} + ${i - 1} · ${k}. Der Fehler steckt direkt daneben.`],
