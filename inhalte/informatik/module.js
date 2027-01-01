@@ -94,7 +94,7 @@ i246: {
   // Die Kacheln stehen in modul-2-4-6.js, Kundschaft und Bauhilfen in kundschaft-2-4-6.js.
 },
 i251: {
-  nr: "2.5.1", titel: "Datennetze I", bild: "bilder/informatik/i251.svg", info: "IP-Adresse, Router, Dienste", zeichen: "192.168.0.1",
+  nr: "2.5.1", titel: "Datennetze I", bild: "bilder/informatik/i251.svg", rahmen: "Meer Netz!", info: "Kabel, IP-Adressen, Router, DNS, Web", zeichen: "192.168.0.1",
   merke: [
     "Jedes Gerät im Netz braucht eine eindeutige IP-Adresse.",
     "Switch: verbindet Geräte in einem Netz. Router: verbindet verschiedene Netze.",

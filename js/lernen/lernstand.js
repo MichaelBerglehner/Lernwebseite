@@ -37,6 +37,8 @@ const LERNSTAND = (() => {
     pola211: "{}",
     wiebke221: "{}",
     hulda222: "{}",
+    annette251: "{}",
+    netz251: "{}",
     murmelbahn241: "{}",
     filomena242: "{}",
     edi246: "{}",
@@ -56,6 +58,7 @@ const LERNSTAND = (() => {
         ),
       ),
     }),
+    netz251: d => ({ ...d, netz: {} }),
   };
 
   /* ---------- Klein packen (LZW), damit viel in den Speicher der Lernplattform passt ---------- */

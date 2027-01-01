@@ -1,0 +1,1554 @@
+/* Netzlabor (js/netz): Zeichenfläche, Auftrag, Gerätefenster, Paketlupe. Modul 2.5.1 und netzlabor.html */
+.f-netz {
+  --ton: #8fd3ea;
+}
+
+.nl {
+  --nacht: #10252e;
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  font-size: 16px;
+  line-height: 1.42;
+}
+
+.nl p {
+  max-width: none;
+}
+
+/* Kopfzeilen im Labor sind keine Kopfzeilen der Seite */
+.nl :is(header, nav) {
+  position: static;
+  min-height: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font-size: inherit;
+}
+
+.nl [hidden] {
+  display: none !important;
+}
+
+.nl code,
+.nl-konsole,
+.nl pre {
+  font-family: Tippschrift, "DejaVu Mono", Menlo, monospace;
+}
+
+.nl-warten {
+  padding: 40px 24px;
+}
+
+/* Alle Knöpfe im Labor: weiß mit Rand, damit sie nicht schwerer wirken als der Auftrag */
+.inhalt .nl button,
+.nl button {
+  min-height: 40px;
+  padding: 5px 12px;
+  border: 2px solid var(--ink);
+  border-radius: 9px;
+  background: #fff;
+  color: var(--ink);
+  font:
+    700 15px/1.25 Poppins,
+    sans-serif;
+  cursor: pointer;
+}
+
+.inhalt .nl button:hover:not(:disabled) {
+  background: #e3f5fb;
+}
+
+.inhalt .nl button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.inhalt .nl button[aria-pressed="true"]:not(.nl-schalter) {
+  background: #ffd21f;
+}
+
+.inhalt .nl .nl-knopf,
+.inhalt .nl .nl-adresszeile [type="submit"] {
+  background: var(--fach);
+  border-color: var(--fach);
+  color: #fff;
+}
+
+.inhalt .nl .nl-knopf:hover:not(:disabled),
+.inhalt .nl .nl-adresszeile [type="submit"]:hover {
+  background: #13556e;
+}
+
+.nl :is(button, input, select, textarea, [tabindex]):focus-visible {
+  outline: 3px solid #e08a00;
+  outline-offset: 2px;
+}
+
+.nl-sym {
+  width: 42px;
+  height: 36px;
+  flex: none;
+}
+
+/* ---------- Auftrag ---------- */
+.nl-auftrag {
+  padding: 14px 16px;
+  background: #fff;
+  overflow: auto;
+}
+
+.nl-ohne .nl-auftrag {
+  display: none;
+}
+
+.nl-text {
+  margin-bottom: 10px;
+}
+
+.nl-text p + p {
+  margin-top: 8px;
+}
+
+.nl-ziele {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 8px;
+}
+
+.nl-wort {
+  hyphens: manual;
+  -webkit-hyphens: manual;
+}
+
+.nl-ziele li {
+  display: grid;
+  grid-template-columns: 26px minmax(0, 1fr);
+  gap: 9px;
+  padding: 8px 8px 8px 9px;
+  hyphens: auto;
+  -webkit-hyphens: auto;
+  border: 2px solid #b9c7ce;
+  border-radius: 11px;
+}
+
+.nl-ziele li > i {
+  width: 26px;
+  height: 26px;
+  border: 3px solid var(--ink);
+  border-radius: 7px;
+  background: #fff;
+}
+
+.nl-ziele li.ok {
+  border-color: #3aa01e;
+  background: #ecf9e6;
+}
+
+.nl-ziele li.ok > i {
+  background: #3aa01e
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='m5 12 5 5 9-11' fill='none' stroke='%23fff' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")
+    center / 100%;
+}
+
+.inhalt .nl .nl-tipp {
+  min-height: 26px;
+  margin: 1px 0 1px 3px;
+  padding: 0 9px;
+  border-width: 2px;
+  border-color: #8a979e;
+  border-radius: 13px;
+  font-size: 13.5px;
+  line-height: 1.5;
+  vertical-align: 1px;
+}
+
+.nl-ziele li.ok .nl-tipp {
+  display: none;
+}
+
+.nl-tipp + p {
+  margin-top: 5px;
+  padding: 7px 10px;
+  border-radius: 8px;
+  background: #fff3c4;
+}
+
+.nl-frage {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 6px;
+}
+
+.inhalt .nl .nl-frage .ja {
+  background: #c9efbb;
+  border-color: var(--ok);
+}
+
+.inhalt .nl .nl-frage .nein {
+  background: #ffd9d4;
+  border-color: var(--nein);
+}
+
+.nl-fertig {
+  margin-top: 10px;
+  padding: 10px 12px;
+  border-radius: 11px;
+  background: #3aa01e;
+  color: #fff;
+}
+
+/* ---------- Werkzeugleiste ---------- */
+.nl-mitte {
+  display: flex;
+  flex-direction: column;
+  border-top: 3px solid var(--ink);
+}
+
+.nl-leiste {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 12px;
+  padding: 7px 10px;
+  border-bottom: 3px solid var(--ink);
+  background: #d8f0f8;
+}
+
+.nl-werkzeuge,
+.nl-neue,
+.nl-ablauf {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px;
+}
+
+.nl-ablauf {
+  margin-left: auto;
+}
+
+.inhalt .nl .nl-leiste button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 42px;
+  min-width: 42px;
+  padding: 3px 9px;
+  font-size: 14px;
+}
+
+.nl-leiste svg:not(.nl-sym) {
+  width: 23px;
+  height: 23px;
+  flex: none;
+  fill: #fff;
+  stroke: var(--ink);
+  stroke-width: 2.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.inhalt .nl .nl-neue button {
+  flex-direction: column;
+  gap: 0;
+  padding: 2px 6px;
+  font-size: 11.5px;
+  touch-action: none;
+}
+
+.nl-neue .nl-sym {
+  height: 30px;
+}
+
+.nl-ablauf label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.nl select {
+  min-height: 40px;
+  padding: 4px 6px;
+  border: 2px solid var(--ink);
+  border-radius: 9px;
+  background: #fff;
+  font: inherit;
+  color: inherit;
+}
+
+/* ---------- Zeichenfläche ---------- */
+.nl-flaeche {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+  background: #c3e8f4;
+}
+
+.nl-flaeche > svg {
+  overflow: visible;
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.nl-flaeche text {
+  font-family: Poppins, Verdana, sans-serif;
+  font-weight: 700;
+  text-anchor: middle;
+  fill: var(--ink);
+  pointer-events: none;
+}
+
+/* --gross setzt labor.js, wenn die Zeichenfläche klein ist */
+.nl-sch {
+  transform: scale(var(--gross, 1));
+}
+
+.nl-g {
+  cursor: pointer;
+  outline: none;
+}
+
+.nl-flaeche[data-modus="zeigen"] .nl-g {
+  cursor: grab;
+}
+
+.nl-g .nl-hof {
+  fill: transparent;
+  stroke: transparent;
+  stroke-width: 4;
+}
+
+.nl-g:hover .nl-hof {
+  fill: rgb(255 255 255 / 45%);
+}
+
+.nl-g:focus-visible .nl-hof {
+  stroke: #e08a00;
+}
+
+.nl-g.wahl .nl-hof {
+  fill: rgb(255 210 31 / 45%);
+  stroke: #e0a800;
+}
+
+.nl-g.erst .nl-hof {
+  fill: rgb(61 220 75 / 40%);
+  stroke: #1f6b0f;
+}
+
+.nl-g.aus image {
+  display: none;
+}
+
+.nl-g .nl-schild {
+  fill: #fff;
+  stroke: var(--ink);
+  stroke-width: 2.5;
+}
+
+.nl-g .nl-name {
+  font-size: 18px;
+}
+
+.nl-flaeche .nl-ip {
+  font-family: Tippschrift, "DejaVu Mono", Menlo, monospace;
+  font-size: 17px;
+}
+
+.nl-flaeche .nl-warn {
+  fill: #fff;
+  font-size: 15px;
+}
+
+.nl-flaeche .nl-zone {
+  font-size: calc(18px * var(--gross, 1));
+  text-anchor: start;
+}
+
+.nl-flaeche .nl-meter {
+  font-size: 16px;
+}
+
+.nl-k {
+  cursor: pointer;
+}
+
+.nl-k path {
+  fill: none;
+  stroke-linecap: round;
+}
+
+.nl-k .nl-hof {
+  stroke: transparent;
+  stroke-width: 34;
+}
+
+.nl-k:hover .nl-hof,
+.nl-k.wahl .nl-hof {
+  stroke: rgb(255 210 31 / 60%);
+}
+
+.nl-k .nl-rand {
+  stroke: var(--ink);
+  stroke-width: 11;
+}
+
+.nl-k .nl-ader {
+  stroke: #6f8b99;
+  stroke-width: 5.5;
+}
+
+.nl-k .nl-ader.glas {
+  stroke: #ffb31a;
+}
+
+.nl-funk {
+  fill: none;
+  stroke: #1d7ca1;
+  stroke-width: 5;
+  stroke-dasharray: 3 13;
+  stroke-linecap: round;
+}
+
+.nl-ring {
+  fill: rgb(29 124 161 / 9%);
+  stroke: #1d7ca1;
+  stroke-width: 2.5;
+  stroke-dasharray: 8 8;
+}
+
+.nl-marken rect {
+  fill: #fff;
+  stroke: #a5140d;
+  stroke-width: 2.5;
+}
+
+.nl-marken {
+  pointer-events: none;
+}
+
+.nl-gummi path {
+  fill: none;
+  stroke: #1f6b0f;
+  stroke-width: 5;
+  stroke-dasharray: 10 9;
+  stroke-linecap: round;
+  pointer-events: none;
+}
+
+.nl-p {
+  cursor: pointer;
+}
+
+.nl-p rect,
+.nl-p path {
+  stroke: var(--ink);
+  stroke-width: 3;
+  stroke-linejoin: round;
+}
+
+.nl-p text {
+  font-size: 15px;
+}
+
+.nl-zeichen {
+  pointer-events: none;
+}
+
+.nl-zeichen circle,
+.nl-zeichen path {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 3.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.nl-zeichen circle {
+  fill: #fff;
+}
+
+.nl-geist {
+  position: fixed;
+  z-index: 90;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+}
+
+.nl-geist .nl-sym {
+  width: 90px;
+  height: 78px;
+}
+
+.nl-blase {
+  position: absolute;
+  z-index: 3;
+  max-width: min(320px, 90%);
+  padding: 9px 12px;
+  border: 3px solid var(--ink);
+  border-radius: 13px;
+  background: #fff;
+  font-size: 15px;
+  box-shadow: 0 3px 0 rgb(17 24 27 / 25%);
+}
+
+.nl-ports {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 5px;
+  margin-top: 7px;
+}
+
+.nl-blase button {
+  margin-top: 7px;
+}
+
+.nl-ports button {
+  margin: 0;
+}
+
+/* ---------- Paketlupe: Umschläge im Umschlag ---------- */
+.nl-lupe {
+  position: absolute;
+  z-index: 4;
+  inset: 8px 8px auto auto;
+  width: min(600px, calc(100% - 16px));
+  max-height: calc(100% - 16px);
+  overflow: auto;
+  padding: 13px 15px;
+  border: 3px solid var(--ink);
+  border-radius: 15px;
+  background: #fff;
+  box-shadow: 0 5px 0 rgb(17 24 27 / 30%);
+}
+
+.nl-lupe > .nl-zu:first-child {
+  float: right;
+}
+
+.nl-wer b,
+.nl-log b {
+  display: inline-block;
+  padding: 0 8px;
+  border: 2px solid var(--ink);
+  border-radius: 7px;
+}
+
+.nl-satz {
+  margin: 7px 0 10px;
+  font-size: 19px;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.nl-huelle {
+  margin-top: 8px;
+  padding: 7px 10px 10px;
+  border: 2.5px solid var(--ink);
+  border-radius: 10px;
+  background: #cfe3ee;
+}
+
+.nl-huelle.h1 {
+  background: #d9f2cf;
+}
+
+.nl-huelle.h2 {
+  background: #fff0b8;
+}
+
+.nl-huelle.h3 {
+  background: #ffdcd6;
+}
+
+.nl-huelle header span {
+  padding: 0 7px;
+  border-radius: 6px;
+  background: rgb(255 255 255 / 75%);
+  font-weight: 700;
+}
+
+.nl-huelle dl {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 16px;
+  margin: 4px 0 0;
+  font-size: 14.5px;
+}
+
+.nl-huelle dl div {
+  display: flex;
+  gap: 6px;
+}
+
+.nl-huelle dd {
+  margin: 0;
+  font-weight: 700;
+}
+
+.nl-huelle pre {
+  max-height: 150px;
+  overflow: auto;
+  margin: 6px 0 0;
+  padding: 7px 9px;
+  border-radius: 7px;
+  background: #fff;
+  font-size: 13.5px;
+  white-space: pre-wrap;
+}
+
+.nl-huelle p {
+  margin-top: 4px;
+  font-size: 15px;
+}
+
+.inhalt .nl .nl-lupe .nl-knopf {
+  margin-top: 11px;
+}
+
+/* ---------- Gerätefenster ---------- */
+.nl-fenster {
+  display: flex;
+  flex-direction: column;
+  border-top: 3px solid var(--ink);
+  background: #f4fafc;
+}
+
+.nl-fenster > header {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 7px 10px;
+  border-bottom: 2px solid var(--ink);
+  background: #fff;
+}
+
+.nl-fenster > header > div {
+  flex: 1;
+  line-height: 1.15;
+}
+
+.nl-fenster > header b {
+  font-size: 18px;
+}
+
+.nl-fenster > header small {
+  display: block;
+  font-size: 13.5px;
+}
+
+.nl-titel {
+  width: 100%;
+  padding: 2px 6px;
+  border: 2px solid transparent;
+  border-radius: 7px;
+  background: #eef6f9;
+  font-weight: 700;
+}
+
+.nl-reiter {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  padding: 8px 10px 0;
+}
+
+.inhalt .nl .nl-reiter button {
+  min-height: 36px;
+  padding: 3px 10px;
+  font-size: 14px;
+}
+
+.nl-inhalt {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  padding: 10px 12px 14px;
+}
+
+.nl-inhalt > * + * {
+  margin-top: 9px;
+}
+
+.nl-felder {
+  display: grid;
+  gap: 7px;
+}
+
+.nl-feld {
+  display: grid;
+  gap: 2px;
+  font-size: 14.5px;
+  font-weight: 700;
+}
+
+.inhalt
+  .nl
+  :is(
+    .nl-feld input,
+    .nl-brief textarea,
+    .nl-dienst textarea,
+    .nl-adresszeile input,
+    .nl-dns input,
+    .nl-dns select
+  ) {
+  width: 100%;
+  min-height: 40px;
+  padding: 5px 9px;
+  border: 2px solid var(--ink);
+  border-radius: 8px;
+  background: #fff;
+  font:
+    400 16px/1.35 Tippschrift,
+    "DejaVu Mono",
+    Menlo,
+    monospace;
+  color: inherit;
+}
+
+.inhalt .nl .nl-feld input[readonly] {
+  background: #dfe9ed;
+  border-color: #8a979e;
+}
+
+.nl-dienst textarea,
+.nl-brief textarea {
+  resize: vertical;
+}
+
+.nl-meld {
+  min-height: 1.4em;
+  font-weight: 700;
+}
+
+.nl-meld.gut,
+.nl-echo .gut {
+  color: var(--ok);
+}
+
+.nl-meld.schlecht,
+.nl-echo .schlecht {
+  color: var(--nein);
+}
+
+.nl-mac {
+  font-size: 14.5px;
+}
+
+.nl-mac code {
+  white-space: nowrap;
+}
+
+.nl-umschalt {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.nl-personen,
+.nl-netze {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(112px, 1fr));
+  gap: 7px;
+}
+
+.inhalt .nl :is(.nl-personen, .nl-netze) button {
+  display: grid;
+  justify-items: center;
+  gap: 2px;
+  padding: 6px;
+}
+
+.nl-netze {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.inhalt .nl .nl-netze button {
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  justify-items: start;
+  align-items: center;
+}
+
+.nl-echo {
+  min-height: 48px;
+  font-size: 17px;
+}
+
+.nl-schluessel {
+  display: grid;
+  gap: 8px;
+}
+
+.nl-port {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px 9px;
+  margin: 0;
+  padding: 4px 10px 9px;
+  border: 2px solid #8a979e;
+  border-radius: 10px;
+  background: #fff;
+}
+
+.nl-port legend {
+  padding: 0 6px;
+  font-weight: 700;
+}
+
+.nl-port legend small {
+  font-weight: 500;
+}
+
+.nl-port .nl-knopf {
+  align-self: end;
+}
+
+.inhalt .nl .nl-schalter {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 3px 9px;
+}
+
+.nl-schalter i {
+  position: relative;
+  width: 40px;
+  height: 22px;
+  border: 2px solid var(--ink);
+  border-radius: 12px;
+  background: #c9d3d8;
+}
+
+.nl-schalter i::after {
+  content: "";
+  position: absolute;
+  top: 1px;
+  left: 1px;
+  width: 16px;
+  height: 16px;
+  border: 2px solid var(--ink);
+  border-radius: 50%;
+  background: #fff;
+  box-sizing: border-box;
+}
+
+.nl-schalter[aria-pressed="true"] i {
+  background: #3ddc4b;
+}
+
+.nl-schalter[aria-pressed="true"] i::after {
+  left: 19px;
+}
+
+.nl-dienst {
+  border: 2px solid var(--ink);
+  border-radius: 11px;
+  background: #fff;
+}
+
+.nl-dienst > header {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 5px;
+}
+
+.inhalt .nl .nl-dienst > header button {
+  border-color: transparent;
+}
+
+.inhalt .nl .nl-dienst > header [data-auf] {
+  flex: 1;
+  justify-content: flex-start;
+  padding-left: 4px;
+  text-align: left;
+}
+
+.nl-dienst > div {
+  padding: 4px 11px 11px;
+}
+
+.nl-dienst > div > * + * {
+  margin-top: 8px;
+}
+
+.nl-dienst[data-d1="dhcp"] .nl-felder {
+  grid-template-columns: 1fr 1fr;
+}
+
+.inhalt .nl :is(.nl-dienst[data-d1="dhcp"], .nl-port) input {
+  padding: 5px;
+}
+
+/* Liste eines DNS-Servers: je Eintrag oben der Name, darunter Art und Ziel */
+.nl-dns {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.nl-dns li {
+  display: grid;
+  grid-template-columns: 62px minmax(0, 1fr) 38px;
+  gap: 4px;
+  padding: 5px;
+  border-radius: 9px;
+  background: #d8f0f8;
+}
+
+.nl-dns li > :first-child {
+  grid-column: 1 / -1;
+}
+
+.nl-dns li:last-child > input:last-of-type {
+  grid-column: span 2;
+}
+
+.nl-tab {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14.5px;
+}
+
+.nl-tab th {
+  padding: 2px 6px;
+  text-align: left;
+  font-size: 13.5px;
+}
+
+.nl-tab td code {
+  white-space: nowrap;
+}
+
+.inhalt .nl .nl-dns :is(input, select) {
+  min-height: 36px;
+  padding: 3px 7px;
+}
+
+.inhalt .nl .nl-dns button,
+.inhalt .nl .nl-route button {
+  min-height: 34px;
+  padding: 0 9px;
+}
+
+.nl-tab td {
+  padding: 5px 6px;
+  border-top: 2px solid #c7d6dd;
+}
+
+.nl-log tr[data-i] {
+  cursor: pointer;
+}
+
+.nl-log code {
+  white-space: nowrap;
+  font-size: 13.5px;
+}
+
+.nl-log tr[data-i]:hover td {
+  background: #fff3c4;
+}
+
+.nl-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.inhalt .nl .nl-chips button {
+  min-height: 36px;
+  padding: 2px 10px;
+  font:
+    400 14.5px/1.3 Tippschrift,
+    "DejaVu Mono",
+    Menlo,
+    monospace;
+}
+
+/* Befehlszeile */
+.nl-inhalt.r-befehle {
+  display: flex;
+  flex-direction: column;
+}
+
+.nl-konsole {
+  flex: 1;
+  min-height: 170px;
+  overflow: auto;
+  padding: 9px 11px;
+  border: 3px solid var(--ink);
+  border-radius: 10px;
+  background: var(--nacht);
+  color: #e9f6fb;
+  font-size: 14.5px;
+  line-height: 1.45;
+}
+
+.nl-zeilen div {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.nl-zeilen .eingabe {
+  margin-top: 8px;
+  color: #ffd21f;
+}
+
+.nl-zeilen .tipp {
+  margin: 4px 0;
+  padding-left: 9px;
+  border-left: 4px solid #4fc3f7;
+  color: #a5e3ff;
+  font-family: Poppins, Verdana, sans-serif;
+}
+
+.nl-konsole label {
+  display: flex;
+  align-items: baseline;
+  gap: 2px;
+  color: #ffd21f;
+}
+
+.inhalt .nl .nl-konsole input {
+  flex: 1;
+  width: auto;
+  min-height: 0;
+  border-radius: 0;
+  padding: 3px 2px;
+  border: 0;
+  background: none;
+  color: #fff;
+  font: inherit;
+  font-size: 16px;
+  caret-color: #ffd21f;
+}
+
+.nl .nl-konsole input:focus-visible {
+  outline: 0;
+}
+
+.nl-konsole.laeuft form {
+  visibility: hidden;
+}
+
+/* Browser */
+.nl-adresszeile {
+  display: flex;
+  gap: 5px;
+}
+
+.nl-adresszeile button {
+  flex: none;
+}
+
+.nl-stand {
+  min-height: 1.4em;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.nl-inhalt.r-browser {
+  display: flex;
+  flex-direction: column;
+}
+
+.nl-seite {
+  flex: 1 0 auto;
+  min-height: 130px;
+  overflow: auto;
+  padding: 12px 14px;
+  border: 2px solid var(--ink);
+  border-radius: 9px;
+  background: #fff;
+}
+
+.nl-seite :is(h1, h2, h3, p, ul, ol) {
+  margin: 0 0 9px;
+}
+
+.nl-seite img {
+  max-width: 130px;
+  max-height: 120px;
+}
+
+.nl-fehlerseite b {
+  font-size: 18px;
+}
+
+/* E-Mail */
+.nl-brief {
+  display: grid;
+  gap: 7px;
+}
+
+.nl-eingang {
+  display: grid;
+  gap: 5px;
+}
+
+.inhalt .nl .nl-eingang button {
+  display: grid;
+  justify-items: start;
+  text-align: left;
+}
+
+.nl-eingang span {
+  font-weight: 500;
+}
+
+.nl-post {
+  display: grid;
+  gap: 9px;
+}
+
+.nl-post > div {
+  padding: 10px 12px;
+  border: 2px solid var(--ink);
+  border-radius: 9px;
+  background: #fff;
+}
+
+/* ---------- Auf dem Handy untereinander ---------- */
+.nl[data-b="schmal"] .nl-flaeche {
+  aspect-ratio: 5 / 3.4;
+}
+
+.nl[data-b="schmal"] :is(.nl-werkzeuge, .nl-ablauf) button span {
+  display: none;
+}
+
+/* ---------- Ganze Seite: Auftrag links, Labor rechts ---------- */
+@media (min-width: 900px) and (min-height: 520px) {
+  .f-netz {
+    flex-direction: column;
+  }
+
+  .f-netz .seite {
+    width: auto;
+    min-width: 0;
+    max-width: none;
+    border-right: 0;
+    border-bottom: 3px solid var(--ink);
+    overflow: visible;
+  }
+
+  .f-netz .seite > div {
+    flex-direction: row;
+    align-items: center;
+    gap: 18px;
+    min-height: 0;
+    padding: 6px 16px;
+    zoom: 1 !important;
+  }
+
+  .f-netz .was {
+    flex-direction: row;
+    align-items: center;
+  }
+
+  .f-netz :is(.was b, .begleiter, .fuss p) {
+    display: none;
+  }
+
+  .f-netz .zchn {
+    width: 42px;
+    height: 42px;
+  }
+
+  .f-netz .seite h2 {
+    font-size: 23px;
+  }
+
+  .f-netz .marke {
+    align-self: center;
+  }
+
+  .f-netz .fuss {
+    flex-direction: row-reverse;
+    align-items: center;
+    gap: 18px;
+    margin: 0 0 0 auto;
+    line-height: 1.25;
+    white-space: nowrap;
+  }
+
+  .f-netz .feld {
+    overflow: hidden;
+  }
+
+  .f-netz .feld > .inhalt {
+    height: 100%;
+    max-width: none;
+    margin: 0;
+    padding: 0;
+    zoom: 1 !important;
+  }
+
+  .folien main:has(.f-netz:not([hidden])) {
+    grid-template-columns: 62px minmax(0, 1fr) 92px;
+    padding-inline: max(8px, calc((100vw - 1640px) / 2));
+  }
+
+  .folien main:has(.f-netz:not([hidden])) .vor {
+    font-size: 14px;
+  }
+
+  .nl {
+    grid-template-columns: clamp(216px, 22%, 300px) minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr);
+    height: 100%;
+  }
+
+  .nl-mitte {
+    min-height: 0;
+    border-top: 0;
+    border-left: 3px solid var(--ink);
+  }
+
+  /* Breit: Das Gerätefenster steht rechts daneben */
+  .nl[data-b="breit"].nl-auf {
+    grid-template-columns: clamp(216px, 20%, 290px) minmax(0, 1fr) clamp(312px, 29%, 420px);
+  }
+
+  .nl[data-b="breit"] .nl-fenster {
+    min-height: 0;
+    border-top: 0;
+    border-left: 3px solid var(--ink);
+  }
+
+  /* Tablet und kleiner Laptop: Es steht unter der Zeichenfläche, der Auftrag bleibt links sichtbar */
+  .nl:not([data-b="breit"]) {
+    grid-template-columns: 236px minmax(0, 1fr);
+    font-size: 15px;
+  }
+
+  .nl:not([data-b="breit"]).nl-auf {
+    grid-template-rows: minmax(0, 1fr) minmax(0, 0.8fr);
+  }
+
+  .nl:not([data-b="breit"]) .nl-auftrag {
+    grid-row: 1 / -1;
+    padding: 10px 11px;
+  }
+
+  .nl:not([data-b="breit"]) .nl-fenster {
+    min-height: 0;
+    border-left: 3px solid var(--ink);
+  }
+
+  .nl:not([data-b="breit"]) :is(.nl-werkzeuge, .nl-neue, .nl-ablauf) button > span,
+  .nl:not([data-b="breit"]) .nl-ablauf label {
+    font-size: 0;
+  }
+
+  .nl:not([data-b="breit"]) .nl-ablauf select {
+    font-size: 14px;
+  }
+
+  .nl[data-b="breit"] {
+    font-size: 15.5px;
+  }
+
+  .nl:not([data-b="breit"]) .nl-leiste {
+    flex-wrap: nowrap;
+    padding: 4px 6px;
+    gap: 7px;
+  }
+
+  .nl:not([data-b="breit"]) :is(.nl-werkzeuge, .nl-neue, .nl-ablauf) {
+    flex-wrap: nowrap;
+    gap: 3px;
+  }
+
+  .nl:not([data-b="breit"]) .nl-neue {
+    overflow-x: auto;
+  }
+
+  .inhalt .nl:not([data-b="breit"]) .nl-leiste button {
+    min-width: 38px;
+    min-height: 38px;
+    padding: 2px 5px;
+  }
+
+  .nl:not([data-b="breit"]) .nl-neue .nl-sym {
+    width: 34px;
+  }
+
+  .nl:not([data-b="breit"]) .nl-ablauf select {
+    width: 94px;
+    min-height: 38px;
+    padding-inline: 6px;
+  }
+
+  .nl:not([data-b="breit"]) .nl-dns {
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  }
+
+  /* Name und Reiter in einer Zeile */
+  .nl:not([data-b="breit"]) .nl-fenster {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    grid-template-rows: auto minmax(0, 1fr);
+  }
+
+  .nl:not([data-b="breit"]) .nl-fenster > header {
+    position: static;
+    padding: 4px 4px 4px 8px;
+    border: 0;
+    background: none;
+  }
+
+  .nl:not([data-b="breit"]) .nl-fenster > header small {
+    display: none;
+  }
+
+  .nl:not([data-b="breit"]) .nl-fenster > header > .nl-zu {
+    position: absolute;
+    right: 7px;
+    z-index: 1;
+    min-height: 34px;
+  }
+
+  .nl:not([data-b="breit"]) .nl-reiter {
+    flex-wrap: nowrap;
+    align-items: center;
+    overflow-x: auto;
+    margin-right: 50px;
+    padding: 4px 0;
+  }
+
+  .nl:not([data-b="breit"]) .nl-reiter button {
+    flex: none;
+  }
+
+  .nl:not([data-b="breit"]) .nl-inhalt {
+    grid-column: 1 / -1;
+    border-top: 2px solid var(--ink);
+  }
+
+  .nl:not([data-b="breit"]) .nl-inhalt {
+    padding: 7px 10px 9px;
+  }
+
+  .nl:not([data-b="breit"]) :is(.r-adresse, .r-wlan, .r-mail) .nl-felder,
+  .nl:not([data-b="breit"]) .nl-dienst .nl-felder {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .nl:not([data-b="breit"]) .nl-dienst[data-d1="dhcp"] .nl-felder {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .nl:not([data-b="breit"]) .nl-konsole {
+    min-height: 0;
+  }
+
+  /* Die Lupe lässt den Auftrag frei */
+  .nl:not(.nl-ohne) .nl-lupe {
+    width: min(600px, calc(76% - 16px));
+  }
+
+  .nl.nl-ohne {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .nl.nl-ohne .nl-mitte {
+    border-left: 0;
+  }
+
+  .nl.nl-ohne[data-b="breit"].nl-auf {
+    grid-template-columns: minmax(0, 1fr) 420px;
+  }
+
+  .nl.nl-ohne:not([data-b="breit"]).nl-auf {
+    grid-template-columns: minmax(0, 1fr) 360px;
+    grid-template-rows: minmax(0, 1fr);
+  }
+}
+
+/* ---------- Bildschirmtastatur offen: Nur Auftrag und Gerätefenster teilen sich den freien Platz ---------- */
+.nl-tastatur .nl {
+  position: fixed;
+  z-index: 70;
+  inset: var(--oben, 0) 0 auto;
+  display: grid;
+  grid-template-columns: 34% minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr);
+  height: var(--frei);
+  background: #fff;
+}
+
+.nl-tastatur .nl .nl-mitte {
+  display: none;
+}
+
+.nl-tastatur .nl :is(.nl-auftrag, .nl-fenster) {
+  grid-row: 1;
+  overflow: auto;
+  border-top: 0;
+}
+
+.nl-tastatur .nl.nl-ohne {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+@media (max-width: 699px) {
+  .nl-tastatur .nl {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .nl-tastatur .nl .nl-auftrag {
+    display: none;
+  }
+}
+
+/* ---------- Seite netzlabor.html ---------- */
+.nf-leiste {
+  display: flex;
+  flex: 1;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-left: 18px;
+}
+
+.nf-leiste :is(button, select) {
+  min-height: 42px;
+  padding: 4px 14px;
+  border: 2.5px solid #fff;
+  border-radius: 10px;
+  background: none;
+  color: #fff;
+  font:
+    700 16px Poppins,
+    sans-serif;
+  cursor: pointer;
+}
+
+.nf-leiste select {
+  max-width: 230px;
+}
+
+.nf-leiste option {
+  background: #fff;
+  color: var(--ink);
+}
+
+.nf-leiste :is(button, select):hover {
+  background: rgb(255 255 255 / 18%);
+}
+
+.nf-leiste :is(button, select):focus-visible {
+  outline: 3px solid #ffd21f;
+  outline-offset: 2px;
+}
+
+/* Kopfzeile so breit wie das Labor, damit alle Knöpfe nebeneinander passen */
+.nf header.b {
+  padding-inline: max(20px, calc((100vw - 1640px) / 2));
+}
+
+.nf .oben {
+  max-width: none;
+}
+
+.nl-blase.breit {
+  max-width: min(620px, calc(100% - 12px));
+}
+
+.frei-bauen .nf-seite {
+  flex-direction: column;
+  gap: 8px;
+}
+
+.nf-seite .bf-feld {
+  min-height: 0;
+}
+
+.nf-kurt {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 6px 14px;
+  border: 3px solid var(--ink);
+  border-radius: 14px;
+  background: #fff3c4;
+  font-size: 16px;
+  line-height: 1.45;
+}
+
+.nf-kurt[hidden] {
+  display: none;
+}
+
+.nf-kurt.gut {
+  background: #dff6d3;
+}
+
+.nf-kurt img {
+  flex: none;
+  width: 50px;
+  border: 2.5px solid var(--ink);
+  border-radius: 50%;
+  background: #eaf9ff;
+}
+
+.nf-kurt button {
+  min-height: 36px;
+  margin: 2px 0 2px 4px;
+  padding: 3px 12px;
+  border: 2px solid var(--ink);
+  border-radius: 9px;
+  background: #fff;
+  color: var(--ink);
+  font:
+    700 15px Poppins,
+    sans-serif;
+  cursor: pointer;
+}
+
+.nf-kurt button:hover {
+  background: #e3f5fb;
+}
+
+.nf-merk {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin-right: 14px;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.nf-merk input {
+  width: 18px;
+  height: 18px;
+}
+
+@media (max-width: 899px) {
+  .nf-leiste {
+    order: 3;
+    flex: 1 0 100%;
+    margin: 0;
+  }
+
+  .nf-leiste :is(button, select) {
+    flex: 1 1 auto;
+    padding-inline: 8px;
+    font-size: 14.5px;
+  }
+}

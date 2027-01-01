@@ -1151,6 +1151,62 @@ summary {
   display: block;
 }
 
+.frei-zwei {
+  display: grid;
+  gap: 14px 24px;
+}
+
+.inhalt .frei-loesung {
+  display: none;
+  margin: 5px 0 0;
+  padding: 5px 11px;
+  border-radius: 9px;
+  background: #e6f5df;
+  font-size: 15.5px;
+  line-height: 1.4;
+}
+
+.frei-zwei.mit-loesung .frei-loesung {
+  display: block;
+}
+
+.frei-fuss .knoepfe {
+  flex: none;
+}
+
+@media (min-width: 900px) {
+  .frei-zwei {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .frei-fuss {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+  }
+
+  .frei-fuss > * {
+    margin: 0;
+  }
+}
+
+/* Auf niedrigen Bildschirmen macht der Hinweis Platz, solange die Lösung offen ist */
+@media (min-width: 900px) and (max-height: 760px) {
+  .frei-zwei.mit-loesung {
+    gap: 8px 24px;
+  }
+
+  .frei-zwei.mit-loesung .frei-loesung {
+    margin-top: 2px;
+    padding: 3px 9px;
+    font-size: 14.5px;
+  }
+
+  .frei-zwei.mit-loesung ~ .frei-fuss {
+    display: none;
+  }
+}
+
 .inhalt textarea {
   width: 100%;
   padding: 10px 12px;

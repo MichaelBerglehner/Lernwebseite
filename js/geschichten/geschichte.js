@@ -1,9 +1,9 @@
 /* Das gemeinsame Gerüst für die Geschichten in den Modulen 1.4 (Vogelpost), 1.6 (Bienen-AG), 1.9 (Dschungel),
    2.1.1 (Pola bleibt cool), 2.2.1 (Wiebke ist unschuldig), 2.2.2 (Hulda passt auf), 2.4.1 (Murmelbahn), 2.4.2 (Filomena spinnt),
-   2.4.6 (Edi erfindet), 2.6.1 (Pythia versteht dich), 2.8.4 (Justina will zum Mond) und 2.8.5 (Vier im Bau).
+   2.4.6 (Edi erfindet), 2.5.1 (Meer Netz!), 2.6.1 (Pythia versteht dich), 2.8.4 (Justina will zum Mond) und 2.8.5 (Vier im Bau).
    Hier stehen Fortschritt, Code zum Weitermachen, Merken im Browser, letzte Seite einer Kachel und Urkunde.
    Was man sieht, steht in vogelpost.js, bienen.js, dschungel.js, pola.js, wiebke.js, hulda.js, murmelbahn.js, filomena.js,
-   edi.js, pythia.js, justina.js und bau.js.
+   edi.js, annette.js, pythia.js, justina.js und bau.js.
    Aussehen: css/geschichten.css
 
    Eine Kachel gilt als geschafft, wenn man 70 Prozent ihrer Aufgaben gelöst hat. Aufgaben „Für Schnelle“ zählen

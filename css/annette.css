@@ -1,0 +1,262 @@
+/* Meer Netz!: Übersicht von Modul 2.5.1. Das gemeinsame Gerüst (Code, letzte Seite, Urkunde) steht in geschichten.css,
+   die Spiele und die Karten in den Texten stehen in annette-werkzeuge.css. Klassen der Übersicht beginnen mit nt-. */
+
+.annette {
+  --hell: #cfeefa;
+  --rand: #1a6f8e;
+}
+
+/* ---------- Die Nordsee ----------
+   Breit 1000 x 590, am Handy 500 x 760. Jeder Platz bringt zwei Stellen mit: --x und --y für das breite Bild, --a und --b
+   für das hohe. */
+.nt-rahmen {
+  container: meer / inline-size;
+}
+
+.nt-szene {
+  position: relative;
+  aspect-ratio: 1000/590;
+  overflow: hidden;
+  background: #6fc0dd url(../bilder/netz/meer.svg) 50% / 100% 100% no-repeat;
+}
+
+.nt-plan {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.nt-plan.hoch {
+  display: none;
+}
+
+.nt-plan path {
+  fill: none;
+  stroke-linecap: round;
+}
+
+.nt-plan .rand {
+  stroke: #11181b;
+  stroke-width: 9;
+  opacity: 0.35;
+}
+
+.nt-plan .ader {
+  stroke: #4b6b7a;
+  stroke-width: 4;
+  opacity: 0.6;
+}
+
+.nt-plan .an .rand {
+  opacity: 1;
+}
+
+.nt-plan .an .ader {
+  stroke: #7dff5c;
+  stroke-width: 5;
+  opacity: 1;
+}
+
+.nt-plan .glas .rand {
+  stroke-width: 12;
+}
+
+.nt-plan .glas.an .ader {
+  stroke: #ffd21f;
+  stroke-width: 7;
+}
+
+.nt-plan .funk .rand {
+  display: none;
+}
+
+.nt-plan .funk .ader {
+  stroke: #11181b;
+  stroke-width: 6;
+  stroke-dasharray: 2 14;
+}
+
+.nt-plan .blitz .ader {
+  stroke: #fff;
+  stroke-width: 9;
+}
+
+.inhalt .nt-platz,
+.annette .nt-platz {
+  position: absolute;
+  top: var(--y);
+  left: var(--x);
+  display: grid;
+  place-items: center;
+  width: 8.6cqw;
+  aspect-ratio: 1;
+  overflow: visible;
+  border: max(3px, 0.45cqw) solid #11181b;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #5b87a0, #23465a 70%);
+  color: #11181b;
+  text-decoration: none;
+  translate: -50% -50%;
+  transition: scale 0.2s;
+}
+
+.nt-platz:hover {
+  scale: 1.09;
+}
+
+.nt-platz:focus-visible {
+  outline: 4px solid #e08a00;
+  outline-offset: 2px;
+}
+
+.nt-platz img {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: contain;
+}
+
+.nt-platz b {
+  position: absolute;
+  right: -12%;
+  bottom: -12%;
+  display: grid;
+  place-items: center;
+  width: max(23px, 3.1cqw);
+  aspect-ratio: 1;
+  border: 2.5px solid #11181b;
+  border-radius: 50%;
+  background: #dfe9ed;
+  font:
+    700 max(13px, 1.55cqw) / 1 Poppins,
+    sans-serif;
+}
+
+.nt-platz:not(.da) b {
+  position: static;
+  width: auto;
+  border: 0;
+  background: none;
+  color: #fff;
+  font-size: max(17px, 2.9cqw);
+}
+
+.annette .nt-platz.da {
+  background: #eaf9ff;
+}
+
+.nt-platz.da b {
+  background: #7dff5c;
+}
+
+.annette .nt-platz.hier {
+  background: #ffd21f;
+  animation: nt-puls 1.8s ease-in-out infinite;
+}
+
+.nt-platz.hier:not(.da) b {
+  color: #11181b;
+}
+
+.nt-platz.pong {
+  scale: 1.28;
+  z-index: 2;
+}
+
+@keyframes nt-puls {
+  50% {
+    box-shadow: 0 0 0 1.1cqw rgb(255 210 31 / 50%);
+  }
+}
+
+.inhalt .nt-los,
+.annette .nt-los {
+  position: absolute;
+  top: 2.5%;
+  left: 1.6%;
+}
+
+.nt-rede {
+  display: grid;
+  grid-template-columns: 76px minmax(0, 1fr);
+  gap: 16px;
+  align-items: center;
+  min-height: 86px;
+  padding: 6px 20px;
+  border-top: 4px solid var(--ink);
+  background: #d8f0f8;
+}
+
+.nt-rede img {
+  display: block;
+  width: 76px;
+  height: 74px;
+  object-fit: contain;
+}
+
+.annette .nt-rede p {
+  max-width: none;
+  margin: 0;
+  font-size: 18.5px;
+  line-height: 1.42;
+}
+
+.nt-dazu h4 {
+  margin: 0 0 8px;
+}
+
+.annette .nt-dazu ul {
+  margin: 0 0 14px;
+  padding-left: 22px;
+}
+
+.annette .nt-dazu li {
+  margin: 0 0 4px;
+}
+
+/* ---------- Handy: hoch statt breit ---------- */
+@container meer (max-width: 640px) {
+  .nt-szene {
+    aspect-ratio: 500/760;
+    background-image: url(../bilder/netz/meer-hoch.svg);
+  }
+
+  .nt-plan.breit {
+    display: none;
+  }
+
+  .nt-plan.hoch {
+    display: block;
+  }
+
+  .inhalt .nt-platz,
+  .annette .nt-platz {
+    top: var(--b);
+    left: var(--a);
+    width: 17.5cqw;
+  }
+
+  .nt-platz b {
+    width: 27px;
+    font-size: 15px;
+  }
+
+  .nt-platz:not(.da) b {
+    font-size: 23px;
+  }
+
+  .inhalt .nt-los,
+  .annette .nt-los {
+    top: auto;
+    right: 3%;
+    bottom: 2%;
+    left: auto;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .annette .nt-platz.hier {
+    animation: none;
+  }
+}

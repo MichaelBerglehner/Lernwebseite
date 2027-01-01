@@ -1,6 +1,6 @@
 """Die Geschichten in den Modulen 1.4 (Vogelpost), 1.6 (Bienen-AG), 1.9 (Dschungel), 2.1.1 (Pola bleibt cool),
 2.2.1 (Wiebke ist unschuldig), 2.2.2 (Hulda passt auf), 2.4.1 (Murmelbahn), 2.4.2 (Filomena spinnt), 2.4.6 (Edi erfindet),
-2.6.1 (Pythia versteht dich), 2.8.4 (Justina will zum Mond) und 2.8.5 (Vier im Bau): spielt alle Spiele durch, zuerst mit
+2.5.1 (Meer Netz!), 2.6.1 (Pythia versteht dich), 2.8.4 (Justina will zum Mond) und 2.8.5 (Vier im Bau): spielt alle Spiele durch, zuerst mit
 Fehlern, dann richtig. Danach sind Übersicht, Code, Merken und Urkunde dran. Die Spiele der Module, die mit 2 anfangen,
 prüfen modul-2-1-1.py, modul-2-2-1.py, modul-2-2-2.py und so weiter, hier ist nur ihre Übersicht dran.
 
@@ -31,6 +31,7 @@ MODULE = {
     "2.4.1": ("i241", "MURMELBAHN", "murmelbahn241", ".mb-szene a.da"),
     "2.4.2": ("i242", "FILOMENA", "filomena242", ".fo-szene a.da"),
     "2.4.6": ("i246", "EDI", "edi246", ".ei-szene a.da"),
+    "2.5.1": ("i251", "ANNETTE", "annette251", ".nt-szene a.da"),
     "2.6.1": ("i261", "PYTHIA", "pythia261", ".g6-regal a.da"),
     "2.8.4": ("i284", "JUSTINA", "justina284", ".j8-kaese a.da"),
     "2.8.5": ("i285", "BAU", "bau285", ".vb-szene a.da"),
@@ -42,6 +43,7 @@ KLASSE = {
     "i221": "9-i",
     "i222": "9-i",
     "i246": "9-i",
+    "i251": "9-ii",
     "i261": "9-i",
     "i284": "9-i",
 }  # alle anderen Module gibt es in Klasse 8, Zweig I

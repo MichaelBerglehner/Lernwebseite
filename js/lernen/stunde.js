@@ -178,15 +178,16 @@ const STUNDE = (() => {
       );
     },
 
-    frei: s =>
-      `${s.felder.map(([f, m], i) => `<label class="frei"><b>${f}</b><textarea rows="${s.zeilen || 2}"></textarea></label>`).join("")}${
-        s.felder.some(f => f[1])
-          ? `<details><summary>Beispiel-Lösung zeigen</summary><ul>${s.felder
-              .filter(f => f[1])
-              .map(([f, m]) => `<li>${m}</li>`)
-              .join("")}</ul></details>`
-          : ""
-      }<p class="quelle">Deine Texte werden nicht gespeichert. Schreib sie ab oder drucke diese Seite.</p><div class="knoepfe"><button type="button" class="hell druck">Seite drucken</button></div>`,
+    // zwei: true legt die Felder auf breiten Bildschirmen paarweise nebeneinander, die Beispiel-Lösung steht dann unter jedem Feld
+    frei: s => {
+      const feld = ([f, m]) =>
+        `<label class="frei"><b>${f}</b><textarea rows="${s.zeilen || 2}"></textarea></label>`;
+      const mit = s.felder.filter(f => f[1]);
+      const fuss = `<p class="quelle">Deine Texte werden nicht gespeichert. Schreib sie ab oder drucke diese Seite.</p><div class="knoepfe"><button type="button" class="hell druck">Seite drucken</button></div>`;
+      if (s.zwei)
+        return `<div class="frei-zwei">${s.felder.map(f => `<div>${feld(f)}${f[1] ? `<p class="frei-loesung">${f[1]}</p>` : ""}</div>`).join("")}</div>${mit.length ? "<details><summary>Beispiel-Lösung zeigen</summary></details>" : ""}<div class="frei-fuss">${fuss}</div>`;
+      return `${s.felder.map(feld).join("")}${mit.length ? `<details><summary>Beispiel-Lösung zeigen</summary><ul>${mit.map(f => `<li>${f[1]}</li>`).join("")}</ul></details>` : ""}${fuss}`;
+    },
 
     finde: s =>
       `<div class="suche${s.bild ? " mitbild" : ""}"><div class="profil${s.chat ? " chatform" : s.fliess ? " fliessform" : s.brief ? " briefform" : s.teile.every(t => /^\d+$/.test(t[0])) ? " nummern" : ""}">${s.teile.map(([t], i) => `<button type="button" aria-pressed="false">${t}</button>`).join("")}</div><div>${s.bild ? `<img src="${s.bild}" alt="${s.alt || ""}">` : ""}<p class="stand" role="status"></p><ul class="gruende"></ul></div></div>`,
@@ -533,7 +534,16 @@ const STUNDE = (() => {
       };
     }
     if (s.art == "film") film(el, s);
-    if (s.art == "frei") el.querySelector(".druck").onclick = () => print();
+    if (s.art == "frei") {
+      el.querySelector(".druck").onclick = () => print();
+      const d = s.zwei && el.querySelector("details");
+      if (d)
+        d.ontoggle = () => {
+          const z = el.querySelector(".frei-zwei");
+          z.classList.toggle("mit-loesung", d.open);
+          z.dispatchEvent(new Event("toggle")); // damit folien.js die Größe noch einmal anpasst
+        };
+    }
     if (s.art == "finde") {
       const alle = s.teile.filter(t => t[1]).length;
       const st = el.querySelector(".stand");
