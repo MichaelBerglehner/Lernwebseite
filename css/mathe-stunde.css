@@ -481,6 +481,74 @@
   margin-block: 6px;
 }
 
+/* Zahlenfolge: über jedem Bogen steht, was gerechnet wird */
+.ma-folge .regel {
+  fill: #1b6d8c;
+  font-size: 17px;
+}
+
+.ma-rueck .ma-folge,
+.tippfeld .ma-folge {
+  margin: 4px 0 6px;
+}
+
+/* ---------- Viele Dinge mit Zählgitter ---------- */
+.ma-gitter {
+  display: block;
+  width: 100%;
+  max-width: 600px;
+  height: auto;
+}
+
+.ma-gitter .grund {
+  fill: #fff8e3;
+}
+
+.ma-gitter.himmel .grund {
+  fill: #d9f0fb;
+}
+
+.ma-gitter circle {
+  fill: #e8483b;
+  stroke: var(--ink);
+  stroke-width: 1.6;
+}
+
+.ma-gitter .vogel {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 2.3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.ma-gitter .linien {
+  fill: none;
+  stroke: #1b6d8c;
+  stroke-width: 2.6;
+}
+
+.ma-gitter .rand {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 4;
+}
+
+.ma-gitter .feld {
+  fill: transparent;
+  outline: 0;
+  cursor: pointer;
+}
+
+.ma-gitter .feld:hover {
+  fill: #ffe14d80;
+}
+
+.ma-gitter .feld:focus-visible {
+  stroke: var(--fach);
+  stroke-width: 7;
+}
+
 /* ---------- Bilder zu Stellenwert und Runden ---------- */
 .ma-tafel {
   border: 3px solid var(--ink);
@@ -887,6 +955,10 @@ b.ham {
   margin-top: 11px;
 }
 
+.ma-zweit > .ma-echo {
+  margin-top: 0;
+}
+
 .ma-platz .ma-echo {
   margin-top: 0;
 }
@@ -953,6 +1025,17 @@ b.ham {
 
 .ma-tabelle :is(th, td) + :is(th, td) {
   border-left: 2px solid #9fb0b8;
+}
+
+/* Kurze Zeilen zum Abschreiben nebeneinander */
+.ma-zeilen {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 30px;
+  margin: 0 0 14px;
+  padding: 0;
+  font-weight: 700;
+  list-style: none;
 }
 
 .ma-karo {
@@ -1024,6 +1107,365 @@ b.ham {
 
 .ma-versuche span:last-child {
   background: #ffe14d;
+}
+
+/* Die größte Zahl: wer hat was gesagt */
+.ma-duell {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 9px;
+  max-width: none !important;
+  font-size: 1.12em;
+  font-weight: 700;
+}
+
+.ma-duell span {
+  padding: 5px 13px;
+  border: 3px solid var(--ink);
+  border-radius: 10px;
+  background: #ffdcae;
+}
+
+.ma-duell .du {
+  background: #fff;
+}
+
+/* Dekas Zählwerk: Räder mit den Ziffern 0 bis 9, in der Mitte steht die Zahl. */
+.ma-zaehlwerk {
+  position: relative;
+  display: flex;
+  gap: 7px;
+  width: fit-content;
+  padding: 12px 32px 5px;
+  border: 4px solid var(--ink);
+  border-radius: 18px;
+  background: #1b6d8c;
+}
+
+/* Zwei Pfeile zeigen auf die Zeile zum Ablesen */
+.ma-zaehlwerk::before,
+.ma-zaehlwerk::after {
+  content: "";
+  position: absolute;
+  top: calc(50% - 22px);
+  left: 9px;
+  border: 9px solid transparent;
+  border-left: 13px solid #fff;
+}
+
+.ma-zaehlwerk::after {
+  right: 8px;
+  left: auto;
+  transform: scaleX(-1);
+}
+
+.ma-rad {
+  display: grid;
+  gap: 6px;
+}
+
+.ma-rad small {
+  color: #fff;
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.2;
+  text-align: center;
+}
+
+.ma-rad .fenster {
+  width: 72px;
+  height: 104px;
+  overflow: hidden;
+  border: 3px solid var(--ink);
+  border-radius: 11px;
+  background: linear-gradient(
+    #c99a00,
+    #ffd21f 30%,
+    #ffe56b 50%,
+    #ffd21f 70%,
+    #c99a00
+  );
+  color: var(--ink);
+  font-size: 42px;
+  font-weight: 700;
+  line-height: 56px;
+  text-align: center;
+  user-select: none;
+  touch-action: none;
+}
+
+.ma-rad.tausender .fenster {
+  background: linear-gradient(
+    #c5c0b0,
+    #f1ede0 30%,
+    #fffdf6 50%,
+    #f1ede0 70%,
+    #c5c0b0
+  );
+}
+
+.ma-rad [role="spinbutton"] {
+  cursor: grab;
+}
+
+.ma-rad .fenster span {
+  display: block;
+  margin-top: -35px;
+}
+
+.ma-rad .fenster :is(i, b) {
+  display: block;
+  height: 56px;
+}
+
+.ma-rad .fenster i {
+  font-style: normal;
+  opacity: 0.45;
+}
+
+.ma-rad .fenster.bewegt {
+  border-color: #e8483b;
+  box-shadow: 0 0 0 4px #e8483b;
+}
+
+/* Die nächste Ziffer kommt von oben, beim Zurückdrehen kommt sie von unten */
+.ma-radvor {
+  animation: ma-radvor 0.28s ease-out;
+}
+
+.ma-radrueck {
+  animation: ma-radrueck 0.28s ease-out;
+}
+
+@keyframes ma-radvor {
+  from {
+    transform: translateY(-56px);
+  }
+}
+
+@keyframes ma-radrueck {
+  from {
+    transform: translateY(56px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ma-radvor,
+  .ma-radrueck {
+    animation: none;
+  }
+}
+
+.inhalt .ma-rad button {
+  min-height: 38px;
+  padding: 0;
+  border: 3px solid var(--ink);
+  background: #fff;
+  color: var(--ink);
+  font-size: 16px;
+}
+
+.inhalt .ma-rad button:hover:not(:disabled) {
+  background: #fff6c9;
+}
+
+.inhalt .ma-plus {
+  min-width: 108px;
+  min-height: 76px;
+  font-size: 30px;
+}
+
+/* Säulendiagramm */
+.ma-saeulen {
+  display: block;
+  width: 100%;
+  height: auto;
+  font:
+    700 18px Poppins,
+    sans-serif;
+  text-anchor: middle;
+}
+
+.ma-saeulen .skala {
+  font-size: 16px;
+  text-anchor: end;
+}
+
+.ma-saeulen .saeule {
+  fill: #6fbfe4;
+  stroke: var(--ink);
+  stroke-width: 3;
+}
+
+.ma-saeulen .gelb {
+  fill: #ffe14d;
+}
+
+.ma-saeulen path {
+  fill: none;
+}
+
+.ma-saeulen .duenn {
+  stroke: #c3cfd4;
+  stroke-width: 1.5;
+}
+
+.ma-saeulen .dick {
+  stroke: #7f9097;
+  stroke-width: 2.2;
+}
+
+.ma-saeulen .achse {
+  stroke: var(--ink);
+  stroke-width: 3.6;
+}
+
+/* Bilder aus Muscheln und Keksen */
+.ma-figuren {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 14px 34px;
+}
+
+.ma-figuren > div {
+  display: grid;
+  gap: 5px;
+  justify-items: center;
+}
+
+.ma-figur,
+.ma-legen {
+  display: grid;
+  grid-template-columns: repeat(var(--n), 32px);
+}
+
+.ma-figur i {
+  width: 32px;
+  height: 31px;
+}
+
+.ma-figur .an {
+  background: url(../bilder/mathe/muschel.svg) center/88% no-repeat;
+}
+
+.ma-figur.keks .an {
+  background-image: url(../bilder/mathe/keks.svg);
+}
+
+.ma-legen {
+  grid-template-columns: repeat(var(--n), 46px);
+  border: 3px solid var(--ink);
+  border-radius: 10px;
+  overflow: hidden;
+  background: #f5dca0;
+}
+
+.inhalt .ma-legen button {
+  width: 46px;
+  min-height: 42px;
+  padding: 0;
+  border: 1.5px dashed #b79a52;
+  border-radius: 0;
+  background: none;
+}
+
+.inhalt .ma-legen button:hover:not(:disabled) {
+  background: #fff3cf;
+}
+
+.inhalt .ma-legen [aria-pressed="true"],
+.inhalt .ma-legen [aria-pressed="true"]:hover:not(:disabled) {
+  background: url(../bilder/mathe/muschel.svg) center/72% no-repeat;
+}
+
+.inhalt .ma-ent .ma-legen button:disabled {
+  opacity: 1;
+}
+
+/* Wer darf an Bord? */
+.ma-bord {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.ma-bord > div {
+  padding: 8px 14px 12px;
+  border: 3px solid var(--ink);
+  border-radius: 14px;
+  background: #e4f5da;
+}
+
+.ma-bord > div + div {
+  background: #ffe3df;
+}
+
+.ma-bord p {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  min-height: 42px;
+  max-width: none;
+  margin-top: 7px;
+}
+
+.ma-bord span {
+  padding: 3px 13px;
+  border: 3px solid var(--ink);
+  border-radius: 999px;
+  background: #fff;
+  font-weight: 700;
+}
+
+.ma-bord .neu {
+  background: #ffe14d;
+}
+
+.ma-zettel {
+  width: fit-content;
+  padding: 9px 24px 11px;
+  border: 3px solid var(--ink);
+  border-radius: 4px 16px 4px 16px;
+  background: #fffdf3;
+  font-size: 1.6em;
+  font-weight: 700;
+}
+
+/* Der Schwarm */
+.ma-himmel {
+  position: relative;
+  width: 100%;
+  max-width: 600px;
+}
+
+.ma-himmel .ma-los {
+  position: absolute;
+  inset: 0;
+  width: fit-content;
+  height: fit-content;
+  margin: auto;
+  padding: 10px 40px;
+  font-size: 1.4em;
+}
+
+/* Der gelbe Balken wird kürzer, solange der Schwarm zu sehen ist */
+.ma-uhr {
+  display: block;
+  height: 9px;
+  margin-top: 6px;
+  border: 2px solid var(--ink);
+  border-radius: 9px;
+  background: #ffe14d;
+  transform-origin: left;
+  animation: ma-uhr linear forwards;
+}
+
+@keyframes ma-uhr {
+  to {
+    transform: scaleX(0);
+  }
 }
 
 /* Muscheln packen */
@@ -1158,6 +1600,138 @@ b.ham {
   content: "→ ";
 }
 
+/* ---------- Ankerplatz: Selbsttest und Übungszirkel ---------- */
+.ma-thema {
+  font-size: 1.1em;
+}
+
+.ma-ergebnis {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(330px, 1fr));
+  gap: 7px 18px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ma-ergebnis li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px 9px;
+  min-height: 48px;
+  padding: 3px 12px;
+  border-radius: 11px;
+  background: #e4f5da;
+}
+
+.ma-ergebnis .nein {
+  padding-right: 5px;
+  background: #fff6c9;
+}
+
+.ma-ergebnis li > b {
+  color: #2f7d12;
+  font-size: 1.2em;
+}
+
+.ma-ergebnis .nein > b {
+  color: var(--nein);
+}
+
+.ma-ergebnis span {
+  flex: 1 1 130px;
+}
+
+.inhalt .ma-ergebnis .laden {
+  min-height: 42px;
+  margin: 0;
+  padding: 3px 12px;
+  font-size: 15px;
+}
+
+.i-aufgaben:has(.ma-zirkel) {
+  max-width: 980px;
+}
+
+.ma-zirkel {
+  display: grid;
+  gap: 14px;
+}
+
+.ma-summe b {
+  font-size: 1.15em;
+}
+
+.ma-gruppen {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+  gap: 14px 20px;
+}
+
+.ma-gruppen section {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-content: start;
+  gap: 8px;
+  padding: 9px 12px 12px;
+  border: 3px solid var(--ink);
+  border-radius: 14px;
+  background: #e3f3fa;
+}
+
+.ma-gruppen h3 {
+  grid-column: 1/-1;
+  font-size: 1.05em;
+}
+
+.inhalt .ma-gruppen button {
+  display: grid;
+  justify-items: start;
+  align-content: center;
+  min-height: 56px;
+  padding: 3px 12px 4px;
+  border: 3px solid var(--ink);
+  background: #fff;
+  color: var(--ink);
+  font-size: 15.5px;
+  line-height: 1.25;
+  text-align: left;
+}
+
+.inhalt .ma-gruppen button:hover {
+  background: #fff6c9;
+}
+
+.ma-sterne {
+  flex: none;
+  color: #d99a00;
+  font-size: 1.1em;
+  letter-spacing: 0.06em;
+}
+
+.ma-sterne i {
+  color: #c9d0d3;
+  font-style: normal;
+}
+
+.ma-uebung {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 18px;
+}
+
+.ma-uebung h3 {
+  font-size: 1.2em;
+}
+
+.inhalt .ma-zurwahl {
+  min-height: 44px;
+  padding: 4px 14px;
+  font-size: 15px;
+}
+
 /* Tafel am Hafen */
 .ma-zweit {
   display: flex;
@@ -1276,6 +1850,104 @@ b.ham {
     padding-block: 5px 7px;
   }
 
+  .ma-gitter,
+  .ma-himmel {
+    max-width: 440px;
+  }
+
+  .ma-saeulen {
+    max-width: 360px !important;
+  }
+
+  .tippfeld :is(.ma-gitter, .ma-saeulen) {
+    max-width: 165px !important;
+  }
+
+  .ma-hoelzer {
+    max-height: 124px;
+  }
+
+  .ma-ort:has(.ma-bord) .ma-wahl {
+    display: flex;
+    flex-wrap: wrap;
+    max-width: none;
+  }
+
+  .ma-rueck .ma-folge {
+    max-width: 400px !important;
+  }
+
+  .ma-zaehlwerk {
+    padding-block: 8px 3px;
+  }
+
+  .ma-rad .fenster {
+    height: 88px;
+  }
+
+  .ma-rad .fenster span {
+    margin-top: -43px;
+  }
+
+  .inhalt .ma-rad button {
+    min-height: 34px;
+  }
+
+  .ma-legen {
+    grid-template-columns: repeat(var(--n), 40px);
+  }
+
+  .inhalt .ma-legen button {
+    width: 40px;
+    min-height: 34px;
+  }
+
+  .ma-figur {
+    grid-template-columns: repeat(var(--n), 27px);
+  }
+
+  .ma-figur i {
+    width: 27px;
+    height: 26px;
+  }
+
+  .ma-bord > div {
+    padding-block: 5px 8px;
+  }
+
+  .ma-bord p {
+    min-height: 36px;
+    margin-top: 3px;
+  }
+
+  .ma-zettel {
+    padding-block: 5px 7px;
+    font-size: 1.4em;
+  }
+
+  .ma-ergebnis {
+    gap: 5px 14px;
+  }
+
+  .ma-ergebnis li {
+    min-height: 42px;
+    padding-block: 1px;
+  }
+
+  .ma-gruppen {
+    gap: 9px 14px;
+  }
+
+  .ma-gruppen section {
+    gap: 6px;
+    padding-block: 5px 8px;
+  }
+
+  .inhalt .ma-gruppen button {
+    min-height: 48px;
+    padding-block: 1px 2px;
+  }
+
   .haufen {
     gap: 1px 2px;
     padding: 5px 9px;
@@ -1382,8 +2054,114 @@ b.ham {
   }
 }
 
+/* Dasselbe, aber breit genug: Große Bilder stehen links, Antwort und Rückmeldung rechts daneben */
+@media (min-width: 1250px) and (max-height: 720px),
+  (min-width: 1250px) and (min-aspect-ratio: 19/10) {
+  .ma-aufgabe:has(.ma-gitter, .ma-saeulen),
+  .ma-ort:has(> .ma-himmel) {
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+    grid-template-rows: repeat(3, auto) 1fr;
+    gap: 10px 20px;
+  }
+
+  .ma-aufgabe:has(.ma-gitter, .ma-saeulen) .ma-frage {
+    display: contents;
+  }
+
+  .ma-aufgabe:has(.ma-gitter, .ma-saeulen) .ma-frage > p {
+    grid-column: 1/-1;
+  }
+
+  .ma-aufgabe:has(.ma-gitter, .ma-saeulen) .ma-bild,
+  .ma-ort > .ma-himmel {
+    grid-row: 2 / span 3;
+    margin: 0;
+  }
+
+  .ma-ort > .ma-himmel {
+    grid-row: 1 / span 4;
+  }
+
+  .ma-aufgabe:has(.ma-gitter, .ma-saeulen) > :is(.ma-antwort, .ma-echo),
+  .ma-ort:has(> .ma-himmel) > :not(.ma-himmel) {
+    grid-column: 2;
+  }
+
+  .ma-aufgabe:has(.ma-gitter, .ma-saeulen) .ma-rueck {
+    gap: 14px;
+  }
+
+  .ma-aufgabe:has(.ma-gitter, .ma-saeulen) .ma-rueck > img {
+    width: 62px;
+    height: 62px;
+  }
+
+  .ma-gitter,
+  .ma-himmel {
+    max-width: 600px;
+  }
+
+  .ma-saeulen {
+    max-width: 480px !important;
+  }
+}
+
 /* Tablet quer: Video und Fragen stehen untereinander */
 @media (min-width: 900px) and (max-width: 1249px) {
+  /* Übungszirkel und Ergebnis: zwei Spalten, in jeder Zeile eine Übung */
+  .ma-gruppen {
+    grid-template-columns: 1fr 1fr;
+    gap: 9px 12px;
+  }
+
+  .ma-gruppen section {
+    grid-template-columns: 1fr;
+    gap: 5px;
+    padding: 4px 9px 9px;
+  }
+
+  .inhalt .ma-gruppen button {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 38px;
+    padding: 0 10px;
+    font-size: 14.5px;
+  }
+
+  .ma-ergebnis {
+    grid-template-columns: 1fr 1fr;
+    gap: 6px 10px;
+  }
+
+  .ma-ergebnis li {
+    padding-inline: 9px 5px;
+    font-size: 0.94em;
+  }
+
+  .inhalt .ma-ergebnis .laden {
+    min-height: 38px;
+    padding: 1px 9px;
+    font-size: 14px;
+  }
+
+  .ma-saeulen {
+    max-width: 380px !important;
+  }
+
+  /* Unter einem großen Bild ist kein Platz für die Figur */
+  .ma-aufgabe:has(.ma-gitter, .ma-saeulen) .ma-rueck > img {
+    display: none;
+  }
+
+  .ma-aufgabe:has(.ma-gitter, .ma-saeulen) .ma-rueck > div {
+    padding: 7px 13px 9px;
+  }
+
+  .ma-aufgabe:has(.ma-gitter, .ma-saeulen) .ma-rueck > div::before {
+    display: none;
+  }
+
   .ma-kino:not(.laeuft) .film-bild {
     aspect-ratio: auto;
     min-height: 196px;
@@ -1500,6 +2278,51 @@ b.ham {
   .ma-tafel.dreier :is(th, td) {
     min-width: 0;
     padding: 2px 0;
+  }
+
+  .ma-figuren {
+    gap: 12px 18px;
+  }
+
+  .ma-zaehlwerk {
+    gap: 4px;
+    padding-inline: 24px;
+  }
+
+  .ma-rad .fenster {
+    width: 54px;
+  }
+
+  .ma-figur {
+    grid-template-columns: repeat(var(--n), 21px);
+  }
+
+  .ma-figur i {
+    width: 21px;
+    height: 20px;
+  }
+
+  .ma-bord > div {
+    padding-inline: 9px;
+  }
+
+  .ma-zettel {
+    padding-inline: 14px;
+    font-size: 1.3em;
+  }
+
+  .ma-ergebnis,
+  .ma-gruppen {
+    grid-template-columns: 1fr;
+  }
+
+  .ma-gruppen section {
+    padding-inline: 8px;
+  }
+
+  .inhalt .ma-gruppen button {
+    padding-inline: 8px;
+    font-size: 14px;
   }
 
   /* Feld und Knopf nebeneinander */

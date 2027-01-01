@@ -1185,7 +1185,7 @@
   ];
 
   neu("rund-sinn", {
-    titel: "Runden oder genau?",
+    titel: "Runden oder nicht?",
     stufen: [
       () => {
         const g = Math.random() < 0.5;

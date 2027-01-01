@@ -9,9 +9,19 @@ const U = {};
 const TRAINING = { neu: (id, o) => (U[id] = o) };
 const lies = d => fs.readFileSync(ORT + d, "utf8");
 const STRAHL = new Function("MZ", "innerWidth", lies("strahl.js") + ";return STRAHL")(MZ, 1366);
+const RASTER = new Function(lies("raster.js") + ";return RASTER")();
+const SAEULEN = new Function("MZ", lies("saeulen.js") + ";return SAEULEN")(MZ);
 fs.readdirSync(ORT)
   .filter(d => /^uebungen-/.test(d))
-  .forEach(d => new Function("MZ", "TRAINING", "STRAHL", lies(d))(MZ, TRAINING, STRAHL));
+  .forEach(d =>
+    new Function("MZ", "TRAINING", "STRAHL", "RASTER", "SAEULEN", lies(d))(
+      MZ,
+      TRAINING,
+      STRAHL,
+      RASTER,
+      SAEULEN,
+    ),
+  );
 
 /* ---------- Eigene Helfer, absichtlich anders gerechnet als in den Übungen ---------- */
 const glatt = h =>
@@ -297,6 +307,183 @@ const PRUEFE = {
     if (/Wie viele verschiedene/.test(f)) return t.a == alle.length;
     return t.a == (/kleinste/.test(f) ? alle[0] : alle[alle.length - 1]);
   },
+  folgen: t => {
+    const f = glatt(t.f);
+    const Z = f
+      .replace(/^.*?(?=[…\d])/, "")
+      .split(",")
+      .map(s => zahl((/\d[\d\u202f]*/.exec(s) || ["NaN"])[0]));
+    const gleich = L => L.every((x, i) => !i || x == L[0]);
+    const diff = L => L.slice(1).map((x, i) => x - L[i]);
+    const teil = L => L.slice(1).map((x, i) => x / L[i]);
+    // Passt die ganze Folge zu einer Regel, die man in der Schule sucht?
+    const passt = L => {
+      const d = diff(L);
+      const q = teil(L);
+      if (gleich(d) || gleich(q) || (L.length > 4 && gleich(diff(d)))) return true;
+      const [g, u] = [0, 1].map(r => d.map((x, i) => i).filter(i => i % 2 == r));
+      const fest = I => gleich(I.map(i => d[i]));
+      const mal = I => gleich(I.map(i => q[i]));
+      return (fest(g) || mal(g)) && (fest(u) || mal(u));
+    };
+    if (/Wie geht es weiter/.test(f))
+      return passt([...Z, ...t.felder.map(x => x[1])]) && t.felder.every(x => x[1] > 0);
+    if (/stehen davor/.test(f)) return passt([...t.felder.map(x => x[1]), ...Z.filter(n => !isNaN(n))]);
+    if (/verrechnet/.test(f)) {
+      // Nur an der genannten Stelle lässt sich die Folge mit einer Zahl reparieren
+      const gehen = Z.map((_, i) => {
+        const a = i ? Z[i - 1] : 2 * Z[1] - Z[2];
+        const b = i < Z.length - 1 ? Z[i + 1] : 2 * Z[i - 1] - Z[i - 2];
+        const L = [...Z];
+        L[i] = i && i < Z.length - 1 ? (a + b) / 2 : i ? b : a;
+        return gleich(diff(L)) && L[i] != Z[i];
+      });
+      return gehen.filter(Boolean).length == 1 && gehen[t.a];
+    }
+    const n = +/ihre (\d+)\. Zahl/.exec(f)[1];
+    const d = diff(Z.slice(0, 4));
+    let x = Z[0];
+    for (let i = 1; i < n; i++) x += d[0];
+    return gleich(d) && x == t.a;
+  },
+  figuren: t => {
+    // Hölzchen in der Zeichnung zählen: Jedes hat einen Kopf
+    const B = t.b
+      .split(/<text[^>]*>Bild \d<\/text>/)
+      .slice(0, 3)
+      .map(s => s.split(/<circle|<rect/).length - 1);
+    const d = B[1] - B[0];
+    const wie = n => B[0] + (n - 1) * d;
+    if (B[2] - B[1] != d) return false;
+    const f = glatt(t.f);
+    let m;
+    if ((m = /braucht Bild (\d+)/.exec(f))) return t.a == wie(+m[1]);
+    if ((m = /genau (\d+)/.exec(f))) return wie(t.a) == m[1];
+    m = /hat (\d+) (?:Hölzchen|Kästchen)/.exec(f);
+    return wie(t.a) <= m[1] && wie(t.a + 1) > m[1];
+  },
+  element: t => {
+    const n = zahl(glatt(t.links));
+    const M = glatt(t.rechts);
+    let ist;
+    if (M == "ℕ") ist = n > 0;
+    else if (M == "ℕ0") ist = n >= 0;
+    else {
+      const Z = M.replace(/[{}…]/g, "")
+        .split(";")
+        .map(s => s.trim())
+        .filter(Boolean)
+        .map(zahl);
+      if (!/…/.test(M)) ist = Z.includes(n);
+      else {
+        const d = Z[1] - Z[0];
+        const art = [
+          x => Z.every((y, i) => !i || y - Z[i - 1] == d) && x >= Z[0] && (x - Z[0]) % d == 0,
+          x => Z.join() == "1,4,9,16" && Math.round(Math.sqrt(x)) ** 2 == x,
+          x => Z.join() == "1,2,4,8" && /^10*$/.test(x.toString(2)),
+        ];
+        ist = art.some(a => a(n));
+      }
+    }
+    return t.z.length == 2 && (t.a == "∈") == ist;
+  },
+  mengen: t => {
+    const f = glatt(t.f);
+    const W = t.w.map(w => zahl(glatt(w)));
+    const reihen = [...f.matchAll(/\{([^}]*)\}/g)].map(m =>
+      m[1]
+        .split(";")
+        .map(s => zahl(s.replace("…", "")))
+        .filter(Boolean),
+    );
+    const in_ = (Z, n) => n >= Z[0] && (n - Z[0]) % (Z[1] - Z[0]) == 0;
+    let hat;
+    let m;
+    if (/zu beiden Mengen/.test(f)) hat = n => in_(reihen[0], n) && in_(reihen[1], n);
+    else if (/zu A, aber nicht zu B/.test(f)) hat = n => in_(reihen[0], n) && !in_(reihen[1], n);
+    else if (reihen.length) hat = n => in_(reihen[0], n);
+    else if ((m = /kleiner als (\d+) sind/.exec(f)) && !/größer/.test(f)) hat = n => n >= 1 && n < m[1];
+    else if ((m = /größer als (\d+) und kleiner als (\d+)/.exec(f))) hat = n => n > m[1] && n < m[2];
+    else if ((m = /Quersumme (\d+)/.exec(f)))
+      hat = n => n > 9 && n < 100 && Math.floor(n / 10) + (n % 10) == m[1];
+    else {
+      const d = {
+        Dreier: 3,
+        Vierer: 4,
+        Fünfer: 5,
+        Sechser: 6,
+        Siebener: 7,
+        Achter: 8,
+        Neuner: 9,
+        Zehner: 10,
+      };
+      const k = d[/der (\S+?)reihe/.exec(f)[1]];
+      hat = n => n > 0 && n % k == 0;
+    }
+    return (
+      W.every((n, i) => hat(n) == t.a.includes(i)) &&
+      t.a.length > 1 &&
+      t.a.length < W.length &&
+      new Set(W).size == W.length
+    );
+  },
+  raster: t => {
+    const P = [...t.b.matchAll(/<circle cx="([\d.]+)" cy="([\d.]+)"/g)].map(m => [+m[1], +m[2]]);
+    if (P.length != t.n || !(t.von <= t.a && t.a <= t.bis) || t.von < 1) return false;
+    const gut = t.a / P.length > 0.75 && t.a / P.length < 1.3;
+    if (!t.feld) return gut;
+    const m = /<rect x="([\d.]+)" y="([\d.]+)" width="([\d.]+)" height="([\d.]+)" fill="#ffe14d"/
+      .exec(t.b)
+      .slice(1)
+      .map(Number);
+    const im = P.filter(([x, y]) => x > m[0] && x < m[0] + m[2] && y > m[1] && y < m[1] + m[3]).length;
+    const felder = Math.round((640 * 320) / (m[2] * m[3]));
+    return gut && im == t.feld[1] && t.a == im * felder;
+  },
+  saeulen: t => {
+    const f = glatt(t.f);
+    const runde = (n, s) => Math.floor((n + s / 2) / s) * s;
+    if (t.b) {
+      // Höhe jeder Säule an der Skala ablesen
+      const S = [...t.b.matchAll(/class="skala"[^>]* y="([\d.]+)">([^<]+)</g)].map(m => [
+        +m[1] - 6.5,
+        zahl(glatt(m[2])),
+      ]);
+      const px = (S[0][0] - S.at(-1)[0]) / S.at(-1)[1];
+      const klein = S[1][1] / 5; // fünf kleine Schritte zwischen zwei Zahlen
+      const H = [...t.b.matchAll(/<rect class="saeule[^"]*"[^>]* height="([\d.]+)"/g)].map(
+        m => +m[1] / px / klein,
+      );
+      if (H.some(h => Math.abs(h - Math.round(h)) > 0.05)) return false;
+      const W = H.map(h => Math.round(h) * klein);
+      if (new Set(W).size != 4 || Math.max(...W) > S.at(-1)[1]) return false;
+      const tag = /am (\S+) ungefähr/.exec(f);
+      if (tag) return W[["Montag", "Dienstag", "Mittwoch", "Donnerstag"].indexOf(tag[1])] == t.a;
+      const rund = /rund ([\d\u202f\u00a0]+)/.exec(f);
+      if (rund) return W.filter(w => w == zahl(rund[1])).length == 1 && W[t.a] == zahl(rund[1]);
+      return W[t.a] == runde(...t.probe) && W.filter(w => w == runde(...t.probe)).length == 1;
+    }
+    if (t.probe.length == 3) return (runde(t.probe[0], t.probe[1]) / t.probe[1]) * t.probe[2] == t.a;
+    if (t.probe.length == 2) {
+      const W = t.w.map(w => zahl(glatt(w)));
+      return W.every((w, i) => (runde(w, t.probe[1]) == t.probe[0]) == (i != t.a));
+    }
+    let [a, b] = [5 * t.probe[0], 5 * t.probe[0]];
+    while (runde(a - 1, t.probe[0]) == 5 * t.probe[0]) a--;
+    while (runde(b + 1, t.probe[0]) == 5 * t.probe[0]) b++;
+    return b - a == t.a;
+  },
+  ueberlegen: t => {
+    if (t.w.length == 2) {
+      const [a, b] = t.probe;
+      return Math.max(a / b, b / a) < 1.3 == (t.a == 0);
+    }
+    const W = t.w.map(w => zahl(glatt(w)));
+    if (t.probe.length == 3) return W[t.a] == t.probe[0] && t.probe.slice(1).every(n => n != t.probe[0]);
+    const genau = t.probe[0] * t.probe[1];
+    const nah = n => Math.abs(Math.log(n / genau));
+    return W.every((n, i) => i == t.a || nah(n) > 1.5) && nah(W[t.a]) < 0.3;
+  },
   "rund-sinn": t => {
     const m = new RegExp(`Rund ${Z} Gäste.*auf (\\S+)\\. Gezählt wurden ${Z}`).exec(glatt(t.f));
     return !m || (rund(zahl(m[3]), WERT[m[2]]) == zahl(m[1])) == (t.a == 0);
@@ -315,6 +502,8 @@ for (const id of Object.keys(U)) {
       const bad = [];
       arten.add(t.art || (t.w ? "wahl" : "zahl"));
       muster.add(t.f + (t.links || "") + (t.rechts || "") + (t.b || ""));
+      // eine falsche Antwort, damit auch Tipps mit Zahlen darin geprüft werden
+      const falsch = t.art == "mehrfach" ? [t.w.findIndex((_, i) => !t.a.includes(i))] : 5;
       const texte = [
         t.f,
         t.h,
@@ -322,19 +511,19 @@ for (const id of Object.keys(U)) {
         t.g,
         t.b,
         ...(t.w || []),
-        ...(t.x || []).map(x => (typeof x[1] == "function" ? x[1](5) : x[1])),
+        ...(t.x || []).map(x => (typeof x[1] == "function" ? x[1](falsch) : x[1])),
       ];
       if (!t.f || !t.h || !t.l) bad.push("Text fehlt");
       if (texte.some(x => x !== undefined && /undefined|NaN|null|\[object|Infinity/.test(x)))
         bad.push("kaputter Text");
-      if (texte.some(x => x && /  |Millionenn| ,|\.\./.test(glatt(x).replace("…", ""))))
+      if (texte.some(x => x && /  |Millionenn| ,|\.\./.test(glatt(x).replace(/ ?…/g, ""))))
         bad.push("unschöner Text");
       if (t.w && new Set(t.w).size != t.w.length) bad.push("doppelte Auswahl");
       if (t.w && !Array.isArray(t.a) && !(t.a >= 0 && t.a < t.w.length)) bad.push("keine richtige Antwort");
       const a = t.felder ? t.felder.map(x => x[1]).join() : t.a;
       if (
         (t.x || []).some(([v]) => typeof v != "function" && v == a) &&
-        !/^(stellen|runden|worte|raetsel|veraendern|strahl-lesen)$/.test(id)
+        !/^(stellen|runden|worte|raetsel|veraendern|strahl-lesen|figuren)$/.test(id)
       )
         bad.push("typischer Fehler ist richtig");
       let ok = false;

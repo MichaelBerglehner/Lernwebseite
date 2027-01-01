@@ -6,11 +6,16 @@
    entdecken        Werkstatt zum Ausprobieren                      js/mathe/entdecken.js
    kino             Video mit Fragen                                js/mathe/kino.js
    heftseite        Hefteintrag zum Mitschreiben                    js/mathe/heft.js
+   test, zirkel     Selbsttest und Übungszirkel am Ankerplatz       js/mathe/ankerplatz.js
 
    In Klasse 5 bis 7 haben die Kinder kein eigenes Tablet, alles läuft im Hefter. Die Seite ist für ein Kind allein zu Hause
    und für Übungsstunden mit ausgeliehenen Tablets. Darum spricht sie immer eines an: „du“, nicht „ihr“.
 
+   Nicht jede Stunde ist gleich aufgebaut: Einen Hefteintrag gibt es dort, wo im Schulbuch ein Merkkasten steht, ein Video
+   dort, wo etwas Neues dazukommt, das man nicht selbst herausfinden kann. In den anderen Stunden ist mehr Zeit zum Üben.
+
    stunden: Hat eine Kachel mehrere Stunden, hat jede ihre eigenen Schritte und einen eigenen Knopf auf der Kachel.
+   eintrag: Nummer der Kachel, in der der Hefteintrag dazu steht, wenn es nicht die eigene ist.
    lehrer: Aufteilung und Aufgaben richten sich nach dem Schulbuch „Mathematik 5“ (Westermann, Ausgabe 2016),
    dazu Arbeitsheft und Thema bei Bettermarks, zu sehen auf der Startseite der Stunde.
 
@@ -93,7 +98,121 @@
     rahmen: "Kurs Unendlich",
     kapitel: [
       /* ================= 1 Strahlsund: Zahlen ordnen und darstellen ================= */
-      baustelle("1.1 Natürliche Zahlen", "1, 2, 3 …", 1, [V.ordnen]),
+      {
+        titel: "1.1 Natürliche Zahlen",
+        ohne: true,
+        eintrag: 2, // Der Hefteintrag dazu steht in der zweiten Kachel, wie im Buch in einem Kasten
+        bild: B + "nat-1.svg",
+        start:
+          "„Wer die größere Zahl sagt, gewinnt!“ Ham Ster ist sicher, dass ihn keiner schlägt. Er kennt nämlich die größte Zahl der Welt. Behauptet er jedenfalls. Trittst du gegen ihn an?",
+        material: "Papier und Stift",
+        lehrer: { buch: "S. 20, Nr. 1 und 2, und S. 21, Nr. 8 und 9", heft: "S. 6" },
+        schritte: [
+          {
+            art: "warm",
+            titel: "Fünf schnelle Aufgaben",
+            min: 5,
+            info: LOS,
+            aus: [["plus"], ["minus"], ["doppelt"], ["mal"], ["zehner"]],
+          },
+          {
+            art: "entdecken",
+            was: "groesste",
+            titel: "Wer hat die größte Zahl?",
+            min: 8,
+            info: "Ein Spiel gegen Ham Ster. Und danach eine Frage, über die schon viele kluge Leute gestaunt haben.",
+          },
+          {
+            art: "entdecken",
+            was: "zaehlwerk",
+            titel: "Dekas Zählwerk",
+            min: 10,
+            info: "Vier Räder mit den Ziffern 0 bis 9. Achte darauf, wann sich mehr als eines dreht.",
+          },
+          { art: "training", was: "nachbarn", titel: "Vorgänger und Nachfolger", min: 10, info: STERNE },
+          {
+            art: "training",
+            was: "dazwischen",
+            titel: "Wie viele sind es?",
+            min: 11,
+            info: "Überleg jedes Mal: Zählen Anfang und Ende mit oder nicht?",
+          },
+          {
+            art: "entdecken",
+            was: "kette",
+            titel: "Hotel Unendlich",
+            min: 6,
+            zusatz: "Für Schnelle",
+            info: "Das Hotel ist voll, und trotzdem passt immer noch jemand hinein. Wie geht das?",
+            wer: "alba",
+            sagt: "Stell dir ein Hotel mit <b>unendlich vielen</b> Zimmern vor: 1, 2, 3 und immer so weiter. Jedes Zimmer ist belegt. Da kommt noch ein Gast.",
+            kette: [
+              {
+                f: "Ham Ster ruft: „Alle bitte ein Zimmer weiter!“ Wohin zieht der Gast aus Zimmer 8?",
+                a: 9,
+                h: "Ein Zimmer weiter heißt: Die Nummer wird um 1 größer.",
+                l: "Ein Zimmer weiter ist Zimmer 9.",
+                dann: [
+                  "ham-jubelt",
+                  "Ein letztes Zimmer gibt es nicht, also findet jeder eines. Und Zimmer 1 ist frei!",
+                ],
+              },
+              {
+                sagt: [
+                  "alba",
+                  "Am nächsten Tag ist wieder alles voll, und es kommen <b>zehn</b> Gäste auf einmal.",
+                ],
+                f: "Die Zimmer 1 bis 10 sollen frei werden. Wohin muss der Gast aus Zimmer 25?",
+                a: 35,
+                h: "Um wie viele Zimmer müssen alle weiterziehen, damit die ersten zehn leer sind?",
+                x: [[26, "Dann wird nur ein Zimmer frei. Du brauchst aber zehn."]],
+                l: "Alle ziehen zehn Zimmer weiter: 25 + 10 = 35.",
+              },
+              {
+                sagt: [
+                  "ham-ups",
+                  "Vor der Tür hält ein Bus mit <b>unendlich vielen</b> Gästen! Die bekommen wir nie unter.",
+                ],
+                f: "Deka hat eine Idee: „Jeder zieht in das Zimmer mit der <b>doppelten</b> Nummer.“ Wohin zieht der Gast aus Zimmer 50?",
+                a: 100,
+                h: "Nimm die 50 mal 2.",
+                x: [[52, "Das sind zwei Zimmer weiter. Doppelt heißt: mal 2."]],
+                l: "2 · 50 = 100",
+              },
+              {
+                f: "Welche Zimmer sind danach frei?",
+                w: ["alle mit geraden Nummern", "alle mit ungeraden Nummern", "kein einziges"],
+                a: 1,
+                h: "Doppelte Nummern sind 2, 4, 6, 8 … Welche Nummern kommen dort nie vor?",
+                l: "In 2, 4, 6, 8 und so weiter wohnt jetzt jemand. 1, 3, 5, 7 und so weiter sind frei.",
+              },
+            ],
+            ende: [
+              "alba-jubelt",
+              "Ungerade Nummern gibt es auch <b>unendlich viele</b>, also passt der ganze Bus hinein! Dieses Hotel hat sich der Mathematiker David Hilbert vor ungefähr hundert Jahren ausgedacht.",
+            ],
+          },
+          {
+            art: "blatt",
+            wort: "Rechne auf Papier",
+            titel: "Nummern am Fischstand",
+            zusatz: "Hausaufgabe",
+            hilfe: [
+              "Zu a): Probier es mit kleinen Nummern aus. Wer ist zwischen Nummer 3 und Nummer 6 dran?",
+              "Zu b): Hier zählen der erste und der letzte Gast beide mit. Von Nummer 3 bis Nummer 6 sind es vier Gäste.",
+            ],
+            text: [
+              "Am Fischstand zieht jeder eine Nummer und kommt der Reihe nach dran. Alba hat die 187, Deka die 203 und Ham Ster die 240.",
+              "<b>a)</b> Wie viele Gäste kommen nach Alba, aber noch vor Deka dran?",
+              "<b>b)</b> Der erste Gast heute hatte die Nummer 96, der letzte ist Ham Ster. Wie viele Gäste waren es insgesamt?",
+              "<b>c)</b> Schreibe von jeder Zahl den Vorgänger und den Nachfolger auf: 89 999, 100 000 und 700 100.",
+            ],
+            kontrolle: { frage: "Zähle deine Ergebnisse aus a) und b) zusammen:", code: "160" },
+            loesung:
+              "<p><b>a)</b> 203 − 187 = 16, und Deka selbst zählt nicht mit: 15 Gäste</p><p><b>b)</b> 240 − 96 = 144, und der erste Gast zählt auch mit: 145 Gäste</p><p><b>c)</b> 89 998 und 90 000, 99 999 und 100 001, 700 099 und 700 101</p>",
+          },
+        ],
+      },
 
       {
         titel: "1.2 Zahlenstrahl",
@@ -116,7 +235,7 @@
                 titel: "Fünf schnelle Aufgaben",
                 min: 5,
                 info: LOS,
-                aus: [["plus"], ["minus"], ["doppelt"], ["mal"], ["geteilt"]],
+                aus: [["nachbarn", 0], ["nachbarn", 0], ["minus"], ["doppelt"], ["mal"], ["geteilt"]],
               },
               { art: "entdecken", was: "heftbreite", titel: "Passt das ins Heft?", min: 12, info: RATE },
               {
@@ -125,28 +244,28 @@
                 min: 5,
                 info: FILM,
                 film: V.ordnen,
-                von: 114,
                 fragen: [
+                  ["Wie heißt die Zahl, die beim Zählen direkt danach kommt?", ["*Nachfolger", "Vorgänger"]],
                   [
                     "Wo liegt auf dem Zahlenstrahl die kleinere von zwei Zahlen?",
                     ["*weiter links", "weiter rechts"],
                   ],
                   ["Wohin zeigt die Spitze beim Zeichen &lt;?", ["zur größeren Zahl", "*zur kleineren Zahl"]],
-                  ["Gehört die 0 zu den natürlichen Zahlen ℕ?", ["ja", "*nein"]],
                 ],
               },
               {
                 art: "heftseite",
                 titel: "Für deinen Hefter",
-                min: 9,
+                min: 10,
                 info: HEFTER,
-                ueber: "Der Zahlenstrahl",
+                ueber: "Natürliche Zahlen und Zahlenstrahl",
                 zeilen: [
                   {
                     kasten: [
-                      "Auf dem {b:Zahlenstrahl} hat jede natürliche Zahl genau einen Platz.",
-                      "Je weiter [[links|rechts]] eine Zahl steht, desto kleiner ist sie.",
-                      "Die Spitze von &lt; und &gt; zeigt immer zur [[kleineren|größeren]] Zahl.",
+                      "{b:Natürliche Zahlen:} 1, 2, 3, 4 … Es gibt [[unendlich|ziemlich]] viele.",
+                      "Der {g:Nachfolger} ist um 1 [[größer|kleiner]], der {p:Vorgänger} um 1 kleiner.",
+                      "{b:Zahlenstrahl:} Je weiter [[links|rechts]] eine Zahl steht, desto kleiner ist sie.",
+                      "Die Spitze zeigt immer zur [[kleineren|größeren]] Zahl: 3000 &lt; 8000.",
                     ],
                   },
                   {
@@ -164,8 +283,7 @@
                   },
                   {
                     bsp: [
-                      "3000 &lt; 8000, weil 3000 weiter links steht. Man liest: 3000 {g:ist kleiner als} 8000.",
-                      "{p:Einteilung:} Die größte Zahl ist 24 000. Mein Blatt hat 30 Kästchen. Also steht 1 Kästchen für [[1000|100]].",
+                      "{p:Einteilung:} Die größte Zahl ist 24 000, mein Blatt hat 30 Kästchen. 1 Kästchen steht für [[1000|100]].",
                     ],
                   },
                 ],
@@ -345,8 +463,289 @@
         ],
       },
 
-      baustelle("1.3 Zahlenfolgen", "3, 6, 9 …", 1, [V.folgen]),
-      baustelle("1.4 Zahlenmengen", "7 ∈ ℕ", 1, [V.mengen]),
+      {
+        titel: "1.3 Zahlenfolgen",
+        ohne: true,
+        bild: B + "nat-3.svg",
+        start:
+          "Deka legt am Strand Bilder aus Muscheln. Jedes ist ein Stück größer als das davor. Ham Ster will wissen, wie viele Muscheln sie für das zehnte Bild braucht. „Dafür muss ich gar nicht weiterlegen“, sagt Deka. „Das weiß ich jetzt schon.“",
+        material: "Papier und Stift",
+        lehrer: { buch: "S. 22, Nr. 1 und 3, S. 23, Nr. 4 bis 9, und S. 24", heft: "S. 7, Nr. 2 und 3" },
+        schritte: [
+          {
+            art: "warm",
+            titel: "Fünf schnelle Aufgaben",
+            min: 5,
+            info: LOS,
+            aus: [["mal"], ["mal"], ["doppelt"], ["geteilt"], ["mitte", 0], ["nachbarn", 1]],
+          },
+          {
+            art: "entdecken",
+            was: "muster",
+            titel: "Bilder aus Muscheln",
+            min: 10,
+            info: "Leg das nächste Bild. Danach kommst du ohne Legen aus.",
+          },
+          {
+            art: "kino",
+            titel: "Von Zahl zu Zahl",
+            min: 5,
+            info: FILM,
+            film: V.folgen,
+            fragen: [
+              ["Wie geht es bei 2, 4, 8, 16, 32 von Zahl zu Zahl?", ["immer + 2", "*immer · 2"]],
+              [
+                "Und bei 4, 10, 17, 25, 34?",
+                ["*Es kommt jedes Mal eins mehr dazu.", "Es kommen immer 6 dazu."],
+              ],
+              [
+                "Was macht Zahlen zu einer Zahlenfolge?",
+                ["*Sie folgen einer Regel.", "Sie werden immer größer."],
+              ],
+            ],
+          },
+          {
+            art: "training",
+            was: "folgen",
+            titel: "Wie geht es weiter?",
+            min: 13,
+            info: "Zeichne Bögen von Zahl zu Zahl und schreib darüber, was gerechnet wird. Dann siehst du die Regel.",
+          },
+          {
+            art: "training",
+            was: "figuren",
+            titel: "Bilder, die wachsen",
+            min: 12,
+            info: "Zeichnen hilft. Rechnen geht schneller.",
+          },
+          {
+            art: "entdecken",
+            was: "kette",
+            titel: "Die Strickleiter",
+            min: 6,
+            zusatz: "Für Schnelle",
+            info: "Eine Leiter, eine Tabelle und eine berühmte Zahlenfolge",
+            wer: "ham",
+            sagt: "Ich klettere zum Ausguck. Mit jedem Schritt nehme ich entweder <b>eine</b> Sprosse oder <b>zwei</b> auf einmal. Da gibt es ganz schön viele Wege nach oben!",
+            kette: [
+              {
+                f: "Wie viele verschiedene Wege gibt es bei einer Leiter mit <b>3 Sprossen</b>?",
+                a: 3,
+                h: "Schreib alle auf. Einer heißt 1 + 1 + 1. Dann kommen die mit einem Doppelschritt.",
+                x: [
+                  [
+                    2,
+                    "1 + 2 und 2 + 1 sind zwei verschiedene Wege. Und es geht auch ganz ohne Doppelschritt.",
+                  ],
+                ],
+                l: "1 + 1 + 1, 1 + 2 und 2 + 1: Das sind drei Wege.",
+              },
+              {
+                f: "Und bei <b>4 Sprossen</b>?",
+                a: 5,
+                h: "Der Doppelschritt kann am Anfang, in der Mitte oder am Ende stehen. Gehen auch zwei Doppelschritte?",
+                x: [[4, "Einer fehlt noch: Es geht auch nur mit Doppelschritten."]],
+                l: "1 + 1 + 1 + 1, 2 + 1 + 1, 1 + 2 + 1, 1 + 1 + 2 und 2 + 2: Das sind fünf Wege.",
+                dann: [
+                  "deka-schreibt",
+                  "Ich schreibe mit. Bei 1 Sprosse ist es 1 Weg, bei 2 Sprossen sind es 2, dann 3, dann 5. Das ist ja eine Zahlenfolge!",
+                ],
+              },
+              {
+                f: "So geht sie weiter: 1, 2, 3, 5, 8. Welche Zahl kommt als Nächstes?",
+                a: 13,
+                h: "Zähle immer zwei Nachbarn zusammen: 1 + 2 = 3, 2 + 3 = 5 …",
+                x: [
+                  [
+                    11,
+                    "Der letzte Abstand war 3, aber die Abstände wachsen. Zähle lieber zwei Nachbarn zusammen.",
+                  ],
+                  [
+                    12,
+                    "Die Abstände sind 1, 1, 2, 3. Der nächste ist nicht 4. Zähle lieber zwei Nachbarn zusammen.",
+                  ],
+                ],
+                l: "Jede Zahl ist die Summe der beiden davor: 5 + 8 = 13.",
+              },
+              {
+                f: "Wie viele Wege gibt es dann bei <b>8 Sprossen</b>?",
+                a: 34,
+                h: "13 Wege sind es bei 6 Sprossen. Rechne noch zwei Schritte weiter.",
+                x: [[21, "So viele sind es bei 7 Sprossen. Noch ein Schritt!"]],
+                l: "7 Sprossen: 8 + 13 = 21. 8 Sprossen: 13 + 21 = 34.",
+              },
+            ],
+            ende: [
+              "alba",
+              "Das sind die <b>Fibonacci-Zahlen</b>: 1, 2, 3, 5, 8, 13, 21, 34 … Zähl einmal die Spiralen auf einem Tannenzapfen. Meistens kommst du auf 5, 8 oder 13.",
+            ],
+          },
+          {
+            art: "blatt",
+            wort: "Rechne auf Papier",
+            titel: "Immer weiter",
+            zusatz: "Hausaufgabe",
+            hilfe: [
+              "Zu b): Hier wechseln sich zwei Regeln ab. Vergleiche den Schritt von 5 auf 10 mit dem von 10 auf 9.",
+              "Zu c): Mit jedem neuen Quadrat kommen drei Hölzchen dazu. Wie oft passiert das bis zum zehnten?",
+            ],
+            text: [
+              "<b>a)</b> Schreibe die nächsten zwei Zahlen auf: 6, 13, 20, 27 …",
+              "<b>b)</b> Schreibe die nächsten zwei Zahlen auf: 5, 10, 9, 18, 17 …",
+              "<b>c)</b> Du legst Quadrate aus Hölzchen in eine Reihe. Nachbarn teilen sich ein Hölzchen: Für ein Quadrat brauchst du 4, für zwei 7 und für drei 10. Wie viele brauchst du für zehn Quadrate?",
+              "<b>d)</b> Erfinde selbst eine Zahlenfolge. Findet jemand aus deiner Familie die Regel?",
+            ],
+            kontrolle: {
+              frage: "Zähle die letzte Zahl aus a), die letzte aus b) und dein Ergebnis aus c) zusammen:",
+              code: "105",
+            },
+            loesung:
+              "<p><b>a)</b> Die Regel ist + 7: 34 und 41</p><p><b>b)</b> Die Regeln sind · 2 und − 1 im Wechsel: 34 und 33</p><p><b>c)</b> 4 + 9 · 3 = 31 Hölzchen</p>",
+          },
+        ],
+      },
+
+      {
+        titel: "1.4 Zahlenmengen",
+        ohne: true,
+        bild: B + "nat-4.svg",
+        start:
+          "Am Steg schwimmen Rettungsringe mit Nummern. Die 7, die 21 und die 33 dürfen mit an Bord. Die 8 und die 20 müssen warten. „Ich habe eine Regel“, sagt Deka, „aber ich verrate sie nicht.“ Kommst du dahinter?",
+        material: "Papier und Stift",
+        lehrer: { buch: "S. 22, Merkkasten und Nr. 2", heft: "S. 6 und S. 7, Nr. 1d" },
+        schritte: [
+          {
+            art: "warm",
+            titel: "Fünf schnelle Aufgaben",
+            min: 5,
+            info: LOS,
+            aus: [["folgen", 0], ["folgen", 0], ["nachbarn", 0], ["mal"], ["mal"], ["mitte", 1]],
+          },
+          {
+            art: "entdecken",
+            was: "tuersteher",
+            titel: "Wer darf an Bord?",
+            min: 10,
+            info: "Frag Deka nach verschiedenen Zahlen, bis du ihre Regel kennst.",
+          },
+          {
+            art: "kino",
+            titel: "Alles in eine Klammer",
+            min: 5,
+            info: FILM,
+            film: V.mengen,
+            fragen: [
+              ["Was steht in einer Menge zwischen zwei Zahlen?", ["*ein Strichpunkt", "ein Komma"]],
+              ["Wie heißt eine Zahl, die zur Menge gehört?", ["*Element", "Mitglied"]],
+              ["In welcher Menge ist auch die 0?", ["in ℕ", "*in ℕ<sub>0</sub>"]],
+            ],
+          },
+          {
+            art: "heftseite",
+            titel: "Für deinen Hefter",
+            min: 9,
+            info: HEFTER,
+            ueber: "Zahlenmengen",
+            zeilen: [
+              {
+                kasten: [
+                  "Zahlen, die zusammengehören, bilden eine {b:Menge}. Man schreibt sie in geschweifte Klammern.",
+                  "Jede Zahl in der Menge ist ein {g:Element}. Zwischen zwei Elementen steht ein [[Strichpunkt|Komma]].",
+                  "∈ heißt „ist Element von“, ∉ heißt „ist [[kein|auch]] Element von“.",
+                ],
+              },
+              {
+                bsp: [
+                  "Gerade Zahlen: G = {2; 4; 6; 8; …}. Es gilt 8 ∈ G und 5 [[∉|∈]] G.",
+                  "{p:Natürliche Zahlen:} ℕ = {1; 2; 3; 4; …}",
+                  "Mit der 0 sind es ℕ<sub>0</sub> = {[[0|1]]; 1; 2; 3; …}.",
+                  "Die drei Punkte bedeuten: Es geht [[immer so weiter|hier zu Ende]].",
+                ],
+              },
+            ],
+          },
+          { art: "training", was: "element", titel: "Gehört sie dazu?", min: 8, info: STERNE },
+          {
+            art: "training",
+            was: "mengen",
+            titel: "Elemente suchen",
+            min: 8,
+            info: "Tippe alle an, die dazugehören. Keine zu viel und keine zu wenig!",
+          },
+          {
+            art: "entdecken",
+            was: "kette",
+            titel: "In beiden Mengen",
+            min: 5,
+            zusatz: "Für Schnelle",
+            info: "Manche Zahlen gehören zu zwei Mengen gleichzeitig.",
+            wer: "deka",
+            sagt: "Heute stehen zwei Boote am Steg. Mit Boot A fahren die Zahlen <b>{3; 6; 9; 12; …}</b>, mit Boot B die Zahlen <b>{4; 8; 12; 16; …}</b>. Manche dürfen sich ihr Boot aussuchen!",
+            kette: [
+              {
+                f: "Welche ist die kleinste Zahl, die mit beiden Booten fahren darf?",
+                a: 12,
+                h: "Sag die Dreierreihe auf. Welche Zahl kommt auch in der Viererreihe vor?",
+                l: "12 = 4 · 3 und 12 = 3 · 4.",
+              },
+              {
+                f: "Und welche ist die nächste?",
+                a: 24,
+                h: "Sag beide Reihen weiter auf: 15, 18, 21 … und 16, 20 …",
+                x: [
+                  [15, "Die 15 steht nur in der Dreierreihe."],
+                  [16, "Die 16 steht nur in der Viererreihe."],
+                ],
+                l: "24 = 8 · 3 und 24 = 6 · 4.",
+              },
+              {
+                f: "Welche Zahlen dürfen mit beiden Booten fahren?",
+                w: ["die Siebenerreihe", "die Zwölferreihe", "alle geraden Zahlen von Boot A"],
+                a: 1,
+                h: "12, 24 … Wie geht diese Folge weiter?",
+                x: [
+                  [0, "Prüf es an der 7: Mit welchem Boot fährt sie?"],
+                  [2, "Prüf es an der 6: Fährt sie auch mit Boot B?"],
+                ],
+                l: "12, 24, 36, 48 und so weiter: Das ist die Zwölferreihe.",
+              },
+              {
+                f: "Und die 300? Mit welchem Boot darf sie fahren?",
+                w: ["mit beiden", "nur mit Boot A", "nur mit Boot B"],
+                a: 0,
+                h: "Denk an 3 · 100 und an 4 · 25 = 100.",
+                l: "300 = 100 · 3 und 300 = 75 · 4.",
+              },
+            ],
+            ende: [
+              "deka-jubelt",
+              "Was zu beiden Mengen gehört, nennt man ihre <b>Schnittmenge</b>. Auf der Insel Teilland werden wir genau solche Zahlen wieder brauchen.",
+            ],
+          },
+          {
+            art: "blatt",
+            wort: "Rechne auf Papier",
+            titel: "Mengen aufschreiben",
+            zusatz: "Hausaufgabe",
+            hilfe: [
+              "Zu a): Geschweifte Klammern außen, Strichpunkte dazwischen. Drei Punkte brauchst du hier nicht, denn nach sechs Zahlen ist Schluss.",
+              "Zu c): Schreib die Zahlen auf und zähle sie. Fang bei 12 an.",
+            ],
+            text: [
+              "<b>a)</b> S ist die Menge der ersten sechs Zahlen aus der Siebenerreihe. Schreibe sie mit geschweiften Klammern auf.",
+              "<b>b)</b> Schreibe ab und setze ∈ oder ∉ ein:",
+              '<ul class="ma-zeilen"><li>0 … ℕ</li><li>0 … ℕ<sub>0</sub></li><li>35 … S</li><li>24 … S</li><li>19 … {1; 3; 5; 7; …}</li></ul>',
+              "<b>c)</b> Z ist die Menge aller geraden Zahlen, die größer als 11 und kleiner als 31 sind. Wie viele Elemente hat Z?",
+            ],
+            kontrolle: {
+              frage: "Wie oft steht in b) das Zeichen ∈? Zähle dein Ergebnis aus c) dazu:",
+              code: "13",
+            },
+            loesung:
+              "<p><b>a)</b> S = {7; 14; 21; 28; 35; 42}</p><p><b>b)</b> 0 ∉ ℕ, 0 ∈ ℕ<sub>0</sub>, 35 ∈ S, 24 ∉ S, 19 ∈ {1; 3; 5; 7; …}. Das Zeichen ∈ steht dreimal da.</p><p><b>c)</b> Z = {12; 14; 16; 18; 20; 22; 24; 26; 28; 30}, das sind 10 Elemente.</p>",
+          },
+        ],
+      },
 
       {
         titel: "1.5 Große Zahlen",
@@ -369,7 +768,14 @@
                 titel: "Fünf schnelle Aufgaben",
                 min: 5,
                 info: LOS,
-                aus: [["zehner"], ["zehner"], ["mal"], ["mitte", 0], ["strahl-lesen", 0], ["vergleichen", 0]],
+                aus: [
+                  ["zehner"],
+                  ["zehner"],
+                  ["folgen", 0],
+                  ["element", 0],
+                  ["mitte", 0],
+                  ["vergleichen", 0],
+                ],
               },
               { art: "entdecken", was: "packen", titel: "Wie viele Muscheln?", min: 12, info: RATE },
               {
@@ -628,7 +1034,7 @@
                   ["stellen", 0],
                   ["strahl-lesen", 1],
                   ["veraendern", 0],
-                  ["minus"],
+                  ["nachbarn", 1],
                 ],
               },
               { art: "entdecken", was: "kipp", titel: "Wo kippt es?", min: 12, info: RATE },
@@ -749,7 +1155,14 @@
                 titel: "Fünf schnelle Aufgaben",
                 min: 5,
                 info: LOS,
-                aus: [["runden", 0], ["runden", 0], ["runden", 1], ["mitte", 1], ["stellen", 0], ["plus"]],
+                aus: [
+                  ["runden", 0],
+                  ["runden", 0],
+                  ["runden", 1],
+                  ["folgen", 0],
+                  ["element", 1],
+                  ["stellen", 0],
+                ],
               },
               {
                 art: "entdecken",
@@ -809,13 +1222,6 @@
               },
               {
                 art: "training",
-                was: "rund-pruefen",
-                titel: "Stimmt das?",
-                min: 10,
-                info: "Ham Ster hat gerundet. Prüf lieber nach!",
-              },
-              {
-                art: "training",
                 was: "rund-rueckwaerts",
                 titel: "Rückwärts denken",
                 min: 12,
@@ -823,10 +1229,25 @@
               },
               {
                 art: "training",
+                was: "saeulen",
+                titel: "Säulendiagramm",
+                min: 11,
+                info: "Eine Säule für 4447 Kraniche kann niemand ganz genau zeichnen. Darum wird vorher gerundet.",
+              },
+              {
+                art: "training",
                 was: "rund-sinn",
                 titel: "Runden oder nicht?",
                 min: 8,
                 info: "Nicht jede Zahl darf man runden.",
+              },
+              {
+                art: "training",
+                was: "rund-pruefen",
+                titel: "Fehler finden",
+                min: 6,
+                zusatz: "Für Schnelle",
+                info: "Ham Ster hat gerundet. Prüf lieber nach!",
               },
               {
                 art: "entdecken",
@@ -892,8 +1313,218 @@
         ],
       },
 
-      baustelle("1.7 Schätzen", "≈ ?", 1),
-      baustelle("1.8 Ankerplatz", ANKER, 1),
+      {
+        titel: "1.7 Schätzen",
+        ohne: true,
+        bild: B + "nat-7.svg",
+        start:
+          "Am Abend fliegen die Vögel zu ihren Schlafplätzen, ein ganzer Schwarm auf einmal. Fünf Sekunden, dann ist er weg. „Wie viele waren das?“, fragt Alba. Ham Ster sagt tausend. Deka sagt fünfzig. Und du?",
+        material: "Papier und Stift",
+        lehrer: { buch: "S. 31, Nr. 1 und 2", heft: "S. 6 und 10" },
+        schritte: [
+          {
+            art: "warm",
+            titel: "Fünf schnelle Aufgaben",
+            min: 5,
+            info: LOS,
+            aus: [["runden", 0], ["runden", 0], ["runden", 1], ["mal"], ["mal"], ["zehner"]],
+          },
+          {
+            art: "entdecken",
+            was: "schwarm",
+            titel: "Fünf Sekunden Schwarm",
+            min: 12,
+            info: "Schau genau hin. Der Schwarm kommt nur einmal vorbei.",
+          },
+          { art: "training", was: "raster", titel: "Mit dem Zählgitter", min: 14, info: STERNE },
+          {
+            art: "training",
+            was: "ueberlegen",
+            titel: "Kann das sein?",
+            min: 12,
+            info: "Hier hilft kein Gitter. Hier hilft nur nachdenken.",
+          },
+          {
+            art: "entdecken",
+            was: "kette",
+            titel: "Wie viele Wörter hat ein Buch?",
+            min: 5,
+            zusatz: "Für Schnelle",
+            info: "Niemand zählt das nach. Ausrechnen kannst du es trotzdem, jedenfalls ungefähr.",
+            wer: "alba",
+            sagt: "Mein Lieblingsbuch hat <b>300 Seiten</b>. Auf jeder stehen ungefähr 30 Zeilen, und in jeder Zeile ungefähr 10 Wörter.",
+            kette: [
+              {
+                f: "Wie viele Wörter stehen ungefähr auf einer Seite?",
+                a: 300,
+                h: "30 Zeilen mit je 10 Wörtern: Was musst du rechnen?",
+                x: [[40, "Nicht dazuzählen: In jeder der 30 Zeilen stehen 10 Wörter."]],
+                l: "30 · 10 = 300",
+              },
+              {
+                f: "Und wie viele im ganzen Buch?",
+                a: 90000,
+                h: "300 Seiten mit je 300 Wörtern: Rechne 3 · 3 und häng die Nullen an.",
+                x: [
+                  [9000, "Da fehlt eine Null. In 300 · 300 stecken vier Nullen."],
+                  [900, "300 · 3 ist 900. Es sind aber 300 Seiten."],
+                ],
+                l: "300 · 300 = 90 000",
+              },
+              {
+                sagt: ["deka", "Ich lese in einer Minute ungefähr 150 Wörter."],
+                f: "Wie viele Stunden braucht Deka für das Buch?",
+                a: 10,
+                h: "Für eine Seite mit 300 Wörtern braucht sie 2 Minuten. Wie viele Minuten sind das bei 300 Seiten? Und wie viele Stunden?",
+                x: [[600, "600 Minuten stimmt. Gefragt ist aber nach Stunden."]],
+                l: "Eine Seite dauert 2 Minuten, 300 Seiten dauern 600 Minuten. Das sind 10 Stunden.",
+              },
+            ],
+            ende: [
+              "alba-jubelt",
+              "So hat auch der Physiker <b>Enrico Fermi</b> gern gerechnet: erst ein kleines Stück schätzen, dann malnehmen. Probier es aus: Wie viele Wörter stehen in deinem eigenen Lieblingsbuch?",
+            ],
+          },
+          {
+            art: "blatt",
+            wort: "Rechne auf Papier",
+            titel: "Schätzen in der Küche",
+            zusatz: "Hausaufgabe",
+            hilfe: [
+              "Zu a): Falte das Blatt zuerst in vier Spalten und dann in drei Reihen.",
+              "Zu b): Eine der fünf Zahlen passt nicht zu den anderen. Welche Zahl kommt zweimal vor?",
+            ],
+            text: [
+              "<b>a)</b> Falte ein Blatt Papier so, dass 12 gleich große Felder entstehen, und streu eine kleine Handvoll Reis darauf. Zähle ein mittleres Feld. Wie viele Körner sind es ungefähr zusammen? Den Reis könnt ihr danach noch kochen.",
+              "<b>b)</b> Auf einem Foto vom Hafenfest liegt ein Gitter mit 20 Feldern. In fünf davon hat Deka die Leute gezählt: 15, 16, 3, 14 und 15. Mit welcher Zahl rechnest du weiter? Wie viele Leute sind ungefähr auf dem Foto?",
+              "<b>c)</b> Alle wollen mit Bussen heimfahren. In einen passen 50 Leute. Wie viele Busse braucht man?",
+            ],
+            kontrolle: { frage: "Zähle deine Ergebnisse aus b) und c) zusammen:", code: "306" },
+            loesung:
+              "<p><b>a)</b> Körner in einem mittleren Feld mal 12</p><p><b>b)</b> Die 3 passt nicht zu den anderen. Ein mittleres Feld hat 15 Leute: 15 · 20 = 300</p><p><b>c)</b> 300 : 50 = 6 Busse</p>",
+          },
+        ],
+      },
+
+      {
+        titel: "1.8 Ankerplatz",
+        ohne: true,
+        bild: B + "nat-8.svg",
+        start:
+          "Die „Plusminus“ liegt vor Anker, und am Horizont wartet schon die nächste Insel. Bevor es weitergeht, prüft Alba alles durch: Motor, Anker, Rettungswesten. Und die Köpfe! Was sitzt schon, und was übst du lieber noch einmal?",
+        material: "Papier und Stift",
+        lehrer: { buch: "S. 32 und 33", heft: "S. 6 bis 10" },
+        schritte: [
+          {
+            art: "test",
+            titel: "Bist du startklar?",
+            min: 15,
+            info: "Zehn Aufgaben, jede nur einmal. Danach weißt du, was schon sitzt und was du noch üben kannst.",
+            themen: [
+              ["Vorgänger und Nachfolger", "nachbarn", 1],
+              ["Zahlenstrahl", "strahl-lesen", 1],
+              ["Vergleichen und ordnen", "vergleichen", 1],
+              ["Zahlenfolgen", "folgen", 0],
+              ["Zahlenmengen", "element", 1],
+              ["Stellenwerte", "stellen", 1],
+              ["Zahlen in Worten", "worte", 1],
+              ["Runden", "runden", 1],
+              ["Rückwärts runden", "rund-rueckwaerts", 0],
+              ["Schätzen", "raster", 0],
+            ],
+          },
+          {
+            art: "zirkel",
+            titel: "Übungszirkel",
+            min: 25,
+            info: "Fang mit dem an, was im Test noch nicht geklappt hat. Jede geschaffte Stufe bringt einen Stern.",
+            gruppen: [
+              [
+                "Zahlen ordnen",
+                ["nachbarn", "dazwischen", "strahl-lesen", "strahl-setzen", "vergleichen", "mitte"],
+              ],
+              [
+                "Runden und Schätzen",
+                [
+                  "runden",
+                  "rund-pruefen",
+                  "rund-rueckwaerts",
+                  "rund-sinn",
+                  "saeulen",
+                  "raster",
+                  "ueberlegen",
+                ],
+              ],
+              ["Folgen und Mengen", ["folgen", "figuren", "element", "mengen"]],
+              ["Große Zahlen", ["stellen", "worte", "veraendern", "raetsel"]],
+            ],
+          },
+          {
+            art: "entdecken",
+            was: "kette",
+            titel: "Die Kiste mit den vier Schlössern",
+            min: 8,
+            zusatz: "Für Schnelle",
+            info: "Jede Zahl, die du findest, brauchst du gleich für das nächste Schloss.",
+            wer: "ham",
+            sagt: "Im Hafenbecken lag eine alte Kiste mit <b>vier Schlössern</b>! An jedem hängt ein Zettel. Hilfst du mir beim Öffnen?",
+            kette: [
+              {
+                f: "1. Schloss: die größte Zahl, die auf Tausender gerundet 8000 ergibt",
+                a: 8499,
+                h: "Ab welcher Zahl wird auf 9000 aufgerundet? Gesucht ist ihr Vorgänger.",
+                x: [[8500, "8500 wird schon aufgerundet, auf 9000."]],
+                l: "8499 wird noch abgerundet, 8500 nicht mehr.",
+              },
+              {
+                f: "2. Schloss: Nimm den Nachfolger von 8499. Wie viel fehlt ihm bis 10 000?",
+                a: 1500,
+                h: "Der Nachfolger von 8499 ist 8500. Ergänze zuerst bis 9000.",
+                x: [[1501, "So viel fehlt der 8499. Nimm zuerst ihren Nachfolger."]],
+                l: "10 000 − 8500 = 1500",
+              },
+              {
+                f: "3. Schloss: die erste Zahl in der Folge 3, 6, 12, 24 …, die größer als 1500 ist",
+                a: 1536,
+                h: "Hier wird immer verdoppelt: 48, 96, 192 … Mach weiter, bis du über 1500 bist.",
+                x: [[768, "768 ist noch zu klein. Verdopple noch einmal."]],
+                l: "48, 96, 192, 384, 768, 1536",
+              },
+              {
+                f: "4. Schloss: Bilde aus den Ziffern von 1536 die größte und die kleinste vierstellige Zahl. Wie groß ist der Unterschied?",
+                a: 5175,
+                h: "Die größte Zahl fängt mit der 6 an, die kleinste mit der 1. Dann ziehst du ab.",
+                l: "6531 − 1356 = 5175",
+              },
+            ],
+            ende: [
+              "ham-jubelt",
+              "Sie ist offen! Da ist ja mein Kochlöffel, den suche ich seit Wochen. Und ein Zettel: <b>1 0 1 1 0</b>. Lauter Einsen und Nullen? Das muss eine Nachricht von der nächsten Insel sein!",
+            ],
+          },
+          {
+            art: "blatt",
+            wort: "Rechne auf Papier",
+            titel: "Die Probe ohne Tablet",
+            zusatz: "Hausaufgabe",
+            hilfe: [
+              "Zu jeder Aufgabe gehört ein Eintrag in deinem Hefter. Such ihn heraus, bevor du anfängst.",
+              "Zu e): Unterstreiche zuerst die Stelle, auf die du rundest. Dann schau nur auf die Ziffer rechts daneben.",
+            ],
+            text: [
+              "<b>a)</b> Schreibe Vorgänger und Nachfolger von 60 000 auf.",
+              "<b>b)</b> Ordne mit dem Zeichen &lt;: 7070, 70 700, 7700, 7007.",
+              "<b>c)</b> Schreibe die nächsten zwei Zahlen auf: 8, 15, 22, 29 …",
+              "<b>d)</b> ∈ oder ∉? Setze ein: 0 … ℕ und 24 … {3; 6; 9; 12; …}",
+              "<b>e)</b> Runde 36 482 auf Tausender und auf Hunderter.",
+              "<b>f)</b> Welche Zahl liegt genau in der Mitte zwischen 300 und 900?",
+            ],
+            kontrolle: { frage: "Zähle die letzte Zahl aus c) und deine Zahl aus f) zusammen:", code: "643" },
+            loesung:
+              "<p><b>a)</b> 59 999 und 60 001 <b>b)</b> 7007 &lt; 7070 &lt; 7700 &lt; 70 700</p><p><b>c)</b> 36 und 43 <b>d)</b> 0 ∉ ℕ und 24 ∈ {3; 6; 9; 12; …}</p><p><b>e)</b> 36 000 und 36 500 <b>f)</b> 600</p>",
+          },
+        ],
+      },
 
       /* ================= 2 Röm: andere Zahlensysteme ================= */
       baustelle("2.1 Dualsystem", "1 0 1 1", 2),
@@ -966,14 +1597,28 @@
     ],
   };
 
-  // Zurück von einer Übung zum Hefteintrag: Adresse der Seite, auf der er steht
-  THEMEN.nat.kapitel.forEach((k, i) => {
-    const S = k.stunden || [k];
-    const j = S.findIndex(st => st.schritte.some(s => s.art == "heftseite"));
-    if (j < 0) return;
-    const heft = `#5-nat-${i + 1}${j ? "-" + (j + 1) : ""}/${S[j].schritte.findIndex(s => s.art == "heftseite") + 1}`;
-    S.forEach(st => st.schritte.forEach(s => s.art == "training" && (s.heft = heft)));
-  });
+  // Von jeder Übung führt ein Weg zum Hefteintrag, falls es zu ihr einen gibt. Selbsttest und Übungszirkel (ankerplatz.js)
+  // brauchen dazu noch die Seite, auf der die Übung steht.
+  {
+    const K = THEMEN.nat.kapitel.map(k => k.stunden || [k]);
+    const ort = (i, j, s) => `#5-nat-${i + 1}${j ? "-" + (j + 1) : ""}/${K[i][j].schritte.indexOf(s) + 1}`;
+    const heft = K.map((S, i) => {
+      const j = S.findIndex(st => st.schritte.some(s => s.art == "heftseite"));
+      if (j < 0) return;
+      const seite = S[j].schritte.find(s => s.art == "heftseite");
+      return ort(i, j, seite);
+    });
+    K.forEach((S, i) =>
+      S.forEach((st, j) =>
+        st.schritte
+          .filter(s => s.art == "training")
+          .forEach(s => {
+            s.heft = heft[(THEMEN.nat.kapitel[i].eintrag || i + 1) - 1];
+            ANKERPLATZ.wo[s.was] = { heft: s.heft, uebe: ort(i, j, s) };
+          }),
+      ),
+    );
+  }
 
   REISE({
     thema: "nat",

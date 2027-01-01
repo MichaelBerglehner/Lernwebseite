@@ -25,7 +25,7 @@ MISS = """() => {
   while (texte.nextNode()) {
     const n = texte.currentNode;
     const e = n.parentElement;
-    if (!n.data.trim() || e.closest("svg, option, textarea, .dm-pfad, .dw-nurton")) continue;
+    if (!n.data.trim() || e.closest("svg, option, textarea, .dm-pfad, .dw-nurton, .ma-rad .fenster")) continue;
     // Zugeklappt sieht man nur die Überschrift
     if (e.closest("details:not([open])") && !e.closest("summary")) continue;
     const s = getComputedStyle(e);

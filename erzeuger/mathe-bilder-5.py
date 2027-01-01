@@ -116,6 +116,14 @@ def _():
     return s + L("M20 31V7M20 31L10 9M20 31L30 9", 2, "#d98a6a")
 
 
+@bild("keks", 40, 40)
+def _():
+    s = ci(20, 20, 17, "#dca466", 3)
+    for x, y, g in ((14, 13, 3), (26, 12, 2.4), (28, 23, 3), (18, 25, 2.6), (10, 22, 2), (22, 31, 2.2)):
+        s += ci(x, y, g, "#6b3b16", 0)
+    return s
+
+
 @bild("beutel", 56, 62)
 def _():
     s = P("M14 22C2 34 2 58 28 58C54 58 54 34 42 22Z", "#e9c48c", 3.6) + P("M14 22Q10 8 18 6Q28 12 38 6Q46 8 42 22Z", "#e9c48c", 3.6)
@@ -228,8 +236,8 @@ def _():
     for x, y, k, z in reversed(B):
         s += boje(x, y, k, z) if k > 0.16 else f'<circle cx="{x:.1f}" cy="{y - 30 * k:.1f}" r="{max(1.6, 40 * k):.1f}" fill="{ROT}" stroke="{INK}" stroke-width="{max(1, 7 * k):.1f}"/>'
     # Ham Ster steht auf einem Steg
-    s += r(486, 452, 15, 80, HOLZ_D, 4, 2) + r(690, 452, 15, 80, HOLZ_D, 4, 2) + P("M456 436H800V460H456Z", HOLZ, 5) + L("M530 436V460M604 436V460M678 436V460M752 436V460", 3.4, HOLZ_D)
-    return s + an(606, 440, 0.86, ham("denkt"))
+    s += r(530, 470, 15, 60, HOLZ_D, 4, 2) + r(706, 470, 15, 60, HOLZ_D, 4, 2) + P("M500 454H800V478H500Z", HOLZ, 5) + L("M574 454V478M648 454V478M722 454V478", 3.4, HOLZ_D)
+    return s + an(656, 458, 0.84, ham("denkt"))
 
 
 @bild("nat-2", 780, 526)

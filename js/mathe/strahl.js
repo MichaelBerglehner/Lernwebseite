@@ -12,7 +12,9 @@
      name       steht auf dem Fähnchen
      rast       so fein lässt es sich verschieben, ohne Angabe von Strich zu Strich
      neu(wert)  wird bei jeder Bewegung aufgerufen
-     Liefert { wert(), setze(wert), fest(), marke(klasse) }. Die Pfeiltasten und zwei Knöpfe schieben auch. */
+     Liefert { wert(), setze(wert), fest(), marke(klasse) }. Die Pfeiltasten und zwei Knöpfe schieben auch.
+
+   STRAHL.folge([4, 10, 16, "?"], ["+ 6", "+ 6", "+ 6"])   Zahlenfolge mit Bögen, über jedem Bogen steht, was gerechnet wird */
 const STRAHL = (() => {
   const { de } = MZ;
   let eng = false;
@@ -165,5 +167,17 @@ const STRAHL = (() => {
     };
   }
 
-  return { bild, setzen, klein };
+  function folge(Z, R) {
+    const T = Z.map(n => (typeof n == "number" ? de(n) : n));
+    const B = Math.max(74, Math.max(...T.map(t => t.length)) * 13 + 26); // Platz für eine Zahl
+    const x = i => B * (i + 0.5);
+    const bogen = R.map((r, i) => {
+      const [a, b] = [x(i) + 5, x(i + 1) - 5];
+      return `<path d="M${a} 58Q${(a + b) / 2} 22 ${b} 57" fill="none" stroke="#1b6d8c" stroke-width="3.4"/><path d="M${b - 11} 51L${b + 1} 59L${b + 1} 45z" fill="#1b6d8c"/><text x="${(a + b) / 2}" y="29" class="regel">${r}</text>`;
+    }).join("");
+    const zahlen = T.map((t, i) => `<text x="${x(i)}" y="82">${t}</text>`).join("");
+    return `<svg class="ma-strahl ma-folge" viewBox="0 6 ${B * Z.length} 84" style="max-width:${Math.round(B * Z.length * 1.05)}px" role="img" aria-label="Zahlenfolge ${T.join(", ")}. Regel: ${R.join(", ")}">${bogen}${zahlen}</svg>`;
+  }
+
+  return { bild, setzen, klein, folge };
 })();

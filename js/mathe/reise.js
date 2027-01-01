@@ -17,8 +17,8 @@
 
    Angaben bei jeder Kachel in den Inhalten:
      stunden   [{ titel: "Ablesen und zeichnen", schritte, lehrer, ... }, ...] oder nur schritte, wenn es eine Stunde ist
-     lehrer    { std: 2, buch: "S. 20, Nr. 4", heft: "S. 7, Nr. 1", bett: "Thema bei Bettermarks" }, std nur bei Kacheln, an
-               denen noch gebaut wird
+     lehrer    { std: 2, buch: "S. 20, Nr. 4", heft: "S. 7, Nr. 1", bett: "Thema bei Bettermarks", anfassen: [Name, Seite] },
+               std nur bei Kacheln, an denen noch gebaut wird. anfassen ist Material, das man vorher basteln oder drucken muss.
    Eine Kachel mit leeren schritte heißt „Kommt bald“ und lässt sich nicht öffnen. */
 const REISE = o => {
   const T = THEMEN[o.thema];
@@ -195,6 +195,8 @@ const REISE = o => {
       ["Entdecken", finde(st, s => s.art == "entdecken" && !s.zusatz)],
       ["Video", finde(st, s => s.art == "kino" || s.art == "film")],
       ["Hefteintrag", finde(st, s => s.art == "heftseite")],
+      ["Selbsttest", finde(st, s => s.art == "test")],
+      ["Übungszirkel", finde(st, s => s.art == "zirkel")],
       ["Übungen", finde(st, s => s.art == "training")],
       ["Hausaufgabe", finde(st, s => s.zusatz == "Hausaufgabe")],
     ].filter(z => z[1]);
@@ -203,6 +205,7 @@ const REISE = o => {
       l.buch && "Buch " + l.buch,
       l.heft && "Arbeitsheft " + l.heft,
       l.bett && "Bettermarks: " + l.bett,
+      l.anfassen && `Zum Anfassen: <a href="${l.anfassen[1]}">${l.anfassen[0]}</a>`,
     ];
     return `${Z.length > 1 ? `<div class="mr-direkt"><p><b>Du brauchst nur einen Teil?</b> Tippe ihn an:</p><p class="knoepfe">${Z.map(([w, s]) => `<button type="button" class="hell" data-zu="${s}">${w}</button>`).join("")}</p></div>` : ""}${k.stunden ? `<div class="mr-direkt"><p><b>Stunden in dieser Kachel:</b></p>${wahl(n, j)}</div>` : ""}${L.some(Boolean) ? `<p class="mr-lehrer"><b>Für Lehrkräfte:</b> ${L.filter(Boolean).join(" · ")}</p>` : ""}`;
   }
@@ -235,8 +238,10 @@ const REISE = o => {
 
   const kachel = n => {
     if (fehlt(n)) return "Kommt bald";
-    const [da, alle] = sterne(stunden(K[n - 1]));
-    return !alle ? "Video" : da ? `★ ${da} von ${alle}` : "";
+    const S = stunden(K[n - 1]);
+    const [da, alle] = sterne(S);
+    if (alle) return da ? `★ ${da} von ${alle}` : "";
+    return S.some(st => st.schritte.some(s => s.art == "test")) ? "Selbsttest" : "Video";
   };
 
   T.extras = { oben, kachel, schluss, an, start, merkt: () => merkt };
