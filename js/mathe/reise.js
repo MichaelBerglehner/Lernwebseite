@@ -17,8 +17,8 @@
 
    Angaben bei jeder Kachel in den Inhalten:
      stunden   [{ titel: "Ablesen und zeichnen", schritte, lehrer, ... }, ...] oder nur schritte, wenn es eine Stunde ist
-     lehrer    { std: 2, buch: "S. 20, Nr. 4", heft: "S. 7, Nr. 1", bett: "Thema bei Bettermarks" }, std nur bei Kacheln, an
-               denen noch gebaut wird
+     lehrer    { std: 2, buch: "S. 20, Nr. 4", heft: "S. 7, Nr. 1", bett: "Thema bei Bettermarks", anfassen: [Name, Seite] },
+               std nur bei Kacheln, an denen noch gebaut wird. anfassen ist Material, das man vorher basteln oder drucken muss.
    Eine Kachel mit leeren schritte heißt „Kommt bald“ und lässt sich nicht öffnen. */
 const REISE = o => {
   const T = THEMEN[o.thema];
@@ -205,6 +205,7 @@ const REISE = o => {
       l.buch && "Buch " + l.buch,
       l.heft && "Arbeitsheft " + l.heft,
       l.bett && "Bettermarks: " + l.bett,
+      l.anfassen && `Zum Anfassen: <a href="${l.anfassen[1]}">${l.anfassen[0]}</a>`,
     ];
     return `${Z.length > 1 ? `<div class="mr-direkt"><p><b>Du brauchst nur einen Teil?</b> Tippe ihn an:</p><p class="knoepfe">${Z.map(([w, s]) => `<button type="button" class="hell" data-zu="${s}">${w}</button>`).join("")}</p></div>` : ""}${k.stunden ? `<div class="mr-direkt"><p><b>Stunden in dieser Kachel:</b></p>${wahl(n, j)}</div>` : ""}${L.some(Boolean) ? `<p class="mr-lehrer"><b>Für Lehrkräfte:</b> ${L.filter(Boolean).join(" · ")}</p>` : ""}`;
   }

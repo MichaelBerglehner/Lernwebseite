@@ -1131,16 +1131,16 @@ b.ham {
   background: #fff;
 }
 
-/* Dekas Zählwerk: Räder mit den Ziffern 0 bis 9, in der Mitte steht die Zahl */
+/* Dekas Zählwerk: Räder mit den Ziffern 0 bis 9, in der Mitte steht die Zahl. */
 .ma-zaehlwerk {
   position: relative;
   display: flex;
   gap: 7px;
   width: fit-content;
-  padding: 11px 30px;
+  padding: 12px 32px 5px;
   border: 4px solid var(--ink);
   border-radius: 18px;
-  background: #fffdf3;
+  background: #1b6d8c;
 }
 
 /* Zwei Pfeile zeigen auf die Zeile zum Ablesen */
@@ -1148,10 +1148,10 @@ b.ham {
 .ma-zaehlwerk::after {
   content: "";
   position: absolute;
-  top: calc(50% - 9px);
-  left: 8px;
+  top: calc(50% - 22px);
+  left: 9px;
   border: 9px solid transparent;
-  border-left: 13px solid #e8483b;
+  border-left: 13px solid #fff;
 }
 
 .ma-zaehlwerk::after {
@@ -1163,6 +1163,14 @@ b.ham {
 .ma-rad {
   display: grid;
   gap: 6px;
+}
+
+.ma-rad small {
+  color: #fff;
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.2;
+  text-align: center;
 }
 
 .ma-rad .fenster {
@@ -1189,13 +1197,12 @@ b.ham {
 
 .ma-rad.tausender .fenster {
   background: linear-gradient(
-    #0f4a61,
-    #1b6d8c 30%,
-    #2c8db2 50%,
-    #1b6d8c 70%,
-    #0f4a61
+    #c5c0b0,
+    #f1ede0 30%,
+    #fffdf6 50%,
+    #f1ede0 70%,
+    #c5c0b0
   );
-  color: #fff;
 }
 
 .ma-rad [role="spinbutton"] {
@@ -1219,7 +1226,7 @@ b.ham {
 
 .ma-rad .fenster.bewegt {
   border-color: #e8483b;
-  box-shadow: 0 0 0 3px #e8483b;
+  box-shadow: 0 0 0 4px #e8483b;
 }
 
 /* Die nächste Ziffer kommt von oben, beim Zurückdrehen kommt sie von unten */
@@ -1871,7 +1878,7 @@ b.ham {
   }
 
   .ma-zaehlwerk {
-    padding-block: 7px;
+    padding-block: 8px 3px;
   }
 
   .ma-rad .fenster {
@@ -2311,6 +2318,11 @@ b.ham {
 
   .ma-gruppen section {
     padding-inline: 8px;
+  }
+
+  .inhalt .ma-gruppen button {
+    padding-inline: 8px;
+    font-size: 14px;
   }
 
   /* Feld und Knopf nebeneinander */

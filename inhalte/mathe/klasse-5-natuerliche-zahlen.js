@@ -127,7 +127,7 @@
             was: "zaehlwerk",
             titel: "Dekas Zählwerk",
             min: 10,
-            info: "Vier Räder mit den Ziffern 0 bis 9. Habt ihr in der Schule das echte aus dem 3D-Drucker? Dann dreh es mit!",
+            info: "Vier Räder mit den Ziffern 0 bis 9. Achte darauf, wann sich mehr als eines dreht.",
           },
           { art: "training", was: "nachbarn", titel: "Vorgänger und Nachfolger", min: 10, info: STERNE },
           {

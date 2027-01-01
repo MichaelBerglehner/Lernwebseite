@@ -1,7 +1,6 @@
 /* Werkstätten zum Entdecken für „Natürliche Zahlen“, Klasse 5, Abschnitt 1 (Strahlsund), zweiter Teil:
    groesste     Ham Ster überbieten: Gibt es eine größte Zahl?          (1.1 Natürliche Zahlen)
    zaehlwerk    Vier Räder mit Ziffern drehen: Nachfolger, Vorgänger     (1.1 Natürliche Zahlen)
-                Dasselbe Zählwerk gibt es für den 3D-Drucker, siehe zaehlwerk.html.
    muster       Muscheln im Winkel weiterlegen, Bild 10 ausrechnen      (1.3 Zahlenfolgen)
    tuersteher   Deka lässt nicht jede Zahl an Bord: Welche Regel gilt?   (1.4 Zahlenmengen)
    schwarm      Ein Schwarm ist fünf Sekunden lang zu sehen             (1.7 Schätzen) */
@@ -156,7 +155,7 @@
           hand
             ? `<button type="button" data-rad="${i}" data-d="${d}" aria-label="${name} ${was}">${zeichen}</button>`
             : "";
-        return `<div class="ma-rad${i ? "" : " tausender"}">${knopf(1, "▲", "eine Ziffer weiter")}<div class="fenster" data-rad="${i}"${hand ? ` role="spinbutton" tabindex="0" aria-label="${name}" aria-valuemin="0" aria-valuemax="9"` : ""}></div>${knopf(-1, "▼", "eine Ziffer zurück")}</div>`;
+        return `<div class="ma-rad${i ? "" : " tausender"}">${knopf(1, "▲", "eine Ziffer weiter")}<div class="fenster" data-rad="${i}"${hand ? ` role="spinbutton" tabindex="0" aria-label="${name}" aria-valuemin="0" aria-valuemax="9"` : ""}></div>${knopf(-1, "▼", "eine Ziffer zurück")}<small aria-hidden="true">${"THZE"[i]}</small></div>`;
       },
     ).join("")}</div>`;
     const F = [...el.querySelectorAll(".fenster")];

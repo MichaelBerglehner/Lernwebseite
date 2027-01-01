@@ -749,6 +749,23 @@ def karte(h, K):
     h.soll("★ 0" in g.locator(".mr-summe").inner_text() and g.evaluate("localStorage.length") == 0, "nicht alles gelöscht")
 
 
+def zum_anfassen(h, K):
+    """Seiten mit Material zum Anfassen: verlinkt, nichts ragt hinaus, alle Dateien sind da"""
+    h.wo = "zum Anfassen"
+    S = {st["lehrer"]["anfassen"][1] for k in K for st in stunden(k) if "anfassen" in st.get("lehrer", {})}
+    for s in S:
+        h.g.goto("file://" + SEITE + s)
+        h.g.wait_for_timeout(200)
+        h.soll(h.g.evaluate("document.documentElement.scrollWidth <= innerWidth"), f"{s}: zu breit")
+        h.soll(h.g.evaluate("[...document.images].every(b => b.naturalWidth)"), f"{s}: Bild fehlt")
+        L = h.g.evaluate("[...document.querySelectorAll('main a')].map(a => a.getAttribute('href'))")
+        fehlt = [a for a in L if not a.startswith("http") and not os.path.exists(SEITE + a.split("#")[0])]
+        h.soll(not fehlt, f"{s}: {fehlt} fehlt")
+        ordner = "druckteile/" + s.removesuffix(".html")
+        D = {f"{ordner}/{d}" for d in os.listdir(SEITE + ordner)} if os.path.isdir(SEITE + ordner) else set()
+        h.soll(D <= set(L), f"{s}: {D - set(L)} ist nicht verlinkt")
+
+
 SPRUNG = {
     "Entdecken": "entdecken",
     "Video": "kino",
@@ -795,6 +812,7 @@ with sync_playwright() as p:
     ALLE = json.loads(g.evaluate("JSON.stringify(THEMEN.nat.kapitel)"))
     if not NUR:
         karte(h, ALLE)
+        zum_anfassen(h, ALLE)
     for i, k in enumerate(ALLE, 1):
         if not fertig(k) or any(s["art"] == "film" for s in stunden(k)[0]["schritte"]):
             continue  # hier wird noch gebaut

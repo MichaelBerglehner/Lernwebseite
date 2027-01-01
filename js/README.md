@@ -147,6 +147,8 @@ Pythia versteht echtes Python, aber ohne Installation und ohne Internet: Alles h
 
 **Hefteintrag, Video oder mehr Übung?** Nicht jede Stunde hat alles. Einen Hefteintrag gibt es dort, wo im Schulbuch ein Merkkasten steht. Gehört der Eintrag zu zwei Kacheln, steht bei der anderen `eintrag: 2`, also die Nummer der Kachel, in der er zu finden ist. Von den Übungen aus führt dann ein Knopf dorthin.
 
+**Etwas zum Anfassen:** Gehört zu einer Stunde Material aus dem 3D-Drucker, steht bei `lehrer` zusätzlich `anfassen: ["Zählwerk aus dem 3D-Drucker", "zaehlwerk.html"]`. Der Link erscheint auf der Startseite der Stunde unter „Für Lehrkräfte“.
+
 **Neue Übung:** In `uebungen-….js` mit `TRAINING.neu("kürzel", { titel, stufen: [f1, f2, f3] })` anmelden. Jede der drei Funktionen liefert eine Aufgabe mit neuen Zahlen. Oben in `training.js` steht, was eine Aufgabe enthalten kann. Danach in `tests/mathe-uebungen.js` eintragen, wie man sie nachrechnet.
 
 **Typischer Fehler mit eigenem Tipp:** In der Aufgabe bei `x` eine Zeile ergänzen: `[falsche Antwort, "Tipp"]`.
