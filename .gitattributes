@@ -1,0 +1,2 @@
+# Haben Mathematik und Informatik in derselben Anleitung eine Zeile ergänzt, bleiben beide Zeilen stehen
+*.md merge=union

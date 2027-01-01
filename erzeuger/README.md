@@ -6,6 +6,7 @@ Mit diesen Programmen hat Claude die Bilder, Arbeitsblätter, Excel-Dateien und 
 
 | Dateien | Was entsteht? |
 | --- | --- |
+| `veroeffentlichen.py` | Erzeugt nichts, sondern bringt die Branches `Informatik` und `Mathematik` auf die Webseite und führt sie vorher mit `main` zusammen |
 | `bau-….py` | Inhalte, QR-Codes und Arbeitsblätter eines Moduls. Die Texte stehen in `modul-….py`, die Tipps in `hilfen.py`. Mit Zahlen dahinter werden nur diese Arbeitsblätter gedruckt, mit `0` gar keines (Module 1.4, 1.6 und 1.9). |
 | `training-mathe/m1-….py`, `m2-….py` | Üben für die Mathematikprüfung, eine Datei je Kachel, mit allen Zeichnungen. `gemeinsam.py` enthält die Helfer. |
 | `training-it….py` | IT-Training mit Zeichnungen |

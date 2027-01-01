@@ -122,6 +122,11 @@ Es gibt kein Programm, das vorher laufen muss: Was in den Dateien steht, ist gen
 
 **Etwas rückgängig machen:** GitHub speichert jede Version. In der Datei oben rechts auf **History** klicken, die ältere Fassung öffnen und ihren Inhalt übernehmen.
 
+**Drei Branches:** Oben links auf GitHub steht, welche Fassung du gerade siehst.
+
+- `main` ist die Webseite. Änderst du selbst etwas, dann hier.
+- `Informatik` und `Mathematik` sind zwei Baustellen. Dort arbeiten zwei Chats gleichzeitig, ohne sich zu stören. Auf der Webseite erscheint davon erst etwas, wenn es auf `main` kommt. Das erledigt [`erzeuger/veroeffentlichen.py`](erzeuger/veroeffentlichen.py), dort steht auch, wie.
+
 **Der Stand vor dem Aufräumen** am 28. Dezember 2026 ist [hier](https://github.com/MichaelBerglehner/Lernwebseite/tree/c5b7064) weiter vollständig zu sehen.
 
 ## Wichtig
