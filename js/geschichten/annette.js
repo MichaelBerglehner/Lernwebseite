@@ -165,11 +165,11 @@ const ANNETTE = (() => {
       });
     },
 
-    ziel: n => `Damit „${PLAETZE[n].name}“ ans Netz kommt`,
+    ziel: n => `Damit „${PLAETZE[n - 1].name}“ ans Netz kommt`,
 
     lohn(n, G) {
       const z = G.zaehl();
-      const p = PLAETZE[n];
+      const p = PLAETZE[n - 1];
       return [
         `<img src="${B}${p.bild}.svg" alt="">`,
         `<b>${p.name} ist angeschlossen!</b> ${z == N ? "Alle vierzehn Plätze hängen am Netz. Drück in der Übersicht auf „Ping!“" : `Die erste Nachricht von dort: „${p.antwort}“ Jetzt ${z == 1 ? "ist ein Platz" : `sind ${z} Plätze`} im Netz.`}`,

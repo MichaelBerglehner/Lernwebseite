@@ -38,6 +38,7 @@ MODULE = {
     "i241": "2.4.1 Murmelbahn",
     "i242": "2.4.2 Filomena spinnt",
     "i246": "2.4.6 Edi erfindet",
+    "i251": "2.5.1 Meer Netz",
     "i261": "2.6.1 Pythia versteht dich",
     "i281": "2.8.1 Grafik",
     "i284": "2.8.4 Justina will zum Mond",
