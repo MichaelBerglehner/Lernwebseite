@@ -70,7 +70,7 @@ const DATENWERKSTATT = (el, s, { gut = () => {}, ort, merke: merkeFrei } = {}) =
     <section class="dw-mitte">
       <nav class="dw-leiste" aria-label="Datenwerkstatt">
         <div class="dw-teile">${TEILE.map(t => `<button type="button" data-teil="${t}" aria-pressed="false">${svg(D.TEILE[t].bild)}<span>${D.TEILE[t].name}</span></button>`).join("")}</div>
-        <div class="dw-ablauf"><button type="button" data-a="zurueck" title="Rückgängig" aria-label="Rückgängig" disabled>${svg(zeichen.zurueck)}</button>${s.frei ? "" : `<button type="button" data-a="vorn" title="Von vorn" aria-label="Von vorn">${svg(zeichen.vorn)}</button>`}</div>
+        <div class="dw-ablauf"><button type="button" data-a="zurueck" title="Rückgängig" aria-label="Rückgängig" disabled>${svg(zeichen.zurueck)}</button>${s.frei || s.pruefung ? "" : `<button type="button" data-a="vorn" title="Von vorn" aria-label="Von vorn">${svg(zeichen.vorn)}</button>`}</div>
       </nav>
       <div class="dw-raum"></div>
       <div class="dw-meldung" role="status" hidden></div>
@@ -81,12 +81,12 @@ const DATENWERKSTATT = (el, s, { gut = () => {}, ort, merke: merkeFrei } = {}) =
   W.melde = (t, art = "") => {
     if (t instanceof Error) {
       if (!t.satz) throw t;
-      [t, art] = [t.satz + (t.tipp ? ` <small>${esc(t.tipp)}</small>` : ""), "nein"];
+      [t, art] = [t.satz + (t.tipp && !s.pruefung ? ` <small>${esc(t.tipp)}</small>` : ""), "nein"];
     }
     meldung.hidden = !t;
     meldung.className = "dw-meldung " + art;
     meldung.innerHTML = t
-      ? `<img src="bilder/daten/kopf-debbie.svg" alt=""><p>${t}</p><button type="button" aria-label="Meldung schließen">×</button>`
+      ? `<img src="${DATENSTAND.bild("kopf-debbie")}" alt=""><p>${t}</p><button type="button" aria-label="Meldung schließen">×</button>`
       : "";
   };
   // Nachfragen, bevor etwas verloren geht

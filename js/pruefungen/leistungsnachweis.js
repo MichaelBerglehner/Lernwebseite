@@ -23,7 +23,8 @@
      art, merk    Kennzeichen der Dateien und Name im Speicher des Tabs
      roh          Felder der Aufgaben, die keine Texte sind
      arten        weitere Arten von Aufgaben: { name: { zeichne(Element, Aufgabe, { ort, nr, antwort, geaendert, fest }),
-                  ok(Aufgabe, Antwort), fertig(Aufgabe, Antwort): ja oder nein, auch [beantwortet, Fragen] } }
+                  ok(Aufgabe, Antwort), fertig(Aufgabe, Antwort): ja oder nein, auch [beantwortet, Fragen] oder
+                  [beantwortet, Fragen, "angefangen"]: So heißt es dann in der Übersicht vor dem Abgeben } }
      beilagen     was neben den Fragen steht: { programm: ["Klasse", (Element, Gruppe, Aufgabe) => …] }
      vorher(x)    lädt alles, was die Prüfung braucht
      bildVon(Name) Adresse eines Bildes, sonst zählen nur die Bilder in der Datei
@@ -313,7 +314,7 @@ const LEISTUNGSNACHWEIS = (() => {
     }
 
     function nummern() {
-      wurzel.querySelectorAll("nav button").forEach((b, i) => {
+      wurzel.querySelectorAll(":scope > header nav button").forEach((b, i) => {
         const [m, v] = stand(i);
         b.className = m == v ? "voll" : m ? "teil" : "";
         b.setAttribute(
@@ -328,8 +329,8 @@ const LEISTUNGSNACHWEIS = (() => {
     /* ---------- Abgeben ---------- */
     function abgabe(el, datei) {
       const L = S.map((s, i) => {
-        const [m, v] = stand(i);
-        const t = m == v ? "bearbeitet" : m ? `${m} von ${v} beantwortet` : "noch leer";
+        const [m, v, wort] = stand(i);
+        const t = m == v ? "bearbeitet" : m ? wort || `${m} von ${v} beantwortet` : "noch leer";
         return `<li class="${m == v ? "voll" : m ? "teil" : ""}"><button type="button" data-n="${i}"><b>${i + 1}</b><span>${s.titel}</span><i>${t}</i></button></li>`;
       }).join("");
       el.innerHTML = `<div class="bp-ende"><ol>${L}</ol><div class="bp-rechts">${

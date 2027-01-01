@@ -20,12 +20,14 @@
      ziele: [{ t: "…", tipp: "…", kabel: … }]      siehe pruefen.js
      loesung: n => { … }           baut die Lösung ein. Die Tests rechnen damit jede Aufgabe nach, und der letzte Tipp benutzt sie
      ende: "…"                     Satz, wenn alles erledigt ist
-     frei: true }                  ohne Ziele, zum Ausprobieren */
+     frei: true                    ohne Ziele, zum Ausprobieren
+     pruefung: true }              für Leistungsnachweise: ohne „Von vorn“ und ohne Erklärungen hinter den Befehlen */
 const NETZSTAND = {
   sterne: {}, // "Titel der Stunde" + Nummer des Schritts: schon gelöst
   netz: {}, // zuletzt gebautes Netz je Schritt, solange die Seite offen ist
   tempo: 1,
   merken: () => {}, // setzt js/geschichten/annette.js ein
+  bild: null, // in einem Leistungsnachweis stecken die Gesichter in der Datei: Name => Adresse
 };
 {
   const VERSION = (document.currentScript?.src.match(/\?.*$/) || [""])[0];

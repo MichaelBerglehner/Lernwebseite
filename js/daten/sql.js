@@ -1772,7 +1772,8 @@
 
   D.stuecke = stuecke;
   D.SQLWORTE = WORTE;
-  D.plan = t => new Leser(t).alle();
+  // Text wird zum Plan. Statt des Textes geht überall auch ein fertiger Plan, das braucht die Korrekturhilfe
+  D.plan = t => (typeof t == "string" ? new Leser(t).alle() : D.kopie(t));
   // Führt alle Befehle aus. Geht einer schief, bleibt die Datenbank, wie sie vorher war
   D.sql = (bank, t) => {
     const B = D.plan(t);

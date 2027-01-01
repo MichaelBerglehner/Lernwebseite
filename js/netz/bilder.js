@@ -3,10 +3,12 @@
 {
   const VERSION =
     typeof document == "undefined" ? "" : (document.currentScript?.src.match(/\?.*$/) || [""])[0];
+  const stelle = n =>
+    (typeof NETZSTAND != "undefined" && NETZSTAND.bild?.(n)) || `bilder/netz/${n}.svg${VERSION}`;
   const S = 'stroke="#11181b" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"';
   const gesicht = (o, x, y, b) =>
     o.wer && o.an !== false
-      ? `<image href="bilder/netz/kopf-${o.wer}.svg${VERSION}" x="${x - b / 2}" y="${y - b / 2}" width="${b}" height="${b}"/>`
+      ? `<image href="${stelle("kopf-" + o.wer)}" x="${x - b / 2}" y="${y - b / 2}" width="${b}" height="${b}"/>`
       : "";
   const schirm = o => (o.an === false ? "#4a5a63" : "#d8f3ff");
   const led = (x, y, an = true, f = "#3ddc4b") =>

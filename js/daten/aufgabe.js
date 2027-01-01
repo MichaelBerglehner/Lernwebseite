@@ -15,11 +15,14 @@
      ziele: [{ t: "…", tipp: "…", abfrage: "SELECT …" }]      siehe pruefen.js
      loesung: W => { … }           baut die Lösung ein. Die Tests rechnen damit jede Aufgabe nach, und der letzte Tipp benutzt sie
      ende: "…"                     Satz, wenn alles erledigt ist
-     frei: true }                  ohne Ziele, zum Ausprobieren */
+     frei: true                    ohne Ziele, zum Ausprobieren
+     pruefung: true }              für Leistungsnachweise: Debbie nennt nur den Fehler, ohne Tipp und ohne Hinweise. Die Knöpfe
+                                   „Von vorn“ und „Drucken“ fehlen */
 const DATENSTAND = {
   sterne: {}, // "Titel der Stunde" + Nummer des Schritts: schon gelöst
   arbeit: {}, // zuletzt bearbeitete Datenbank je Schritt, solange die Seite offen ist
   merken: () => {}, // setzt js/geschichten/abe.js ein
+  bild: n => `bilder/daten/${n}.svg`, // in einem Leistungsnachweis stecken die Bilder in der Datei
 };
 {
   const VERSION = (document.currentScript?.src.match(/\?.*$/) || [""])[0];
