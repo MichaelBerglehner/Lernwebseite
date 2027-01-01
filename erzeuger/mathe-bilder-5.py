@@ -1,0 +1,277 @@
+"""Bilder für Mathematik, Klasse 5: Seekarte, Schiff, Dinge zum Packen und Titelbilder der Kacheln.
+
+Aufruf im Ordner der Webseite: python3 erzeuger/mathe-bilder-5.py               alle
+                               python3 erzeuger/mathe-bilder-5.py karte nat-2   nur diese Bilder
+
+Ergebnis: bilder/mathe/*.svg
+Die Crew und die kurzen Namen (P, L, ci …) kommen aus mathe-figuren.py.
+Die Überschrift einer Kachel verdeckt den oberen Teil des Bildes. Wichtiges steht deshalb unten.
+"""
+
+# ruff: noqa: F821 (viele Namen kommen erst beim Laden von mathe-figuren.py dazu)
+import importlib.util
+import math
+import random
+import sys
+from pathlib import Path
+
+_s = importlib.util.spec_from_file_location("figuren", Path(__file__).with_name("mathe-figuren.py"))
+_m = importlib.util.module_from_spec(_s)
+_s.loader.exec_module(_m)
+globals().update({k: v for k, v in vars(_m).items() if not k.startswith("__")})
+
+ORDNER = Path("bilder/mathe")
+BILDER = {}
+
+MEER, MEER_D, MEER_H = "#8fd3ef", "#63b9de", "#c4eafa"
+SAND, SAND_D = "#f6dfa4", "#e3c27a"
+GRUEN, GRUEN_D = "#8ccf6a", "#4f9a3a"
+ROT, GOLD, HOLZ, HOLZ_D = "#e8483b", "#ffd21f", "#c98a4b", "#9a6330"
+STEIN, STEIN_D = "#b9c4ca", "#8b999f"
+
+
+def bild(name, b, h):
+    def tu(f):
+        BILDER[name] = (f, b, h)
+        return f
+
+    return tu
+
+
+def txt(x, y, t, g=24, farbe=INK, anker="middle", extra=""):
+    return f'<text x="{x}" y="{y}" font-family="Poppins,Verdana,sans-serif" font-weight="700" font-size="{g}" text-anchor="{anker}" fill="{farbe}"{extra}>{t}</text>'
+
+
+def flaeche(d, farbe):
+    return f'<path d="{d}" fill="{farbe}"/>'
+
+
+def wellen(x0, x1, y, farbe=MEER_H, schritt=34, sw=4):
+    d = f"M{x0} {y}"
+    for _ in range(int((x1 - x0) / schritt)):
+        d += f"q{schritt / 4} -7 {schritt / 2} 0t{schritt / 2} 0"
+    return L(d, sw, farbe)
+
+
+def palme(x, y, k=1.0, kokos=True):
+    s = rohr("M0 0Q6 -34 -4 -70", HOLZ, 15)
+    for d in (
+        "M-4 -70Q-34 -92 -58 -66Q-36 -70 -4 -66Z",
+        "M-4 -70Q24 -96 50 -70Q28 -72 -4 -66Z",
+        "M-4 -70Q-30 -62 -42 -34Q-22 -52 -2 -64Z",
+        "M-4 -70Q22 -64 34 -36Q14 -54 -4 -64Z",
+        "M-4 -72Q-8 -100 14 -110Q6 -92 0 -68Z",
+    ):
+        s += P(d, GRUEN_D, 4)
+    if kokos:
+        s += ci(-9, -62, 6, HOLZ_D, 3) + ci(3, -60, 6, HOLZ_D, 3)
+    return an(x, y, k, s)
+
+
+def kranich(x, y, k=1.0, spiegeln=False):
+    """Ein Kranich steht im Wasser, schaut nach links. Der Punkt ist zwischen den Füßen"""
+    s = L("M-5 0V-36M7 0V-36", 3.6)
+    s += P("M-22 -48C-14 -66 18 -68 34 -50C44 -44 46 -32 40 -28C30 -36 4 -32 -10 -38C-18 -40 -24 -42 -22 -48Z", STEIN, 4)
+    s += L("M26 -44Q38 -38 42 -24M18 -42Q30 -34 32 -22", 4, "#4a555c")
+    s += rohr("M-16 -50C-32 -62 -12 -82 -26 -98", "#dfe6ea", 11)
+    s += ell(-28, -102, 9, 7, "#4a555c", 3.4) + P("M-36 -103L-58 -98L-36 -97Z", "#f2c14e", 3) + ci(-29, -103, 1.8, "#fff", 0)
+    s += L("M-33 -109Q-27 -112 -21 -108", 5, ROT)
+    return Gr(f"translate({x} {y}) scale({-k if spiegeln else k} {k})", s)
+
+
+def flug(x, y, k=1.0):
+    """Ein fliegender Kranich aus der Ferne"""
+    return an(x, y, k, L("M-16 -7Q-8 -12 0 0Q8 -12 16 -7", 4.4, "#31424c"))
+
+
+# ================= Das Schiff =================
+def schiff(crew=True):
+    s = P("M-118 -44H122L98 2Q92 12 78 12H-82Q-98 12 -104 -4Z", ROT, 5)
+    s += L("M-110 -24H112", 5, "#fff") + flaeche("M-100 -4L-96 4Q-92 10 -82 10H78Q90 10 95 2L98 -4Z", "#a5140d")
+    s += r(-44, -96, 76, 54, "#fff", 5, 6) + r(-34, -84, 24, 20, MEER_H, 4, 4) + r(-2, -84, 24, 20, MEER_H, 4, 4)
+    s += P("M-52 -96H40L34 -108H-46Z", BLAU_D, 4.6)
+    s += r(-18, -146, 30, 40, GOLD, 5, 4) + L("M-10 -134H5M-2.5 -141.5V-126.5M-10 -118H5", 4)
+    s += L("M78 -44V-168", 6) + L("M78 -44V-168", 2, HOLZ)
+    s += P("M78 -166L128 -152L78 -136Z", "#fff", 4) + txt(95, -146, "∞", 20)
+    s += L("M78 -160L-4 -108", 2.4)
+    if crew:
+        s = (
+            an(-78, -42, 0.3, deka("jubelt"))
+            + an(54, -42, 0.3, ham("jubelt"))
+            + s
+            + an(-3, -145, 0.24, alba("zeigt"))
+        )
+    return s
+
+
+@bild("schiff", 270, 214)
+def _():
+    return an(126, 196, 1, schiff())
+
+
+# ================= Muschel, Beutel, Kiste =================
+@bild("muschel", 40, 36)
+def _():
+    s = P("M20 33C6 30 2 18 6 9C12 3 28 3 34 9C38 18 34 30 20 33Z", "#ffd9c4", 3)
+    return s + L("M20 31V7M20 31L10 9M20 31L30 9", 2, "#d98a6a")
+
+
+@bild("beutel", 56, 62)
+def _():
+    s = P("M14 22C2 34 2 58 28 58C54 58 54 34 42 22Z", "#e9c48c", 3.6) + P("M14 22Q10 8 18 6Q28 12 38 6Q46 8 42 22Z", "#e9c48c", 3.6)
+    return s + L("M12 22H44", 5, "#a5140d") + txt(28, 48, "10", 18)
+
+
+@bild("kiste", 84, 70)
+def _():
+    s = r(5, 12, 74, 52, HOLZ, 4, 4) + L("M5 30H79M5 47H79", 3) + r(5, 8, 74, 12, "#dca466", 4, 3)
+    return s + r(24, 27, 36, 24, "#fffdf5", 3, 4) + txt(42, 45, "100", 17)
+
+
+# ================= Seekarte =================
+def insel(x, y, b, h, farbe=SAND, rand=True):
+    s = f'<ellipse cx="{x}" cy="{y + 6}" rx="{b + 16}" ry="{h + 12}" fill="{MEER_H}"/>' if rand else ""
+    return s + P(
+        f"M{x - b} {y}C{x - b} {y - h * 0.9} {x - b * 0.4} {y - h} {x} {y - h * 0.94}C{x + b * 0.5} {y - h * 1.06} {x + b} {y - h * 0.6} {x + b} {y}"
+        f"C{x + b} {y + h * 0.8} {x + b * 0.4} {y + h} {x} {y + h * 0.92}C{x - b * 0.5} {y + h * 1.04} {x - b} {y + h * 0.7} {x - b} {y}Z",
+        farbe,
+        4,
+    )
+
+
+def karte_inseln():
+    s = ""
+    # 1 Strahlsund: Backsteingiebel, Steg mit Strichen, Kraniche
+    s += insel(140, 318, 88, 42) + P("M82 306Q112 286 150 290Q196 294 214 312Q190 330 140 330Q96 328 82 306Z", GRUEN, 0)
+    s += P("M100 306V250L113 236L126 250L139 226L152 250L165 236L178 250V306Z", "#c9573e", 4)
+    s += r(128, 276, 22, 30, "#7a2d1f", 3.4, 10) + "".join(ci(x, 262, 5, "#ffe9c9", 3) for x in (113, 139, 165))
+    s += L("M196 334H272", 14) + L("M196 334H272", 7, HOLZ)
+    s += L("M206 324V344M222 327V341M238 324V344M254 327V341M270 324V344", 3.4)
+    s += kranich(236, 372, 0.44) + kranich(266, 382, 0.36, True)
+    # 2 Röm: Leuchtturm und Torbogen
+    s += insel(300, 150, 78, 34)
+    s += flaeche("M262 62L180 30V74Z", "#fff6c2") + flaeche("M284 62L366 34V76Z", "#fff6c2")
+    s += P("M254 146L260 72H286L292 146Z", "#fff", 4) + flaeche("M257.5 124L259 104H287.5L289 124ZM260.5 88L261.5 76H285L286 88Z", ROT)
+    s += P("M254 146L260 72H286L292 146Z", "none", 4) + r(258, 52, 30, 20, GOLD, 4, 3) + P("M254 52H292L273 34Z", ROT, 4)
+    s += P("M312 150V104H366V150H352V132Q339 116 326 132V150Z", STEIN, 4) + r(306, 92, 66, 16, "#dfe6ea", 4, 2) + txt(339, 105, "XIV", 13)
+    # 3 Summatra: Vulkan und Palmen
+    s += insel(478, 322, 92, 42, GRUEN)
+    s += P("M430 310L470 232Q480 226 492 232L534 310Q480 326 430 310Z", STEIN_D, 4) + P("M461 250L470 232Q480 226 492 232L501 249Q490 258 481 249Q470 258 461 250Z", ROT, 3.6)
+    s += L("M482 214V186M468 200H496", 8) + L("M482 214V186M468 200H496", 3.4, GOLD)
+    s += palme(412, 330, 0.62) + palme(552, 334, 0.56)
+    # 4 Malediven: eine Insel als Malpunkt, zwei als Geteiltpunkte
+    for x, y, k in ((612, 142, 26), (694, 112, 21), (694, 170, 21)):
+        s += f'<ellipse cx="{x}" cy="{y + 4}" rx="{k + 17}" ry="{k * 0.72 + 13}" fill="#b6f0e6"/>' + ell(x, y, k, k * 0.72, SAND, 4)
+    s += palme(612, 144, 0.46) + palme(694, 112, 0.34, False) + palme(694, 170, 0.34, False)
+    # 5 Kap Hoch: steile Felsen mit Fahne
+    s += insel(800, 334, 84, 34, GRUEN_D)
+    s += P("M746 326L764 250L782 262L800 190L822 216L836 262L856 326Q800 344 746 326Z", STEIN, 4)
+    s += L("M800 190L792 236L806 262M782 262L788 296M836 262L824 290", 3, STEIN_D)
+    s += L("M800 192V138", 5) + P("M800 138H748L758 152L748 166H800Z", "#fff", 4) + txt(779, 159, "2⁴", 18)
+    # 6 Kombinesien: drei Inseln, die Wege verzweigen sich
+    s += L("M896 142L956 100M896 142L956 152M896 142L942 200", 4, "#fff", ' stroke-dasharray="2 9"')
+    s += insel(890, 142, 32, 22) + insel(968, 98, 27, 17) + insel(972, 152, 27, 17) + insel(950, 204, 27, 17)
+    s += palme(890, 146, 0.52)
+    for x, y, f in ((968, 96, ROT), (972, 150, GOLD), (950, 202, "#2b6ca3")):
+        s += L(f"M{x} {y}V{y - 34}", 4) + P(f"M{x} {y - 34}L{x + 22} {y - 26}L{x} {y - 18}Z", f, 3.4)
+    # 7 Teilland: in gleiche Stücke geschnitten
+    s += f'<ellipse cx="1032" cy="330" rx="88" ry="52" fill="{MEER_H}"/>'
+    for a, b, f in ((0, 120, GRUEN), (120, 240, SAND), (240, 360, "#f9c2a0")):
+        p = lambda w, R=1: (1032 + 9 * math.cos(math.radians((a + b) / 2)) + R * 66 * math.cos(math.radians(w)), 322 + 6 * math.sin(math.radians((a + b) / 2)) + R * 36 * math.sin(math.radians(w)))
+        (mx, my), (x1, y1), (x2, y2) = p(0, 0), p(a), p(b)
+        s += P(f"M{mx:.1f} {my:.1f}L{x1:.1f} {y1:.1f}A66 36 0 0 1 {x2:.1f} {y2:.1f}Z", f, 4)
+    s += palme(1006, 322, 0.5) + palme(1066, 332, 0.42, False)
+    return s
+
+
+@bild("karte", 1160, 430)
+def _():
+    random.seed(5)
+    s = f'<rect width="1160" height="430" fill="{MEER}"/>'
+    for _i in range(34):
+        x, y = random.randint(10, 1120), random.randint(16, 420)
+        s += L(f"M{x} {y}q7 -6 14 0t14 0", 3, MEER_D)
+    weg = "M40 404C60 372 84 372 140 372C250 372 190 196 300 196C400 196 380 380 478 380C580 380 560 210 652 210C742 210 700 384 800 384C890 384 850 232 926 232C1000 232 960 384 1032 384C1110 384 1120 300 1122 212"
+    s += L(weg, 5, "#fff", ' stroke-dasharray="3 15"')
+    s += karte_inseln()
+    # Wegweiser ins Unendliche und Kompass
+    s += L("M1122 200V128", 9) + L("M1122 200V128", 4, HOLZ) + P("M1092 120H1136L1152 134L1136 148H1092Z", "#fff", 4) + txt(1116, 143, "∞", 26)
+    s += ci(62, 74, 36, "#fff", 4) + P("M62 44L70 74L62 104L54 74Z", ROT, 3) + P("M62 74L54 74L62 104L70 74Z", "#fff", 3) + txt(62, 34, "N", 16)
+    return s
+
+
+# ================= Titelbilder =================
+def himmel(b, h, horizont, oben="#d8f1fb"):
+    return f'<rect width="{b}" height="{h}" fill="{oben}"/><rect y="{horizont}" width="{b}" height="{h - horizont}" fill="{MEER}"/>' + L(f"M0 {horizont}H{b}", 4)
+
+
+@bild("nat-2", 780, 526)
+def _():
+    s = himmel(780, 526, 262)
+    for x, y, k in ((560, 148, 1), (604, 130, 0.9), (640, 150, 1), (690, 128, 0.8), (600, 176, 0.8), (720, 168, 0.9)):
+        s += flug(x, y, k)
+    s += wellen(20, 300, 300) + wellen(430, 760, 318) + wellen(100, 420, 492, MEER_D)
+    # Steg als Zahlenstrahl
+    for x in (70, 250, 430, 610):
+        s += r(x - 8, 396, 16, 70, HOLZ_D, 4, 2)
+    s += P("M0 372H712V404H0Z", HOLZ, 5) + P("M706 352L768 388L706 424Z", HOLZ, 5)
+    for i in range(0, 15):
+        x = 70 + i * 45
+        s += L(f"M{x} 372V{396 if i % 4 == 0 else 386}", 4.4 if i % 4 == 0 else 3)
+    for i, t in ((0, "0"), (4, "10"), (8, "20"), (12, "30")):
+        s += txt(70 + i * 45, 440, t, 34, "#fff", extra=f' stroke="{INK}" stroke-width="7" paint-order="stroke"')
+    s += kranich(162, 372, 1.05) + kranich(340, 372, 1.15, True) + kranich(610, 372, 1.1)
+    s += an(470, 372, 0.72, deka("zeigt"))
+    return s
+
+
+@bild("nat-5", 780, 526)
+def _():
+    s = f'<rect width="780" height="526" fill="#d8f1fb"/><rect y="200" width="780" height="120" fill="{MEER}"/>' + L("M0 200H780", 4)
+    s += wellen(10, 760, 236) + wellen(60, 700, 274, MEER_D)
+    s += P("M-10 316Q200 286 420 308Q620 326 790 296V540H-10Z", SAND, 5)
+    random.seed(3)
+    for _i in range(26):
+        x, y = random.randint(8, 772), random.randint(340, 515)
+        s += f'<circle cx="{x}" cy="{y}" r="2.6" fill="{SAND_D}"/>'
+    kiste = lambda x, y, k=1.0: an(x, y, k, BILDER["kiste"][0]())
+    beutel = lambda x, y, k=1.0: an(x, y, k, BILDER["beutel"][0]())
+    muschel = lambda x, y, k=1.0, w=0: an(x, y, k, BILDER["muschel"][0](), w)
+    s += kiste(30, 306, 1.7) + kiste(56, 196 + 8, 1.7)
+    s += beutel(248, 318, 1.6) + beutel(330, 326, 1.6) + beutel(290, 246, 1.6)
+    for x, y, w in ((476, 366, 8), (530, 350, -12), (584, 372, 20), (536, 396, -4)):
+        s += muschel(x, y, 1.35, w)
+    for x, t in ((110, "2"), (328, "3"), (548, "4")):
+        s += r(x - 34, 440, 68, 70, "#fffdf5", 5, 8) + txt(x, 494, t, 54)
+    s += an(700, 452, 1.02, ham("jubelt"))
+    return s
+
+
+@bild("nat-6", 780, 526)
+def _():
+    s = himmel(780, 526, 300)
+    random.seed(11)
+    for _i in range(46):
+        x = random.gauss(170, 78)
+        y = random.gauss(206, 34)
+        s += flug(round(max(24, x)), round(y), round(random.uniform(0.55, 0.9), 2))
+    s += wellen(20, 340, 336) + wellen(80, 420, 372, MEER_D) + wellen(20, 300, 410)
+    s += P("M330 440H800V540H330Z", STEIN, 5) + L("M330 474H800M420 440V474M540 440V474M660 440V474M370 474V526M480 474V526M600 474V526M720 474V526", 3.4, STEIN_D)
+    s += r(418, 340, 15, 104, HOLZ_D, 4, 2) + r(634, 340, 15, 104, HOLZ_D, 4, 2)
+    s += r(386, 226, 296, 150, "#21483a", 7, 12) + r(386, 226, 296, 150, "none", 7, 12)
+    s += txt(534, 276, "rund", 36, "#fff") + txt(534, 348, "4000", 76, GOLD)
+    s += an(730, 440, 0.9, Gr("scale(-1 1)", alba("zeigt")))
+    return s
+
+
+def svg_datei(inhalt, b, h):
+    return f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {b} {h}"><g stroke-linecap="round" stroke-linejoin="round">{inhalt}</g></svg>\n'
+
+
+if __name__ == "__main__":
+    nur = sys.argv[1:]
+    ORDNER.mkdir(parents=True, exist_ok=True)
+    for name, (f, b, h) in BILDER.items():
+        if not nur or name in nur:
+            (ORDNER / f"{name}.svg").write_text(svg_datei(f(), b, h), encoding="utf-8")
+            print(name)
