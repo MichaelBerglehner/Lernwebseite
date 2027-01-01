@@ -1149,13 +1149,7 @@
   content: none !important;
 }
 
-.dz-klasse .pk {
-  display: list-item;
-  width: auto;
-  height: auto;
-  padding: 2px 0;
-  border: 0;
-  background: none;
+.dz-klasse .dz-pk {
   text-decoration: underline;
   text-decoration-thickness: 2px;
   text-underline-offset: 3px;

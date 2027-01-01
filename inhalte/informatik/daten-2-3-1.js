@@ -422,4 +422,13 @@ const DATENBANKEN = {
     ],
   },
 };
+// Nach Kapitel 11: Gretas Hinweis ist eingetragen, Flederikes Uhrzeit ist verbessert, geratene Hinweise sind gelöscht
+DATENBANKEN.danach = () => {
+  const j = JSON.parse(JSON.stringify(DATENBANKEN.fall));
+  const H = j.tabellen.find(t => t.name == "HINWEISE");
+  H.zeilen = H.zeilen.filter(z => z[6] > 1);
+  H.zeilen.find(z => z[0] == 85)[2] = "04:30";
+  H.zeilen.push([103, "2026-06-17", "09:15", "Roseninsel", 31, "Zwischen den Rosen sonnt sich ein goldener Hahn.", 5]);
+  return j;
+};
 if (typeof module != "undefined") module.exports = DATENBANKEN;
