@@ -4,7 +4,9 @@
    strahl-lesen      Zahlen am Zahlenstrahl ablesen
    strahl-setzen     Zahlen am Zahlenstrahl eintragen
    vergleichen       kleiner, größer, gleich und ordnen
-   nachbarn          Vorgänger, Nachfolger, Mitte
+   nachbarn          Vorgänger und Nachfolger
+   dazwischen        Wie viele Zahlen liegen dazwischen? Wie viele Karten sind es?
+   mitte             Sprünge auf dem Zahlenstrahl und die Zahl genau in der Mitte
    stellen           Stellenwerttafel, Bündeln
    worte             Zahlen in Worten
    veraendern        an einer Stelle größer oder kleiner machen
@@ -256,19 +258,28 @@
     ],
   });
 
-  /* ---------- Vorgänger, Nachfolger, Mitte ---------- */
+  /* ---------- Vorgänger und Nachfolger ---------- */
+  const voll = "Pass auf, wenn ein ganzer Zehner, Hunderter oder Tausender voll wird.";
+  const grenze = stufe =>
+    // Zahlen, bei denen gern etwas schiefgeht: glatte und solche mit Neunen am Ende
+    aus(
+      stufe
+        ? [() => z(11, 99) * 10 ** z(3, 5), () => z(11, 989) * 10 ** z(2, 4) - 1, () => z(101, 9899) * 100]
+        : [
+            () => z(1, 9) * 1000,
+            () => z(1, 9) * 10000,
+            () => z(1, 9) * 1000 - 1,
+            () => z(11, 99) * 100,
+            () => z(11, 99) * 1000 - 1,
+            () => z(101, 999) * 10,
+          ],
+    )();
+
   neu("nachbarn", {
-    titel: "Nachbarn und Mitte",
+    titel: "Vorgänger und Nachfolger",
     stufen: [
       () => {
-        const n = aus([
-          () => z(1, 9) * 1000,
-          () => z(1, 9) * 10000,
-          () => z(1, 9) * 1000 - 1,
-          () => z(11, 99) * 100,
-          () => z(11, 99) * 1000 - 1,
-          () => z(101, 999) * 10,
-        ])();
+        const n = grenze(0);
         return {
           f: `Wie heißen die Nachbarn von <b>${de(n)}</b>?`,
           art: "zahlen",
@@ -276,7 +287,7 @@
             ["Vorgänger", n - 1],
             ["Nachfolger", n + 1],
           ],
-          h: "Der Vorgänger ist um 1 kleiner, der Nachfolger um 1 größer. Pass auf, wenn eine ganze Zehn, Hundert oder Tausend voll wird.",
+          h: `Der Vorgänger ist um 1 kleiner, der Nachfolger um 1 größer. ${voll}`,
           x: [
             [
               `${n + 1},${n - 1}`,
@@ -286,6 +297,157 @@
           l: `${de(n)} − 1 = ${de(n - 1)} und ${de(n)} + 1 = ${de(n + 1)}.`,
         };
       },
+      () => {
+        const n = grenze(1);
+        const r = aus([-1, 1]); // 1: der Nachfolger ist gegeben
+        return {
+          f: `Der ${r > 0 ? "Nachfolger" : "Vorgänger"} einer Zahl heißt <b>${de(n + r)}</b>. Wie heißt die Zahl, und wie heißt ihr ${r > 0 ? "Vorgänger" : "Nachfolger"}?`,
+          art: "zahlen",
+          felder: [
+            ["Zahl", n],
+            [r > 0 ? "Vorgänger" : "Nachfolger", n - r],
+          ],
+          h: `Der ${r > 0 ? "Nachfolger steht rechts" : "Vorgänger steht links"} von der Zahl. Geh also einen Schritt nach ${r > 0 ? "links" : "rechts"}. ${voll}`,
+          x: [
+            [
+              `${n + 2 * r},${n + 3 * r}`,
+              `Falsche Richtung: Der ${r > 0 ? "Nachfolger ist um 1 größer" : "Vorgänger ist um 1 kleiner"} als die Zahl selbst.`,
+            ],
+            [`${n + r},${n}`, `${de(n + r)} steht schon in der Aufgabe. Gesucht ist die Zahl daneben.`],
+          ],
+          l: `Die Zahl ist ${de(n + r)} ${r > 0 ? "−" : "+"} 1 = ${de(n)}. Noch ein Schritt weiter ${r > 0 ? "links" : "rechts"} steht ${de(n - r)}.`,
+        };
+      },
+      () => {
+        if (Math.random() < 0.55) {
+          const k = z(3, 7);
+          const gross = Math.random() < 0.5;
+          const r = aus([-1, 1]);
+          const n = gross ? 10 ** k - 1 : 10 ** (k - 1);
+          const stellig = ["drei", "vier", "fünf", "sechs", "sieben"][k - 3] + "stelligen";
+          return {
+            f: `Wie heißt der <b>${r > 0 ? "Nachfolger" : "Vorgänger"}</b> der <b>${gross ? "größten" : "kleinsten"} ${stellig}</b> Zahl?`,
+            a: n + r,
+            h: `Schreib zuerst die ${gross ? "größte" : "kleinste"} Zahl mit ${k} Stellen auf. ${gross ? "Sie besteht nur aus Neunen." : "Sie beginnt mit einer 1."}`,
+            x: [
+              [
+                n,
+                `${de(n)} ist die ${gross ? "größte" : "kleinste"} ${stellig.replace(/n$/, "")} Zahl. Gesucht ist ihr ${r > 0 ? "Nachfolger" : "Vorgänger"}.`,
+              ],
+              [
+                n - r,
+                `Falsche Richtung. Der ${r > 0 ? "Nachfolger ist um 1 größer" : "Vorgänger ist um 1 kleiner"}.`,
+              ],
+            ],
+            l: `Die ${gross ? "größte" : "kleinste"} ${stellig.replace(/n$/, "")} Zahl ist ${de(n)}. ${de(n)} ${r > 0 ? "+" : "−"} 1 = ${de(n + r)}.`,
+          };
+        }
+        if (Math.random() < 0.5) {
+          const n = z(3, 48) * 10 ** z(1, 2);
+          return {
+            f: `Zähle den Vorgänger und den Nachfolger von <b>${de(n)}</b> zusammen.`,
+            a: 2 * n,
+            h: `Schreib zuerst beide Nachbarn auf, dann zähle sie zusammen.`,
+            x: [[n, `Das ist die Zahl in der Mitte. Gesucht ist die Summe der beiden Nachbarn.`]],
+            l: `${de(n - 1)} + ${de(n + 1)} = ${de(2 * n)}. Das ist immer doppelt so viel wie die Zahl in der Mitte.`,
+          };
+        }
+        const n = z(2, 89) * 10 ** z(2, 4);
+        const r = aus([-1, 1]);
+        const name = r > 0 ? "Nachfolger" : "Vorgänger";
+        return {
+          f: `Wie heißt der ${name} vom ${name} von <b>${de(n - r)}</b>?`,
+          a: n + r,
+          h: `Geh zwei Schritte nach ${r > 0 ? "rechts" : "links"}. ${voll}`,
+          x: [[n, `Das war erst ein Schritt. Gesucht ist der ${name} davon.`]],
+          l: `Der ${name} von ${de(n - r)} ist ${de(n)}. Und der ${name} von ${de(n)} ist ${de(n + r)}.`,
+        };
+      },
+    ],
+  });
+
+  /* ---------- Wie viele Zahlen liegen dazwischen? ---------- */
+  const zwischen = (a, b, bild) => ({
+    f: `Wie viele natürliche Zahlen liegen zwischen <b>${de(a)}</b> und <b>${de(b)}</b>?`,
+    ...(bild ? { b: bild } : {}),
+    a: b - a - 1,
+    h: "Probier es zuerst mit kleinen Zahlen: Zwischen 1 und 5 liegen 2, 3 und 4. Das sind drei, nicht vier.",
+    x: [
+      [
+        b - a,
+        `${de(b)} − ${de(a)} = ${de(b - a)}. Da ist eine der beiden Zahlen aus der Aufgabe mitgezählt. Gesucht sind nur die dazwischen.`,
+      ],
+      [b - a + 1, "Jetzt hast du beide Zahlen aus der Aufgabe mitgezählt. Gesucht sind nur die dazwischen."],
+    ],
+    l: `${de(b)} − ${de(a)} = ${de(b - a)}, und eine weniger, weil ${de(b)} selbst nicht dazugehört: ${de(b - a - 1)}.`,
+  });
+
+  neu("dazwischen", {
+    titel: "Wie viele sind es?",
+    stufen: [
+      () => {
+        const a = z(3, 88);
+        const b = a + z(4, 10);
+        return zwischen(a, b, STRAHL.bild({ von: a - 2, bis: b + 2, klein: 1, gross: 1, zahlen: [a, b] }));
+      },
+      () => {
+        const a = z(112, 6989);
+        return zwischen(a, a + aus([z(21, 99), z(101, 899), z(2, 9) * 100]));
+      },
+      () => {
+        const a = z(12, 640);
+        const n = z(23, 380);
+        const b = a + n - 1;
+        const [dinge, ding, letzte, tun] = aus([
+          ["Karten", "Karte", "die letzte", "wurden an der Hafenkasse verkauft"],
+          ["Lose", "Los", "das letzte", "wurden beim Hafenfest gezogen"],
+          ["Kisten", "Kiste", "die letzte", "wurden im Hafen entladen"],
+        ]);
+        if (Math.random() < 0.5)
+          return {
+            f: `Die ${dinge} mit den Nummern <b>${de(a)}</b> bis <b>${de(b)}</b> ${tun}. Wie viele sind das?`,
+            a: n,
+            h: "Probier es mit kleinen Zahlen: Von Nummer 3 bis Nummer 5 sind es 3, 4 und 5. Das sind drei, obwohl 5 − 3 = 2 ist.",
+            x: [
+              [
+                n - 1,
+                `${de(b)} − ${de(a)} = ${de(n - 1)}. Hier gehören aber die erste und die letzte Nummer beide dazu.`,
+              ],
+              [
+                n - 2,
+                "Das sind nur die Nummern dazwischen. Hier gehören auch die erste und die letzte dazu.",
+              ],
+            ],
+            l: `${de(b)} − ${de(a)} = ${de(n - 1)}, und eine mehr, weil Nummer ${de(a)} selbst auch zählt: ${de(n)}.`,
+          };
+        return {
+          f: `${de(n)} ${dinge} ${tun}. Die Nummern gehen der Reihe nach und fangen bei <b>${de(a)}</b> an. Welche Nummer hat ${letzte} ${ding}?`,
+          a: b,
+          h: "Probier es mit kleinen Zahlen: Drei Nummern ab der 5 sind 5, 6 und 7.",
+          x: [[b + 1, `Fast! Nummer ${de(a)} selbst zählt schon als erste.`]],
+          l: `Nach der ersten Nummer kommen noch ${de(n - 1)}: ${de(a)} + ${de(n - 1)} = ${de(b)}.`,
+        };
+      },
+    ],
+  });
+
+  /* ---------- Sprünge und Mitte ---------- */
+  const springe = (a, w, n, r) => ({
+    f: `Du stehst auf dem Zahlenstrahl bei <b>${de(a)}</b> und springst ${wort(n)}mal um ${w} nach ${r > 0 ? "rechts" : "links"}. Wo landest du?`,
+    a: a + r * n * w,
+    h: `Wie weit springst du insgesamt? Nach ${r > 0 ? "rechts werden die Zahlen größer" : "links werden die Zahlen kleiner"}.`,
+    x: [
+      [a - r * n * w, "Falsche Richtung! Nach rechts werden die Zahlen größer, nach links kleiner."],
+      [a + r * w, `Das war erst ein Sprung. Es sind ${n}.`],
+      [n * w, `So weit springst du insgesamt. Du startest aber nicht bei 0, sondern bei ${de(a)}.`],
+    ].filter(([v]) => v != a + r * n * w),
+    l: `${n} · ${w} = ${n * w}. ${de(a)} ${r > 0 ? "+" : "−"} ${n * w} = ${de(a + r * n * w)}.`,
+  });
+
+  neu("mitte", {
+    titel: "Sprünge und Mitte",
+    stufen: [
+      () => springe(z(121, 480), aus([5, 10, 12, 15, 20, 25, 30]), z(2, 4), aus([-1, 1])),
       () => {
         const d = z(6, 48);
         const a = bis(
@@ -308,7 +470,7 @@
         };
       },
       () => {
-        if (Math.random() < 0.5) {
+        if (Math.random() < 0.7) {
           const d = aus([20, 30, 45, 60, 75, 120, 150, 250]);
           const m = z(4, 20) * 100;
           return {
@@ -319,20 +481,12 @@
             l: `Von ${de(m - d)} bis ${de(m)} sind es ${d}. Genauso weit geht es nach rechts: ${de(m)} + ${d} = ${de(m + d)}.`,
           };
         }
-        const w = aus([20, 50, 200, 500]);
-        const n = z(3, 4);
-        const a = z(21, 89) * 100 + aus([0, 30, 50, 80]);
-        const r = aus([-1, 1]);
-        return {
-          f: `Du stehst auf dem Zahlenstrahl bei <b>${de(a)}</b> und springst ${wort(n)}mal um ${w} nach ${r > 0 ? "rechts" : "links"}. Wo landest du?`,
-          a: a + r * n * w,
-          h: `Wie weit springst du insgesamt? Nach ${r > 0 ? "rechts werden die Zahlen größer" : "links werden die Zahlen kleiner"}.`,
-          x: [
-            [a - r * n * w, "Falsche Richtung! Nach rechts werden die Zahlen größer, nach links kleiner."],
-            [a + r * w, `Das war erst ein Sprung. Es sind ${n}.`],
-          ],
-          l: `${n} · ${w} = ${n * w}. ${de(a)} ${r > 0 ? "+" : "−"} ${n * w} = ${de(a + r * n * w)}.`,
-        };
+        return springe(
+          z(41, 89) * 100 + aus([0, 30, 50, 80]),
+          aus([250, 350, 500, 750]),
+          z(3, 5),
+          aus([-1, 1]),
+        );
       },
     ],
   });

@@ -84,7 +84,7 @@ const TRAINING = (() => {
           e.preventDefault();
           const n = lies(i.value);
           if (isNaN(n))
-            return pruef(null, i.value.trim() ? ZAHLFEHLER : "Schreib zuerst eure Vermutung hinein.");
+            return pruef(null, i.value.trim() ? ZAHLFEHLER : "Schreib zuerst deine Vermutung hinein.");
           pruef(true, n);
         };
       },
@@ -413,8 +413,8 @@ const TRAINING = (() => {
                 "afterend",
                 stufe
                   ? `<button type="button" class="hell" data-l>Lieber ${"★".repeat(stufe)} üben</button>`
-                  : s.heft != null
-                    ? `<button type="button" class="hell" data-zu="${s.heft}">Zum Hefteintrag</button>`
+                  : s.heft
+                    ? `<a class="laden hell" href="${s.heft}">Zum Hefteintrag</a>`
                     : "",
               );
             ort.querySelector("[data-l]")?.addEventListener("click", () => waehle(stufe - 1));

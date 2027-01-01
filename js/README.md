@@ -120,7 +120,9 @@ Pythia versteht echtes Python, aber ohne Installation und ohne Internet: Alles h
 | `heft.js` | Hefteintrag mit Lücken, Zeile für Zeile aufdecken, drucken |
 | `entdecken.js` | der Rahmen für die Werkstätten: Sprechblase, Abschnitte, Hilfe |
 | `entdecken-5-nat.js` | die Werkstätten zu „Natürliche Zahlen“, zum Beispiel Muscheln packen oder die Stelle suchen, an der die Rundung kippt |
-| `reise.js` | die Seekarte über den Kacheln: Inseln, Schiff, Sterne, Merken im Browser |
+| `reise.js` | die Seekarte über den Kacheln: Inseln, Schiff, Sterne, ein Knopf für jede Stunde, Merken im Browser |
+
+**Mehrere Stunden in einer Kachel:** In den Inhalten statt `schritte` eine Liste `stunden: [{ titel, start, material, lehrer, schritte }, ...]` angeben. Jede Stunde bekommt einen Knopf auf der Kachel und eine eigene Adresse, zum Beispiel `mathe.html#5-nat-6-2`. Das geht auch mit zehn Stunden.
 
 **Neue Übung:** In `uebungen-….js` mit `TRAINING.neu("kürzel", { titel, stufen: [f1, f2, f3] })` anmelden. Jede der drei Funktionen liefert eine Aufgabe mit neuen Zahlen. Oben in `training.js` steht, was eine Aufgabe enthalten kann. Danach in `tests/mathe-uebungen.js` eintragen, wie man sie nachrechnet.
 

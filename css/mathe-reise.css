@@ -1,5 +1,6 @@
-/* Übersicht eines Lernbereichs in Mathematik: Seekarte mit Inseln, Schiff und Crew. Dazu die Sprungknöpfe auf der Startseite
-   einer Kachel und die Sterne auf der letzten Seite. Das Programm dazu ist js/mathe/reise.js. */
+/* Übersicht eines Lernbereichs in Mathematik: Seekarte mit Inseln, Schiff und Crew, Kacheln mit einem Knopf für jede Stunde.
+   Dazu die Sprungknöpfe auf der Startseite einer Stunde und die Sterne auf der letzten Seite. Das Programm dazu ist
+   js/mathe/reise.js. */
 
 .mr {
   margin-bottom: 22px;
@@ -94,6 +95,25 @@
   color: #ffd21f;
 }
 
+/* Für das nächste Kind am selben Tablet */
+.mr-summe .mr-neu {
+  min-height: 36px;
+  margin-left: 8px;
+  padding: 2px 14px;
+  border: 2px solid var(--ink);
+  border-radius: 99px;
+  background: #fff;
+  color: var(--ink);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.mr-summe .mr-neu:hover {
+  background: #fff6c9;
+}
+
 .mr .li-merk {
   display: flex;
   align-items: center;
@@ -150,7 +170,125 @@
   content: "· ";
 }
 
-/* ---------- Startseite einer Kachel ---------- */
+/* ---------- Kacheln ---------- */
+/* Hat eine Kachel mehrere Stunden, steht unter dem Bild für jede ein Knopf. Die anderen Kacheln der Reihe wachsen mit. */
+.mr-kacheln li {
+  display: flex;
+  flex-direction: column;
+}
+
+.mr-kacheln li > :first-child {
+  flex: 1 0 auto;
+}
+
+.mr-kacheln .foto,
+.mr-kacheln .zeichen {
+  position: absolute;
+  inset: 0;
+}
+
+.mr-mehr {
+  background: #fff;
+  box-shadow: 0 4px 9px #0000003d;
+}
+
+.mr-mehr > :first-child,
+.mr-mehr > a:first-child:hover {
+  box-shadow: none;
+  transform: none;
+}
+
+.mr-stunden {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(126px, 1fr));
+  gap: 8px;
+}
+
+.mr-mehr .mr-stunden {
+  padding: 10px;
+  border-top: 3px solid var(--ink);
+}
+
+.mr-stunden a,
+.mr-stunden a:hover {
+  display: grid;
+  align-content: center;
+  aspect-ratio: auto;
+  min-height: 52px;
+  padding: 4px 12px 5px;
+  overflow: visible;
+  border: 3px solid var(--ink);
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: none;
+  color: var(--ink);
+  line-height: 1.3;
+  text-decoration: none;
+  transform: none;
+}
+
+.mr-stunden a:hover {
+  background: #fff6c9;
+}
+
+.mr-stunden [aria-current] {
+  background: #ffe14d;
+}
+
+.mr-stunden b {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 16px;
+}
+
+.mr-stunden i {
+  color: #8a5a00;
+  font-style: normal;
+}
+
+.mr-stunden span {
+  font-size: 14.5px;
+}
+
+.mr-stunden.kurz {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.mr-stunden.kurz a {
+  min-width: 48px;
+  min-height: 44px;
+  padding-inline: 8px;
+}
+
+.mr-stunden.kurz b {
+  justify-content: center;
+}
+
+/* Mehr als vier Stunden: Die Kachel ist doppelt so breit, das Bild steht links */
+@media (min-width: 760px) {
+  .mr-kacheln .mr-viele {
+    grid-column: span 2;
+    flex-direction: row;
+  }
+
+  .mr-kacheln .mr-viele > :first-child {
+    flex: 0 0 42%;
+    aspect-ratio: auto;
+    min-height: 240px;
+  }
+
+  .mr-viele .mr-stunden {
+    flex: 1;
+    align-content: center;
+    grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+    border-top: 0;
+    border-left: 3px solid var(--ink);
+  }
+}
+
+/* ---------- Startseite einer Stunde ---------- */
 .mr-direkt {
   margin-top: 18px;
 }
@@ -170,7 +308,41 @@
   color: #3c474c;
 }
 
-/* ---------- Letzte Seite einer Kachel ---------- */
+/* Niedriges Fenster, zum Beispiel Laptop mit Beamer: etwas enger */
+@media (min-width: 900px) and (max-height: 720px) {
+  .mathe .i-start {
+    padding-block: 12px;
+  }
+
+  .mathe .i-start .gross-text {
+    font-size: 1.14em;
+    line-height: 1.45;
+  }
+
+  .mathe .i-start .material {
+    margin-top: 10px;
+    padding-top: 10px;
+  }
+
+  .mr-direkt {
+    margin-top: 9px;
+  }
+
+  .mr-direkt .knoepfe {
+    margin-top: 5px;
+  }
+
+  .mr-direkt .mr-stunden a {
+    min-height: 46px;
+    padding-block: 2px 3px;
+  }
+
+  .mr-lehrer {
+    margin-top: 9px;
+  }
+}
+
+/* ---------- Letzte Seite einer Stunde ---------- */
 .mr-ende {
   margin-block: 12px;
 }

@@ -6,7 +6,9 @@
    Wer schon weiter ist, findet seinen Stand wieder (lernstand.js): im Browser, solange die Seite offen ist, mit
    Häkchen auch danach und in ByCS über ein Lernpaket.
    Adressen: mathe.html#8-ii = Klasse 8 im Zweig II, informatik.html#8-i-i14-3 = Modul 1.4, Kachel 3, dahinter
-   /5 = Schritt 5 */
+   /5 = Schritt 5
+   Eine Kachel kann mehrere Stunden haben: stunden [{ titel, schritte }, ...] statt schritte. Was bei einer Stunde fehlt,
+   kommt von der Kachel. mathe.html#5-nat-2 ist dann die erste Stunde der Kachel 2, mathe.html#5-nat-2-3 die dritte. */
 {
   const $ = s => document.querySelector(s);
   const haupt = $("#inhalt");
@@ -65,11 +67,17 @@
       : [da.length, c.aufgaben.length];
   };
 
+  // Aufgaben einer Kachel mit allen ihren Stunden
+  const kachelStand = (key, c) =>
+    (c.stunden || [c])
+      .map((s, j) => gezaehlt(key + (j ? "." + (j + 1) : ""), s))
+      .reduce(([n, g], [a, b]) => [n + a, g + b], [0, 0]);
+
   // Aufgaben eines Moduls oder eines Lernbereichs. Bei Modulen mit Kapiteln werden alle Kapitel gezählt.
   const stand = (k, t) =>
     t.kapitel
       ? t.kapitel
-          .map((c, i) => gezaehlt(k + "." + (i + 1), c))
+          .map((c, i) => kachelStand(k + "." + (i + 1), c))
           .reduce(([n, g], [a, b]) => [n + a, g + b], [0, 0])
       : t.aufgaben
         ? gezaehlt(k, t)
@@ -83,7 +91,7 @@
     haupt.innerHTML = `<a class="zur" href="#${p}">← Übersicht Klasse ${parseInt(p)}</a><p class="nr">Modul ${t.nr}</p><div class="zeile"><h2>${titel(x)}</h2></div>${e ? e.oben(p) : ""}
   <ul class="themen">${t.kapitel
     .map((c, j) => {
-      const [n, von] = gezaehlt(m + "." + (j + 1), c);
+      const [n, von] = kachelStand(m + "." + (j + 1), c);
       const schild = e?.kachel(j + 1);
       const da = schild
         ? `<small>${schild}</small>`
@@ -132,22 +140,25 @@
   }
 
   // Inhalt einer Kachel: Die Seiten zusammenstellen, gezeigt werden sie von folien.js. "anker" ist die Seite
-  // aus der Adresse (hinter dem "/").
-  function thema(p, i, c, anker) {
+  // aus der Adresse (hinter dem "/"), s die Stunde, gezählt ab 0.
+  function thema(p, i, c, anker, s = 0) {
     const r = KLASSEN[p];
     const x = r[i];
     const m = id(x);
     const K = c >= 0 && THEMEN[m].kapitel;
-    const t = K ? K[c] : THEMEN[m];
-    const key = K ? m + "." + (c + 1) : m;
+    const H = K && K[c].stunden;
+    const t = H ? { ...K[c], ...H[s] } : K ? K[c] : THEMEN[m];
+    const key = K ? m + "." + (c + 1) + (s ? "." + (s + 1) : "") : m;
     const extras = K && THEMEN[m].extras;
-    const name = K ? t.titel : titel(x);
+    const name = H ? `${s + 1}. Stunde: ${t.titel}` : K ? t.titel : titel(x);
     const wort = K ? "Nächstes Kapitel" : mathe ? "Nächstes Thema" : "Nächstes Modul";
-    const danach = K
-      ? K[c + 1] && [`#${p}-${m}-${c + 2}`, K[c + 1].titel, wort]
-      : r[i + 1] && (THEMEN[id(r[i + 1])].merke || THEMEN[id(r[i + 1])].kapitel)
-        ? [`#${p}-${id(r[i + 1])}`, titel(r[i + 1]), wort]
-        : null;
+    const danach = H?.[s + 1]
+      ? [`#${p}-${m}-${c + 1}-${s + 2}`, H[s + 1].titel, "Nächste Stunde"]
+      : K
+        ? K[c + 1] && [`#${p}-${m}-${c + 2}`, K[c + 1].titel, wort]
+        : r[i + 1] && (THEMEN[id(r[i + 1])].merke || THEMEN[id(r[i + 1])].kapitel)
+          ? [`#${p}-${id(r[i + 1])}`, titel(r[i + 1]), wort]
+          : null;
     const heft = `<div class="heft"><div><h3>Hefteintrag</h3><ul>${t.merke?.map(m => `<li>${m}</li>`).join("")}</ul></div>${
       t.beispiel
         ? `<div class="bsp"><b>Beispiel: ${t.beispiel[0]}</b><ol>${t.beispiel
@@ -169,9 +180,9 @@
       t.schritte
         ? {
             ...erste,
-            html: STUNDE.start(t) + (extras?.start ? extras.start(c + 1) : ""),
+            html: STUNDE.start(t) + (extras?.start ? extras.start(c + 1, s) : ""),
             // Code auf der ersten Seite eingeben: danach die Etappe mit dem neuen Spielstand zeigen
-            aktiv: extras?.start && (el => extras.an(el, () => thema(p, i, c, "start"))),
+            aktiv: extras?.start && (el => extras.an(el, () => thema(p, i, c, "start", s))),
           }
         : mathe
           ? { ...erste, art: "heft", html: heft }
@@ -225,8 +236,10 @@
     }
     FOLIEN.bau(
       {
-        basis: `#${p}-${m}${K ? "-" + (c + 1) : ""}`,
-        titel: K ? (t.ohne ? "" : c + 1 + ": ") + name : vor(p, i, x) + name,
+        basis: `#${p}-${m}${K ? "-" + (c + 1) : ""}${s ? "-" + (s + 1) : ""}`,
+        titel: K
+          ? (t.ohne ? "" : c + 1 + ": ") + (H ? `${K[c].titel}, ${s + 1}. Stunde` : name)
+          : vor(p, i, x) + name,
         zur: [`#${p}${K ? "-" + m : ""}`, K ? "Alle Kapitel" : "Klasse " + parseInt(p)],
         folien: F,
         danach,
@@ -236,7 +249,7 @@
           (t.videos?.length
             ? `<p>Videos zum Thema: ${t.videos.map(([n, u]) => `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(n)}</a>`).join(", ")}</p>`
             : "") +
-          (extras ? extras.schluss(c + 1, zaehle()) : ""),
+          (extras ? extras.schluss(c + 1, zaehle(), s) : ""),
         schlussAn: extras?.an,
       },
       anker,
@@ -261,7 +274,7 @@
     FOLIEN.weg();
     if (T?.kapitel) {
       if (T.kapitel[c]) {
-        thema(p, i, c, anker);
+        thema(p, i, c, anker, T.kapitel[c].stunden?.[h[2] - 1] ? h[2] - 1 : 0);
       } else {
         kapitel(p, i);
       }
