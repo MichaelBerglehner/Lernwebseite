@@ -116,7 +116,11 @@
 
   /* ---------- Leiste ---------- */
   const BEISPIELE = BEISPIELE_231;
-  const plan = i => (typeof BEISPIELE[i][2] == "string" ? DATENBANKEN[BEISPIELE[i][2]] : BEISPIELE[i][2]);
+  const plan = i => {
+    const [, , wo, nur] = BEISPIELE[i];
+    const j = typeof wo == "string" ? DATENBANKEN[wo] : wo;
+    return nur ? { ...j, tabellen: j.tabellen.filter(t => nur.includes(t.name)) } : j;
+  };
   const wahl = q("#beispiel");
   wahl.insertAdjacentHTML(
     "beforeend",

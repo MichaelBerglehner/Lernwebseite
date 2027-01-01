@@ -901,11 +901,12 @@ def frei(s, seite):
     )
     auf()
     N = s.evaluate(
-        "BEISPIELE_231.map(b => [b[0], new DATEN.Bank(typeof b[2] == 'string' ? DATENBANKEN[b[2]] : b[2]).tabellen.length])"
+        "BEISPIELE_231.map(b => [b[0], b[3]?.length ?? new DATEN.Bank(typeof b[2] == 'string' ? DATENBANKEN[b[2]] : b[2]).tabellen.length])"
     )
     for i, (name, n) in enumerate(N):
         s.locator("#beispiel").select_option(str(i))
         pr(f"{wo}: Beispiel {name}", w.js("return W.bank.tabellen.length") == n and w.meldung())
+        pr(f"{wo}: verrät nichts", not w.js("return W.bank.tabellen.some(t => t.name == 'GAESTE')"))
     s.locator("#beispiel").select_option("1")
     w.teil("abfrage")
     w.wahl("[data-alte]", "0")

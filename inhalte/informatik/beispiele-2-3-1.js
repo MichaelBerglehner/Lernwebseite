@@ -1,8 +1,14 @@
-/* Beispiele für die Seite datenwerkstatt.html: [Name in der Auswahlliste, Satz beim Öffnen, Datenbank]
+/* Beispiele für die Seite datenwerkstatt.html: [Name in der Auswahlliste, Satz beim Öffnen, Datenbank, nur diese Tabellen]
    Die Datenbank ist ein Name aus DATENBANKEN (daten-2-3-1.js) oder steht hier in der kurzen Schreibweise, siehe js/daten/kern.js.
+   Die Liste der Tabellen darf fehlen. Beim Fall Gustl fehlt GAESTE, denn darin steht die Lösung.
    Ein Beispiel dazu: eine Zeile in die Liste schreiben. */
 const BEISPIELE_231 = [
-  ["Der Fall Gustl", "120 Tiere, 102 Hinweise, 160 Fahrten und 24 Gäste aus dem Modul „Kein Hahn kräht“.", "fall"],
+  [
+    "Der Fall Gustl",
+    "120 Tiere, 102 Hinweise und 160 Fahrten aus dem Modul „Kein Hahn kräht“.",
+    "fall",
+    ["TIERE", "HINWEISE", "FAHRTEN"],
+  ],
   [
     "Pausenverkauf",
     "Zwei Tabellen, die zusammengehören: In VERKAUF steht nur die Nummer des Artikels. Mit JOIN findest du den Namen dazu.",
