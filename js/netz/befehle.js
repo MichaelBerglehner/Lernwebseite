@@ -214,7 +214,7 @@
       },
     },
     nslookup: {
-      hilfe: "nslookup www.watt.de", was: "Welche IP-Adresse gehört zu diesem Namen?",
+      hilfe: "nslookup www.watt.riff", was: "Welche IP-Adresse gehört zu diesem Namen?",
       los(n, g, w, aus, fertig) {
         const [name, server] = w;
         if (!name) {

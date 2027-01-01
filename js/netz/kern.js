@@ -289,8 +289,10 @@ const NETZ = {};
         this.funk.push(k);
         trag(k, k.von, k.vp, k.zu, 0);
       }
-      // Wer umgesteckt wurde, hat die alten Nachbarn vergessen
-      for (const g of this.geraete) g.r.tabelle.clear();
+      // Hat sich an den Kabeln etwas geändert, lernen die Switches von vorn
+      const plan = [...this.an].map(([s, z]) => s + ">" + z.g + ":" + z.p).join();
+      if (plan != this.plan) for (const g of this.geraete) g.r.tabelle.clear();
+      this.plan = plan;
       this.routenCache = null;
       this.sage("neu");
     }

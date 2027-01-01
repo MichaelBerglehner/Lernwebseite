@@ -369,7 +369,7 @@
             B.stand = e.status ? `${e.status} ${e.status == 200 ? "OK" : "Nicht gefunden"}, Server ${e.ip}` : "";
             B.server = e.ip && L.n.geraete.find(x => L.n.eigene(x).includes(e.ip))?.id;
             if (e.status) B.html = e.html;
-            else B.fehler = e.grund == "adresse" ? "Das ist keine Adresse. Sie sieht zum Beispiel so aus: www.watt.de" : e.grund == "zeit" ? "Der Server antwortet nicht." : WARUM[e.grund];
+            else B.fehler = e.grund == "adresse" ? "Das ist keine Adresse. Sie sieht zum Beispiel so aus: www.watt.riff" : e.grund == "zeit" ? "Der Server antwortet nicht." : WARUM[e.grund];
             zeige();
             const z = L.fensterEl()?.querySelector("[data-zur]");
             if (z) z.disabled = !B.zurueck.length;

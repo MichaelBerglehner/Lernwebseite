@@ -402,7 +402,11 @@ const NETZLABOR = (el, s, { gut = () => {}, ort = "", folie = null } = {}) => {
   /* ---------- Auftrag ---------- */
   const pruefe = () => {
     if (!ZIELE.length || !L.n) return;
-    const J = ZIELE.map((z, i) => NETZ.erledigt(L.n, z, i, L.antworten));
+    const J = ZIELE.map((z, i) => {
+      const ok = L.antworten["b" + i] || NETZ.erledigt(L.n, z, i, L.antworten);
+      if (ok && z.bleibt) L.antworten["b" + i] = true;
+      return ok;
+    });
     q(".nl-ziele")
       .querySelectorAll("li")
       .forEach((li, i) => li.classList.toggle("ok", J[i]));
@@ -735,7 +739,7 @@ const NETZLABOR = (el, s, { gut = () => {}, ort = "", folie = null } = {}) => {
       NETZ.befehl(L.n, L.n.g(wer), z, () => {});
       L.n.laufeAus();
     };
-    const e = { ...L, tu, getan: L.getan, warte: () => L.n.laufeAus(), n: L.n };
+    const e = { ...L, tu, pruefe, warte: () => L.n.laufeAus() };
     s.loesung?.(L.n, e);
     L.n.neu();
     L.n.dhcpNeu();

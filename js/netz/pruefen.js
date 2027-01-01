@@ -7,7 +7,7 @@
      imNetz: ["192.168.1.0/24", "Ada", …]   jedes Gerät hat eine eigene gültige Adresse aus diesem Netz
      erreicht: ["Ada", "Klaas", …]          ping klappt vom ersten zu allen anderen (wird unsichtbar ausprobiert)
      nicht: ["Ada", "Kurt"]                 ping klappt nicht
-     seite: ["Ada", "www.watt.de", "Moin"]  Ada kann diese Seite öffnen, und darin steht dieser Text
+     seite: ["Ada", "www.watt.riff", "Moin"]  Ada kann diese Seite öffnen, und darin steht dieser Text
      mail: ["Ada", "Kurt"]                  eine Mail von Ada an Kurt kommt an
      dhcp: ["Ada", …]                       das Gerät hat seine Adresse von einem DHCP-Server
      dienst: ["Pichler", "dhcp"]            dieser Dienst läuft auf dem Gerät
@@ -15,7 +15,8 @@
      zahl: { switch: 1 }                    mindestens so viele Geräte dieser Art stehen da
      getan: { was: "ping", bei: "Ada", ziel: "Klaas", ok: true }      jemand hat diesen Befehl benutzt, siehe netz.getan
      frage: ["Antwort A", "*Antwort B"]     kleine Frage zum Antippen, der Stern steht vor der richtigen Antwort
-     wenn: n => …                           eigene Prüfung, n ist das Netz */
+     wenn: n => …                           eigene Prüfung, n ist das Netz
+   Mit bleibt: true gilt ein Ziel für immer als erledigt, auch wenn man danach etwas umbaut. */
 {
   // Etwas in einer Kopie ausprobieren, ohne dass es jemand sieht
   const probier = (n, f) => {

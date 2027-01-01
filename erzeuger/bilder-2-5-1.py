@@ -652,7 +652,7 @@ def _():
     b = unterwasser() + tang(20, 226, 66) + blasen([(40, 96, 6), (28, 70, 4)])
     buch = P("M0 -4C-16 -16 -42 -14 -52 -8V34C-42 28 -16 26 0 38C16 26 42 28 52 34V-8C42 -14 16 -16 0 -4Z", "#fff", 4) + L("M0 -4V38", 3.4) + L("M-42 2H-10M-42 11H-12M-42 20H-14M42 2H10M42 11H12M42 20H14", 2.8, "#8fa3ad")
     b += P("M236 92H372C380 92 384 96 384 104V150C384 158 380 162 372 162H262L238 180L244 160C234 158 230 156 230 150V104C230 96 232 92 236 92Z", "#fff", 4)
-    b += txt(307, 122, "www.watt.de?", 16.5, "#1d7ca1") + txt(307, 148, "10.0.0.2!", 18, "#3aa01e")
+    b += txt(307, 122, "www.watt.riff?", 16.5, "#1d7ca1") + txt(307, 148, "10.0.0.2!", 18, "#3aa01e")
     return b + dennis(142, 236, 0.86, ("zeigt", "zeigt"), blick=(0.6, 0), haelt=Gr("translate(0 6) scale(.86)", buch))
 
 
@@ -661,7 +661,7 @@ def _():
     """Die Muschelbank ist online"""
     b = unterwasser() + koralle(366, 226, 0.9)
     b += r(96, 84, 200, 100, "#fff", 8, 4.4) + P("M96 92C96 86 100 84 104 84H288C292 84 296 86 296 92V106H96Z", "#33444e", 4) + "".join(ci(108 + i * 12, 95, 3.6, c, 0) for i, c in enumerate(("#ff8a80", "#ffd21f", "#7ed957")))
-    b += r(148, 88.5, 140, 13, "#fff", 6, 0) + txt(218, 99, "www.muschelbank.de", 10.5) + txt(196, 138, "Moin!", 27, "#1d7ca1") + txt(196, 162, "Jetzt auch bei Flut geöffnet", 11.5)
+    b += r(148, 88.5, 140, 13, "#fff", 6, 0) + txt(218, 99, "www.muschelbank.riff", 10.5) + txt(196, 138, "Moin!", 27, "#1d7ca1") + txt(196, 162, "Jetzt auch bei Flut geöffnet", 11.5)
     return b + muschel(92, 238, 0.78, mund="offen") + muschel(196, 246, 0.84, "#5aa08a") + muschel(300, 238, 0.78, "#e88b5a", mund="offen")
 
 
@@ -821,10 +821,10 @@ def landschaft(b_, h_, himmel, land, hoch=False):
     # Küste mit Bergen, Kirche und Schule
     k = land
     x0 = b_ - k
-    o += P(f"M{x0 + k * 0.2:.0f} {himmel - 40}L{x0 + k * 0.42:.0f} {himmel - 104}L{x0 + k * 0.55:.0f} {himmel - 70}L{x0 + k * 0.7:.0f} {himmel - 118}L{b_ + 5} {himmel - 50}V{himmel}H{x0 + k * 0.2:.0f}Z", "#b9c9d6", 4)
-    o += P(f"M{x0 - 46} {h_ * 0.62:.0f}C{x0 - 8} {h_ * 0.46:.0f} {x0 - 20} {himmel + 24} {x0 + 30} {himmel - 8}C{x0 + k * 0.4:.0f} {himmel - 46} {x0 + k * 0.7:.0f} {himmel - 44} {b_ + 5} {himmel - 40}V{h_ + 5}H{x0 - 46}Z", "#d9b98a", 4.4)
+    o += P(f"M{x0 + k * 0.06:.0f} {himmel - 14}L{x0 + k * 0.42:.0f} {himmel - 104}L{x0 + k * 0.55:.0f} {himmel - 70}L{x0 + k * 0.7:.0f} {himmel - 118}L{b_ + 5} {himmel - 50}V{himmel}Z", "#b9c9d6", 4)
+    o += P(f"M{x0 - 46} {h_ * 0.62:.0f}C{x0 - 46} {h_ * 0.46:.0f} {x0 - 24} {himmel + 24} {x0 + 30} {himmel - 8}C{x0 + k * 0.4:.0f} {himmel - 46} {x0 + k * 0.7:.0f} {himmel - 44} {b_ + 5} {himmel - 40}V{h_ + 5}H{x0 - 46}Z", "#d9b98a", 4.4)
     o += P(f"M{x0 + 16} {himmel}C{x0 + k * 0.4:.0f} {himmel - 46} {x0 + k * 0.7:.0f} {himmel - 44} {b_ + 5} {himmel - 40}V{himmel - 18}C{x0 + k * 0.6:.0f} {himmel - 22} {x0 + k * 0.4:.0f} {himmel - 16} {x0 + 16} {himmel}Z", "#8fc46f", 3.6)
-    o += kirche(x0 + k * 0.34, himmel - 34, 0.42)
+    o += kirche(x0 + k * 0.24, himmel - 26, 0.42)
     # Grund
     o += P(f"M-5 {h_ + 5}V{h_ - 74}Q{b_ * 0.16:.0f} {h_ - 104} {b_ * 0.34:.0f} {h_ - 66}T{b_ * 0.66:.0f} {h_ - 62}T{b_ + 5} {h_ - 74}V{h_ + 5}Z", SAND, 4.4, SAND_D)
     for x, h__, f in ((0.03, 88, "#4d9a4a"), (0.45, 66, "#3f8a5a"), (0.69, 74, "#4d9a4a"), (0.97, 92, "#3f8a5a")):
@@ -842,7 +842,13 @@ def _():
 
 @teil("meer-hoch", 500, 760)
 def _():
-    return landschaft(500, 760, 128, 190, True)
+    return landschaft(500, 760, 128, 130, True)
+
+
+@teil("paket", 100, 100)
+def _():
+    """Umschlag im Umschlag, als kleines Zeichen"""
+    return P("M8 92V48L50 20L92 48V92Z", "#a9c7d6", 4) + P("M20 70V34H80V70Z", "#d9f2cf", 4) + P("M31 62V16H69V62Z", "#fff", 4) + txt(50, 40, "GET", 17, "#a5140d") + P("M8 92V50L50 72L92 50V92Z", "#cfe3ee", 4)
 
 
 @teil("schule", 180, 110)

@@ -1,0 +1,1060 @@
+/* Spiele und Karten in den Texten von Modul 2.5.1 (Meer Netz!). Alles beginnt mit nz-.
+   Programme: js/werkzeuge/werkzeuge-2-5-1.js und werkzeuge-2-5-1-pakete.js. Die Übersicht steht in annette.css. */
+
+.nz {
+  --see: #d8f0f8;
+  --netz: #ffe17a;
+  --geraet: #cfe8ff;
+}
+
+.inhalt .nz button {
+  color: var(--ink);
+  background: #fff;
+  border: 3px solid var(--ink);
+}
+
+.inhalt .nz button:hover:not(:disabled) {
+  background: #e3f5fb;
+}
+
+.inhalt .nz button.ja,
+.inhalt .nz button.ja:disabled {
+  background: #c9efbb;
+  opacity: 1;
+}
+
+.inhalt .nz button.nein:disabled {
+  background: #ffd9d4;
+  opacity: 0.75;
+}
+
+.inhalt .nz .weiter,
+.inhalt .nz .nz-pruef,
+.inhalt .nz .nz-los {
+  background: var(--fach);
+  color: #fff;
+}
+
+.inhalt .nz :is(.weiter, .nz-pruef, .nz-los):hover:not(:disabled) {
+  background: #174f0b;
+}
+
+.nz code {
+  font-family: Tippschrift, "DejaVu Mono", Menlo, monospace;
+  font-weight: 700;
+}
+
+.nz ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.nz-wahl,
+.nz-knopfzeile {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+  margin-top: 12px;
+}
+
+@keyframes nz-wackel {
+  25% {
+    translate: -7px 0;
+  }
+
+  60% {
+    translate: 6px 0;
+  }
+}
+
+.nz-wackel {
+  animation: nz-wackel 0.28s 2;
+}
+
+/* ---------- Acht Adern ---------- */
+.nz-armband {
+  display: grid;
+  grid-template-columns: 92px minmax(0, 1fr);
+  align-items: center;
+  column-gap: 14px;
+  margin-bottom: 12px;
+  padding: 8px 14px;
+  border: 3px solid var(--ink);
+  border-radius: 14px;
+  background: var(--see);
+}
+
+.nz-armband img {
+  grid-row: 1 / 3;
+  width: 92px;
+}
+
+.nz-armband ol {
+  display: flex;
+  gap: 7px;
+}
+
+.nz-armband i {
+  display: block;
+  width: 30px;
+  height: 34px;
+  border: 3px solid var(--ink);
+  border-radius: 6px;
+}
+
+.nz-stecker {
+  position: relative;
+  width: min(330px, 100%);
+  margin: 0 auto;
+  padding: 14px 15px 10px;
+  border: 4px solid var(--ink);
+  border-radius: 12px 12px 4px 4px;
+  background: linear-gradient(#f2f8fa, #d5e3ea);
+}
+
+.nz-stecker::after {
+  content: "";
+  display: block;
+  height: 26px;
+  margin: 8px 62px -38px;
+  border: 4px solid var(--ink);
+  border-top: 0;
+  background: #b9c7ce;
+  transition: background 0.3s;
+}
+
+.nz-stecker.zu::after {
+  background: #5b7f92;
+}
+
+.nz-stecker ol {
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  gap: 5px;
+}
+
+.nz-stecker li {
+  display: grid;
+  justify-items: center;
+  font-size: 15px;
+}
+
+.nz-stecker i {
+  width: 100%;
+  height: 74px;
+  border: 3px dashed #8a979e;
+  border-radius: 6px;
+}
+
+.nz-stecker .da i {
+  border: 3px solid var(--ink);
+}
+
+.nz-bund {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 44px;
+}
+
+.inhalt .nz .nz-bund button {
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+  padding: 6px 4px;
+  font-size: 15px;
+  line-height: 1.15;
+}
+
+.nz-bund i {
+  width: 66%;
+  height: 17px;
+  border: 2.5px solid var(--ink);
+  border-radius: 9px;
+  rotate: 0deg;
+}
+
+.inhalt .nz .nz-bund button:disabled {
+  opacity: 0.25;
+}
+
+.nz-tester {
+  display: grid;
+  gap: 12px;
+  justify-items: start;
+}
+
+.nz-tester ol {
+  display: flex;
+  gap: 8px;
+  margin-top: 5px;
+}
+
+.nz-tester li {
+  display: grid;
+  justify-items: center;
+}
+
+.nz-tester i {
+  width: 32px;
+  height: 32px;
+  border: 3px solid var(--ink);
+  border-radius: 50%;
+  background: #6b7a82;
+}
+
+.nz-tester .an i {
+  background: #7dff5c;
+  box-shadow: 0 0 0 5px rgb(125 255 92 / 45%);
+}
+
+/* ---------- Engpass ---------- */
+.nz-eng {
+  display: flex;
+  align-items: stretch;
+  gap: 6px;
+}
+
+.nz-rand {
+  display: grid;
+  flex: none;
+  place-items: center;
+  max-width: 108px;
+  padding: 8px;
+  border: 3px solid var(--ink);
+  border-radius: 12px;
+  background: var(--see);
+  text-align: center;
+  line-height: 1.2;
+}
+
+.inhalt .nz .nz-rohr {
+  display: grid;
+  flex: 1;
+  grid-template-rows: auto 92px auto;
+  align-items: center;
+  gap: 4px;
+  padding: 8px 2px;
+  border-color: transparent;
+  font-size: 15.5px;
+  line-height: 1.2;
+}
+
+.inhalt .nz .nz-rohr:hover {
+  border-color: var(--ink);
+}
+
+.nz-rohr i {
+  display: block;
+  height: var(--dick);
+  overflow: hidden;
+  border: 3px solid var(--ink);
+  border-radius: 99px;
+  background: #fff;
+}
+
+.nz-rohr em {
+  display: block;
+  width: 200%;
+  height: 100%;
+  background: repeating-linear-gradient(90deg, #4fc3f7 0 16px, #b8e6fa 16px 30px);
+  animation: nz-fluss var(--zeit) linear infinite;
+}
+
+@keyframes nz-fluss {
+  from {
+    translate: -30% 0;
+  }
+
+  to {
+    translate: 0 0;
+  }
+}
+
+.inhalt .nz .stau {
+  border-color: #a5140d;
+  background: #ffe7e3;
+}
+
+.nz-rohr.stau em {
+  background: repeating-linear-gradient(90deg, #e0442e 0 16px, #ffb3a8 16px 30px);
+}
+
+/* ---------- Beißtest ---------- */
+.nz-beiss {
+  position: relative;
+  overflow: hidden;
+  border: 3px solid var(--ink);
+  border-radius: 14px;
+  background: linear-gradient(#e9f9fe, #b9e3f2);
+}
+
+.nz-beiss svg {
+  display: block;
+  width: 100%;
+  max-height: 46vh;
+}
+
+.nz-beiss path {
+  fill: none;
+  stroke-linecap: round;
+}
+
+.nz-rand2 {
+  stroke: var(--ink);
+  stroke-width: 10;
+}
+
+.nz-ader {
+  stroke: #ffb31a;
+  stroke-width: 5;
+}
+
+.nz-rand2.dick {
+  stroke-width: 15;
+}
+
+.nz-ader.dick {
+  stroke-width: 9;
+}
+
+.nz-ader.tot {
+  stroke: #9aa9b0;
+}
+
+.nz-funke {
+  stroke: #e0442e;
+  stroke-width: 4;
+}
+
+.nz-vert rect {
+  fill: #1d7ca1;
+  stroke: var(--ink);
+  stroke-width: 4;
+}
+
+.nz-vert circle {
+  fill: #3ddc4b;
+}
+
+.nz-vert.aus rect {
+  fill: #6b7a82;
+}
+
+.nz-vert.aus circle {
+  fill: #33444e;
+}
+
+.nz-vert path {
+  stroke: #e0442e;
+  stroke-width: 7;
+}
+
+.nz-punkt {
+  fill: var(--ink);
+}
+
+.nz-tier {
+  cursor: pointer;
+  outline: none;
+}
+
+.nz-tier circle {
+  fill: #fff;
+  stroke: var(--ink);
+  stroke-width: 4;
+}
+
+.nz-tier text {
+  font: 700 17px Poppins, sans-serif;
+  text-anchor: middle;
+  stroke: #e3f5fb;
+  stroke-width: 5;
+  paint-order: stroke;
+}
+
+.nz-tier:focus-visible circle {
+  stroke: #e08a00;
+}
+
+.nz-tier.ich circle {
+  fill: #ffe17a;
+}
+
+.nz-tier.an circle {
+  fill: #ffd21f;
+  stroke-width: 7;
+}
+
+.nz-tier.falsch circle {
+  fill: #ffb3a8;
+  stroke: #a5140d;
+}
+
+.nz-tier.gut circle {
+  fill: #a9e88f;
+}
+
+.nz-tier.allein {
+  opacity: 0.5;
+}
+
+.nz-kurt {
+  position: absolute;
+  width: 13%;
+  translate: -50% -50%;
+  transition:
+    left 1s ease-in-out,
+    top 1s ease-in-out;
+  pointer-events: none;
+}
+
+/* ---------- Maskenball ---------- */
+.nz-tanz {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 10px 14px;
+  border: 3px solid var(--ink);
+  border-radius: 14px;
+  background: #efe5fa;
+}
+
+.nz-tanz > img {
+  width: 78px;
+}
+
+.nz-tanz p {
+  font-size: 15px;
+  line-height: 2.1;
+}
+
+.nz-ip {
+  display: flex;
+  gap: 5px;
+}
+
+.nz-ip li {
+  display: grid;
+  justify-items: center;
+  min-width: 62px;
+  font-family: Tippschrift, "DejaVu Mono", Menlo, monospace;
+  font-weight: 700;
+}
+
+.inhalt .nz .nz-ip button {
+  width: 100%;
+  min-width: 62px;
+  padding: 6px 4px;
+  font-family: inherit;
+  font-size: 21px;
+}
+
+.inhalt .nz .nz-ip [aria-pressed="true"],
+.inhalt .nz .nz-ip .netz button {
+  background: var(--netz);
+}
+
+.inhalt .nz .nz-ip .geraet button {
+  background: var(--geraet);
+}
+
+.inhalt .nz .nz-ip button:disabled {
+  opacity: 1;
+}
+
+.nz-ip small {
+  font-size: 16px;
+}
+
+.nz-gaeste {
+  display: grid;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.nz-gaeste > div {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 5px 10px;
+  border: 3px solid var(--ink);
+  border-radius: 12px;
+  background: #fff;
+}
+
+.nz-gaeste img {
+  width: 42px;
+}
+
+.nz-gaeste .nz-ip li {
+  min-width: 46px;
+  padding: 3px 5px;
+  border-radius: 6px;
+}
+
+.nz-gaeste .netz {
+  background: var(--netz);
+}
+
+.nz-gaeste .geraet {
+  background: var(--geraet);
+}
+
+.nz-gaeste span {
+  display: flex;
+  gap: 7px;
+  margin-left: auto;
+}
+
+.inhalt .nz .nz-gaeste button {
+  min-height: 40px;
+  padding: 4px 12px;
+  font-size: 15.5px;
+}
+
+.nz-gaeste .mit {
+  background: #dff6d3;
+}
+
+.nz-gaeste .fremd {
+  background: #e9edef;
+}
+
+/* ---------- Du bist der Switch ---------- */
+.nz-schalt {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 232px;
+  gap: 14px;
+}
+
+.nz-tiere {
+  display: grid;
+  grid-auto-columns: minmax(0, 1fr);
+  grid-auto-flow: column;
+  gap: 6px;
+}
+
+.inhalt .nz .nz-tiere button {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: 1px;
+  padding: 7px 3px 24px;
+  font-size: 15.5px;
+  line-height: 1.2;
+}
+
+.nz-tiere img {
+  width: min(58px, 90%);
+}
+
+.nz-tiere i {
+  position: absolute;
+  bottom: -15px;
+  width: 30px;
+  height: 27px;
+  border: 3px solid var(--ink);
+  border-radius: 6px;
+  background: #0d2b38;
+  color: #fff;
+  font-style: normal;
+  font-size: 15px;
+  line-height: 21px;
+}
+
+.inhalt .nz .nz-tiere [aria-pressed="true"] {
+  background: #ffd21f;
+}
+
+.inhalt .nz .nz-tiere .von,
+.inhalt .nz .nz-tiere .von:disabled {
+  background: #cfe8ff;
+  opacity: 1;
+}
+
+.inhalt .nz .nz-tiere .ja {
+  background: #a9e88f;
+}
+
+.inhalt .nz .nz-tiere .egal {
+  background: #e3e8ea;
+}
+
+.nz-kasten {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  margin-top: 6px;
+  padding: 20px 12px 12px;
+  border: 4px solid var(--ink);
+  border-radius: 12px;
+  background: #1d7ca1;
+}
+
+.nz-kasten img {
+  width: 64px;
+  border: 3px solid var(--ink);
+  border-radius: 50%;
+}
+
+.nz-post {
+  padding: 6px 16px;
+  border: 3px solid var(--ink);
+  border-radius: 8px;
+  background: #ffd21f;
+  font-size: 18px;
+}
+
+.nz-merk {
+  padding: 8px 12px;
+  border: 3px solid var(--ink);
+  border-radius: 12px;
+  background: #fff;
+}
+
+.nz-merk table {
+  width: 100%;
+  margin-top: 4px;
+  border-collapse: collapse;
+  font-size: 15.5px;
+}
+
+.nz-merk :is(th, td) {
+  padding: 2px 4px;
+  text-align: left;
+}
+
+.nz-merk tr.neu td {
+  background: #fff0b8;
+}
+
+/* ---------- Du bist der Router ---------- */
+.nz-weiche {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 18px;
+}
+
+.nz-ruth {
+  position: relative;
+  display: grid;
+  justify-items: center;
+}
+
+.nz-ruth > img {
+  width: min(230px, 92%);
+}
+
+.nz-brief {
+  display: grid;
+  justify-items: center;
+  margin-top: -18px;
+  padding: 7px 20px;
+  border: 3px solid var(--ink);
+  border-radius: 9px;
+  background: #ffd21f;
+  line-height: 1.3;
+  transition:
+    translate 0.5s ease-in,
+    opacity 0.5s;
+}
+
+.nz-brief b {
+  font: 700 21px Tippschrift, "DejaVu Mono", Menlo, monospace;
+}
+
+.nz-brief.los {
+  background: #c9efbb;
+  translate: 46px 0;
+}
+
+.nz-brief.futsch {
+  background: #d9dee1;
+  rotate: 7deg;
+  opacity: 0.7;
+}
+
+.nz-wege {
+  display: grid;
+  gap: 8px;
+}
+
+.inhalt .nz .nz-wege button {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 6px 12px;
+  text-align: left;
+  line-height: 1.25;
+}
+
+.nz-wege img {
+  width: 48px;
+  flex: none;
+}
+
+.nz-wege code,
+.nz-wege small {
+  display: block;
+  font-size: 15px;
+}
+
+.nz-wege small {
+  font-weight: 500;
+}
+
+.inhalt .nz .nz-wege .weg {
+  background: #eef1f2;
+}
+
+/* ---------- Umschlag im Umschlag ---------- */
+.nz-reise {
+  position: relative;
+  display: grid;
+  grid-auto-columns: minmax(0, 1fr);
+  grid-auto-flow: column;
+  padding: 8px 6px 20px;
+  border: 3px solid var(--ink);
+  border-radius: 14px;
+  background: var(--see);
+}
+
+.nz-reise div {
+  display: grid;
+  justify-items: center;
+  font-size: 15.5px;
+  line-height: 1.2;
+  opacity: 0.5;
+}
+
+.nz-reise .hier {
+  opacity: 1;
+}
+
+.nz-reise img {
+  width: 54px;
+  height: 54px;
+  object-fit: contain;
+}
+
+.nz-reise i {
+  position: absolute;
+  bottom: 5px;
+  width: 30px;
+  height: 20px;
+  border: 3px solid var(--ink);
+  border-radius: 4px;
+  background: #ffd21f;
+  translate: -50% 0;
+  transition: left 0.7s ease-in-out;
+}
+
+.nz-pack {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 0.95fr);
+  align-items: start;
+  gap: 18px;
+  margin-top: 14px;
+}
+
+.nz-brief2 div {
+  padding: 6px 10px 9px;
+  border: 3px solid var(--ink);
+  border-radius: 10px;
+}
+
+.nz-brief2 div > div {
+  margin-top: 7px;
+}
+
+.nz-brief2 span {
+  font-size: 15.5px;
+}
+
+.nz-brief2 code {
+  display: block;
+}
+
+.nz-brief2 .h0 {
+  background: #ffdcd6;
+}
+
+.nz-brief2 .h1 {
+  background: #fff0b8;
+}
+
+.nz-brief2 .h2 {
+  background: #d9f2cf;
+}
+
+.nz-brief2 .h3 {
+  background: #cfe3ee;
+}
+
+.nz-brief2 .neu {
+  outline: 4px solid #e08a00;
+}
+
+.nz-brief2 .leer {
+  padding: 26px 14px;
+  border: 3px dashed #8a979e;
+  border-radius: 10px;
+}
+
+.nz-frage .nz-wahl {
+  display: grid;
+  gap: 7px;
+}
+
+.inhalt .nz .nz-frage button {
+  text-align: left;
+}
+
+/* ---------- Kacheln ---------- */
+.nz-sendung {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+}
+
+.nz-sendung section {
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  gap: 7px;
+}
+
+.nz-kacheln {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 2px;
+  width: min(300px, 100%);
+  aspect-ratio: 200 / 190;
+  padding: 3px;
+  border: 4px solid var(--ink);
+  border-radius: 10px;
+  background: #33444e;
+}
+
+.nz-kacheln i {
+  background-color: #d8f3ff;
+  background-size: 400% 300%;
+  visibility: hidden;
+}
+
+.nz-kacheln .da {
+  visibility: visible;
+}
+
+.nz-kacheln .fehlt {
+  visibility: visible;
+  background-color: #6b7a82;
+  background-image: none !important;
+}
+
+.nz-sendung p {
+  min-height: 3em;
+  font-size: 15.5px;
+  line-height: 1.35;
+  text-align: center;
+}
+
+.nz-sendung.klein .nz-kacheln {
+  width: 150px;
+}
+
+.nz-sendung.klein p {
+  min-height: 0;
+}
+
+.nz-faelle {
+  margin-top: 12px;
+  padding: 10px 14px;
+  border: 3px solid var(--ink);
+  border-radius: 13px;
+  background: var(--see);
+}
+
+.nz-faelle > p {
+  font-size: 19px;
+  font-weight: 700;
+}
+
+@container spiel (max-width: 620px) {
+  .nz-eng {
+    flex-direction: column;
+  }
+
+  .nz-rand {
+    max-width: none;
+  }
+
+  .inhalt .nz .nz-rohr {
+    grid-template-columns: 1fr 1fr 1fr;
+    grid-template-rows: auto;
+  }
+
+  .nz-schalt,
+  .nz-weiche,
+  .nz-pack {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .nz-ruth > img {
+    width: 120px;
+  }
+
+  .nz-gaeste > div {
+    flex-wrap: wrap;
+  }
+
+  .nz-tanz p {
+    display: none;
+  }
+
+  .nz-tanz > img {
+    width: 52px;
+  }
+
+  .inhalt .nz .nz-ip button,
+  .nz-ip li {
+    min-width: 50px;
+  }
+
+  .nz-bund {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .nz-armband i {
+    width: 24px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nz-rohr em,
+  .nz-wackel {
+    animation: none;
+  }
+}
+
+/* ---------- Karten in den Texten ---------- */
+.nz-team {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 12px;
+}
+
+.nz-team > div {
+  padding: 10px 12px;
+  border: 3px solid var(--ink);
+  border-radius: 14px;
+  background: #eaf7fc;
+  font-size: 0.92em;
+  line-height: 1.4;
+}
+
+.nz-team img {
+  display: block;
+  height: 118px;
+  max-width: 100%;
+  margin: 0 auto 6px;
+  object-fit: contain;
+}
+
+/* Große IP-Adresse mit farbigem Netz- und Geräteteil */
+.nz-gross {
+  display: inline-grid;
+  gap: 3px 6px;
+  padding: 10px 14px;
+  border: 3px solid var(--ink);
+  border-radius: 13px;
+  background: #fff;
+  font: 700 23px/1.3 Tippschrift, "DejaVu Mono", Menlo, monospace;
+}
+
+.nz-gross > div {
+  display: grid;
+  grid-template-columns: repeat(4, 3.3em) auto;
+  gap: 6px;
+  text-align: center;
+}
+
+.nz-gross b {
+  padding: 2px 4px;
+  border-radius: 6px;
+}
+
+.nz-gross .n {
+  background: #ffe17a;
+}
+
+.nz-gross .g {
+  background: #cfe8ff;
+}
+
+.nz-gross small {
+  align-self: center;
+  padding-left: 8px;
+  font: 500 16px Poppins, sans-serif;
+  text-align: left;
+}
+
+/* Zerlegte Webadresse */
+.nz-url {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin: 6px 0;
+}
+
+.nz-url span {
+  display: grid;
+  justify-items: center;
+  padding: 6px 11px;
+  border: 3px solid var(--ink);
+  border-radius: 10px;
+  background: #fff;
+  font: 700 21px/1.3 Tippschrift, "DejaVu Mono", Menlo, monospace;
+}
+
+.nz-url small {
+  font: 500 14.5px/1.2 Poppins, sans-serif;
+}
+
+/* Ausgabe einer Befehlszeile in Texten und Fragen */
+.nz-cmd {
+  margin: 8px 0;
+  padding: 11px 14px;
+  overflow: auto;
+  border: 3px solid var(--ink);
+  border-radius: 11px;
+  background: #10252e;
+  color: #e9f6fb;
+  font: 400 0.86em/1.5 Tippschrift, "DejaVu Mono", Menlo, monospace;
+  white-space: pre-wrap;
+}
+
+.nz-cmd b {
+  color: #ffd21f;
+  font-weight: 400;
+}
+
+/* Merksatz */
+.nz-merke {
+  padding: 9px 15px;
+  border: 3px solid var(--ink);
+  border-radius: 13px;
+  background: #ffe17a;
+  font-weight: 700;
+}
+
+.nz-bild {
+  display: block;
+  width: 100%;
+  max-height: 44vh;
+  object-fit: contain;
+}

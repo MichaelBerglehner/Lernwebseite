@@ -16,7 +16,7 @@
      schichten: true               Die Paketlupe zeigt die Namen der Schichten
      auswahl: "Ada", zeigt: "befehle"      dieses Gerätefenster ist am Anfang offen
      vorschlag: ["ping 192.168.1.11"]      Knöpfe unter der Befehlszeile
-     lesezeichen: ["www.watt.de"]          Knöpfe im Browser
+     lesezeichen: ["www.watt.riff"]          Knöpfe im Browser
      ziele: [{ t: "…", tipp: "…", kabel: … }]      siehe pruefen.js
      loesung: n => { … }           baut die Lösung ein. Die Tests rechnen damit jede Aufgabe nach, und der letzte Tipp benutzt sie
      ende: "…"                     Satz, wenn alles erledigt ist
