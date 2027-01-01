@@ -121,7 +121,11 @@ const TABELLE = (() => {
       } else if ((m = /^#(DIV\/0!|NAME\?|WERT!|VALUE!|BEZUG!|REF!|NV|N\/A|ZAHL!|NUM!|NULL!)/i.exec(r))) {
         const D = { "VALUE!": "WERT!", "REF!": "BEZUG!", "N/A": "NV", "NUM!": "ZAHL!" };
         T.push({ a: "fehler", w: "#" + (D[m[1].toUpperCase()] || m[1].toUpperCase()) });
-      } else if ((m = (datei ? /^(TRUE|FALSE)(?![\w(.])/i : /^(WAHR|FALSCH)(?![\wÄÖÜäöüß(.])/i).exec(r))) {
+      } else if (
+        (m = (
+          datei ? /^(TRUE|FALSE)(?:\(\s*\))?(?![\w(.])/i : /^(WAHR|FALSCH)(?:\(\s*\))?(?![\wÄÖÜäöüß(.])/i
+        ).exec(r))
+      ) {
         T.push({ a: "wahr", w: /^(wahr|true)$/i.test(m[1]) });
       } else if ((m = NAME.exec(r))) {
         const auf = /^\s*\(/.exec(r.slice(m[0].length));
