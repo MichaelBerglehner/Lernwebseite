@@ -484,7 +484,7 @@
     },
     dns: {
       name: "DNS: Namen kennen",
-      html: d => `<table class="nl-dns"><thead><tr><th>Name</th><th>Art</th><th>gehört zu</th><th></th></tr></thead><tbody>${[...d.liste, { name: "", art: "A", wert: "" }].map((z, i) => `<tr><td><input data-d="${i}.name" aria-label="Name" value="${esc(z.name)}" ${i == d.liste.length ? 'placeholder="www."' : ""} autocapitalize="off" autocorrect="off" spellcheck="false"></td><td><select data-d="${i}.art" aria-label="Art">${["A", "MX", "CNAME"].map(a => `<option ${z.art == a ? "selected" : ""}>${a}</option>`).join("")}</select></td><td><input data-d="${i}.wert" aria-label="Adresse" value="${esc(z.wert)}" autocapitalize="off" autocorrect="off" spellcheck="false"></td><td>${i < d.liste.length ? `<button type="button" data-raus="${i}" aria-label="Zeile löschen">×</button>` : ""}</td></tr>`).join("")}</tbody></table>`,
+      html: d => `<p>Oben steht der Name, darunter, was dazugehört.</p><ul class="nl-dns">${[...d.liste, { name: "", art: "A", wert: "" }].map((z, i) => `<li><input data-d="${i}.name" aria-label="Name" value="${esc(z.name)}" ${i == d.liste.length ? 'placeholder="neuer Name"' : ""} autocapitalize="off" autocorrect="off" spellcheck="false"><select data-d="${i}.art" aria-label="Art des Eintrags" title="A: IP-Adresse, CNAME: anderer Name, MX: Mailserver">${["A", "MX", "CNAME"].map(a => `<option ${z.art == a ? "selected" : ""}>${a}</option>`).join("")}</select><input data-d="${i}.wert" aria-label="gehört zu" value="${esc(z.wert)}" ${i == d.liste.length ? 'placeholder="Adresse"' : ""} autocapitalize="off" autocorrect="off" spellcheck="false">${i < d.liste.length ? `<button type="button" data-raus="${i}" aria-label="Eintrag löschen">×</button>` : ""}</li>`).join("")}</ul>`,
       fehler: d => (d.liste.some(z => z.name && z.art == "A" && NETZ.zahl(z.wert) == null) ? "Zu einem Eintrag der Art A gehört eine IP-Adresse." : ""),
     },
     web: {
@@ -600,8 +600,8 @@
         }`;
       }
       const Z = L.n.routen(g);
-      const woher = { direkt: "hängt direkt am Router", selbst: "von Hand", gelernt: "von anderen Routern gelernt", standard: "alles andere" };
-      return `<table class="nl-tab"><thead><tr><th>Zielnetz</th><th>Maske</th><th>weiter an</th><th></th></tr></thead><tbody>${Z.map(r => `<tr><td><code>${NETZ.text(r.netz)}</code></td><td><code>/${r.l}</code></td><td>${r.ueber ? `<code>${r.ueber}</code>` : `Anschluss ${r.i + 1}`}</td><td><small>${woher[r.art]}</small></td></tr>`).join("") || '<tr><td colspan="4">Der Router kennt noch kein Netz. Gib ihm Adressen und steck Kabel an.</td></tr>'}</tbody></table>
+      const woher = { direkt: "direkt", selbst: "von Hand", gelernt: "gelernt", standard: "alles andere" };
+      return `<table class="nl-tab"><thead><tr><th>Zielnetz</th><th>weiter an</th><th></th></tr></thead><tbody>${Z.map(r => `<tr><td><code>${NETZ.text(r.netz)}/${r.l}</code></td><td>${r.ueber ? `<code>${r.ueber}</code>` : `Anschluss ${r.i + 1}`}</td><td><small>${woher[r.art]}</small></td></tr>`).join("") || '<tr><td colspan="3">Der Router kennt noch kein Netz. Gib ihm Adressen und steck Kabel an.</td></tr>'}</tbody></table>
         ${(L.s.felder || FELDER).includes("weiter") ? `${schalter(g.auto, "Mit anderen Routern Wege austauschen", "auto")}<fieldset class="nl-port"><legend>Weg von Hand eintragen</legend>${feld("Zielnetz", "netz", "", 'data-ip inputmode="decimal"')}${feld("Netzmaske", "maske", "", 'data-ip inputmode="decimal"')}${feld("weiter an Router", "ueber", "", 'data-ip inputmode="decimal"')}<button type="button" class="nl-knopf" data-neu>Eintragen</button></fieldset>${g.routen.map((r, i) => `<p class="nl-route"><code>${esc(r.netz)} /${NETZ.laenge(r.maske)} → ${esc(r.ueber)}</code> <button type="button" data-raus="${i}" aria-label="Weg löschen">×</button></p>`).join("")}<p class="nl-meld" role="status"></p>` : ""}`;
     },
     an(w, g, L) {

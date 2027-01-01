@@ -1,6 +1,9 @@
 /* Netzlabor, Teil 7: Zeichenfläche, Auftrag und Ablauf.
    NETZLABOR(element, aufgabe, { gut, ort, folie }) baut alles auf. Die Angaben in aufgabe erklärt aufgabe.js. */
+let NETZNR = 0;
 const NETZLABOR = (el, s, { gut = () => {}, ort = "", folie = null } = {}) => {
+  // Jedes Labor braucht einen eigenen Farbverlauf: Steckt er in einer versteckten Folie, bleibt das Wasser der anderen grau
+  const see = "nl-see" + ++NETZNR;
   const esc = NETZ.esc,
     A = NETZ.ARTEN;
   const B = 1000,
@@ -19,6 +22,8 @@ const NETZLABOR = (el, s, { gut = () => {}, ort = "", folie = null } = {}) => {
   };
   const svg = n => `<svg viewBox="0 0 24 24" aria-hidden="true">${zeichen[n]}</svg>`;
   const ZIELE = s.ziele || [];
+  // Lange Webadressen dürfen nach einem Punkt umbrechen, aber nicht mitten im Namen
+  const sanft = t => t.replace(/[\w-]+(?:\.[\w-]+){2,}/g, m => (/[a-z]/.test(m) ? m.replace(/\./g, ".<wbr>") : m));
 
   const werkzeug = (n, t) => `<button type="button" data-w="${n}" aria-pressed="${n == "zeigen"}" title="${t}">${svg(n)}<span>${t}</span></button>`;
   const neue = Object.keys(A).filter(a => bau.has(a));
@@ -28,7 +33,7 @@ const NETZLABOR = (el, s, { gut = () => {}, ort = "", folie = null } = {}) => {
     <aside class="nl-auftrag">
       ${s.text ? `<div class="nl-text">${s.text}</div>` : ""}
       <ol class="nl-ziele">${ZIELE.map(
-        (z, i) => `<li data-z="${i}"><i aria-hidden="true"></i><div><span>${z.t}</span>${z.frage ? `<div class="nl-frage">${z.frage.map((f, j) => `<button type="button" data-f="${i}.${j}">${f.replace(/^\*/, "")}</button>`).join("")}</div>` : ""}${z.tipp ? `<button type="button" class="nl-tipp" data-t="${i}" aria-expanded="false">Tipp</button><p hidden>${z.tipp}</p>` : ""}</div></li>`,
+        (z, i) => `<li data-z="${i}"><i aria-hidden="true"></i><div><span>${sanft(z.t)}</span>${z.frage ? `<div class="nl-frage">${z.frage.map((f, j) => `<button type="button" data-f="${i}.${j}">${f.replace(/^\*/, "")}</button>`).join("")}</div>` : ""}${z.tipp ? ` <button type="button" class="nl-tipp" data-t="${i}" aria-expanded="false">Tipp</button><p hidden>${z.tipp}</p>` : ""}</div></li>`,
       ).join("")}</ol>
       <p class="nl-fertig" role="status" hidden></p>
     </aside>
@@ -38,7 +43,7 @@ const NETZLABOR = (el, s, { gut = () => {}, ort = "", folie = null } = {}) => {
         ${neue.length ? `<div class="nl-neue" aria-label="Neue Geräte">${neue.map(a => `<button type="button" data-neu="${a}" title="${A[a].name} dazustellen">${NETZ.symbol(a)}<span>${A[a].name}</span></button>`).join("")}</div>` : ""}
         <div class="nl-ablauf"><button type="button" data-a="zurueck" title="Rückgängig" aria-label="Rückgängig" disabled>${svg("zurueck")}</button><button type="button" data-a="vorn" title="Von vorn" aria-label="Von vorn">${svg("vorn")}</button><button type="button" data-a="pause" title="Anhalten" aria-label="Anhalten" aria-pressed="false">${svg("pause")}</button><label title="So schnell fahren die Pakete">Tempo <select data-tempo aria-label="Tempo"><option value="0.45">langsam</option><option value="1">normal</option><option value="2.6">schnell</option><option value="12">sehr schnell</option></select></label></div>
       </div>
-      <div class="nl-flaeche"><svg viewBox="0 0 ${B} ${H}" role="group" aria-label="Zeichenfläche mit den Geräten"><defs><linearGradient id="nl-see" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e9f9fe"/><stop offset="1" stop-color="#c3e8f4"/></linearGradient></defs><g class="nl-grund"></g><g class="nl-kabel"></g><g class="nl-gummi"></g><g class="nl-geraete"></g><g class="nl-marken"></g><g class="nl-pakete"></g><g class="nl-zeichen"></g></svg><div class="nl-blase" role="status" hidden></div></div>
+      <div class="nl-flaeche"><svg viewBox="0 0 ${B} ${H}" role="group" aria-label="Zeichenfläche mit den Geräten"><defs><linearGradient id="${see}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e9f9fe"/><stop offset="1" stop-color="#c3e8f4"/></linearGradient></defs><g class="nl-grund"></g><g class="nl-kabel"></g><g class="nl-gummi"></g><g class="nl-geraete"></g><g class="nl-marken"></g><g class="nl-pakete"></g><g class="nl-zeichen"></g></svg><div class="nl-blase" role="status" hidden></div></div>
     </section>
     <section class="nl-fenster" aria-label="Gerät" hidden><header></header><nav class="nl-reiter"></nav><div class="nl-inhalt"></div></section>
     <div class="nl-lupe" role="dialog" aria-label="Paketlupe" hidden></div>`;
@@ -129,7 +134,7 @@ const NETZLABOR = (el, s, { gut = () => {}, ort = "", folie = null } = {}) => {
           const t = Math.min(0.42, 62 / Math.max(1, c.weit));
           const lang = n.massstab && k.art == "kupfer" && n.meter(k) > 100;
           const [x, y] = punkt(c, 0.5);
-          const schild = n.massstab ? `<g transform="translate(${x} ${y})"><rect x="-44" y="-15" width="88" height="28" rx="8" fill="${lang ? "#ffd9d4" : "#fff"}" stroke="#11181b" stroke-width="2.500"/><text y="6" class="nl-meter">${n.meter(k) >= 1000 ? (n.meter(k) / 1000).toLocaleString("de-DE", { maximumFractionDigits: 1 }) + " km" : n.meter(k) + " m"}</text></g>` : "";
+          const schild = n.massstab ? `<g transform="translate(${x} ${y})"><g class="nl-sch"><rect x="-44" y="-15" width="88" height="28" rx="8" fill="${lang ? "#ffd9d4" : "#fff"}" stroke="#11181b" stroke-width="2.500"/><text y="6" class="nl-meter">${n.meter(k) >= 1000 ? (n.meter(k) / 1000).toLocaleString("de-DE", { maximumFractionDigits: 1 }) + " km" : n.meter(k) + " m"}</text></g></g>` : "";
           return `<g class="nl-k${k == L.kabelWahl ? " wahl" : ""}" data-k="${i}"><path d="${d}" class="nl-hof"/><path d="${d}" class="nl-rand"/><path d="${d}" class="nl-ader ${k.art}"/>${lampe(c, t, farbe)}${lampe(c, 1 - t, farbe)}${schild}</g>`;
         })
         .join("");
@@ -142,7 +147,7 @@ const NETZLABOR = (el, s, { gut = () => {}, ort = "", folie = null } = {}) => {
         uy = (z.y - g.y) / weit;
       const d = 62 + 42 * Math.abs(ux) + (uy > 0 ? 32 * uy : 0);
       const b = ip.length * 10.4 + 12;
-      return `<g transform="translate(${g.x + ux * d} ${g.y + uy * d - (Math.abs(ux) > 0.6 ? 42 : 0)})"><rect x="${-b / 2}" y="-12" width="${b}" height="23" rx="6"/><text y="5" class="nl-ip">${esc(ip)}</text></g>`;
+      return `<g transform="translate(${g.x + ux * d} ${g.y + uy * d - (Math.abs(ux) > 0.6 ? 42 : 0)})"><g class="nl-sch"><rect x="${-b / 2}" y="-12" width="${b}" height="23" rx="6"/><text y="5" class="nl-ip">${esc(ip)}</text></g></g>`;
     };
     E.marken.innerHTML = n.kabel.map(k => marke(n.g(k.von), k.vp, n.g(k.zu)) + marke(n.g(k.zu), k.zp, n.g(k.von))).join("");
   };
@@ -171,12 +176,12 @@ const NETZLABOR = (el, s, { gut = () => {}, ort = "", folie = null } = {}) => {
       e.setAttribute("class", `nl-g${L.wahl == g.id ? " wahl" : ""}${L.erst == g ? " erst" : ""}${g.an ? "" : " aus"}`);
       e.setAttribute("aria-label", `${A[g.art].name} ${g.name}${ip ? ", " + ip : ""}${g.an ? "" : ", ausgeschaltet"}`);
       const breit = Math.max(ip.length * 10.4, g.name.length * 11.5) + 18;
-      e.innerHTML = `<rect x="-58" y="-62" width="116" height="${ip ? 138 : 118}" rx="18" class="nl-hof"/>${NETZ.bild(g.art, { an: g.an, ports, wer: g.wer })}<g transform="translate(0 ${g.art == "router" || g.art == "ap" ? 50 : 48})"><rect x="${-breit / 2}" y="-13" width="${breit}" height="${ip ? 46 : 26}" rx="9" class="nl-schild"/><text y="6" class="nl-name">${esc(g.name)}</text>${ip ? `<text y="26" class="nl-ip">${esc(ip)}</text>` : ""}</g>${doppelt.has(g.id) ? '<g transform="translate(0 -62)"><rect x="-66" y="-14" width="132" height="26" rx="8" fill="#a5140d" stroke="#11181b" stroke-width="2.500"/><text y="5" class="nl-warn">Adresse doppelt!</text></g>' : ""}`;
+      e.innerHTML = `<rect x="-58" y="-62" width="116" height="${ip ? 138 : 118}" rx="18" class="nl-hof"/>${NETZ.bild(g.art, { an: g.an, ports, wer: g.wer })}<g transform="translate(0 ${g.art == "router" || g.art == "ap" ? 50 : 48})"><g class="nl-sch"><rect x="${-breit / 2}" y="-13" width="${breit}" height="${ip ? 46 : 26}" rx="9" class="nl-schild"/><text y="6" class="nl-name">${esc(g.name)}</text>${ip ? `<text y="26" class="nl-ip">${esc(ip)}</text>` : ""}</g></g>${doppelt.has(g.id) ? '<g transform="translate(0 -62)"><g class="nl-sch"><rect x="-66" y="-14" width="132" height="26" rx="8" fill="#a5140d" stroke="#11181b" stroke-width="2.500"/><text y="5" class="nl-warn">Adresse doppelt!</text></g></g>' : ""}`;
     }
     E.geraete.querySelectorAll("[data-id]").forEach(e => da.has(e.dataset.id) || (e.remove(), unterschrift.delete(e.dataset.id)));
   };
   const maleGrund = () => {
-    E.grund.innerHTML = `<rect x="-1500" width="4000" height="${H}" fill="url(#nl-see)"/><rect x="-1500" y="${H - 1}" width="4000" height="1500" fill="#f6e3b4"/><rect x="-1500" y="-1500" width="4000" height="1501" fill="#e9f9fe"/><path d="M-1500 ${H - 30}H-200q100 0 200-6 120-24 260-6t280-4 250 2 210-8 200 6H2500V${H}H-1500z" fill="#f6e3b4"/><path d="M-1500 ${H - 30}H-200q100 0 200-6 120-24 260-6t280-4 250 2 210-8 200 6H2500" fill="none" stroke="#e0c98c" stroke-width="3"/><g fill="#fff" opacity=".75">${[[60, 90, 7], [86, 60, 4], [930, 140, 8], [906, 108, 5], [520, 40, 5], [300, 470, 6], [720, 480, 5]].map(([x, y, r]) => `<circle cx="${x}" cy="${y}" r="${r}"/>`).join("")}</g>${(s.zonen || [])
+    E.grund.innerHTML = `<rect x="-1500" width="4000" height="${H}" fill="url(#${see})"/><rect x="-1500" y="${H - 1}" width="4000" height="1500" fill="#f6e3b4"/><rect x="-1500" y="-1500" width="4000" height="1501" fill="#e9f9fe"/><path d="M-1500 ${H - 30}H-200q100 0 200-6 120-24 260-6t280-4 250 2 210-8 200 6H2500V${H}H-1500z" fill="#f6e3b4"/><path d="M-1500 ${H - 30}H-200q100 0 200-6 120-24 260-6t280-4 250 2 210-8 200 6H2500" fill="none" stroke="#e0c98c" stroke-width="3"/><g fill="#fff" opacity=".75">${[[60, 90, 7], [86, 60, 4], [930, 140, 8], [906, 108, 5], [520, 40, 5], [300, 470, 6], [720, 480, 5]].map(([x, y, r]) => `<circle cx="${x}" cy="${y}" r="${r}"/>`).join("")}</g>${(s.zonen || [])
       .map(([t, x, y, b, h, f]) => `<rect x="${x}" y="${y}" width="${b}" height="${h}" rx="22" fill="${f || "#fff6cf"}" fill-opacity=".8" stroke="#11181b" stroke-width="2.500" stroke-dasharray="9 7"/><text x="${x + 18}" y="${y + 28}" class="nl-zone">${esc(t)}</text>`)
       .join("")}`;
   };
@@ -225,7 +230,7 @@ const NETZLABOR = (el, s, { gut = () => {}, ort = "", folie = null } = {}) => {
         e = document.createElementNS("http://www.w3.org/2000/svg", "g");
         e.setAttribute("class", "nl-p");
         const b = Math.max(48, l.wort.length * 9.6 + 16);
-        e.innerHTML = `<rect x="-24" y="-15" width="48" height="31" rx="4" fill="${l.farbe}"/><path d="m-23-13 23 17 23-17" fill="none"/><g transform="translate(0 -30)"><rect x="${-b / 2}" y="-12" width="${b}" height="22" rx="7" fill="#fff"/><text y="5">${esc(l.wort)}</text></g>`;
+        e.innerHTML = `<rect x="-24" y="-15" width="48" height="31" rx="4" fill="${l.farbe}"/><path d="m-23-13 23 17 23-17" fill="none"/><g transform="translate(0 -30)"><g class="nl-sch"><rect x="${-b / 2}" y="-12" width="${b}" height="22" rx="7" fill="#fff"/><text y="5">${esc(l.wort)}</text></g></g>`;
         e.onpointerdown = ev => {
           ev.stopPropagation();
           ev.preventDefault();
@@ -400,6 +405,12 @@ const NETZLABOR = (el, s, { gut = () => {}, ort = "", folie = null } = {}) => {
   });
 
   /* ---------- Auftrag ---------- */
+  const zeigeAuftrag = e => {
+    const a = q(".nl-auftrag");
+    const oben = e.offsetTop - a.offsetTop;
+    const passt = oben >= a.scrollTop && oben + e.offsetHeight <= a.scrollTop + a.clientHeight;
+    if (!passt) a.scrollTo({ top: Math.max(0, oben + e.offsetHeight + 14 - a.clientHeight), behavior: ruhig ? "auto" : "smooth" });
+  };
   const pruefe = () => {
     if (!ZIELE.length || !L.n) return;
     const J = ZIELE.map((z, i) => {
@@ -407,14 +418,19 @@ const NETZLABOR = (el, s, { gut = () => {}, ort = "", folie = null } = {}) => {
       if (ok && z.bleibt) L.antworten["b" + i] = true;
       return ok;
     });
-    q(".nl-ziele")
-      .querySelectorAll("li")
-      .forEach((li, i) => li.classList.toggle("ok", J[i]));
+    const Z = [...q(".nl-ziele").children];
+    Z.forEach((li, i) => li.classList.toggle("ok", J[i]));
     L.fertig = J.every(Boolean);
     const f = q(".nl-fertig");
     f.hidden = !L.fertig;
+    // Ist etwas geschafft, rückt der nächste offene Auftrag ins Bild
+    const da = J.filter(Boolean).length;
+    const zu = L.fertig ? f : da > (L.da || 0) ? Z[J.indexOf(false)] : null;
+    L.da = da;
+    if (!L.fertig && zu) zeigeAuftrag(zu);
     if (!L.fertig) return;
     f.innerHTML = L.gezeigt ? "So sieht die Lösung aus. Mit „Von vorn“ kannst du es selbst probieren." : `<b>Alles erledigt!</b> ${s.ende || ""}`;
+    zeigeAuftrag(f);
     if (L.gezeigt) return;
     if (ort) NETZSTAND.sterne[ort] = 1;
     NETZSTAND.merken();
@@ -769,8 +785,15 @@ const NETZLABOR = (el, s, { gut = () => {}, ort = "", folie = null } = {}) => {
   const messe = () => {
     const b = el.clientWidth;
     el.dataset.b = b >= 1000 ? "breit" : b >= 700 ? "mittel" : "schmal";
+    // Auf einer kleinen Zeichenfläche werden die Schilder größer, damit man die Adressen noch lesen kann
+    const m = Math.min(flaeche.clientWidth / B, flaeche.clientHeight / H);
+    if (m) flaeche.style.setProperty("--gross", Math.min(1.5, Math.max(1, 0.72 / m)).toFixed(3));
   };
-  if (typeof ResizeObserver != "undefined") new ResizeObserver(messe).observe(el);
+  if (typeof ResizeObserver != "undefined") {
+    const r = new ResizeObserver(messe);
+    r.observe(el);
+    r.observe(flaeche);
+  }
   messe();
 
   maleGrund();

@@ -22,5 +22,5 @@
     ap: o => `<path d="M-34 20c0-22 14-32 34-32s34 10 34 32z" fill="#3aa01e" ${S}/><path d="M-40 20h80v9h-80z" fill="#cfe8c4" ${S}/>${led(0, 8, o.an !== false)}<path d="M-9-20a13 13 0 0 1 18 0M-18-29a26 26 0 0 1 36 0M-27-38a39 39 0 0 1 54 0" fill="none" ${S} stroke="${o.an === false ? "#9aa9b0" : "#11181b"}"/>${o.wer ? `<g transform="translate(-36 4)"><circle r="17" fill="#fff" ${S} stroke-width="3"/>${gesicht({ ...o, an: true }, 0, 0, 29)}</g>` : ""}`,
   };
   NETZ.bild = (art, o = {}) => B[art](o);
-  NETZ.symbol = (art, o) => `<svg class="nl-sym" viewBox="-54 -46 108 92" aria-hidden="true">${B[art](o || { ports: [1, 1, 0, 0, 0, 0, 0, 0] })}</svg>`;
+  NETZ.symbol = (art, o) => `<svg class="nl-sym" viewBox="${o?.wer ? "-58 -56 112 98" : "-54 -46 108 92"}" aria-hidden="true">${B[art](o || { ports: [1, 1, 0, 0, 0, 0, 0, 0] })}</svg>`;
 }

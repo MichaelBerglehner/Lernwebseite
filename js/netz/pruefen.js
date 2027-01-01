@@ -1,7 +1,7 @@
 /* Netzlabor, Teil 4: Ist ein Auftrag erledigt?
 
    Jedes Ziel hat einen Text t, auf Wunsch einen tipp, und genau eine dieser Prüfungen:
-     kabel: [["Ada", "Sven"], …]            zwischen den beiden steckt ein Kabel, mit art: "glas" genau dieses
+     kabel: [["Ada", "Ruth:2"], …]          zwischen den beiden steckt ein Kabel, auf Wunsch in diesem Anschluss. Mit art: "glas" genau dieses
      zusammen: ["Ada", "Klaas"]             beide hängen im selben Netz, egal über wie viele Switches
      hat: { Ada: "192.168.1.10/24" }        Adresse und Maske. Auch { ip, maske, gateway, dns, dhcp }, beim Router mit Karte: "Ruth:2"
      imNetz: ["192.168.1.0/24", "Ada", …]   jedes Gerät hat eine eigene gültige Adresse aus diesem Netz
@@ -40,10 +40,16 @@
 
   const P = {
     kabel: (n, liste, z) =>
-      liste.every(([a, b]) => {
-        const x = n.g(a),
-          y = n.g(b);
-        return n.kabel.some(k => ((k.von == x?.id && k.zu == y?.id) || (k.von == y?.id && k.zu == x?.id)) && (!z.art || k.art == z.art) && !n.kabelFehler(k));
+      liste.every(L => {
+        // „Ruth:2“ verlangt genau diesen Anschluss
+        const [a, b] = L.map(x => x.split(":"));
+        const passt = ([name, p], g, port) => n.g(name)?.id == g && (!p || p - 1 == port);
+        return n.kabel.some(
+          k =>
+            ((passt(a, k.von, k.vp) && passt(b, k.zu, k.zp)) || (passt(a, k.zu, k.zp) && passt(b, k.von, k.vp))) &&
+            (!z.art || k.art == z.art) &&
+            !n.kabelFehler(k),
+        );
       }),
     zusammen: (n, [a, ...rest]) => !!n.g(a) && rest.every(b => n.segment(n.g(a)).some(s => s.g == n.g(b))),
     hat: (n, soll) =>

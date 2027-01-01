@@ -396,8 +396,18 @@
   fill: #a9e88f;
 }
 
-.nz-tier.allein {
-  opacity: 0.5;
+.nz-tier.allein circle {
+  fill: #dbe3e7;
+  stroke: #7c8c95;
+}
+
+.nz-tier.allein image {
+  opacity: 0.55;
+  filter: grayscale(1);
+}
+
+.nz-tier.allein text {
+  fill: #55656e;
 }
 
 .nz-kurt {
@@ -421,8 +431,15 @@
   background: #efe5fa;
 }
 
+.nz-tanz > img,
+.nz-gaeste img {
+  border: 3px solid var(--ink);
+  border-radius: 50%;
+  background: #eaf9ff;
+}
+
 .nz-tanz > img {
-  width: 78px;
+  width: 82px;
 }
 
 .nz-tanz p {
@@ -452,11 +469,11 @@
 }
 
 .inhalt .nz .nz-ip [aria-pressed="true"],
-.inhalt .nz .nz-ip .netz button {
+.inhalt .nz .nz-ip .nz-vorn button {
   background: var(--netz);
 }
 
-.inhalt .nz .nz-ip .geraet button {
+.inhalt .nz .nz-ip .nz-hinten button {
   background: var(--geraet);
 }
 
@@ -485,7 +502,8 @@
 }
 
 .nz-gaeste img {
-  width: 42px;
+  width: 44px;
+  border-width: 2px;
 }
 
 .nz-gaeste .nz-ip li {
@@ -494,11 +512,11 @@
   border-radius: 6px;
 }
 
-.nz-gaeste .netz {
+.nz-gaeste .nz-vorn {
   background: var(--netz);
 }
 
-.nz-gaeste .geraet {
+.nz-gaeste .nz-hinten {
   background: var(--geraet);
 }
 
@@ -707,7 +725,7 @@
   font-weight: 500;
 }
 
-.inhalt .nz .nz-wege .weg {
+.inhalt .nz .nz-wege .nz-fort {
   background: #eef1f2;
 }
 
@@ -717,7 +735,7 @@
   display: grid;
   grid-auto-columns: minmax(0, 1fr);
   grid-auto-flow: column;
-  padding: 8px 6px 20px;
+  padding: 8px 6px 32px;
   border: 3px solid var(--ink);
   border-radius: 14px;
   background: var(--see);
@@ -1008,10 +1026,16 @@
   display: flex;
   flex-wrap: wrap;
   gap: 5px;
-  margin: 6px 0;
+  margin: 6px 0 9px;
 }
 
-.nz-url span {
+.seite .nz-url > span {
+  padding: 4px 8px;
+  border-width: 2.5px;
+  font-size: 17px;
+}
+
+.nz-url > span {
   display: grid;
   justify-items: center;
   padding: 6px 11px;

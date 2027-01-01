@@ -193,13 +193,13 @@ SPIELKASTEN("nz", "engpass", {
 
 /* ---------- Kurts Beißtest ---------- */
 {
-  // Plätze auf einer Fläche von 600 x 330. Namen ohne Gesicht sind Verteiler oder Anschlüsse am Buskabel
+  // Plätze auf einer Fläche von 600 x 330. Namen ohne Gesicht sind Verteiler oder Anschlüsse am Buskabel. kurt: Da schwimmt er
   const PLAENE = {
-    stern: { n: { Ada: [90, 70], Klaas: [300, 45], Pauline: [510, 70], Dennis: [150, 270], Nele: [450, 270], Sven: [300, 175] }, k: ["Ada|Sven", "Klaas|Sven", "Pauline|Sven", "Dennis|Sven", "Nele|Sven"] },
-    bus: { n: { Ada: [85, 75], Klaas: [215, 275], Pauline: [330, 75], Dennis: [430, 275], Nele: [530, 75], a: [85, 175], b: [215, 175], c: [330, 175], d: [430, 175], e: [530, 175] }, k: ["Ada|a", "Klaas|b", "Pauline|c", "Dennis|d", "Nele|e", "a|b", "b|c", "c|d", "d|e"], bus: true },
-    ring: { n: { Ada: [300, 50], Klaas: [500, 130], Pauline: [420, 275], Dennis: [180, 275], Nele: [100, 130] }, k: ["Ada|Klaas", "Klaas|Pauline", "Pauline|Dennis", "Dennis|Nele", "Nele|Ada"] },
-    baum: { n: { Ada: [75, 275], Klaas: [215, 275], Pauline: [385, 275], Dennis: [525, 275], Nele: [470, 55], Sven: [145, 165], Svenja: [455, 165], Oben: [300, 60] }, k: ["Ada|Sven", "Klaas|Sven", "Pauline|Svenja", "Dennis|Svenja", "Sven|Oben", "Svenja|Oben", "Nele|Oben"] },
-    vermascht: { n: { Ada: [110, 70], Klaas: [490, 70], Pauline: [530, 230], Dennis: [300, 285], Nele: [70, 230] }, k: ["Ada|Klaas", "Ada|Pauline", "Ada|Dennis", "Ada|Nele", "Klaas|Pauline", "Klaas|Dennis", "Klaas|Nele", "Pauline|Dennis", "Pauline|Nele", "Dennis|Nele"] },
+    stern: { kurt: [385, 90], n: { Ada: [90, 62], Klaas: [300, 42], Pauline: [510, 62], Dennis: [140, 258], Nele: [460, 258], Sven: [300, 180] }, k: ["Ada|Sven", "Klaas|Sven", "Pauline|Sven", "Dennis|Sven", "Nele|Sven"] },
+    bus: { kurt: [320, 250], n: { Ada: [85, 62], Klaas: [215, 262], Pauline: [330, 62], Dennis: [430, 262], Nele: [530, 62], a: [85, 165], b: [215, 165], c: [330, 165], d: [430, 165], e: [530, 165] }, k: ["Ada|a", "Klaas|b", "Pauline|c", "Dennis|d", "Nele|e", "a|b", "b|c", "c|d", "d|e"], bus: true },
+    ring: { kurt: [320, 150], n: { Ada: [300, 42], Klaas: [500, 120], Pauline: [420, 260], Dennis: [180, 260], Nele: [100, 120] }, k: ["Ada|Klaas", "Klaas|Pauline", "Pauline|Dennis", "Dennis|Nele", "Nele|Ada"] },
+    baum: { kurt: [320, 205], n: { Ada: [75, 262], Klaas: [215, 262], Pauline: [395, 262], Dennis: [535, 262], Nele: [500, 48], Sven: [145, 160], Svenja: [465, 160], Oben: [300, 50] }, k: ["Ada|Sven", "Klaas|Sven", "Pauline|Svenja", "Dennis|Svenja", "Sven|Oben", "Svenja|Oben", "Nele|Oben"] },
+    vermascht: { kurt: [205, 95], n: { Ada: [110, 48], Klaas: [490, 48], Pauline: [535, 200], Dennis: [300, 262], Nele: [65, 200] }, k: ["Ada|Klaas", "Ada|Pauline", "Ada|Dennis", "Ada|Nele", "Klaas|Pauline", "Klaas|Dennis", "Klaas|Nele", "Pauline|Dennis", "Pauline|Nele", "Dennis|Nele"] },
   };
   const GESICHT = { Ada: "ada", Klaas: "klaas", Pauline: "pauline", Dennis: "dennis", Nele: "nele" };
   const verteiler = n => ["Sven", "Svenja", "Oben"].includes(n);
@@ -257,13 +257,10 @@ SPIELKASTEN("nz", "engpass", {
               return `<g class="nz-tier${ich ? " ich" : ""}" data-n="${n}" transform="translate(${x} ${y})" ${ich ? "" : 'tabindex="0" role="checkbox" aria-checked="false"'} aria-label="${n}"><circle r="35"/><clipPath id="nzk-${n}"><circle r="33"/></clipPath><image href="${NETZSPIEL.kopf(GESICHT[n])}" x="-33" y="-33" width="66" height="66" clip-path="url(#nzk-${n})"/><text y="52">${n}</text></g>`;
             })
             .join("");
-        // Kurt schwimmt zur Bissstelle
-        const c = (r.biss || [])[0];
-        const ziel = c ? c.split("|").map(n => P.n[n]).reduce((a, b) => [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2]) : [300, 175];
         const kurt = q(".nz-kurt");
-        kurt.style.left = Math.min(88, Math.max(8, ziel[0] / 6 + 9)) + "%";
-        kurt.style.top = Math.min(80, Math.max(16, ziel[1] / 3.3 + 8)) + "%";
-        kurt.hidden = !c;
+        kurt.style.left = P.kurt[0] / 6 + "%";
+        kurt.style.top = P.kurt[1] / 3.3 + "%";
+        kurt.hidden = !r.biss;
         k.melde(r.t || "Kurt hat zugebissen. Tippe alle an, die Ada noch erreicht.");
         q(".nz-pruef").hidden = false;
         const tippe = e => {
@@ -322,24 +319,24 @@ SPIELKASTEN("nz", "maskenball", {
       const r = R[i];
       const ip = r.ip.split("."),
         M = r.maske.split(".");
-      const zeile = (wer, a) => `<img src="${NETZSPIEL.kopf(wer)}" alt=""><ol class="nz-ip">${a.map((z, j) => `<li class="${M[j] == "255" ? "netz" : "geraet"}">${z}</li>`).join("")}</ol>`;
-      q(".nz-ball").innerHTML = `<div class="nz-tanz"><img src="${NETZSPIEL.kopf(r.wer)}" alt=""><ol class="nz-ip wahl">${ip.map((z, j) => `<li><button type="button" data-j="${j}" aria-pressed="false">${z}</button><small>${M[j]}</small></li>`).join("")}</ol><p>IP-Adresse<br>Netzmaske</p></div><div class="nz-knopfzeile"><button type="button" class="nz-pruef">Das gehört zum Netz</button></div><div class="nz-gaeste" hidden></div>`;
+      const zeile = (wer, a) => `<img src="${NETZSPIEL.kopf(wer)}" alt=""><ol class="nz-ip">${a.map((z, j) => `<li class="${M[j] == "255" ? "nz-vorn" : "nz-hinten"}">${z}</li>`).join("")}</ol>`;
+      q(".nz-ball").innerHTML = `<div class="nz-tanz"><img src="${NETZSPIEL.kopf(r.wer)}" alt=""><ol class="nz-ip nz-tipp">${ip.map((z, j) => `<li><button type="button" data-j="${j}" aria-pressed="false">${z}</button><small>${M[j]}</small></li>`).join("")}</ol><p>IP-Adresse<br>Netzmaske</p></div><div class="nz-knopfzeile"><button type="button" class="nz-pruef">Das gehört zum Netz</button></div><div class="nz-gaeste" hidden></div>`;
       k.melde("Tippe die Zahlen an, die zum <b>Netz</b> gehören.");
-      q(".nz-ip.wahl").onclick = e => {
+      q(".nz-ip.nz-tipp").onclick = e => {
         const b = e.target.closest("button");
         if (b) b.setAttribute("aria-pressed", b.getAttribute("aria-pressed") != "true");
       };
       q(".nz-pruef").onclick = () => {
-        const W = [...el.querySelectorAll(".nz-ip.wahl button")];
+        const W = [...el.querySelectorAll(".nz-ip.nz-tipp button")];
         if (!W.every((b, j) => (b.getAttribute("aria-pressed") == "true") == (M[j] == "255"))) {
           fehler++;
-          NETZSPIEL.wackel(q(".nz-ip.wahl"));
+          NETZSPIEL.wackel(q(".nz-ip.nz-tipp"));
           return k.melde("Schau auf die Maske darunter: 255 heißt Netz, 0 heißt Gerät.", "nein");
         }
-        q(".nz-ip.wahl").onclick = null;
+        q(".nz-ip.nz-tipp").onclick = null;
         W.forEach((b, j) => {
           b.disabled = true;
-          b.parentElement.classList.add(M[j] == "255" ? "netz" : "geraet");
+          b.parentElement.classList.add(M[j] == "255" ? "nz-vorn" : "nz-hinten");
         });
         q(".nz-pruef").parentElement.hidden = true;
         q(".nz-gaeste").hidden = false;

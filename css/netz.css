@@ -143,13 +143,15 @@
 }
 
 .inhalt .nl .nl-tipp {
-  display: block;
-  min-height: 30px;
-  margin: 5px 0 0;
-  padding: 1px 11px;
+  min-height: 26px;
+  margin: 1px 0 1px 3px;
+  padding: 0 9px;
   border-width: 2px;
   border-color: #8a979e;
+  border-radius: 13px;
   font-size: 13.5px;
+  line-height: 1.5;
+  vertical-align: 1px;
 }
 
 .nl-ziele li.ok .nl-tipp {
@@ -297,6 +299,11 @@
   pointer-events: none;
 }
 
+/* --gross setzt labor.js, wenn die Zeichenfläche klein ist */
+.nl-sch {
+  transform: scale(var(--gross, 1));
+}
+
 .nl-g {
   cursor: pointer;
   outline: none;
@@ -355,7 +362,7 @@
 }
 
 .nl-flaeche .nl-zone {
-  font-size: 19px;
+  font-size: calc(18px * var(--gross, 1));
   text-anchor: start;
 }
 
@@ -845,6 +852,8 @@
 
 .inhalt .nl .nl-dienst > header [data-auf] {
   flex: 1;
+  justify-content: flex-start;
+  padding-left: 4px;
   text-align: left;
 }
 
@@ -856,27 +865,59 @@
   margin-top: 8px;
 }
 
-.nl-dns,
+.nl-dienst[data-d1="dhcp"] .nl-felder {
+  grid-template-columns: 1fr 1fr;
+}
+
+.inhalt .nl :is(.nl-dienst[data-d1="dhcp"], .nl-port) input {
+  padding: 5px;
+}
+
+/* Liste eines DNS-Servers: je Eintrag oben der Name, darunter Art und Ziel */
+.nl-dns {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.nl-dns li {
+  display: grid;
+  grid-template-columns: 62px minmax(0, 1fr) 38px;
+  gap: 4px;
+  padding: 5px;
+  border-radius: 9px;
+  background: #d8f0f8;
+}
+
+.nl-dns li > :first-child {
+  grid-column: 1 / -1;
+}
+
+.nl-dns li:last-child > input:last-of-type {
+  grid-column: span 2;
+}
+
 .nl-tab {
   width: 100%;
   border-collapse: collapse;
   font-size: 14.5px;
 }
 
-.nl-dns th,
 .nl-tab th {
   padding: 2px 6px;
   text-align: left;
   font-size: 13.5px;
 }
 
-.nl-dns td {
-  padding: 2px;
+.nl-tab td code {
+  white-space: nowrap;
 }
 
 .inhalt .nl .nl-dns :is(input, select) {
-  padding: 4px 6px;
-  font-size: 15px;
+  min-height: 36px;
+  padding: 3px 7px;
 }
 
 .inhalt .nl .nl-dns button,
@@ -1001,7 +1042,13 @@
   font-weight: 700;
 }
 
+.nl-inhalt.r-browser {
+  display: flex;
+  flex-direction: column;
+}
+
 .nl-seite {
+  flex: 1 0 auto;
   min-height: 130px;
   overflow: auto;
   padding: 12px 14px;

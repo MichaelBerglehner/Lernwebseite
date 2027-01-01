@@ -92,7 +92,7 @@ SPIELKASTEN("nz", "durouter", {
       R = d.pakete;
     let i = 0,
       fehler = 0;
-    el.innerHTML = `<div class="nz-weiche"><div class="nz-ruth"><img src="bilder/figuren/ruth.svg" alt=""><div class="nz-brief"></div></div><div class="nz-wege">${A.map((a, j) => `<button type="button" data-a="${j}"><img src="${NETZSPIEL.kopf(a.bild)}" alt=""><span><b>${a.name}</b>${a.netz ? `<code>${a.netz}</code><code>${a.maske}</code>` : "<small>Standardgateway: alles andere</small>"}</span></button>`).join("")}<button type="button" data-a="-1" class="weg"><span><b>Wegwerfen</b><small>und dem Absender Bescheid geben</small></span></button></div></div>${k.fuss(R.length, "")}`;
+    el.innerHTML = `<div class="nz-weiche"><div class="nz-ruth"><img src="bilder/figuren/ruth.svg" alt=""><div class="nz-brief"></div></div><div class="nz-wege">${A.map((a, j) => `<button type="button" data-a="${j}"><img src="${NETZSPIEL.kopf(a.bild)}" alt=""><span><b>${a.name}</b>${a.netz ? `<code>${a.netz}</code><code>${a.maske}</code>` : "<small>Standardgateway: alles andere</small>"}</span></button>`).join("")}<button type="button" data-a="-1" class="nz-fort"><span><b>Wegwerfen</b><small>und dem Absender Bescheid geben</small></span></button></div></div>${k.fuss(R.length, "")}`;
     const q = s => el.querySelector(s);
     const runde = () => {
       const r = R[i],
