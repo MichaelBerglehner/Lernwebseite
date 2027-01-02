@@ -1,7 +1,7 @@
 /* Stop-Motion-Studio, Reiter „Ton“: drei Spuren unter dem Film. Stimme aufnehmen, während der Film läuft, Geräusche und Musik aus
    dem Regal, eigene Tondateien. Klänge lassen sich verschieben, an den Enden kürzen, lauter und leiser stellen. */
 {
-  const { knopf, symbol } = STUDIO;
+  const { knopf, symbol } = TRICKSTUDIO;
   const SPUREN = ["Stimme", "Geräusche", "Musik"];
   const LAUT = [0.9, 0.8, 0.35];
   const laenge = w => Math.max(w.dauer(), 2); // so viele Sekunden zeigt die Zeitleiste
@@ -142,7 +142,7 @@
     }
   }
 
-  STUDIO.reiter.ton = {
+  TRICKSTUDIO.reiter.ton = {
     n: "Ton",
     an(w, el) {
       el.innerHTML = `<div class="sm-gruppe"><div class="sm-reihe">${knopf("aufnahme", "mikro", "Stimme aufnehmen", "ki-haupt")}</div><div class="sm-reihe">${knopf("geraeusche", "ton", "Geräusche")}${knopf("musik", "ton", "Musik")}</div><div class="sm-reihe"><label class="sm-datei"><input type="file" accept="audio/*" multiple>${symbol("ordner")}<span>Tondatei laden</span></label></div></div><div class="sm-regal" hidden></div><div class="sm-dieser"></div>`;

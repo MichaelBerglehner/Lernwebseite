@@ -124,11 +124,14 @@
             )
               .map(([k, x]) => `<option value="${k}">${x.n}</option>`)
               .join("")}</select></label>`
-      }<label class="ky-dauer">Länge <input type="number" data-e="dauer" min="1" max="20" step="0.5"> s</label><button type="button" data-tat="geister" aria-pressed="false" title="Zeigt, wo das Objekt vorher und nachher ist">Zwiebelhaut</button>${d.ausgabe === false ? "" : `<div class="ky-dazu">${knopf("raus", "laden", "Speichern")}<div class="ky-menue ky-raus" hidden></div></div>`}<span class="sm-rueck">${knopf("undo", "zurueck", "")}${knopf("redo", "vorwaerts", "")}</span>`,
+      }<label class="ky-dauer">Länge <input type="number" data-e="dauer" min="1" max="20" step="0.5"> s</label><button type="button" class="ky-geister" data-tat="geister" aria-pressed="false" title="Zwiebelhaut: zeigt, wo das Objekt vorher und nachher ist" aria-label="Zwiebelhaut"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4A8 8 0 1 0 8 20A8 8 0 1 0 8 4ZM8 6.500A5.500 5.500 0 1 1 8 17.500A5.500 5.500 0 1 1 8 6.500Z" opacity=".45"/><path d="M15 4A8 8 0 1 0 15 20A8 8 0 1 0 15 4Z"/></svg><span>Zwiebelhaut</span></button>${d.ausgabe === false ? "" : `<div class="ky-dazu">${knopf("raus", "laden", "Speichern")}<div class="ky-menue ky-raus" hidden></div></div>`}<span class="sm-rueck">${knopf("undo", "zurueck", "")}${knopf("redo", "vorwaerts", "")}${TRICK.gleichgross}</span>`,
     )}<div class="ky"><div class="ky-platz"><svg class="ky-buehne" viewBox="0 0 ${B} ${H}" stroke-linejoin="round" stroke-linecap="round" role="img" aria-label="Bühne"><defs></defs><g class="ky-bild"></g><g class="ky-spur"></g><g class="ky-griffe"></g></svg></div><div class="ky-werk"></div>
-      <div class="ky-zeit"><div class="ky-oben">${knopf("spiel", "spiel", "Abspielen", "ki-haupt")}<label class="sm-rund"><input type="checkbox" data-e="schleife" checked> Schleife</label><output class="ky-uhr"></output><span class="ki-luft"></span>${knopf("setzen", "", "◆ Schlüsselbild hier")}${knopf("weg", "", "◆ löschen")}</div><div class="ky-zeilen"></div></div></div>`;
+      <div class="ky-zeit"><div class="ky-oben">${knopf("spiel", "spiel", "Abspielen", "ki-haupt")}${TRICK.schleife}<output class="ky-uhr"></output><span class="ki-luft"></span>${knopf("setzen", "", "◆ Schlüsselbild hier")}${knopf("weg", "", "◆ löschen")}</div><div class="ky-zeilen"></div></div></div>`;
     const q = x => raum.querySelector(x);
     const [bild, spur, griffe, buehne, zeilen, feld] = [".ky-bild", ".ky-spur", ".ky-griffe", ".ky-buehne", ".ky-zeilen", ".ky-werk"].map(q); // prettier-ignore
+    TRICK.voll(raum, W);
+    // Damit Meldungen nur über der Bühne stehen, siehe trick.css
+    new ResizeObserver(() => W.el.style.setProperty("--werk", feld.offsetWidth + "px")).observe(feld);
 
     /* ---------- Ändern und Rückgängig ---------- */
     const zurueck = [];
@@ -261,19 +264,34 @@
       zeiger();
     }
     const zeiger = () => {
+      zeilen.querySelector(".ky-zeiger").hidden = !V.ebenen.length;
       zeilen.querySelector(".ky-zeiger > div").style.left = pro(w.t);
       q(".ky-uhr").innerHTML =
         `<b>${w.t.toLocaleString("de-DE", { minimumFractionDigits: 1, maximumFractionDigits: 1 })} s</b> von ${V.dauer.toLocaleString("de-DE")} s`;
     };
 
-    /* ---------- Rechte Spalte: das gewählte Objekt ---------- */
+    /* ---------- Rechte Spalte: das gewählte Objekt, auf drei Blättern ---------- */
     const regler = (e, name, a, b, s, x, wie) => `<label class="ky-regler"><span>${name}</span><input type="range" data-e="${e}" min="${a}" max="${b}" step="${s}" value="${x}"><output>${wie(x)}</output></label>`; // prettier-ignore
     const PROZENT = x => Math.round(x * 100) + "\u00a0%";
     const GRAD = x => Math.round(x) + "°";
+    const ZUG = d.zuege || Object.keys(ZUEGE);
+    const BLAETTER = { aussehen: "Aussehen", ...(ZUG.length > 1 && { zug: "Übergang" }), ebene: "Ebene" };
+    w.blatt = "aussehen";
+    const blatt = {
+      aussehen: (E, k, f) => `${E.art == "bild" ? "" : `<div class="ky-farben">${FARBEN.map(c => `<button type="button" data-farbe="${c}" aria-pressed="${k.c == c}" aria-label="Farbe ${c}" style="--c:${c}"></button>`).join("")}<label title="Andere Farbe"><input type="color" data-e="c" value="${k.c}" aria-label="Andere Farbe"></label></div>`}
+        ${E.art == "form" ? `<div class="ky-formen">${Object.keys(FORMEN).map(x => `<button type="button" data-form="${x}" aria-pressed="${f == x}" title="${FORMEN[x][0]}" aria-label="${FORMEN[x][0]}">${formbild(x)}</button>`).join("")}</div>` : ""}
+        ${regler("b", "Breite", 0.1, 3, 0.01, k.b, PROZENT)}${regler("h", "Höhe", 0.1, 3, 0.01, k.h, PROZENT)}<label class="sm-hin"><input type="checkbox" data-e="fest"${w.fest ? " checked" : ""}> Volumen behalten</label>${regler("w", "Drehung", -360, 360, 1, k.w, GRAD)}${regler("d", "Deckkraft", 0, 1, 0.01, k.d, PROZENT)}
+        ${E.art == "figur" && E.f == "faultier" ? regler("mund", "Laune", -1, 1, 0.05, k.pose?.mund ?? 0.8, PROZENT) + regler("zu", "Müde", 0, 1, 0.05, k.pose?.zu ?? 0.38, PROZENT) : ""}`, // prettier-ignore
+      zug: (E, k, f, p, n) =>
+        n
+          ? `<p class="ky-sagt">Von ${p.t.toLocaleString("de-DE")} s bis ${n.t.toLocaleString("de-DE")} s:</p><div class="ky-zuege">${ZUG.map(z => `<button type="button" data-zug="${z}" aria-pressed="${p.z == z}">${kurve(z)}<span>${ZUEGE[z][0]}</span></button>`).join("")}</div>${p.g ? knopf("gerade", "", "Bogen gerade ziehen") : ""}` // prettier-ignore
+          : `<p class="ky-sagt">${E.keys.length > 1 ? "Nach dem letzten Schlüsselbild gibt es keinen Übergang mehr. Klick unten auf einen blauen Balken." : "Ein Übergang braucht zwei Schlüsselbilder. Stell eine andere Zeit ein und zieh das Objekt."}</p>`, // prettier-ignore
+      ebene: E => `<div class="sm-gruppe"><div class="sm-reihe">${knopf("hoeher", "", "nach vorn")}${knopf("tiefer", "", "nach hinten")}</div><div class="sm-reihe">${knopf("doppelt", "", "Verdoppeln")}${d.fest?.includes(E.n) ? "" : knopf("objektweg", "weg", "Löschen")}</div></div>`, // prettier-ignore
+    };
     function spalte() {
       const E = gewaehlt();
       if (!E) {
-        feld.innerHTML = `<p>${V.ebenen.length ? "Tippe auf ein Objekt. Dann kannst du es ziehen, drehen und färben." : "Die Bühne ist leer."}</p>`;
+        feld.innerHTML = `<p>${V.ebenen.length ? "Tippe auf ein Objekt. Dann kannst du es ziehen, drehen und färben." : "Die Bühne ist leer. Drück auf „+ Objekt“."}</p>`;
         feld.dataset.k = "";
         return;
       }
@@ -282,10 +300,11 @@
       const [p, n] = [E.keys[i], E.keys[i + 1]];
       const hier = nah(E);
       const f = Array.isArray(k.form) ? k.form[k.form[2] > 0.5 ? 1 : 0] : k.form;
-      const marke = [E.id, hier, i, E.keys.length, p.z, f, k.c, E.f, E.art].join("|");
-      const sagt = hier >= 0 ? `<b>◆ Schlüsselbild ${hier + 1}</b> bei ${E.keys[hier].t.toLocaleString("de-DE")} s` : n ? "Zwischenbild, gerechnet. Ziehst du jetzt, entsteht ein Schlüsselbild." : "Ab hier bleibt alles, wie es ist. Ziehst du jetzt, entsteht ein Schlüsselbild."; // prettier-ignore
-      if (feld.dataset.k == marke && feld.querySelector(".ky-regler")) {
+      const marke = [w.blatt, E.id, hier, i, E.keys.length, p.z, p.t, n?.t, !!p.g, f, k.c, E.f, E.art, !!w.kopie].join("|"); // prettier-ignore
+      const sagt = hier >= 0 ? `<b>◆ Schlüsselbild ${hier + 1}</b> bei ${E.keys[hier].t.toLocaleString("de-DE")} s` : `${n ? "Zwischenbild, gerechnet." : "Hier bleibt alles, wie es ist."} Ziehen macht ein Schlüsselbild daraus.`; // prettier-ignore
+      if (feld.dataset.k == marke || w.schiebt) {
         // Nur die Zahlen ändern, damit ein Regler beim Ziehen nicht verschwindet
+        if (w.schiebt) feld.querySelector(".ky-sagt").innerHTML = sagt;
         const W_ = { b: k.b, h: k.h, w: k.w, d: k.d, mund: k.pose?.mund ?? 0.8, zu: k.pose?.zu ?? 0.38 };
         feld.querySelectorAll(".ky-regler input").forEach(r => {
           if (document.activeElement != r) r.value = W_[r.dataset.e];
@@ -294,14 +313,15 @@
         return;
       }
       feld.dataset.k = marke;
-      const zuege = (d.zuege || Object.keys(ZUEGE)).map(z => `<button type="button" data-zug="${z}" aria-pressed="${p.z == z}" title="${ZUEGE[z][0]}">${kurve(z)}<span>${ZUEGE[z][0]}</span></button>`).join(""); // prettier-ignore
-      feld.innerHTML = `<h4>${esc(E.n)}</h4><p class="ky-sagt">${sagt}</p>
-        ${E.art == "bild" ? "" : `<div class="ky-farben">${FARBEN.map(c => `<button type="button" data-farbe="${c}" aria-pressed="${k.c == c}" aria-label="Farbe ${c}" style="--c:${c}"></button>`).join("")}<label title="Andere Farbe"><input type="color" data-e="c" value="${k.c}"></label></div>`}
-        ${E.art == "form" ? `<div class="ky-formen">${Object.keys(FORMEN).map(x => `<button type="button" data-form="${x}" aria-pressed="${f == x}" title="${FORMEN[x][0]}" aria-label="${FORMEN[x][0]}">${formbild(x)}</button>`).join("")}</div>` : ""}
-        ${regler("b", "Breite", 0.1, 3, 0.01, k.b, PROZENT)}${regler("h", "Höhe", 0.1, 3, 0.01, k.h, PROZENT)}<label class="sm-hin"><input type="checkbox" data-e="fest"${w.fest ? " checked" : ""}> Volumen behalten</label>${regler("w", "Drehung", -360, 360, 1, k.w, GRAD)}${regler("d", "Deckkraft", 0, 1, 0.01, k.d, PROZENT)}
-        ${E.art == "figur" && E.f == "faultier" ? regler("mund", "Laune", -1, 1, 0.05, k.pose?.mund ?? 0.8, PROZENT) + regler("zu", "Müde", 0, 1, 0.05, k.pose?.zu ?? 0.38, PROZENT) : ""}
-        ${n ? `<h4>Übergang bis ${n.t.toLocaleString("de-DE")} s</h4><div class="ky-zuege">${zuege}</div>${p.g ? knopf("gerade", "", "Bogen gerade ziehen") : ""}` : ""}
-        <h4>Ebene</h4><div class="sm-reihe">${knopf("hoeher", "", "nach vorn")}${knopf("tiefer", "", "nach hinten")}</div><div class="sm-reihe">${knopf("doppelt", "", "Verdoppeln")}${d.fest?.includes(E.n) ? "" : knopf("objektweg", "weg", "Löschen")}</div><div class="sm-reihe">${knopf("nimm", "", "Zustand kopieren")}${w.kopie ? knopf("gib", "", "Hier einsetzen") : ""}</div>`; // prettier-ignore
+      const aktiv = feld.contains(document.activeElement) && document.activeElement.dataset.e;
+      if (!BLAETTER[w.blatt]) w.blatt = "aussehen";
+      feld.innerHTML = `<div class="ky-wer"><div><h4>${esc(E.n)}</h4><p class="ky-sagt">${sagt}</p></div><div class="sm-reihe ky-kopie">${knopf("nimm", "", "Kopieren")}${knopf("gib", "", "Einsetzen")}</div></div>
+        <nav class="ky-blaetter" aria-label="Eigenschaften">${Object.entries(BLAETTER).map(([b, t]) => `<button type="button" data-blatt="${b}" aria-pressed="${w.blatt == b}">${t}</button>`).join("")}</nav><div class="ky-blatt">${blatt[w.blatt](E, k, f, p, n)}</div>`; // prettier-ignore
+      const gib = feld.querySelector('[data-tat="gib"]');
+      gib.disabled = !w.kopie;
+      gib.title = "Setzt den kopierten Zustand zur eingestellten Zeit ein";
+      feld.querySelector('[data-tat="nimm"]').title = "Merkt sich Ort, Größe, Farbe und Haltung";
+      if (aktiv) feld.querySelector(`[data-e="${aktiv}"]`)?.focus({ preventScroll: true });
     }
 
     function alles() {
@@ -500,6 +520,8 @@
           return;
         }
         if (zeile && zeile != w.wahl) w.wahl = zeile;
+        // Auf den blauen Balken geklickt: Rechts stehen die Übergänge
+        if (e.target.closest("[data-stueck]") && BLAETTER.zug) w.blatt = "zug";
         Y = { zeit };
         zeitNeu(rund(zeit(e.clientX)));
         alles();
@@ -688,6 +710,7 @@
       undo: () => zurueck.length && (vor.push(JSON.stringify(V)), (letzte = ""), setze(zurueck.pop())),
       redo: () => vor.length && (zurueck.push(JSON.stringify(V)), setze(vor.pop())),
       spiel: () => (P ? halt() : w.spiele()),
+      schleife: k => k.setAttribute("aria-pressed", (w.schleife = !w.schleife)),
       geister: k => {
         w.geister = !w.geister;
         k.setAttribute("aria-pressed", w.geister);
@@ -711,7 +734,7 @@
         const { t, z, g, ...k } = TWEEN.wert(gewaehlt(), w.t);
         w.kopie = TRICK.kopie(k);
         feld.dataset.k = "";
-        W.melde("Zustand gemerkt. Stell eine andere Zeit ein und drück auf „Hier einsetzen“.");
+        W.melde("Gemerkt. Stell eine andere Zeit ein und drück auf „Einsetzen“.");
         spalte();
       },
       gib: () => aendere(() => hierher(gewaehlt(), { ...TRICK.kopie(w.kopie), ...(Array.isArray(w.kopie.form) ? { form: w.kopie.form[0] } : {}) })), // prettier-ignore
@@ -730,6 +753,10 @@
       const D = k.dataset;
       if (D.tat) return TAT[D.tat]?.(k);
       if (D.raus) return speichere(D.raus);
+      if (D.blatt) {
+        w.blatt = D.blatt;
+        return spalte();
+      }
       if (D.farbe) return aendere(() => hierher(gewaehlt(), { c: D.farbe }));
       if (D.form) return aendere(() => hierher(gewaehlt(), { form: D.form }));
       if (D.zug) return aendere(() => (gewaehlt().keys[TWEEN.wo(gewaehlt(), w.t)[0]].z = D.zug));
@@ -749,6 +776,7 @@
       if (a == "c") aendere(() => hierher(gewaehlt(), { c: r.value }), "c");
       if (r.type != "range") return;
       const x = +r.value;
+      w.schiebt = true; // bis zum Loslassen bleibt der Regler derselbe
       aendere(() => {
         const E = gewaehlt();
         const k = TWEEN.wert(E, w.t);
@@ -761,6 +789,10 @@
     raum.addEventListener("change", e => {
       const r = e.target;
       const a = r.dataset.e;
+      if (r.type == "range") {
+        w.schiebt = false;
+        return spalte();
+      }
       if (r.type == "file") {
         const [f] = r.files;
         r.value = "";
@@ -768,7 +800,6 @@
         return r.dataset.oeffne != null ? oeffne(f) : ladeBild(f);
       }
       if (a == "fest") w.fest = r.checked;
-      if (a == "schleife") w.schleife = r.checked;
       if (a == "grund") aendere(() => (V.grund = r.value));
       if (a == "dauer") {
         const n = Math.max(1, Math.min(20, +r.value || V.dauer));

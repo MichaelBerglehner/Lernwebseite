@@ -49,7 +49,7 @@ const TAB = "Tablet mit Stift oder Computer mit Maus";
 const H = TRICKHILFE;
 // Karten mit Bild: [Bild, Überschrift, Text]
 const karten = (art, K) => `<div class="pq-karten ${art}">${K.map(([b, n, t]) => `<div>${b ? `<img src="${b}" alt="">` : ""}<b>${n}</b>${t}</div>`).join("")}</div>`;
-const QR = `<p class="pq-qr"><img src="${B}qr-trickstudio.svg" alt="QR-Code zum Trickstudio: herrberglehner.de/trickstudio.html#stopmotion"></p>`;
+const QR = `<details class="fw-handy"><summary>Lieber mit dem Handy?</summary><img src="${B}qr-trickstudio.svg" alt="QR-Code zum Trickstudio: herrberglehner.de/trickstudio.html#stopmotion"><p>Scannen, drehen, unter „Fertig“ das Projekt sichern und hier wieder öffnen.</p></details>`;
 
 // Stunde 1: Stillfrieds Schulter auf dem Zeichenblatt
 const SCHULTER = [486, 259];
@@ -75,7 +75,7 @@ THEMEN.i282.kapitel = [
         ],
         hilfe: ["Die Namen verraten, worum es in der Stunde geht: Flip Buch kommt von Flipbook, das ist Englisch für Daumenkino. Lies Lou Ping und Tim Ing laut."],
       },
-      { art: "spiel", name: "pal-bildrate", titel: "Hek Ticks Projektor", min: 8, info: "Ein Film besteht aus lauter stehenden Bildern. Wie schnell müssen sie wechseln, damit du Bewegung siehst?",
+      { art: "spiel", name: "pal-bildrate", wort: "Im Vorführraum", titel: "Hek Ticks Projektor", min: 8, info: "Ein Film besteht aus lauter stehenden Bildern. Wie schnell müssen sie wechseln, damit du Bewegung siehst?",
         daten: { werk: "testfilm", auftraege: [
           ["„Ein Spielfilm! Für die große Leinwand! Wie im echten <b>Kino</b>!“", 24, 24, "Genau 24. So laufen Kinofilme seit fast hundert Jahren."],
           ["„Und jetzt <b>Fernsehen</b>, wie bei uns in Europa. Da sind es ein kleines bisschen mehr als im Kino.“", 25, 25, "Richtig, 25 Bilder. Viele Sender zeigen heute sogar 50."],
@@ -100,7 +100,7 @@ THEMEN.i282.kapitel = [
         ],
         hilfe: ["Stell dir die Bildrate als Päckchen vor: In jeder Sekunde wird ein Päckchen mit so vielen Bildern verbraucht.", "Minuten zuerst in Sekunden umrechnen: 90 Minuten sind 90 × 60 Sekunden."],
       },
-      { art: "spiel", name: "pal-salat", titel: "Bildersalat", min: 6, info: "Hek Tick hat die Filmdose fallen lassen. Alle Bilder liegen durcheinander.",
+      { art: "spiel", name: "pal-salat", wort: "Puzzle", titel: "Bildersalat", min: 6, info: "Hek Tick hat die Filmdose fallen lassen. Alle Bilder liegen durcheinander.",
         daten: { runden: [
           { werk: "huepf", zeiten: [0, 0.2, 0.4, 0.6, 0.8, 1], text: "Der Ball springt von <b>links nach rechts</b>.", gut: "Zack, drüben! Sechs Bilder, ein Sprung." },
           { werk: "winkt", zeiten: [0, 0.2, 0.4, 0.6, 0.8, 1], text: "Stillfried wacht auf und <b>hebt den Arm</b>.", gut: "Er hat gewunken. Im Baum spricht man noch wochenlang davon." },
@@ -121,7 +121,7 @@ THEMEN.i282.kapitel = [
         dinge: [["Ein Film aus 300 Fotos von Knetfiguren", 0], ["Ein Logo fliegt herein und dreht sich dabei weich", 1], ["Ein Block mit 40 gezeichneten Blättern", 0], ["Zwei Schlüsselbilder, 48 berechnete Bilder", 1], ["Man kann die Farbe nachträglich für den ganzen Film ändern", 1], ["Wer eine Bewegung ändern will, muss neu fotografieren", 0], ["Die Datei beschreibt Formen mit Zahlen", 1], ["Jedes Bild darf völlig anders aussehen", 0]],
         hilfe: ["Frag dich: Hat ein Mensch jedes einzelne Bild gemacht? Dann ist es eine Einzelbildanimation."],
       },
-      { art: "trick", titel: "Stillfried winkt", min: 11, programm: "daumenkino", text: "<p>Stillfrieds rechter Arm fehlt noch. Zeichne ihn, <b>auf jedem Blatt ein Stück höher</b>. Das vorige Blatt scheint durch.</p>",
+      { art: "trick", titel: "Stillfried winkt", min: 11, programm: "daumenkino", text: "<p>Stillfrieds rechter Arm fehlt noch. Zeichne ihn, <b>auf jedem Blatt ein Stück höher</b>. Das vorige Blatt scheint durch.</p><p>Zu klein? Der Knopf mit den <b>vier Ecken</b> macht alles groß.</p>",
         daten: { film: "winken", vorlage: "winken", fps: 6, reiter: ["zeichnen", "film"] },
         ziele: [
           { t: "Zeichne auf <b>Blatt 1</b> einen Arm, der an der Schulter anfängt.", wenn: w => !!w.F.bilder[0]?.s?.some(s => s.p.some((x, i) => !(i % 2) && Math.hypot(x - SCHULTER[0], s.p[i + 1] - SCHULTER[1]) < 75)), tipp: "Nimm Braun und den dicken Stift. Die Schulter ist dort, wo auf der anderen Seite der Arm anfängt." },
@@ -157,7 +157,7 @@ THEMEN.i282.kapitel = [
           "Heute zeichnest du zuerst einen Ball, der springt. Danach dein eigenes Daumenkino, am Bildschirm oder auf Papier.",
         ],
       },
-      { art: "spiel", name: "pal-abstand", titel: "Nah heißt langsam", min: 7, info: "Zwischen zwei Blättern vergeht immer gleich viel Zeit. Wie schnell etwas ist, steuerst du nur über den <b>Abstand</b>.",
+      { art: "spiel", name: "pal-abstand", wort: "Zieh die Bilder", titel: "Nah heißt langsam", min: 7, info: "Zwischen zwei Blättern vergeht immer gleich viel Zeit. Wie schnell etwas ist, steuerst du nur über den <b>Abstand</b>.",
         daten: { runden: [
           { art: "gleich", bild: "kiste", text: "Eine Kiste auf dem Fließband. Sie bewegt sich <b>immer gleich schnell</b>.", tipp: "Alle sechs Abstände müssen ungefähr gleich sein. Die Zahl liegt dann überall um 17.", gut: "So langweilig, so richtig. Gleiche Abstände, gleiches Tempo." },
           { art: "schneller", bild: "nuss", text: "Eine Kokosnuss fällt, hier von links nach rechts gezeichnet. Sie wird <b>immer schneller</b>.", tipp: "Am Anfang eng, am Ende weit. Jeder Abstand ist größer als der vorige.", gut: "Aua. Die Abstände wachsen, also wird sie schneller." },
@@ -220,7 +220,7 @@ THEMEN.i282.kapitel = [
     material: TAB + ", dein Daumenkino",
     start: "Lou Ping dreht sich im Kreis. Seit Dienstag. „Wann hörst du auf?“, fragt Anni. Lou denkt nach. Sie dreht sich. Sie denkt nach. Sie dreht sich. Niemand weiß, ob sie die Frage gehört hat.",
     schritte: [
-      { art: "spiel", name: "pal-schleife", titel: "Wo fängt ein Kreis an?", min: 8, info: "Eine <b>Endlosschleife</b> (englisch <i>loop</i>) läuft immer wieder von vorn. Perfekt ist sie, wenn niemand merkt, wo.",
+      { art: "spiel", name: "pal-schleife", wort: "Finde die Naht", titel: "Wo fängt ein Kreis an?", min: 8, info: "Eine <b>Endlosschleife</b> (englisch <i>loop</i>) läuft immer wieder von vorn. Perfekt ist sie, wenn niemand merkt, wo.",
         daten: { runden: [
           { werk: "pendel", bilder: 30, mind: 12, text: "Die Kugel soll <b>ewig pendeln</b>. Wo muss die Schleife aufhören?", gut: "Kein Ruck, nirgends. Nach 16 Bildern ist das Pendel wieder genau dort, wo es war." },
           { werk: "kreisel", bilder: 30, mind: 8, text: "Der Stern dreht sich. Achtung, er hat <b>fünf gleiche Zacken</b>. Da geht es viel kürzer als eine ganze Drehung.", gut: "Ein Fünftel Umdrehung genügt, weil danach alles wieder gleich aussieht. Das spart vier Fünftel der Datei." },
@@ -238,7 +238,7 @@ THEMEN.i282.kapitel = [
         ],
         hilfe: ["GIF heißt Graphics Interchange Format, auf Deutsch ungefähr: Format zum Austauschen von Grafiken. Wie man es ausspricht, darüber streiten sich die Leute seit 1987."],
       },
-      { art: "spiel", name: "pal-presse", titel: "Die GIF-Presse", min: 9, info: "Jede Einstellung wird <b>wirklich gerechnet</b>. Was macht die Datei klein, und was macht sie hässlich?",
+      { art: "spiel", name: "pal-presse", wort: "Probier aus", titel: "Die GIF-Presse", min: 9, info: "Jede Einstellung wird <b>wirklich gerechnet</b>. Was macht die Datei klein, und was macht sie hässlich?",
         daten: { werk: "lousticker", auftraege: [
           { wer: "Hek Tick", text: "„Ein Sticker für den Chat! Höchstens <b>100 kB</b>, sonst lädt der ewig. Mindestens 160 Pixel breit, und ruckeln darf es ein bisschen.“", kb: 100, breite: 160, fps: 5, farben: 8, loesung: { b: 160, f: 32, t: 10 }, gut: "Winzig und sofort da. Hek Tick hat ihn schon elfmal verschickt." },
           { wer: "Anni Mation", text: "„Für unsere Webseite, bitte. Mindestens <b>320 Pixel</b> breit und 10 Bilder in der Sekunde, aber höchstens <b>300 kB</b>.“", kb: 300, breite: 320, fps: 10, farben: 16, loesung: { b: 320, f: 32, t: 10 }, gut: "Sieht gut aus und bremst die Seite nicht. Genau dieser Mittelweg ist die Kunst." },
@@ -268,7 +268,7 @@ THEMEN.i282.kapitel = [
       },
       { art: "schloesser", titel: "Lous Rundenzähler", min: 5,
         aufgaben: [
-          ["Wie nennt man das englische Wort für Endlosschleife?", "loop~looping~der loop", "Der Loop. Davon hat Lou Ping ihren Namen."],
+          ["Wie heißt „Endlosschleife“ auf Englisch?", "loop~looping~der loop", "Der Loop. Davon hat Lou Ping ihren Namen."],
           ["Wie viele Farben kann ein Bild in einem GIF höchstens haben?", "256", "Das sind 8 Bit: 2⁸ = 256."],
           ["Ein Propeller hat drei gleiche Flügel. Um wie viel Grad muss er sich in der Schleife drehen?", "120~120°~120 grad", "360° : 3 = 120°. Danach sieht er wieder aus wie am Anfang."],
           ["Du halbierst Breite und Höhe eines GIFs. Auf welchen Bruchteil sinkt die Zahl der Pixel?", ["auf die Hälfte", "*auf ein Viertel", "auf ein Achtel"], "½ × ½ = ¼"],
@@ -303,7 +303,7 @@ THEMEN.i282.kapitel = [
         ],
         hilfe: ["Stop Motion ist die Kurzform von stop-motion photography: Man hält die Bewegung an, um ein Foto zu machen."],
       },
-      { art: "spiel", name: "pal-set", titel: "Pannen am Set", min: 6, info: "So sollte niemand drehen. <b>Sieben Dinge</b> verderben diesen Film.",
+      { art: "spiel", name: "pal-set", wort: "Such die Fehler", titel: "Pannen am Set", min: 6, info: "So sollte niemand drehen. <b>Sieben Dinge</b> verderben diesen Film.",
         daten: { bild: B + "set-pannen.svg", alt: "Eine Knetfigur vor einem Hintergrund, daneben ein Handy, eine Lampe und viel Durcheinander", stellen: [
           [112, 318, 62, "Wackelige Kamera", "Das Handy lehnt an einer Tasse. Beim ersten Tippen verrutscht das Bild."],
           [176, 268, 24, "Akku fast leer", "Mitten im Dreh geht das Gerät aus. Vorher laden und „Nicht stören“ einschalten."],
@@ -333,7 +333,7 @@ THEMEN.i282.kapitel = [
         loesung: async w => { const L = await TRICKSTAND.probe(); w.nimm({ bilder: L.filter((_, i) => i != 5).map((f, i) => ({ f, h: i == 10 ? 8 : 1 })) }); w.gespielt = 1; },
         ende: "Mehr braucht es nicht: aufnehmen, aufräumen, Pausen setzen.",
       },
-      { art: "trick", titel: "Testdreh", min: 16, programm: "stopmotion", text: `<p>Jetzt ihr, zu zweit oder zu dritt: Ein Gegenstand aus dem Mäppchen <b>wandert über den Tisch</b>. Eine Person bewegt, eine fotografiert, eine ruft „frei!“.</p><p>Am Handy geht es mit diesem Code:</p>${QR}`,
+      { art: "trick", titel: "Testdreh", min: 16, programm: "stopmotion", text: `<p>Jetzt ihr, zu zweit oder zu dritt: Ein Gegenstand aus dem Mäppchen <b>wandert über den Tisch</b>. Eine Person bewegt, eine fotografiert, eine ruft „frei!“.</p>${QR}`,
         daten: { film: "test", fps: 8, probe: false },
         ziele: [
           { t: "Kamera befestigen, Rand mit <b>Klebeband</b> markieren, Licht an. Steht alles fest?", frage: ["*Steht und wackelt nicht", "Noch nicht"], tipp: "Ein Stapel Bücher mit dem Tablet in der Mitte hält gut. Für den Legetrick liegt es auf zwei Kisten und schaut nach unten." },
@@ -377,7 +377,7 @@ THEMEN.i282.kapitel = [
         hilfe: ["Ob es ein vorgegebenes Thema gibt und was für die Note zählt, sagt euch eure Lehrkraft.", "Wer fehlt, kann von zu Hause am Storyboard oder am Ton mitarbeiten. Dafür braucht ihr nur die Dateien."],
       },
       { art: "spiel", name: "pal-ideen", wort: "Im Team", titel: "Der Ideenautomat", min: 5, info: "Gute Trickfilme brauchen nur drei Dinge: <b>jemanden</b>, der etwas <b>will</b>, und etwas, das <b>dazwischenkommt</b>.",
-        daten: { namen: ["Wer?", "will was?", "Aber dann …"], walzen: [
+        daten: { namen: ["Wer?", "Will was?", "Aber dann …"], walzen: [
           ["ein Radiergummi", "eine Büroklammer", "ein Apfel", "ein Turnschuh", "ein Textmarker", "eine halbe Breze", "ein Schlüssel ohne Schloss", "eine Knetkugel", "ein einzelner Handschuh", "eine Zahnbürste"],
           ["will ans andere Ende des Tisches", "sucht jemanden zum Spielen", "möchte endlich fliegen", "will unbedingt allein sein", "möchte auf den Olympiaturm", "will berühmt werden", "sucht den anderen Handschuh", "möchte ans Meer", "will heute nicht arbeiten", "möchte tanzen lernen"],
           ["rollt ein Spitzer in den Weg", "kommt ein Windstoß", "wird es dunkel", "taucht ein Doppelgänger auf", "hat der Mülleimer Hunger", "klebt etwas fest", "fängt es an zu regnen", "ist plötzlich alles riesig", "hört die Musik nicht mehr auf", "klingelt der Wecker"],
@@ -416,7 +416,7 @@ THEMEN.i282.kapitel = [
     material: "Gerät mit Kamera, Kulisse, Lampe, Klebeband, Trickmappe",
     start: "Bühnhild hämmert seit dem Morgengrauen. Vor ihr steht ein Wald aus Pappe, mitten im Wald. „Der echte hat immer so viel Bewegung“, sagt sie und haut noch einen Nagel in die Wolke.",
     schritte: [
-      { art: "spiel", name: "pal-kulisse", titel: "Vor welcher Wand?", min: 6, info: "Farbe, Licht und Abstand erzählen mit. Stell das Set für drei Szenen richtig ein.",
+      { art: "spiel", name: "pal-kulisse", wort: "Blick durch die Kamera", titel: "Vor welcher Wand?", min: 6, info: "Farbe, Licht und Abstand erzählen mit. Stell das Set für drei Szenen richtig ein.",
         daten: { auftraege: [
           { text: "<b>Der große Auftritt.</b> Der grüne Knetmann stellt sich vor. Man soll sein Gesicht gut sehen.", soll: { grund: ["gelb"], licht: ["vorn"], nah: ["nah"] },
             sagt: { grund: "Grün auf Grün, Muster auf Muster oder alles dunkel? Vor einer ruhigen, hellen Farbe hebt er sich am besten ab.", licht: "So liegt sein Gesicht im Schatten oder sieht gruselig aus. Die Lampe gehört nach vorn.", nah: "Von so weit weg erkennt niemand sein Gesicht." }, gut: "Ein Star! Heller, ruhiger Hintergrund, Licht von vorn, nah dran." },
@@ -429,7 +429,7 @@ THEMEN.i282.kapitel = [
       { art: "lies", titel: "So baut ihr auf", min: 3, figur: " ",
         text: [
           `<figure class="fw-plan"><img src="${B}set-gut.svg" alt="Ein Tablet auf einem Bücherstapel, eine Figur vor einem gebogenen Hintergrund, eine Lampe und Klebeband auf dem Tisch"></figure>`,
-          karten("weiss tipps", [
+          karten("weiss fw-vier", [
             ["", "1 Kamera", "quer, zwischen Büchern festgeklemmt, auf Höhe der Figur"],
             ["", "2 Klebeband", "markiert Kamera, Kulisse und Tischkante"],
             ["", "3 Licht", "eine Lampe von schräg vorn, Vorhang zu"],
@@ -471,7 +471,7 @@ THEMEN.i282.kapitel = [
     material: "Gerät mit Kamera, Set, Projektdatei, Trickmappe",
     start: "Tim Ing erzählt einen Witz. Alle hören zu. Er macht eine Pause. Eine lange Pause. Die Sonne geht unter. Tim sagt: „Banane.“ Der ganze Baum biegt sich vor Lachen. Es war die Pause.",
     schritte: [
-      { art: "spiel", name: "pal-pause", titel: "Wann lacht der Saal?", min: 7, info: "Fünf Bilder, ein Gag. Lustig wird er erst, wenn jedes Bild <b>richtig lange</b> steht. Zwölf Takte sind eine Sekunde.",
+      { art: "spiel", name: "pal-pause", wort: "Vor Publikum", titel: "Wann lacht der Saal?", min: 7, info: "Fünf Bilder, ein Gag. Lustig wird er erst, wenn jedes Bild <b>richtig lange</b> steht. Zwölf Takte sind eine Sekunde.",
         daten: { start: [3, 2, 14, 12, 2], gut: "Der Saal tobt! Erst Zeit zum Entdecken, dann ein schneller Unfall, dann Zeit zum Lachen.", bilder: [
           { werk: "schale", t: 0, n: "Tim spaziert.", min: 6, max: 14, kurz: "Bild 1 ist sofort wieder weg. Man weiß noch gar nicht, wo man ist.", lang: "Bild 1 dauert zu lang. Da schläft sogar ein Faultier ein." },
           { werk: "schale", t: 1, n: "Er sieht sie.", min: 8, max: 20, kurz: "Bild 2 ist zu kurz. Der Saal hat die Schale noch gar nicht entdeckt.", lang: "Bild 2 steht zu lang. Jetzt denken alle, er geht außen herum." },
@@ -482,7 +482,7 @@ THEMEN.i282.kapitel = [
       },
       { art: "lies", titel: "Drei Regeln für die Zeit", min: 3,
         text: [
-          karten("weiss", [
+          karten("weiss tipps", [
             ["", "1 Ankündigen", "Bevor etwas Wichtiges passiert, kurz warten. So schauen alle an die richtige Stelle."],
             ["", "2 Zack!", "Zusammenstöße, Sprünge, Schrecken: wenige Bilder, große Abstände."],
             ["", "3 Wirken lassen", "Nach der Überraschung das Bild stehen lassen, mindestens eine Sekunde."],

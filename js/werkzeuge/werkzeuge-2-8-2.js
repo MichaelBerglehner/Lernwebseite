@@ -90,8 +90,14 @@ const PALASTSPIELE = (() => {
     });
     return P;
   }
-  // Ein einzelnes Bild aus einem Werk, zum Beispiel für einen Filmstreifen
-  const bild = (c, W, t) => TWEEN.male(c.getContext("2d"), werk(W), t, { b: c.width, h: c.height });
+  // Ein einzelnes Bild aus einem Werk, zum Beispiel für einen Filmstreifen. aus: [x, y, Breite, Höhe] zeigt nur diesen Ausschnitt
+  let voll = null;
+  const bild = (c, W, t, aus) => {
+    if (!aus) return TWEEN.male(c.getContext("2d"), werk(W), t, { b: c.width, h: c.height });
+    voll ||= TRICK.leinwand(960, 540);
+    TWEEN.male(voll.getContext("2d"), werk(W), t, { b: 960, h: 540 });
+    c.getContext("2d").drawImage(voll, ...aus, 0, 0, c.width, c.height);
+  };
   const wackel = el => {
     if (!el) return;
     el.classList.remove("fw-wackel");
@@ -131,7 +137,7 @@ const PALASTSPIELE = (() => {
     bau(el, d, gut, k) {
       const A = d.auftraege;
       let n = -1; // −1: noch beim Ausprobieren
-      el.innerHTML = `<div class="fw-rate">${kino({ alt: "Testfilm" })}<div class="fw-pult"><p class="fw-auftrag"></p><label><span class="fw-fps"><b>2</b> Bilder in der Sekunde</span><input type="range" min="1" max="60" value="2" aria-label="Bilder in der Sekunde"></label><button type="button" class="fw-los">Jetzt fließt es!</button></div></div>${k.fuss(A.length + 1)}`;
+      el.innerHTML = `<div class="fw-rate">${kino({ alt: "Testfilm" })}<div class="fw-pult"><p class="fw-auftrag"></p><div class="fw-stell"><label><span class="fw-fps"><b>2</b> Bilder in der Sekunde</span><input type="range" min="1" max="60" value="2" aria-label="Bilder in der Sekunde"></label><button type="button" class="fw-los">Jetzt fließt es!</button></div></div></div>${k.fuss(A.length + 1)}`;
       const q = s => el.querySelector(s);
       const P = projektor(q(".fw-kino"), d.werk, { takt: 2 });
       const r = q("input");
@@ -185,7 +191,8 @@ const PALASTSPIELE = (() => {
   });
 
   /* ---------- Stunde 1 und 12: Bildersalat ----------
-     daten: { runden: [{ werk, zeiten: [0, 0.2, …], fest: 1 (so viele Bilder liegen schon), text, gut }] } */
+     daten: { runden: [{ werk, zeiten: [0, 0.2, …], fest: 1 (so viele Bilder liegen schon), aus: [x, y, b, h] (Ausschnitt für die
+     kleinen Bilder), text, gut }] } */
   spiel("pal-salat", {
     titel: "Bildersalat",
     tipps: () => [
@@ -211,21 +218,24 @@ const PALASTSPIELE = (() => {
           } else TWEEN.male(g, werk(R().werk), R().zeiten[i], { b: g.canvas.width, h: g.canvas.height });
         },
       });
-      const karte = (i, art) => `<button type="button" data-${art}="${i}"${fertig || (art == "raus" && lage.indexOf(i) < (R().fest || 0)) ? " disabled" : ""}><canvas width="240" height="135"></canvas></button>`; // prettier-ignore
+      const karte = (i, art) => `<button type="button" data-${art}="${i}"${fertig || (art == "raus" && lage.indexOf(i) < (R().fest || 0)) ? " disabled" : ""}><canvas width="240" height="${Math.round(240 * hoch())}"></canvas></button>`; // prettier-ignore
+      const hoch = () => (([, , b, h]) => h / b)(R().aus || [0, 0, 16, 9]);
       let haufen = [];
       const zeig = () => {
+        el.style.setProperty("--v", 1 / hoch());
         q(".fw-haufen").innerHTML = haufen.map(i => (lage.includes(i) ? '<i class="fw-loch"></i>' : karte(i, "rein"))).join(""); // prettier-ignore
         q(".fw-streifen").innerHTML = R().zeiten.map((_, j) => (lage[j] == null ? `<i class="fw-loch">${j + 1}</i>` : karte(lage[j], "raus"))).join(""); // prettier-ignore
         el.querySelectorAll("[data-rein], [data-raus]").forEach(b => {
           const i = +(b.dataset.rein ?? b.dataset.raus);
           b.setAttribute("aria-label", b.dataset.rein ? "Bild in den Filmstreifen legen" : `Bild ${lage.indexOf(i) + 1} zurücklegen`); // prettier-ignore
-          bild(b.firstChild, R().werk, R().zeiten[i]);
+          bild(b.firstChild, R().werk, R().zeiten[i], R().aus);
         });
         P.neu();
       };
       const neu = () => {
         fertig = false;
         const n = R().zeiten.length;
+        q(".fw-haufen").style.setProperty("--n", Math.ceil(n / 2));
         lage = Array.from({ length: R().fest || 0 }, (_, i) => i);
         do haufen = k.misch([...Array(n).keys()]);
         while (haufen.every((x, i) => x == i));
@@ -426,7 +436,7 @@ const PALASTSPIELE = (() => {
       let mass = [];
       const T = 12;
       const R = () => d.runden[r];
-      el.innerHTML = `<p class="fw-auftrag"></p><div class="fw-schleife">${kino({ alt: "Deine Schleife" })}<div class="fw-pult"><label>Anfang <b class="an"></b><input type="range" data-e="a" min="1" step="1"></label><label>Ende <b class="en"></b><input type="range" data-e="b" min="1" step="1"></label><div class="fw-sprung"><span>Sprung</span><i></i></div><button type="button" class="fw-los">So passt es!</button></div></div><div class="fw-band"></div>${k.fuss(d.runden.length)}`;
+      el.innerHTML = `<p class="fw-auftrag"></p><div class="fw-schleife">${kino({ alt: "Deine Schleife" })}<div class="fw-pult"><label><span>Anfang: <b class="an"></b></span><input type="range" data-e="a" min="1" step="1"></label><label><span>Ende: <b class="en"></b></span><input type="range" data-e="b" min="1" step="1"></label><div class="fw-sprung"><span>Sprung</span><i></i></div><button type="button" class="fw-los">So passt es!</button></div></div><div class="fw-naht" aria-label="Der Übergang vom Ende zum Anfang">${["", "Ende", "Anfang", ""].map((t, i) => `<figure class="${t ? "hier" : ""}"><canvas width="240" height="135"></canvas><figcaption><b>${t}</b> <span></span></figcaption></figure>${i == 1 ? '<i aria-hidden="true"></i>' : ""}`).join("")}</div><div class="fw-band"></div>${k.fuss(d.runden.length)}`;
       const q = s => el.querySelector(s);
       const P = projektor(q(".fw-kino"), R().werk, {
         takt: T,
@@ -437,14 +447,16 @@ const PALASTSPIELE = (() => {
       const messe = () => {
         const c = TRICK.leinwand(64, 36);
         const g = c.getContext("2d", { willReadFrequently: true });
-        mass = Array.from({ length: R().bilder + 1 }, (_, i) => {
+        mass = Array.from({ length: R().bilder + 2 }, (_, i) => {
           TWEEN.male(g, werk(R().werk), i / T, { b: 64, h: 36 });
           const D = g.getImageData(0, 0, 64, 36).data;
           return Float32Array.from({ length: 2304 }, (_, j) => D[j * 4] * 0.3 + D[j * 4 + 1] * 0.59 + D[j * 4 + 2] * 0.11); // prettier-ignore
         });
       };
       const fern = (i, j) => mass[i].reduce((s, x, n) => s + Math.abs(x - mass[j][n]), 0) / 2304;
-      const sprung = () => fern(a, b + 1); // nach dem letzten käme eigentlich b + 1, gezeigt wird wieder a
+      // Nach dem letzten Bild käme eigentlich b + 1, gezeigt wird wieder a. Auch das Bild danach muss passen: Sonst wäre eine
+      // Schleife erlaubt, in der das Pendel mitten in der Bewegung umdreht
+      const sprung = (x = a, y = b) => Math.max(fern(x, y + 1), fern(x + 1, y + 2));
       const zeig = () => {
         q(".an").textContent = `Bild ${a + 1}`;
         q(".en").textContent = `Bild ${b + 1}`;
@@ -454,6 +466,12 @@ const PALASTSPIELE = (() => {
         q(".fw-sprung i").style.setProperty("--w", Math.round(s * 100) + "%");
         q(".fw-sprung").classList.toggle("gut", s < 0.12);
         [...q(".fw-band").children].forEach((c, i) => (c.className = i >= a && i <= b ? "an" : ""));
+        // Die vier Bilder rund um die Klebestelle
+        el.querySelectorAll(".fw-naht figure").forEach((f, j) => {
+          const i = [b - 1, b, a, a + 1][j];
+          bild(f.firstChild, R().werk, i / T);
+          f.querySelector("span").textContent = `Bild ${i + 1}`;
+        });
       };
       const neu = () => {
         fertig = false;
@@ -499,10 +517,12 @@ const PALASTSPIELE = (() => {
       neu();
       el.loese = () => {
         for (let s = 0; s < d.runden.length; s++) {
-          a = 0;
           let bestes = 1e9;
-          for (let e = (R().mind || 8) - 1; e < R().bilder; e++)
-            if (fern(0, e + 1) < bestes) [bestes, b] = [fern(0, e + 1), e];
+          for (let x = 0; x < R().bilder - 2; x++)
+            for (let y = x + (R().mind || 8) - 1; y < R().bilder; y++) {
+              const f = sprung(x, y) + (y - x) / 1e4 + x / 1e5; // bei Gleichstand früh und kurz
+              if (f < bestes) [bestes, a, b] = [f, x, y];
+            }
           zeig();
           q(".fw-los").click();
           q(".sp-fuss .weiter")?.click();
@@ -528,8 +548,8 @@ const PALASTSPIELE = (() => {
       let stand = { b: 480, f: 128, t: 20 };
       let lauf = 0;
       let kb = 0;
-      const wahl = (e, L, was) => `<div class="fw-wahl" role="group" aria-label="${was}"><span>${was}</span>${L.map(x => `<button type="button" data-${e}="${x}">${x}</button>`).join("")}</div>`; // prettier-ignore
-      el.innerHTML = `<div class="fw-presse"><div class="fw-gif"><img alt="Dein GIF"><p class="fw-rechnet" hidden>presst …</p></div><div class="fw-pult"><p class="fw-auftrag"></p>${wahl("b", BR, "Breite in Pixeln")}${wahl("f", FA, "Farben")}${wahl("t", BI, "Bilder je Sekunde")}<div class="fw-waage"><i></i><b></b></div><button type="button" class="fw-los">Abgeben</button></div></div>${k.fuss(d.auftraege.length)}`;
+      const wahl = (e, L, was) => `<div class="fw-wahl" role="group" aria-label="${was}" style="--n:${L.length > 5 ? 4 : L.length}"><span>${was}</span>${L.map(x => `<button type="button" data-${e}="${x}">${x}</button>`).join("")}</div>`; // prettier-ignore
+      el.innerHTML = `<p class="fw-auftrag"></p><div class="fw-presse"><div><div class="fw-gif"><img alt="Dein GIF"><p class="fw-rechnet" hidden>presst …</p></div><div class="fw-waage"><i></i><b></b></div></div><div class="fw-pult">${wahl("b", BR, "Breite in Pixeln")}${wahl("f", FA, "Farben")}${wahl("t", BI, "Bilder je Sekunde")}<button type="button" class="fw-los">Abgeben</button></div></div>${k.fuss(d.auftraege.length)}`;
       const q = s => el.querySelector(s);
       const A = () => d.auftraege[n];
       const grenze = () => A().kb;
@@ -632,7 +652,7 @@ const PALASTSPIELE = (() => {
     bau(el, d, gut, k) {
       const S = d.stellen;
       const da = new Set();
-      el.innerHTML = `<div class="fw-set"><div class="fw-bild"><img src="${d.bild}" alt="${d.alt}">${S.map(([x, y, r], i) => `<button type="button" data-i="${i}" style="--x:${x / 8}%;--y:${y / 4.5}%;--r:${r / 4}%" aria-label="Stelle ${i + 1}"></button>`).join("")}</div><ol class="fw-funde">${S.map(() => "<li>?</li>").join("")}</ol></div>${k.fuss(S.length, "Tippe im Bild auf alles, was den Film verdirbt.")}`;
+      el.innerHTML = `<div class="fw-set"><div class="fw-bild"><img src="${d.bild}" alt="${d.alt}">${S.map(([x, y, r], i) => `<button type="button" data-i="${i}" style="--x:${x / 8}%;--y:${y / 4.5}%;--r:${r / 4}%" aria-label="Stelle ${i + 1}"></button>`).join("")}</div><ol class="fw-funde">${S.map(() => "<li>…</li>").join("")}</ol></div>${k.fuss(S.length, "Tippe im Bild auf alles, was den Film verdirbt.")}`;
       el.querySelector(".fw-bild").onclick = e => {
         const b = e.target.closest("[data-i]");
         if (!b) return da.size < S.length && k.melde("Dort ist alles in Ordnung.", "nein");
@@ -642,9 +662,9 @@ const PALASTSPIELE = (() => {
         el.dataset.da = [...da].join(" ");
         b.classList.add("da");
         b.textContent = da.size;
-        el.querySelectorAll(".fw-funde li")[da.size - 1].innerHTML = `<b>${S[i][3]}</b> ${S[i][4]}`;
+        el.querySelectorAll(".fw-funde li")[da.size - 1].textContent = S[i][3];
         k.stand(da.size);
-        k.melde(da.size == S.length ? "Alle Pannen gefunden! So passiert euch das beim Dreh nicht." : `Stimmt! Noch ${S.length - da.size}.`, "ja"); // prettier-ignore
+        k.melde(`${S[i][3]}! ${S[i][4]}${da.size == S.length ? " <b>Das waren alle Pannen.</b>" : ""}`, "ja");
         if (da.size == S.length) gut();
       };
       el.loese = () => el.querySelectorAll(".fw-bild [data-i]").forEach(b => b.click());

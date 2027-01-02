@@ -1,9 +1,12 @@
 /* Stop-Motion-Studio, Reiter „Fotos“: mit der Kamera aufnehmen oder fertige Bilder laden.
    Die Zwiebelhaut legt das vorige Foto halb durchsichtig über das Kamerabild. So sieht man, wie weit sich die Figur bewegt hat. */
 {
-  const { knopf, symbol } = STUDIO;
+  const { knopf, symbol } = TRICKSTUDIO;
   const { B, H } = TRICK;
   const SERIE = [0, 3, 5, 10];
+  // Am Handy gibt es keine Leertaste
+  const TASTEN = matchMedia("(hover: hover)").matches;
+  const ARTEN = "image/*,.key"; // .key: eine Animation aus dem Keyframe-Studio
 
   // Was die Kamera gerade sieht, im selben Ausschnitt wie auf der Bühne
   const ausschnitt = (v, zoom) => {
@@ -85,7 +88,37 @@
       w.markiere(i + L.length - 1);
     });
   }
+  // Eine Animation aus dem Keyframe-Studio wird zu Einzelbildern und kommt als Vorspann an den Anfang
+  async function animation(w, datei) {
+    await TRICKSTAND.lade("keyframes");
+    const j = JSON.parse(await datei.text());
+    if (j.art != "keyframes") throw new Error("fremd");
+    const V = TRICK.werk.sauber(j.V);
+    const bilder = Object.fromEntries(await Promise.all(V.ebenen.filter(E => E.art == "bild").map(async E => [E.daten, await TRICK.bildAus(E.daten)]))); // prettier-ignore
+    const c = TRICK.leinwand(B, H);
+    const g = c.getContext("2d");
+    const n = Math.max(2, Math.round(V.dauer * w.F.fps));
+    const L = [];
+    for (let i = 0; i < n; i++) {
+      TWEEN.male(g, V, (i / (n - 1)) * V.dauer, { b: B, h: H, bilder });
+      L.push(await TRICK.nimm(c));
+      w.W.melde(`Bild ${i + 1} von ${n} wird gezeichnet …`);
+    }
+    w.aendere(F => {
+      F.bilder.unshift(...L.map(f => ({ f, h: 1 })));
+      w.markiere(0);
+    });
+    w.animationen = (w.animationen || 0) + 1;
+    w.W.melde(`Deine Animation steht jetzt am Anfang, als ${n} Einzelbilder.`, "ja");
+    w.W.pruefe();
+  }
   async function lade(w, dateien) {
+    const K = [...dateien].find(x => /\.key$/i.test(x.name));
+    if (K)
+      return animation(w, K).catch(e => {
+        console.warn(e);
+        w.W.melde("Das ist keine Projektdatei aus dem Keyframe-Studio.", "nein");
+      });
     const D = [...dateien].sort((a, b) => a.name.localeCompare(b.name, "de", { numeric: true }));
     const L = [];
     let schlecht = 0;
@@ -128,7 +161,7 @@
     }, 1000);
   }
 
-  STUDIO.reiter.foto = {
+  TRICKSTUDIO.reiter.foto = {
     n: "Fotos",
     an(w, el) {
       w.kamera ||= { zoom: 1, haut: 0.4, raster: false, serie: 0 };
@@ -136,14 +169,14 @@
       const b = w.q(".sm-buehne");
       b.insertAdjacentHTML(
         "beforeend",
-        `<video class="sm-video" playsinline muted hidden></video><img class="sm-haut" alt="" hidden><svg class="sm-raster" viewBox="0 0 3 3" preserveAspectRatio="none" hidden aria-hidden="true"><path d="M1 0V3M2 0V3M0 1H3M0 2H3"/></svg><output class="sm-zahl" hidden></output><div class="sm-blitz"></div><div class="sm-leer"><p>Noch kein Foto. Wie willst du anfangen?</p><div>${knopf("kamera", "foto", "Kamera einschalten", "ki-haupt")}<label class="sm-datei"><input type="file" accept="image/*" multiple>${symbol("ordner")}<span>Bilder laden</span></label>${w.d.probe ? knopf("probe", "film", "Übungsfotos nehmen") : ""}</div></div>`,
+        `<video class="sm-video" playsinline muted hidden></video><img class="sm-haut" alt="" hidden><svg class="sm-raster" viewBox="0 0 3 3" preserveAspectRatio="none" hidden aria-hidden="true"><path d="M1 0V3M2 0V3M0 1H3M0 2H3"/></svg><output class="sm-zahl" hidden></output><div class="sm-blitz"></div><div class="sm-leer"><p>Noch kein Foto. Wie willst du anfangen?</p><div>${knopf("kamera", "foto", "Kamera einschalten", "ki-haupt")}<label class="sm-datei"><input type="file" accept="${ARTEN}" multiple>${symbol("ordner")}<span>Bilder laden</span></label>${w.d.probe ? knopf("probe", "film", "Übungsfotos nehmen") : ""}</div></div>`,
       );
       K.video = w.q(".sm-video");
       el.innerHTML = `<button type="button" class="sm-knips" data-tat="knips"><i></i><span>Foto machen</span></button>
         <p class="sm-wohin"></p>
-        <div class="sm-gruppe"><label>Voriges Foto durchscheinen lassen <input type="range" min="0" max="0.8" step="0.05" value="${K.haut}" data-e="haut"></label><label>Näher heran <input type="range" min="1" max="3" step="0.05" value="${K.zoom}" data-e="zoom"></label></div>
-        <div class="sm-gruppe"><h4>Ohne Berühren</h4><div class="sm-reihe"><label>Serie <select data-e="serie" aria-label="Serie">${SERIE.map(s => `<option value="${s}">${s ? `alle ${s} s` : "aus"}</option>`).join("")}</select></label>${knopf("selbst", "", "In 3 s")}</div></div>
-        <div class="sm-gruppe"><div class="sm-reihe">${knopf("raster", "", "Raster")}${knopf("drehen", "wechsel", "Andere Kamera")}${knopf("kamera", "foto", "Kamera aus")}</div><div class="sm-reihe"><label class="sm-datei"><input type="file" accept="image/*" multiple>${symbol("ordner")}<span>Bilder laden</span></label>${knopf("letztes", "weg", "Bild löschen")}</div></div>`;
+        <div class="sm-gruppe"><label class="sm-zeile" title="Das vorige Foto liegt halb durchsichtig über dem Kamerabild"><span>Zwiebelhaut</span><input type="range" min="0" max="0.8" step="0.05" value="${K.haut}" data-e="haut"></label><label class="sm-zeile"><span>Näher heran</span><input type="range" min="1" max="3" step="0.05" value="${K.zoom}" data-e="zoom"></label></div>
+        <div class="sm-gruppe"><h4>Auslösen ohne Berühren</h4><div class="sm-reihe"><select data-e="serie" aria-label="Serie">${SERIE.map(s => `<option value="${s}">${s ? `alle ${s} s` : "Serie: aus"}</option>`).join("")}</select>${knopf("selbst", "", "In 3 s")}</div></div>
+        <div class="sm-gruppe"><div class="sm-reihe">${knopf("letztes", "weg", "Foto löschen")}${knopf("raster", "", "Raster")}</div><div class="sm-reihe"><label class="sm-datei"><input type="file" accept="${ARTEN}" multiple>${symbol("ordner")}<span>Bilder laden</span></label></div><div class="sm-reihe">${knopf("drehen", "wechsel", "Andere Kamera")}${knopf("kamera", "foto", "Kamera aus")}</div></div>`;
       el.oninput = e => {
         const x = e.target.dataset.e;
         if (x == "haut" || x == "zoom") K[x] = +e.target.value;
@@ -197,8 +230,8 @@
       k.querySelector("span").textContent = live ? "Foto machen" : "Kamera einschalten";
       el.querySelector(".sm-wohin").innerHTML = live
         ? n
-          ? `Das nächste Foto kommt hinter <b>Bild ${w.nach() + 1}</b>${w.nach() < n - 1 ? ', nicht ans Ende. <button type="button" data-tat="ende">Ans Ende</button>' : ". Die Leertaste geht auch."}`
-          : "Drück auf den roten Knopf oder auf die Leertaste."
+          ? `Das nächste Foto kommt hinter <b>Bild ${w.nach() + 1}</b>${w.nach() < n - 1 ? ', nicht ans Ende. <button type="button" data-tat="ende">Ans Ende</button>' : TASTEN ? ". Die Leertaste geht auch." : "."}`
+          : `Drück auf den roten Knopf${TASTEN ? " oder auf die Leertaste" : ""}.`
         : "";
       el.querySelector('.sm-reihe [data-tat="kamera"]').hidden = !live;
       el.querySelector('[data-tat="raster"]').setAttribute("aria-pressed", K.raster);

@@ -21,7 +21,7 @@ const ZEIT = { zuege: ["gleich", "los", "stopp", "weich", "halt"] };
 THEMEN.i282.kapitel.push(
   // ---------- 9: Der Schlüssel zum Glück ----------
   {
-    titel: "Der Schlüssel zum Glück", bild: "bilder/informatik/i282-9.svg", figur: F + "kay.svg", info: "Schlüsselbilder, Zwischenbilder, Zeitleiste",
+    titel: "Schlüssel zum Glück", bild: "bilder/informatik/i282-9.svg", figur: F + "kay.svg", info: "Schlüsselbilder, Zwischenbilder, Zeitleiste",
     material: PC,
     start: "„Wie viele Fotos habt ihr gemacht? Zweihundert?“ Kay Frame gähnt. „Ich mache zwei. Anfang und Ende. Dann lege ich mich wieder hin.“ Anni schaut auf die Leinwand. Dort schwingt Kay am Ast, butterweich. Er schläft dabei.",
     schritte: [
@@ -30,7 +30,7 @@ THEMEN.i282.kapitel.push(
           { werk: "testfilm", takt: 8, n: "Einzelbilder", text: "Jemand hat 20 Bilder gezeichnet. Mehr gibt es nicht, auch nicht in der Zeitlupe." },
           { werk: "testfilm", n: "Schlüsselbilder", text: "Jemand hat ein paar Stellen festgelegt. Für jeden Moment dazwischen kann der Computer ein neues Bild rechnen." },
         ] } },
-      { art: "spiel", name: "pal-zwischen", titel: "Rechnen wie der Computer", min: 8, info: "Zwei Schlüsselbilder sind da. Du bist der Computer: Was gehört <b>dazwischen</b>?",
+      { art: "spiel", name: "pal-zwischen", wort: "Du bist der Computer", titel: "Rechnen wie der Computer", min: 8, info: "Zwei Schlüsselbilder sind da. Du bist der Computer: Was gehört <b>dazwischen</b>?",
         daten: { runden: [
           { art: "x", von: 100, bis: 500, n: 3, text: "Der Kasten fährt von <b>100</b> nach <b>500</b>. Dazwischen liegen <b>drei Bilder</b>. Wo steht er jeweils?", tipp: "500 − 100 = 400. Bis zum Ziel sind es vier Schritte, also 400 : 4 = 100 je Schritt.", gut: "200, 300, 400. Genau das rechnet der Computer, nur ein bisschen schneller." },
           { art: "b", von: 100, bis: 200, n: 4, text: "Er wird doppelt so groß: von <b>100 %</b> auf <b>200 %</b>, mit <b>vier</b> Zwischenbildern.", tipp: "Vier Zwischenbilder bedeuten fünf Schritte. 100 : 5 = 20 Prozent je Schritt.", gut: "Auch Größen lassen sich einfach ausrechnen." },
@@ -41,7 +41,7 @@ THEMEN.i282.kapitel.push(
       { art: "lies", titel: "Die Fachwörter", min: 3, figur: " ",
         text: [
           `<figure class="fw-plan"><img src="${B}zeitleiste.svg" alt="Ein Ball fliegt von links nach rechts, darunter die Zeitleiste mit zwei Rauten"></figure>`,
-          karten("weiss tipps", [
+          karten("weiss fw-vier", [
             ["", "1 Schlüsselbild", "(Keyframe) Hier legst <b>du</b> fest, wie es aussieht. In der Zeitleiste ist es eine Raute."],
             ["", "2 Zwischenbilder", "rechnet der Computer. Das heißt <b>Tweening</b>, von englisch <i>in between</i>."],
             ["", "3 Zeitleiste", "zeigt, wann was passiert. Von links nach rechts vergeht die Zeit."],
@@ -99,7 +99,7 @@ THEMEN.i282.kapitel.push(
     material: PC,
     start: "Ela Stisch hüpft auf dem Ast. Beim Landen ist sie platt wie eine Pizza, beim Fliegen lang wie eine Gurke. „Tut das nicht weh?“, fragt Hek Tick. „Doch“, ruft Ela, „aber es sieht SUPER aus!“",
     schritte: [
-      { art: "spiel", name: "pal-zuordnen", titel: "Welche Kurve gehört dazu?", min: 7, info: "Vier Bälle, dieselbe Strecke, dieselbe Zeit. Nur das <b>Tempo unterwegs</b> ist anders. In den Kurven geht die Zeit nach rechts und der Weg nach oben.",
+      { art: "spiel", name: "pal-zuordnen", wort: "Schau genau", titel: "Welche Kurve gehört dazu?", min: 7, info: "Vier Bälle, dieselbe Strecke, dieselbe Zeit. Nur das <b>Tempo unterwegs</b> ist anders. In den Kurven geht die Zeit nach rechts und der Weg nach oben.",
         daten: { frage: "Welche Kurve gehört zu", filme: [
           { werk: "zuggleich", kurve: "gleich", warum: "Eine gerade Linie: In jedem Moment kommt er gleich weit." },
           { werk: "zuglos", kurve: "los", warum: "Unten fast flach, dann immer steiler: Er startet langsam und wird schneller." },
@@ -109,20 +109,20 @@ THEMEN.i282.kapitel.push(
       { art: "lies", titel: "Nichts bewegt sich gleichmäßig", min: 3, figur: " ",
         text: [
           "Rechnet der Computer stur <b>linear</b>, sieht alles nach Fließband aus. Echte Dinge haben Gewicht: Sie brauchen Zeit, um in Fahrt zu kommen, und Zeit, um zu bremsen. Dafür gibt es <b>Übergänge</b>, auf Englisch <i>easing</i>.",
-          karten("weiss", [
+          karten("weiss tipps", [
             ["", "wird schneller", "(ease in) für alles, was <b>fällt</b> oder losfährt"],
             ["", "wird langsamer", "(ease out) für alles, was <b>hochfliegt</b> oder ausrollt"],
             ["", "weich", "(ease in-out) für alles, was anfährt <b>und</b> anhält"],
           ]),
           "Dazu kommt der <b>Bogen</b>: Fast nichts in der Natur bewegt sich auf einer geraden Linie. Im Studio ziehst du dafür am orangen Punkt in der Mitte der Strecke.",
         ],
-        hilfe: ["Ein Übergang gehört immer zu einem Stück zwischen zwei Rauten. Stell die Zeit in dieses Stück, dann siehst du rechts die Kurven."],
+        hilfe: ["Ein Übergang gehört immer zu einem Stück zwischen zwei Rauten. In der Zeitleiste ist das ein blauer Balken. Klickst du ihn an, stehen rechts die Kurven."],
       },
       { art: "trick", titel: "Ein Ball mit Gewicht", min: 13, programm: "keyframes", text: "<p>Der Ball soll <b>endlos springen</b>, und man soll glauben, dass er aus Gummi ist.</p>",
         daten: { start: { dauer: 1, ebenen: [{ n: "Ball", keys: [{ x: 480, y: 430, c: "#e2432f" }] }] }, neu: [], fest: ["Ball"], ausgabe: false, ...ZEIT },
         ziele: [
-          { t: "Bei <b>0,5 s</b> ist er oben, bei <b>1 s</b> wieder genau unten.", wenn: w => (k => !!k && k.y < 210)(bei(w, "Ball", 0.5)) && (k => !!k && k.y > 395)(bei(w, "Ball", 1)), tipp: "Für unten: Geh auf 0, drück auf „Zustand kopieren“, geh auf 1 und drück auf „Hier einsetzen“." },
-          { t: "Auf dem Weg nach oben wird er <b>langsamer</b>, auf dem Weg nach unten <b>schneller</b>.", wenn: w => w.K("Ball")[0].z == "stopp" && bei(w, "Ball", 0.5)?.z == "los", tipp: "Stell die Zeit auf 0,2 und wähl rechts die Kurve, die oben flach ausläuft. Dann auf 0,7 und die andere." },
+          { t: "Bei <b>0,5 s</b> ist er oben, bei <b>1 s</b> wieder genau unten.", wenn: w => (k => !!k && k.y < 210)(bei(w, "Ball", 0.5)) && (k => !!k && k.y > 395)(bei(w, "Ball", 1)), tipp: "Für unten: Geh auf 0, drück rechts auf „Kopieren“, geh auf 1 und drück auf „Einsetzen“." },
+          { t: "Auf dem Weg nach oben wird er <b>langsamer</b>, auf dem Weg nach unten <b>schneller</b>.", wenn: w => w.K("Ball")[0].z == "stopp" && bei(w, "Ball", 0.5)?.z == "los", tipp: "Klick in der Zeitleiste auf den ersten blauen Balken. Rechts erscheinen die Übergänge: Nimm die Kurve, die oben flach ausläuft. Beim zweiten Balken nimmst du die andere." },
           { t: "Unten ist er <b>platt</b>: Setz das Häkchen „Volumen behalten“ und stell die Höhe auf etwa 70 %. Bei 0 <b>und</b> bei 1 Sekunde.", wenn: w => [w.K("Ball")[0], bei(w, "Ball", 1)].every(k => k && k.h <= 0.82 && volumen(k)), woran: w => ([w.K("Ball")[0], bei(w, "Ball", 1)].some(k => k && k.h <= 0.82 && !volumen(k)) ? "Wird er niedriger, muss er auch breiter werden." : ""), tipp: "Das Häkchen macht ihn von selbst breiter, wenn er niedriger wird." },
           { t: "Oben ist er <b>rund</b>, also 100 % breit und hoch.", wenn: w => (k => !!k && Math.abs(k.b - 1) < 0.08 && Math.abs(k.h - 1) < 0.08)(bei(w, "Ball", 0.5)) },
           { t: "Abspielen und genießen.", wenn: w => w.gespielt > 0 && w.K("Ball").length > 2 },
@@ -179,36 +179,40 @@ THEMEN.i282.kapitel.push(
         loesung: w => { w.nimm({ dauer: 3, grund: "nacht", ebenen: [{ n: "Zauber", keys: [{ x: 480, y: 250, b: 2, h: 2, form: "stern", c: "#ffd21f", z: "weich" }, { t: 1, form: "herz", c: "#e2432f", z: "weich" }, { t: 3, d: 0 }] }] }); w.gespielt = 1; },
         ende: "Fachleute unterscheiden: Ändert sich der Ort, heißt es <b>Bewegungstween</b>. Ändert sich der Umriss, heißt es <b>Formtween</b>.",
       },
-      { art: "spiel", name: "pal-ebenen", titel: "Fensterplatz", min: 6, info: "Im Trickfilm fährt nicht der Zug, sondern die <b>Landschaft</b>. Jede Ebene zieht mit ihrem eigenen Tempo vorbei.",
+      { art: "spiel", name: "pal-ebenen", wort: "Im Zug", titel: "Fensterplatz", min: 6, info: "Im Trickfilm fährt nicht der Zug, sondern die <b>Landschaft</b>. Jede Ebene zieht mit ihrem eigenen Tempo vorbei.",
         daten: { ende: "Gute Fahrt! Das Auge denkt: Was langsam vorbeizieht, ist weit weg. Dieser Trick heißt <b>Parallaxe</b> und macht aus flachen Bildern Tiefe." } },
       { art: "lies", titel: "Unter der Haube", min: 4, figur: F + "kay.svg",
         text: [
-          "Eine Vektorgrafik ist Text. Und eine <b>Vektoranimation</b> ist derselbe Text mit ein paar Zeilen mehr. So sieht ein Ball aus, der in zwei Sekunden nach rechts rollt:",
-          `<pre class="fw-beispiel"><b>&lt;circle</b> cx="100" cy="200" r="40" fill="red"<b>&gt;</b>
-  <b>&lt;animate</b> attributeName="cx" values="100;500" dur="2s" repeatCount="indefinite"<b>/&gt;</b>
-<b>&lt;/circle&gt;</b></pre>`,
+          "Eine Vektorgrafik ist Text, und eine <b>Vektoranimation</b> ist derselbe Text mit ein paar Zeilen mehr:",
+          `<div class="fw-code"><pre class="fw-beispiel"><b>&lt;circle</b> cx="100" cy="120"
+        r="40" fill="red"<b>&gt;</b>
+  <b>&lt;animate</b> attributeName="cx"
+           values="100;300"
+           dur="2s"
+           repeatCount="indefinite"<b>/&gt;</b>
+<b>&lt;/circle&gt;</b></pre><div class="fw-ansicht"><svg viewBox="0 0 400 240" role="img" aria-label="Ein roter Kreis wandert nach rechts"><rect width="400" height="240" fill="#cfeaf8"/><circle cx="100" cy="120" r="40" fill="red"><animate attributeName="cx" values="100;300" dur="2s" repeatCount="indefinite"/></circle></svg></div></div>`,
           "<b>attributeName</b>: Welche Eigenschaft ändert sich? <b>values</b>: die Schlüsselbilder, mit Strichpunkt getrennt. <b>dur</b>: wie lange es dauert. <b>repeatCount</b>: wie oft, <i>indefinite</i> heißt endlos.",
-          "Der ganze Film passt in zwei Zeilen Text. Deshalb sind SVG-Animationen so klein und in jeder Größe scharf.",
+          "Mehr steht nicht in der Datei. Deshalb sind SVG-Animationen so klein und in jeder Größe scharf.",
         ],
         hilfe: ["cx und cy sind die Mitte des Kreises: cx von links, cy von <b>oben</b> gemessen. r ist der Radius."],
       },
       { art: "spiel", name: "pal-code", titel: "Kays Werkstatt", min: 10, wort: "Im Code", info: "Ändere den Code links. Rechts siehst du sofort, was passiert.",
         daten: { runden: [
           { text: "Der Ball ist eingeschlafen. Er braucht <b>10 Sekunden</b>. Mach daraus <b>eine</b>.",
-            code: `<svg viewBox="0 0 400 240">\n  <rect width="400" height="240" fill="#cfeaf8"/>\n  <circle cx="60" cy="120" r="34" fill="#e2432f">\n    <animate attributeName="cx" values="60;340;60" dur="10s" repeatCount="indefinite"/>\n  </circle>\n</svg>`,
-            loesung: `<svg viewBox="0 0 400 240">\n  <rect width="400" height="240" fill="#cfeaf8"/>\n  <circle cx="60" cy="120" r="34" fill="#e2432f">\n    <animate attributeName="cx" values="60;340;60" dur="1s" repeatCount="indefinite"/>\n  </circle>\n</svg>`,
+            code: `<svg viewBox="0 0 400 240">\n  <rect width="400" height="240"\n        fill="#cfeaf8"/>\n  <circle cx="60" cy="120" r="34"\n          fill="#e2432f">\n    <animate attributeName="cx"\n      values="60;340;60"\n      dur="10s"\n      repeatCount="indefinite"/>\n  </circle>\n</svg>`,
+            loesung: `<svg viewBox="0 0 400 240">\n  <rect width="400" height="240"\n        fill="#cfeaf8"/>\n  <circle cx="60" cy="120" r="34"\n          fill="#e2432f">\n    <animate attributeName="cx"\n      values="60;340;60"\n      dur="1s"\n      repeatCount="indefinite"/>\n  </circle>\n</svg>`,
             tipp: "Die Dauer steht bei dur. Das s dahinter heißt Sekunden und muss bleiben.",
-            pruef: d => { const a = d.querySelector("animate"); return !a ? "Die Zeile mit animate fehlt." : /^(1s|1000ms|1)$/.test((a.getAttribute("dur") || "").trim()) ? "" : "Noch stimmt die Dauer nicht. Gesucht ist dur=\"1s\"."; }, gut: "Hellwach! Eine Zahl geändert, der ganze Film ist anders." },
+            pruef: d => { const a = d.querySelector("animate"); return !a ? "Das animate fehlt." : /^(1s|1000ms|1)$/.test((a.getAttribute("dur") || "").trim()) ? "" : "Noch stimmt die Dauer nicht. Gesucht ist dur=\"1s\"."; }, gut: "Hellwach! Eine Zahl geändert, der ganze Film ist anders." },
           { text: "Jetzt soll er <b>nach oben springen</b>, nicht zur Seite. Ändere die Eigenschaft und die Werte: von 190 hoch auf 60 und zurück.",
-            code: `<svg viewBox="0 0 400 240">\n  <rect width="400" height="240" fill="#cfeaf8"/>\n  <circle cx="200" cy="190" r="34" fill="#f0a01c">\n    <animate attributeName="cx" values="60;340;60" dur="1s" repeatCount="indefinite"/>\n  </circle>\n</svg>`,
-            loesung: `<svg viewBox="0 0 400 240">\n  <rect width="400" height="240" fill="#cfeaf8"/>\n  <circle cx="200" cy="190" r="34" fill="#f0a01c">\n    <animate attributeName="cy" values="190;60;190" dur="1s" repeatCount="indefinite"/>\n  </circle>\n</svg>`,
+            code: `<svg viewBox="0 0 400 240">\n  <rect width="400" height="240"\n        fill="#cfeaf8"/>\n  <circle cx="200" cy="190" r="34"\n          fill="#f0a01c">\n    <animate attributeName="cx"\n      values="60;340;60"\n      dur="1s"\n      repeatCount="indefinite"/>\n  </circle>\n</svg>`,
+            loesung: `<svg viewBox="0 0 400 240">\n  <rect width="400" height="240"\n        fill="#cfeaf8"/>\n  <circle cx="200" cy="190" r="34"\n          fill="#f0a01c">\n    <animate attributeName="cy"\n      values="190;60;190"\n      dur="1s"\n      repeatCount="indefinite"/>\n  </circle>\n</svg>`,
             tipp: "Für oben und unten ist cy zuständig. Die drei Werte heißen 190;60;190.",
-            pruef: d => { const a = d.querySelector("animate"); if (!a) return "Die Zeile mit animate fehlt."; if (a.getAttribute("attributeName") != "cy") return "Er wandert noch nicht nach oben. Welche Eigenschaft ist für die Höhe zuständig?"; const v = (a.getAttribute("values") || "").split(";").map(x => +x.trim()); return v.length == 3 && Math.abs(v[0] - 190) < 12 && v[1] <= 75 && Math.abs(v[2] - 190) < 12 ? "" : "Prüf die Werte: unten 190, oben 60, unten 190."; }, gut: "Kleine Zahl heißt oben. Das ist in der Computergrafik fast überall so." },
-          { text: "Der Ball springt schon. Ergänze eine <b>zweite</b> animate-Zeile, die seine <b>Farbe</b> von Rot nach Blau und zurück ändert.",
-            code: `<svg viewBox="0 0 400 240">\n  <rect width="400" height="240" fill="#cfeaf8"/>\n  <circle cx="200" cy="190" r="34" fill="red">\n    <animate attributeName="cy" values="190;60;190" dur="1s" repeatCount="indefinite"/>\n\n  </circle>\n</svg>`,
-            loesung: `<svg viewBox="0 0 400 240">\n  <rect width="400" height="240" fill="#cfeaf8"/>\n  <circle cx="200" cy="190" r="34" fill="red">\n    <animate attributeName="cy" values="190;60;190" dur="1s" repeatCount="indefinite"/>\n    <animate attributeName="fill" values="red;blue;red" dur="1s" repeatCount="indefinite"/>\n  </circle>\n</svg>`,
-            tipp: "Kopiere die ganze animate-Zeile und füge sie darunter noch einmal ein. Die Eigenschaft heißt jetzt fill, die Werte sind Farbnamen.",
-            pruef: d => { const A = [...d.querySelectorAll("circle > animate")]; const f = A.find(a => a.getAttribute("attributeName") == "fill"); if (A.length < 2) return "Es fehlt noch die zweite Zeile mit animate, innerhalb von circle."; if (!f) return "Die zweite Zeile muss die Eigenschaft fill ändern."; if (!A.some(a => a.getAttribute("attributeName") == "cy")) return "Springen soll er weiterhin. Lass die erste Zeile, wie sie war."; return (f.getAttribute("values") || "").split(";").filter(x => x.trim()).length >= 2 && f.getAttribute("dur") ? "" : "Bei values gehören mindestens zwei Farben hin, mit Strichpunkt getrennt, und dur darf nicht fehlen."; }, gut: "Du hast gerade eine Animation programmiert. Meta ist ein bisschen neidisch." },
+            pruef: d => { const a = d.querySelector("animate"); if (!a) return "Das animate fehlt."; if (a.getAttribute("attributeName") != "cy") return "Er wandert noch nicht nach oben. Welche Eigenschaft ist für die Höhe zuständig?"; const v = (a.getAttribute("values") || "").split(";").map(x => +x.trim()); return v.length == 3 && Math.abs(v[0] - 190) < 12 && v[1] <= 75 && Math.abs(v[2] - 190) < 12 ? "" : "Prüf die Werte: unten 190, oben 60, unten 190."; }, gut: "Kleine Zahl heißt oben. Das ist in der Computergrafik fast überall so." },
+          { text: "Der Ball springt schon. Ergänze ein <b>zweites</b> animate, das seine <b>Farbe</b> von Rot nach Blau und zurück ändert.",
+            code: `<svg viewBox="0 0 400 240">\n  <rect width="400" height="240"\n        fill="#cfeaf8"/>\n  <circle cx="200" cy="190" r="34"\n          fill="red">\n    <animate attributeName="cy"\n      values="190;60;190"\n      dur="1s"\n      repeatCount="indefinite"/>\n\n  </circle>\n</svg>`,
+            loesung: `<svg viewBox="0 0 400 240">\n  <rect width="400" height="240"\n        fill="#cfeaf8"/>\n  <circle cx="200" cy="190" r="34"\n          fill="red">\n    <animate attributeName="cy"\n      values="190;60;190"\n      dur="1s"\n      repeatCount="indefinite"/>\n    <animate attributeName="fill"\n      values="red;blue;red"\n      dur="1s"\n      repeatCount="indefinite"/>\n  </circle>\n</svg>`,
+            tipp: "Kopiere die vier Zeilen von &lt;animate bis /&gt; und füge sie darunter noch einmal ein. Die Eigenschaft heißt jetzt fill, die Werte sind Farbnamen.",
+            pruef: d => { const A = [...d.querySelectorAll("circle > animate")]; const f = A.find(a => a.getAttribute("attributeName") == "fill"); if (A.length < 2) return "Es fehlt noch das zweite animate, vor &lt;/circle&gt;."; if (!f) return "Das zweite animate muss die Eigenschaft fill ändern."; if (!A.some(a => a.getAttribute("attributeName") == "cy")) return "Springen soll er weiterhin. Lass das erste animate, wie es war."; return (f.getAttribute("values") || "").split(";").filter(x => x.trim()).length >= 2 && f.getAttribute("dur") ? "" : "Bei values gehören mindestens zwei Farben hin, mit Strichpunkt getrennt, und dur darf nicht fehlen."; }, gut: "Du hast gerade eine Animation programmiert. Meta ist ein bisschen neidisch." },
         ] },
       },
       { art: "trick", titel: "Metas Zauberbühne", min: 12, programm: "keyframes", text: "<p>Bau eine kleine Szene, in der sich <b>etwas verwandelt</b>. Zum Beispiel: Die Sonne geht unter und wird zum Mond. Ein Ei wird ein Stern. Ein Tropfen wird eine Blume.</p>",
@@ -217,7 +221,7 @@ THEMEN.i282.kapitel.push(
           { t: "Mindestens <b>drei Ebenen</b>.", wenn: w => ebenen(w).length >= 3, woran: w => `${ebenen(w).length} von 3` },
           { t: "Eine Form <b>verwandelt</b> sich in eine andere.", wenn: w => ebenen(w).some(E => E.art == "form" && E.keys.some(k => k.form != E.keys[0].form)) },
           { t: "Etwas <b>taucht auf oder verschwindet</b> über die Deckkraft.", wenn: w => ebenen(w).some(E => E.keys.some(k => k.d < 0.1) && E.keys.some(k => k.d > 0.8)) },
-          { t: "Du benutzt mindestens <b>zwei verschiedene</b> Übergänge.", wenn: w => zuege(w).size >= 2, woran: () => "Wähl rechts bei einem Stück eine andere Kurve." },
+          { t: "Du benutzt mindestens <b>zwei verschiedene</b> Übergänge.", wenn: w => zuege(w).size >= 2, woran: () => "Klick unten auf einen blauen Balken und wähl rechts eine andere Kurve." },
           { t: "Vorhang auf!", wenn: w => w.gespielt > 0 && ebenen(w).length >= 3 },
         ],
         loesung: w => { w.nimm({ dauer: 4, grund: "nacht", ebenen: [{ n: "Sonne", keys: [{ x: 200, y: 200, form: "kreis", c: "#ffd21f", z: "weich" }, { t: 3, x: 700, form: "mond" }] }, { n: "Stern", keys: [{ x: 400, y: 100, form: "stern", d: 0, z: "los" }, { t: 2, d: 1 }] }, { n: "Wolke", keys: [{ x: 300, y: 300, form: "wolke" }, { t: 4, x: 800 }] }] }); w.gespielt = 1; },
@@ -230,13 +234,13 @@ THEMEN.i282.kapitel.push(
       { art: "spiel", name: "pal-code", titel: "Kays geheime Schublade", min: 10, zusatz: "Für Schnelle", wort: "Im Code",
         daten: { runden: [
           { text: "Lass den Stern eine <b>ganze Umdrehung</b> machen. In <b>to</b> fehlt der letzte Winkel.",
-            code: `<svg viewBox="0 0 400 240">\n  <rect width="400" height="240" fill="#1d2b57"/>\n  <g>\n    <path fill="#ffd21f" d="M200 40L222 98L284 100L236 138L252 198L200 164L148 198L164 138L116 100L178 98Z"/>\n    <animateTransform attributeName="transform" type="rotate" from="0 200 126" to="0 200 126" dur="3s" repeatCount="indefinite"/>\n  </g>\n</svg>`,
-            loesung: `<svg viewBox="0 0 400 240">\n  <rect width="400" height="240" fill="#1d2b57"/>\n  <g>\n    <path fill="#ffd21f" d="M200 40L222 98L284 100L236 138L252 198L200 164L148 198L164 138L116 100L178 98Z"/>\n    <animateTransform attributeName="transform" type="rotate" from="0 200 126" to="360 200 126" dur="3s" repeatCount="indefinite"/>\n  </g>\n</svg>`,
+            code: `<svg viewBox="0 0 400 240">\n  <rect width="400" height="240"\n        fill="#1d2b57"/>\n  <g>\n    <path fill="#ffd21f"\n      d="M200 40L222 98L284 100L236\n      138L252 198L200 164L148 198L164\n      138L116 100L178 98Z"/>\n    <animateTransform\n      attributeName="transform"\n      type="rotate"\n      from="0 200 126"\n      to="0 200 126"\n      dur="3s"\n      repeatCount="indefinite"/>\n  </g>\n</svg>`,
+            loesung: `<svg viewBox="0 0 400 240">\n  <rect width="400" height="240"\n        fill="#1d2b57"/>\n  <g>\n    <path fill="#ffd21f"\n      d="M200 40L222 98L284 100L236\n      138L252 198L200 164L148 198L164\n      138L116 100L178 98Z"/>\n    <animateTransform\n      attributeName="transform"\n      type="rotate"\n      from="0 200 126"\n      to="360 200 126"\n      dur="3s"\n      repeatCount="indefinite"/>\n  </g>\n</svg>`,
             tipp: "Die erste Zahl ist der Winkel, die beiden anderen sind der Drehpunkt. Eine ganze Umdrehung hat 360 Grad.",
             pruef: d => { const v = (d.querySelector("animateTransform")?.getAttribute("to") || "").trim().split(/[\s,]+/).map(Number); return Math.abs(v[0]) == 360 && v[1] == 200 && v[2] == 126 ? "" : "In to gehören drei Zahlen: 360 und der Drehpunkt 200 126."; }, gut: "Und weil fünf Zacken gleich sind, würden sogar 72 Grad für eine perfekte Schleife reichen. Erinnerst du dich an Lou?" },
           { text: "Baue einen <b>Countdown-Balken</b>: Der gelbe Balken soll in 5 Sekunden von Breite 360 auf 0 schrumpfen.",
-            code: `<svg viewBox="0 0 400 240">\n  <rect width="400" height="240" fill="#23292d"/>\n  <rect x="20" y="100" width="360" height="40" fill="#ffd21f">\n\n  </rect>\n</svg>`,
-            loesung: `<svg viewBox="0 0 400 240">\n  <rect width="400" height="240" fill="#23292d"/>\n  <rect x="20" y="100" width="360" height="40" fill="#ffd21f">\n    <animate attributeName="width" values="360;0" dur="5s" repeatCount="indefinite"/>\n  </rect>\n</svg>`,
+            code: `<svg viewBox="0 0 400 240">\n  <rect width="400" height="240"\n        fill="#23292d"/>\n  <rect x="20" y="100" width="360"\n        height="40" fill="#ffd21f">\n\n  </rect>\n</svg>`,
+            loesung: `<svg viewBox="0 0 400 240">\n  <rect width="400" height="240"\n        fill="#23292d"/>\n  <rect x="20" y="100" width="360"\n        height="40" fill="#ffd21f">\n    <animate attributeName="width"\n      values="360;0"\n      dur="5s"\n      repeatCount="indefinite"/>\n  </rect>\n</svg>`,
             tipp: "Die Eigenschaft heißt width. Alles andere kennst du schon.",
             pruef: d => { const a = d.querySelector("rect > animate"); if (!a) return "In die leere Zeile gehört ein animate."; if (a.getAttribute("attributeName") != "width") return "Welche Eigenschaft wird kleiner?"; const v = (a.getAttribute("values") || `${a.getAttribute("from")};${a.getAttribute("to")}`).split(";").map(Number); return v[0] == 360 && v[v.length - 1] == 0 && /^5s?$/.test((a.getAttribute("dur") || "").trim()) ? "" : "Die Werte: von 360 bis 0, in 5 Sekunden."; }, gut: "Fertig ist der Countdown. So einen kannst du auf jede Webseite setzen." },
         ] },
@@ -262,21 +266,21 @@ THEMEN.i282.kapitel.push(
         daten: { start: { dauer: 2, grund: "buehne", ebenen: [{ n: "Marion", art: "figur", f: "faultier", look: { dazu: ["locken"], wimpern: 1 }, keys: [{ x: 480, y: 300, b: 1.6, h: 1.6, c: "#b5946b" }] }] }, neu: [], grund: false, fest: ["Marion"], ausgabe: false, ...ZEIT },
         ziele: [
           { t: "Bei <b>0,5 s</b> ist die Hand <b>oben</b>, über dem Kopf.", wenn: w => (k => !!k?.pose?.aR && k.pose.aR[0] > 140)(bei(w, "Marion", 0.5)), tipp: "Zeit einstellen, dann den gelben Punkt an der Hand auf der rechten Seite im Bogen nach oben ziehen." },
-          { t: "Bei <b>1 s</b> zeigt sie zur <b>Seite</b>, bei <b>1,5 s</b> wieder nach oben.", wenn: w => { const [a, b, c] = [0.5, 1, 1.5].map(t => bei(w, "Marion", t)?.pose?.aR?.[0]); return a > 140 && b < a - 25 && c > b + 25; }, tipp: "Für oben kannst du den Zustand bei 0,5 s kopieren und bei 1,5 s einsetzen." },
+          { t: "Bei <b>1 s</b> zeigt sie zur <b>Seite</b>, bei <b>1,5 s</b> wieder nach oben.", wenn: w => { const [a, b, c] = [0.5, 1, 1.5].map(t => bei(w, "Marion", t)?.pose?.aR?.[0]); return a > 140 && b < a - 25 && c > b + 25; }, tipp: "Für oben genügen zwei Klicks: bei 0,5 s auf „Kopieren“, bei 1,5 s auf „Einsetzen“." },
           { t: "Abspielen! Fehlt etwas? Lass sie dabei <b>lächeln</b> oder den Kopf neigen.", wenn: w => w.gespielt > 0 && w.K("Marion").some(k => Math.abs(k.pose?.kopf || 0) > 4 || (k.pose?.mund ?? 0.8) > 0.9 || (k.pose?.zu ?? 0.38) < 0.25), tipp: "Der gelbe Punkt am Kopf neigt ihn. Die Regler „Laune“ und „Müde“ stehen rechts." },
         ],
         loesung: w => { const P = (a, kopf) => ({ aR: [a, 0.94, -1], kopf }); w.nimm({ dauer: 2, grund: "buehne", ebenen: [{ n: "Marion", art: "figur", f: "faultier", look: { dazu: ["locken"], wimpern: 1 }, keys: [{ x: 480, y: 300, b: 1.6, h: 1.6, c: "#b5946b", pose: P(20, 0), z: "weich" }, { t: 0.5, pose: P(165, 8), z: "weich" }, { t: 1, pose: P(115, 0), z: "weich" }, { t: 1.5, pose: P(165, 8), z: "weich" }, { t: 2, pose: P(20, 0) }] }] }); w.gespielt = 1; },
         ende: "Marion hat gewunken. Im Publikum winken siebzehn Leute zurück.",
       },
-      { art: "spiel", name: "pal-salat", titel: "Acht Bilder für zwei Schritte", min: 7, info: "Gehen ist eine Schleife, der <b>Laufzyklus</b>. Das schwarze Bein ist das vordere, das graue das hintere.",
+      { art: "spiel", name: "pal-salat", wort: "Puzzle", titel: "Acht Bilder für zwei Schritte", min: 7, info: "Gehen ist eine Schleife, der <b>Laufzyklus</b>. Das schwarze Bein ist das vordere, das graue das hintere.",
         daten: { runden: [
-          { werk: "laufzyklus", zeiten: [0, 0.12, 0.24, 0.36, 0.48, 0.6, 0.72, 0.84], fest: 1, text: "Bild 1 liegt schon da: Das <b>schwarze</b> Bein ist gerade vorn aufgetreten. Wie geht es weiter?", gut: "Er geht! Bild 5 sieht aus wie Bild 1, nur mit vertauschten Beinen. Deshalb muss man eigentlich nur vier Haltungen zeichnen." },
+          { werk: "laufzyklus", zeiten: [0, 0.12, 0.24, 0.36, 0.48, 0.6, 0.72, 0.84], fest: 1, aus: [310, 70, 340, 450], text: "Bild 1 liegt schon da: Das <b>schwarze</b> Bein ist gerade vorn aufgetreten. Wie geht es weiter?", gut: "Er geht! Bild 5 sieht aus wie Bild 1, nur mit vertauschten Beinen. Deshalb muss man eigentlich nur vier Haltungen zeichnen." },
         ] },
       },
       { art: "trick", titel: "Ein Fuß nach dem anderen", min: 12, programm: "keyframes", text: "<p>Der erste Doppelschritt ist fertig. Lass die Figur <b>weitergehen</b>, bis sie rechts ankommt. Du brauchst dafür keine einzige neue Haltung.</p>",
         daten: { start: { dauer: 2.4, grund: "raster", ebenen: [{ n: "Läufer", art: "figur", f: "strich", keys: [["kontakt", 0], ["vorbei", 0.3], ["kontakt2", 0.6], ["vorbei2", 0.9]].map(([k, t], i) => ({ t, x: 110 + i * 90, y: 358, b: 1.35, h: 1.35, pose: WERKE282.SCHRITTE[k] })) }] }, neu: [], grund: false, fest: ["Läufer"], ausgabe: false, ...ZEIT },
         ziele: [
-          { t: "Geh zum ersten Schlüsselbild und drück auf <b>Zustand kopieren</b>. Setz ihn bei <b>1,2 s</b> ein und schieb die Figur auf ihren <b>neuen Platz</b>.", wenn: w => (k => !!k && k.pose?.bR?.[0] > 20 && k.x > 400 && k.x < 540)(bei(w, "Läufer", 1.2, 0.07)), tipp: "Die Schritte sind 90 Pixel weit. Nach 110, 200, 290 und 380 kommt ungefähr 470." },
+          { t: "Geh zum ersten Schlüsselbild und drück rechts auf <b>Kopieren</b>. Geh zu <b>1,2 s</b>, drück auf <b>Einsetzen</b> und schieb die Figur auf ihren <b>neuen Platz</b>.", wenn: w => (k => !!k && k.pose?.bR?.[0] > 20 && k.x > 400 && k.x < 540)(bei(w, "Läufer", 1.2, 0.07)), tipp: "Die Schritte sind 90 Pixel weit. Nach 110, 200, 290 und 380 kommt ungefähr 470." },
           { t: "Mach dasselbe mit den anderen drei Haltungen: bei <b>1,5</b>, <b>1,8</b> und <b>2,1 s</b>.", wenn: w => { const K = w.K("Läufer"); return K.length >= 8 && K.slice(1).every((k, i) => k.x > K[i].x + 20) && (bei(w, "Läufer", 1.8, 0.07)?.pose?.bR?.[0] ?? 0) < -20; }, woran: w => `${w.K("Läufer").length} von 8 Schlüsselbildern`, tipp: "Reihenfolge wie beim ersten Mal: Haltung 2 bei 1,5, Haltung 3 bei 1,8, Haltung 4 bei 2,1. Jedes Mal 90 Pixel weiter rechts." },
           { t: "Abspielen. Rutschen die Füße?", wenn: w => w.gespielt > 0 && w.K("Läufer").length >= 8 },
           { t: "Was siehst du, wenn die Figur <b>zu langsam</b> wandert, aber schnell strampelt?", frage: ["*Sie läuft wie auf glattem Eis", "Sie wird größer", "Sie geht rückwärts"], falsch: "Denk daran, wie es aussieht, wenn die Räder durchdrehen." },
@@ -284,7 +288,7 @@ THEMEN.i282.kapitel.push(
         loesung: w => { const S = ["kontakt", "vorbei", "kontakt2", "vorbei2"]; w.nimm({ dauer: 2.4, grund: "raster", ebenen: [{ n: "Läufer", art: "figur", f: "strich", keys: Array.from({ length: 8 }, (_, i) => ({ t: +(i * 0.3).toFixed(1), x: 110 + i * 90, y: 358, b: 1.35, h: 1.35, pose: WERKE282.SCHRITTE[S[i % 4]] })) }] }); w.gespielt = 1; },
         ende: "Vier Haltungen, unendlich viele Schritte. Das mögen Faultiere: einmal arbeiten, immer wieder benutzen.",
       },
-      { art: "spiel", name: "pal-zuordnen", titel: "Sechs Tricks der Profis", min: 7, info: "In den Trickfilmstudios der 1930er-Jahre entstanden <b>zwölf Prinzipien</b>, die Bewegungen lebendig machen. Sechs davon siehst du hier.",
+      { art: "spiel", name: "pal-zuordnen", wort: "Schau genau", titel: "Sechs Tricks der Profis", min: 7, info: "In den Trickfilmstudios der 1930er-Jahre entstanden <b>zwölf Prinzipien</b>, die Bewegungen lebendig machen. Sechs davon siehst du hier.",
         daten: { frage: "Welches Prinzip zeigt", falsch: "Schau, was an der Bewegung besonders ist.", filme: [
           { werk: "stauchen", karte: "Stauchen und Strecken", warum: "Platt beim Aufprall, lang im Flug: Er wirkt weich." },
           { werk: "ausholen", karte: "Ausholen", warum: "Erst ein kleines Stück zurück, dann los. So weiß das Auge: Gleich passiert etwas." },
@@ -297,7 +301,7 @@ THEMEN.i282.kapitel.push(
         daten: { werk: "tanz", start: { dauer: 2, grund: "buehne", ebenen: [{ n: "Marion", art: "figur", f: "faultier", look: { dazu: ["locken"], wimpern: 1 }, keys: [{ x: 480, y: 310, b: 1.4, h: 1.4, c: "#b5946b" }] }] } },
         ziele: [
           { t: "Mindestens <b>vier verschiedene Haltungen</b>, und auch die Beine machen mit.", wenn: w => { const K = w.K("Marion"); return new Set(K.map(k => JSON.stringify(k.pose))).size >= 4 && K.some(k => ["bL", "bR"].some(b => k.pose?.[b] && Math.abs(k.pose[b][0] - 6) > 12)); }, woran: w => `${new Set(w.K("Marion").map(k => JSON.stringify(k.pose))).size} von 4 Haltungen` },
-          { t: "Die letzte Haltung ist <b>dieselbe wie die erste</b>, damit nichts ruckt.", wenn: w => { const K = w.K("Marion"); const [a, e] = [K[0], K[K.length - 1]]; return K.length >= 4 && e.t >= w.werk.dauer - 0.15 && JSON.stringify(a.pose) == JSON.stringify(e.pose) && Math.hypot(a.x - e.x, a.y - e.y) < 8; }, tipp: "Geh auf 0, „Zustand kopieren“, geh ganz ans Ende, „Hier einsetzen“." },
+          { t: "Die letzte Haltung ist <b>dieselbe wie die erste</b>, damit nichts ruckt.", wenn: w => { const K = w.K("Marion"); const [a, e] = [K[0], K[K.length - 1]]; return K.length >= 4 && e.t >= w.werk.dauer - 0.15 && JSON.stringify(a.pose) == JSON.stringify(e.pose) && Math.hypot(a.x - e.x, a.y - e.y) < 8; }, tipp: "Geh auf 0 und drück rechts auf „Kopieren“. Geh ganz ans Ende und drück auf „Einsetzen“." },
           { t: "Applaus! Schau dir den Tanz an.", wenn: w => w.gespielt > 0 && w.K("Marion").length >= 4 },
         ],
         loesung: w => { const P = (a, b) => ({ aL: [a, 0.9, -1], aR: [200 - a, 0.9, -1], bL: [b, 0.9, 1], bR: [30 - b, 0.9, 1] }); w.nimm({ dauer: 2, grund: "buehne", ebenen: [{ n: "Marion", art: "figur", f: "faultier", look: { dazu: ["locken"], wimpern: 1 }, keys: [P(60, 4), P(140, 28), P(100, 10), P(40, 2), P(60, 4)].map((pose, i) => ({ t: i * 0.5, x: 480, y: 310, b: 1.4, h: 1.4, c: "#b5946b", pose, z: "weich" })) }] }); w.gespielt = 1; },
@@ -321,7 +325,7 @@ THEMEN.i282.kapitel.push(
     schritte: [
       { art: "werkzeug", name: "pal-schau", titel: "Drei Intros, ein Kino", min: 4, info: "Ein <b>Intro</b> ist ein kurzer Vorspann für einen Film, einen Kanal oder eine App. Welches gefällt dir?",
         daten: { schrift: true, filme: [{ werk: "introwild", n: "A" }, { werk: "introkurz", n: "B" }, { werk: "introgut", n: "C" }] } },
-      { art: "aufgaben", titel: "Was stimmt da nicht?", min: 4,
+      { art: "aufgaben", titel: "Was stimmt da nicht?", min: 4, info: "Nicht mehr sicher, wie sie aussahen? Blättere einfach zurück.",
         aufgaben: [
           ["Was ist das größte Problem bei Intro A?", ["Es hat keine Farben", "*Alles bewegt sich gleichzeitig, man weiß nicht, wohin man schauen soll", "Es ist zu leise"], "Ein Blickfang genügt. Der Rest hält still oder kommt danach."],
           ["Was ist das größte Problem bei Intro B?", ["*Die Schrift ist schneller weg, als man sie lesen kann", "Der Hintergrund ist zu dunkel", "Es hat zwei Schriften"], "Eine Viertelsekunde reicht niemandem zum Lesen, schon gar nicht im Filmpalast."],
@@ -396,7 +400,7 @@ THEMEN.i282.kapitel.push(
         ],
         hilfe: ["Umwandeln kann das Studio selbst. Für fremde Videos gibt es freie Programme, zum Beispiel HandBrake. Lade nichts Persönliches auf irgendeine Umwandel-Webseite hoch."],
       },
-      { art: "spiel", name: "pal-format", titel: "Theos Filmverleih", min: 6, info: "Jeder will etwas anderes. Welches Format gibst du mit?",
+      { art: "spiel", name: "pal-format", wort: "Berate die Kunden", titel: "Theos Filmverleih", min: 6, info: "Jeder will etwas anderes. Welches Format gibst du mit?",
         daten: { formate: { svg: ["SVG", "Vektor, ohne Ton"], gif: ["GIF", "Schleife, 256 Farben"], mp4: ["MP4", "Film mit Ton"], bilder: ["Einzelbilder", "ein Ordner PNG"] }, kunden: [
           { wer: "Hek Tick", bild: F + "hektick.svg", text: "Ein Sticker für meinen Chat! Muss sofort loslaufen, immer wieder, ohne dass jemand tippt!", gut: ["gif"], ja: "GIF! Läuft im Chat von selbst und ewig im Kreis. Wie Hek Tick.", nein: { svg: "Die meisten Messenger zeigen SVG gar nicht an.", mp4: "Ein Video muss man im Chat meistens erst antippen.", bilder: "Achtzig Dateien in den Chat? Bitte nicht." } },
           { wer: "Anni Mation", bild: F + "anni.svg", text: "Mein Trickfilm für die große Leinwand. Mit Musik und Applaus am Ende.", gut: ["mp4"], ja: "MP4: viele Farben, guter Ton, läuft auf jedem Beamer.", nein: { svg: "SVG kann keinen Ton, und Fotos werden darin riesig.", gif: "Ohne Ton und mit 256 Farben? Anni weint.", bilder: "Dann müsste jemand sehr schnell weiterklicken." } },
@@ -433,12 +437,12 @@ THEMEN.i282.kapitel.push(
       { art: "lies", titel: "Kann man davon leben?", min: 3, figur: F + "theo.svg",
         text: [
           "Ja. Animation steckt in Spielen, Werbung, Apps, Erklärfilmen, Medizin und Architektur. Nach der Realschule führen mehrere Wege dorthin:",
-          karten("weiss", [
+          karten("weiss tipps", [
             ["", "Mediengestalter/-in", "Digital und Print oder Bild und Ton. Ausbildung in Betrieb und Berufsschule, drei Jahre."],
             ["", "Gestalter/-in für immersive Medien", "3D-Welten, VR und Animation. Den Ausbildungsberuf gibt es erst seit <b>August 2023</b>."],
             ["", "Fachoberschule Gestaltung", "Mit dem Fachabitur an eine Hochschule, zum Beispiel für Animation oder Game Design."],
           ]),
-          "Lange Praktika sind dafür nicht nötig, aber eine <b>Mappe</b> mit eigenen Arbeiten hilft sehr. Die ersten beiden Stücke hast du schon: einen Film und ein Intro.",
+          "Bei allen dreien hilft eine <b>Mappe</b> mit eigenen Arbeiten. Die ersten beiden Stücke hast du schon: einen Film und ein Intro.",
         ],
       },
       { art: "check", titel: "Aufräumen", min: 2, liste: [
@@ -446,12 +450,17 @@ THEMEN.i282.kapitel.push(
         "Auf dem Schulgerät ist das Häkchen „Auf diesem Gerät merken“ wieder aus.",
         "Aufnahmen, auf denen andere zu hören oder zu sehen sind, habe ich gelöscht oder nachgefragt.",
       ] },
-      { art: "auftrag", titel: "Beide Welten", min: 15, zusatz: "Für Schnelle", liste: [
-        "Speichere dein Intro als <b>Film</b> oder als Einzelbilder.",
-        "Öffne das Projekt eures Stop-Motion-Films und lade die Einzelbilder ganz vorn hinein.",
-        "Jetzt beginnt euer geruckelter Film mit einem weichen Vorspann. Passt das zusammen, oder beißt es sich?",
-        "Schreib einen Satz dazu, in dem <b>Bildrate</b> und <b>Schlüsselbild</b> vorkommen.",
-      ] },
+      { art: "trick", titel: "Beide Welten", min: 15, zusatz: "Für Schnelle", programm: "stopmotion", text: "<p>Setz dein weiches Intro vor euren geruckelten Film. Das Studio macht aus der Animation <b>Einzelbilder</b>.</p>",
+        daten: { projekt: "film", fps: 8 },
+        ziele: [
+          { t: "Öffne unter „Fertig“ das <b>Projekt</b> eures Stop-Motion-Films.", wenn: w => w.zahl() >= 8 },
+          { t: "Geh auf „Fotos“, drück auf <b>Bilder laden</b> und wähl die Projektdatei deines Intros. Sie endet auf <b>.key</b>.", wenn: w => w.animationen > 0, tipp: "Noch keine Datei? Im Keyframe-Studio heißt sie unter „Speichern“ Projektdatei." },
+          { t: "Schau dir beides hintereinander an.", wenn: w => w.gespielt > 0 && w.animationen > 0 },
+          { t: "Warum ruckelt dein Intro jetzt auch?", frage: ["Weil beim Umwandeln Farben verloren gehen", "*Weil der Film eine niedrige Bildrate hat und nur wenige Zwischenbilder übrig bleiben", "Weil die Schlüsselbilder zu weit auseinanderliegen"], falsch: "Wie viele Bilder zeigt euer Film in der Sekunde? Und wie viele zeigt das Keyframe-Studio?" },
+        ],
+        loesung: async w => { const L = await TRICKSTAND.probe(); w.nimm({ name: "Flucht", fps: 8, bilder: L.map(f => ({ f, h: 1 })) }); w.animationen = 1; w.gespielt = 1; },
+        ende: "Ein Vektorfilm als Einzelbilder: Das war gerade <b>Konvertieren</b>.",
+      },
     ],
   },
 );

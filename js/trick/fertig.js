@@ -1,8 +1,11 @@
 /* Stop-Motion-Studio und Daumenkino, Reiter „Fertig“: Vorspann und Abspann, prüfen, Film, GIF, Einzelbilder, Druckbogen, Projektdatei */
 {
-  const { knopf, symbol } = STUDIO;
+  const { knopf, symbol } = TRICKSTUDIO;
   const dateiname = w => (w.F.name || (w.zeichnen ? "Daumenkino" : "Trickfilm")).replace(/[^\p{L}\d ._-]/gu, "").trim().replace(/ +/g, "-") || "Trickfilm"; // prettier-ignore
   const gib = (w, blob, name) => !w.d.still && FILM.lade(blob, name);
+  // Ein Knopf mit einer kleinen Zeile darunter
+  const gross = (tat, text, klein, art = "") =>
+    `<button type="button" data-tat="${tat}" class="sm-gross ${art}">${symbol("laden")}<span>${text}<small>${klein}</small></span></button>`;
   const GIFS = { klein: [320, 180], mittel: [480, 270], gross: [640, 360] };
 
   async function arbeite(w, was, f) {
@@ -136,21 +139,17 @@
       "ja",
     );
   }
-  STUDIO.reiter.fertig = {
+  TRICKSTUDIO.reiter.fertig = {
     n: "Fertig",
     an(w, el) {
       const malt = !!w.zeichnen || w.d.kino;
-      el.innerHTML = `<div class="sm-gruppe"><label>Titel <input type="text" maxlength="60" data-e="name" value="${TRICK.esc(w.F.name)}" placeholder="Wie heißt dein Film?"></label>${malt ? "" : `<label>Von <input type="text" maxlength="60" data-e="von" value="${TRICK.esc(w.F.von || "")}" placeholder="Vornamen genügen"></label><div class="sm-reihe">${knopf("vorspann", "", "Vorspann")}${knopf("abspann", "", "Abspann")}</div>`}</div>
-        <div class="sm-gruppe sm-aus">${malt ? "" : `<div class="sm-reihe">${knopf("film", "laden", "Film speichern", "ki-haupt")}<select data-e="guete" aria-label="Auflösung"><option value="720">1280 × 720</option><option value="1080">1920 × 1080</option></select></div>`}<div class="sm-reihe">${knopf("gif", "laden", "GIF", malt ? "ki-haupt" : "")}<select data-e="gif" aria-label="Größe des GIFs">${Object.entries(
-          GIFS,
-        )
-          .map(
-            ([k, [b, h]]) => `<option value="${k}"${k == "mittel" ? " selected" : ""}>${b} × ${h}</option>`,
-          )
-          .join(
-            "",
-          )}</select></div><div class="sm-reihe">${malt ? knopf("drucken", "", "Zum Ausdrucken") : knopf("bilder", "laden", "Einzelbilder")}</div></div>
-        <div class="sm-gruppe"><h4>Später weitermachen</h4><div class="sm-reihe">${knopf("projekt", "laden", "Projekt sichern")}<label class="sm-datei"><input type="file">${symbol("ordner")}<span>Projekt öffnen</span></label></div>${!w.d.projekt ? "" : `<label class="sm-hin"><input type="checkbox" data-e="merken"${TRICKSTAND.merkt() ? " checked" : ""}> Auf diesem Gerät merken. Nur auf deinem eigenen!</label>`}</div>
+      const groessen = Object.entries(GIFS).map(([k, [b, h]]) => `<option value="${k}"${k == "mittel" ? " selected" : ""}>${b} × ${h}</option>`).join(""); // prettier-ignore
+      el.innerHTML = `<div class="sm-gruppe sm-namen"><label class="sm-zeile"><span>Titel</span><input type="text" maxlength="60" data-e="name" value="${TRICK.esc(w.F.name)}" placeholder="Wie heißt dein Film?"></label>${malt ? "" : `<label class="sm-zeile"><span>Von</span><input type="text" maxlength="60" data-e="von" value="${TRICK.esc(w.F.von || "")}" placeholder="Vornamen genügen"></label><div class="sm-reihe">${knopf("vorspann", "", "Vorspann")}${knopf("abspann", "", "Abspann")}</div>`}</div>
+        <div class="sm-gruppe sm-aus"><h4>Speichern</h4>
+          ${malt ? "" : `<div class="sm-paar">${gross("film", "Film speichern", "mit Ton", "ki-haupt")}<select data-e="guete" aria-label="Auflösung"><option value="720">1280 × 720</option><option value="1080">1920 × 1080</option></select></div>`}
+          <div class="sm-paar">${gross("gif", "GIF", "ohne Ton, endlos", malt ? "ki-haupt" : "")}<select data-e="gif" aria-label="Größe des GIFs">${groessen}</select></div>
+          ${malt ? gross("drucken", "Zum Ausdrucken", "Bogen zum Schneiden und Klammern") : gross("bilder", "Einzelbilder", "jedes Bild als JPG, in einem ZIP")}</div>
+        <div class="sm-gruppe sm-spaeter"><h4>Später weitermachen</h4>${gross("projekt", "Projekt sichern", "als Datei .trick", "sm-sichern")}<label class="sm-datei"><input type="file">${symbol("ordner")}<span>Projekt öffnen</span></label>${!w.d.projekt ? "" : `<label class="sm-hin"><input type="checkbox" data-e="merken"${TRICKSTAND.merkt() ? " checked" : ""}> Auf diesem Gerät merken. Nur auf deinem eigenen!</label>`}</div>
         <ul class="sm-fertig"></ul><div class="sm-balken" hidden><span></span><progress max="1"></progress></div>`;
       el.onchange = async e => {
         const t = e.target;

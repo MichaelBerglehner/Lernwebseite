@@ -1,5 +1,5 @@
 /* Stop-Motion-Studio und Daumenkino, Teil 1: der Rahmen für beide. Filmstreifen, Abspielen, Schneiden, Rückgängig, Merken.
-   Die Reiter stehen in foto.js, zeichnen.js, ton.js und fertig.js und melden sich bei STUDIO.reiter an.
+   Die Reiter stehen in foto.js, zeichnen.js, ton.js und fertig.js und melden sich bei TRICKSTUDIO.reiter an.
 
    daten: {
      projekt: "film"   ein Film über mehrere Stunden. Die Seite merkt ihn sich in TRICKSTAND.filme, mit Häkchen auch das Gerät
@@ -17,7 +17,7 @@
    Zustand w: F (der Film, siehe kern.js), i und bis (markierter Bereich), reiter, zahl() (Bilder), dauer(), gespielt,
               fotos (mit der Kamera gemacht), geladen (aus Dateien), fertig { film, gif, bilder, projekt }
    w.nimm(F) setzt einen ganzen Film ein, so bauen die Aufgaben ihre Lösung ein */
-const STUDIO = (() => {
+const TRICKSTUDIO = (() => {
   const reiter = {};
   const { symbol } = FILM;
   const knopf = (tat, sym, text, art = "") =>
@@ -66,9 +66,9 @@ const STUDIO = (() => {
           `<button type="button" data-r="${r}"${R.length > 1 ? `><i>${i + 1}</i>` : ">"}${reiter[r].n}</button>`,
       ).join(
         "",
-      )}</nav><span class="sm-stand" role="status"></span><span class="sm-rueck">${knopf("undo", "zurueck", "")}${knopf("redo", "vorwaerts", "")}</span>`,
+      )}</nav><span class="sm-stand" role="status"></span><span class="sm-rueck">${knopf("undo", "zurueck", "")}${knopf("redo", "vorwaerts", "")}${TRICK.gleichgross}</span>`,
     )}<div class="sm"><div class="sm-platz"><div class="sm-buehne"><canvas class="sm-bild" aria-label="Filmbild"></canvas></div></div><div class="sm-werk"></div>
-      <div class="sm-lauf">${knopf("spiel", "spiel", "Abspielen", "ki-haupt")}<button type="button" data-tat="links" aria-label="Ein Bild zurück" title="Ein Bild zurück">${symbol("links")}</button><button type="button" data-tat="rechts" aria-label="Ein Bild vor" title="Ein Bild vor">${symbol("rechts")}</button><output class="sm-zeit"></output><label class="sm-fps" title="Bilder je Sekunde">Bilder/s <select aria-label="Bilder je Sekunde">${[4, 5, 6, 8, 10, 12, 15, 24].map(f => `<option${f == w.F.fps ? " selected" : ""}>${f}</option>`).join("")}</select></label><label class="sm-rund"><input type="checkbox" checked> Schleife</label></div>
+      <div class="sm-lauf">${knopf("spiel", "spiel", "Abspielen", "ki-haupt")}<button type="button" data-tat="links" aria-label="Ein Bild zurück" title="Ein Bild zurück">${symbol("links")}</button><button type="button" data-tat="rechts" aria-label="Ein Bild vor" title="Ein Bild vor">${symbol("rechts")}</button><output class="sm-zeit"></output><label class="sm-fps" title="Bilder je Sekunde">Bilder/s <select aria-label="Bilder je Sekunde">${[4, 5, 6, 8, 10, 12, 15, 24].map(f => `<option${f == w.F.fps ? " selected" : ""}>${f}</option>`).join("")}</select></label>${TRICK.schleife}</div>
       <div class="sm-streifen" aria-label="Filmstreifen"></div><div class="sm-unten"></div></div>`;
     const q = x => raum.querySelector(x);
     const sm = q(".sm");
@@ -78,6 +78,10 @@ const STUDIO = (() => {
     w.sm = sm;
     w.d = d;
     w.W = W;
+    TRICK.voll(raum, W);
+    // Damit Meldungen nur über der Bühne stehen, siehe trick.css
+    const platz = q(".sm-platz");
+    new ResizeObserver(() => W.el.style.setProperty("--werk", sm.clientWidth - platz.offsetWidth + "px")).observe(platz); // prettier-ignore
 
     /* ---------- Rückgängig ---------- */
     const zurueck = [];
@@ -155,7 +159,7 @@ const STUDIO = (() => {
     };
     const zeit = () => {
       const t = P ? P.t : TRICK.beginn(w.F, w.i);
-      q(".sm-zeit").innerHTML = `<b>${FILM.zeit(t)}</b> / ${FILM.zeit(w.dauer())}`;
+      q(".sm-zeit").innerHTML = `<b>${FILM.zeit(t)}</b><span> / ${FILM.zeit(w.dauer())}</span>`;
     };
     w.zeigeStand = () => {
       const n = w.zahl();
@@ -290,6 +294,7 @@ const STUDIO = (() => {
       undo: w.undo,
       redo: w.redo,
       spiel: () => (P ? w.halt() : w.spiele()),
+      schleife: (_, k) => k.setAttribute("aria-pressed", (w.schleife = !w.schleife)),
       links: () => (w.halt(), w.markiere(w.i - 1), w.alles()),
       rechts: () => (w.halt(), w.markiere(w.i + 1), w.alles()),
     };
@@ -325,7 +330,6 @@ const STUDIO = (() => {
       if (k && !k.disabled) (w.taten[k.dataset.tat] || reiter[w.reiter].taten?.[k.dataset.tat])?.(w, k);
     });
     q(".sm-fps select").onchange = e => w.aendere(F => (F.fps = +e.target.value));
-    q(".sm-rund input").onchange = e => (w.schleife = e.target.checked);
     raum.addEventListener("keydown", e => {
       if (e.target.matches("input:not([type=checkbox], [type=range]), textarea, select")) return;
       const mit = e.ctrlKey || e.metaKey;
@@ -392,8 +396,8 @@ const STUDIO = (() => {
     n: "Film",
     an(w, el) {
       el.innerHTML = `<p class="sm-wer"></p>
-        <div class="sm-gruppe"><h4>Wie lange steht das Bild?</h4><div class="sm-reihe">${knopf("kuerzer", "", "− kürzer")}<output class="sm-halten"></output>${knopf("laenger", "", "länger +")}</div></div>
-        <div class="sm-gruppe"><h4>Reihenfolge</h4><div class="sm-reihe">${knopf("vor", "links", "nach vorn")}${knopf("nach", "rechts", "nach hinten")}</div><div class="sm-reihe">${knopf("kopieren", "", "Kopieren")}${knopf("loeschen", "weg", "Löschen")}</div><div class="sm-reihe">${knopf("zurueck", "", "Hin und zurück")}${knopf("drehen", "", "Umdrehen")}</div></div>
+        <div class="sm-gruppe"><h4>Wie lange steht das Bild?</h4><div class="sm-reihe sm-dauer">${knopf("kuerzer", "", "− kürzer")}<output class="sm-halten"></output>${knopf("laenger", "", "länger +")}</div></div>
+        <div class="sm-gruppe"><h4>Ordnen</h4><div class="sm-reihe">${knopf("vor", "links", "nach vorn")}${knopf("nach", "rechts", "nach hinten")}</div><div class="sm-reihe">${knopf("kopieren", "", "Kopieren")}${knopf("loeschen", "weg", "Löschen")}</div><div class="sm-reihe">${knopf("zurueck", "", "Hin und zurück")}${knopf("drehen", "", "Umdrehen")}</div></div>
         <div class="sm-gruppe"><h4>Text</h4><div class="sm-reihe">${knopf("tafel", "", "Titeltafel")}${knopf("schrift", "", "Schrift aufs Bild")}</div></div><form class="sm-text" hidden></form>`;
     },
     weg: w => (w.bereich = false),
@@ -464,9 +468,9 @@ const STUDIO = (() => {
 })();
 KI.PROGRAMME.stopmotion = {
   name: "Stop-Motion-Studio",
-  bau: (raum, d, W) => STUDIO.bau(raum, d, W, { arten: ["foto", "film", "ton", "fertig"] }),
+  bau: (raum, d, W) => TRICKSTUDIO.bau(raum, d, W, { arten: ["foto", "film", "ton", "fertig"] }),
 };
 KI.PROGRAMME.daumenkino = {
   name: "Daumenkino",
-  bau: (raum, d, W) => STUDIO.bau(raum, { leer: 1, ...d }, W, { arten: ["zeichnen", "film", "fertig"] }),
+  bau: (raum, d, W) => TRICKSTUDIO.bau(raum, { leer: 1, ...d }, W, { arten: ["zeichnen", "film", "fertig"] }),
 };

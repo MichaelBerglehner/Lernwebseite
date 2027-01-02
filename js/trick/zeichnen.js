@@ -1,6 +1,6 @@
 /* Daumenkino, Reiter „Zeichnen“: Blatt für Blatt zeichnen. Die Nachbarblätter scheinen durch, rot das vorige, blau das nächste. */
 {
-  const { knopf, symbol } = STUDIO;
+  const { knopf, symbol } = TRICKSTUDIO;
   const { BB, HH } = TRICK;
   const FARBEN = [["#11181b", "Schwarz"], ["#d3261b", "Rot"], ["#1d7ca1", "Blau"], ["#3aa01e", "Grün"], ["#ffc629", "Gelb"], ["#8a5a33", "Braun"], ["#ef8fb0", "Rosa"], ["#ffffff", "Weiß"]]; // prettier-ignore
   const DICK = [5, 10, 22];
@@ -51,7 +51,7 @@
     g.restore();
   }
 
-  STUDIO.reiter.zeichnen = {
+  TRICKSTUDIO.reiter.zeichnen = {
     n: "Zeichnen",
     an(w, el) {
       const Z = (w.zeichnen ||= {
@@ -63,8 +63,8 @@
         strich: null,
       });
       el.innerHTML = `<div class="sm-gruppe"><div class="sm-reihe sm-farben" role="group" aria-label="Farbe">${FARBEN.map(([f, n]) => `<button type="button" data-tat="farbe" data-c="${f}" aria-label="${n}" title="${n}"><i style="background:${f}"></i></button>`).join("")}</div><div class="sm-reihe" role="group" aria-label="Strich">${DICK.map((d, i) => `<button type="button" data-tat="dick" data-w="${d}" aria-label="${["dünn", "mittel", "dick"][i]}" title="${["dünn", "mittel", "dick"][i]}"><i class="sm-punkt" style="--d:${d}px"></i></button>`).join("")}${knopf("flaeche", "", "Fläche")}${knopf("weg", "", "Radierer")}</div></div>
-        <div class="sm-gruppe"><h4>Blätter</h4><div class="sm-reihe">${knopf("neu", "", "+ Leeres Blatt", "ki-haupt")}${knopf("gleich", "", "+ Kopie")}</div><div class="sm-reihe">${knopf("leeren", "", "Blatt leeren")}${knopf("loeschen", "weg", "Löschen")}</div></div>
-        <div class="sm-gruppe"><h4>Durchscheinen</h4><div class="sm-reihe"><button type="button" data-tat="haut" data-n="0">aus</button><button type="button" data-tat="haut" data-n="1">1 Blatt</button><button type="button" data-tat="haut" data-n="2">2 Blätter</button></div><label class="sm-hin"><input type="checkbox" data-e="voraus"${Z.voraus ? " checked" : ""}> auch das nächste (blau)</label></div>`;
+        <div class="sm-gruppe"><div class="sm-reihe">${knopf("neu", "", "+ Leeres Blatt", "ki-haupt")}${knopf("gleich", "", "+ Kopie")}</div><div class="sm-reihe">${knopf("leeren", "", "Leeren")}${knopf("loeschen", "weg", "Löschen")}</div></div>
+        <div class="sm-gruppe sm-haute"><h4>Durchscheinen</h4><div class="sm-reihe"><button type="button" data-tat="haut" data-n="0">aus</button><button type="button" data-tat="haut" data-n="1">1 Blatt</button><button type="button" data-tat="haut" data-n="2">2 Blätter</button></div><label class="sm-hin"><input type="checkbox" data-e="voraus"${Z.voraus ? " checked" : ""}> auch das nächste (blau)</label></div>`;
       el.onchange = e => {
         if (e.target.dataset.e == "voraus") Z.voraus = e.target.checked;
         w.alles();

@@ -14,8 +14,8 @@
 
   /* ---------- Stunde 6: Kulisse ----------
      daten: { auftraege: [{ text, soll: { grund: [...], licht: [...], nah: [...] }, sagt: { grund: "…", licht: "…", nah: "…" }, gut }] } */
-  const GRUND = { gruen: ["Grüner Karton", "#63b148"], gelb: ["Gelber Karton", "#ffd766"], nacht: ["Dunkelblauer Karton", "#1d2b57"], bunt: ["Bunte Tapete", "#f7c5d8"] }; // prettier-ignore
-  const LICHT = { vorn: "Lampe von vorn", unten: "Lampe von unten", hinten: "Lampe von hinten" };
+  const GRUND = { gruen: ["Grün", "#63b148"], gelb: ["Gelb", "#ffd766"], nacht: ["Nachtblau", "#1d2b57"], bunt: ["Bunt", "#f7c5d8"] }; // prettier-ignore
+  const LICHT = { vorn: "von vorn", unten: "von unten", hinten: "von hinten" };
   const NAH = { nah: "nah dran", weit: "weit weg" };
   const teil = (d, f, w = 5, s = S) => `<path d="${d}" fill="${f}"${w ? ` stroke="${s}" stroke-width="${w}"` : ""}/>`;
   const knete = (f, hell) =>
@@ -31,7 +31,7 @@
       let n = 0;
       let w = { grund: "bunt", licht: "hinten", nah: "weit" };
       const wahl = (e, K, was) => `<div class="fw-wahl" role="group" aria-label="${was}"><span>${was}</span>${Object.entries(K).map(([x, t]) => `<button type="button" data-${e}="${x}">${Array.isArray(t) ? `<i style="background:${t[1]}"></i>${t[0]}` : t}</button>`).join("")}</div>`; // prettier-ignore
-      el.innerHTML = `<div class="fw-kulisse"><div class="fw-sucher"></div><div class="fw-pult"><p class="fw-auftrag"></p>${wahl("grund", GRUND, "Hintergrund")}${wahl("licht", LICHT, "Licht")}${wahl("nah", NAH, "Kamera")}<button type="button" class="fw-los">Klappe!</button></div></div>${k.fuss(d.auftraege.length)}`;
+      el.innerHTML = `<p class="fw-auftrag"></p><div class="fw-kulisse"><div class="fw-sucher"></div><div class="fw-pult">${wahl("grund", GRUND, "Hintergrund")}${wahl("licht", LICHT, "Licht")}${wahl("nah", NAH, "Kamera")}<button type="button" class="fw-los">Klappe!</button></div></div>${k.fuss(d.auftraege.length)}`;
       const q = s => el.querySelector(s);
       const A = () => d.auftraege[n];
       const zeig = () => {
@@ -176,12 +176,14 @@
         const g = art == "b" ? v / 100 : 1;
         const w = art == "w" ? v : 0;
         const o = art == "d" ? Math.max(0.06, v / 100) : 1;
-        return `<g transform="translate(${x.toFixed(1)} 120)"><g opacity="${echt ? o : o * 0.75}" transform="rotate(${w}) scale(${Math.max(0.05, Math.min(2.2, g))})"><path d="M-30 -30H30V30H-30Z" fill="${echt ? "#e2432f" : "#f7a99f"}" stroke="${S}" stroke-width="4.5"${echt ? "" : ' stroke-dasharray="7 6"'}/><path d="M-30 -8H30" stroke="${S}" stroke-width="4.5"/></g><text y="104">${i ? (i > n ? "◆" : i) : "◆"}</text></g>`;
+        return `<g transform="translate(${x.toFixed(1)} ${art == "x" ? 100 : 120})"><g opacity="${echt ? o : o * 0.75}" transform="rotate(${w}) scale(${Math.max(0.05, Math.min(2.2, g))})"><path d="M-30 -30H30V30H-30Z" fill="${echt ? "#e2432f" : "#f7a99f"}" stroke="${S}" stroke-width="4.5"${echt ? "" : ' stroke-dasharray="7 6"'}/><path d="M-30 -8H30" stroke="${S}" stroke-width="4.5"/></g><text y="${art == "x" ? 126 : 104}">${i ? (i > n ? "◆" : i) : "◆"}</text></g>`;
       };
       const zeig = () => {
         const I = [...el.querySelectorAll(".fw-werte input")];
         const W = [R().von, ...I.map(f => (f.value.trim() == "" ? null : +f.value.replace(",", "."))), R().bis];
-        q(".fw-strecke").innerHTML = `<path d="M40 190H920" stroke="#8a7a66" stroke-width="3" stroke-dasharray="3 9"/>${W.map((v, i) => (v == null || Number.isNaN(v) ? "" : figur(i, v, !i || i == W.length - 1))).join("")}`; // prettier-ignore
+        // Beim Ort steht darunter ein Lineal
+        const lineal = R().art == "x" ? Array.from({ length: 11 }, (_, i) => `<path d="M${60 + i * 84} 182v14" stroke="#8a7a66" stroke-width="3"/><text x="${60 + i * 84}" y="176" class="mass">${i * 100}</text>`).join("") : ""; // prettier-ignore
+        q(".fw-strecke").innerHTML = `<path d="M40 190H920" stroke="#8a7a66" stroke-width="3"${lineal ? "" : ' stroke-dasharray="3 9"'}/>${lineal}${W.map((v, i) => (v == null || Number.isNaN(v) ? "" : figur(i, v, !i || i == W.length - 1))).join("")}`; // prettier-ignore
       };
       const neu = () => {
         const { art, von, bis, n, text } = R();
@@ -229,10 +231,20 @@
      daten: { filme: [{ werk, takt, karte: "…" (Text), kurve: "los" (statt Text: Kurve zeichnen), warum }], frage } */
   const kurve = z =>
     `<svg viewBox="-4 -14 108 118" aria-hidden="true"><path class="achse" d="M0 100H100M0 100V0"/><path d="M${Array.from({ length: 41 }, (_, i) => `${i * 2.5} ${(100 - TWEEN.zug(z, i / 40) * 100).toFixed(1)}`).join("L")}"/></svg>`;
+  // Nur der Streifen, in dem der Ball läuft
+  const bahn = W => {
+    let voll = null;
+    return (g, t) => {
+      voll ||= TRICK.leinwand(960, 540);
+      TWEEN.male(voll.getContext("2d"), werk(W), t, { b: 960, h: 540 });
+      g.setTransform(1, 0, 0, 1, 0, 0);
+      g.drawImage(voll, 0, 210, 960, 120, 0, 0, g.canvas.width, g.canvas.height);
+    };
+  };
   spiel("pal-zuordnen", {
     titel: "Was gehört zusammen?",
     tipps: d => [
-      "Sieh dir immer nur einen Film an. Die Pausenknöpfe helfen dabei.",
+      d.filme[0].kurve ? "Sieh dir immer nur einen Ball an: Wo ist er schnell, wo langsam?" : "Sieh dir immer nur einen Film an. Die Pausenknöpfe helfen dabei.",
       "Mit „Zeitlupe“ erkennst du besser, wo es schneller und wo es langsamer wird.",
       el => d.filme[el.dataset.hier || 0].warum,
     ],
@@ -240,9 +252,24 @@
       const F = d.filme;
       const K = k.misch([...F.keys()]);
       const da = new Set();
+      // Vier Bälle auf vier Bahnen: Start und Ziel sind gleich, so fällt das Tempo unterwegs auf
+      const BAHN = !!F[0].kurve;
+      const NAME = BAHN ? "Ball" : "Film";
       let hier = 0;
-      el.innerHTML = `<div class="fw-paare" style="--n:${F.length > 4 ? 3 : 2}">${F.map((f, i) => `<figure data-f="${i}">${kino({ b: 480, h: 270, alt: `Film ${i + 1}` })}<figcaption><button type="button" data-hier="${i}">Film ${i + 1}</button><span></span></figcaption></figure>`).join("")}</div><div class="fw-karten${F[0].kurve ? " kurven" : ""}">${K.map(i => `<button type="button" data-k="${i}"${F[i].kurve ? ` aria-label="Kurve ${K.indexOf(i) + 1}"` : ""}>${F[i].kurve ? kurve(F[i].kurve) : F[i].karte}</button>`).join("")}<button type="button" class="fw-lupe" aria-pressed="false">Zeitlupe</button></div>${k.fuss(F.length)}`;
-      const P = [...el.querySelectorAll(".fw-kino")].map((x, i) => projektor(x, F[i].werk, { takt: F[i].takt || 0 })); // prettier-ignore
+      el.innerHTML = `<div class="fw-paare${BAHN ? " bahnen" : ""}" style="--n:${BAHN ? 1 : F.length > 4 ? 3 : 2}">${F.map((f, i) => `<figure data-f="${i}">${kino({ b: BAHN ? 960 : 480, h: BAHN ? 120 : 270, alt: `Film ${i + 1}` })}<figcaption><button type="button" data-hier="${i}">${NAME} ${i + 1}</button><span></span></figcaption></figure>`).join("")}</div><div class="fw-karten${F[0].kurve ? " kurven" : ""}">${K.map(i => `<button type="button" data-k="${i}"${F[i].kurve ? ` aria-label="Kurve ${K.indexOf(i) + 1}"` : ""}>${F[i].kurve ? kurve(F[i].kurve) : F[i].karte}</button>`).join("")}<span class="fw-neben">${BAHN ? '<button type="button" class="fw-stopp"></button>' : ""}<button type="button" class="fw-lupe" aria-pressed="false">Zeitlupe</button></span></div>${k.fuss(F.length)}`;
+      const P = [...el.querySelectorAll(".fw-kino")].map((x, i) => projektor(x, F[i].werk, { takt: F[i].takt || 0, ...(BAHN && { male: bahn(F[i].werk) }) })); // prettier-ignore
+      // Bei den Bahnen hält ein Knopf alle vier an
+      if (BAHN) {
+        el.querySelectorAll(".fw-halt").forEach(h => h.remove());
+        const k = el.querySelector(".fw-stopp");
+        const beschrifte = () => (k.textContent = P[0].an ? "Anhalten" : "Abspielen");
+        k.onclick = () => {
+          const an = !P[0].an;
+          P.forEach(p => p.stelle(an));
+          beschrifte();
+        };
+        beschrifte();
+      }
       const zeig = () => {
         el.dataset.hier = hier;
         el.querySelectorAll("figure").forEach((f, i) => {
@@ -253,7 +280,7 @@
       const geh = i => {
         hier = i;
         zeig();
-        k.melde(`${d.frage || "Was gehört zu"} <b>Film ${i + 1}</b>?`);
+        k.melde(`${d.frage || "Was gehört zu"} <b>${NAME} ${i + 1}</b>?`);
       };
       el.addEventListener("click", e => {
         const f = e.target.closest("figure");
@@ -268,7 +295,7 @@
         const i = +b.dataset.k;
         if (i != hier) {
           wackel(b);
-          return k.melde(`Das passt nicht zu Film ${hier + 1}. ${d.falsch || "Achte darauf, wo es schnell ist und wo langsam."}`, "nein"); // prettier-ignore
+          return k.melde(`Das passt nicht zu ${NAME} ${hier + 1}. ${d.falsch || "Achte darauf, wo es schnell ist und wo langsam."}`, "nein"); // prettier-ignore
         }
         da.add(i);
         b.disabled = true;
@@ -282,7 +309,7 @@
         }
         hier = n;
         zeig();
-        k.melde(`${F[i].warum} Weiter mit <b>Film ${n + 1}</b>.`, "ja");
+        k.melde(`${F[i].warum} Weiter mit <b>${NAME} ${n + 1}</b>.`, "ja");
       });
       geh(0);
       el.loese = () => F.forEach(() => el.querySelector(`[data-k="${hier}"]`).click());
@@ -390,7 +417,9 @@
      daten: { runden: [{ text, code, pruef: d => "" oder Satz, was fehlt, loesung, gut, tipp }] } d ist das gelesene SVG */
   const ERLAUBT = /^(svg|g|rect|circle|ellipse|path|polygon|line|text|animate|animateTransform)$/;
   function lies(code) {
-    const d = new DOMParser().parseFromString(code, "image/svg+xml");
+    // Ohne xmlns hält der Browser die Elemente nicht für Grafik. In den Aufgaben steht es nicht, es würde nur ablenken
+    const mit = code.replace(/<svg(?![^>]*xmlns)/, '<svg xmlns="http://www.w3.org/2000/svg"');
+    const d = new DOMParser().parseFromString(mit, "image/svg+xml");
     if (d.querySelector("parsererror") || d.documentElement.nodeName != "svg") return null;
     for (const e of d.querySelectorAll("*")) {
       if (!ERLAUBT.test(e.nodeName)) return null;
@@ -421,6 +450,7 @@
         el.dataset.r = r;
         q(".fw-auftrag").innerHTML = R().text;
         t.value = R().code;
+        t.rows = Math.min(17, R().loesung.split("\n").length + 1);
         t.disabled = false;
         q(".fw-los").hidden = false;
         k.melde("Ändere den Code. Rechts siehst du sofort, was passiert.");

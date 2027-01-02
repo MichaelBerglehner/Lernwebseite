@@ -568,8 +568,46 @@ const TRICK = (() => {
     vergiss: () => new Promise(ja => { const r = indexedDB.deleteDatabase(DB); r.onsuccess = r.onerror = r.onblocked = ja; }), // prettier-ignore
   };
 
+  /* ---------- Groß anzeigen: Das Programm füllt den ganzen Bildschirm, der Auftrag links verschwindet so lange ---------- */
+  const gleichgross =
+    '<button type="button" class="sm-voll" aria-pressed="false" title="Groß anzeigen" aria-label="Groß anzeigen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3H11V6H6V11H3ZM21 3V11H18V6H13V3ZM3 21V13H6V18H11V21ZM21 21H13V18H18V13H21Z"/></svg></button>';
+  const schleife = '<button type="button" class="sm-rund" data-tat="schleife" aria-pressed="true" title="Endlos wiederholen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7H17V10L21 6L17 2V5H5V11H7ZM17 17H7V14L3 18L7 22V19H19V13H17Z"/></svg><span>Schleife</span></button>'; // prettier-ignore
+  function voll(raum, W) {
+    const el = W.el;
+    const an = () => el.classList.contains("sm-ganz");
+    const stelle = ja => {
+      el.classList.toggle("sm-ganz", ja);
+      document.documentElement.classList.toggle("sm-fest", ja);
+      const k = el.querySelector(".sm-voll");
+      k?.setAttribute("aria-pressed", ja);
+      if (k) k.title = ja ? "Zurück zum Auftrag" : "Groß anzeigen";
+    };
+    raum.querySelector(".sm-voll").onclick = () => stelle(!an());
+    stelle(an());
+    if (el.sm_voll) return; // alles Weitere genügt einmal je Aufgabe
+    el.sm_voll = true;
+    FILM.wennWeg(el, () => an() && stelle(false));
+    el.addEventListener("keydown", e => {
+      if (e.key != "Escape" || !an()) return;
+      e.stopPropagation();
+      stelle(false);
+    });
+    // Der Auftrag ist verdeckt: Ist ein Ziel geschafft, steht das nächste in der Meldung
+    const ziele = el.querySelector(".ki-ziele");
+    const zahl = () => ziele.querySelectorAll(":scope > .ok").length;
+    let da = zahl();
+    new MutationObserver(() => {
+      const n = zahl();
+      if (n > da && an()) {
+        const neu = ziele.querySelector(":scope > .dran > div > span");
+        setTimeout(() => W.melde(neu ? `<b>Geschafft!</b> Als Nächstes: ${neu.innerHTML}` : "<b>Alles erledigt!</b> Mit dem Knopf oben rechts kommst du zurück zum Auftrag.", "ja")); // prettier-ignore
+      }
+      da = n;
+    }).observe(ziele, { subtree: true, attributes: true, attributeFilter: ["class"] });
+  }
+
   return {
-    ...kern, B, H, BB, HH, S, esc, leinwand, bildAus, blobAus, lager, toene, nummer, nimm, ablegen, ausDatei, maleBild, maleStriche, striche,
+    ...kern, gleichgross, voll, schleife, B, H, BB, HH, S, esc, leinwand, bildAus, blobAus, lager, toene, nummer, nimm, ablegen, ausDatei, maleBild, maleStriche, striche,
     TAFELN, VORLAGEN, REGAL, klang, mischen, filme, filmart, zeichner, gifAus, gifFilm, packe, entpacke, sauber, geraet, gross,
   }; // prettier-ignore
 })();

@@ -78,6 +78,11 @@
       },
     );
     el.querySelector(".tr-weg button").onclick = () => el.classList.add("ki-ohne");
+    // Am Handy kommt man meist mit dem QR-Code hierher: gleich groß, sonst liegt die Kamera weit unten
+    if (Math.min(innerWidth, innerHeight) < 600) {
+      el.querySelector(".sm-voll").click();
+      el.labor.melde("Das Studio füllt jetzt den ganzen Bildschirm. Der gelbe Knopf oben bringt dich zurück zur Seite.");
+    }
   }
   leiste.onclick = e => {
     const k = e.target.closest("[data-was]");
