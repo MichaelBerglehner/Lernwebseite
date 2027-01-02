@@ -131,8 +131,6 @@ JST_UEBEN.push({
             ["0,49", 0],
             ["<span class=\"br\" role=\"img\" aria-label=\"7 durch 13\"><i>7</i><i>13</i></span>", 2],
             ["50 %", 1],
-            ["<span class=\"br\" role=\"img\" aria-label=\"4 durch 9\"><i>4</i><i>9</i></span>", 0],
-            ["0,6", 2],
           ],
           hilfe: [
             "Bei <span class=\"br\" role=\"img\" aria-label=\"3 durch 7\"><i>3</i><i>7</i></span> ist das Doppelte von 3 gleich 6. Das ist weniger als 7.",

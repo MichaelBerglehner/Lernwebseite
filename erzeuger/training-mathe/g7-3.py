@@ -101,7 +101,7 @@ kachel(
             ["Eine Jacke ist um 20 % billiger. Man spart 18 €. Wie viel hat sie vorher gekostet?", "§90|€", "20 % sind 18 €. 100 % sind fünfmal so viel: 90", ["Wie oft passen 20 % in 100 %?"], 18 * 5],
         ]),
         A("Vergleichen und ordnen", 8, "", schritte=[
-            S("ordnen", "Mehr oder weniger als ein Halbes?", "Verdopple in Gedanken den Zähler und vergleiche ihn mit dem Nenner.", ["Bei {3/7} ist das Doppelte von 3 gleich 6. Das ist weniger als 7."], gruppen=["weniger als 1/2", "genau 1/2", "mehr als 1/2"], dinge=[["{3/7}", 0], ["{6/12}", 1], ["{5/9}", 2], ["0,49", 0], ["{7/13}", 2], ["50 %", 1], ["{4/9}", 0], ["0,6", 2]]),
+            S("ordnen", "Mehr oder weniger als ein Halbes?", "Verdopple in Gedanken den Zähler und vergleiche ihn mit dem Nenner.", ["Bei {3/7} ist das Doppelte von 3 gleich 6. Das ist weniger als 7."], gruppen=["weniger als 1/2", "genau 1/2", "mehr als 1/2"], dinge=[["{3/7}", 0], ["{6/12}", 1], ["{5/9}", 2], ["0,49", 0], ["{7/13}", 2], ["50 %", 1]]),
             T("Mach die Brüche gleichnamig, oder nutze einen Trick.", [
                 ["Setz das richtige Zeichen ein: ${3/7} ☐ {3/5}$", ["*<", "=", ">"], "Gleiche Zähler: Siebtel sind kleiner als Fünftel.", ["Was ist größer: ein Siebtel oder ein Fünftel?"], F(3, 7) < F(3, 5)],
                 ["Setz das richtige Zeichen ein: $−{2/3} ☐ −{1/2}$", ["*<", "=", ">"], "−{2/3} liegt auf der Zahlengeraden weiter links.", ["Bei Minuszahlen ist es umgekehrt."], F(-2, 3) < F(-1, 2)],
