@@ -9,7 +9,7 @@
      film: "fertig"     oder ein fertiger Film aus KLIPP.FILME, auch selbst zusammengestellt wie bei start
      karten: { a: { t: "Text", dauer: 1.2, bild: "…svg" } }   Tafeln, die man in start und film wie einen Klipp benutzt.
                                                               leer: true zeichnet einen gestrichelten Rahmen
-     text, ueber, musik    was schon über und unter dem Film liegt
+     text, ueber, musik    was schon über und unter dem Film liegt. musik: "seerose" oder { name: "seerose", db: -20, ducken: true }
      werkzeuge: ["ordnen", "kuerzen", "teilen", "loeschen", "blende", "text", "musik", "ton", "filter", "overlay", "datei", "export", "projekt"]
      protokoll: [["brunnen", "Totale"], …]   nur bei analyse: die Zeilen mit der richtigen Einstellungsgröße
    }
@@ -119,8 +119,10 @@
       x.restore();
     }
   }
-  // Ein Bild des ganzen Films zum Zeitpunkt T. K(kürzel) liefert den Klipp
-  function filmbild(x, b, h, film, T, hol) {
+  /* Ein Bild des ganzen Films zum Zeitpunkt T. hol(eintrag) liefert den Klipp. streifen: oben die Randlochung wie in den
+     Videodateien aus dem Drehmaterial, damit der Film-Check auch hier geschnittene Filme lesen kann */
+  function filmbild(x, b, h, film, T, hol, streifen) {
+    const loecher = (c, e, t) => streifen && hol(e)?.nutz && KLIPP.lochung(c, b, h, hol(e).kuerzel, t);
     const P = plan(film.bild);
     const L = P.filter(e => T >= e.ab && T < e.ende);
     if (!L.length) {
@@ -134,6 +136,7 @@
       if (!i) {
         klippbild(x, b, h, hol(e), t);
         filtere(x, b, h, e.filter);
+        loecher(x, e, t);
         return;
       }
       // Überblendung: das zweite Bild liegt halb durchsichtig darüber
@@ -142,6 +145,7 @@
       const y = hilfs.getContext("2d");
       klippbild(y, b, h, hol(e), t);
       filtere(y, b, h, e.filter);
+      loecher(y, e, t);
       x.globalAlpha = Math.min(1, (T - e.ab) / Math.max(0.01, L[0].ende - e.ab));
       x.drawImage(hilfs, 0, 0);
       x.globalAlpha = 1;
@@ -226,7 +230,7 @@
     const alle = { ...KLIPPS }; // dazu kommen Tafeln und eigene Dateien
     for (const [k, o] of Object.entries(d.karten || {})) alle[k] = { kuerzel: k, ...tafel(o, () => (neu = true)) };
     const w = {
-      film: { bild: [], text: [], ueber: [], musik: d.musik ? { name: d.musik, db: -12 } : null },
+      film: { bild: [], text: [], ueber: [], musik: d.musik ? { db: -12, ...(d.musik.name ? d.musik : { name: d.musik }) } : null },
       T: 0,
       wahl: null, // { art: "bild" | "text" | "ueber" | "blende", id }
       zurueck: [],
@@ -258,7 +262,7 @@
         }</div>
         ${analyse ? "" : `<div class="sn-zeile"><div class="sn-extra"></div>${kann("musik") ? `<label class="sn-musik">${FILM.symbol("ton")}<select aria-label="Musik"><option value="">keine Musik</option>${Object.entries(MUSIK).map(([k, n]) => `<option value="${k}">${n}</option>`).join("")}</select><input type="range" min="-30" max="0" step="1" aria-label="Lautstärke der Musik"></label>` : ""}</div>`}
         <div class="sn-tisch" ${analyse ? "hidden" : ""}><div class="sn-lineal"></div><div class="sn-text"></div><div class="sn-ueber"></div><div class="sn-bild"></div><div class="sn-ton"></div><i class="sn-kopf" aria-hidden="true"></i></div>
-        ${kann("export") ? `<div class="sn-export" hidden><label>Auflösung <select data-e="h"><option value="360">360p (klein)</option><option value="720" selected>720p (HD)</option><option value="1080">1080p (Full HD)</option></select></label><label>Bilder je Sekunde <select data-e="fps"><option>12</option><option selected>25</option></select></label><p>Der Film läuft einmal durch und wird dabei aufgenommen. Lass die Seite so lange offen.</p>${FILM.knopf("export", "spiel", "Los", "ki-haupt")}</div>` : ""}
+        ${kann("export") ? `<div class="sn-export" hidden><label>Auflösung <select data-e="h"><option value="360">360p (klein)</option><option value="720" selected>720p (HD)</option><option value="1080">1080p (Full HD)</option></select></label><label>Bilder je Sekunde <select data-e="fps"><option>12</option><option selected>25</option></select></label><label class="sn-haken"><input type="checkbox" data-e="streifen" checked> Filmstreifen oben (daran erkennt der Film-Check das Drehmaterial)</label><p>Der Film läuft einmal durch und wird dabei aufgenommen. Lass die Seite so lange offen.</p>${FILM.knopf("export", "spiel", "Los", "ki-haupt")}</div>` : ""}
       </div>`;
 
     const c = q(".sn-schau canvas");
@@ -617,7 +621,10 @@
       },
       marke: () => marke(),
       sichern: () => sichere(),
-      bauen: () => (q(".sn-export").hidden = !q(".sn-export").hidden),
+      bauen() {
+        q(".sn-export").hidden = !q(".sn-export").hidden;
+        q(".sn-haken").hidden = !w.film.bild.some(e => alle[e.klip].nutz); // eigene Videos haben keinen
+      },
       export() {
         q(".sn-export").hidden = true;
         exportiere();
@@ -963,7 +970,8 @@
       const balken = q(".ki-kopf progress");
       balken.hidden = false;
       q('[data-tat="bauen"]').disabled = true;
-      filmbild(y, e.width, e.height, w.film, 0, hol);
+      const streifen = q('[data-e="streifen"]').checked;
+      filmbild(y, e.width, e.height, w.film, 0, hol, streifen);
       R.start(500);
       const t0 = A.currentTime + 0.12;
       const knoten = toene(0, t0, ziel);
@@ -975,7 +983,7 @@
           if (T - zuletzt >= 1 / fps - 0.004) {
             zuletzt = T;
             stelleVideos(Math.max(0, T), true);
-            filmbild(y, e.width, e.height, w.film, Math.max(0, T), hol);
+            filmbild(y, e.width, e.height, w.film, Math.max(0, T), hol, streifen);
             balken.value = T / ende();
           }
           requestAnimationFrame(schritt);

@@ -168,7 +168,7 @@
     name: "Film-Check",
     bau(raum, d, W) {
       const q = y => raum.querySelector(y);
-      const w = { punkte: [], gut: 0, datei: "", befund: null, ok: k => w.punkte.find(p => p.k == k)?.ok === true };
+      const w = { punkte: [], gut: 0, datei: "", befund: null, ok: k => !!w.fertig || w.punkte.find(p => p.k == k)?.ok === true };
       raum.innerHTML = `${W.kopf("<b>Film-Check</b><span class=\"fc-zahl\"></span><span class=\"fc-name\"></span>")}
         <div class="fc"><p class="fc-anke"><img src="bilder/figuren/anke.svg" alt=""><span>„${d.spruch || "Zeig her. Das wird nichts."}“</span></p><label class="fc-auf">${FILM.symbol("ordner")}<span><b>Film öffnen</b><em>oder hierher ziehen. Er bleibt auf deinem Gerät.</em></span><input type="file" accept="video/*"></label>
         <progress max="1" value="0" hidden></progress><div class="fc-schau" hidden><video controls playsinline></video><ul></ul></div></div>`;

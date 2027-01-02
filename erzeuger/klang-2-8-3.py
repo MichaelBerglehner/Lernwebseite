@@ -717,7 +717,8 @@ def _():
     b, v = sprich([0.1, ("Nass.", "n a s", {"lang": 1.3}), 0.15, ("Sehr nass.", "z e: 6 n a s", {"lang": 1.1}), 0.4], **FROSCH)
     d = len(a) / SR
     WORTE["leise"] = w + [{**x, "von": round(x["von"] + d, 3), "bis": round(x["bis"] + d, 3), "art": "leise"} for x in v]
-    y = np.concatenate([a * 1.25, b * 0.16])
+    # Genug Luft nach oben: Sechsmal „Lauter“ (18 dB) darf Axel nicht übersteuern
+    y = np.concatenate([a * 0.85, b * 0.11])
     return sanft(y) + g_atmo(len(y) / SR, 0.004)
 
 

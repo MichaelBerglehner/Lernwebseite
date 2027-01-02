@@ -210,6 +210,7 @@ const KILABOR = (el, s, { gut = () => {}, ort, neben = "", stand = KISTAND } = {
   el.loese = async zaehlt => {
     W.vonVorn();
     W.gezeigt = !zaehlt;
+    await W.w.bereit; // Töne müssen erst geladen sein
     await s.loesung?.(W.w);
     ZIELE.forEach((z, i) => {
       if (!z.frage && !z.antwort) return;

@@ -3,7 +3,8 @@
    daten: {
      modus: "groesse"     Bilder für den Filmstreifen sammeln: alle sieben Einstellungsgrößen
             "perspektive" dasselbe mit drei Perspektiven
-            "ansage"      Regie ruft eine Einstellung, man stellt sie ein. ansagen: [["nah", "frosch"], ["totale"], …]
+            "ansage"      Regie ruft eine Einstellung, man stellt sie ein. ansagen: [["nah", "frosch"], ["totale"], …].
+                         Aus der Ferne geht kein Froschblick, der Boden ist im Weg (tests/film.js rechnet das nach)
             "bewegung"    eine Kamerabewegung läuft ab, man erkennt sie. filme: ["schwenk", "fahrt", …], siehe WEGE
             "achse"       Gespräch zwischen Frosch und Prinzessin, Kamera auf der Karte verschieben
             "frei"        alles einstellbar, Fotos speichern
@@ -414,7 +415,7 @@
             if (schon >= 0) w.fotos[schon] = f;
             else if (sammeln.includes(k)) w.fotos.push(f);
             W.melde(
-              `<b>${NAME[k][0]}.</b> ${NAME[k][1]}${neues ? "" : schon >= 0 ? " Das Bild hast du schon, das neue ersetzt es." : modus == "perspektive" ? " Gesucht sind die drei deutlichen Fälle: ganz oben, Augenhöhe, ganz unten." : ""}`,
+              `<b>${NAME[k][0]}.</b> ${NAME[k][1]}${neues ? "" : schon >= 0 ? " Das Bild hast du schon, das neue ersetzt es." : modus != "perspektive" ? "" : w.st.hoch < -30 ? " Tiefer geht es nicht, da ist der Boden. Geh <b>näher</b> heran, dann schaut die Kamera steiler nach oben." : " Gesucht sind die drei deutlichen Fälle: ganz oben, Augenhöhe, ganz unten."}`,
               neues ? "ja" : "",
             );
           } else {
@@ -640,7 +641,11 @@
               w.stell({ ab, hoch: { vogel: 66, aufsicht: 30, normal: 2, untersicht: -17, frosch: -50 }[p || "normal"] });
               foto();
             });
-          if (weg) for (const n of runden.slice(w.runde)) (rate(WEGE[n].art), w.weiter());
+          if (weg)
+            runden.slice(w.runde).forEach((n, i, L) => {
+              rate(WEGE[n].art);
+              if (i < L.length - 1) w.weiter();
+            });
         },
         stand: () => ({
           fotos: w.fotos,

@@ -13,9 +13,9 @@
     ["deal", "Der Handel", 10],
     ["flucht", "Nix wie weg", 6],
     ["tuer", "Klopf, klopf", 6.5],
-    ["teller", "Dein Tellerchen", 6],
+    ["teller", "Mahlzeit", 6],
     ["wurf", "An die Wand", 6],
-    ["doch", "Doch!", 6],
+    ["doch", "Doch.", 6],
   ];
   const PAKET = ["brunnen", "kugel", "quak", "deal", "flucht", "tuer"]; // für Stunde 6
   const MUSIK = [

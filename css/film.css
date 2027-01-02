@@ -792,6 +792,15 @@
 .sn-export label {
   justify-content: space-between;
 }
+.sn-export .sn-haken {
+  justify-content: start;
+  align-items: start;
+  line-height: 1.3;
+}
+.sn-haken input {
+  flex: none;
+  margin-top: 1px;
+}
 .inhalt .filmstudio :is(.sn-leiste, .sn-extra, .sn-export) button {
   padding-inline: 10px;
   font-size: 14px;
@@ -984,6 +993,14 @@
 .inhalt .filmstudio .sn-blende.an {
   border-color: #11181b;
   background: var(--gelb);
+}
+/* Am markierten Klipp rücken die Übergänge zur Seite, sonst verdecken sie die gelben Ränder */
+.inhalt .filmstudio .sn-klip.an + .sn-blende {
+  translate: calc(-100% - 3px);
+}
+.inhalt .filmstudio .sn-klip.an + .sn-klip + .sn-blende,
+.inhalt .filmstudio .sn-klip.an + .sn-blende + .sn-klip + .sn-blende {
+  translate: 3px;
 }
 :is(.sn-text, .sn-ueber) {
   height: 25px;
