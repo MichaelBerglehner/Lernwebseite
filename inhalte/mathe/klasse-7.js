@@ -1,24 +1,10 @@
-/* Mathematik, Klasse 7: Grundwissen · Potenzen · Parallelverschiebung · Dreiecke · Raumgeometrie · Geometrische Ortslinien und Ortsbereiche · Terme, Gleichungen und Ungleichungen · Proportionalitäten · Auswertung von Daten
+/* Mathematik, Klasse 7: Grundwissentest · Potenzen · Parallelverschiebung · Dreiecke · Raumgeometrie · Geometrische Ortslinien und Ortsbereiche · Terme, Gleichungen und Ungleichungen · Proportionalitäten · Auswertung von Daten
 
    merke      Hefteintrag, jede Zeile ein Punkt
    beispiel   [Aufgabe, Schritt, Schritt, ...]
    aufgaben   [Frage, Antwort, Lösungsweg]. Mehr dazu in der README.md im Ordner inhalte. */
 Object.assign(THEMEN, {
-gw7: {
-  titel: "Grundwissen", bild: "bilder/mathe/gw7.svg", info: "Das kannst du schon aus Klasse 5 und 6", zeichen: "½",
-  merke: [
-    "Brüche addieren: erst gleichnamig machen, dann die Zähler addieren. Der Nenner bleibt.",
-    "Brüche multiplizieren: Zähler mal Zähler, Nenner mal Nenner. Dividieren: mit dem Kehrbruch multiplizieren.",
-    "Prozent heißt Hundertstel: 25 % = 25/100 = 0,25",
-  ],
-  beispiel: ["2/3 + 1/4", "Hauptnenner: 12", "2/3 = 8/12 und 1/4 = 3/12", "8/12 + 3/12 = 11/12"],
-  aufgaben: [
-    ["Berechne 1/2 + 1/4", "3/4~0,75", "1/2 = 2/4. Dann 2/4 + 1/4 = 3/4."],
-    ["Wie viel sind 25 % von 80 €? Antwort in €", "20", "25 % sind ein Viertel. 80 € : 4 = 20 €."],
-    ["Ein Dreieck hat g = 6 cm und h = 5 cm. Flächeninhalt in cm²?", "15", "A = ½ · 6 cm · 5 cm = 15 cm²."],
-  ],
-  videos: [],
-},
+gw7: {titel: "Grundwissentest", bild: "bilder/mathe/gwt-7.svg", info: "Grundwissen aus Klasse 5 und 6", zu: "grundwissentest-7.html"},
 pot7: {
   titel: "Potenzen", bild: "bilder/mathe/pot7.svg", info: "Negative Exponenten, Potenzgesetze, Zehnerpotenzen", zeichen: "2³",
   merke: [
