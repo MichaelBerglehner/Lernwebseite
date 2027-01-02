@@ -1,10 +1,13 @@
-"""Videodateien für Modul 2.8.3: das Drehmaterial zum „Froschkönig“ fürs Handy.
+"""Videodateien und Standbilder für Modul 2.8.3: das Drehmaterial zum „Froschkönig“ fürs Handy.
 
 Aufruf im Ordner der Webseite: python3 erzeuger/klipps-2-8-3.py            alle
                                python3 erzeuger/klipps-2-8-3.py brunnen    nur diese
+                               python3 erzeuger/klipps-2-8-3.py bilder     nur die Standbilder
 
 Ergebnis: medien/film/<name>.mp4, 1280 x 720, 25 Bilder je Sekunde, H.264 und AAC. Oben im Bild liegt die Randlochung, an der der
 Film-Check die Klipps erkennt (KLIPP.lochung in js/film/klipps.js).
+Dazu kommen Standbilder ohne Lochung für die Texte: bilder/paula/film-<name>.jpg (ein Bild aus jedem Klipp), groesse-<name>.jpg
+(die sieben Einstellungsgrößen) und blick-<name>.jpg (drei Perspektiven).
 
 Die Bilder malt js/film/klipps.js in einem unsichtbaren Browser (playwright), der Ton kommt aus erzeuger/klang-2-8-3.py. Den Ton
 bitte zuerst erzeugen. Braucht ffmpeg."""
@@ -19,15 +22,50 @@ from playwright.sync_api import sync_playwright
 B, H, FPS = 1280, 720, 25
 ZIEL = Path("medien/film")
 nur = sys.argv[1:]
+# Zeitpunkt für das Standbild eines Klipps
+STILL = {"brunnen": 3.4, "kugel": 1.7, "weint": 2.6, "quak": 3.4, "deal": 2.4, "flucht": 2.3, "tuer": 3.6, "teller": 2.6, "wurf": 2.0, "doch": 3.6}
+# Kamerakran: Abstand, Höhe in Grad
+GROESSEN = {"weit": (15, 4), "totale": (8, 4), "halbtotale": (3.7, 3), "halbnah": (2.2, 3), "nah": (1.45, 3), "gross": (0.95, 2), "detail": (0.5, 2)}
+BLICKE = {"vogel": (4.6, 64), "normal": (3.4, 2), "frosch": (1.9, -44)}
 
 with sync_playwright() as p:
     browser = p.chromium.launch()
     seite = browser.new_page()
     seite.set_content("<canvas></canvas>")
-    for datei in ("raum", "figuren", "klipps"):
-        seite.add_script_tag(content=Path(f"js/film/{datei}.js").read_text())
+    for datei in ("ki/kern", "film/studio", "film/raum", "film/figuren", "film/klipps", "film/kamera"):
+        seite.add_script_tag(content=Path(f"js/{datei}.js").read_text())
+
+    def still(name, js, angaben):
+        bild = seite.evaluate(
+            """([js, a]) => {
+              const c = document.querySelector("canvas");
+              [c.width, c.height] = [1280, 720];
+              const x = c.getContext("2d");
+              new Function("x", "b", "h", "a", js)(x, 1280, 720, a);
+              const k = document.createElement("canvas");
+              [k.width, k.height] = [560, 315];
+              const y = k.getContext("2d");
+              y.imageSmoothingQuality = "high";
+              y.drawImage(c, 0, 0, 560, 315);
+              return k.toDataURL("image/jpeg", 0.86).split(",")[1];
+            }""",
+            [js, angaben],
+        )
+        Path(f"bilder/paula/{name}.jpg").write_bytes(base64.b64decode(bild))
+
+    if not nur or "bilder" in nur:
+        for name, t in STILL.items():
+            still(f"film-{name}", "KLIPP.male(x, b, h, a[0], a[1])", [name, t])
+        KRAN = (
+            "const B = RAUM.bau(); SET.wald(B, { weit: true }); B.in([0, -1.4, 0], () => FIGUR.axel(B, a[2]));"
+            "RAUM.male(x, b, h, KI.Kamera.kran({ ab: a[0], hoch: a[1], rund: 0 }, [0, -1.4]), B.teile, KLIPP.WIESE)"
+        )
+        for art, L in (("groesse", GROESSEN), ("blick", BLICKE)):
+            for name, (ab, hoch) in L.items():
+                still(f"{art}-{name}", KRAN, [ab, hoch, {"kostuem": art == "blick"}])
+        print("Standbilder fertig")
     for name, dauer in seite.evaluate("Object.values(KLIPPS).map(k => [k.kuerzel, k.dauer])"):
-        if nur and name not in nur:
+        if nur and name not in nur:  # auch bei "bilder"
             continue
         ziel = ZIEL / f"{name}.mp4"
         ffmpeg = subprocess.Popen(

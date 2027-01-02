@@ -13,7 +13,7 @@
      ziele, loesung, ende  genauso wie im KI-Labor, siehe js/ki/aufgabe.js }
 
    Schritte vom Typ "filmmappe": ein Blatt der Filmmappe auf der ganzen Breite (mappe.js, blaetter.js)
-   { art: "filmmappe", titel, min, hilfe, text: "<p>ein Satz dazu</p>", blatt: "board", daten: { bilder: 6 } } */
+   { art: "filmmappe", titel, min, hilfe, text: "<p>ein Satz dazu</p>", mappe: "board", daten: { bilder: 6 } } */
 const FILMSTAND = {
   sterne: {}, // "Titel der Stunde" + Nummer des Schritts: schon gelöst
   arbeit: {}, // Zustand je Schritt, solange die Seite offen ist
@@ -105,7 +105,7 @@ const FILMSTAND = {
         const platz = el.querySelector(".fb-platz");
         const los = () =>
           FILMSTAND.mappe()
-            .then(() => el.isConnected && FILMMAPPE.zeig(platz, s.blatt, { ...s.daten, gut }))
+            .then(() => el.isConnected && FILMMAPPE.zeig(platz, s.mappe, { ...s.daten, gut }))
             .catch(e => {
               console.error(e);
               platz.innerHTML = '<p>Die Filmmappe konnte nicht geladen werden. <button type="button">Noch einmal versuchen</button></p>';

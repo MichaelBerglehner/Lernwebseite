@@ -1640,7 +1640,7 @@
 /* Storyboard */
 .fb-board {
   display: grid;
-  grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.06fr);
   gap: 8px 18px;
   align-items: start;
 }
@@ -1755,7 +1755,7 @@
 }
 .fb-streifen li {
   flex: none;
-  width: 96px;
+  width: 88px;
 }
 .inhalt .fb .fb-streifen button {
   display: block;
