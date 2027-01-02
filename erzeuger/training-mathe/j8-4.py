@@ -222,7 +222,7 @@ kachel(
             [k1 + "Wie groß ist β?", "§65|°", "Nebenwinkel: 180° − 115° = 65°", ["Beide Winkel zusammen bilden eine gerade Linie."], 180 - 115],
             [k1 + "Wie nennt man β und den Winkel mit 115°?", ["*Nebenwinkel", "Scheitelwinkel", "Stufenwinkel", "Wechselwinkel"], "Sie liegen direkt nebeneinander an einer Geraden.", ["Liegen sie nebeneinander oder gegenüber?"], True],
             [k2 + "Wie groß ist γ?", "§115|°", "Scheitelwinkel sind gleich groß: 115°", ["Die beiden Winkel liegen sich gegenüber."], 115],
-            [k2 + "Wie nennt man γ und den Winkel mit 115°?", ["*Scheitelwinkel", "Nebenwinkel", "Stufenwinkel", "Wechselwinkel"], "Sie liegen sich am Schnittpunkt gegenüber.", ["Haben sie eine gemeinsame Seite?"], True],
+            [k2 + "Wie nennt man γ und den Winkel mit 115°?", ["*Scheitelwinkel", "Nebenwinkel", "Stufenwinkel", "Wechselwinkel"], "Sie liegen sich am Schnittpunkt gegenüber.", ["Haben sie einen gemeinsamen Schenkel?"], True],
             ["Zwei Nebenwinkel sind gleich groß. Wie groß ist jeder?", "§90|°", "180° : 2 = 90°", ["Zusammen sind es 180°."], 180 / 2],
         ]),
         A("Winkel an Parallelen", 7, "Die Geraden g und h sind parallel. Such die Form eines F, eines Z oder eines U.", [

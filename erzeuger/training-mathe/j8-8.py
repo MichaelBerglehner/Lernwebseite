@@ -41,7 +41,7 @@ kachel(
                 ["Wie viel sind 10 % von 80 €?", "§8|€", "80 : 10 = 8", ["10 % ist ein Zehntel."], 0.1 * 80],
                 [viertel + "Wie viel sind 25 % von 60 €?", "§15|€", "60 : 4 = 15", ["25 % ist ein Viertel."], 0.25 * 60],
                 ["Wie viel sind 5 % von 240 kg?", "§12|kg", "10 % sind 24 kg, 5 % die Hälfte davon: 12", ["Rechne zuerst 10 % aus."], 0.05 * 240],
-                ["Wie viel sind 1 % von 350 m?", "§3,5|m", "350 : 100 = 3,5", ["1 % ist ein Hundertstel."], 0.01 * 350],
+                ["Wie viel ist 1 % von 350 m?", "§3,5|m", "350 : 100 = 3,5", ["1 % ist ein Hundertstel."], 0.01 * 350],
                 ["Wie viel sind 75 % von 40 Kindern?", "§30|Kinder", "Ein Viertel sind 10, drei Viertel sind 30", ["25 % von 40 sind 10."], 0.75 * 40],
             ]),
         ]),

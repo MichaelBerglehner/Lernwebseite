@@ -36,7 +36,7 @@ kachel(
     bild="bilder/mathe/jst-gleichungen.svg",
     info="Gleichungen und Ungleichungen",
     material=OHNE,
-    start="Mit Gleichungen und Ungleichungen kannst du die meisten Punkte holen. Mach am Schluss immer die Probe.",
+    start="Gleichungen und Ungleichungen bringen im Test besonders viele Punkte. Mach am Schluss immer die Probe.",
     videos=[
         ["Gleichungen lösen", "CJfGugMY1WQ", "5:30"],
         ["Gleichungstypen", "jjzv3NTTnA0", "4:39"],

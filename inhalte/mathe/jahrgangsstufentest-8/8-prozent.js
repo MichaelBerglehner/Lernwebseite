@@ -50,7 +50,7 @@ JST_UEBEN.push({
             ["Wie viel sind 10 % von 80 €?", "§8|€", "80 : 10 = 8", ["10 % ist ein Zehntel."]],
             ["<img class=\"fragebild\" src=\"bilder/pruefung/j8-8d.svg\" alt=\"Prozentstreifen in vier gleichen Teilen. Der ganze Streifen gehört zu 60 Euro, gesucht ist der Wert für 25 Prozent.\">Wie viel sind 25 % von 60 €?", "§15|€", "60 : 4 = 15", ["25 % ist ein Viertel."]],
             ["Wie viel sind 5 % von 240 kg?", "§12|kg", "10 % sind 24 kg, 5 % die Hälfte davon: 12", ["Rechne zuerst 10 % aus."]],
-            ["Wie viel sind 1 % von 350 m?", "§3,5|m", "350 : 100 = 3,5", ["1 % ist ein Hundertstel."]],
+            ["Wie viel ist 1 % von 350 m?", "§3,5|m", "350 : 100 = 3,5", ["1 % ist ein Hundertstel."]],
             ["Wie viel sind 75 % von 40 Kindern?", "§30|Kinder", "Ein Viertel sind 10, drei Viertel sind 30", ["25 % von 40 sind 10."]],
           ],
         },

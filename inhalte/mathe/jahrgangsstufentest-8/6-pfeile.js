@@ -8,7 +8,7 @@ JST_UEBEN.push({
   bild: "bilder/mathe/ver7.svg",
   info: "Vektoren, Verschiebung, Determinante",
   material: "Papier, Bleistift und Geodreieck. Kein Taschenrechner!",
-  start: "Pfeile und Determinanten kommen in jedem Test dran. Mit „Spitze minus Fuß“ und „über Kreuz“ schaffst du das meiste.",
+  start: "Pfeile oder Determinanten kommen in jedem Test dran. Mit „Spitze minus Fuß“ und „über Kreuz“ schaffst du das meiste.",
   videos: [
     ["Parallelverschiebung", "PBMk22WGl9c", "4:36"],
     ["Vektoren", "PFGL6eZ8l-4", "2:14"],

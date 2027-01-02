@@ -55,7 +55,7 @@ kachel(
         A("Direkt oder indirekt?", 7, "", schritte=[
             S("ordnen", "Sortiere!", "Überlege, was passiert, wenn sich die erste Zahl verdoppelt.", ["Je mehr Helfer, desto weniger Zeit: Das ist indirekt."], gruppen=["direkt", "indirekt", "keins von beiden"], dinge=[["Zahl der Brezen und Preis", 0], ["Zahl der Helfer und Arbeitszeit", 1], ["Alter und Körpergröße", 2], ["Geschwindigkeit und Fahrzeit", 1]]),
             T("Überlege dir zu jeder Frage ein Beispiel.", [
-                ["Zwei Größen sind direkt proportional. Die erste verdreifacht sich. Was passiert mit der zweiten?", ["*Sie verdreifacht sich auch.", "Sie wird auf ein Drittel kleiner.", "Sie wird um 3 größer."], "3-mal so viele Brezen kosten 3-mal so viel.", ["Denk an Brezen und Preis."], True],
+                ["Zwei Größen sind direkt proportional. Die erste verdreifacht sich. Was passiert mit der zweiten?", ["*Sie verdreifacht sich auch.", "Sie ist nur noch ein Drittel so groß.", "Sie wird um 3 größer."], "3-mal so viele Brezen kosten 3-mal so viel.", ["Denk an Brezen und Preis."], True],
                 ["Zwei Größen sind indirekt proportional. Die erste verdoppelt sich. Was passiert mit der zweiten?", ["*Sie halbiert sich.", "Sie verdoppelt sich auch.", "Sie wird um 2 kleiner."], "Doppelt so viele Helfer brauchen halb so lange.", ["Denk an Helfer und Arbeitszeit."], True],
                 ["Was ist bei indirekt proportionalen Größen immer gleich?", ["*das Produkt x · y", "der Quotient y : x", "die Summe x + y", "die Differenz y − x"], "2 Helfer · 6 Stunden = 12 und 4 Helfer · 3 Stunden = 12", ["2 Helfer brauchen 6 Stunden, 4 Helfer brauchen 3 Stunden. Was ist gleich?"], 2 * 6 == 4 * 3],
             ]),
@@ -105,7 +105,7 @@ kachel(
             [rechtecke + "Beide Rechtecke haben dieselbe Fläche. Wie breit ist das untere?", "§3|cm", "6 · 4 = 24 und 24 : 8 = 3", ["Wie viele Kästchen hat das obere Rechteck?"], 24 / 8],
             ["Ein Rechteck ist 9 cm lang und 4 cm breit. Welche Seitenlänge hat ein Quadrat mit derselben Fläche?", "§6|cm", "9 · 4 = 36 und 6 · 6 = 36, also 6", ["Welche Zahl ergibt mit sich selbst malgenommen 36?"], math.sqrt(36)],
             ["Ein Grundstück ist 30 m lang und 20 m breit. Ein anderes mit derselben Fläche ist 25 m lang. Wie breit ist es?", "§24|m", "30 · 20 = 600 und 600 : 25 = 24", ["600 : 25 ist dasselbe wie 2400 : 100."], 600 / 25],
-            ["Die Länge eines Rechtecks wird verdreifacht, die Fläche bleibt gleich. Was passiert mit der Breite?", ["*Sie wird auf ein Drittel kleiner.", "Sie wird auch verdreifacht.", "Sie wird um 3 cm kleiner."], "Länge mal Breite bleibt gleich. 3-mal so lang heißt ein Drittel so breit.", ["Probier es mit 4 cm mal 6 cm aus."], 12 * 2 == 4 * 6],
+            ["Die Länge eines Rechtecks wird verdreifacht, die Fläche bleibt gleich. Was passiert mit der Breite?", ["*Sie ist nur noch ein Drittel so groß.", "Sie wird auch verdreifacht.", "Sie wird um 3 cm kleiner."], "Länge mal Breite bleibt gleich. 3-mal so lang heißt ein Drittel so breit.", ["Probier es mit 4 cm mal 6 cm aus."], 12 * 2 == 4 * 6],
         ]),
         A("Zwei Dreisätze", 9, "Ändere immer nur eine Größe. Die andere lässt du in Ruhe.", [
             ["3 Maschinen stellen in 4 Stunden 600 Teile her. Wie viele Teile schafft 1 Maschine in 4 Stunden?", "§200", "600 : 3 = 200", ["Die Zeit bleibt gleich. Ändere nur die Zahl der Maschinen."], 600 / 3],

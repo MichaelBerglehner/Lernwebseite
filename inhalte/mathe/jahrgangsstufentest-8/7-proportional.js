@@ -46,7 +46,7 @@ JST_UEBEN.push({
         {
           info: "Überlege dir zu jeder Frage ein Beispiel.",
           aufgaben: [
-            ["Zwei Größen sind direkt proportional. Die erste verdreifacht sich. Was passiert mit der zweiten?", ["Sie wird auf ein Drittel kleiner.", "Sie wird um 3 größer.", "*Sie verdreifacht sich auch."], "3-mal so viele Brezen kosten 3-mal so viel.", ["Denk an Brezen und Preis."]],
+            ["Zwei Größen sind direkt proportional. Die erste verdreifacht sich. Was passiert mit der zweiten?", ["Sie ist nur noch ein Drittel so groß.", "Sie wird um 3 größer.", "*Sie verdreifacht sich auch."], "3-mal so viele Brezen kosten 3-mal so viel.", ["Denk an Brezen und Preis."]],
             ["Zwei Größen sind indirekt proportional. Die erste verdoppelt sich. Was passiert mit der zweiten?", ["Sie verdoppelt sich auch.", "*Sie halbiert sich.", "Sie wird um 2 kleiner."], "Doppelt so viele Helfer brauchen halb so lange.", ["Denk an Helfer und Arbeitszeit."]],
             ["Was ist bei indirekt proportionalen Größen immer gleich?", ["der Quotient y : x", "die Summe x + y", "die Differenz y − x", "*das Produkt x · y"], "2 Helfer · 6 Stunden = 12 und 4 Helfer · 3 Stunden = 12", ["2 Helfer brauchen 6 Stunden, 4 Helfer brauchen 3 Stunden. Was ist gleich?"]],
           ],
@@ -190,7 +190,7 @@ JST_UEBEN.push({
         ["<img class=\"fragebild\" src=\"bilder/pruefung/j8-7c.svg\" alt=\"Zwei Rechtecke mit gleicher Fläche: das erste 6 cm lang und 4 cm breit, das zweite 8 cm lang, die Breite ist gesucht\">Beide Rechtecke haben dieselbe Fläche. Wie breit ist das untere?", "§3|cm", "6 · 4 = 24 und 24 : 8 = 3", ["Wie viele Kästchen hat das obere Rechteck?"]],
         ["Ein Rechteck ist 9 cm lang und 4 cm breit. Welche Seitenlänge hat ein Quadrat mit derselben Fläche?", "§6|cm", "9 · 4 = 36 und 6 · 6 = 36, also 6", ["Welche Zahl ergibt mit sich selbst malgenommen 36?"]],
         ["Ein Grundstück ist 30 m lang und 20 m breit. Ein anderes mit derselben Fläche ist 25 m lang. Wie breit ist es?", "§24|m", "30 · 20 = 600 und 600 : 25 = 24", ["600 : 25 ist dasselbe wie 2400 : 100."]],
-        ["Die Länge eines Rechtecks wird verdreifacht, die Fläche bleibt gleich. Was passiert mit der Breite?", ["Sie wird auch verdreifacht.", "*Sie wird auf ein Drittel kleiner.", "Sie wird um 3 cm kleiner."], "Länge mal Breite bleibt gleich. 3-mal so lang heißt ein Drittel so breit.", ["Probier es mit 4 cm mal 6 cm aus."]],
+        ["Die Länge eines Rechtecks wird verdreifacht, die Fläche bleibt gleich. Was passiert mit der Breite?", ["Sie wird auch verdreifacht.", "*Sie ist nur noch ein Drittel so groß.", "Sie wird um 3 cm kleiner."], "Länge mal Breite bleibt gleich. 3-mal so lang heißt ein Drittel so breit.", ["Probier es mit 4 cm mal 6 cm aus."]],
       ],
     },
 
