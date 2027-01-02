@@ -67,15 +67,23 @@
   const ORDNUNG = "abcdefαβγδ";
   const ordne = L => [...L].sort((x, y) => ORDNUNG.indexOf(x) - ORDNUNG.indexOf(y));
 
+  // AB liegt waagrecht unten, A links, wie in einer Planfigur im Heft
+  const unten = E => {
+    const g = -GEO.richtung(E.A, E.B);
+    return alle(E, P => dreh([P[0] - E.A[0], P[1] - E.A[1]], [0, 0], g));
+  };
+  const hoehe = E => Math.max(...P4(E).map(P => P[1])) - Math.min(...P4(E).map(P => P[1]));
+
   // Fünf Stücke, aus denen genau ein schönes Viereck entsteht
   const fuenf = (muster, n = z(0, 3), um = aus([true, false])) => {
     const K = namen(aus(muster), n, um);
     return bis(
       () => {
         const o = Object.fromEntries(K.map(k => [k, "ef".includes(k) ? z(10, 20) / 2 : zahl(k)]));
-        return { o, K, r: vierecke(o) };
+        const r = vierecke(o);
+        return { o, K, r: { ...r, V: r.V.map(unten) } };
       },
-      ({ r }) => r.V.length == 1 && schoen(r.V[0]),
+      ({ r }) => r.V.length == 1 && schoen(r.V[0]) && hoehe(r.V[0]) < 6.5,
       20000,
     );
   };
@@ -401,10 +409,9 @@
     Object.fromEntries(
       K.map(k => [
         k,
-        (k in SEITE ? `${GEO.laenge(SEITE[k])} = ${cm(o[k])}` : `${winkelname(k)} = ${grad(o[k])}`).replace(
-          / /g,
-          "\u00a0",
-        ),
+        k in SEITE
+          ? `${GEO.laenge(SEITE[k])}\u00a0=\u00a0${de(o[k])}\u00a0cm`
+          : `${winkelname(k)}\u00a0=\u00a0${grad(o[k])}`,
       ]),
     );
   const zeichne = (f, brett, g) => ({

@@ -860,6 +860,16 @@ for (const id of Object.keys(U)) {
       if (!t.f || !t.h || !t.l) bad.push("Text fehlt");
       if ([...T, t.b].some(x => x && /undefined|NaN|null|\[object|Infinity/.test(x)))
         bad.push("kaputter Text");
+      // Nach dem Entfernen aller Tags darf kein Rest von einem übrig bleiben, zum Beispiel <span ohne Leerzeichen danach
+      const knopf = [...Object.values(t.brett?.text || {}), ...(t.brett?.dazu || []).map(x => x.text)];
+      if (
+        [...T, t.b, ...knopf].some(
+          x =>
+            x &&
+            /<[^ =\d]/.test(String(x).replace(/<\/?[a-z][a-z0-9]*(?: [a-zA-Z-]+(?:="[^"]*")?)* ?\/?>/gi, "")),
+        )
+      )
+        bad.push("kaputtes HTML");
       if (T.some(x => x && (/  | ,|\.\.|\d\.\d/.test(glatt(x)) || /(^|[^\w])-\d/.test(glatt(x)))))
         bad.push("unschöner Text");
       if (T.some(x => x && !stimmen(x))) bad.push("Rechnung im Text stimmt nicht");

@@ -2550,6 +2550,13 @@
     ],
   };
 
+  // Im Heft und in der Hausaufgabe bleiben Maße wie c = 4,5 cm in einer Zeile
+  for (const s of THEMEN.dv8.kapitel.flatMap(k => k.stunden || [k]).flatMap(x => x.schritte || []))
+    if (s.art == "blatt") {
+      s.text = s.text.map(t => MZ.fest(t));
+      if (s.loesung) s.loesung = MZ.fest(s.loesung);
+    }
+
   ANKERPLATZ.verbinde("8-ii-dv8", THEMEN.dv8.kapitel);
   BUEHNE();
 }

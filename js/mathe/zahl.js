@@ -109,7 +109,7 @@ const MZ = (() => {
               .replace(RECHNUNG, r =>
                 r.replace(/[\ue000\ue001]/g, "").length <= bis ? r.replace(/ /g, "\u00a0") : r,
               )
-              .replace(/([\d\ue001]) (?=(?:€|km|cm|m|kg|g|l|Uhr)(?![\wäöü]))/g, "$1\u00a0")
+              .replace(/([\d\ue001]) (?=(?:€|km|cm|dm|mm|m|kg|g|l|Uhr)(?![\wäöü]))/g, "$1\u00a0")
               .replace(
                 /(^|[\s(„])([a-zα-ω]|∢[A-Z]{3}) = (?=[\d−?]|[a-zα-ω](?![\wäöüα-ω]))/g,
                 "$1$2\u00a0=\u00a0",
