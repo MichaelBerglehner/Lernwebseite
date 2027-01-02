@@ -12,12 +12,13 @@ Diese Dateien machen aus den Inhalten die fertigen Seiten. Oben in jeder Datei s
 | `daten/` | Modul 2.3.1: die Datenwerkstatt, ein Datenbankprogramm mit Tabellen, Formularen, Abfragen, SQL, Berichten und Serienbriefen |
 | `netz/` | Modul 2.5.1: das Netzlabor, eine Simulation von Netzwerken mit Kabeln, WLAN, Switch, Router, DHCP, DNS, Web und E-Mail |
 | `ki/` | Modul 2.7.3: das KI-Labor mit acht Programmen, von Bauernschach bis Bilderkenner. Alles rechnet im Browser, ohne fremde Dienste |
+| `film/` | Modul 2.8.3: das Filmstudio mit acht Programmen vom Kamerakran bis zum Film-Check und die Filmmappe. Alles rechnet im Browser, eigene Videos bleiben auf dem Gerät |
 | `praesentation/` | Modul 1.7: Aufträge in PowerPoint mit Folien-Check, Straßenbahnlinie über den Kacheln |
 | `textverarbeitung/` | Module 1.3, 2.1.1 und 2.3.1: Aufträge in Word mit Word-Check, PDF-Check. Dazu Schaukasten und Tempokurve über den Kacheln von Modul 1.3 |
 | `tabelle/` | Module 2.2.1 und 2.2.2: rechnet wie Excel, liest Excel-Dateien, prüft sie mit dem Excel-Check und zeichnet Datenflussdiagramme und Struktogramme |
 | `bilder/` | Modul 1.5: die Pixakothek mit Museumssaal und Ermittlungsakte über den Kacheln |
 | `rechner/` | Modul 1.8: das Café Kabelsalat mit dem eigenen PC über den Kacheln, Modellrechner, Dateimanager |
-| `geschichten/` | Module 1.4, 1.6, 1.9, 2.1.1, 2.2.1, 2.2.2, 2.3.1, 2.4.1, 2.4.2, 2.4.6, 2.5.1, 2.6.1, 2.7.3, 2.8.4 und 2.8.5: die Vogelpost, die Bienen-AG, der digitale Dschungel, die Eisdiele Kalte Flosse, der Gerichtssaal unterm Apfelbaum, das Leuchtfest an der Isar, die Ermittlungswand der Detektei, die Murmelbahn, das Murmelrennen, das Erfinderwerk, das Netz in der Nordsee, die Reptilienstation, der Übungsplatz der Hundeschule, die Weltraum-AG der Mäuse und der Bau der Erdmännchen über den Kacheln |
+| `geschichten/` | Module 1.4, 1.6, 1.9, 2.1.1, 2.2.1, 2.2.2, 2.3.1, 2.4.1, 2.4.2, 2.4.6, 2.5.1, 2.6.1, 2.7.3, 2.8.3, 2.8.4 und 2.8.5: die Vogelpost, die Bienen-AG, der digitale Dschungel, die Eisdiele Kalte Flosse, der Gerichtssaal unterm Apfelbaum, das Leuchtfest an der Isar, die Ermittlungswand der Detektei, die Murmelbahn, das Murmelrennen, das Erfinderwerk, das Netz in der Nordsee, die Reptilienstation, der Übungsplatz der Hundeschule, Paulas See mit der Leinwand, die Weltraum-AG der Mäuse und der Bau der Erdmännchen über den Kacheln |
 | `zeichnen/` | Modul 2.4.1: rechnet eckige Körper aus und zeichnet Raumbilder, Ansichten und Dreitafelbilder |
 | `projekt/` | Modul 2.8.5: die Projektmappe mit allen Blättern und das Prägewerk für den 3D-Drucker |
 | `produkt/` | Modul 2.4.6: die Produktakte mit allen Blättern und das Plakat |
@@ -211,6 +212,34 @@ Pythia versteht echtes Python, aber ohne Installation und ohne Internet: Alles h
 
 **Zufall:** Wo etwas ausgelost wird, steht bei `daten` eine `saat`. Mit derselben Zahl kommt immer dasselbe heraus. So passen die Lösungen zu den Aufgaben.
 
+## film
+
+| Datei | Aufgabe |
+| --- | --- |
+| `aufgabe.js` | kommt mit der Seite und lädt den Rest erst, wenn jemand eine Kachel mit dem Filmstudio öffnet. Den Rahmen mit Zielen und Tipps stellt `ki/labor.js` |
+| `studio.js` | Helfer für alle Programme: Knöpfe, Ziehen mit Maus und Finger, Dateien herunterladen |
+| `raum.js` | zeichnet einen Raum mit echter Perspektive im Comicstil |
+| `figuren.js` | wer und was im Filmset steht: Axel, Grazia, Adebar, Gerd, Paula, Brunnen, Schloss, Requisiten |
+| `klipps.js` | die zehn Klipps zum „Froschkönig“: wer wann wo steht und was die Kamera macht. Dazu die Randlochung, an der der Film-Check sie erkennt |
+| `klang.js` | rechnet mit Ton: Filter, Pegel, Spektrum, WAV-Dateien, Abspielen, Mikrofon |
+| `klangdaten.js` | wann welches Wort zu hören ist. Kommt aus `erzeuger/klang-2-8-3.py`, bitte nur dort ändern |
+| `kamera.js` | Kamerakran: Einstellungsgrößen, Perspektiven, Bewegungen, Handlungsachse |
+| `pannen.js` | Pannendreh: zehn typische Fehler beim Filmen |
+| `ton.js` | Tonstudio: aussteuern, aufnehmen, schneiden, filtern, mischen |
+| `richtung.js` | Mikrofone und ihre Richtung |
+| `schnitt.js` | Schneidetisch: Klipps ordnen, kürzen, teilen, Übergänge, Text, Musik, Overlay, Export. Dazu Filmanalyse und Kino |
+| `presse.js` | Filmpresse: Ton, Bild und Film pressen, Exportschalter |
+| `check.js` | Film-Check: schaut eine Videodatei an und hakt ab |
+| `klappe.js` | Filmklappe für das Handy: führt durch die Kommandos und zählt die Takes |
+| `mappe.js`, `blaetter.js`, `ausdruck.js` | Filmmappe: Daten und Dateien, die Blätter, die fertige Seite zum Abgeben |
+| `stift.js` | Zeichenfläche für das Storyboard mit Schablonen |
+| `frei.js` | Seite `filmstudio.html`: Reiter, Ideen |
+| `material.js` | Seite `drehmaterial.html`: Klipps, Musik und Geräusche für das eigene Gerät |
+
+**Mikrofon und eigene Videos:** Das Mikrofon geht erst nach einem Klick an und beim Weiterblättern wieder aus. Aufnahmen und Videos bleiben im Arbeitsspeicher, nichts wird verschickt. Wer weiterarbeiten will, sichert am Schneidetisch sein Projekt als Datei.
+
+**Export:** Der Browser nimmt den Film beim Abspielen auf. Chrome, Edge und Safari machen daraus MP4, Firefox und ältere Browser WebM.
+
 ## praesentation
 
 | Datei | Aufgabe |
@@ -288,12 +317,13 @@ Pythia versteht echtes Python, aber ohne Installation und ohne Internet: Alles h
 | `annette.js` | Modul 2.5.1: das wachsende Netz mit 14 Plätzen vom Riff bis München, „Ping!“, das alle angeschlossenen Plätze antworten lässt, und das Praktikumszeugnis |
 | `pythia.js` | Modul 2.6.1: die Reptilienstation mit 14 Terrarien, das Programm `station.py`, „Nachtschicht!“, Eckis Käfersammlung und das Diplom in Schlangensprache |
 | `kilian.js` | Modul 2.7.3: der Übungsplatz der Hundeschule mit 14 Geräten, „Kilian, zeig’s!“, bei dem der Roboterdackel alle gelernten Kunststücke vorführt, und der KI-Hundeführerschein. Merkt sich auf Wunsch auch, welche Aufgaben im KI-Labor gelöst sind |
+| `paula.js` | Modul 2.8.3: der See mit 14 Seerosen, Paula, die vom Ei zum Frosch wächst, „Film ab!“ mit allen Filmstücken, die schon freigeschaltet sind, und die Goldene Seerose. Merkt sich auf Wunsch auch, welche Aufgaben im Filmstudio gelöst sind |
 | `justina.js` | Modul 2.8.4: die Webseite der Mäuse, die mit jeder Stunde ein Stück HTML oder CSS dazubekommt (Knopf `</>` zeigt den Code), die fünf Mäuse mit ihren Wünschen, „Testflug!“ vom Schulhof bis zum Mond und das Diplom |
 | `bau.js` | Modul 2.8.5: der Bau mit 14 Kammern, „Wachwechsel!“ mit vier Erdmännchen, die Tafel mit dem eigenen Projekt und die Urkunde |
 
-**Zeichen leichter oder schwerer verdienen:** In `geschichte.js` steht `GENUG = 0.7`. So viel muss man in einer Stunde lösen, damit sie zählt. Ab wann es die Urkunde gibt, steht in `vogelpost.js`, `bienen.js`, `dschungel.js`, `pola.js`, `wiebke.js`, `hulda.js`, `abe.js`, `annette.js`, `kilian.js` und `justina.js` bei `urkunde` hinter `ab`, in `murmelbahn.js`, `filomena.js`, `edi.js`, `pythia.js` und `bau.js` bei `AB`.
+**Zeichen leichter oder schwerer verdienen:** In `geschichte.js` steht `GENUG = 0.7`. So viel muss man in einer Stunde lösen, damit sie zählt. Ab wann es die Urkunde gibt, steht in `vogelpost.js`, `bienen.js`, `dschungel.js`, `pola.js`, `wiebke.js`, `hulda.js`, `abe.js`, `annette.js`, `kilian.js`, `paula.js` und `justina.js` bei `urkunde` hinter `ab`, in `murmelbahn.js`, `filomena.js`, `edi.js`, `pythia.js` und `bau.js` bei `AB`.
 
-**Was ein Tier am Ende sagt:** In `vogelpost.js` bei `VOEGEL`, in `bienen.js` bei `KACHELN`, in `dschungel.js` bei `TIERE`, in `pola.js` bei `SORTEN` und `GAESTE`, in `wiebke.js` bei `BEWEISE` und `REDEN`, in `hulda.js` bei `RATEN` und `REDEN`, in `abe.js` bei `FUNDE` und `SAETZE`, in `murmelbahn.js` und `filomena.js` bei `TEILE`, in `edi.js` bei `STATIONEN`, in `annette.js` bei `PLAETZE`, in `kilian.js` bei `PLAETZE` und `SAETZE`, in `pythia.js` bei `TERRARIEN`, in `justina.js` bei `NEU`, in `bau.js` bei `KAMMERN`. Dort stehen auch die Zettel am Schwarzen Brett, die Nachrichten an Flo, das Bautagebuch und das Spinnbuch.
+**Was ein Tier am Ende sagt:** In `vogelpost.js` bei `VOEGEL`, in `bienen.js` bei `KACHELN`, in `dschungel.js` bei `TIERE`, in `pola.js` bei `SORTEN` und `GAESTE`, in `wiebke.js` bei `BEWEISE` und `REDEN`, in `hulda.js` bei `RATEN` und `REDEN`, in `abe.js` bei `FUNDE` und `SAETZE`, in `murmelbahn.js` und `filomena.js` bei `TEILE`, in `edi.js` bei `STATIONEN`, in `annette.js` bei `PLAETZE`, in `kilian.js` und `paula.js` bei `PLAETZE` und `SAETZE`, in `pythia.js` bei `TERRARIEN`, in `justina.js` bei `NEU`, in `bau.js` bei `KAMMERN`. Dort stehen auch die Zettel am Schwarzen Brett, die Nachrichten an Flo, das Bautagebuch und das Spinnbuch.
 
 ## zeichnen
 

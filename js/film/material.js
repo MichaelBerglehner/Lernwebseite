@@ -53,7 +53,7 @@
     <section><h2>Musik</h2><p>Findet deine App keine Musik aus „Dateien“? Dann nimm das Video und wähle in der App „Ton aus Video“.</p>
       <ul class="dm-toene">${MUSIK.map(([k, n, a]) => `<li><b>${n}</b><span>${a}</span>${spieler("musik-" + k, n)}<a href="${pfad("musik-" + k, "mp3")}" download="${n}.mp3">MP3</a><a href="${pfad("musik-" + k, "mp4")}" download="Musik ${n}.mp4">Video</a></li>`).join("")}</ul></section>
     <section><h2>Geräusche</h2><ul class="dm-toene kurz">${LAUTE.map(([k, n]) => `<li><b>${n}</b>${spieler("g-" + k, n)}<a href="${pfad("g-" + k, "mp3")}" download="${n}.mp3">MP3</a></li>`).join("")}</ul></section>
-    <section class="dm-recht"><h2>Was darf ich damit machen?</h2><p>Bilder, Musik, Stimmen und Geräusche sind für dieses Modul selbst gemacht. Du darfst sie in jedem Schulfilm verwenden und verändern. Schreib in den Abspann: „Musik: Tümpelstudios, www.herrberglehner.de“.</p></section>`;
+    <section class="dm-recht"><h2>Was darf ich damit machen?</h2><p>Bilder, Musik, Stimmen und Geräusche sind für dieses Modul selbst gemacht. Du darfst sie in jedem Schulfilm verwenden und verändern, auch ohne Namen im Abspann.</p></section>`;
 
   /* ---------- Paket laden ---------- */
   const stand = document.querySelector(".dm-stand");

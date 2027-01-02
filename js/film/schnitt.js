@@ -498,7 +498,7 @@
       q('.sn-leiste [data-tat="spiel"]').innerHTML = `${FILM.symbol("pause")}<span>Pause</span>`;
       if (q(".sn-los")) q(".sn-los").hidden = true;
     }
-    addEventListener("folie", () => raum.closest(".folie")?.hidden && halt());
+    FILM.wennWeg(raum, halt);
 
     /* ---------- Bild für Bild ---------- */
     function male() {

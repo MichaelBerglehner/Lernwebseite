@@ -659,6 +659,11 @@
       };
       mess();
     }
+    // Wer weiterblättert, nimmt nicht heimlich weiter auf
+    FILM.wennWeg(raum, () => {
+      if (band) aufnehmen();
+      KLANG.stille();
+    });
     async function oeffne(f) {
       try {
         if (f.size > 6e7) throw new Error("zu groß");
@@ -1037,10 +1042,12 @@
       band?.P.laut(KLANG.ausDb(Math.min(12, w.regler - 4)));
       zeig();
     });
-    addEventListener(
-      "folie",
-      () => !raum.closest(".folie")?.hidden || (mik?.aus(), (mik = null), KLANG.stille()),
-    );
+    FILM.wennWeg(raum, () => {
+      if (w.laeuft) schluss();
+      mik?.aus();
+      mik = null;
+      KLANG.stille();
+    });
     zeig();
     Object.assign(w, {
       STUFEN,

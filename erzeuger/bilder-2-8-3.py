@@ -374,11 +374,16 @@ def grazia(x, y, k=1, fluegel="ab", schnabel="zu", augen_="auf", traene=False, s
 # ================= Adebar, der Klapperstorch, hält die Klappe =================
 def klappe(x, y, k=1, auf=18, t1="1", t2="1", w=0, titel_="FROSCHKÖNIG"):
     """Filmklappe, Mitte der Tafel im Ursprung, 92 breit"""
-    streif = "".join(f'<path d="M{a} -41H{a + 13}L{a + 5} -29H{a - 8}Z" fill="#fff"/>' for a in range(-36, 46, 26))
-    arm = "".join(f'<path d="M{a} -54H{a + 13}L{a + 21} -42H{a + 8}Z" fill="#fff"/>' for a in range(-46, 40, 26))
+    rand = lambda a: min(a, 46)  # noqa: E731  kein Streifen ragt über die Klappe hinaus
+    streif = "".join(
+        f'<path d="M{a} -41H{rand(a + 13)}L{rand(a + 5)} -29H{a - 8}Z" fill="#fff"/>' for a in range(-36, 46, 26)
+    )
+    arm = "".join(
+        f'<path d="M{a} -54H{rand(a + 13)}L{rand(a + 21)} -42H{a + 8}Z" fill="#fff"/>' for a in range(-46, 40, 26)
+    )
     o = (
         r(-46, -41, 92, 72, "#1c262b", 4, 4.6)
-        + f'<g clip-path="inset(0)">{streif}</g>'
+        + streif
         + r(-46, -41, 92, 12, "none", 2, 4)
     )
     o += L("M-40 -8H40M-13 -8V12M14 -8V12M-40 12H40", 2, "#8fa1aa")
@@ -2377,7 +2382,7 @@ def _():
 
 # ---------- Anschlussfehler: zwei Bilder derselben Szene, sechs Dinge stimmen nicht ----------
 def anschluss(neu):
-    """Was sich ändert, steht mit seiner Stelle in Prozent in modul-2-8-3-projekt.js"""
+    """Was sich ändert, steht mit seiner Stelle in Maßen dieser Zeichnung (390 mal 251) in modul-2-8-3-projekt.js"""
     b = (
         r(0, 0, 390, 251, "#8c6fb0", 0, 0)
         + r(-4, 176, 398, 80, "#d9b384", 0, 4)

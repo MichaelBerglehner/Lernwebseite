@@ -88,5 +88,16 @@ const FILM = (() => {
         ? (n / 1e6).toLocaleString("de-DE", { maximumFractionDigits: n < 1e7 ? 1 : 0 }) + "\u00a0MB"
         : Math.max(1, Math.round(n / 1000)).toLocaleString("de-DE") + "\u00a0kB";
 
-  return { symbol, knopf, zeit, sekunden, passe, ziehe, lade, megabyte };
+  // Ruft f auf, sobald man weiterblättert, die Kachel verlässt oder von vorn anfängt. Dann gehen Mikrofon und Ton aus
+  function wennWeg(raum, f) {
+    let da = false;
+    const uhr = setInterval(() => {
+      const jetzt = raum.isConnected && !raum.closest("[hidden]");
+      if (da && !jetzt) f();
+      da = jetzt;
+      if (!raum.isConnected) clearInterval(uhr);
+    }, 300);
+  }
+
+  return { symbol, knopf, zeit, sekunden, passe, ziehe, lade, megabyte, wennWeg };
 })();

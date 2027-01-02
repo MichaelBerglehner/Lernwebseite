@@ -30,6 +30,7 @@
 | `beispiele-2-6-1.js` | die 14 Beispiele auf der Seite „Python-Werkstatt“ |
 | `modul-2-7-3.js`, `modul-2-7-3-daten.js` | Künstliche Intelligenz (Sitz, Platz, KI!), 14 Kacheln. In der ersten Datei stehen die Kacheln 1 bis 7, in der zweiten 8 bis 14 |
 | `modul-2-8-1.js` | Computergrafik, 14 Kacheln |
+| `modul-2-8-3.js`, `modul-2-8-3-projekt.js` | Audio und Video (Sei kein Frosch!), 14 Kacheln. In der ersten Datei stehen die Kacheln 1 bis 8, in der zweiten 9 bis 14 mit dem eigenen Film |
 | `modul-2-8-4.js` | Webdesign (Justina will zum Mond), 14 Kacheln und die Probeprüfung |
 | `modul-2-8-5.js` | IT-Projekt (Vier im Bau), 14 Kacheln |
 | `auftraege-2-8-5.js` | die neun Projekte zur Auswahl in Modul 2.8.5: Ziele, Pakete für den Plan, Bauhilfe und Vorlagen |
@@ -84,6 +85,9 @@ Die Zeiten bei `min` ergeben zusammen etwa 45 Minuten. Zusätzliches für Schnel
 | `python` | Aufgabe in der Python-Werkstatt | `stufen`, siehe unten |
 | `netz` | Aufgabe im Netzlabor | `netz`, `ziele` und `loesung`, siehe unten |
 | `daten` | Aufgabe in der Datenwerkstatt | `bank`, `teile`, `ziele` und `loesung`, siehe unten |
+| `ki` | Aufgabe im KI-Labor | `programm`, `daten`, `ziele` und `loesung`, siehe unten |
+| `dreh` | Aufgabe im Filmstudio | `programm`, `daten`, `ziele` und `loesung`, siehe unten |
+| `filmmappe` | ein Blatt der Filmmappe | `mappe` mit dem Namen des Blatts, siehe unten |
 | `planer` | Struktogramm zusammensetzen | `loesung` als Python-Programm, dazu `text` und auf Wunsch `falsch` |
 | `tippen` | Level zum Tippen | `level`, `runden`, `ziel`, siehe unten |
 | `probetest` | Übung für den Tipptest | `level`, `text`, `minuten` |
@@ -230,6 +234,30 @@ Alle weiteren Angaben stehen oben in [`aufgabe.js`](../../js/netz/aufgabe.js) un
 Alle Angaben stehen noch einmal kurz in [`aufgabe.js`](../../js/ki/aufgabe.js).
 
 `python3 tests/modul-2-7-3.py loesungen` baut jede Lösung ein und meldet, wenn ein Ziel damit nicht erreicht wird. `node tests/ki.js` rechnet die Programme selbst nach. Beides dauert nur kurz.
+
+## Aufgabe im Filmstudio ändern
+
+```js
+{ art: "dreh", titel: "Gerd läuft durchs Bild", min: 6, programm: "schnitt", text: "<p>Mitten im Gespräch sucht Gerd das Klo.</p>",
+  daten: { start: [["deal", 0, 10]], werkzeuge: ["kuerzen", "teilen", "loeschen"] },
+  ziele: [
+    { t: "Schneide Gerd heraus.", wenn: w => w.muell("Gerd") < 0.1, woran: w => `Noch ${w.muell("Gerd")} Sekunden Gerd.`, tipp: "Erst teilen, dann löschen." },
+    { t: "Warum kann man Gerd nicht einfach am Rand wegziehen?", frage: ["Weil er zu schwer ist", "*Weil er in der Mitte läuft"] },
+  ],
+  loesung: w => w.setzeFilm({ bild: [["deal", 0.3, 3.9], ["deal", 6.5, 9.8]] }),
+},
+```
+
+- `programm`: eines von acht Programmen: `kamera` (Kamerakran), `ton` (Tonstudio), `richtung` (Mikrofone), `schnitt` (Schneidetisch), `presse` (Filmpresse), `klappe` (Filmklappe), `pannen` (Pannendreh) und `check` (Film-Check).
+- `daten`: die Einstellungen. Was ein Programm versteht, steht oben in seiner Datei in [`js/film/`](../../js/film) bei „daten“.
+- `["deal", 0, 10]` ist ein Klipp mit Anfang und Ende in Sekunden. Die zehn Klipps heißen `brunnen`, `kugel`, `weint`, `quak`, `deal`, `flucht`, `tuer`, `teller`, `wurf` und `doch`.
+- `ziele` und `loesung`: genau wie im KI-Labor.
+
+`python3 tests/modul-2-8-3.py loesungen` baut jede Lösung ein und meldet, wenn ein Ziel damit nicht erreicht wird. `node tests/film.js` rechnet Klipps, Ton und alle Zahlen in den Aufgaben nach. Beides dauert nur kurz.
+
+## Blätter der Filmmappe
+
+`{ art: "filmmappe", titel: "Storyboard", min: 25, mappe: "board", daten: { bilder: 6 } }` zeigt ein Blatt der Filmmappe. Es gibt `idee`, `buch` (Drehbuch), `board` (Storyboard), `plan` (Drehplan), `recht` (Rechte), `test` (Testpublikum), `ende` (Rückblick) und `blick` (Überblick). Die Zahlen bei `daten` sagen, wie viel ausgefüllt sein muss, zum Beispiel sechs Bilder oder mit `szenen: 1` eine Szene. Die Fragen auf den Blättern stehen in [`js/film/blaetter.js`](../../js/film/blaetter.js).
 
 ## Level zum Tippen ändern
 

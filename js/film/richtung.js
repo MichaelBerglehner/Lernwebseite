@@ -139,7 +139,7 @@
         q('[data-tat="hoer"]').innerHTML = `${FILM.symbol("stopp")}<span>Stopp</span>`;
         male();
       }
-      addEventListener("folie", () => raum.closest(".folie")?.hidden && halt());
+      FILM.wennWeg(raum, halt);
       raum.addEventListener("click", e => {
         const k = e.target.closest("button");
         if (k?.dataset.art) {

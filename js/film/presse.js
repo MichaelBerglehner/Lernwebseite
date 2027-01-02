@@ -248,6 +248,7 @@
         const s = Math.round((d.hoer || 3.2) * KLANG.RATE);
         const y = KLANG.grob(w.y.slice(0, s), w.rate, w.bit);
         KLANG.spiele([y]);
+        FILM.wennWeg(raum, KLANG.stille);
         const was = `${w.rate}/${w.bit}`;
         if (!w.gehoert.includes(was)) w.gehoert.push(was);
       }

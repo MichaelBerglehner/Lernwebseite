@@ -12,6 +12,7 @@ python3 tests/modul-2-8-3.py hand        nur das Filmstudio von Hand
 python3 tests/modul-2-8-3.py spiele      nur die Spiele
 python3 tests/modul-2-8-3.py mappe       nur die Filmmappe
 python3 tests/modul-2-8-3.py check       nur der Film-Check
+python3 tests/modul-2-8-3.py stille      geht der Ton aus, sobald man die Seite verlässt?
 python3 tests/modul-2-8-3.py frei        nur filmstudio.html und drehmaterial.html
 python3 tests/modul-2-8-3.py bilder 9    dazu Bilder vom Anfang und vom Ende in /tmp/w/m283/test
 python3 tests/modul-2-8-3.py 1024x690    anderer Bildschirm
@@ -34,7 +35,7 @@ WAS = sys.argv[1:]
 BILDER = "bilder" in WAS
 KAPITEL = [int(x) for x in WAS if x.isdigit()] or list(range(1, 15))
 B, H = next((map(int, x.split("x")) for x in WAS if re.fullmatch(r"\d+x\d+", x)), (1180, 740))
-ALLES = ["texte", "loesungen", "hand", "spiele", "mappe", "check", "frei"]
+ALLES = ["texte", "loesungen", "hand", "spiele", "mappe", "check", "stille", "frei"]
 TEILE = [t for t in ALLES if t in WAS] or (ALLES[:4] if any(x.isdigit() for x in WAS) else ALLES)
 ORT = "/tmp/w/m283/test"
 os.makedirs(ORT, exist_ok=True)
@@ -333,8 +334,30 @@ def h3_3(l):
     l.antworte(2)
 
 
+# Merkt sich jedes Mikrofon, das die Seite einschaltet
+MIKRO = """() => { const M = navigator.mediaDevices, alt = M.getUserMedia.bind(M); window.MIKROS = [];
+  M.getUserMedia = async o => { const s = await alt(o); MIKROS.push(s); return s; }; }"""
+AN = "MIKROS.flatMap(s => s.getTracks()).filter(t => t.readyState == 'live').length"
+
+
+def blaettere_weg(l, knopf):
+    """Mikrofon an, dann weiterblättern: Es muss ausgehen"""
+    l.s.evaluate(MIKRO)
+    hier = l.s.evaluate("location.hash")
+    l.tat(knopf)
+    l.s.wait_for_timeout(700)
+    pr(l.wo + ": Mikrofon ist an", l.s.evaluate(AN) == 1, l.s.evaluate(AN))
+    l.s.evaluate("location.hash = '10-i-i283-1/1'")
+    l.s.wait_for_timeout(700)
+    pr(l.wo + ": nach dem Weiterblättern ist es aus", l.s.evaluate(AN) == 0, l.s.evaluate(AN))
+    l.s.goto("about:blank")
+    l.s.goto(l.s.adresse + hier)
+    l.s.wait_for_function("document.querySelector('.folie:not([hidden]) .ki')?.w")
+
+
 def h3_6(l):
     """Chromium piept anstelle eines Mikrofons: Man hört etwas, die Anzeige muss sich bewegen"""
+    blaettere_weg(l, "los")
     l.tat("los")
     l.s.wait_for_timeout(1600)
     pr(
@@ -362,6 +385,7 @@ def sichern(l, endung=".wav"):
 
 
 def h3_7(l):
+    blaettere_weg(l, "auf")
     aufnehmen(l)
     l.ziel(1)
     pr(l.wo + ": etwa so lang wie gesprochen", 1.2 < l.js("return w.dauer()") < 5, l.js("return w.dauer()"))
@@ -1013,6 +1037,29 @@ def check(s, u):
     pr("Film-Check am Ende: zu kurz wird bemerkt", any("kurz" in json.dumps(p, ensure_ascii=False).lower() or p["k"] == "laenge" and not p["ok"] for p in L.values()), L)  # fmt: skip
 
 
+# ---------- Geht der Ton aus? ----------
+TOENE = """() => { window.TOENE = new Set(); const P = AudioBufferSourceNode.prototype, a = P.start, b = P.stop;
+  P.start = function (...x) { TOENE.add(this); this.addEventListener('ended', () => TOENE.delete(this)); return a.apply(this, x); };
+  P.stop = function (...x) { if (!x.length || x[0] <= this.context.currentTime) TOENE.delete(this); return b.apply(this, x); }; }"""
+
+
+def stille(s, u):
+    """Beim Weiterblättern, beim Wechsel der Kachel und auf der Übersicht muss Ruhe sein"""
+    for a, k in (("1/9", "spiel"), ("3/2", "hoer"), ("3/3", "los"), ("4/2", "spiel"), ("5/2", "spiel"), ("7/2", "hoer")):  # fmt: skip
+        for ziel in ("weiter", "10-i-i283-1/1", "10-i-i283"):
+            s.goto("about:blank")
+            s.goto(f"{u}#10-i-i283-{a}")
+            s.wait_for_function("document.querySelector('.folie:not([hidden]) .ki')?.w")
+            s.wait_for_timeout(900)
+            s.evaluate(TOENE)
+            s.locator(f'.folie:not([hidden]) [data-tat="{k}"]:not(.sn-los)').first.click()
+            s.wait_for_timeout(700)
+            an = s.evaluate("TOENE.size")
+            s.locator(".vor").click() if ziel == "weiter" else s.evaluate("h => { location.hash = h }", ziel)
+            s.wait_for_timeout(700)
+            pr(f"Ton geht aus: {a}, dann {ziel}", an and not s.evaluate("TOENE.size"), [an, s.evaluate("TOENE.size")])
+
+
 # ---------- Die Seiten filmstudio.html und drehmaterial.html ----------
 def frei(s, u):
     wo = "Filmstudio ohne Aufgabe"
@@ -1096,7 +1143,7 @@ with sync_playwright() as p:
     s.on("pageerror", lambda e: fehler.append(str(e) + str(e.stack)[:300]))
     s.on("console", lambda m: m.type == "error" and fehler.append(m.text))
     u0 = server()
-    u = u0 + "informatik.html"
+    u = s.adresse = u0 + "informatik.html"
     s.goto(u)
     if "texte" in TEILE:
         klagen = [x for x in angaben(s, "i283", SPIELE) if not x.endswith("nichts in Excel")] + s.evaluate(STUDIO)
@@ -1150,7 +1197,7 @@ with sync_playwright() as p:
             fehler.clear()
     if "spiele" in TEILE:
         spiele(s, u + "#10-i-i283", "i283", KAPITEL, Spiel, fehler, ORT)
-    for teil, f, adresse in (("mappe", mappe, u), ("check", check, u), ("frei", frei, u0)):
+    for teil, f, adresse in (("mappe", mappe, u), ("check", check, u), ("stille", stille, u), ("frei", frei, u0)):
         if teil in TEILE:
             try:
                 f(s, adresse)
