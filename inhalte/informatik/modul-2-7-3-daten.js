@@ -465,7 +465,7 @@ THEMEN.i273.kapitel.push(
           ["Nach einer Frage steht in der Gruppe „ja“ 5-mal klaut und 2-mal brav, in der Gruppe „nein“ 1-mal klaut und 6-mal brav. Wie viele Fehler bleiben?", "3~drei", "2 in der ersten Gruppe, 1 in der zweiten."],
           ["Training 100 %, Test 62 %. Wie nennt man das?", ["*Überanpassung", "Unteranpassung", "ein gutes Modell"], "Auswendig gelernt wie August."],
           ["In 20 Koffern ist Wurst. Kilian meldet 15 davon. Wie groß ist seine Trefferquote in Prozent?", "§75|%", "15 : 20 = 0,75"],
-          ["Alle Wölfe im Trainingsalbum stehen im Schnee. Wie heißt das Problem?", "Bias|Verzerrung|Voreingenommenheit", "Die Auswahl der Bilder ist schief."],
+          ["Alle Wölfe im Trainingsalbum stehen im Schnee. Wie heißt das Problem?", "Bias~Verzerrung~Voreingenommenheit", "Die Auswahl der Bilder ist schief."],
           ["Ein Neuron hat die Gewichte 2 und −3, die Schwelle ist 1. Beide Eingänge sind an. Feuert es?", ["ja", "*nein"], "2 + (−3) = −1, das ist kleiner als 1."],
           ["Ein Sprachmodell nennt dir ein Buch, das es nicht gibt. Wie heißt das?", ["Filterblase", "*Halluzination", "Turing-Test"], "Es klingt richtig, ist aber erfunden. Deshalb immer nachprüfen."],
         ],
