@@ -2,12 +2,18 @@
    eine aus, dann geht es Schritt für Schritt (mit folien.js).
 
    Die Aufgaben stehen in inhalte/pruefungen/mathe-1 und mathe-2-3, eine Datei für jede Kachel. Dort steht auch,
-   wie eine Aufgabe aufgebaut ist.
+   wie eine Aufgabe aufgebaut ist. Die Seite jahrgangsstufentest.html zeigt ihre Kacheln genauso, die Aufgaben dazu stehen
+   in inhalte/mathe/jahrgangsstufentest-8.
    Adressen zum Verlinken: #m2-3 = Auswahl in Kachel 3, #m2-3-7 = Aufgabe 7, #m2-3-7/4 = Schritt 4 davon
 
    AUSWAHL.zeige(P, L, i)                 Auswahl der Kachel i (gezählt ab 0) aus der Liste L der Prüfung P
    AUSWAHL.aufgabe(P, L, i, n, schritt)   Aufgabe n (gezählt ab 0)
    AUSWAHL.fahnen(P, i, t)                wie viele Aufgaben der Kachel fertig sind
+   AUSWAHL.stand("m8-0-2025")             Liste (Set), die mit dem Häkchen genauso gemerkt wird wie die Fahnen
+   AUSWAHL.merken(ja), AUSWAHL.merkt()    Häkchen setzen oder wegnehmen, ist es gesetzt?
+
+   Hat eine Kachel videos: [[Name, Nummer bei YouTube, Länge], ...], öffnet ein Knopf sie in einem Fenster
+   (js/mathe/videofenster.js).
 
    Für jede fertige Aufgabe gibt es eine Fahne. Gespeichert wird nur, wenn man es ankreuzt. */
 // Die Kacheln: jede Datei in inhalte/pruefungen/mathe-1 und mathe-2-3 fügt ihre eigene hinzu
@@ -45,12 +51,17 @@ const AUSWAHL = (() => {
     }
   }
 
-  // Ein Set, das jeden neuen Schritt gleich mitschreibt, wenn das Häkchen gesetzt ist
+  // Ein Set, das jede Änderung gleich mitschreibt, wenn das Häkchen gesetzt ist
   class Stand extends Set {
     add(x) {
       super.add(x);
       if (merkt) schreib();
       return this;
+    }
+    delete(x) {
+      const da = super.delete(x);
+      if (merkt) schreib();
+      return da;
     }
   }
 
@@ -198,10 +209,11 @@ const AUSWAHL = (() => {
       return `<section class="s-${wort.toLowerCase()}"><h2>${berge(gipfel)}${wort}</h2><ol start="${N[0] + 1}">${N.map(karte).join("")}</ol></section>`;
     }).join("");
 
-    haupt.innerHTML = `<div class="a-karte"><div class="a-links"><img src="${esc(t.bild)}" alt=""><p class="a-titel" aria-hidden="true">${i + 1}: ${t.titel}</p><p>${t.start}</p><p><b>Du brauchst:</b> ${t.material}</p><div class="a-knoepfe">${offen < 0 ? "" : `<a class="a-los" href="#${name(P, i, offen)}">${neu ? "Los geht’s mit" : "Weiter mit"} Aufgabe ${offen + 1}</a>`}<button type="button" class="nachschlagen">Das hilft dir</button></div></div>
+    haupt.innerHTML = `<div class="a-karte"><div class="a-links"><img src="${esc(t.bild)}" alt=""><p class="a-titel" aria-hidden="true">${i + 1}: ${t.titel}</p><p>${t.start}</p><p><b>Du brauchst:</b> ${t.material}</p><div class="a-knoepfe">${offen < 0 ? "" : `<a class="a-los" href="#${name(P, i, offen)}">${neu ? "Los geht’s mit" : "Weiter mit"} Aufgabe ${offen + 1}</a>`}<div><button type="button" class="nachschlagen">Das hilft dir</button>${t.videos ? '<button type="button" class="nachschlagen a-film">Videos</button>' : ""}</div></div></div>
   <div class="a-stufen">${stufen}</div>
   <div class="a-unten"><p>${offen < 0 ? "Alle zehn Fahnen stehen. Diese Kachel kannst du!" : neu ? "Drei bis vier Aufgaben füllen eine Unterrichtsstunde." : `Du hast ${fahnen(P, i, t)} von ${R.length} Fahnen.`}</p><label><input type="checkbox"${merkt ? " checked" : ""}> Fahnen auf meinem eigenen Gerät merken</label></div></div>`;
     haupt.querySelector(".nachschlagen").onclick = () => nachschlagen(t);
+    if (t.videos) haupt.querySelector(".a-film").onclick = () => VIDEOFENSTER.thema(t);
     haupt.querySelector(".a-unten input").onchange = e => {
       e.target.checked = merken(e.target.checked);
     };
@@ -244,5 +256,5 @@ const AUSWAHL = (() => {
     );
   }
 
-  return { zeige, aufgabe, fahnen, teile };
+  return { zeige, aufgabe, fahnen, teile, stand, merken, merkt: () => merkt };
 })();

@@ -38,6 +38,7 @@ Die Seiten selbst liegen hier oben:
 | [`informatik.html`](informatik.html) | Informatik |
 | [`spiele.html`](spiele.html) | Lernspiele |
 | [`pruefungen.html`](pruefungen.html) | Abschlussprüfungen |
+| [`jahrgangsstufentest.html`](jahrgangsstufentest.html) | Jahrgangsstufentest Mathematik in Klasse 8 II/III: Termin, echte Tests seit 2017 mit Lösungen und Videos, Übungsaufgaben. Der Link ist die Kachel „0: Jahrgangsstufentest“ in Mathematik, Klasse 8. |
 | [`werkstatt.html`](werkstatt.html) | Blockwerkstatt, Python-Werkstatt, Netzlabor, Datenwerkstatt, KI-Labor, Vektorwerkstatt, Pixelwerkstatt und Webwerkstatt zum freien Arbeiten |
 | [`blockwerkstatt.html`](blockwerkstatt.html) | Blockwerkstatt ohne Aufgabe: Ardubot, Strand, Disco und Schnecke |
 | [`pythonwerkstatt.html`](pythonwerkstatt.html) | Python-Werkstatt ohne Aufgabe: 14 Beispiele zum Umbauen, eigene Programme als Link verschicken, Struktogramme zeichnen |
@@ -115,6 +116,7 @@ Die Seiten selbst liegen hier oben:
 | Alle Stunden zu „Natürliche Zahlen“ in Klasse 5, Inseln und Crew | [`inhalte/mathe/klasse-5-natuerliche-zahlen.js`](inhalte/mathe/klasse-5-natuerliche-zahlen.js) |
 | Übungen mit drei Stufen in Mathematik | [`js/mathe/`](js/mathe): `uebungen-5-nat.js`, eine Datei je Lernbereich |
 | Welcher Lernbereich kommt in welcher Klasse? | [`inhalte/mathe/klassen.js`](inhalte/mathe/klassen.js) |
+| Jahrgangsstufentest in Klasse 8: Termin, neuer Test, Erklärungen | [`inhalte/mathe/jahrgangsstufentest-8/tests.js`](inhalte/mathe/jahrgangsstufentest-8/tests.js) |
 | Übungsaufgaben für die Abschlussprüfungen | [`inhalte/pruefungen/`](inhalte/pruefungen): Ordner `mathe-1` und `mathe-2-3`, für IT `training-it.js` |
 | Aufgaben im 10-Minuten-Training | [`js/spiele/aufgaben.js`](js/spiele/aufgaben.js) |
 | Ein Spiel ausblenden | [`spiele.html`](spiele.html): die Zeile mit seinem Namen löschen |

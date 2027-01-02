@@ -11,6 +11,7 @@ Mit diesen Programmen hat Claude die Bilder, Arbeitsblätter, Excel-Dateien und 
 | `training-mathe/m1-….py`, `m2-….py` | Üben für die Mathematikprüfung, eine Datei je Kachel, mit allen Zeichnungen. `gemeinsam.py` enthält die Helfer. |
 | `mathe-figuren.py` | Die Crew in Mathematik, Klasse 5 und 6: Alba Tross, Deka und Ham Ster in je vier Haltungen |
 | `mathe-bilder-5.py` | Mathematik, Klasse 5: Seekarte, Kutter, Muscheln, Beutel, Kisten und die Bilder der Kacheln. Braucht `mathe-figuren.py` als Baukasten. Mit Namen dahinter nur diese Bilder. |
+| `bilder-mathe-jahrgangsstufentest.py` | Bilder zum Jahrgangsstufentest: Kachel in Klasse 8 und Bilder der Themen |
 | `training-it….py` | IT-Training mit Zeichnungen |
 | `bilder-….py` | Bilder der Kacheln und Zeichnungen |
 | `lernpakete.py`, `lernpaket/` | Lernpakete für ByCS im Ordner [`lernpakete/`](../lernpakete): kleine ZIP-Dateien, die ein Modul im ByCS-Kurs öffnen und dort den Stand speichern |
