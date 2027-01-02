@@ -682,6 +682,45 @@
   }
 }
 
+/* Tablet quer: Die Spalte rechts ist schmal, Bilder und Kästchen werden etwas kleiner */
+@media (min-width: 900px) and (max-width: 1249px) {
+  .ma-punktform .ma-punktrechnung {
+    --k: min(38px, calc(45vw / var(--n)));
+  }
+
+  :is(.ma-frage, .ma-ort) > .ma-bild > .ma-punktrechnung {
+    --k: 30px;
+  }
+
+  .ma-korb {
+    flex: 1 1 200px;
+    width: auto;
+    max-width: 290px;
+    padding-inline: 12px;
+  }
+
+  .ma-kacheln {
+    grid-template-columns: repeat(var(--n), 29px);
+  }
+
+  .ma-kacheln i {
+    height: 29px;
+  }
+}
+
+/* Hier stehen die Regler unter dem Palmenfeld, also beide in einer Zeile */
+@media (min-width: 900px) and (max-width: 1139px) {
+  .ma-schnitte {
+    grid-template-columns: repeat(2, auto);
+    justify-content: start;
+    gap: 8px 22px;
+  }
+
+  .ma-schnitte input {
+    width: 200px;
+  }
+}
+
 /* Dasselbe, aber breit genug: links steht die Rechnung, rechts daneben Frage, Antworten und Rückmeldung */
 @media (min-width: 1250px) and (max-height: 720px),
   (min-width: 1250px) and (min-aspect-ratio: 19/10) {

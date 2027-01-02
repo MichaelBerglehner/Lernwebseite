@@ -646,7 +646,7 @@
     erg ??= summe(F);
     const u = runde1(a) * runde1(b);
     return {
-      f: "Ham Ster hat sich verrechnet. Was ist passiert?",
+      f: "Was hat Ham Ster hier falsch gemacht?",
       b: PUNKT.malbild(a, b, { falsch: F, erg }),
       ...fest(Object.values(FEHLER), FEHLER[art]),
       h: {
