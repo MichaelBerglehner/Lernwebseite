@@ -1,7 +1,8 @@
-"""Kachelbilder für den Jahrgangsstufentest in Klasse 8 (bilder/mathe/jst-*.svg).
+"""Kachelbilder zu „0: Grundwissen“ (bilder/mathe/jst-*.svg und gwt-*.svg).
 
-Die Hälfte der Themen hat in Klasse 7 schon ein Bild, hier entstehen nur die vier neuen: die Kachel selbst, Gleichungen,
-Winkel, Prozent und Zinsen. Gezeichnet wird mit den Helfern aus bilder-mathe-klasse-6-bis-10.py.
+Jahrgangsstufentest in Klasse 6 und 8, Grundwissentest in Klasse 7 und 9. Die meisten Themen darin haben schon ein Bild aus den
+Lernbereichen, hier entstehen nur die übrigen: die vier Kacheln selbst, Gleichungen, Winkel, Prozent und Zinsen. Gezeichnet wird mit
+den Helfern aus bilder-mathe-klasse-6-bis-10.py.
 """
 from ort import *  # noqa: F403
 
@@ -19,27 +20,37 @@ def bleistift(x, y, w, s=1.0):
 
 
 # ---------- Die Kachel: Testblatt mit Nummern links und Punkten rechts, Stoppuhr, Bleistift ----------
-b = W("#ffdf9e") + P("M0 214Q190 196 390 220V251H0Z", "#f3c56f", 0)
-blatt = '<rect x="-96" y="-88" width="192" height="206" rx="4" fill="#fff" stroke="#111" stroke-width="4"/>'
-blatt += '<rect x="-84" y="-76" width="168" height="30" fill="#c9ced1"/>' + txt(0, -54, "Jahrgangsstufentest", 15.5)
-for i, (n, y) in enumerate((("1", -36), ("2", 14), ("3", 64))):
-    blatt += f'<rect x="-84" y="{y}" width="26" height="42" fill="#c9ced1"/>' + txt(-71, y + 27, n, 20)
-    blatt += f'<rect x="52" y="{y + 3}" width="34" height="24" fill="#fff" stroke="#111" stroke-width="2"/>'
-blatt += txt(-3, -8, "2³ · 2² = 32", 15.5, BLAU)
-blatt += L("M-46 50H-2L-16 22ZM-2 50H30", 3) + P("M-34 50A13 13 0 0 0-38 39", "none", 2.5, ROT)
-blatt += L("M-46 82H30M-46 96H10", 3, "#9aa7b0")
-blatt += L("M60-20l7 9 15-20M60 30l7 9 15-20", 5.5, ROT)
-b += f'<g transform="translate(142 152) rotate(-5)">{blatt}</g>'
-# Stoppuhr mit 45 Minuten
-uhr = P("M-9-66H9V-52H-9Z", "#5d6b75", 3.5) + P("M-15-78H15V-66H-15Z", "#8b98a1", 3.5)
-uhr += f'<g transform="rotate(42)">{P("M-6-64H6V-52H-6Z", "#8b98a1", 3.5)}</g>' + ci(0, 0, 54, "#5d6b75", 4) + ci(0, 0, 43, "#fff", 3)
-uhr += P("M0 0V-43A43 43 0 1 1-43 0Z", "#ffb3a8", 0) + ci(0, 0, 43, "none", 3) + "".join(
-    f'<g transform="rotate({g})">{L("M0-41V-35", 3)}</g>' for g in range(0, 360, 30)
-)
-uhr += txt(0, 15, "45", 42)
-b += f'<g transform="translate(316 146) scale(1.18)">{uhr}</g>'
-b += bleistift(196, 216, 112, 0.95)
-save("jst-8", b)
+def testblatt(name, titel, himmel, tisch, rechnung, figur, groesse=15.5):
+    "figur: Zeichnung zur zweiten Aufgabe"
+    b = W(himmel) + P("M0 214Q190 196 390 220V251H0Z", tisch, 0)
+    blatt = '<rect x="-96" y="-88" width="192" height="206" rx="4" fill="#fff" stroke="#111" stroke-width="4"/>'
+    blatt += '<rect x="-84" y="-76" width="168" height="30" fill="#c9ced1"/>' + txt(0, -54, titel, 15.5)
+    for i, (n, y) in enumerate((("1", -36), ("2", 14), ("3", 64))):
+        blatt += f'<rect x="-84" y="{y}" width="26" height="42" fill="#c9ced1"/>' + txt(-71, y + 27, n, 20)
+        blatt += f'<rect x="52" y="{y + 3}" width="34" height="24" fill="#fff" stroke="#111" stroke-width="2"/>'
+    blatt += txt(-3, -8, rechnung, groesse, BLAU) + figur
+    blatt += L("M-46 82H30M-46 96H10", 3, "#9aa7b0")
+    blatt += L("M60-20l7 9 15-20M60 30l7 9 15-20", 5.5, ROT)
+    b += f'<g transform="translate(142 152) rotate(-5)">{blatt}</g>'
+    # Stoppuhr mit 45 Minuten
+    uhr = P("M-9-66H9V-52H-9Z", "#5d6b75", 3.5) + P("M-15-78H15V-66H-15Z", "#8b98a1", 3.5)
+    uhr += f'<g transform="rotate(42)">{P("M-6-64H6V-52H-6Z", "#8b98a1", 3.5)}</g>' + ci(0, 0, 54, "#5d6b75", 4) + ci(0, 0, 43, "#fff", 3)
+    uhr += P("M0 0V-43A43 43 0 1 1-43 0Z", "#ffb3a8", 0) + ci(0, 0, 43, "none", 3) + "".join(
+        f'<g transform="rotate({g})">{L("M0-41V-35", 3)}</g>' for g in range(0, 360, 30)
+    )
+    uhr += txt(0, 15, "45", 42)
+    b += f'<g transform="translate(316 146) scale(1.18)">{uhr}</g>'
+    b += bleistift(196, 216, 112, 0.95)
+    save(name, b)
+
+
+testblatt("jst-8", "Jahrgangsstufentest", "#ffdf9e", "#f3c56f", "2³ · 2² = 32", L("M-46 50H-2L-16 22ZM-2 50H30", 3) + P("M-34 50A13 13 0 0 0-38 39", "none", 2.5, ROT))
+# Klasse 6: Zahlengerade
+testblatt("jst-6", "Jahrgangsstufentest", "#cdeafa", "#a9d6ea", "4 · (9 + 6) = 60", L("M-50 40H38M30 34L39 40 30 46", 3) + "".join(L(f"M{x} 34V46", 2.5) for x in range(-42, 30, 12)) + P("M-18 20V31M-22 27L-18 32-14 27", "none", 2.8, ROT), 14)
+# Klasse 7: Parallelogramm mit Höhe
+testblatt("gwt-7", "Grundwissentest", "#d9f0cf", "#b5dca4", "½ + ¼ = ¾", P("M-46 52H8L28 24H-26Z", "#cfe6f5", 3) + L("M-20 25V51", 2.4, ROT))
+# Klasse 9: Gerade im Koordinatensystem
+testblatt("gwt-9", "Grundwissentest", "#e6dcfa", "#cdbdf0", "(x + 3)² = …", L("M-44 46H28M-18 56V16", 2.6) + L("M-38 54L20 20", 3.2, BLAU))
 
 # ---------- Gleichungen: Waage im Gleichgewicht, zwei Kisten x und 3 links, 9 rechts ----------
 b = W("#dff3e6") + waage(0, lambda x, y: kiste(x - 24, y) + kiste(x + 14, y) + "", lambda x, y: gew(x - 17, y, "5") + gew(x + 17, y, "3"))

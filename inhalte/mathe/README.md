@@ -7,6 +7,7 @@
 | `klasse-5-natuerliche-zahlen.js` | Klasse 5, Natürliche Zahlen: 41 Kacheln mit allen Unterrichtsstunden, dazu die Seekarte „Kurs Unendlich“ |
 | `klasse-8-dreiecke-vierecke.js` | Klasse 8 II/III, Dreiecke und Vierecke: 14 Kacheln mit denselben Nummern wie im Unterricht, 1.1 bis 1.14. Wird erst geladen, wenn jemand den Lernbereich öffnet |
 | `klasse-8-terme-gleichungen.js` | Klasse 8 II/III, Terme und Gleichungen: 17 Kacheln mit 22 Stunden, 3.1 bis 3.17, dazu der Pausenhof, der mit jedem Stern weiter wächst. Ganz oben steht, wie man Terme und Gleichungen schreibt |
+| `jahrgangsstufentest-6/` | Jahrgangsstufentest in Klasse 6, aufgebaut wie der für Klasse 8 |
 | `jahrgangsstufentest-8/` | Jahrgangsstufentest in Klasse 8 II/III. `tests.js`: Termin, Notenschlüssel und die echten Tests seit 2017 mit einer Erklärung zu jeder Aufgabe. `1-potenzen.js` bis `9-daten.js`: neun Kacheln zum Üben mit je zehn Aufgaben |
 
 Kommt ein Lernbereich in mehreren Klassen vor, steht er in der Datei der niedrigsten Klasse. Darüber steht dann zum Beispiel `// auch in Klasse 9`.
@@ -64,13 +65,13 @@ Ein ausgebauter Lernbereich wie `klasse-5-natuerliche-zahlen.js` besteht aus Kac
 
 ## Jahrgangsstufentest: neuer Termin, neuer Test
 
-Alles steht in `jahrgangsstufentest-8/tests.js`, die Erklärung dazu ganz oben in der Datei.
+Alles steht in `tests.js` im Ordner `jahrgangsstufentest-6/` oder `jahrgangsstufentest-8/`, die Erklärung dazu ganz oben in der Datei.
 
-- **Termin:** Bei `termin` steht zuerst nur der Monat, zum Beispiel `"2027-09"`. Steht der Tag fest, schreibst du ihn dazu: `"2027-09-28"`. Dann zählt die Seite die Tage herunter.
+- **Termin:** Bei `termin` steht zuerst nur der Monat, zum Beispiel `"2027-09"`. Steht der Tag fest, schreibst du ihn dazu: `"2027-09-28"`. Dann zählt die Seite die Tage herunter. Bei `zuletzt` steht der Tag vom letzten Test.
 - **Neuer Test im Herbst:** Das ISB stellt ihn nach dem Termin ins Netz. Den Block vom letzten Jahr kopieren, darüber einfügen und Jahr, Dateinamen und Aufgaben anpassen. Am einfachsten macht das Claude.
 - Die Aufgaben des ISB werden nur verlinkt, nicht kopiert. Die Erklärungen und die Übungsaufgaben sind selbst geschrieben, mit eigenen Zahlen.
 - **Übungsaufgabe ändern:** Die neun Kacheln sind aufgebaut wie die Übungen für die Abschlussprüfungen. Die Schreibweisen stehen in der [Anleitung dort](../pruefungen/README.md).
-- **Anderes Lernvideo:** Jede Kachel hat eine Liste `videos` mit Name, Kennung bei YouTube und Länge.
+- **Anderes Lernvideo:** Jede Kachel hat eine Liste `videos` mit Name, Kennung bei YouTube und Länge. Ist das Video nicht von „Lernen - Leicht gemacht“, steht der Kanal dahinter.
 
 ## Eigenes Bild für eine Kachel
 

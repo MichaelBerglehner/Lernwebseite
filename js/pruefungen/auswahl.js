@@ -2,8 +2,8 @@
    eine aus, dann geht es Schritt für Schritt (mit folien.js).
 
    Die Aufgaben stehen in inhalte/pruefungen/mathe-1 und mathe-2-3, eine Datei für jede Kachel. Dort steht auch,
-   wie eine Aufgabe aufgebaut ist. Die Seite jahrgangsstufentest.html zeigt ihre Kacheln genauso, die Aufgaben dazu stehen
-   in inhalte/mathe/jahrgangsstufentest-8.
+   wie eine Aufgabe aufgebaut ist. Die Seiten zu „0: Grundwissen“ in Mathematik zeigen ihre Kacheln genauso, mehr dazu in
+   js/mathe/jahrgangsstufentest.js.
    Adressen zum Verlinken: #m2-3 = Auswahl in Kachel 3, #m2-3-7 = Aufgabe 7, #m2-3-7/4 = Schritt 4 davon
 
    AUSWAHL.zeige(P, L, i)                 Auswahl der Kachel i (gezählt ab 0) aus der Liste L der Prüfung P
@@ -71,7 +71,7 @@ const AUSWAHL = (() => {
     const d = JSON.parse(localStorage.getItem(ORT) || "null");
     if (d && typeof d == "object") {
       Object.entries(d).forEach(([k, l]) => {
-        if (/^m\d-\d+-\d+$/.test(k) && Array.isArray(l)) l.forEach(x => stand(k).add(String(x)));
+        if (/^m\d+-\d+-\d+$/.test(k) && Array.isArray(l)) l.forEach(x => stand(k).add(String(x)));
       });
       merkt = true;
     }

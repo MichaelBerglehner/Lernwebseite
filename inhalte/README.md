@@ -47,4 +47,5 @@ Klick dich bis zur Aufgabe und kopiere die Adresse.
 | `jahrgangsstufentest.html#m8-3-7` | Kachel 3, Aufgabe 7 |
 | `jahrgangsstufentest.html#m8/2025` | Jahrgangsstufentest von 2025 |
 | `jahrgangsstufentest.html#m8/2025-6` | dieser Test, Erklärung zu Aufgabe 6 |
+| `jahrgangsstufentest-6.html#m6-3` | dasselbe für Klasse 6, mit `m6` statt `m8` |
 | `spiele.html#training` | 10-Minuten-Training |

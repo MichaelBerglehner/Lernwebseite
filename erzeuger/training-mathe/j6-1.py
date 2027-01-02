@@ -1,0 +1,107 @@
+# Jahrgangsstufentest Mathematik 6, Kachel 1: Rechnen
+from grund import *
+
+kachel(
+    "jst-6/1-rechnen",
+    titel="Rechnen",
+    bild="bilder/mathe/nat-22.svg",
+    info="Punkt vor Strich, schriftlich, Potenzen",
+    material=OHNE,
+    start="Mit solchen Aufgaben beginnt jeder Test. Schreib jeden Schritt in eine eigene Zeile, dann passieren weniger Fehler.",
+    videos=[
+        ["Schriftlich malnehmen und teilen", "OQxBFHszoEc", "4:36"],
+        ["Vorteilhaft rechnen", "ekolwMIaPKc", "5:26"],
+        ["Potenzen", "IOfJkFpog60", "5:41"],
+        ["PoKlaPS: Was kommt zuerst?", "aquQrLwqvIA", "4:15"],
+        ["Fachbegriffe", "8rj08MoHXhU", "4:38"],
+    ],
+    wissen=dict(
+        text=[
+            "<b>PoKlaPS</b> sagt dir die Reihenfolge: Potenz, Klammer, Punkt (mal und geteilt), Strich (plus und minus). Sonst von links nach rechts.",
+            "<b>Potenz:</b> 2^5 = 2 · 2 · 2 · 2 · 2 = 32. Die 2 ist die Basis, die 5 der Exponent.",
+            "<b>Geschickt rechnen:</b> Bei plus und bei mal darfst du vertauschen. Gute Paare sind 2 · 5, 4 · 25 und 8 · 125.",
+            "<b>Ausklammern:</b> 7 · 36 + 7 · 64 = 7 · (36 + 64) = 7 · 100",
+            "<b>Schriftlich teilen:</b> Passt die Zahl nicht hinein, schreibst du eine 0 ins Ergebnis.",
+            "<b>Fachwörter:</b> Summe (+), Differenz (−), Produkt (·), Quotient (:)",
+        ],
+    ),
+    reihen=[
+        A("Was kommt zuerst?", 6, "Punkt vor Strich, aber Klammern gehen vor. Schreib dir die Zwischenergebnisse auf.", [
+            ["Berechne: $6 + 4 · 9$", "§42", "Zuerst 4 · 9 = 36, dann 6 + 36 = 42", ["Rechne zuerst 4 · 9."], 6 + 4 * 9],
+            ["Berechne: $50 − 20 : 5$", "§46", "Zuerst 20 : 5 = 4, dann 50 − 4 = 46", ["Geteilt ist eine Punktrechnung, sie kommt zuerst."], 50 - 20 / 5],
+            ["Berechne: $7 · 8 − 6 · 5$", "§26", "56 − 30 = 26", ["Rechne beide Malaufgaben aus. Erst dann ziehst du ab."], 7 * 8 - 6 * 5],
+            ["Berechne: $(30 − 12) : 6$", "§3", "Zuerst die Klammer: 18 : 6 = 3", ["30 − 12 = 18"], (30 - 12) / 6],
+            ["Was rechnest du hier zuerst aus? $80 − 3 · (4 + 6)$", ["*4 + 6", "80 − 3", "3 · 4"], "Die Klammer kommt zuerst: 4 + 6 = 10. Danach 3 · 10 = 30 und zuletzt 80 − 30 = 50.", ["Steht irgendwo eine Klammer?"], 80 - 3 * (4 + 6) == 50],
+            ["Berechne: $100 − (25 + 15) · 2$", "§20", "Klammer: 40. Mal 2: 80. Dann 100 − 80 = 20", ["Erst die Klammer, dann mal, dann minus."], 100 - (25 + 15) * 2],
+        ]),
+        A("Schriftlich malnehmen", 7, "Schreib genau untereinander, für jede Ziffer ein Kästchen.", [
+            ["Berechne: $413 · 6$", "§2478", "400 · 6 = 2400, 13 · 6 = 78, zusammen 2478", ["3 · 6 = 18: Schreib 8, merk dir 1."], 413 * 6],
+            ["Berechne: $37 · 24$", "§888", "37 · 20 = 740 und 37 · 4 = 148, zusammen 888", ["Nimm zuerst mal 20, dann mal 4."], 37 * 24],
+            ["Berechne: $205 · 31$", "§6355", "205 · 30 = 6150 und 205 · 1 = 205, zusammen 6355", ["Achte auf die 0 in der Mitte."], 205 * 31],
+            ["Welches Ergebnis passt zu dieser Aufgabe? $398 · 21$", ["*8358", "838", "83 580"], "Überschlag: 400 · 20 = 8000. Nur 8358 liegt in der Nähe.", ["Runde beide Zahlen und rechne im Kopf."], 398 * 21 == 8358],
+            ["Berechne: $708 · 45$", "§31860", "708 · 40 = 28 320 und 708 · 5 = 3540, zusammen 31 860", ["Nimm zuerst mal 40, dann mal 5."], 708 * 45],
+        ]),
+        A("Schriftlich teilen", 7, "Nach jedem Schritt holst du die nächste Ziffer herunter.", [
+            ["Berechne: $936 : 4$", "§234", "9 : 4 = 2 Rest 1, 13 : 4 = 3 Rest 1, 16 : 4 = 4, also 234", ["Wie oft passt die 4 in die 9? Was bleibt übrig?"], 936 / 4],
+            ["Berechne: $2135 : 7$", "§305", "21 : 7 = 3, 3 : 7 = 0, 35 : 7 = 5, also 305", ["Die 7 passt nicht in die 3. Dann kommt eine 0 ins Ergebnis."], 2135 / 7],
+            ["Berechne: $1728 : 12$", "§144", "17 : 12 = 1 Rest 5, 52 : 12 = 4 Rest 4, 48 : 12 = 4, also 144", ["Schreib dir die Zwölferreihe auf: 12, 24, 36, 48, 60"], 1728 / 12],
+            ["Berechne: $4896 : 24$", "§204", "48 : 24 = 2, 9 : 24 = 0, 96 : 24 = 4, also 204", ["Die 24 passt zweimal in die 48.", "Die 24 passt nicht in die 9. Was schreibst du dann ins Ergebnis?"], 4896 / 24],
+            ["Berechne: $8400 : 120$", "§70", "Streich bei beiden Zahlen eine Null: 840 : 12 = 70", ["Beide Zahlen enden mit einer 0. Die darfst du weglassen."], 8400 / 120],
+        ]),
+        A("Geschickt rechnen", 7, "Such zuerst zwei Zahlen, die gut zusammenpassen.", [
+            ["Berechne: $25 · 13 · 4$", "§1300", "25 · 4 = 100 und 100 · 13 = 1300", ["Nimm zuerst 25 · 4."], 25 * 13 * 4],
+            ["Berechne: $67 + 48 + 33$", "§148", "67 + 33 = 100 und 100 + 48 = 148", ["Welche zwei Zahlen ergeben zusammen 100?"], 67 + 48 + 33],
+            ["Berechne: $17 · 46 + 17 · 54$", "§1700", "17 · (46 + 54) = 17 · 100 = 1700", ["Beide Male kommt die 17 vor. Klammere sie aus."], 17 * 46 + 17 * 54],
+            ["Berechne: $98 · 7$", "§686", "100 · 7 = 700 und 2 · 7 = 14, also 700 − 14 = 686", ["98 ist 100 − 2."], 98 * 7],
+            ["Berechne: $8 · 37 · 125$", "§37000", "8 · 125 = 1000 und 1000 · 37 = 37 000", ["8 · 125 ist eine ganz runde Zahl."], 8 * 37 * 125],
+            ["Mia rechnet so. Was hat sie falsch gemacht? $120 − 45 + 15 = 120 − 60 = 60$", ["*Sie hat zuerst 45 + 15 gerechnet.", "Sie hat 45 und 15 falsch addiert.", "Sie hätte mit 120 + 15 nicht anfangen dürfen."], "Ohne Klammer geht es von links nach rechts: 120 − 45 = 75, dann 75 + 15 = 90.", ["Steht um 45 + 15 eine Klammer?"], 120 - 45 + 15 == 90],
+        ]),
+        A("Potenzen", 7, "Der Exponent sagt dir, wie oft die Basis dasteht.", [
+            ["Berechne: $2^5$", "§32", "2 · 2 · 2 · 2 · 2 = 32", ["Schreib fünf Zweier auf und nimm sie nacheinander mal."], 2**5],
+            ["Berechne: $15^2$", "§225", "15 · 15 = 225", ["15 · 10 = 150 und 15 · 5 = 75"], 15**2],
+            ["Berechne: $5^3$", "§125", "5 · 5 · 5 = 25 · 5 = 125", ["5 · 5 = 25. Und noch einmal mal 5?"], 5**3],
+            ["Berechne: $10^4 + 10^2$", "§10100", "10 000 + 100 = 10 100", ["Der Exponent sagt dir, wie viele Nullen hinter der 1 stehen."], 10**4 + 10**2],
+            ["Berechne: $3 · 4^2$", "§48", "Zuerst die Potenz: 4^2 = 16. Dann 3 · 16 = 48", ["Die Potenz gehört nur zur 4."], 3 * 4**2],
+            ["Welche Zahl ist die größte, deren Quadrat noch kleiner als 150 ist?", "§12", "12 · 12 = 144 passt noch, 13 · 13 = 169 ist zu groß. Also 12", ["Probiere 11 · 11, 12 · 12 und 13 · 13."], max(x for x in range(50) if x * x < 150)],
+        ]),
+        A("PoKlaPS", 8, "Potenz, Klammer, Punkt, Strich. Schreib nach jedem Schritt alles Übrige noch einmal ab.", [
+            ["Berechne: $12^2 − 4 · 11$", "§100", "144 − 44 = 100", ["Rechne 12^2 und 4 · 11 getrennt aus."], 12**2 - 4 * 11],
+            ["Berechne: $2^3 · (9 − 4)$", "§40", "8 · 5 = 40", ["2^3 = 8, nicht 6."], 2**3 * (9 - 4)],
+            ["Berechne: $(17 − 12)^2 + 6 · 5$", "§55", "5^2 = 25 und 6 · 5 = 30, zusammen 55", ["Hier musst du zuerst in der Klammer rechnen. Dann kommt das Quadrat."], (17 - 12) ** 2 + 6 * 5],
+            ["Berechne: $90 : (3^2 + 6)$", "§6", "In der Klammer: 9 + 6 = 15. Dann 90 : 15 = 6", ["Auch in der Klammer gilt: Potenz zuerst."], 90 / (3**2 + 6)],
+            ["Berechne: $4 · [20 − (3 + 9)]$", "§32", "Innere Klammer: 12. Dann 20 − 12 = 8 und 4 · 8 = 32", ["Rechne von innen nach außen."], 4 * (20 - (3 + 9))],
+        ]),
+        A("Rückwärts rechnen", 8, "Welche Zahl gehört in das Kästchen?", [
+            ["$☐ + 38 = 95$", "§57", "95 − 38 = 57", ["Rechne rückwärts: Zieh 38 wieder ab."], 95 - 38],
+            ["$4 · ☐ = 92$", "§23", "92 : 4 = 23", ["Das Gegenteil von mal 4 ist geteilt durch 4."], 92 / 4],
+            ["$☐ : 6 = 14$", "§84", "14 · 6 = 84", ["Das Gegenteil von geteilt durch 6 ist mal 6."], 14 * 6],
+            ["$5 · (☐ − 8) = 35$", "§15", "35 : 5 = 7, also muss in der Klammer 7 herauskommen: 15 − 8 = 7", ["Wie groß muss die ganze Klammer sein?"], 35 / 5 + 8],
+            ["$(☐ + 4) · 3 = 60$", "§16", "60 : 3 = 20 und 20 − 4 = 16", ["Wie groß muss die ganze Klammer sein?"], 60 / 3 - 4],
+            ["Ich denke mir eine Zahl. Ich verdopple sie und ziehe 9 ab. Dann habe ich 31. Wie heißt meine Zahl?", "§20", "31 + 9 = 40 und 40 : 2 = 20", ["Mach alles in umgekehrter Reihenfolge rückgängig."], (31 + 9) / 2],
+        ]),
+        A("Vom Text zum Term", 9, "", schritte=[
+            S("paare", "Fachwörter", "Wähle zu jeder Rechnung das passende Wort aus.", ["Produkt gehört zu mal, Quotient zu geteilt."], paare=[["24 + 6", "Summe"], ["24 − 6", "Differenz"], ["24 · 6", "Produkt"], ["24 : 6", "Quotient"]]),
+            T("Schreib zuerst den Term auf, dann rechnest du ihn aus.", [
+                ["Multipliziere die Summe aus 14 und 6 mit 5. Welches Ergebnis bekommst du?", "§100", "(14 + 6) · 5 = 20 · 5 = 100", ["Die Summe wird zuerst gerechnet, also braucht sie eine Klammer."], (14 + 6) * 5],
+                ["Subtrahiere vom Produkt aus 9 und 8 die Zahl 12. Welches Ergebnis bekommst du?", "§60", "9 · 8 − 12 = 72 − 12 = 60", ["Vom Produkt wird etwas abgezogen. Was steht also vorne?"], 9 * 8 - 12],
+                ["Dividiere 96 durch die Differenz aus 20 und 12. Welches Ergebnis bekommst du?", "§12", "96 : (20 − 12) = 96 : 8 = 12", ["Die Differenz braucht eine Klammer."], 96 / (20 - 12)],
+                ["Welcher Term passt zu diesem Text? „Addiere zur Zahl 50 den Quotienten aus 36 und 4.“", ["*50 + 36 : 4", "(50 + 36) : 4", "50 + 36 · 4"], "Quotient heißt geteilt: 36 : 4. Er kommt zur 50 dazu. Eine Klammer ist nicht nötig, weil Punkt vor Strich gilt.", ["Was wird zuerst gerechnet: der Quotient oder die Summe?"], True],
+                ["Welcher Text passt zu diesem Term? $(18 + 7) · 4$", ["*Multipliziere die Summe aus 18 und 7 mit 4.", "Addiere zu 18 das Produkt aus 7 und 4.", "Addiere die Summe aus 18 und 7 zu 4."], "Die letzte Rechnung ist das Malnehmen, also ist es ein Produkt.", ["Was rechnest du zuletzt?"], True],
+            ]),
+        ]),
+        A("Klammern setzen", 9, "Ohne Klammern stimmt die Rechnung nicht. Probier aus, wo sie hingehören.", [
+            ["$3 · 5 + 4 = 27$", ["*3 · (5 + 4)", "(3 · 5) + 4", "(3 · 5 + 4)"], "3 · (5 + 4) = 3 · 9 = 27", ["27 ist 3 mal wie viel?"], 3 * (5 + 4) == 27],
+            ["$60 − 20 + 10 = 30$", ["*60 − (20 + 10)", "(60 − 20) + 10", "(60 − 20 + 10)"], "60 − (20 + 10) = 60 − 30 = 30", ["Wie viel musst du von 60 abziehen, damit 30 bleibt?"], 60 - (20 + 10) == 30],
+            ["$48 : 4 + 2 · 2 = 6$", ["*48 : (4 + 2 · 2)", "(48 : 4 + 2) · 2", "48 : (4 + 2) · 2"], "4 + 2 · 2 = 8 und 48 : 8 = 6", ["48 geteilt durch wie viel ergibt 6?"], 48 / (4 + 2 * 2) == 6 and (48 / 4 + 2) * 2 == 28 and 48 / (4 + 2) * 2 == 16],
+            ["$2 + 3 · 4 + 1 = 25$", ["*(2 + 3) · (4 + 1)", "(2 + 3) · 4 + 1", "2 + 3 · (4 + 1)"], "5 · 5 = 25", ["25 = 5 · 5"], (2 + 3) * (4 + 1) == 25 and (2 + 3) * 4 + 1 == 21 and 2 + 3 * (4 + 1) == 17],
+            ["Welcher Term hat den größten Wert?", ["*(12 + 8) · 5 − 2", "12 + 8 · 5 − 2", "12 + 8 · (5 − 2)", "(12 + 8) · (5 − 2)"], "Die Werte sind 98, 50, 36 und 60.", ["Rechne alle vier aus."], max((12 + 8) * 5 - 2, 12 + 8 * 5 - 2, 12 + 8 * (5 - 2), (12 + 8) * (5 - 2)) == 98],
+        ]),
+        A("Folgen und Zahlenrätsel", 9, "Schreib auf, was du probierst. So findest du die Regel schneller.", [
+            ["Welche Zahl kommt als Nächstes? $5, 11, 23, 47, ☐$", "§95", "Die Regel ist: mal 2, plus 1. 47 · 2 + 1 = 95", ["Wie kommst du von 5 zu 11 und von 11 zu 23?", "Verdopple die Zahl. Was fehlt dann noch?"], 47 * 2 + 1],
+            ["Welche Zahl kommt als Nächstes? $100, 50, 60, 30, 40, ☐$", "§20", "Die Regel wechselt ab: geteilt durch 2, plus 10. 40 : 2 = 20", ["Es sind zwei Regeln, die sich abwechseln."], 40 / 2],
+            ["Die Summe von drei Zahlen, die direkt aufeinander folgen, ist 72. Wie heißt die kleinste?", "§23", "Die mittlere Zahl ist 72 : 3 = 24. Die kleinste ist 23", ["Die mittlere Zahl ist ein Drittel der Summe."], 72 / 3 - 1],
+            ["Zwei Zahlen haben die Summe 20 und das Produkt 96. Wie heißen sie?", "§8;12", "8 + 12 = 20 und 8 · 12 = 96", ["Schreib Paare mit der Summe 20 auf: 10 und 10, 9 und 11, …"], (8, 12)],
+            ["Wie viele Nullen hat das Ergebnis? $20 · 50 · 300$", "§5", "20 · 50 = 1000 und 1000 · 300 = 300 000, das sind 5 Nullen", ["Vorsicht, 2 · 5 ergibt noch eine Null dazu."], len(str(20 * 50 * 300)) - 1],
+        ]),
+    ],
+)

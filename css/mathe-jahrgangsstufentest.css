@@ -1,4 +1,4 @@
-/* Jahrgangsstufentest (jahrgangsstufentest.html). Aufbau und Fenster kommen von den Abschlussprüfungen
+/* Die Seiten zu „0: Grundwissen“ (Jahrgangsstufentest und Grundwissentest). Aufbau und Fenster kommen von den Abschlussprüfungen
    (pruefungen.css, auswahl.css), hier stehen nur die Farben und was es dort nicht gibt. */
 
 .jst {
@@ -29,6 +29,12 @@
   font-size: 42px;
   padding-top: 20px;
   padding-bottom: 8px;
+}
+
+.jst .kalender .monatsende.lang {
+  font-size: 32px;
+  padding-top: 26px;
+  padding-bottom: 12px;
 }
 
 /* Notenschlüssel: so breit wie die Zahl der Punkte */
@@ -74,12 +80,9 @@
   font-size: 13px;
 }
 
-.jst .p-jahre div:first-child {
-  flex: 0 1 430px;
-}
-
-.jst .p-jahre div:last-child {
-  flex: 0 1 186px;
+.jst .p-jahre div {
+  flex: 0 1 calc(var(--n) * 62px - 4px);
+  min-width: max-content;
 }
 
 /* Echter Test: links rechnen und vergleichen, rechts erklären lassen */

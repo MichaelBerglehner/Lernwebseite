@@ -1,8 +1,8 @@
 """Helfer für das Prüfungstraining in Mathematik: Rechnen, Zeichnen, Schreiben.
 
 Jede Kachel hat ein eigenes Programm (m1-1.py bis m1-7.py und m2-1.py bis m2-7.py). Es zeichnet die Bilder und
-schreibt eine Datei in inhalte/pruefungen/mathe-1 oder mathe-2-3. Die Übungen zum Jahrgangsstufentest (j8-1.py bis
-j8-9.py) nutzen denselben Baukasten, ihre eigenen Helfer stehen in jst.py.
+schreibt eine Datei in inhalte/pruefungen/mathe-1 oder mathe-2-3. Die Übungen zu „0: Grundwissen“ (j6-, g7-, j8- und
+g9-….py) nutzen denselben Baukasten, ihre eigenen Helfer stehen in jst.py und grund.py.
 """
 import json
 import math
@@ -116,7 +116,10 @@ def _block(s, e):
 ORTE = {
     "mathe-1": ("PRUEFUNG_M1", "Prüfungstraining Mathematik I", "inhalte/pruefungen/mathe-1/", "im Ordner darüber"),
     "mathe-2-3": ("PRUEFUNG_M2", "Prüfungstraining Mathematik II/III", "inhalte/pruefungen/mathe-2-3/", "im Ordner darüber"),
+    "jst-6": ("JST_UEBEN", "Jahrgangsstufentest Mathematik 6", "inhalte/mathe/jahrgangsstufentest-6/", "im Ordner inhalte/pruefungen"),
+    "gwt-7": ("JST_UEBEN", "Grundwissentest Mathematik 7", "inhalte/mathe/grundwissentest-7/", "im Ordner inhalte/pruefungen"),
     "jst-8": ("JST_UEBEN", "Jahrgangsstufentest Mathematik 8 II/III", "inhalte/mathe/jahrgangsstufentest-8/", "im Ordner inhalte/pruefungen"),
+    "gwt-9": ("JST_UEBEN", "Grundwissentest Mathematik 9", "inhalte/mathe/grundwissentest-9/", "im Ordner inhalte/pruefungen"),
 }
 
 
