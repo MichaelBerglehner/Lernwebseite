@@ -136,7 +136,7 @@ const ENTDECKEN = (() => {
     folie: "werkzeug",
     html: () => '<div class="ma-ent"></div>',
     aktiv: (el, s, h, gut) => WERK[s.was](el.querySelector(".ma-ent"), s, gut),
-    tipps: () => [e => e.querySelector(".ma-ent").tipp()],
+    tipps: () => [e => fest(e.querySelector(".ma-ent").tipp())],
   });
 
   return { neu, buehne };

@@ -2606,7 +2606,7 @@
             ],
             kontrolle: { frage: "Zähle deine Ergebnisse aus a), b) und c) zusammen:", code: "257" },
             loesung:
-              "<p><b>a)</b> 84 − 17 = 67 <b>b)</b> 75 − 45 = 30 <b>c)</b> 200 − 40 = 160</p><p><b>d)</b> 64 − (24 − 10 + 5) = 64 − 19 = 45</p><p><b>e)</b> zum Beispiel: Du hast 50 € und kaufst ein Buch für 12 € und einen Ball für 8 €.</p>",
+              "<p><b>a)</b> 84 − 17 = 67 <b>b)</b> 75 − 45 = 30 <b>c)</b> 200 − 40 = 160</p><p><b>d)</b> 64 − (24 − 10 + 5) = 64 − 19 = 45</p><p><b>e)</b> zum Beispiel: Du hast 50 € und kaufst ein Buch für 12 € und einen Ball für 8 €.</p>",
           },
         ],
       },
@@ -2808,7 +2808,7 @@
                 zusatz: "Für Schnelle",
                 info: "Ganz lange Rechnungen prüfen, ohne sie zu rechnen",
                 wer: "ham",
-                sagt: "Auf dem Kassenzettel steht: 18 € + 23 € + 39 € = 71 €. Ich bin mir <b>ganz sicher</b>, dass das falsch ist. Dabei habe ich nur auf die letzten Ziffern geschaut!",
+                sagt: "Auf dem Kassenzettel steht: 18 € + 23 € + 39 € = 71 €. Ich bin mir <b>ganz sicher</b>, dass das falsch ist. Dabei habe ich nur auf die letzten Ziffern geschaut!",
                 kette: [
                   {
                     f: "Mit welcher Ziffer muss 18 + 23 + 39 enden?",
@@ -2850,17 +2850,17 @@
                 titel: "Der Kassenzettel",
                 zusatz: "Hausaufgabe",
                 hilfe: [
-                  "Zu a): 2,79 € sind rund 3 €. Schreib alle gerundeten Preise untereinander.",
+                  "Zu a): 2,79 € sind rund 3 €. Schreib alle gerundeten Preise untereinander.",
                   "Zu c): Rechne zuerst aus, wie viele Karten insgesamt verkauft wurden.",
                 ],
                 text: [
                   "<b>a)</b> Such zu Hause einen Kassenzettel mit mindestens fünf Preisen. Runde jeden auf ganze Euro und überschlage. Wie nah kommst du an den echten Betrag?",
-                  "<b>b)</b> In der Klassenkasse sind 185 €. Der Bus kostet 96 €, der Eintritt 64 €. Reicht das? Wie viel Geld bleibt übrig?",
+                  "<b>b)</b> In der Klassenkasse sind 185 €. Der Bus kostet 96 €, der Eintritt 64 €. Reicht das? Wie viel Geld bleibt übrig?",
                   "<b>c)</b> Ein Stadion hat 12 500 Plätze. 8740 Karten sind schon verkauft, heute kommen noch 1895 dazu. Wie viele Plätze bleiben leer?",
                 ],
                 kontrolle: { frage: "Zähle deine Ergebnisse aus b) und c) zusammen:", code: "1890" },
                 loesung:
-                  "<p><b>b)</b> 96 + 64 = 160, und 185 − 160 = 25. Es reicht, 25 € bleiben übrig.</p><p><b>c)</b> 8740 + 1895 = 10 635, und 12 500 − 10 635 = 1865. So viele Plätze bleiben leer.</p>",
+                  "<p><b>b)</b> 96 + 64 = 160, und 185 − 160 = 25. Es reicht, 25 € bleiben übrig.</p><p><b>c)</b> 8740 + 1895 = 10 635, und 12 500 − 10 635 = 1865. So viele Plätze bleiben leer.</p>",
               },
             ],
           },
@@ -3915,7 +3915,7 @@
             ],
             kontrolle: { frage: "Zähle deine Ergebnisse aus a), b) und c) zusammen:", code: "199" },
             loesung:
-              "<p><b>a)</b> 72 − 48 = 24</p><p><b>b)</b> 64 : 4 + 9 = 16 + 9 = 25</p><p><b>c)</b> 5 · [60 − 30] = 5 · 30 = 150</p><p><b>d)</b> (6 + 4) · 10 − 3 = 97</p><p><b>e)</b> Zum Beispiel: Vier Äpfel zu je 3 € und eine Tüte für 2 €.</p>",
+              "<p><b>a)</b> 72 − 48 = 24</p><p><b>b)</b> 64 : 4 + 9 = 16 + 9 = 25</p><p><b>c)</b> 5 · [60 − 30] = 5 · 30 = 150</p><p><b>d)</b> (6 + 4) · 10 − 3 = 97</p><p><b>e)</b> Zum Beispiel: Vier Äpfel zu je 3 € und eine Tüte für 2 €.</p>",
           },
         ],
       },
@@ -4149,7 +4149,7 @@
             ],
           },
           {
-            titel: "Malkreuz und Tricks",
+            titel: "Das Malkreuz",
             start:
               "„11 · 23? Das sind 253“, sagt Alba, noch bevor Ham Ster seinen Stift gefunden hat. „Und 11 · 34 sind 374.“ Ham Ster ist sich sicher: Da steckt ein Trick dahinter. Und den will er haben!",
             material: "Papier und Stift",
@@ -4241,6 +4241,7 @@
               {
                 art: "training",
                 was: "punkt-strich",
+                eintrag: 22, // Punkt vor Strich
                 titel: "Punkt vor Strich",
                 min: 7,
                 info: "Zur Wiederholung: Klammer, dann Punkt, dann Strich.",
@@ -4313,6 +4314,7 @@
         titel: "4.8 Sachaufgaben",
         ohne: true,
         bild: B + "nat-25.svg",
+        eintrag: 22, // Punkt vor Strich
         start:
           "Ein Windstoß fegt über die Mole und reißt Dekas Rechengeschichte in vier Streifen. Ham Ster springt hinterher und fängt sie alle. Jetzt sind sie aber durcheinander. Womit fängt die Geschichte an?",
         material: "Papier und Stift",
@@ -4342,6 +4344,7 @@
           {
             art: "training",
             was: "text-punkt",
+            eintrag: 18, // Produkt und Quotient
             titel: "Vom Text zur Rechnung",
             min: 10,
             info: "Das erste Wort sagt, was ganz am Ende gerechnet wird.",
@@ -4399,13 +4402,13 @@
             ],
             text: [
               "<b>a)</b> Eine Fähre fährt 6-mal am Tag. Jedes Mal können 145 Leute mitfahren. Wie viele sind das an einem Tag höchstens?",
-              "<b>b)</b> Ham Ster kauft 12 Ananas zu je 3 € und 5 Melonen zu je 4 €. Er zahlt mit 100 €. Wie viel bekommt er zurück?",
+              "<b>b)</b> Ham Ster kauft 12 Ananas zu je 3 € und 5 Melonen zu je 4 €. Er zahlt mit 100 €. Wie viel bekommt er zurück?",
               "<b>c)</b> 252 Kinder bilden Gruppen zu je 12. Jede Gruppe bekommt 2 Bälle. Wie viele Bälle braucht man?",
               "<b>d)</b> Erfinde eine Geschichte, zu der (30 − 6) : 4 passt.",
             ],
             kontrolle: { frage: "Zähle deine Ergebnisse aus b) und c) zusammen:", code: "86" },
             loesung:
-              "<p><b>a)</b> 145 · 6 = 870 Leute</p><p><b>b)</b> 12 · 3 + 5 · 4 = 56, und 100 − 56 = 44 €</p><p><b>c)</b> 252 : 12 = 21 Gruppen, und 21 · 2 = 42 Bälle</p><p><b>d)</b> Zum Beispiel: Von 30 Keksen sind 6 zerbrochen. Den Rest teilen sich 4 Kinder.</p>",
+              "<p><b>a)</b> 145 · 6 = 870 Leute</p><p><b>b)</b> 12 · 3 + 5 · 4 = 56, und 100 − 56 = 44 €</p><p><b>c)</b> 252 : 12 = 21 Gruppen, und 21 · 2 = 42 Bälle</p><p><b>d)</b> Zum Beispiel: Von 30 Keksen sind 6 zerbrochen. Den Rest teilen sich 4 Kinder.</p>",
           },
         ],
       },
@@ -4480,7 +4483,7 @@
               },
               {
                 sagt: ["deka-denkt", "Die 6 in der Mitte ist etwas Besonderes. 6 · 6 = 36, und dann?"],
-                f: "Wie oft steht die 6 in der Malaufgabe, wenn du nur mit Sechsen auf 216 kommen willst?",
+                f: "Wie viele Sechsen musst du miteinander malnehmen, damit 216 herauskommt?",
                 a: 3,
                 h: "Rechne 6 · 6 und dann noch einmal mal 6.",
                 x: [[36, "Nicht 36 · 6, nur Sechsen! Wie viele brauchst du?"]],

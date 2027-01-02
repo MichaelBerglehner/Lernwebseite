@@ -697,7 +697,7 @@ def _():
     s = f'<rect width="780" height="526" fill="#ffc9b8"/><circle cx="600" cy="236" r="56" fill="#ff8f6b"/><rect y="236" width="780" height="300" fill="{LAGUNE}"/><rect y="236" width="780" height="20" fill="{LAGUNE_D}"/>' + L("M0 236H780", 4)
     s += P("M330 250Q420 220 520 250Q420 262 330 250Z", SAND, 4) + palme(398, 242, 0.72) + palme(440, 244, 0.56, False)
     s += "".join(huette(x, 268, 0.66) for x in (610, 688)) + wellen(440, 760, 306, "#ffe3d3") + wellen(330, 420, 330, LAGUNE_H) + wellen(430, 760, 496, LAGUNE_D)
-    s += an(560, 436, 1.12, schiff()) + wellen(402, 716, 452, LAGUNE_H, 34, 6)
+    s += an(540, 432, 1.04, schiff()) + wellen(394, 690, 448, LAGUNE_H, 34, 6)
     # Ankerstein mit dem Mal-Quadrat am Strand
     s += P("M-10 420Q150 388 300 416Q390 436 410 540H-10Z", SAND, 5)
     s += r(112, 276, 226, 226, STEIN, 7, 16) + r(130, 294, 190, 190, "#fffdf5", 5, 6)

@@ -606,7 +606,7 @@ const TRAINING = (() => {
   }
 
   const TIPPS = [
-    e => e.querySelector(".ma-training").tipp(),
+    e => fest(e.querySelector(".ma-training").tipp()),
     e => e.querySelector(".ma-training").beispiel(),
   ];
 

@@ -1441,6 +1441,20 @@
       ([, r, ...F]) => sauber(r) && F.every(f => f != r && wert(f) != wert(r)) && verschieden(F),
     );
 
+  // Was kommt zuerst, und braucht es eine Klammer? Und was kommt zuletzt?
+  const warum = r =>
+    r.includes("(")
+      ? `Die ${/\([^)]*\+/.test(r) ? "Summe" : "Differenz"} kommt zuerst, also in die Klammer: ${term(r)}`
+      : `${r.includes("·") ? "Das Produkt" : "Der Quotient"} kommt zuerst. Punkt vor Strich, das geht ohne Klammer: ${term(r)}`;
+  const zuletzt = r =>
+    r.includes(") ·")
+      ? "multipliziert"
+      : r.includes(") :")
+        ? "dividiert"
+        : r.includes("+")
+          ? "addiert"
+          : "subtrahiert";
+
   TRAINING.neu("text-punkt", {
     titel: "Vom Text zur Rechnung",
     stufen: [
@@ -1450,7 +1464,7 @@
           f: `${f} Welcher Rechenausdruck passt dazu?`,
           ...waehle(L),
           h: "Unterstreiche die Fachwörter. Das erste Wort sagt, was du ganz am Ende rechnest.",
-          l: `${L[0]}`,
+          l: warum(L[0]),
         };
       },
       () => {
@@ -1471,7 +1485,7 @@
           f: `Welcher Text passt zu ${term(r)}?`,
           ...waehle([f, tausch(p[0]), tausch(q[0])]),
           h: "Was wird zuletzt gerechnet? Damit fängt der Satz an.",
-          l: f,
+          l: `Zuletzt wird ${zuletzt(r)}, damit fängt der Satz an: ${f}`,
         };
       },
       () => {
