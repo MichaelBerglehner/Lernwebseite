@@ -477,5 +477,53 @@ if (will("palast")) {
   schreib("bilder/palast/goldener-ast.svg", svg("-100 -124 200 250", pokal()));
 }
 
+/* ---------- Titelbilder der 14 Kacheln, 390 × 251 ---------- */
+const kachel = (inhalt, f = "#cfeefc") => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 390 251" preserveAspectRatio="xMidYMax slice"><g stroke-linecap="round" stroke-linejoin="round"><rect width="390" height="251" fill="${f}"/>${inhalt}</g></svg>\n`; // prettier-ignore
+const WIESE = P("M-6 212C90 200 260 218 396 204V260H-6Z", "#8fcf6a");
+const DIELE = P("M-6 206H396V260H-6Z", "#c98f55") + L("M0 228H390", 3, "#8f5f31");
+const grau = (name, x, y, s, pose, o) => O(faul(name, x, y, s, pose), o);
+const pfeil = (x1, y1, x2, y2, w = 6, f = "#a5140d") => {
+  const a = Math.atan2(y2 - y1, x2 - x1);
+  const e = (d, l) => [x2 - l * Math.cos(a + d), y2 - l * Math.sin(a + d)].map(r1);
+  return L(`M${x1} ${y1}L${x2} ${y2}M${e(0.5, w * 3)}L${x2} ${y2}L${e(-0.5, w * 3)}`, w, f);
+};
+const raute = (x, y, r, f = "#ffd21f") => P(`M${x} ${y - r}L${x + r} ${y}L${x} ${y + r}L${x - r} ${y}Z`, f, 4.5);
+const ball = (x, y, r, f = "#e2432f", b = 1, h = 1, o = 1) => O(G(K(0, 0, r, f, 5 / Math.sqrt(b * h)), x, y).replace("translate(" + r1(x) + " " + r1(y) + ")", `translate(${r1(x)} ${r1(y)}) scale(${b} ${h})`), o); // prettier-ignore
+const kacheln = [
+  // 1 Es bewegt sich was: Winken in vielen Bildern
+  () => kachel(`${laub(40, 60, 0.9, "#9fd78a", "#7cc05c")}${laub(360, 40, 0.8, "#9fd78a", "#7cc05c")}${ast("M-10 206C90 196 200 212 400 196", 20)}${[104, 126, 176].map((w, i) => grau("stillfried", 150, 128, 0.95, { ...sitz, aR: [w, 0.94, -1], aL: [20, 0.9, 1] }, 0.28 + i * 0.05)).join("")}${faul("stillfried", 150, 128, 0.95, { ...sitz, aR: [150, 0.94, -1], aL: [20, 0.9, 1], mund: 1, zu: 0.3 })}${G(kolibri(0, 0), 306, 92, 0.62, -8, -1)}`), // prettier-ignore
+  // 2 Daumenkino
+  () => kachel(`${DIELE}${faul("flip", 92, 128, 0.85, { aR: [78, 0.8, -1], aL: [20, 0.9, 1], kx: 0.5, bx: 1, zu: 0.25 })}${[0, 1, 2, 3, 4, 5].map(i => G(`${R(0, 0, 150, 92, i == 5 ? "#fffdf4" : "#f0e7d2", 4, 4)}`, 206 - i * 3, 98 + i * 5, 1, -2 + i * 0.5)).join("")}${[0, 1, 2, 3, 4].map(i => ball(214 + i * 30, 192 - huepf(i / 4) * 46, 8, "#e2432f", 1, 1, 0.35 + 0.16 * i)).join("")}${L("M200 202H334", 3.5)}${zettel(238, 46, 1, -10, ball(-22, 12, 8))}${zettel(318, 42, 1, 9, ball(12, -8, 8))}`, "#ffe9a8"), // prettier-ignore
+  // 3 Schleife
+  () => kachel(`${[0, 45, 90, 135, 180, 225, 270, 315].map(w => G(P("M-30 -300H30L12 0H-12Z", "#ffd98a", 0), 195, 124, 1, w)).join("")}${G(stand(() => [...PALAST.lou.f(0.11)]), 195, 126, 0.94)}${[0, 180].map(w => G(L("M-112 62A128 128 0 0 1 -112 -62", 10, "#a5140d") + L("M-132 -50L-110 -66L-104 -38", 10, "#a5140d"), 195, 126, 1, w)).join("")}`, "#ffeec2"), // prettier-ignore
+  // 4 Stop-Motion-Technik
+  () => kachel(`${DIELE}${kamera(58, 92, 0.94)}${faul("anne", 306, 128, 0.85, { aL: [96, 0.72, -1], aR: [20, 0.9, 1], kx: -0.5, bx: -1, mund: 0.5 })}${G(P("M-16 30L-13 4L-26 -12M16 30L13 4L26 -14M-13 4C-16 -14 16 -14 13 4Z", "none", 11) + L("M-16 30L-13 4L-26 -12M16 30L13 4L26 -14", 5, "#3aa01e") + P("M-15 8C-18 -18 18 -18 15 8C10 16 -10 16 -15 8Z", "#3aa01e") + K(0, -26, 16, "#3aa01e") + K(-5, -28, 2.6, S, 0) + K(6, -28, 2.6, S, 0), 178, 174, 1.1)}${streifen(104, 34, 0.74, -3, [0, 1, 2].map(i => ({ f: "#ffe9a8", i: K(10 + i * 14, 6, 6, "#3aa01e", 2.5) })))}`, "#e3edf0"), // prettier-ignore
+  // 5 Cliffhänger und Storyboard
+  () => kachel(`${P("M-6 -6H176L190 30L160 44L172 62H-6Z", "#8b969b")}${L("M20 20L48 30M88 14L112 26M134 34L152 30M40 48L70 44", 4, "#5d686d")}${faul("cliff", 142, 172, 0.92, { aR: [176, 0.99, -1], aL: [66, 0.86, -1], bL: [40, 0.9, 1], bR: [4, 0.9, 1], fu: 0, mund: -0.5, auf: 0.7, zu: 0 })}${[0, 1, 2, 3].map(i => zettel(268 + (i % 2) * 82, 84 + (i >> 1) * 92, 0.86, [-4, 3, 2, -3][i], `${[ball(-20, 10, 7) + L("M-40 20H40", 3.5), ball(4, -6, 7) + L("M-40 20H0", 3.5), wort("?", 0, 0, 34, "#a5140d"), L("M-26 0H20M8 -12L22 0L8 12", 5, "#8b969b")][i]}`)).join("")}`), // prettier-ignore
+  // 6 Kulisse und Dreh
+  () => kachel(`${DIELE}${P("M150 54H366V206H150Z", "#c98f55", 6)}${P("M166 70H350V190H166Z", "#1d2b57")}${[[190, 92], [226, 112], [262, 86], [320, 104], [296, 126]].map(([x, y]) => K(x, y, 3, "#fff3c4", 0)).join("")}${K(324, 92, 13, "#fff3c4", 4)}${P("M166 176C210 158 270 186 350 168V190H166Z", "#3f8a2f", 4)}${G(P("M0 0L16 -40L32 0Z", "#4f9d3a", 4) + P("M4 -22L16 -56L28 -22Z", "#63b148", 4), 184, 178, 0.95)}${G(P("M0 0L16 -40L32 0Z", "#4f9d3a", 4), 290, 176, 0.9)}${faul("buehnhild", 80, 138, 0.78, { aR: [150, 0.82, -1], aL: [24, 0.8, 1], auf: 0.5, kx: 0.5 })}${(([x, y]) => G(L("M0 12V-40", 11) + L("M0 12V-40", 4, "#c98f55") + P("M-22 -58H20V-38H-22Z", "#9fb0b8", 4.5), x, y, 0.78, 10))(hand("buehnhild", "aR", { aR: [150, 0.82, -1] }, 80, 138, 0.78))}`, "#f3e6d2"), // prettier-ignore
+  // 7 Timing
+  () => kachel(`${DIELE}${K(286, 96, 74, "#fff", 8)}${[...Array(12).keys()].map(i => G(L("M0 -62V-54", i % 3 ? 4 : 7), 286, 96, 1, i * 30)).join("")}${L("M286 96V52", 8)}${L("M286 96L318 112", 7, "#a5140d")}${K(286, 96, 7, S, 0)}${faul("tim", 104, 128, 0.85, { aR: [112, 0.9, -1], aL: [22, 0.9, 1], bx: 1, kx: 0.6, zu: 0.2 })}${[0, 1, 2].map(i => K(174 + i * 15, 26, 5, S, 0)).join("")}`, "#d9ecd0"), // prettier-ignore
+  // 8 Ton und Titel
+  () => kachel(`${P("M-6 -6H396V206H-6Z", "#7a2b6b", 0)}${[0, 30, 60, 90, 120, 150, 180, 210, 240, 270, 300, 330].map(w => G(P("M-26 -320H26L10 0H-10Z", "#8f3f80", 0), 195, 140, 1, w)).join("")}${DIELE}${G(stand(() => PALAST.tuschnelda.f(0.45)), 195, 132, 0.9)}${[1, -1].map(s => G(L("M0 -22Q14 0 0 22M18 -36Q42 0 18 36M36 -50Q70 0 36 50", 6, "#ffd21f"), 195 + s * 92, 120, 1, 0, s)).join("")}`), // prettier-ignore
+  // 9 Schlüsselbilder
+  () => kachel(`${WIESE}${faul("kay", 62, 132, 0.84, { aR: [84, 0.8, -1], aL: [20, 0.9, 1], kx: 0.5, bx: 1 })}${[0, 1, 2, 3, 4, 5].map(i => { const a = i / 5; return ball(150 + a * 196, 168 - 104 * huepf(a) * 0.9, 17, "#e2432f", 1, 1, i == 0 || i == 5 ? 1 : 0.3); }).join("")}${L("M130 222H372", 7)}${L("M130 222H372", 2.5, "#fff")}${raute(150, 222, 13)}${raute(346, 222, 13)}`), // prettier-ignore
+  // 10 Springender Ball
+  () => kachel(`${WIESE}${L("M22 196Q70 -60 128 196Q172 46 214 196", 3.5, "#a5140d", ' stroke-dasharray="3 9"')}${ball(30, 150, 17, "#f0a01c", 0.86, 1.18, 0.5)}${ball(74, 70, 17, "#f0a01c", 1, 1, 0.5)}${ball(117, 142, 17, "#f0a01c", 0.86, 1.18, 0.5)}${ball(130, 194, 17, "#f0a01c", 1.4, 0.64)}${ball(172, 122, 17, "#f0a01c", 1, 1, 0.5)}${faul("ela", 300, 124, 0.8, { aL: [140, 0.98, -1], aR: [140, 0.98, -1], bL: [34, 0.9, 1], bR: [34, 0.9, 1], auf: 1, fu: 0 })}${schatten(300, 222, 50)}`), // prettier-ignore
+  // 11 Form, Farbe, Code
+  () => kachel(`${DIELE}${faul("meta", 84, 126, 0.86, { aR: [140, 0.8, -1], aL: [20, 0.9, 1], kx: 0.5, bx: 1, by: -0.6, mund: 1 })}${[0, 1, 2, 3].map(i => G(P(T.text(T.formpfad(["stern", "herz", [0.0001, 0.34, 0.66, 1][i]])), ["#ffd21f", "#f7a04a", "#ef6f6a", "#e2432f"][i], 8), 180 + i * 56, 64 - Math.sin(i) * 8, 0.44)).join("")}${R(166, 112, 208, 78, "#23292d", 9, 5)}${[[16, 20, 74, "#8fd4bd"], [96, 20, 60, "#ffd21f"], [28, 38, 52, "#ef8fb0"], [86, 38, 92, "#9fd3ea"], [16, 56, 88, "#8fd4bd"]].map(([x, y, b, f]) => R(166 + x, 108 + y, b, 9, f, 4, 0)).join("")}`, "#f0e4f6"), // prettier-ignore
+  // 12 Figuren mit Gelenken
+  () => kachel(`${P("M-6 -6H74C64 90 60 150 44 206H-6ZM396 -6H316C326 90 330 150 346 206H396Z", "#b3231a")}${DIELE}${G(stand(() => PALAST.marion.f(0.16)), 195, 140, 0.84)}${[["aL", -1], ["aR", 1]].map(([k]) => (([x, y]) => K(x, y, 6, "#ffd21f", 3.5))(hand("marion", k, { rumpf: 7 * sin(0.16), aL: [96 - 26 * sin(0.16), 0.84, -1], aR: [96 + 26 * sin(0.16), 0.84, -1] }, 195, 140 + 0.84 * (14 - 5 * sin(0.16)), 0.84))).join("")}`, "#f6ead2"), // prettier-ignore
+  // 13 Eigenes Intro
+  () => kachel(`${R(150, 26, 222, 142, "#3c4a52", 10, 6)}${R(162, 38, 198, 112, "#a5140d", 3, 0)}${[0, 60, 120, 180, 240, 300].map(w => `<clipPath id="k13"><rect x="162" y="38" width="198" height="112"/></clipPath><g clip-path="url(#k13)">${G(P("M-18 -200H18L6 0H-6Z", "#c8432f", 0), 261, 94, 1, w)}</g>`).join("").replace(/(<clipPath.*?<\/clipPath>)(?=[\s\S]*\1)/g, "")}${wort("HALLO!", 261, 88, 34, "#fff", { schrift: "anton" })}${R(196, 118, 130, 8, "#ffd21f", 4, 0)}${P("M236 168H286L296 200H226Z", "#3c4a52")}${DIELE}${G(stand(() => PALAST.intro.f(0.3)), 80, 136, 0.86)}`, "#e0efe4"), // prettier-ignore
+  // 14 Formate und Premiere
+  () => kachel(`${P("M-6 -6H90C80 90 70 150 52 206H-6ZM396 -6H300C310 90 320 150 338 206H396Z", "#b3231a")}${L("M24 0C22 80 18 140 10 190M56 0C52 80 44 130 30 186M366 0C368 80 372 140 380 190M334 0C338 80 346 130 360 186", 3.5, "#7f100b")}${DIELE}${faul("theo", 146, 137, 0.77, { aR: [84, 0.86, -1], aL: [22, 0.9, 1], kx: 0.4, bx: 1, zu: 0.2 })}${G(pokal(), 254, 134, 0.8)}`, "#fff3c4"), // prettier-ignore
+];
+if (will("kacheln")) {
+  kacheln.forEach((f, i) => schreib(`bilder/informatik/i282-${i + 1}.svg`, f()));
+  // Das Modul auf der Seite der Klasse
+  schreib("bilder/informatik/i282.svg", kachel(`${R(96, 12, 198, 118, "#6d4322", 8, 6)}${R(110, 26, 170, 90, "#fff", 2, 4)}${L("M118 102H272", 3.5)}${[0, 1, 2, 3, 4].map(i => ball(136 + i * 29, 90 - huepf(i / 4) * 44, 9, "#e2432f", i % 4 ? 1 : 1.25, i % 4 ? 1 : 0.75, 0.3 + 0.17 * i)).join("")}${laub(20, 66, 0.72)}${laub(372, 58, 0.72)}${ast("M-10 210C90 200 300 216 400 202", 20)}${G(stand(() => PALAST.stillfried.f(0.3)), 68, 142, 0.82)}${faul("anni", 196, 142, 0.82, { ...sitz, aR: [30, 0.6, 1], aL: [30, 0.6, 1], mund: 1 })}${G(stand(() => PALAST.tim.f(0.2)), 322, 142, 0.82)}`)); // prettier-ignore
+}
+
 module.exports = { faul, hand, kolibri, LEUTE, NAMEN };
 console.log(`${zahl} Bilder geschrieben`);
