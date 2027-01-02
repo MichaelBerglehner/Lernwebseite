@@ -49,6 +49,8 @@ footer{margin-top:40px;padding-top:12px;border-top:1.5px solid #b9c3c8;color:#59
     const L = B.lage(d);
     const offen = B.REIHE.filter(k => !L[k][0]);
     const n = B.REIHE.length;
+    const team = M.leute(d).length > 1;
+    const regieBei = i => d.bilder.flatMap((b, j) => (M.regie(b, d) && b.wer == i ? [j + 1] : [])).join(", ");
     const szene = (s, i) =>
       `<div class="buch"><h3>${i + 1}. ${e(M.ortvon(s)).toUpperCase()}</h3>${s.zeilen
         .filter(z => voll(z.t))
@@ -61,7 +63,17 @@ footer{margin-top:40px;padding-top:12px;border-top:1.5px solid #b9c3c8;color:#59
     const bilder = d.bilder.filter(b => b.bild || voll(b.was));
     return `<header><h1>${e(M.titel(d))}</h1><p>${[d.art && M.ARTEN[d.art][0], M.leute(d).join(", "), d.klasse && `Klasse ${d.klasse}`].filter(Boolean).map(e).join(", ")}</p></header>
 <p class="kasten">${offen.length ? `<b>${n - offen.length} von ${n} Blättern sind vollständig.</b> Offen: ${offen.map(x => B[x].n).join(", ")}` : `<b>Alle ${n} Blätter sind vollständig.</b>`}</p>
-${teil("Idee", `${absatz("Darum geht es", d.thema)}${absatz("Das soll hängen bleiben", d.botschaft)}${absatz("Publikum", d.publikum)}<p><b>Geplante Länge:</b> ${M.uhr(d.laenge)} Minuten</p>`)}
+${teil(
+  "Idee",
+  `${absatz("Darum geht es", d.thema)}${absatz("Das soll hängen bleiben", d.botschaft)}${absatz("Publikum", d.publikum)}<p><b>Geplante Länge:</b> ${M.uhr(d.laenge)} Minuten</p>${
+    d.team.some((n, i) => voll(n) && M.rolle(i, d))
+      ? `<p><b>Schwerpunkte:</b> ${d.team
+          .map((n, i) => (voll(n) ? `${e(n)} (${M.rolle(i, d) || "offen"})` : ""))
+          .filter(Boolean)
+          .join(", ")}</p>`
+      : ""
+  }`,
+)}
 ${teil("Drehbuch", d.szenen.some(s => s.zeilen.some(z => voll(z.t))) ? `${d.szenen.map(szene).join("")}<p><small>Geschätzte Länge: ${M.uhr(M.buchdauer(d))} Minuten</small></p>` : "<p><small>nichts eingetragen</small></p>")}
 ${teil(
   "Storyboard",
@@ -69,7 +81,7 @@ ${teil(
     ? `<div class="board">${bilder
         .map(
           b =>
-            `<figure>${b.bild ? `<img src="${b.bild}" alt="Bild ${d.bilder.indexOf(b) + 1}">` : "<i></i>"}<figcaption><b>${d.bilder.indexOf(b) + 1}. ${M.GROESSEN[b.g] || ""}</b>, ${M.BLICKE[b.p]}, Kamera ${M.WEGE[b.b]}, ${b.s} s<br>${e(b.was)}${voll(b.ton) ? `<br><i style="all:unset;font-style:italic">Ton: ${e(b.ton)}</i>` : ""}</figcaption></figure>`,
+            `<figure>${b.bild ? `<img src="${b.bild}" alt="Bild ${d.bilder.indexOf(b) + 1}">` : "<i></i>"}<figcaption><b>${d.bilder.indexOf(b) + 1}. ${M.GROESSEN[b.g] || ""}</b>, ${M.BLICKE[b.p]}, Kamera ${M.WEGE[b.b]}, ${b.s} s${M.regie(b, d) ? `, <b>Regie: ${e(M.regie(b, d))}</b>` : ""}<br>${e(b.was)}${voll(b.ton) ? `<br><i style="all:unset;font-style:italic">Ton: ${e(b.ton)}</i>` : ""}</figcaption></figure>`,
         )
         .join("")}</div><p><small>Zusammen ${M.uhr(M.boarddauer(d))} Minuten</small></p>`
     : "<p><small>nichts eingetragen</small></p>",
@@ -84,11 +96,12 @@ ${teil(
     .map(
       g =>
         `<h3>${e(g.ort)}</h3>${tabelle(
-          ["Bild", "Einstellung", "Das passiert", "Takes", "im Kasten"],
+          ["Bild", "Einstellung", "Das passiert", ...(team ? ["Regie"] : []), "Takes", "im Kasten"],
           g.L.map(([b, i]) => [
             i + 1,
             M.GROESSEN[b.g] || "",
             e(b.was),
+            ...(team ? [e(M.regie(b, d))] : []),
             b.takes || "",
             b.ok ? '<span class="ja">✓</span>' : "",
           ]),
@@ -144,8 +157,10 @@ ${teil(
 ${teil(
   "Rückblick",
   `${tabelle(
-    ["Wer", "Aufgaben"],
-    d.team.map((n, i) => [e(n), e(d.wer[i])]).filter(z => voll(z[0])),
+    ["Wer", "Schwerpunkt", ...(team ? ["Regie bei Bild"] : []), "Aufgaben"],
+    d.team
+      .map((n, i) => [e(n), M.rolle(i, d), ...(team ? [regieBei(i)] : []), e(d.wer[i])])
+      .filter(z => voll(z[0])),
   )}${absatz("Darauf sind wir stolz", d.stolz)}${absatz("Das war schwer", d.schwer)}${absatz("Beim nächsten Film", d.naechstes)}`,
 )}`;
   }

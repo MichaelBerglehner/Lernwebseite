@@ -18,10 +18,10 @@ const FILMMAPPE = (() => {
   const ARTEN = {
     erklaer: ["Erklärfilm", "Zeig in kurzen Schritten, wie etwas funktioniert."],
     tutorial: ["Anleitung", "Mach etwas vor, das andere nachmachen können."],
-    sketch: ["Sketch", "Eine kleine Geschichte mit einer Überraschung am Schluss."],
+    sketch: ["Sketch", "Eine kurze Geschichte mit Überraschung."],
     werbung: ["Werbefilm", "Wirb für etwas Erfundenes, zum Beispiel eine App."],
     doku: ["Reportage", "Geht einer Frage nach und zeigt, was ihr herausfindet."],
-    interview: ["Interview", "Stellt jemandem gute Fragen, zum Beispiel über den Beruf."],
+    interview: ["Interview", "Stellt gute Fragen, zum Beispiel zum Beruf."],
   };
   const GROESSEN = {
     weit: "Weit",
@@ -52,6 +52,8 @@ const FILMMAPPE = (() => {
     erlaubt: ["Erlaubnis liegt vor", "mit Erlaubnis"],
   };
   const WIE = { gesicht: "zu erkennen", stimme: "nur die Stimme", versteckt: "nicht zu erkennen" };
+  // Schwerpunkt: Darum kümmert sich eine Person im ganzen Film. Regie (bilder[].wer) hat sie nur bei ihren Bildern.
+  const ROLLEN = { bild: "Bild", ton: "Ton", schnitt: "Schnitt" };
   const TEAM = 4;
 
   const ZEILE = {
@@ -74,6 +76,7 @@ const FILMMAPPE = (() => {
       ton: "",
       s: 4,
       szene: 0,
+      wer: -1,
       takes: 0,
       gut: 0,
       ok: false,
@@ -91,13 +94,14 @@ const FILMMAPPE = (() => {
     titel: "",
     klasse: "",
     team: ["", "", "", ""],
+    rolle: ["", "", "", ""], // Schwerpunkt je Person, Kürzel aus ROLLEN
     art: "", // Kürzel aus ARTEN
     thema: "",
     botschaft: "",
     publikum: "",
     laenge: 90, // so lang soll der Film werden, in Sekunden
     szenen: [], // { io: innen oder aussen, ort, tag: Tag oder Nacht, zeilen: [{ k: h Handlung, t Text, g Geräusch, wer, t }] }
-    bilder: [], // Storyboard: { bild, g: Größe, p: Blick, b: Bewegung, was, ton, s: Sekunden, szene, takes, gut: bester Take, ok }
+    bilder: [], // Storyboard: { bild, g: Größe, p: Blick, b: Bewegung, was, ton, s: Sekunden, szene, wer: Regie, Nummer im Team, takes, gut: bester Take, ok }
     dinge: [], // mitbringen: { t, wer, da }
     tage: [
       { wann: "", wo: "" },
@@ -128,6 +132,7 @@ const FILMMAPPE = (() => {
     MATERIAL,
     LIZENZEN,
     WIE,
+    ROLLEN,
     TEAM,
     ZEILE,
     esc,
@@ -193,6 +198,7 @@ const FILMMAPPE = (() => {
       d[k] = text(q[k]);
     for (const k of ["ortok", "selbst", "niemand"]) d[k] = !!q[k];
     d.team = vier(q.team, 24);
+    d.rolle = vier(q.rolle, 10).map(r => aus(ROLLEN, r));
     d.wer = vier(q.wer, 200);
     d.art = aus(ARTEN, q.art);
     d.ki = ["nein", "ja"].includes(q.ki) ? q.ki : "";
@@ -223,6 +229,7 @@ const FILMMAPPE = (() => {
           ton: text(b.ton, 160),
           s: ganz(b.s, 1, 99, 4),
           szene: ganz(b.szene, 0, Math.max(0, d.szenen.length - 1), 0),
+          wer: ganz(b.wer ?? -1, -1, TEAM - 1, -1),
           takes: ganz(b.takes, 0, 99, 0),
           gut: ganz(b.gut, 0, 99, 0),
           ok: !!b.ok,
@@ -315,6 +322,10 @@ const FILMMAPPE = (() => {
   /* ---------- Kleine Auskünfte ---------- */
   M.titel = (d = M.d) => d.titel || "Euer Film";
   M.leute = (d = M.d) => d.team.map(n => n.trim()).filter(Boolean);
+  // Wer führt bei diesem Bild Regie? Allein braucht man das nicht, dann kommt ein leerer Text
+  M.regie = (b, d = M.d) => (M.leute(d).length > 1 ? (d.team[b.wer] || "").trim() : "");
+  // Schwerpunkt einer Person, zum Beispiel „Ton“
+  M.rolle = (i, d = M.d) => ROLLEN[d.rolle[i]] || "";
   const worte = t => (t.match(/[\p{L}\p{N}]+/gu) || []).length;
   // Geschätzte Länge: gesprochen werden etwa 2,2 Wörter in der Sekunde, Handlung und Geräusche brauchen auch ihre Zeit
   M.dauer = z => {
@@ -338,6 +349,17 @@ const FILMMAPPE = (() => {
     if (leute.length)
       L.push(
         `Ein Film von ${leute.length > 1 ? leute.slice(0, -1).join(", ") + " und " + leute.at(-1) : leute[0]}`,
+      );
+    const rollen = Object.entries(ROLLEN).map(([k, n]) => [
+      n,
+      d.team.filter((t, i) => t.trim() && d.rolle[i] == k).map(t => t.trim()),
+    ]);
+    if (leute.length > 1 && rollen.some(([, L]) => L.length))
+      L.push(
+        rollen
+          .filter(([, L]) => L.length)
+          .map(([n, L]) => `${n}: ${L.join(" und ")}`)
+          .join(", "),
       );
     const spielen = d.personen.filter(p => p.n.trim() && p.wie != "versteckt").map(p => p.n.trim());
     if (!d.niemand && spielen.length) L.push(`Vor der Kamera und am Mikrofon: ${spielen.join(", ")}`);
