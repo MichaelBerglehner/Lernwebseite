@@ -52,10 +52,26 @@ def regler(h, wert, i=0):
           const r = document.querySelectorAll(s)[i];
           r.value = w;
           r.dispatchEvent(new Event("input", { bubbles: true }));
+          r.dispatchEvent(new Event("change", { bubbles: true }));
         }""",
         [F + ".mg-regler input", i, wert],
     )
     h.g.wait_for_timeout(40)
+
+
+def knoepfe(h):
+    """Die Knöpfe − und + an jedem Schieberegler: einen Schritt vor und wieder zurück"""
+    R = h.g.locator(F + ".mg-regler")
+    for i in range(R.count()):
+        r = R.nth(i)
+        if r.locator("input").is_disabled():
+            continue
+        wert = lambda: float(r.locator("input").input_value())
+        v, schritt = wert(), float(r.locator("input").get_attribute("step"))
+        r.locator("button").nth(1).click()
+        h.soll(abs(wert() - v - schritt) < 0.001, f"Knopf + am Regler {i + 1}: {v} wird zu {wert()}")
+        r.locator("button").nth(0).click()
+        h.soll(abs(wert() - v) < 0.001, f"Knopf − am Regler {i + 1}: {wert()} statt {v}")
 
 
 def stelle(h, um, rand, P):
@@ -113,6 +129,7 @@ def stangen(h, s):
 
 
 def leiter(h, s):
+    knoepfe(h)
     for w in (30, 60, 85):
         regler(h, w)
     h.soll(h.g.locator(F + ".ma-antwort").count() == 0, "Frage kommt zu früh")
@@ -208,6 +225,7 @@ def zirkel_(h, s):
 
 
 def kran(h, s):
+    knoepfe(h)
     for w in (60, 120):
         regler(h, w)
         h.schau(f"{w}°")
@@ -236,6 +254,7 @@ def see(h, s):
 
 def peilung(h, s):
     for a, b in ((55, 42), (70, 45)):
+        knoepfe(h)
         regler(h, a, 0)
         h.schau(f"α = {a}°")
         regler(h, b, 1)
@@ -247,6 +266,7 @@ def peilung(h, s):
 
 
 def pendel(h, s):
+    knoepfe(h)
     for a in (4, 4.5, 5, 6, 8, 3.5):
         regler(h, a)
         h.schau(f"Seil {a} m")
@@ -321,6 +341,7 @@ def rahmen(h, s):
 
 
 def rampe(h, s):
+    knoepfe(h)
     for w in (40, 60, 80):
         regler(h, w)
         h.schau(f"{w}°")
@@ -348,11 +369,13 @@ def box(h, s):
 
 
 def drache(h, s):
+    knoepfe(h)
     regler(h, 0, 0)
     h.schau("in der Mitte")
     regler(h, 90, 1)
     h.schau("senkrecht")
     h.weiter()
+    knoepfe(h)
     for w in (2, 4):
         regler(h, w)
         h.schau(f"{w} dm")
@@ -365,11 +388,13 @@ def drache(h, s):
 
 
 def schere(h, s):
+    knoepfe(h)
     for w in (70, 90, 120, 150):
         regler(h, w)
         h.schau(f"{w}°")
     mehrfach(h, (0, 1, 2, 4), (0, 1, 2))
     h.weiter()
+    knoepfe(h)
     regler(h, 90)
     h.soll("Rechteck" in h.text(".mg-sagt"), "90° ergibt kein Rechteck")
     h.schau("Rechteck")

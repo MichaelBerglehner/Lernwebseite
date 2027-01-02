@@ -387,21 +387,30 @@
             },
           );
           const zeig = () => {
-            liste.innerHTML = [...fund]
-              .sort((x, y) => x - y)
-              .map(x => `<li${x == α ? ' class="da"' : ""}><b>α = ${x}°</b>δ = ${180 - x}°</li>`)
-              .join("");
+            const L = [...fund].sort((x, y) => x - y);
+            liste.innerHTML = Array.from({ length: 6 }, (_, i) =>
+              L[i]
+                ? `<li${L[i] == α ? ' class="da"' : ""}><b>α = ${L[i]}°</b>δ = ${180 - L[i]}°</li>`
+                : '<li class="leer" aria-hidden="true"><b>α = 00°</b>δ = 000°</li>',
+            ).join("");
             bild.neu();
           };
           regler(
             platz,
-            { name: "Winkel α", von: 20, bis: 85, schritt: 5, wert: α, text: v => v + "°" },
+            {
+              name: "Winkel α",
+              von: 20,
+              bis: 85,
+              schritt: 5,
+              wert: α,
+              text: v => v + "°",
+              los: () => fund.size >= 4 && fragen(),
+            },
             v => {
               α = v;
               fund.add(v);
               if (fund.size > 6) fund.delete([...fund].find(x => x != v));
               zeig();
-              if (fund.size >= 4) fragen();
             },
           );
           zeig();
@@ -768,16 +777,15 @@
                 ]);
             },
           );
-          const neuerStand = () => {
-            if (!fertig && v == 0 && φ == 90) {
-              fertig = true;
-              B.sag(
-                "funk",
-                "Perfekt! Jetzt ist die lange Leiste AC die <b>Symmetrieachse</b>. Sie halbiert die blaue und steht senkrecht auf ihr.",
-              );
-              B.weiter();
-            }
+          const los = () => {
+            if (fertig || v || φ != 90) return;
+            fertig = true;
             bild.neu();
+            B.sag(
+              "funk",
+              "Perfekt! Jetzt ist die lange Leiste AC die <b>Symmetrieachse</b>. Sie halbiert die blaue und steht senkrecht auf ihr.",
+            );
+            B.weiter();
           };
           regler(
             r1,
@@ -788,16 +796,21 @@
               schritt: 0.5,
               wert: v,
               text: x => (x ? `${de(Math.abs(x))} dm ${x > 0 ? "rechts" : "links"}` : "Mitte"),
+              los,
             },
             x => {
               v = x;
-              neuerStand();
+              bild.neu();
             },
           );
-          regler(r2, { name: "drehen", von: 60, bis: 120, schritt: 5, wert: φ, text: x => x + "°" }, x => {
-            φ = x;
-            neuerStand();
-          });
+          regler(
+            r2,
+            { name: "drehen", von: 60, bis: 120, schritt: 5, wert: φ, text: x => x + "°", los },
+            x => {
+              φ = x;
+              bild.neu();
+            },
+          );
         },
         (ort, B) => {
           B.sag(
@@ -808,7 +821,6 @@
           const { links, seite, unten } = werk(ort, '<div></div><div class="mg-werte"></div>');
           const [r, werte] = seite.children;
           let t = 6;
-          const gesehen = new Set([6]);
           const fragen = nurEinmal(() =>
             B.frage(
               {
@@ -858,18 +870,25 @@
           );
           regler(
             r,
-            { name: "Höhe", von: 1.5, bis: 6.5, schritt: 0.5, wert: t, text: x => `${de(x)} dm` },
-            x => {
-              t = x;
-              gesehen.add(x);
-              bild.neu();
-              if (x == 4) {
+            {
+              name: "Höhe",
+              von: 1.5,
+              bis: 6.5,
+              schritt: 0.5,
+              wert: t,
+              text: x => `${de(x)} dm`,
+              los() {
+                if (t != 4) return;
                 B.sag(
                   "funk",
                   "Alle vier Seiten sind gleich lang: eine <b>Raute</b>. Auch sie ist ein Drachenviereck, sogar mit zwei Achsen.",
                 );
                 fragen();
-              }
+              },
+            },
+            x => {
+              t = x;
+              bild.neu();
             },
           );
         },
@@ -992,12 +1011,19 @@
           );
           regler(
             platz,
-            { name: "Winkel α", von: 20, bis: 150, schritt: 10, wert: α, text: v => v + "°" },
+            {
+              name: "Winkel α",
+              von: 20,
+              bis: 150,
+              schritt: 10,
+              wert: α,
+              text: v => v + "°",
+              los: () => gesehen.size >= 5 && fragen(),
+            },
             v => {
               α = v;
               gesehen.add(v);
               bild.neu();
-              if (gesehen.size >= 5) fragen();
             },
           );
         },
@@ -1032,11 +1058,14 @@
               f.winkel(E.A, E.B, E.D, α == 90 ? "" : "α", α == 90 ? "recht" : "geg");
             },
           );
-          const pruef = () => {
+          const zeig = () => {
             const n = name();
             bild.neu();
             sagt.innerHTML = `Das ist ${n == "Raute" ? "eine" : "ein"} <b>${n}</b>.`;
             sagt.className = "mg-sagt " + (AUFTRAG.includes(n) ? "gut" : "");
+          };
+          const pruef = () => {
+            const n = name();
             if (!AUFTRAG.includes(n) || fund.has(n)) return;
             fund.add(n);
             seite.querySelectorAll(".mg-auftrag li")[AUFTRAG.indexOf(n)].classList.add("ja");
@@ -1049,17 +1078,19 @@
           };
           regler(
             seite.children[1],
-            { name: "Winkel α", von: 30, bis: 150, schritt: 10, wert: α, text: v => v + "°" },
+            { name: "Winkel α", von: 30, bis: 150, schritt: 10, wert: α, text: v => v + "°", los: pruef },
             v => {
               α = v;
-              pruef();
+              zeig();
             },
           );
-          seite.querySelectorAll("[data-d]").forEach(
+          const streben = seite.querySelectorAll(".mg-wahl [data-d]");
+          streben.forEach(
             b =>
               (b.onclick = () => {
                 d = +b.dataset.d;
-                seite.querySelectorAll("[data-d]").forEach(x => x.setAttribute("aria-pressed", x == b));
+                streben.forEach(x => x.setAttribute("aria-pressed", x == b));
+                zeig();
                 pruef();
               }),
           );

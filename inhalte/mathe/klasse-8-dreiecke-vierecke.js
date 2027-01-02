@@ -2085,7 +2085,7 @@
                       "Beim {b:Drachenviereck} ist eine Diagonale die [[Symmetrieachse|Grundseite]].",
                       "Ist es AC, dann gilt: a = [[d|b]], b = c und β = [[δ|γ]].",
                       "Die Achse halbiert die Winkel, durch die sie geht, und die andere Diagonale. Beide Diagonalen stehen {g:senkrecht} aufeinander.",
-                      "Ist BD die Achse, dann gilt: a = b, c = d und α = γ.",
+                      "Ist BD die Achse: a = b, c = d, α = γ.",
                     ],
                   },
                 ],

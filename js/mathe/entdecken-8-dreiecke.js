@@ -231,7 +231,6 @@
           const { links, seite } = werk(ort, "<div></div><div></div>");
           const [platz, frage] = seite.children;
           let w = 20;
-          let min = 20;
           let max = 20;
           let gefragt = false;
           const bild = SZENE(
@@ -251,35 +250,44 @@
               const A = ab(C, 270 - w / 2, 3.1);
               const E = ab(C, 270 + w / 2, 3.1);
               f.strecke([-3.6, -0.08], [3.6, -0.08], "boden");
-              f.winkel(C, A, E, `${w}°`, "rot");
+              f.winkel(C, A, E, "", "rot");
               stange(f, A, C);
               stange(f, E, C);
               gelenk(f, C);
+              f.text([0, C[1] + 0.34], `γ = ${w}°`, "rot");
               f.strecke(A, E, "rot");
               f.mass(A, E, `c = ${de(weit(A, E))} m`, C, "rot");
             },
           );
           regler(
             platz,
-            { name: "Winkel γ", von: 20, bis: 140, schritt: 5, wert: 20, text: v => v + "°" },
+            {
+              name: "Winkel γ",
+              von: 20,
+              bis: 140,
+              schritt: 5,
+              wert: 20,
+              text: v => v + "°",
+              los() {
+                if (gefragt || max < 90) return;
+                gefragt = true;
+                B.frage(
+                  {
+                    f: "Was passiert mit c, wenn der Winkel γ gegenüber größer wird?",
+                    w: ["c wird länger", "c wird kürzer", "c bleibt gleich"],
+                    a: 0,
+                    kurz: true,
+                    h: "Schieb den Regler langsam nach rechts und lies dabei die Länge von c ab.",
+                    l: "",
+                  },
+                  { platz: frage, danach: () => B.weiter() },
+                );
+              },
+            },
             v => {
               w = v;
-              min = Math.min(min, v);
               max = Math.max(max, v);
               bild.neu();
-              if (gefragt || max < 90) return;
-              gefragt = true;
-              B.frage(
-                {
-                  f: "Was passiert mit c, wenn der Winkel γ gegenüber größer wird?",
-                  w: ["c wird länger", "c wird kürzer", "c bleibt gleich"],
-                  a: 0,
-                  kurz: true,
-                  h: "Schieb den Regler langsam nach rechts und lies dabei die Länge von c ab.",
-                  l: "",
-                },
-                { platz: frage, danach: () => B.weiter() },
-              );
             },
           );
         },
@@ -654,8 +662,8 @@
           const bild = SZENE(
             links.firstElementChild,
             {
-              breite: 620,
-              hoehe: 290,
+              breite: 500,
+              hoehe: 216,
               um: [
                 [-0.6, -0.9],
                 [18.2, 5.4],
@@ -996,12 +1004,17 @@
           );
           regler(
             platz,
-            { name: "Winkel bei B", von: 30, bis: 130, schritt: 1, wert: w, text: v => v + "°" },
-            v => {
-              w = v;
-              const b = Math.sqrt(41 - 40 * Math.cos((w * Math.PI) / 180));
-              if (!fertig && de(b) == "6" && w == 83) {
+            {
+              name: "Winkel bei B",
+              von: 30,
+              bis: 130,
+              schritt: 1,
+              wert: w,
+              text: v => v + "°",
+              los() {
+                if (fertig || w != 83) return;
                 fertig = true;
+                bild.neu();
                 B.frage(
                   {
                     f: "Bei 83° passt es. Gibt es noch eine andere Stellung mit 6 m?",
@@ -1016,7 +1029,10 @@
                   },
                   { platz: frage, danach: () => B.weiter() },
                 );
-              }
+              },
+            },
+            v => {
+              w = v;
               bild.neu();
             },
           );
@@ -1207,9 +1223,10 @@
       f.text([8.5, -0.55], "B", "hell");
       if (P) drohne(f, P, da);
     };
-    const paar = (seite, α, β, neu) => {
-      regler(seite, { name: "Winkel α", von: 20, bis: 110, wert: α, text: v => v + "°" }, v => neu(v, null));
-      regler(seite, { name: "Winkel β", von: 20, bis: 110, wert: β, text: v => v + "°" }, v => neu(null, v));
+    const paar = (seite, α, β, neu, los) => {
+      const o = { von: 20, bis: 110, text: v => v + "°", los };
+      regler(seite, { ...o, name: "Winkel α", wert: α }, v => neu(v, null));
+      regler(seite, { ...o, name: "Winkel β", wert: β }, v => neu(null, v));
     };
     buehne(
       el,
@@ -1233,10 +1250,12 @@
             { breite: 600, hoehe: 400, um: UM, rand: 4, text: "Zwei Scheinwerfer und eine Drohne" },
             f => nacht(f, α, β, P, drauf()),
           );
-          paar(seite, α, β, (x, y) => {
+          const dreh = (x, y) => {
             α = x ?? α;
             β = y ?? β;
             bild.neu();
+          };
+          paar(seite, α, β, dreh, () => {
             if (fertig || !drauf()) return;
             fertig = true;
             B.sag(
@@ -1261,15 +1280,17 @@
             { breite: 600, hoehe: 400, um: UM, rand: 4, text: "Zwei Scheinwerfer, die Drohne ist im Nebel" },
             f => nacht(f, α, β, fertig && ziel(70, 45), true),
           );
-          paar(seite, α, β, (x, y) => {
+          const dreh = (x, y) => {
             α = x ?? α;
             β = y ?? β;
-            if (!fertig && α == 70 && β == 45) {
-              fertig = true;
-              B.sag("funk", "Da ist sie! Ohne sie zu sehen, nur mit <b>8 m</b> und <b>zwei Winkeln</b>.");
-              B.weiter();
-            }
             bild.neu();
+          };
+          paar(seite, α, β, dreh, () => {
+            if (fertig || α != 70 || β != 45) return;
+            fertig = true;
+            bild.neu();
+            B.sag("funk", "Da ist sie! Ohne sie zu sehen, nur mit <b>8 m</b> und <b>zwei Winkeln</b>.");
+            B.weiter();
           });
         },
         (ort, B) => {
@@ -1325,8 +1346,8 @@
           const bild = SZENE(
             links,
             {
-              breite: 600,
-              hoehe: 306,
+              breite: 480,
+              hoehe: 250,
               um: [
                 [-1.2, -1.1],
                 [11, 4.9],
@@ -1354,30 +1375,37 @@
             fund.set(a, n);
             sagt.className = "mg-sagt";
             sagt.innerHTML = [
-              "Das Seil ist zu kurz, es erreicht den Boden nicht.",
+              "Keine Stelle, zu kurz!",
               "Genau <b>eine</b> Stelle.",
               "<b>Zwei</b> Stellen passen!",
             ][n];
-            seite.querySelector(".mg-tab").innerHTML = [...fund]
-              .sort((x, y) => x[0] - y[0])
-              .map(
-                ([x, y]) =>
-                  `<li class="n${y}${x == a ? " da" : ""}"><b>${de(x)} m</b>${["keine", "eine", "zwei"][y]}</li>`,
-              )
+            seite.querySelector(".mg-tab").innerHTML = Array.from({ length: 11 }, (_, i) => 3 + i / 2)
+              .map(x => {
+                const y = fund.get(x);
+                return `<li class="n${y ?? ""}${x == a ? " da" : ""}"><b>${de(x)} m</b>${["keine", "eine", "zwei"][y] || "?"}</li>`;
+              })
               .join("");
             bild.neu();
-            const W = [...fund.values()];
-            if (W.includes(0) && W.includes(2) && W.filter(x => x == 1).length >= 2) {
-              B.sag(
-                "funk",
-                "Kein, ein oder zwei Punkte: Es kommt auf die Länge des Seils an. Vergleiche mit dem Mast, der ist <b>5 m</b> lang.",
-              );
-              B.weiter();
-            }
           };
           regler(
             seite.querySelector(".mg-regelplatz"),
-            { name: "Seil a", von: 3, bis: 8, schritt: 0.5, wert: a, text: v => `${de(v)} m` },
+            {
+              name: "Seil a",
+              von: 3,
+              bis: 8,
+              schritt: 0.5,
+              wert: a,
+              text: v => `${de(v)} m`,
+              los() {
+                const W = [...fund.values()];
+                if (!W.includes(0) || !W.includes(2) || W.filter(x => x == 1).length < 2) return;
+                B.sag(
+                  "funk",
+                  "Kein, ein oder zwei Punkte: Es kommt auf die Länge des Seils an. Vergleiche mit dem Mast, der ist <b>5 m</b> lang.",
+                );
+                B.weiter();
+              },
+            },
             v => {
               a = v;
               zeig();

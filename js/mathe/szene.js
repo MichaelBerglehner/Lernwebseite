@@ -11,8 +11,9 @@
    s.neu()                      neu zeichnen
    s.lauf(dauer, t => { ... }, danach)   Bewegung: t läuft von 0 bis 1, nach jedem Schritt wird neu gezeichnet
 
-   SZENE.regler(ort, { name: "Winkel", von, bis, schritt, wert, text: v => v + "°" }, v => { ... })
-                                Schieberegler mit Knöpfen für einen Schritt zurück und vor. Zurück kommt { wert(), setze(v), fest() } */
+   SZENE.regler(ort, { name: "Winkel", von, bis, schritt, wert, text: v => v + "°", los }, v => { ... })
+                                Schieberegler mit Knöpfen für einen Schritt zurück und vor. Zurück kommt { wert(), setze(v), fest() }
+     los                        wird nach dem Loslassen gerufen. Fragen erst dort stellen, sonst rutscht der Regler weg */
 const SZENE = (() => {
   const ruhig = () => matchMedia("(prefers-reduced-motion:reduce)").matches;
 
@@ -110,7 +111,7 @@ const SZENE = (() => {
     return s;
   }
 
-  function regler(ort, { name, von, bis, schritt = 1, wert, text = v => GEO.de(v) }, neu) {
+  function regler(ort, { name, von, bis, schritt = 1, wert, text = v => GEO.de(v), los = () => {} }, neu) {
     const el = document.createElement("div");
     el.className = "mg-regler";
     el.innerHTML = `<span>${name}</span><button type="button" data-d="-1" aria-label="${name} kleiner">−</button><input type="range" min="${von}" max="${bis}" step="${schritt}" value="${wert}" aria-label="${name}"><button type="button" data-d="1" aria-label="${name} größer">+</button><output></output>`;
@@ -129,8 +130,15 @@ const SZENE = (() => {
       neu(+i.value);
     };
     i.oninput = () => geh(i.value);
+    i.onchange = () => los(+i.value);
     i.onkeydown = e => e.stopPropagation();
-    el.querySelectorAll("[data-d]").forEach(b => (b.onclick = () => geh(+i.value + b.dataset.d * schritt)));
+    el.querySelectorAll("[data-d]").forEach(
+      b =>
+        (b.onclick = () => {
+          geh(+i.value + b.dataset.d * schritt);
+          los(+i.value);
+        }),
+    );
     zeig();
     return {
       el,

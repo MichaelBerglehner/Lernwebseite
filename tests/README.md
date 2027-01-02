@@ -11,7 +11,7 @@ Diese Programme bedienen die Webseite automatisch und melden, wenn etwas nicht s
 | `mathe-5-nat.py` | Mathematik, Klasse 5, „Natürliche Zahlen“: spielt alle fertigen Kacheln durch, zuerst mit Fehlern, dann richtig. Dazu Seekarte, Sterne und Merken. Mit Zahlen dahinter nur diese Kacheln, mit `1024x690` in dieser Bildschirmgröße, mit `bilder` gibt es Bilder. |
 | `mathe-8-dv.py` | Mathematik, Klasse 8 II/III, „Dreiecke und Vierecke“: dasselbe für die Bühne, die Werkstätten und das Zeichenbrett. Mit `1180x746` auf dem iPad, mit `safari` rechnet der Browser wie ältere iPads |
 | `mathe-uebungen-8.js` | rechnet die Übungen für Klasse 8 nach, Zeichnungen über ihre Punkte: `node tests/mathe-uebungen-8.js` |
-| `mathe-geo.js` | prüft die Rechnungen in `js/mathe/geo.js`: Dreiecke, Schnittpunkte, Spiegelbilder |
+| `mathe-geo.js` | prüft die Rechnungen in `js/mathe/geo.js`: Dreiecke, Vierecke, Schnittpunkte, Spiegelbilder |
 | `mathe_hand.py` | kein eigener Test, sondern die Handgriffe für die beiden: bedient Aufgaben, Videos, Hefteinträge und Selbsttest wie ein Kind |
 | `mathe-jahrgangsstufentest.py` | Seite „Jahrgangsstufentest“: alle echten Tests mit Punkten, Noten, Erklärungen, Videofenster und Merken, dazu jede Übungsaufgabe mit falscher und richtiger Antwort. Mit `tests`, `ueben` oder Zahlen dahinter nur dieser Teil, mit `1024x690` in dieser Bildschirmgröße. |
 | `pruefungstraining.py` | Üben für die Abschlussprüfungen: jede Auswahl und jede Aufgabe mit falscher und richtiger Antwort, dazu Hilfen und Fahnen |
