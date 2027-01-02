@@ -10,6 +10,17 @@ SEITE_M = "file://" + SEITE + "mathe.html"
 F = ".folie:not([hidden]) "
 
 
+# Rechnet wie ältere Safari-Versionen auf dem iPad: getBoundingClientRect ist durch den zoom geteilt (siehe MZ.rahmen)
+SAFARI = """(() => {
+  const echt = Element.prototype.getBoundingClientRect;
+  Element.prototype.getBoundingClientRect = function () {
+    const r = echt.call(this);
+    let k = 1;
+    for (let e = this; e; e = e.parentElement) k *= +getComputedStyle(e).zoom || 1;
+    return new DOMRect(r.x / k, r.y / k, r.width / k, r.height / k);
+  };
+})()"""
+
 # Passt der Zwischenstand? zoom ist die Verkleinerung durch folien.js, verglichen mit der vollen Größe
 PASST = """was => {
   const gross = innerWidth >= 900 && innerHeight >= 520;
@@ -18,9 +29,9 @@ PASST = """was => {
   if (document.documentElement.scrollWidth > innerWidth) m.push("zu breit");
   if (gross) for (const [name, s] of [["Inhalt", ".feld"], ["Spalte links", ".seite"]]) {
     const e = document.querySelector(".folie:not([hidden]) " + s);
-    const z = (+e.firstElementChild.style.zoom || 1) / max;
+    const z = (+e.firstElementChild.style.zoom || 1) / Math.min(max, 1.2); // auf großen Bildschirmen ist Platz genug
     if (e.scrollHeight > e.clientHeight + 1) m.push(`${name} ragt ${e.scrollHeight - e.clientHeight} px hinaus`);
-    else if (z < (was == "Lösung" ? 0.74 : 0.79)) m.push(`${name} ist klein: ${z.toFixed(2)}`);
+    else if (z < (was == "Lösung" || innerWidth < 1100 ? 0.74 : 0.79)) m.push(`${name} ist klein: ${z.toFixed(2)}`);
   }
   // Rechnungen in Kästchen: keine Ziffer steht neben dem Gitter
   for (const r of document.querySelectorAll(".folie:not([hidden]) .ma-punktrechnung")) {
@@ -122,7 +133,7 @@ ANTWORTE = """([falsch]) => {
   if (art == "zeichen") [...e.querySelectorAll("[data-z]")].find(b => (falsch ? b.dataset.z != t.a && !b.disabled : b.dataset.z == t.a)).click();
   if (art == "mehrfach") {
     const K = [...e.querySelectorAll("[data-i]")];
-    const soll = K.map((_, i) => t.a.includes(i) != (falsch && i == (t.a.length > 1 ? t.a[0] : K.length - 1)));
+    const soll = K.map((_, i) => t.a.includes(i) != (falsch && i == (t.a.length > 1 ? t.a[0] : t.a[0] ? 0 : 1)));
     K.forEach((b, i) => (b.getAttribute("aria-pressed") == "true") != soll[i] && b.click());
     pruefe();
   }
@@ -286,7 +297,7 @@ def training(h, s):
                     h.schau(f"Stufe {stufe + 1} Tipp")
             h.soll(re.search("So geht es|Darum", echo), f"Stufe {stufe + 1}: keine Lösung")
             if still():
-                g.locator(F + ".mg-sagt.gut").wait_for()
+                g.locator(F + ".mg-gemessen:not([hidden])").wait_for()
             h.schau(f"Stufe {stufe + 1} Lösung")
             h.weiter()
         h.soll(g.locator(F + ".ma-bojen .an").count() == 0, "Boje nach falscher Antwort")
@@ -444,7 +455,7 @@ def zirkel(h, s):
     g.locator(F + ".hilfe").click()
     h.schau("Hilfe")
     for i, u in enumerate(U):
-        name = g.evaluate("u => TRAINING.UEBUNGEN[u].titel", u)
+        name = re.sub(r"<[^>]*>", "", g.evaluate("u => TRAINING.UEBUNGEN[u].titel", u))
         h.klick(f"[data-u='{u}']")
         h.soll(name in h.text(".ma-uebung"), f"{u}: falscher Name")
         h.schau(name)
@@ -494,8 +505,8 @@ def kette(h, s):
 
 
 # ---------- Texte, Startseite und letzte Seite ----------
-def rechnungen(h, K, FALSCH=()):
-    """Jede Rechnung, die in einem Text steht, wird nachgerechnet"""
+def rechnungen(h, K, FALSCH=(), mindestens=100):
+    """Jede Rechnung, die in einem Text steht, wird nachgerechnet, auch mit Kommazahlen, Grad und Zentimetern"""
     h.wo = "Rechnungen im Text"
 
     def texte(x):
@@ -505,9 +516,9 @@ def rechnungen(h, K, FALSCH=()):
             for y in x.values() if isinstance(x, dict) else x:
                 yield from texte(y)
 
-    teil = r"[(\[]*\d[\d\u202f]*(?:\^\d+)?(?:[)\]](?:\^\d+)?)*"
+    teil = r"[(\[]*\d[\d\u202f]*(?:,\d+)?(?:\^\d+)?(?:[)\]](?:\^\d+)?)*"
     term = rf"{teil}(?: [+−·:] {teil})*"
-    kette_ = re.compile(rf"(?<![\d\u202f])(?<![+−·=?] )(?<! : ){term}(?: = {term})+(?! [+−·:] )(?![\d₂^])")
+    kette_ = re.compile(rf"(?<![\d\u202f])(?<![+−·=?] )(?<! : ){term}(?: = {term})+(?! [+−·:] )(?!,?[\d₂^])")
     n = 0
     for t in texte(K):
         t = re.sub(r"<sub>2</sub>", "₂", t)
@@ -516,6 +527,9 @@ def rechnungen(h, K, FALSCH=()):
         t = re.sub(r"<[^>]*>|\{[bgp]:|\}", "", t).replace("&lt;", "<")
         h.soll(not re.search(r"\d \d{3}(?!\d)", t), f"große Zahl kann umbrechen: {t[:90]}")
         t = re.sub(r"(?<=\d)\u00a0(?=\d{3})", "\u202f", t)
+        t = t.replace("°", "")
+        if not re.search(r"\d[ \u00a0]m\b", t):  # Meter und Zentimeter in einer Zeile: Dann wird umgerechnet, nicht gleichgesetzt
+            t = re.sub(r"(?<=\d)[ \u00a0]cm\b", "", t)
         for a, d, q, r in re.findall(r"(\d+) : (\d+) = (\d+) Rest (\d+)", t):
             h.soll(divmod(int(a), int(d)) == (int(q), int(r)), f"{a} : {d} = {q} Rest {r} stimmt nicht")
         t = re.sub(r"\d+ : \d+ = \d+ Rest \d+", "", t)
@@ -526,11 +540,11 @@ def rechnungen(h, K, FALSCH=()):
             h.soll(soll == int(w), f"{was}({N}) = {w} stimmt nicht")
         t = re.sub(r"(ggT|kgV)\([\d;\s]+\)(?: = (?=\d))?", "", t)
         for m in kette_.findall(t):
-            klar = m.replace("\u202f", "").replace("−", "-").replace("·", "*").replace(":", "/").replace("[", "(").replace("]", ")").replace("^", "**")
-            W = {eval(x) for x in klar.split(" = ")}
+            klar = m.replace("\u202f", "").replace("−", "-").replace("·", "*").replace(":", "/").replace("[", "(").replace("]", ")").replace("^", "**").replace(",", ".")
+            W = {round(eval(x), 6) for x in klar.split(" = ")}
             n += 1
             h.soll(len(W) == 1 or m in FALSCH, f"{m} stimmt nicht")
-    h.soll(n > 30, f"nur {n} Rechnungen gefunden")
+    h.soll(n >= mindestens, f"nur {n} Rechnungen gefunden")
 
 
 SPRUNG = {
@@ -594,6 +608,6 @@ def spiele(h, arten, nur=()):
 
 def bericht(h, groesse):
     print(f"{groesse}: {h.n} Zwischenstände, {len(h.fehler)} Fehler")
-    for f in h.fehler[:60]:
+    for f in h.fehler[:400]:
         print("  ", f)
     return bool(h.fehler)

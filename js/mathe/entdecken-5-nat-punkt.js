@@ -431,7 +431,7 @@
             neuZeichnen();
           };
           P.onclick = e => {
-            const k = P.querySelector("svg").getBoundingClientRect();
+            const k = MZ.rahmen(P.querySelector("svg"));
             const stelle = (p, von, lang, n) =>
               Math.min(n - 1, Math.max(1, Math.round(((p - von) / lang) * n)));
             S.x = stelle(e.clientX, k.left, k.width, A);

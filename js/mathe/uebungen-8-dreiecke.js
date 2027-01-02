@@ -185,6 +185,35 @@
   });
 
   /* ---------- Seite und Winkel ---------- */
+  // Alle sechs Maße sind angegeben, wie oft in einer Schulaufgabe: Passt alles, oder woran scheitert es?
+  const PRUEFEN = [
+    "Ja, alles passt zusammen.",
+    "Nein, zwei Seiten sind zusammen zu kurz.",
+    "Nein, die Winkel sind zusammen nicht 180° groß.",
+    "Nein, der längsten Seite liegt nicht der größte Winkel gegenüber.",
+  ];
+  const sechsMasse = () => {
+    const fall = z(0, 3);
+    const d = bis(
+      () => ganzes(4, 12),
+      d => new Set(W.map(k => Math.round(d[k]))).size == 3,
+    );
+    const w = { α: Math.round(d.α), β: Math.round(d.β) };
+    w.γ = 180 - w.α - w.β;
+    const s = nur(d, S);
+    const R = [...S].sort((x, y) => d[x] - d[y]); // von der kürzesten zur längsten
+    if (fall == 1) s[R[2]] = s[R[0]] + s[R[1]] + z(0, 3);
+    if (fall == 2) w[GEGEN[R[2]]] += aus([10, 20]);
+    if (fall == 3) [w[GEGEN[R[2]]], w[GEGEN[R[0]]]] = [w[GEGEN[R[0]]], w[GEGEN[R[2]]]];
+    const summe = w.α + w.β + w.γ;
+    return {
+      f: `Gibt es ein Dreieck mit a = ${cm(s.a)}, b = ${cm(s.b)}, c = ${cm(s.c)}, α = ${w.α}°, β = ${w.β}° und γ = ${w.γ}°? Die Winkel sind auf ganze Grad gerundet.`,
+      w: PRUEFEN,
+      a: fall,
+      h: "Prüfe der Reihe nach: die beiden kürzeren Seiten zusammen, dann die Winkelsumme, dann den größten Winkel und die Seite gegenüber.",
+      l: `Seiten: ${s[R[0]]} + ${s[R[1]]} = ${s[R[0]] + s[R[1]]} ist ${fall == 1 ? `${s[R[0]] + s[R[1]] < s[R[2]] ? "kleiner als" : "nur genauso groß wie"} ${s[R[2]]}. Das reicht nicht.` : `größer als ${s[R[2]]}. Winkel: ${w.α}° + ${w.β}° + ${w.γ}° = ${summe}°. ${fall == 2 ? "Das müssten 180° sein." : `Die längste Seite ist ${R[2]}, der größte Winkel ${fall == 3 ? `aber ${GEGEN[R[0]]}. Das passt nicht.` : `${GEGEN[R[2]]}. Alles passt.`}`}`}`,
+    };
+  };
   neu("d8-seitewinkel", {
     titel: "Große Seite, großer Winkel",
     stufen: [
@@ -263,6 +292,8 @@
       },
       () =>
         aus([
+          sechsMasse,
+          sechsMasse,
           () => {
             // Passt das zusammen?
             const [s, t] = misch(S).slice(0, 2);
@@ -931,7 +962,7 @@
     g,
     versuche: 4,
     h: "Tippe zuerst auf ein Maß, dann auf den Punkt, in dem es beginnt.",
-    l: "Schau auf dem Brett zu, wie es geht.",
+    l: "Schau auf dem Brett zu.",
   });
   // Gut zu zeichnende Maße zu einem Kongruenzsatz
   const masse = (satz, halbe, K0) =>

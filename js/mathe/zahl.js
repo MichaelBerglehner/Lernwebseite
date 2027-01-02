@@ -9,6 +9,8 @@
    MZ.gleich([...])  verbindet die Schritte einer Rechnung mit =. Umgebrochen wird nur vor einem Gleichheitszeichen
    MZ.eine(e)        für ein Kästchen mit einer einzigen Ziffer: die zuletzt getippte
    MZ.figur("deka")  Bild der Figur neben einer Aufgabe. Jede Klasse kann eigene haben: MZ.figur.tausch[8] = { deka: "Pfad" }
+   MZ.rahmen(el)     Lage auf dem Bildschirm, { left, top, width, height } passend zu e.clientX. Immer statt
+                     getBoundingClientRect nehmen, denn folien.js verkleinert volle Seiten
    MZ.STELLEN        alle Stellen von den Einern bis zu den Billionen: [Abkürzung, Name, „auf Tausender“] */
 const MZ = (() => {
   const z = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
@@ -136,7 +138,41 @@ const MZ = (() => {
   };
   figur.tausch = {};
 
-  return { figur, z, aus, misch, bis, de, lies, wort, STELLEN, fest, gleich, eine, ziffer, quer, runde };
+  // In älteren Safari-Versionen sind die Werte von getBoundingClientRect durch den zoom aller Elemente darüber geteilt, die
+  // Koordinaten von Finger und Maus aber nicht. Ein Kästchen mit halbem zoom zeigt, wie dieser Browser rechnet.
+  let alt = null;
+  const rahmen = el => {
+    if (alt == null) {
+      const d = document.createElement("div");
+      d.style.cssText = "position:absolute;width:100px;zoom:.5";
+      document.body.append(d);
+      alt = d.getBoundingClientRect().width > 75;
+      d.remove();
+    }
+    const r = el.getBoundingClientRect();
+    let k = 1;
+    if (alt) for (let e = el; e; e = e.parentElement) k *= +getComputedStyle(e).zoom || 1;
+    return { left: r.left * k, top: r.top * k, width: r.width * k, height: r.height * k };
+  };
+
+  return {
+    rahmen,
+    figur,
+    z,
+    aus,
+    misch,
+    bis,
+    de,
+    lies,
+    wort,
+    STELLEN,
+    fest,
+    gleich,
+    eine,
+    ziffer,
+    quer,
+    runde,
+  };
 })();
 
 if (typeof module != "undefined") module.exports = MZ;

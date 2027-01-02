@@ -183,7 +183,7 @@
             ? "Jetzt ist jeder Strich eine Zahl. Tippe auf den richtigen Strich."
             : `Ein Schritt ist ${de(k)} wert. Tippe zwischen zwei Striche, dann zoomt die Lupe hinein.`;
         svg.onclick = e => {
-          const r = svg.getBoundingClientRect();
+          const r = MZ.rahmen(svg);
           const L = [...svg.querySelectorAll("text")].map(t => +t.getAttribute("x"));
           const W = svg.viewBox.baseVal.width;
           const px = ((e.clientX - r.left) / r.width) * W;

@@ -380,6 +380,45 @@
   gap: 10px;
   font-size: 0.86em;
 }
+.mg-brett.selbst .mg-knoepfe {
+  display: none;
+}
+/* Ist die Aufgabe fertig, steht die Rückmeldung oben statt der Maße. Rechts steht das Nachgemessene statt der Planfigur */
+.mg-echo:empty,
+.mg-echo:has(.ma-echo > *) ~ *,
+.mg-brett:has(.mg-gemessen:not([hidden])) .mg-skizze {
+  display: none;
+}
+.mg-echo {
+  flex: 1 1 100%;
+  pointer-events: auto; /* auch wenn das Brett gerade von selbst zeichnet */
+}
+.mg-echo .ma-rueck {
+  gap: 14px;
+}
+.mg-echo .ma-rueck > img {
+  width: 50px;
+  height: 50px;
+}
+.mg-echo .ma-rueck > div {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 14px;
+  padding: 6px 8px 6px 15px;
+}
+.inhalt .mg-echo button,
+.inhalt .mg-echo .laden {
+  min-height: 42px;
+  margin: 0;
+  padding: 4px 15px;
+}
+.mg-gemessen {
+  padding: 7px 12px 8px;
+  border-radius: 12px;
+  background: #e4f5da;
+  line-height: 1.4;
+}
 .mg-skizze {
   padding: 8px 12px 4px;
   border-radius: 12px;
@@ -412,6 +451,9 @@
   .mg-brett {
     grid-template-columns: minmax(0, 1fr) 192px;
   }
+  .mg-brett:has(.mg-gemessen:not([hidden])) {
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  }
   .mg-rechts {
     grid-template-columns: minmax(0, 1fr);
   }
@@ -422,6 +464,9 @@
 @container (min-width: 700px) {
   .mg-brett {
     grid-template-columns: minmax(0, 1fr) 236px;
+  }
+  .mg-brett:has(.mg-gemessen:not([hidden])) {
+    grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
   }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -454,6 +499,16 @@
   font-size: 0.84em;
   line-height: 1.35;
 }
+.mg-kleine.neben {
+  grid-template-columns: repeat(auto-fit, minmax(225px, 1fr));
+}
+.mg-kleine.neben figure {
+  display: grid;
+  grid-template-columns: 88px 1fr;
+  gap: 10px;
+  align-items: center;
+  text-align: left;
+}
 .ma-heftbild .mg-zeichnung,
 .loesung .mg-zeichnung {
   width: min(100%, 420px);
@@ -484,6 +539,7 @@
 .mg-werk > div + div > * {
   flex: 1 1 210px;
 }
+.mg-werk > div + div > :has(.ma-ef),
 .mg-werk > div + div > .mg-sagt,
 .mg-werk > div + div > .mg-fund,
 .mg-werk > div + div > .mg-masse,
@@ -523,6 +579,17 @@
   overflow: hidden;
   user-select: none;
   -webkit-user-select: none;
+}
+/* Auf einem niedrigen Bildschirm wird die Zeichnung flacher, links und rechts bleibt dann ein Rand. szene.js rechnet das mit ein */
+@media (min-width: 900px) {
+  .mg-szene .mg {
+    max-height: 44vh;
+  }
+  @container (min-width: 700px) {
+    .mg-szene .mg {
+      max-height: 62vh;
+    }
+  }
 }
 .mg-griff {
   cursor: grab;
@@ -809,4 +876,43 @@
 }
 .mg-tab .da {
   border-color: var(--ink);
+}
+
+/* Aufgabe mit Zeichnung: Die Zeichnung steht links, Antwort und Rückmeldung rechts daneben */
+@media (min-width: 900px) {
+  .ma-aufgabe:has(.ma-bild .mg) {
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+    grid-template-rows: auto auto 1fr;
+    gap: 12px 22px;
+  }
+  .ma-aufgabe:has(.ma-bild .mg) .ma-frage {
+    display: contents;
+  }
+  .ma-aufgabe:has(.ma-bild .mg) .ma-frage > p {
+    grid-column: 1 / -1;
+  }
+  .ma-aufgabe:has(.ma-bild .mg) .ma-bild {
+    grid-row: 2 / span 2;
+    margin: 0;
+  }
+  .ma-aufgabe:has(.ma-bild .mg) > :is(.ma-antwort, .ma-echo) {
+    grid-column: 2;
+  }
+  .ma-aufgabe:has(.ma-bild .mg) .ma-rueck > img {
+    display: none;
+  }
+  .ma-aufgabe:has(.ma-bild .mg) .ma-rueck > div::before {
+    display: none;
+  }
+  .ma-aufgabe:has(.ma-bild .mg) .ma-rueck > div {
+    flex: 1 1 auto;
+    padding: 9px 14px 11px;
+  }
+  /* Beispiel in der Spalte links */
+  .tippfeld .mg-zeichnung {
+    max-width: 216px;
+  }
+  .tippfeld .mg-liste {
+    font-size: 0.92em;
+  }
 }

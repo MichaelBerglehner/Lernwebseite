@@ -2,8 +2,9 @@
 
    Schritt in den Inhalten:
      { art: "heftseite", ueber: "Runden", zeilen: [{ kasten: [...] }, { bsp: [...] }, { text: "…" }, { bild: "…" }] }
-     kasten, bsp   Liste von Zeilen
+     kasten, bsp   Liste von Zeilen. Eine Zeile darf auch ein <div> mit kleinen Bildern sein.
      text, bild    eine einzelne Zeile
+     neben         [links, rechts]: zwei solche Teile nebeneinander, zum Beispiel Zeichnung und Beschreibung
    In jeder Zeile:
      [[richtig|falsch|falsch]]   Lücke zum Antippen, die Reihenfolge wird gemischt
      {b:Wort} {g:Wort} {p:Wort}  Fachbegriff in Blau, Grün oder Pink
@@ -14,34 +15,36 @@
   const { misch } = MZ;
 
   const bunt = t =>
-    t.replace(/\{([bgp]):([^{}]*)\}/g, '<b class="f$1">$2</b>').replace(
-      /\[\[(.*?)\]\]/g,
-      (_, w) =>
-        `<span class="ma-luecke" data-a="${w.split("|")[0]}">${misch(w.split("|"))
-          .map(x => `<button type="button" data-w="${x}">${x}</button>`)
-          .join("<i>/</i>")}</span>`,
-    );
+    t
+      .replace(/(^|[^\wäöüß])([a-fα-δ]) = (?=\d)/g, "$1$2\u00a0=\u00a0") // „α = 50°“ bleibt in einer Zeile
+      .replace(/\{([bgp]):([^{}]*)\}/g, '<b class="f$1">$2</b>')
+      .replace(
+        /\[\[(.*?)\]\]/g,
+        (_, w) =>
+          `<span class="ma-luecke" data-a="${w.split("|")[0]}">${misch(w.split("|"))
+            .map(x => `<button type="button" data-w="${x}">${x}</button>`)
+            .join("<i>/</i>")}</span>`,
+      );
 
   const heute = () => {
     const d = new Date();
     return `${d.getDate()}.${d.getMonth() + 1}.${d.getFullYear()}`;
   };
 
-  const zeile = t => `<p class="zl">${bunt(t)}</p>`;
+  const zeile = t =>
+    t.startsWith("<div") ? `<div class="zl">${bunt(t)}</div>` : `<p class="zl">${bunt(t)}</p>`;
+  const teil = z =>
+    z.neben
+      ? `<div class="ma-neben">${z.neben.map(x => `<div>${[x].flat().map(teil).join("")}</div>`).join("")}</div>`
+      : z.kasten
+        ? `<div class="ma-kasten">${z.kasten.map(zeile).join("")}</div>`
+        : z.bsp
+          ? `<div class="ma-bsp">${z.ohne ? "" : '<p class="zl"><b>Bsp.:</b></p>'}${z.bsp.map(zeile).join("")}</div>`
+          : z.bild
+            ? `<div class="zl ma-heftbild">${bunt(z.bild)}</div>`
+            : zeile(z.text);
   const html = s =>
-    `<div class="ma-heft"><div class="ma-blatt"><p class="ma-datum">${heute()}</p><h3>${s.ueber}</h3>${s.zeilen
-      .map(z =>
-        z.kasten
-          ? `<div class="ma-kasten">${z.kasten.map(zeile).join("")}</div>`
-          : z.bsp
-            ? `<div class="ma-bsp"><p class="zl"><b>Bsp.:</b></p>${z.bsp.map(zeile).join("")}</div>`
-            : z.bild
-              ? `<div class="zl ma-heftbild">${z.bild}</div>`
-              : zeile(z.text),
-      )
-      .join(
-        "",
-      )}</div><div class="pruefzeile ma-heftknopf"><button type="button" class="hell" data-z>Zeile für Zeile</button><button type="button" class="hell" data-d>Drucken</button><div class="antwort" role="status"></div></div></div>`;
+    `<div class="ma-heft"><div class="ma-blatt"><p class="ma-datum">${heute()}</p><h3>${s.ueber}</h3>${s.zeilen.map(teil).join("")}</div><div class="pruefzeile ma-heftknopf"><button type="button" class="hell" data-z>Zeile für Zeile</button><button type="button" class="hell" data-d>Drucken</button><div class="antwort" role="status"></div></div></div>`;
 
   function aktiv(el, s, gut) {
     const L = [...el.querySelectorAll(".ma-luecke")];

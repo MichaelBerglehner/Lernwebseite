@@ -890,13 +890,27 @@ b.ham {
   background: #ffffffd9;
 }
 
-.ma-bsp {
+.ma-bsp,
+.ma-blatt > .zl + .ma-kasten {
   margin-top: 12px;
 }
 
 .ma-blatt > .zl,
 .ma-heftbild {
   margin-top: 12px;
+}
+
+/* Zeichnung links, Beschreibung rechts daneben */
+.ma-neben {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 232px), 1fr));
+  gap: 0 22px;
+  align-items: start;
+  margin-top: 12px;
+}
+
+.ma-neben > div > :first-child {
+  margin-top: 0;
 }
 
 /* Zugedeckte Zeilen behalten ihren Platz, damit beim Aufdecken nichts springt */

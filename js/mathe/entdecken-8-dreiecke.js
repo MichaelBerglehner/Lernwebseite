@@ -578,6 +578,7 @@
             bild.neu();
             sagt.className = "mg-sagt gut";
             sagt.textContent = `Platte ${i + 1} passt genau${umgeklappt ? ", aber erst umgeklappt" : ""}.`;
+            dispatchEvent(new Event("resize")); // folien.js passt die Größe neu an
             if (da.size == 2) {
               B.sag("funk", "Beide gefunden! Bei den anderen zwei liegt immer eine Ecke daneben.");
               B.weiter();
@@ -1146,13 +1147,13 @@
           B.frage(
             {
               f: "Du zeichnest das Dreieck verkleinert ins Heft. Welcher Maßstab passt?",
-              w: ["1 : 100", "1 : 1000", "1 : 10 000"],
+              w: ["1 : 100", "1 : 1000", "1 : 10 000"],
               a: 1,
               x: [
                 [0, "Dann wären 90 m in der Zeichnung 90 cm lang. So breit ist kein Heft."],
                 [2, "Dann wären 90 m nur 0,9 cm lang. So klein kannst du nicht genau messen."],
               ],
-              h: "90 m sind 9000 cm. Teile durch 100, durch 1000 und durch 10 000. Was passt ins Heft?",
+              h: "90 m sind 9000 cm. Teile durch 100, durch 1000 und durch 10 000. Was passt ins Heft?",
               l: "9000 cm : 1000 = 9 cm",
             },
             {
@@ -1365,10 +1366,10 @@
             links,
             {
               breite: 600,
-              hoehe: 390,
+              hoehe: 306,
               um: [
                 [-1.2, -1.1],
-                [11, 6.9],
+                [11, 4.9],
               ],
               rand: 4,
               text: "Schiefer Mast mit einem Seil an der Spitze",
@@ -1377,7 +1378,7 @@
               f.strecke([-1.4, 0], [11.4, 0], "boden");
               f.bogen(C, a, 185, 355, "strich");
               f.winkel(A, [1, 0], C, "", "geg", 30);
-              f.text([8.7, 6.4], "b = 5 m, α = 50°", "fett");
+              f.text([8.6, 4.5], "b = 5 m, α = 50°", "fett");
               stange(f, A, C, "b", [3, -3], "blau");
               const P = trifft(a);
               P.forEach((Q, i) => f.strecke(C, Q, i ? "gelbdick" : "rotdick"));

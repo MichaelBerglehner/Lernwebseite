@@ -62,11 +62,12 @@ const SZENE = (() => {
       },
     };
 
-    // Stelle auf dem Bildschirm in Zentimetern
+    // Stelle auf dem Bildschirm in Zentimetern. Ist die Zeichnung niedriger als üblich, bleibt links und rechts ein Rand
     const wo = e => {
-      const r = box.querySelector("svg").getBoundingClientRect();
-      const x = ((e.clientX - r.left) / r.width) * breite;
-      const y = ((e.clientY - r.top) / r.height) * hoehe;
+      const r = MZ.rahmen(box.querySelector("svg"));
+      const k = Math.min(r.width / breite, r.height / hoehe);
+      const x = (e.clientX - r.left - (r.width - breite * k) / 2) / k;
+      const y = (e.clientY - r.top - (r.height - hoehe * k) / 2) / k;
       return [(x - T.fx) / T.u, (T.fy - y) / T.u];
     };
     box.addEventListener("pointerdown", e => {

@@ -164,6 +164,17 @@ const PRUEFE = {
       S.sort();
       return glatt(t.w[t.a]) == L && t.w.length == 4;
     }
+    if (/Gibt es ein Dreieck mit a =/.test(f)) {
+      // Alle sechs Maße: genau ein Grund darf zutreffen
+      const seiten = ok3(o.a, o.b, o.c);
+      const summe = o.α + o.β + o.γ == 180;
+      const d = seiten && dreiecke({ a: o.a, b: o.b, c: o.c })[0];
+      const lang = S.reduce((x, y) => (o[y] > o[x] ? y : x));
+      const reihe = W.every(k => o[k] <= o[GEGEN[lang]]);
+      const genau = d && W.every(k => nah(d[k], o[k], 1.01)); // der letzte Winkel fängt das Runden auf
+      const soll = !seiten ? 1 : !summe ? 2 : !reihe ? 3 : genau ? 0 : -1;
+      return t.a == soll && (seiten || (summe && reihe)) && new Set([o.a, o.b, o.c]).size == 3;
+    }
     if (/Kann ein Dreieck/.test(f)) {
       const [s, r] = S.filter(k => o[k] != null);
       const passt = (o[s] - o[r]) * (o[GEGEN[s]] - o[GEGEN[r]]) > 0;

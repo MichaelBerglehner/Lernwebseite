@@ -82,7 +82,7 @@ const BRETT = (() => {
         }
         F.R.forEach(X => f.ecke(F.E[X], F.name(X), M));
       },
-      "Skizze. Gegeben sind " +
+      "Planfigur. Gegeben sind " +
         Object.keys(o.stuecke)
           .filter(k => !offene(o).has(k))
           .join(", "),
@@ -108,9 +108,26 @@ const BRETT = (() => {
     let neu = false; // letzte Linie mit Bewegung zeichnen
     let uhr = null;
 
-    // Auf dem Tablet ist es schmaler, aber höher. Die Schrift bleibt so gleich groß
-    const platz = el.clientWidth || 900;
-    const [W, H] = platz >= 700 ? [440, 320] : platz >= 540 ? [400, 330] : [Math.min(platz, 420), 300];
+    // Die Zeichnung nutzt den Platz aus: neben Planfigur und Text in der Breite, und in der Höhe so viel, dass auf einem
+    // niedrigen Bildschirm noch alles ohne Scrollen zu sehen ist. folien.js verkleinert volle Seiten, im Mittel auf 85 %
+    const groesse = () => {
+      const px = el.clientWidth ? MZ.rahmen(el).width : 0;
+      if (!px) return [440, 310]; // fertige Zeichnung für den Hefteintrag
+      const quer = innerWidth >= 900;
+      const z = quer ? 0.85 : 1;
+      const platz = px / z;
+      const breit = platz - (platz >= 700 ? 252 : platz >= 540 ? 208 : 0);
+      const oben = el.closest(".ma-aufgabe")?.querySelector(".ma-frage");
+      const sagt = el.closest(".ma-ent")?.querySelector(".ma-sprech");
+      const kopf = el.closest(".ma-training")?.querySelector(".ma-kopf"); // Stufen, im Selbsttest das Thema und die Lampen
+      const rest = sagt
+        ? sagt.offsetHeight + 210
+        : (oben?.offsetHeight || 60) + (kopf?.offsetHeight || 44) + 138;
+      const hoch = Math.max(250, Math.min(breit * 0.74, quer ? (innerHeight - 140) / z - rest : 900));
+      const k = Math.max(1, Math.min(1.25, breit / 420));
+      return [breit / k, hoch / k].map(Math.round);
+    };
+    let [W, H] = groesse();
     const art = k => (D[k] ? (D[k].art == "spiegel" ? ACHSE : LINEAL) : istWinkel(k) ? WINKEL : ZIRKEL);
     const masse = [...Object.keys(S), ...Object.keys(D)]
       .map(
@@ -118,7 +135,7 @@ const BRETT = (() => {
           `<button type="button" data-k="${k}" aria-pressed="false">${art(k)}<span>${D[k] ? D[k].text : auf(k)}</span></button>`,
       )
       .join("");
-    el.innerHTML = `<div class="mg-brett"><div class="mg-oben"><div class="mg-masse" role="group" aria-label="Gegebene Maße">${masse}</div><div class="mg-sagt" role="status"></div></div><div class="mg-flaeche"><svg viewBox="0 0 ${W} ${H}" class="mg mg-zeichnung" role="group" aria-label="Zeichenbrett"></svg></div><div class="mg-rechts">${o.skizze === false ? "" : `<div class="mg-skizze"><b>Skizze</b>${skizze(o)}</div>`}<div class="mg-text"><b>So beschreibst du es:</b><ol></ol></div><p class="mg-knoepfe"><button type="button" class="hell" data-zurueck>Schritt zurück</button></p></div></div>`;
+    el.innerHTML = `<div class="mg-brett"><div class="mg-oben"><div class="mg-echo" data-echo></div><div class="mg-masse" role="group" aria-label="Gegebene Maße">${masse}</div><div class="mg-sagt" role="status"></div></div><div class="mg-flaeche"><svg viewBox="0 0 ${W} ${H}" class="mg mg-zeichnung" role="group" aria-label="Zeichenbrett"></svg></div><div class="mg-rechts"><p class="mg-gemessen" hidden></p>${o.skizze === false ? "" : `<div class="mg-skizze"><b>Planfigur</b>${skizze(o)}</div>`}<div class="mg-text"><b>Beschreibung:</b><ol></ol></div><p class="mg-knoepfe"><button type="button" class="hell" data-zurueck>Schritt zurück</button></p></div></div>`;
     const svg = el.querySelector("svg.mg-zeichnung");
     const sagt = el.querySelector(".mg-sagt");
     const liste = el.querySelector("ol");
@@ -327,6 +344,8 @@ const BRETT = (() => {
       el.querySelector(".mg-knoepfe").hidden = zu;
       liste.innerHTML = weg.map(t => `<li>${t}</li>`).join("");
       neu = false;
+      // Wird die Beschreibung länger als die Zeichnung, muss die Seite vielleicht kleiner werden
+      if (el.querySelector(".mg-rechts").offsetHeight > el.querySelector(".mg-flaeche").offsetHeight) passt();
     }
 
     /* ---------- Schritte ---------- */
@@ -485,7 +504,10 @@ const BRETT = (() => {
           .filter(([k, X]) => S[k] == null && P[X])
           .map(([k, X]) => `${k}\u00a0≈\u00a0${Math.round(winkel(P[X], P[nach(X)], P[vor(X)]))}°`),
       ];
-      sag(`<b>Fertig!</b> Nachgemessen: ${rest.join(", ")}`, "gut");
+      sag("Fertig!", "gut");
+      const g = el.querySelector(".mg-gemessen");
+      g.innerHTML = `<b>Nachgemessen:</b> ${rest.join(", ")}`;
+      g.hidden = !rest.length;
       zeichne();
       fertig();
       passt();
@@ -602,6 +624,19 @@ const BRETT = (() => {
 
     zeichne();
     frag();
+    // Wird das Brett gebaut, bevor seine Seite zu sehen ist, steht die Größe erst danach fest
+    if (!el.clientWidth && typeof ResizeObserver != "undefined") {
+      const auge = new ResizeObserver(() => {
+        if (!el.clientWidth) return;
+        auge.disconnect();
+        if (alt.length) return;
+        [W, H] = groesse();
+        svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+        zeichne();
+        passt();
+      });
+      auge.observe(el);
+    }
     return {
       tipp,
       loese,

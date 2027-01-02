@@ -7,6 +7,7 @@ python3 tests/mathe-5-nat.py 2 6              nur diese Kacheln (Nummer aus der 
 python3 tests/mathe-5-nat.py 2 bilder         dazu Bilder von jedem Zwischenstand in /tmp/w/mathe5
 python3 tests/mathe-5-nat.py 1024x690         anderer Bildschirm
 python3 tests/mathe-5-nat.py texte            keine Kachel, nur die Rechnungen in den Texten und die Seekarte
+python3 tests/mathe-5-nat.py 2 safari         rechnet wie ältere Safari-Versionen: Stimmt die Stelle unter dem Finger?
 """
 
 import json
@@ -1498,6 +1499,8 @@ with sync_playwright() as p:
     b = p.chromium.launch(executable_path="/usr/bin/google-chrome", args=["--no-sandbox", "--allow-file-access-from-files"])
     g = b.new_page(viewport={"width": B, "height": H}, reduced_motion="reduce")
     g.route("https://**", lambda r: r.abort())
+    if "safari" in WAS:
+        g.add_init_script(SAFARI)
     g.set_default_timeout(4000)
     h = Hand(g, "5-nat", [], ORT if BILDER else "")
     h.abschnitte = INSELN

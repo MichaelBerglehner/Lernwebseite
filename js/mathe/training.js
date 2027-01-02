@@ -497,6 +497,7 @@ const TRAINING = (() => {
     };
     const schluss = (gut, h) => {
       zu = true;
+      el.querySelector("[data-echo]")?.append(echo); // zum Beispiel neben der Zeichnung auf dem Zeichenbrett
       f.loese(el, t);
       sperre(el);
       el.griff?.fest();

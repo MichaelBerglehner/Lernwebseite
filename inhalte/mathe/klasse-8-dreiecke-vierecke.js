@@ -8,7 +8,8 @@
    (js/mathe/buehne.js). Ab Klasse 8 haben alle ein eigenes Tablet. Konstruiert wird trotzdem auch im Heft, mit Zirkel und
    Geodreieck. Dort ist immer ein Maß zu messen, das die Kontrollzahl ergibt. Ein Millimeter daneben ist in Ordnung.
 
-   lehrer: Aufgaben im Arbeitsheft Mathematik 8 II/III (Westermann).
+   lehrer: Seiten im Schulbuch und im Arbeitsheft Mathematik 8 II/III (Westermann), dazu Übungen bei Bettermarks. Die Zeichen in
+   Klammern sind Übungscodes: Wer angemeldet ist, tippt sie dort bei „Übungscode“ ein.
 
    Die Reihenfolge der Kacheln bleibt, wie sie ist: Die Nummer steht in der Adresse, zum Beispiel mathe.html#8-ii-dv8-4 für
    1.4 und mathe.html#8-ii-dv8-1-2 für die zweite Stunde von 1.1. Kacheln ohne Schritte heißen „Kommt bald“.
@@ -39,14 +40,20 @@
   const NOCHMAL = "Noch einmal erklärt";
   const ZEUG = "Heft, Bleistift, Geodreieck und Zirkel";
 
-  // Kleine Bilder mit Unterschrift nebeneinander
-  const reihe = L =>
-    `<div class="mg-kleine">${L.map(([b, t]) => `<figure>${b}<figcaption>${t}</figcaption></figure>`).join("")}</div>`;
+  // Kleine Bilder mit Unterschrift nebeneinander. art "neben": Der Text steht rechts neben dem Bild
+  const reihe = (L, art = "") =>
+    `<div class="mg-kleine ${art}">${L.map(([b, t]) => `<figure>${b}<figcaption>${t}</figcaption></figure>`).join("")}</div>`;
   const klein = (E, o, alt) => figur(E, { breite: 190, hoehe: 128, rand: 22, size: 17, ...o }, alt);
+  const winzig = (E, o, alt) => figur(E, { breite: 130, hoehe: 96, rand: 10, ecken: false, ...o }, alt);
   const betont = K => ({
     winkel: Object.fromEntries(K.filter(k => k in GEO.ECKE).map(k => [k, k])),
     betont: Object.fromEntries(K.filter(k => k in GEO.ENDEN).map(k => [k, "gelbdick"])),
     seiten: Object.fromEntries(K.filter(k => k in GEO.ENDEN).map(k => [k, [k, "gelb"]])),
+  });
+  const farbig = K => ({
+    ...betont(K),
+    seiten: {},
+    winkel: Object.fromEntries(K.filter(k => k in GEO.ECKE).map(k => [k, ""])),
   });
   // Alle Messwerte, die als Kontrollzahl gelten: 5,4 bis 5,6 in Zehnteln
   const cm = (von, bis) =>
@@ -80,7 +87,11 @@
             start:
               "In zwei Wochen ist Schulfest, und auf dem Pausenhof entsteht eine Bühne. Aus Stangen werden Dreiecke, denn ein Dreieck wackelt nicht. Aber passen drei Stangen immer zusammen?",
             material: ZEUG,
-            lehrer: { heft: "S. 24, Nr. 1 und 2" },
+            lehrer: {
+              buch: "S. 53 und 54",
+              heft: "S. 24, Nr. 1 und 2",
+              bett: "Konstruierbarkeit überprüfen (96D4)",
+            },
             schritte: [
               {
                 art: "warm",
@@ -133,16 +144,20 @@
                     ],
                   },
                   {
-                    bild: figur(
-                      SKIZZE,
-                      { breite: 330, hoehe: 200, seiten: { a: "a", b: "b", c: "c" } },
-                      "Dreieck ABC mit den Seiten a, b und c",
-                    ),
-                  },
-                  {
-                    bsp: [
-                      "a = 4 cm, b = 5 cm, c = 10 cm: 4 + 5 = 9 ist [[kleiner|größer]] als 10. Es gibt [[kein|ein]] Dreieck.",
-                      "a = 4 cm, b = 7 cm, c = 10 cm: 4 + 7 = 11 ist größer als 10. Das Dreieck gibt es.",
+                    neben: [
+                      {
+                        bild: figur(
+                          SKIZZE,
+                          { breite: 300, hoehe: 190, seiten: { a: "a", b: "b", c: "c" } },
+                          "Dreieck ABC mit den Seiten a, b und c",
+                        ),
+                      },
+                      {
+                        bsp: [
+                          "4 cm, 5 cm, 10 cm: 4 + 5 = 9 ist [[kleiner|größer]] als 10. Es gibt [[kein|ein]] Dreieck.",
+                          "4 cm, 7 cm, 10 cm: 4 + 7 = 11 ist größer als 10. Das Dreieck gibt es.",
+                        ],
+                      },
                     ],
                   },
                   {
@@ -223,7 +238,11 @@
             start:
               "Je weiter du eine Stehleiter aufklappst, desto weiter stehen ihre Füße auseinander. Dahinter steckt eine Regel, mit der du Seiten vergleichen kannst, ohne sie zu messen.",
             material: ZEUG,
-            lehrer: { heft: "S. 24, Nr. 1" },
+            lehrer: {
+              buch: "S. 53 und 54, Nr. 4 bis 7",
+              heft: "S. 24, Nr. 1",
+              bett: "Eigenschaften von Dreiecken (DE9B), Aussagen über Dreiecke (LXEA)",
+            },
             schritte: [
               {
                 art: "warm",
@@ -238,7 +257,7 @@
                   ["d8-arten", 2],
                 ],
               },
-              { art: "entdecken", was: "d8-leiter", titel: "Die Stehleiter", min: 12, info: RATE },
+              { art: "entdecken", was: "d8-leiter", titel: "Die Stehleiter", min: 11, info: RATE },
               {
                 art: "kino",
                 titel: "Beschriften und vergleichen",
@@ -262,7 +281,7 @@
               {
                 art: "heftseite",
                 titel: "Für dein Heft",
-                min: 10,
+                min: 9,
                 info: HEFT,
                 ueber: "Seiten und Winkel im Dreieck",
                 zeilen: [
@@ -273,58 +292,69 @@
                     ],
                   },
                   {
-                    bild: figur(
-                      E3({ a: 7, b: 5, c: 6 }),
+                    neben: [
                       {
-                        breite: 380,
-                        hoehe: 230,
-                        seiten: { a: ["a = 7 cm", "blau"], b: ["b = 5 cm", "gruen"], c: ["c = 6 cm", "rot"] },
-                        winkel: { α: ["α", "neu"], β: ["β", "gruen"], γ: ["γ", "rot"] },
-                        betont: { a: "blau", b: "gruen", c: "rot" },
+                        bild: figur(
+                          E3({ a: 7, b: 5, c: 6 }),
+                          {
+                            breite: 330,
+                            hoehe: 205,
+                            seiten: {
+                              a: ["a = 7 cm", "blau"],
+                              b: ["b = 5 cm", "gruen"],
+                              c: ["c = 6 cm", "rot"],
+                            },
+                            winkel: { α: ["α", "neu"], β: ["β", "gruen"], γ: ["γ", "rot"] },
+                            betont: { a: "blau", b: "gruen", c: "rot" },
+                          },
+                          "Dreieck mit a = 7 cm, b = 5 cm und c = 6 cm",
+                        ),
                       },
-                      "Dreieck mit a = 7 cm, b = 5 cm und c = 6 cm",
+                      { bsp: ["b < c < a,", "also auch β < [[γ|α]] < [[α|γ]]"] },
+                    ],
+                  },
+                  {
+                    bild: reihe(
+                      [
+                        [
+                          winzig(E3({ b: 5, c: 6, α: 65 }), {}, "Dreieck"),
+                          "<b>spitzwinklig:</b> alle Winkel unter 90°",
+                        ],
+                        [
+                          winzig(
+                            E3({ a: 4, b: 6, γ: 90 }),
+                            { winkel: { γ: ["", "recht"] } },
+                            "Dreieck mit rechtem Winkel",
+                          ),
+                          "<b>rechtwinklig:</b> ein Winkel mit 90°",
+                        ],
+                        [
+                          winzig(
+                            E3({ b: 4, c: 5, α: 118 }),
+                            { winkel: { α: "" } },
+                            "Dreieck mit stumpfem Winkel",
+                          ),
+                          "<b>stumpfwinklig:</b> ein Winkel über 90°",
+                        ],
+                        [
+                          winzig(
+                            E3({ a: 6, b: 6, c: 5 }),
+                            { gleich: { a: 1, b: 1 }, winkel: { α: "", β: "" } },
+                            "Gleichschenkliges Dreieck",
+                          ),
+                          "<b>gleichschenklig:</b> zwei gleiche Seiten, gleiche Basiswinkel",
+                        ],
+                        [
+                          winzig(
+                            E3({ a: 5, b: 5, c: 5 }),
+                            { gleich: { a: 1, b: 1, c: 1 }, winkel: { α: "", β: "", γ: "" } },
+                            "Gleichseitiges Dreieck",
+                          ),
+                          "<b>gleichseitig:</b> drei gleiche Seiten, alle Winkel 60°",
+                        ],
+                      ],
+                      "neben",
                     ),
-                  },
-                  { bsp: ["b < c < a, also auch β < [[γ|α]] < [[α|γ]]"] },
-                  {
-                    bild: reihe([
-                      [
-                        klein(E3({ b: 5, c: 6, α: 65 }), { ecken: false }, "Dreieck"),
-                        "<b>spitzwinklig:</b> alle Winkel kleiner als 90°",
-                      ],
-                      [
-                        klein(
-                          E3({ a: 4, b: 6, γ: 90 }),
-                          { ecken: false, winkel: { γ: ["", "recht"] } },
-                          "Dreieck mit rechtem Winkel",
-                        ),
-                        "<b>rechtwinklig:</b> ein Winkel mit 90°",
-                      ],
-                      [
-                        klein(E3({ b: 4, c: 5, α: 118 }), { ecken: false }, "Dreieck mit stumpfem Winkel"),
-                        "<b>stumpfwinklig:</b> ein Winkel größer als 90°",
-                      ],
-                    ]),
-                  },
-                  {
-                    bild: reihe([
-                      [
-                        klein(
-                          E3({ a: 6, b: 6, c: 5 }),
-                          { ecken: false, gleich: { a: 1, b: 1 }, winkel: { α: "", β: "" } },
-                          "Gleichschenkliges Dreieck",
-                        ),
-                        "<b>gleichschenklig:</b> zwei Seiten gleich lang, Basiswinkel gleich groß",
-                      ],
-                      [
-                        klein(
-                          E3({ a: 5, b: 5, c: 5 }),
-                          { ecken: false, gleich: { a: 1, b: 1, c: 1 }, winkel: { α: "", β: "", γ: "" } },
-                          "Gleichseitiges Dreieck",
-                        ),
-                        "<b>gleichseitig:</b> alle Seiten gleich lang, alle Winkel 60°",
-                      ],
-                    ]),
                   },
                 ],
               },
@@ -332,14 +362,14 @@
                 art: "training",
                 was: "d8-seitewinkel",
                 titel: "Seiten und Winkel vergleichen",
-                min: 10,
+                min: 9,
                 info: STERNE,
               },
               {
                 art: "training",
                 was: "d8-arten",
                 titel: "Arten von Dreiecken",
-                min: 8,
+                min: 7,
                 info: "Spitzwinklig oder stumpfwinklig, gleichschenklig oder gleichseitig?",
               },
               {
@@ -444,7 +474,7 @@
         start:
           "Links und rechts der Bühne stehen zwei Boxen. Sie sollen genau gleich sein, sonst klingt es schief. Wie prüfst du, ob zwei Figuren wirklich genau aufeinanderpassen, auch wenn eine gedreht oder umgeklappt ist?",
         material: ZEUG,
-        lehrer: { heft: "S. 24, Nr. 3" },
+        lehrer: { buch: "S. 55", heft: "S. 24, Nr. 3", bett: "Kongruente Figuren (XCJQ, RQ5P, 1DME)" },
         schritte: [
           {
             art: "warm",
@@ -515,6 +545,7 @@
                 ),
               },
               {
+                ohne: true,
                 bsp: [
                   "Dreieck ABC ≅ Dreieck A′B′C′, also a = a′, b = b′, c = c′, α = α′, β = β′ und γ = γ′.",
                   "Beim Spiegeln ändert sich der {p:Umlaufsinn}: links stehen A, B und C gegen den Uhrzeigersinn, rechts [[im|gegen den]] Uhrzeigersinn.",
@@ -613,7 +644,7 @@
         start:
           "Levi soll in der Werkstatt genau dasselbe Dreieck bauen, das auf der Bühne steht. Du darfst ihm am Funkgerät aber nur drei Maße durchsagen. Welche nimmst du, damit wirklich das richtige herauskommt?",
         material: ZEUG,
-        lehrer: { heft: "S. 23 und S. 29, Nr. 1" },
+        lehrer: { buch: "S. 56", heft: "S. 23 und S. 29, Nr. 1", bett: "Kongruenzsätze erkennen (LMCJ)" },
         schritte: [
           {
             art: "warm",
@@ -631,19 +662,22 @@
           { art: "entdecken", was: "d8-funk", titel: "Nur drei Maße", min: 11, info: RATE },
           {
             art: "kino",
-            titel: "Welche Stücke genügen?",
+            titel: "Reichen zwei Stücke?",
             min: 7,
             info: FILM,
             film: V.stuecke,
             fragen: [
               [
-                "Wie viele Winkel genügen für genau ein Dreieck?",
-                ["zwei", "drei", "*Winkel allein genügen nie"],
+                "Zwei Seiten sind bekannt. Warum gibt es trotzdem viele Dreiecke?",
+                ["*C kann überall auf einem Kreis liegen.", "Die Seiten können noch länger werden."],
               ],
-              ["Wie viele passende Stücke brauchst du mindestens?", ["zwei", "*drei", "sechs"]],
               [
-                "Was haben alle Kongruenzsätze gemeinsam?",
-                ["*Es kommt mindestens eine Seite vor.", "Es kommen immer zwei Winkel vor."],
+                "Eine Seite und ein Winkel sind bekannt. Wo kann C liegen?",
+                ["nur an einer Stelle", "*überall auf dem Schenkel des Winkels"],
+              ],
+              [
+                "Warum reichen auch zwei oder drei Winkel nicht?",
+                ["*Das Dreieck kann dann beliebig groß sein.", "Winkel kann man nicht genau messen."],
               ],
             ],
           },
@@ -654,47 +688,44 @@
             info: HEFT,
             ueber: "Kongruenzsätze für Dreiecke",
             zeilen: [
-              { text: "Ein Dreieck hat sechs {b:Bestimmungsstücke}: drei Seiten und drei [[Winkel|Ecken]]." },
+              { text: "Ein Dreieck hat sechs {b:Bestimmungsstücke}: 3 Seiten und 3 [[Winkel|Ecken]]." },
               {
                 kasten: [
                   "Zwei Dreiecke sind kongruent, wenn sie in diesen drei Stücken übereinstimmen:",
-                  "{b:SSS} &ensp; in allen drei Seiten",
-                  "{g:SWS} &ensp; in zwei Seiten und dem Winkel [[dazwischen|gegenüber]]",
-                  "{p:WSW} &ensp; in einer Seite und den beiden Winkeln, die [[an ihr|ihr gegenüber]] liegen",
-                  "{b:SSW<sub>g</sub>} &ensp; in zwei Seiten und dem Winkel, der der [[größeren|kleineren]] Seite gegenüberliegt",
+                  reihe(
+                    [
+                      [
+                        winzig(E3({ a: 5, b: 4.4, c: 5.6 }), farbig(["a", "b", "c"]), "Drei Seiten farbig"),
+                        "{b:SSS} in allen drei Seiten",
+                      ],
+                      [
+                        winzig(
+                          E3({ a: 5, b: 4.4, c: 5.6 }),
+                          farbig(["b", "c", "α"]),
+                          "Zwei Seiten und der Winkel dazwischen farbig",
+                        ),
+                        "{g:SWS} in zwei Seiten und dem Winkel [[dazwischen|gegenüber]]",
+                      ],
+                      [
+                        winzig(
+                          E3({ a: 5, b: 4.4, c: 5.6 }),
+                          farbig(["c", "α", "β"]),
+                          "Eine Seite und zwei Winkel farbig",
+                        ),
+                        "{p:WSW} in einer Seite und den Winkeln, die [[an ihr|ihr gegenüber]] liegen",
+                      ],
+                      [
+                        winzig(
+                          E3({ a: 5.8, b: 3.6, c: 5 }),
+                          farbig(["a", "b", "α"]),
+                          "Zwei Seiten und der Winkel gegenüber der größeren farbig",
+                        ),
+                        "{b:SSW<sub>g</sub>} in zwei Seiten und dem Winkel, der der [[größeren|kleineren]] gegenüberliegt",
+                      ],
+                    ],
+                    "neben",
+                  ),
                 ],
-              },
-              {
-                bild: reihe([
-                  [
-                    klein(E3({ a: 5, b: 4.4, c: 5.6 }), betont(["a", "b", "c"]), "Drei Seiten farbig"),
-                    "<b>SSS</b>",
-                  ],
-                  [
-                    klein(
-                      E3({ a: 5, b: 4.4, c: 5.6 }),
-                      betont(["b", "c", "α"]),
-                      "Zwei Seiten und der Winkel dazwischen farbig",
-                    ),
-                    "<b>SWS</b>",
-                  ],
-                  [
-                    klein(
-                      E3({ a: 5, b: 4.4, c: 5.6 }),
-                      betont(["c", "α", "β"]),
-                      "Eine Seite und zwei Winkel farbig",
-                    ),
-                    "<b>WSW</b>",
-                  ],
-                  [
-                    klein(
-                      E3({ a: 5.8, b: 3.6, c: 5 }),
-                      betont(["a", "b", "α"]),
-                      "Zwei Seiten und der Winkel gegenüber der größeren farbig",
-                    ),
-                    "<b>SSW<sub>g</sub></b>",
-                  ],
-                ]),
               },
               { text: "Drei Winkel genügen [[nicht|auch]]: Sie legen nur die Form fest, nicht die Größe." },
             ],
@@ -770,7 +801,7 @@
         start:
           "Jetzt kommt das Dach. Drei Balken liegen bereit, und der Plan soll ins Heft. Mit dem Lineal allein klappt das nicht: Zwei Seiten sind schnell gezeichnet, aber die dritte passt nie genau. Ein anderes Werkzeug hilft.",
         material: ZEUG,
-        lehrer: { heft: "S. 25, Nr. 1 und 2" },
+        lehrer: { buch: "S. 57", heft: "S. 25, Nr. 1 und 2", bett: "Kongruenzsatz sss (56YD, 1YB7, CWF4)" },
         schritte: [
           {
             art: "warm",
@@ -794,10 +825,13 @@
             film: V.sss,
             fragen: [
               ["Was kommt vor dem Konstruieren?", ["*eine Skizze", "die Kontrolle", "das Messen der Winkel"]],
-              ["Womit findest du die dritte Ecke?", ["mit dem Geodreieck", "*mit zwei Kreisen"]],
               [
-                "Was muss für die drei Seiten gelten?",
-                ["*die Dreiecksungleichung", "Alle sind gleich lang."],
+                "Mit welchem Radius stichst du in A ein, um C zu finden?",
+                ["mit der Seite a", "*mit der Seite b", "mit der Seite c"],
+              ],
+              [
+                "Das Dreieck entsteht zweimal, mit verschiedenen Grundseiten. Was kommt heraus?",
+                ["*zwei kongruente Dreiecke", "zwei verschieden große Dreiecke"],
               ],
             ],
           },
@@ -810,19 +844,26 @@
             zeilen: [
               {
                 kasten: [
-                  "{b:SSS-Satz:} Sind alle drei Seiten gegeben, gibt es [[genau ein|beliebig viele]] Dreieck. Vorher prüfst du die {g:Dreiecksungleichung}.",
+                  "{b:SSS-Satz:} Sind alle drei Seiten gegeben, gibt es [[genau ein|beliebig viele]] Dreieck. Vorher prüfst du die [[Dreiecksungleichung|Winkelsumme]].",
+                  "{g:Planfigur:} Skizze mit allen gegebenen Größen in Farbe. Sie zeigt dir, womit du anfängst.",
                 ],
               },
               { text: "<b>Gegeben:</b> a = 5 cm, b = 4 cm, c = 6 cm" },
-              { bild: MUSTER({ c: 6, b: 4, a: 5 }) },
               {
-                bsp: [
-                  `1. Zeichne ${strecke("AB")} mit c = 6 cm.`,
-                  "2. Zeichne um A den Kreis mit dem Radius [[b = 4 cm|a = 5 cm]].",
-                  "3. Zeichne um B den Kreis mit dem Radius [[a = 5 cm|b = 4 cm]].",
-                  "4. Die beiden Kreise schneiden sich in C. Verbinde C mit A und B.",
+                neben: [
+                  { bild: MUSTER({ c: 6, b: 4, a: 5 }) },
+                  {
+                    ohne: true,
+                    bsp: [
+                      `1. Zeichne ${strecke("AB")} mit c = 6 cm.`,
+                      "2. Zeichne um A den Kreis mit dem Radius [[b = 4 cm|a = 5 cm]].",
+                      "3. Zeichne um B den Kreis mit dem Radius [[a = 5 cm|b = 4 cm]].",
+                      "4. Die beiden Kreise schneiden sich in C. Verbinde C mit A und B.",
+                    ],
+                  },
                 ],
               },
+              { text: `Statt ${strecke("AB")} schreibt man auch [AB]. So steht es oft in Prüfungen.` },
             ],
           },
           { art: "training", was: "d8-sss", titel: "Auf dem Zeichenbrett", min: 10, info: DREI },
@@ -897,7 +938,11 @@
             start:
               "Der Kamerakran hat zwei Arme, die immer gleich lang bleiben. Trotzdem kann die Kamera ganz nah am Boden sein oder hoch über der Bühne. Was legt fest, wo sie steht?",
             material: ZEUG,
-            lehrer: { heft: "S. 26, Nr. 1 und 2" },
+            lehrer: {
+              buch: "S. 58, Nr. 1 und 2",
+              heft: "S. 26, Nr. 1 und 2",
+              bett: "Kongruenzsatz sws (648F, DPAC)",
+            },
             schritte: [
               {
                 art: "warm",
@@ -920,9 +965,15 @@
                 info: FILM,
                 film: V.sws,
                 fragen: [
-                  ["Was ist bei SWS gegeben?", ["zwei Winkel und eine Seite", "*zwei Seiten und ein Winkel"]],
-                  ["Wo liegt der Winkel?", ["*zwischen den beiden Seiten", "der größeren Seite gegenüber"]],
-                  ["Wie heißt der Winkel zwischen b und c?", ["*α", "β", "γ"]],
+                  [
+                    "Wo liegt der gegebene Winkel?",
+                    ["*Die beiden Seiten schließen ihn ein.", "Er liegt der größeren Seite gegenüber."],
+                  ],
+                  [
+                    "Was kommt nach der ersten Seite?",
+                    ["gleich die zweite Seite", "*zuerst der Winkel, dann die zweite Seite"],
+                  ],
+                  ["b und c sind gegeben. Welcher Winkel gehört dazu?", ["*α", "β", "γ"]],
                 ],
               },
               {
@@ -934,18 +985,23 @@
                 zeilen: [
                   {
                     kasten: [
-                      "{b:SWS-Satz:} Sind zwei Seiten und der Winkel [[dazwischen|gegenüber]] gegeben, gibt es genau ein Dreieck.",
+                      "{b:SWS-Satz:} Sind zwei Seiten und der Winkel [[dazwischen|gegenüber]] gegeben, gibt es genau ein Dreieck. Man sagt: Die Seiten {g:schließen den Winkel ein}.",
                       "α liegt zwischen b und c, β zwischen [[a und c|a und b]], γ zwischen [[a und b|b und c]].",
                     ],
                   },
                   { text: "<b>Gegeben:</b> b = 4 cm, c = 6 cm, α = 50°" },
-                  { bild: MUSTER({ c: 6, α: 50, b: 4 }) },
                   {
-                    bsp: [
-                      `1. Zeichne ${strecke("AB")} mit c = 6 cm.`,
-                      "2. Trage in [[A|B]] den Winkel α = 50° an.",
-                      "3. Zeichne um A den Kreis mit dem Radius b = 4 cm.",
-                      "4. Der Kreis schneidet den freien Schenkel in [[C|B]]. Verbinde C mit B.",
+                    neben: [
+                      { bild: MUSTER({ c: 6, α: 50, b: 4 }) },
+                      {
+                        ohne: true,
+                        bsp: [
+                          `1. Zeichne ${strecke("AB")} mit c = 6 cm.`,
+                          "2. Trage in [[A|B]] den Winkel α = 50° an.",
+                          "3. Zeichne um A den Kreis mit dem Radius b = 4 cm.",
+                          "4. Der Kreis schneidet den freien Schenkel in [[C|B]]. Verbinde C mit B.",
+                        ],
+                      },
                     ],
                   },
                 ],
@@ -997,7 +1053,11 @@
             start:
               "Der Lauf beim Schulfest führt um den See. Hinüber kommt niemand mit dem Maßband, und trotzdem findest du heraus, wie breit er ist. Du brauchst nur zwei Strecken, einen Winkel und dein Heft.",
             material: ZEUG,
-            lehrer: { heft: "S. 26, Nr. 3, und S. 25, Nr. 3" },
+            lehrer: {
+              buch: "S. 58, Nr. 3, und S. 64",
+              heft: "S. 26, Nr. 3, und S. 25, Nr. 3",
+              bett: "Sachkontext (JM2C, CWF4)",
+            },
             schritte: [
               {
                 art: "warm",
@@ -1072,7 +1132,7 @@
                 ],
                 kontrolle: { frage: "Wie viele Meter sind es ungefähr?", code: ganz(342, 358) },
                 loesung:
-                  "<p><b>a)</b> 300 m = 30 000 cm und 30 000 : 5000 = 6, also 6 cm. 240 m = 24 000 cm und 24 000 : 5000 = 4,8, also 4,8 cm.</p><p><b>b)</b> In der Zeichnung sind es ungefähr 7 cm, in Wirklichkeit also 7 · 50 m = 350 m.</p>",
+                  "<p><b>a)</b> 300 m = 30 000 cm und 30 000 : 5000 = 6, also 6 cm. 240 m = 24 000 cm und 24 000 : 5000 = 4,8, also 4,8 cm.</p><p><b>b)</b> In der Zeichnung sind es ungefähr 7 cm, in Wirklichkeit also 7 · 50 m = 350 m.</p>",
               },
             ],
           },
@@ -1085,7 +1145,7 @@
         start:
           "Zwei Scheinwerfer, zwei Winkel, ein Treffer: Wo sich die Strahlen schneiden, steht die Drohne. Genau so haben Landvermesser früher die Gipfel der Alpen gefunden, ohne je hinaufzusteigen.",
         material: ZEUG,
-        lehrer: { heft: "S. 27, Nr. 1 bis 3" },
+        lehrer: { buch: "S. 59", heft: "S. 27, Nr. 1 bis 3", bett: "Kongruenzsatz wsw (RETE, JDCA, B386)" },
         schritte: [
           {
             art: "warm",
@@ -1108,9 +1168,15 @@
             info: FILM,
             film: V.wsw,
             fragen: [
-              ["Was ist bei WSW gegeben?", ["*eine Seite und zwei Winkel", "zwei Seiten und ein Winkel"]],
-              ["Wo liegen die beiden Winkel?", ["*an der gegebenen Seite", "beide ihr gegenüber"]],
-              ["Womit trägst du die Winkel an?", ["mit dem Zirkel", "*mit dem Geodreieck"]],
+              [
+                "Warum kommen beim Kirchturm am Schluss noch 1,80 m dazu?",
+                ["*Gepeilt wird aus Augenhöhe, nicht vom Boden aus.", "Der Turm steht auf einem Hügel."],
+              ],
+              [
+                "Was ist bei WSW gegeben?",
+                ["*eine Seite und die beiden Winkel an ihr", "zwei Seiten und ein Winkel"],
+              ],
+              ["Wo liegt C?", ["in der Mitte über der Seite", "*dort, wo sich die beiden Schenkel treffen"]],
             ],
           },
           {
@@ -1122,18 +1188,23 @@
             zeilen: [
               {
                 kasten: [
-                  "{b:WSW-Satz:} Sind eine Seite und die beiden Winkel [[an dieser Seite|gegenüber]] gegeben, gibt es genau ein Dreieck.",
+                  "{b:WSW-Satz:} Sind eine Seite und die beiden {g:anliegenden Winkel} gegeben, gibt es [[genau ein|beliebig viele]] Dreieck.",
                   "Liegt ein Winkel nicht an der Seite, berechnest du den dritten: Zusammen sind es [[180°|360°]].",
                 ],
               },
               { text: "<b>Gegeben:</b> c = 6 cm, α = 40°, β = 65°" },
-              { bild: MUSTER({ c: 6, α: 40, β: 65 }) },
               {
-                bsp: [
-                  `1. Zeichne ${strecke("AB")} mit c = 6 cm.`,
-                  "2. Trage in A den Winkel α = 40° an.",
-                  "3. Trage in B den Winkel β = 65° an.",
-                  "4. Die freien Schenkel schneiden sich in [[C|A]].",
+                neben: [
+                  { bild: MUSTER({ c: 6, α: 40, β: 65 }) },
+                  {
+                    ohne: true,
+                    bsp: [
+                      `1. Zeichne ${strecke("AB")} mit c = 6 cm.`,
+                      "2. Trage in A den Winkel α = 40° an.",
+                      "3. Trage in B den Winkel β = 65° an.",
+                      "4. Die freien Schenkel schneiden sich in [[C|A]].",
+                    ],
+                  },
                 ],
               },
             ],
@@ -1188,7 +1259,11 @@
         start:
           "Der Mast steht schief, und von seiner Spitze geht ein Seil zum Boden. Mit demselben Seil gibt es manchmal zwei Stellen zum Befestigen, manchmal eine und manchmal gar keine. Woran liegt das?",
         material: ZEUG,
-        lehrer: { heft: "S. 28, Nr. 1 bis 3" },
+        lehrer: {
+          buch: "S. 60 und 61",
+          heft: "S. 28, Nr. 1 bis 3",
+          bett: "Kongruenzsatz SsW (86L5, E2PG, FPC6)",
+        },
         schritte: [
           {
             art: "warm",
@@ -1203,43 +1278,51 @@
               ["d8-massstab", 1],
             ],
           },
-          { art: "entdecken", was: "d8-pendel", titel: "Das Seil am schiefen Mast", min: 10, info: RATE },
+          { art: "entdecken", was: "d8-pendel", titel: "Das Seil am schiefen Mast", min: 9, info: RATE },
           {
             art: "kino",
             titel: "Der vierte Kongruenzsatz",
-            min: 7,
+            min: 6,
             info: FILM,
             film: V.sswg,
             fragen: [
               [
-                "Welcher Seite muss der gegebene Winkel gegenüberliegen?",
-                ["der kleineren", "*der größeren", "Das ist egal."],
+                "Bei a = 5 cm, c = 6 cm und α = 50° gibt es zwei Dreiecke. Warum?",
+                ["*α liegt der kleineren Seite gegenüber.", "Der Winkel ist zu groß."],
               ],
               ["Wofür steht das kleine g?", ["für „gleich“", "*für „größer“"]],
-              ["Wie viele Dreiecke gibt es dann?", ["*genau eines", "zwei", "beliebig viele"]],
+              [
+                "Gegeben sind a, c und γ. Mit welcher Seite fängst du an?",
+                ["*mit a, denn an ihr liegt γ", "mit c, denn sie gehört zu γ"],
+              ],
             ],
           },
           {
             art: "heftseite",
             titel: "Für dein Heft",
-            min: 10,
+            min: 9,
             info: "Ergänze die Lücken. Dann konstruiere das Dreieck selbst und schreib die Beschreibung daneben.",
             ueber: "Konstruktion mit SSW<sub>g</sub>",
             zeilen: [
               {
                 kasten: [
                   "{b:SSW<sub>g</sub>-Satz:} Sind zwei Seiten und der Winkel gegeben, der der [[größeren|kleineren]] Seite gegenüberliegt, gibt es genau ein Dreieck.",
-                  "Liegt der Winkel der kleineren Seite gegenüber, kann es [[zwei|drei]], ein oder kein Dreieck geben.",
+                  "Liegt er der kleineren Seite gegenüber, kann es [[zwei|drei]], ein oder kein Dreieck geben.",
                 ],
               },
               { text: "<b>Gegeben:</b> a = 6 cm, b = 4 cm, α = 65°. &ensp; a ist größer als b, das passt." },
-              { bild: MUSTER({ b: 4, α: 65, a: 6 }) },
               {
-                bsp: [
-                  `1. Zeichne ${strecke("AC")} mit b = 4 cm.`,
-                  "2. Trage in A den Winkel α = 65° an.",
-                  "3. Zeichne um [[C|A]] den Kreis mit dem Radius a = 6 cm.",
-                  "4. Der Kreis schneidet den freien Schenkel in B. Verbinde B mit C.",
+                neben: [
+                  { bild: MUSTER({ b: 4, α: 65, a: 6 }) },
+                  {
+                    ohne: true,
+                    bsp: [
+                      `1. Zeichne ${strecke("AC")} mit b = 4 cm.`,
+                      "2. Trage in A den Winkel α = 65° an.",
+                      "3. Zeichne um [[C|A]] den Kreis mit dem Radius a = 6 cm.",
+                      "4. Der Kreis schneidet den freien Schenkel in B. Verbinde B mit C.",
+                    ],
+                  },
                 ],
               },
             ],
@@ -1320,7 +1403,11 @@
         start:
           "Die Bühne steht, jetzt wird alles geprüft: Sitzt jede Schraube, hält jedes Seil? Auch dein Wissen kommt auf den Prüfstand. Was schon sitzt, hakst du ab. Was noch wackelt, übst du nach.",
         material: ZEUG,
-        lehrer: { heft: "S. 29 und 30" },
+        lehrer: {
+          buch: "S. 62, 63 und S. 77, Nr. 1 bis 4",
+          heft: "S. 29 und 30",
+          bett: "Besondere Dreiecke (1PAP, 1725), mehrere Dreiecke (YYEG)",
+        },
         schritte: [
           {
             art: "test",
