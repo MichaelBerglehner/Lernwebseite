@@ -53,7 +53,7 @@ const ENTDECKEN = (() => {
       frage(t, { platz = ort, danach } = {}) {
         const f = TRAINING.FELDER[t.art || (t.w ? "wahl" : "zahl")];
         tipp = t.h;
-        platz.innerHTML = `${t.f ? `<p class="ma-ef">${t.f}</p>` : ""}<div class="ma-antwort">${f.html(t)}</div><div class="ma-echo" role="status"></div>`;
+        platz.innerHTML = `${t.f ? `<p class="ma-ef">${fest(t.f, 20)}</p>` : ""}<div class="ma-antwort">${f.html(t)}</div><div class="ma-echo" role="status"></div>`;
         const q = platz.querySelector(".ma-antwort");
         const echo = platz.querySelector(".ma-echo");
         let zu = false;

@@ -4,7 +4,7 @@
                      wie im Schulbuch.
    MZ.lies("47 380") 47380. Leerzeichen und Tausenderpunkte sind erlaubt. NaN, wenn es keine Zahl ist.
    MZ.wort(47380)    "siebenundvierzigtausenddreihundertachtzig", bis zu den Billionen
-   MZ.fest("12 + 9") kurze Rechnungen im Text mit festen Leerzeichen
+   MZ.fest("12 + 9") kurze Rechnungen im Text mit festen Leerzeichen. MZ.fest(text, 20) hält auch längere zusammen
    MZ.STELLEN        alle Stellen von den Einern bis zu den Billionen: [Abkürzung, Name, „auf Tausender“] */
 const MZ = (() => {
   const z = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
@@ -87,10 +87,10 @@ const MZ = (() => {
     ["Bio", "Billionen"],
   ];
 
-  // Kurze Rechnungen wie 12 + 9 bleiben in einer Zeile, lange dürfen umbrechen
-  const fest = t =>
-    String(t).replace(/\d+(?: [+−·:] \d+)+/g, r =>
-      r.split(" ").length == 3 && r.length < 13 ? r.replace(/ /g, "\u00a0") : r,
+  // Kurze Rechnungen wie 12 + 9 bleiben in einer Zeile, längere dürfen umbrechen. In der Frage ist mehr Platz: bis = 20
+  const fest = (t, bis = 12) =>
+    String(t).replace(/[([]*\d[\d\u00a0]*[)\]]*(?: [+−·:] [([]*\d[\d\u00a0]*[)\]]*)+/g, r =>
+      r.length <= bis && (bis > 12 || r.split(" ").length == 3) ? r.replace(/ /g, "\u00a0") : r,
     );
 
   const ziffer = (n, s) => Math.floor(n / 10 ** s) % 10; // s = 0 sind die Einer

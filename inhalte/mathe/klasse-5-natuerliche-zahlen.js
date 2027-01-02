@@ -2464,7 +2464,7 @@
                 text: [
                   "<b>a)</b> Rechne nebeneinander: 3476 + 815 und 6230 − 1548",
                   "<b>b)</b> Rechne nebeneinander: 18 + 467 + 2905",
-                  "<b>c)</b> Welche Ziffern fehlen? 5 ▢ 7 + 2 8 ▢ = ▢ 3 2",
+                  "<b>c)</b> Welche Ziffern fehlen? 5 ▢ 7 + 2 8 ▢ = ▢ 3 2",
                   "<b>d)</b> Lege aus 2, 5, 7 und 8 zwei zweistellige Zahlen. Ihr Unterschied soll möglichst klein sein.",
                 ],
                 kontrolle: { frage: "Zähle deine beiden Ergebnisse aus a) zusammen:", code: "8973" },

@@ -220,6 +220,7 @@
 }
 
 .inhalt .ma-nebenform input {
+  flex: none;
   width: 36px;
   margin-left: -2px;
 }
@@ -257,6 +258,7 @@
 }
 
 .inhalt .ma-mauerform input {
+  flex: none;
   width: 96px;
   min-height: 0;
   height: 52px;

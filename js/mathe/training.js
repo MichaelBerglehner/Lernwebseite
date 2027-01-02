@@ -394,7 +394,7 @@ const TRAINING = (() => {
     const f = feld(t);
     let v = 0;
     let zu = false;
-    ort.innerHTML = `<div class="ma-frage"><p>${fest(t.f)}</p>${t.b ? `<div class="ma-bild">${t.b}</div>` : ""}</div><div class="ma-antwort">${f.html(t)}</div><div class="ma-echo" role="status"></div>`;
+    ort.innerHTML = `<div class="ma-frage"><p>${fest(t.f, 20)}</p>${t.b ? `<div class="ma-bild">${t.b}</div>` : ""}</div><div class="ma-antwort">${f.html(t)}</div><div class="ma-echo" role="status"></div>`;
     const el = ort.querySelector(".ma-antwort");
     const echo = ort.querySelector(".ma-echo");
     const sag = h => {
