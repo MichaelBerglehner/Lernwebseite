@@ -35,7 +35,9 @@ def _klammer(m):
         return Vp(x)
     for zeichen, mach in (("/", B), ("|", Vk)):
         if x.count(zeichen) == 1:
-            return mach(*(t.strip() for t in x.split(zeichen)))
+            teile = [t.strip() for t in x.split(zeichen)]
+            ohne = [re.sub(r"^\(([^()]*)\)$", r"\1", t) for t in teile]  # {3/(x + 1)}: im Bruch ohne Klammern, nur vorgelesen mit
+            return mach(*ohne).replace(f'"{" durch ".join(ohne)}"', f'"{" durch ".join(teile)}"')
     if x.count(";") == 1 and re.fullmatch(r"\S+ \S+; ?\S+ \S+", x):
         return '<span class="det">' + "".join(f"<i>{t}</i>" for t in re.split(r";? ", x)) + "</span>"
     return m[0].replace(" ", "\u00a0")
