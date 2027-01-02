@@ -29,8 +29,8 @@ const KISTAND = {
   const VERSION = (document.currentScript?.src.match(/\?.*$/) || [""])[0];
   const PROGRAMME = ["schach", "garten", "regeln", "baum", "auge", "rudel", "neuron", "sprache"];
   const DATEIEN = p => [
-    "kern",
-    "labor",
+    // Hat das Filmstudio (Modul 2.8.3) den Rahmen schon geladen, kommt er kein zweites Mal
+    ...(typeof KILABOR == "undefined" || geladen.labor ? ["kern", "labor"] : []),
     ...(p == "auge" ? ["hunde"] : []),
     ...(p == "baum" ? ["hunde"] : []),
     p,
