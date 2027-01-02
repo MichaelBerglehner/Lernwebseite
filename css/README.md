@@ -19,7 +19,7 @@
 | `mathe-geo.css` | Zeichnungen, Zeichenbrett und bewegliche Zeichnungen in Geometrie |
 | `mathe-bauplan.css` | das Bild aus Teilen über den Kacheln in Klasse 8 (Bühne, Pausenhof), Lampen statt Bojen |
 | `mathe-term.css` | Terme und Gleichungen: Eingabefeld, Tasten, Platten, Malkreuz, Termmauer, Gleichungen Zeile für Zeile, Wertetabellen und Pfeilbilder, Wippe |
-| `mathe-jahrgangsstufentest.css` | Seite „Jahrgangsstufentest“: Notenschlüssel, echte Tests, Erklärungen, Determinanten und große Rechnungen in den Übungen |
+| `mathe-jahrgangsstufentest.css` | Seiten zu „0: Grundwissen“ (Jahrgangsstufentest, Grundwissentest): Notenschlüssel, echte Tests, Erklärungen, Determinanten und große Rechnungen in den Übungen |
 | `mathe-zaehlwerk.css` | Seite „Zählwerk drucken“ für Lehrkräfte |
 | `tippen.css` | Tippberg in Modul 1.1 und Tipptest |
 | `bloecke.css` | Modul 1.2: Blockwerkstatt, Ardubot-Führerschein, Seite „Ardubots vorbereiten“ |

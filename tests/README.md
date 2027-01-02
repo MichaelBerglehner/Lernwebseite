@@ -15,7 +15,7 @@ Diese Programme bedienen die Webseite automatisch und melden, wenn etwas nicht s
 | `mathe-terme.js` | rechnet die Übungen mit Termen, Extremwerten und Gleichungen nach, dazu jede Gleichung mit Variablen in den Texten: `node tests/mathe-terme.js`. Mit `liste` dahinter zeigt es alle Gleichungen aus den Texten mit ihrer Lösung |
 | `mathe-geo.js` | prüft die Rechnungen in `js/mathe/geo.js`: Dreiecke, Vierecke, Schnittpunkte, Spiegelbilder |
 | `mathe_hand.py` | kein eigener Test, sondern die Handgriffe für alle Mathematik-Stunden: bedient Aufgaben, Videos, Hefteinträge und Selbsttest wie ein Kind |
-| `mathe-jahrgangsstufentest.py` | Seite „Jahrgangsstufentest“: alle echten Tests mit Punkten, Noten, Erklärungen, Videofenster und Merken, dazu jede Übungsaufgabe mit falscher und richtiger Antwort. Mit `tests`, `ueben` oder Zahlen dahinter nur dieser Teil, mit `1024x690` in dieser Bildschirmgröße. |
+| `mathe-jahrgangsstufentest.py` | Seiten zu „0: Grundwissen“, zum Beispiel `seite=6`: alle echten Tests mit Punkten, Noten, Erklärungen, Videofenster und Merken, dazu jede Übungsaufgabe mit falscher und richtiger Antwort. Mit `tests`, `ueben` oder Zahlen dahinter nur dieser Teil, mit `1024x690` in dieser Bildschirmgröße. |
 | `pruefungstraining.py` | Üben für die Abschlussprüfungen: jede Auswahl und jede Aufgabe mit falscher und richtiger Antwort, dazu Hilfen und Fahnen |
 | `pruefung-it-bedienen.py` | Python, Netzwerk, Datenbank und Excel-Formeln im IT-Training |
 | `loesungsvideos.py` | alle Fenster mit Lösungsvideos, alle Knöpfe und Links |

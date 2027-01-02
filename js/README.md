@@ -152,7 +152,7 @@ Pythia versteht echtes Python, aber ohne Installation und ohne Internet: Alles h
 | `heft.js` | Hefteintrag mit Lücken, Zeile für Zeile aufdecken, drucken |
 | `entdecken.js` | der Rahmen für die Werkstätten: Sprechblase, Abschnitte, Hilfe |
 | `entdecken-5-nat.js`, `entdecken-5-nat-folgen.js`, `entdecken-5-nat-systeme.js`, `entdecken-5-nat-strich.js`, `entdecken-5-nat-punkt.js`, `entdecken-5-nat-hoch.js`, `entdecken-5-nat-kombi.js`, `entdecken-5-nat-teiler.js` | die Werkstätten zu „Natürliche Zahlen“, zum Beispiel Muscheln packen, das Zählwerk drehen, Lampen schalten, Kisten zum Abziehen öffnen, gegen den Taschenrechner antreten, ein Palmenfeld zerschneiden, Papier falten, ein Zahlenschloss durchprobieren oder Primzahlen aus der Hundertertafel sieben |
-| `jahrgangsstufentest.js` | Seite „Jahrgangsstufentest“: Termin, Notenschlüssel, echte Tests mit Fehlerliste und Erklärungen |
+| `jahrgangsstufentest.js` | alle Seiten zu „0: Grundwissen“ (Jahrgangsstufentest, Grundwissentest): Termin, Notenschlüssel, echte Tests mit Fehlerliste und Erklärungen |
 | `videofenster.js` | Fenster mit einem oder mehreren Videos. YouTube wird erst nach einem Klick geladen, „Zurück“ schließt das Fenster |
 | `reise.js` | die Seekarte über den Kacheln: Inseln, Schiff, Sterne, ein Knopf für jede Stunde, Merken im Browser. Geht auch ohne Seekarte, mit eigenem Bild und Gruppen von Kacheln |
 | `laden.js` | holt die Dateien eines großen Lernbereichs erst, wenn ihn jemand öffnet. `PAKETE` sagt, welche das sind |

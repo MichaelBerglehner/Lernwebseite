@@ -9,12 +9,12 @@ Mit diesen Programmen hat Claude die Bilder, Arbeitsblätter, Excel-Dateien und 
 | `veroeffentlichen.py` | Erzeugt nichts, sondern bringt die Branches `Informatik` und `Mathematik` auf die Webseite und führt sie vorher mit `main` zusammen |
 | `bau-….py` | Inhalte, QR-Codes und Arbeitsblätter eines Moduls. Die Texte stehen in `modul-….py`, die Tipps in `hilfen.py`. Mit Zahlen dahinter werden nur diese Arbeitsblätter gedruckt, mit `0` gar keines (Module 1.4, 1.6 und 1.9). |
 | `training-mathe/m1-….py`, `m2-….py` | Üben für die Mathematikprüfung, eine Datei je Kachel, mit allen Zeichnungen. `gemeinsam.py` enthält die Helfer. |
-| `training-mathe/j8-….py` | Üben für den Jahrgangsstufentest in Klasse 8, eine Datei je Kachel. `jst.py` enthält die Helfer: Kurzschreibweisen für Potenzen, Brüche, Vektoren und Determinanten, die Zeichnungen und eine Probe, die jede Lösung nachrechnet. |
+| `training-mathe/j6-….py`, `j8-….py` | Üben für den Jahrgangsstufentest in Klasse 6 und 8, eine Datei je Kachel. `grund.py` zeichnet Zahlengeraden, Geodreieck, Netze, Körper und Diagramme. `jst.py` enthält die übrigen Helfer: Kurzschreibweisen für Potenzen, Brüche, Vektoren und Determinanten, die Zeichnungen und eine Probe, die jede Lösung nachrechnet. |
 | `mathe-figuren.py` | Die Crew in Mathematik, Klasse 5 und 6: Alba Tross, Deka und Ham Ster in je vier Haltungen |
 | `mathe-bilder-5.py` | Mathematik, Klasse 5: Seekarte, Kutter, Muscheln, Beutel, Kisten und die Bilder der Kacheln. Braucht `mathe-figuren.py` als Baukasten. Mit Namen dahinter nur diese Bilder. |
 | `mathe-bilder-8.py` | Mathematik, Klasse 8, „Dreiecke und Vierecke“: die vierzehn Teile der Bühne, die Bilder der Kacheln und die Dinge neben den Sprechblasen. Mit Namen dahinter nur diese Bilder |
 | `mathe-bilder-8-terme.py` | Mathematik, Klasse 8, „Terme und Gleichungen“: der Pausenhof in Teilen, die Bilder der Kacheln und die Dinge neben den Sprechblasen. Braucht `mathe-bilder-8.py` als Baukasten |
-| `bilder-mathe-jahrgangsstufentest.py` | Bilder zum Jahrgangsstufentest: Kachel in Klasse 8 und Bilder der Themen |
+| `bilder-mathe-jahrgangsstufentest.py` | Bilder zu „0: Grundwissen“: die Kacheln in Klasse 6 bis 9 und Bilder der Themen |
 | `training-it….py` | IT-Training mit Zeichnungen |
 | `bilder-….py` | Bilder der Kacheln und Zeichnungen |
 | `lernpakete.py`, `lernpaket/` | Lernpakete für ByCS im Ordner [`lernpakete/`](../lernpakete): kleine ZIP-Dateien, die ein Modul im ByCS-Kurs öffnen und dort den Stand speichern |
