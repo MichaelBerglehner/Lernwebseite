@@ -1811,13 +1811,14 @@ def _():
 
 
 def blatt283(da):
+    # Die Kerbe endet über der Mitte, denn dort steht die Nummer der Stunde
     o = P(
-        "M100 20C156 20 190 42 190 66C190 94 150 112 100 112C50 112 10 94 10 66C10 42 46 20 92 20L100 62Z",
+        "M107 20C158 21 190 42 190 66C190 94 150 112 100 112C50 112 10 94 10 66C10 42 44 21 91 20L99 42Z",
         "#58a548" if da else "#7fb89a",
         5,
     )
     o += "".join(
-        L(f"M100 64L{x} {y}", 2.8, "#2f6b28" if da else "#4f8a6c")
+        L(f"M100 46L{x} {y}", 2.8, "#2f6b28" if da else "#4f8a6c")
         for x, y in ((30, 48), (24, 78), (62, 100), (104, 104), (146, 98), (176, 78), (170, 48), (134, 30))
     )
     return o + (teichrose(168, 104, 0.9) if da else "")

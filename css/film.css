@@ -254,8 +254,14 @@
   display: flex;
   flex-wrap: wrap;
   gap: 6px 18px;
+  align-items: center;
   justify-content: center;
   font-weight: 600;
+}
+.fk-frei label:has(> [type="checkbox"]) {
+  display: flex;
+  gap: 7px;
+  align-items: center;
 }
 .fk-karte {
   position: relative;
