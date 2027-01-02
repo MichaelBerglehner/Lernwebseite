@@ -13,10 +13,11 @@ const RASTER = new Function(lies("raster.js") + ";return RASTER")();
 const SAEULEN = new Function("MZ", lies("saeulen.js") + ";return SAEULEN")(MZ);
 const SYSTEME = require("../js/mathe/systeme.js");
 const RECHNEN = require("../js/mathe/rechnen.js");
+const PUNKT = require("../js/mathe/punkt.js");
 fs.readdirSync(ORT)
   .filter(d => /^uebungen-/.test(d))
   .forEach(d =>
-    new Function("MZ", "TRAINING", "STRAHL", "RASTER", "SAEULEN", "SYSTEME", "RECHNEN", lies(d))(
+    new Function("MZ", "TRAINING", "STRAHL", "RASTER", "SAEULEN", "SYSTEME", "RECHNEN", "PUNKT", lies(d))(
       MZ,
       TRAINING,
       STRAHL,
@@ -24,6 +25,7 @@ fs.readdirSync(ORT)
       SAEULEN,
       SYSTEME,
       RECHNEN,
+      PUNKT,
     ),
   );
 
@@ -177,8 +179,16 @@ const AUSDRUCK = String.raw`[([]*\d[\d\u202f]*[)\]]*(?: [+−·:] [([]*\d[\d\u20
 const rechnungen = text =>
   glatt(text).match(new RegExp(String.raw`(?<!\d|\u202f|[+−·=?] | : )${AUSDRUCK}(?: = ${AUSDRUCK})+`, "g")) ||
   [];
+// „29 : 6 = 4 Rest 5“ wird für sich geprüft
+const MITREST = new RegExp(`${Z} : ${Z} = ${Z} Rest ${Z}`, "g");
 const stimmen = text =>
-  rechnungen(text).every(r => r.split(" = ").every((x, _, L) => rechne(x) == rechne(L[0])));
+  [...glatt(text).matchAll(MITREST)].every(m => {
+    const [a, d, q, r] = m.slice(1).map(zahl);
+    return q * d + r == a && r < d;
+  }) &&
+  rechnungen(glatt(text).replace(MITREST, "")).every(r =>
+    r.split(" = ").every((x, _, L) => rechne(x) == rechne(L[0])),
+  );
 const ausrechnen = (L, op) =>
   op == "+" ? L.reduce((a, b) => a + b) : L.slice(1).reduce((a, b) => a - b, L[0]);
 const spalten = (L, f) => {
@@ -293,7 +303,281 @@ const aenderung = s => {
   return m ? m[1] * (m[2] == "größer" ? 1 : -1) : 0;
 };
 
+/* ---------- Multiplizieren und Dividieren ---------- */
+const teilrest = (a, d) => [Math.floor(a / d), a % d];
+const FACHMAL = [
+  [/Multipliziere (\d+) mit (\d+)\./, (a, b) => a * b],
+  [/den Produktwert aus (\d+) und (\d+)/, (a, b) => a * b],
+  [/Dividiere (\d+) durch (\d+)/, (a, b) => a / b],
+  [/den Quotienten(?:wert)? aus (\d+) und (\d+)/, (a, b) => a / b],
+  [/den Summenwert aus (\d+) und (\d+)/, (a, b) => a + b],
+  [/den Differenzwert aus (\d+) und (\d+)/, (a, b) => a - b],
+  [/Dividend ist (\d+), der Divisor ist (\d+)\. Wie groß ist der Quotientenwert/, (a, b) => a / b],
+  [/Divisor ist (\d+), der Quotientenwert ist (\d+)\. Wie heißt der Dividend/, (d, q) => d * q],
+  [/Dividend ist (\d+), der Quotientenwert ist (\d+)\. Wie heißt der Divisor/, (c, q) => c / q],
+  [/Multipliziere die Summe aus (\d+) und (\d+) mit (\d+)/, (a, b, c) => (a + b) * c],
+  [/Dividiere das Produkt aus (\d+) und (\d+) durch (\d+)/, (a, b, c) => (a * b) / c],
+  [/Vorgänger von (\d+) mit dem Nachfolger von (\d+)/, (a, b) => (a - 1) * (b + 1)],
+  [/1\. Faktor ist (\d+)\. Der 2\. Faktor ist doppelt so groß/, a => a * 2 * a],
+  [/1\. Faktor ist (\d+)\. Der 2\. Faktor ist dreimal so groß/, a => a * 3 * a],
+  [/1\. Faktor ist (\d+)\. Der 2\. Faktor ist viermal so groß/, a => a * 4 * a],
+];
+// Sätze mit allen vier Rechenarten
+const SATZ = [
+  [/Multipliziere die Summe aus (\d+) und (\d+) mit (\d+)\./, (a, b, c) => (a + b) * c],
+  [/Addiere zu (\d+) das Produkt aus (\d+) und (\d+)\./, (a, b, c) => a + b * c],
+  [/Multipliziere die Differenz aus (\d+) und (\d+) mit (\d+)\./, (a, b, c) => (a - b) * c],
+  [/Dividiere die Summe aus (\d+) und (\d+) durch (\d+)\./, (a, b, c) => (a + b) / c],
+  [/Subtrahiere vom Produkt aus (\d+) und (\d+) die Zahl (\d+)\./, (a, b, c) => a * b - c],
+  [/Subtrahiere von (\d+) den Quotienten aus (\d+) und (\d+)\./, (a, b, c) => a - b / c],
+];
+const MAL = { dreimal: 3, viermal: 4, fünfmal: 5, sechsmal: 6 };
+const SACHMAL = [
+  [/Auf (\d+) Booten sitzen je (\d+) Taucher/, (b, n) => b * n],
+  [/^(\d+) Kokosnüsse werden gerecht auf (\d+) Körbe/, (n, k) => n / k],
+  [/Schwimmbrille kostet (\d+) €\. Wie viel kosten (\d+)/, (p, n) => p * n],
+  [/^(\d+) Freunde zahlen zusammen (\d+) €/, (n, p) => p / n],
+  [/Vormittag tauchen (\d+) Gäste, am Nachmittag (\d+) weniger/, (a, d) => a - d],
+  [/kauft (\d+) Ananas zu je (\d+) €\. Er zahlt mit (\d+) €/, (n, p, g) => g - n * p],
+  [/^(\d+) Kisten mit je (\d+) Flossen .* liegen (\d+) Flossen/, (k, n, l) => k * n + l],
+  [/Von (\d+) Kokosnüssen sind (\d+) verdorben\. .* auf (\d+) Boote/, (n, v, b) => (n - v) / b],
+  [/es (\d+) Zimmer mit (\d+) Betten und (\d+) Zimmer mit 10 Betten/, (z, b, y) => z * b + y * 10],
+  [/kostet (\d+) € für Erwachsene und (\d+) € für Kinder\. .* 2 Erwachsenen und (\d+) Kindern/, (e, k, n) => 2 * e + n * k], // prettier-ignore
+  [/Klasse mit (\d+) Kindern .* je Kind (\d+) €, das Essen je Kind (\d+) €/, (n, f, e) => n * f + n * e],
+  [/fährt (\d+) km in einer Stunde\. Sie legt um 8 Uhr ab, fährt (\d+) Stunden/, (v, h) => v * h],
+  [/hat (\d+) Armbänder mit je (\d+) Muscheln\. .* daraus (\d+) Ketten/, (a, m, k) => (a * m) / k],
+  [/jede Woche (\d+) € und gibt jede Woche (\d+) € aus\. Am Anfang hatte er (\d+) €\. Wie viel hat er nach (\d+) Wochen/, (e, a, s, w) => s + w * e - w * a], // prettier-ignore
+  [/es (\d+) Reihen mit je (\d+) Sitzen\. (\d+) Sitze sind frei/, (r, s, f) => r * s - f],
+];
+const TAGE = ["Montag", "Dienstag", "Mittwoch", "Donnerstag", "Freitag", "Samstag", "Sonntag"];
+// Kästchen eines Bildes lesen: Zeile → [[Spalte, Zeichen], ...]
+const ausKaestchen = b => {
+  const M = new Map();
+  for (const [, z, s, c] of b.matchAll(/<span style="grid-area:(\d+)\/(\d+)"[^>]*>(.)<\/span>/g)) {
+    if (!M.has(+z)) M.set(+z, []);
+    M.get(+z).push([+s, c]);
+  }
+  M.forEach(L => L.sort((a, b) => a[0] - b[0]));
+  return M;
+};
+const ziffernzeile = L => {
+  const D = L.filter(([, c]) => /\d/.test(c));
+  return { n: +D.map(d => d[1]).join(""), ende: D.at(-1)[0] };
+};
+// Welcher Fehler steckt in der Rechnung? Jede Zeile wird mit ihrer Ziffer verglichen.
+const fehlerart = b => {
+  const M = ausKaestchen(b);
+  const [a, c] = M.get(1).map(x => x[1]).join("").split("·"); // prettier-ignore
+  const mal = M.get(1).find(x => x[1] == "·")[0];
+  const Zn = [...M.keys()].filter(z => z > 1).sort((x, y) => x - y).map(z => ziffernzeile(M.get(z))); // prettier-ignore
+  const erg = Zn.pop();
+  const soll = [...c].map((d, i) => ({ n: a * d, ende: mal + 1 + i })).filter(x => x.n);
+  const F = new Set();
+  Zn.forEach((x, i) => {
+    if (x.n != soll[i].n) F.add("In einer Zeile fehlt ein Übertrag.");
+    else if (x.ende != soll[i].ende)
+      F.add(c.includes("0") ? "Die 0 wurde vergessen." : "Die Zeilen stehen falsch untereinander.");
+  });
+  const rechts = erg.ende;
+  if (Zn.reduce((s, x) => s + x.n * 10 ** (rechts - x.ende), 0) != erg.n)
+    F.add("Beim Zusammenzählen fehlt ein Übertrag.");
+  return Zn.length == soll.length && F.size == 1 ? [...F][0] : `${F.size} Fehler: ${[...F]}`;
+};
+const vonlinks = s => {
+  const T = s.split(" ");
+  return T.slice(1).reduce((w, x, i) => (i % 2 ? rechne(`${w < 0 ? `(0−${-w})` : w}${T[i]}${x}`) : w), +T[0]);
+};
+// Mal-Mauer: Stein für Stein ausfüllen, bis nichts mehr geht
+const malmauer = t => {
+  const W = t.m.map((R, r) => R.map((x, c) => (t.offen.includes(`${r},${c}`) ? null : x)));
+  for (let k = 0; k < 9; k++)
+    for (let r = 0; r < W.length - 1; r++)
+      W[r].forEach((x, c) => {
+        const [l, q] = [W[r + 1][c], W[r + 1][c + 1]];
+        if (x == null && l && q) W[r][c] = l * q;
+        if (x && l && q == null) W[r + 1][c + 1] = x / l;
+        if (x && q && l == null) W[r + 1][c] = x / q;
+      });
+  return W.flat().join() == t.m.flat().join() && t.m.slice(1).every((R, r) => t.m[r].every((x, c) => x == R[c] * R[c + 1])); // prettier-ignore
+};
+const kaestchen = (s, n) => s.replace(/\?/g, n);
+const geteilt = t => {
+  const f = glatt(t.f);
+  const [q, r] = teilrest(...t.z);
+  return f == `Berechne ${t.z.map(n => glatt(MZ.de(n))).join(" : ")}${r ? " mit Rest" : ""}.` && q == t.a;
+};
+
 const PRUEFE = {
+  "fachwort-mal": t => {
+    const f = glatt(t.f);
+    const m = /Wie heißt die (\d+) in der Rechnung (\d+) ([·:]) (\d+) = (\d+)\?/.exec(f);
+    if (!m) return nachText(FACHMAL, f) == t.a && t.a > 0;
+    const i = [m[2], m[4], m[5]].indexOf(m[1]);
+    const soll = (m[3] == "·" ? ["1. Faktor", "2. Faktor", "Produktwert"] : ["Dividend", "Divisor", "Quotientenwert"])[i]; // prettier-ignore
+    return new Set([m[2], m[4], m[5]]).size == 3 && t.w[t.a] == soll && rechne(`${m[2]}${m[3]}${m[4]}`) == m[5]; // prettier-ignore
+  },
+  "umkehr-mal": t => {
+    if (t.art == "mauer") return malmauer(t) && t.offen.length > 1;
+    const f = glatt(t.f);
+    const m =
+      /multipliziere ich sie mit (\d+), danach (addiere|subtrahiere) ich (\d+)\. Jetzt habe ich (\d+)/.exec(
+        f,
+      );
+    if (m) return t.a * m[1] + (m[2] == "addiere" ? 1 : -1) * m[3] == m[4] && t.a > 0;
+    const [l, r] = kaestchen(f.split("Kästchen? ")[1], t.a).split(" = ");
+    return rechne(l) == rechne(r) && t.a > 0;
+  },
+  null: t => {
+    const f = glatt(t.f);
+    let m = /^Wie viel ist (.*)\?$/.exec(f);
+    if (m) {
+      const e = rechne(m[1]);
+      return t.w[t.a] == (Number.isFinite(e) ? String(e) : "geht nicht");
+    }
+    if (/geht nicht/.test(f)) return einzige(t, w => !Number.isFinite(rechne(w)));
+    m = /^Berechne (.*)\.$/.exec(f);
+    if (m) return rechne(m[1]) == t.a;
+    if (/^Das Produkt/.test(f)) return /^Mindestens eine/.test(t.w[t.a]);
+    const s = f.split("Kästchen? ")[1];
+    let n = 0;
+    for (let i = 0; i <= 500; i++) {
+      const [l, r] = kaestchen(s, i).split(" = ").map(rechne);
+      if (Number.isFinite(l) && l == r) n++;
+    }
+    return t.w[t.a] == (n == 0 ? "keine" : n == 1 ? "genau eine" : n == 501 ? "alle" : "?");
+  },
+  stufen: t => {
+    const f = glatt(t.f);
+    const m = /^Berechne (.*)\.$/.exec(f);
+    if (m) return rechne(m[1]) == t.a && Number.isInteger(t.a);
+    const [l, r] = kaestchen(f.split("Kästchen? ")[1], t.a).split(" = ");
+    return rechne(l) == rechne(r) && Number.isInteger(t.a);
+  },
+  "schrift-mal": t => rechne(/^Berechne (.*)\.$/.exec(glatt(t.f))[1]) == t.a && t.z[0] * t.z[1] == t.a,
+  "mal-pruefen": t => {
+    const f = glatt(t.f);
+    let m = /Welches Ergebnis stimmt\? (.*)$/.exec(f);
+    if (m) return einzige(t, w => zahl(w) == rechne(m[1]));
+    if (/verrechnet/.test(f)) return fehlerart(t.b) == t.w[t.a];
+    m = /Zeilen heißen (\d+) und (\d+)\./.exec(f);
+    if (m) {
+      const a = +ausKaestchen(t.b).get(1).map(x => x[1]).join("").split("·")[0]; // prettier-ignore
+      let n = 0;
+      for (let b = 10; b < 100; b++) n += a * Math.floor(b / 10) == m[1] && a * (b % 10) == m[2];
+      return n == 1 && a * Math.floor(t.a / 10) == m[1] && a * (t.a % 10) == m[2];
+    }
+    const s = /Ziffer fehlt\? (.*)$/.exec(f)[1];
+    const L = Array.from({ length: 10 }, (_, i) => kaestchen(s, i).split(" = ").map(rechne));
+    return L.every(([l, r], i) => (l == r) == (i == t.a));
+  },
+  "schrift-geteilt": t => geteilt(t),
+  "geteilt-null": t => geteilt(t) && (/0/.test(t.a) || t.z[0] % t.z[1] > 0),
+  "teil-pruefen": t => {
+    const f = glatt(t.f);
+    let m = new RegExp(`Ergebnis von ${Z} : ${Z}\\?`).exec(f);
+    if (m)
+      return (
+        t.w[t.a] == ["", "eine", "zwei", "drei", "vier"][String(teilrest(zahl(m[1]), zahl(m[2]))[0]).length]
+      );
+    m = /Ergebnis stimmt\? (.*)$/.exec(f);
+    if (m) return einzige(t, w => zahl(w) == rechne(m[1]));
+    m = /Teilen durch (\d+) kommt (\d+) heraus, und (\d+) bleib/.exec(f);
+    if (m) return teilrest(t.a, +m[1]).join() == `${m[2]},${m[3]}`;
+    m = /durch (\d+) höchstens/.exec(f);
+    if (m) return t.a == m[1] - 1;
+    m = new RegExp(`rechnet: ${Z} : ${Z} = ${Z} Rest ${Z}\\.`).exec(f);
+    const [a, d, q, r] = m.slice(1).map(zahl);
+    return teilrest(a, d)[1] == t.a && q * d + r == a && r >= d;
+  },
+  rest: t => {
+    const f = glatt(t.f);
+    const m = /^Heute ist (\S+)\. Welcher Wochentag ist in (\d+) Tagen/.exec(f);
+    if (m) return t.w[t.a] == TAGE[(TAGE.indexOf(m[1]) + +m[2]) % 7] && new Set(t.w).size == 4;
+    const [x, y] = f.match(/\d+/g).map(Number);
+    const [a, d] = [Math.max(x, y), Math.min(x, y)];
+    const [q, r] = teilrest(a, d);
+    const soll = /brauchen sie|braucht Deka|muss er kaufen/.test(f) ? q + 1 : /ganz voll|reicht das|Stücke bekommt/.test(f) ? q : /übrig\?|letzte, nicht volle/.test(f) ? r : NaN; // prettier-ignore
+    return r > 0 && f.match(/\d+/g).length == 2 && soll == t.a;
+  },
+  "punkt-strich": t => {
+    const s = /Berechne (.*)\.$/.exec(glatt(t.f))[1];
+    const e = rechne(s);
+    return e == t.a && e > 0 && Number.isInteger(e) && (!t.x.length || t.x[0][0] != e) && (/[([]/.test(s) || vonlinks(s) == e || !Number.isInteger(vonlinks(s)) || vonlinks(s) <= 0 || t.x[0][0] == vonlinks(s)); // prettier-ignore
+  },
+  "klammer-punkt": t => {
+    if (t.art != "klammer") {
+      const s = /Rechenbaum zu ([^"]*)"/.exec(t.b)[1];
+      return s == t.w[t.a] && new Set(t.w.map(rechne)).size == t.w.length;
+    }
+    const n = (t.d.split(" ").length + 1) / 2;
+    const gut = [];
+    for (let i = 0; i < n; i++)
+      for (let j = i + 1; j < n; j++) {
+        if (!i && j == n - 1) continue;
+        const T = t.d.split(" ");
+        T[2 * i] = "(" + T[2 * i];
+        T[2 * j] += ")";
+        if (rechne(T.join(" ")) == t.a) gut.push([i, j]);
+      }
+    return gut.length == 1 && gut[0].join() == t.k.join() && rechne(t.d) != t.a && t.a > 0;
+  },
+  "freunde-mal": t => {
+    const f = glatt(t.f);
+    let m = /Du willst (.*) im Kopf/.exec(f);
+    if (m) {
+      const L = t.w.map(w => w.split(" und ").reduce((s, n) => s * n, 1));
+      const rund = n => /^10+$/.test(n);
+      return L.every((n, i) => rund(n) == (i == t.a)) && m[1].split(" · ").length == 3;
+    }
+    m = /^(.*) = (.*?) ?Welches Gesetz/.exec(f);
+    if (!m) return rechne(/Kopf: (.*)$/.exec(f)[1]) == t.a;
+    const gleich = rechne(m[1]) == rechne(m[2]);
+    const folge = s => s.match(/\d+/g).join();
+    return gleich == t.a < 2 && (t.a == 2 || (folge(m[1]) == folge(m[2])) == (t.a == 1));
+  },
+  verteilen: t => {
+    const f = glatt(t.f);
+    let m = /denselben Wert wie (.*)\?$/.exec(f);
+    if (m) return einzige(t, w => rechne(w) == rechne(m[1]));
+    m = /Kästchen\? (.*)$/.exec(f);
+    if (!m) return rechne(/Kopf: (.*)$/.exec(f)[1]) == t.a && Number.isInteger(t.a);
+    const [l, r] = kaestchen(m[1], t.a).split(" = ");
+    return rechne(l) == rechne(r);
+  },
+  malkreuz: t => {
+    const m = /^Berechne (\d+) · (\d+) mit/.exec(glatt(t.f));
+    const s = L => L.reduce((a, b) => a + b);
+    const ok = s(t.kx) * s(t.ky) == t.a && [...t.kx, ...t.ky].every(Boolean) && t.kx[0] % 10 == 0;
+    if (m) return ok && m[1] == s(t.kx) && m[2] == s(t.ky) && !t.offen.some(o => /^0|0$/.test(o));
+    if (Math.random() > 0.02) return ok;
+    // Gibt es genau eine Möglichkeit für die Zahlen am Rand? Alle zweistelligen ausprobieren
+    const da = (r, c) => !t.offen.includes(`${r},${c}`);
+    const [X, Y] = [t.kx, t.ky];
+    const P = (r, c) => (da(r, c) ? [r ? Y[r - 1] : X[c - 1]] : Array.from({ length: 99 }, (_, i) => i + 1));
+    let n = 0;
+    for (const a of P(0, 1))
+      for (const b of P(0, 2))
+        for (const c of P(1, 0))
+          for (const d of P(2, 0))
+            n += [[1, 1, a * c, X[0] * Y[0]], [1, 2, b * c, X[1] * Y[0]], [2, 1, a * d, X[0] * Y[1]], [2, 2, b * d, X[1] * Y[1]]].every(([r, k, u, v]) => !da(r, k) || u == v); // prettier-ignore
+    return ok && n == 1;
+  },
+  "text-punkt": t => {
+    const f = glatt(t.f);
+    const satz = s => nachText(SATZ, s);
+    if (/^Welcher Text/.test(f)) {
+      const soll = rechne(/passt zu (.*)\?$/.exec(f)[1]);
+      return einzige(t, w => satz(w) == soll);
+    }
+    const e = satz(f);
+    return t.w ? einzige(t, w => rechne(w) == e) : e == t.a && e > 0 && Number.isInteger(e);
+  },
+  "sach-punkt": t => {
+    const f = glatt(t.f);
+    const m = /„Plusminus“ ist (\d+) m lang, die große Fähre (\S+) so lang/.exec(f);
+    const e = m ? m[1] * MAL[m[2]] : nachText(SACHMAL, f);
+    return e == t.a && e > 0 && Number.isInteger(e);
+  },
   fachwort: t => {
     const f = glatt(t.f);
     const m = /Wie heißt die (\d+) in der Rechnung (\d+) ([+−]) (\d+) = (\d+)\?/.exec(f);
@@ -851,7 +1135,7 @@ for (const id of Object.keys(U)) {
       const t = f();
       const bad = [];
       arten.add(t.art || (t.w ? "wahl" : "zahl"));
-      muster.add(t.f + (t.links || "") + (t.rechts || "") + (t.b || "") + [t.z, t.m, t.d].join());
+      muster.add(t.f + (t.links || "") + (t.rechts || "") + (t.b || "") + [t.z, t.m, t.d, t.kx, t.ky].join());
       // eine falsche Antwort, damit auch Tipps mit Zahlen darin geprüft werden
       const falsch =
         t.art == "mehrfach" ? [t.w.findIndex((_, i) => !t.a.includes(i))] : t.art == "klammer" ? t.d : 5;

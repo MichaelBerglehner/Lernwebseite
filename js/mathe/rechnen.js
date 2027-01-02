@@ -34,9 +34,10 @@ const RECHNEN = (() => {
   /* ---------- Rechenausdrücke ---------- */
   const INNEN = /[([]([^()[\]]+)[)\]]/g; // Klammern, in denen keine weitere steckt
 
-  // Ohne Klammern: erst Punkt, dann Strich, sonst von links nach rechts
+  // Ohne Klammern: erst Punkt, dann Strich, sonst von links nach rechts. Zwischenergebnisse dürfen auch negativ oder
+  // krumm sein, dann stehen sie wie in JavaScript da: -4 oder 3.5
   function flach(s) {
-    const T = s.match(/\d[\d\u00a0]*|[+−·:]/g);
+    const T = s.match(/-?\d[\d\u00a0]*(?:\.\d+)?(?:e-\d+)?|[+−·:]/g);
     const L = [zahl(T[0])];
     for (let i = 1; i < T.length; i += 2) {
       const b = zahl(T[i + 1]);

@@ -1,0 +1,258 @@
+/* Mathematik: schriftlich multiplizieren und dividieren, Malkreuz und die Werkstätten dazu.
+   Die Kästchen zeichnet js/mathe/punkt.js, die Felder zum Ausfüllen stehen in punkt-felder.js. */
+
+/* ---------- Rechnung auf Karopapier ---------- */
+/* --n Spalten, --z Zeilen, --k Breite eines Kästchens */
+.ma-punktrechnung {
+  --k: 40px;
+  display: grid;
+  grid-template-columns: repeat(var(--n), var(--k));
+  grid-auto-rows: var(--k);
+  justify-self: start;
+  width: fit-content;
+  border: 1px solid #b4ccd6;
+  background:
+    linear-gradient(#cfe0e7 1px, transparent 1px) 0 -1px / var(--k) var(--k),
+    linear-gradient(90deg, #cfe0e7 1px, transparent 1px) -1px 0 / var(--k)
+      var(--k),
+    #fff;
+  font-size: max(16px, calc(var(--k) * 0.62));
+  font-weight: 700;
+  line-height: 1;
+}
+
+.ma-punktrechnung > span {
+  z-index: 1;
+  display: grid;
+  place-items: center;
+}
+
+/* Rechenstrich: liegt am unteren Rand seiner Zeile */
+.ma-punktrechnung > hr {
+  z-index: 2;
+  align-self: end;
+  width: 100%;
+  height: 3px;
+  margin: 0 0 -1.5px;
+  border: 0;
+  background: var(--ink);
+}
+
+.ma-punktrechnung > .erg {
+  color: #1b6d8c;
+}
+
+/* Unbekannte Ziffer */
+.ma-punktrechnung > .loch {
+  margin: 3px;
+  border: 2px solid var(--ink);
+  border-radius: 7px;
+  background: #fff6c9;
+}
+
+.ma-punktrechnung > .klein {
+  color: #1b6d8c;
+  font-size: 0.66em;
+}
+
+/* Heruntergeholte Ziffer */
+.ma-punktrechnung > .geholt {
+  color: #a8540f;
+}
+
+/* Die Zahl, in die der Divisor gerade passen soll */
+.ma-punktrechnung > .ma-teil {
+  z-index: 0;
+  border-radius: 7px;
+  background: #ffe98a;
+}
+
+.ma-punktrechnung > .spaeter {
+  visibility: hidden;
+}
+
+.ma-punktform {
+  display: grid;
+  gap: 12px;
+  justify-items: start;
+}
+
+/* Was als Nächstes kommt */
+.ma-psatz {
+  min-height: 1.5em;
+  max-width: 620px;
+  font-weight: 600;
+}
+
+.inhalt .ma-punktform input {
+  z-index: 1;
+  flex: none;
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  height: 100%;
+  min-height: 0;
+  padding: 0;
+  border: 1px solid #b4ccd6;
+  border-radius: 0;
+  background: #fff;
+  color: var(--ink);
+  font: inherit;
+  text-align: center;
+}
+
+.inhalt .ma-punktform input.dran {
+  border: 2px solid var(--ink);
+  background: #fff6c9;
+}
+
+.inhalt .ma-punktform input:disabled {
+  opacity: 1;
+}
+
+.inhalt .ma-punktform input.ja {
+  border: 1px solid #b4ccd6;
+  background: #e3f6d8;
+  color: var(--ink);
+}
+
+.inhalt .ma-punktform input.nein {
+  border: 2px solid var(--nein);
+  background: #ffe3df;
+}
+
+.inhalt .ma-punktform button.klein {
+  z-index: 1;
+  align-self: center;
+  justify-self: center;
+  width: 72%;
+  min-width: 0;
+  height: 72%;
+  min-height: 0;
+  padding: 0;
+  border: 1px dashed #8fb3c2;
+  border-radius: 7px;
+  background: #fff;
+  color: #1b6d8c;
+  font-size: 0.66em;
+  font-weight: 700;
+}
+
+.inhalt .ma-punktform button.klein:disabled {
+  opacity: 1;
+}
+
+@media (hover: hover) {
+  .inhalt .ma-punktform button.klein:hover:not(:disabled) {
+    background: #fff6c9;
+  }
+}
+
+/* ---------- Malkreuz ---------- */
+.ma-kreuz {
+  border-collapse: collapse;
+  background: #fff;
+  font-size: 22px;
+  font-weight: 700;
+}
+
+.ma-kreuz :is(th, td) {
+  min-width: 92px;
+  height: 52px;
+  padding: 2px 10px;
+  border: 2px solid var(--ink);
+  text-align: center;
+}
+
+.ma-kreuz .rand {
+  background: #d4ebf5;
+}
+
+.ma-kreuz .summe {
+  background: #fff6c9;
+}
+
+.ma-kreuz .ganz {
+  background: #ffe14d;
+}
+
+.ma-kreuz .frei {
+  border-color: transparent;
+  background: none;
+}
+
+.ma-kreuzform {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 14px 20px;
+}
+
+.inhalt .ma-kreuzform input {
+  flex: none;
+  width: 88px;
+  min-height: 0;
+  height: 44px;
+  padding: 0 4px;
+  border-radius: 9px;
+  background: #fff;
+  font-size: 20px;
+  text-align: center;
+}
+
+/* ---------- In der Spalte links, als Beispiel ---------- */
+.tippfeld .ma-punktrechnung {
+  --k: min(21px, calc(226px / var(--n)));
+  margin-block: 6px;
+  font-size: calc(var(--k) * 0.7);
+}
+
+.tippfeld .ma-punktrechnung > hr {
+  height: 2px;
+}
+
+.tippfeld .ma-kreuz {
+  margin-block: 6px;
+  font-size: 15px;
+}
+
+.tippfeld .ma-kreuz :is(th, td) {
+  min-width: 44px;
+  height: 28px;
+  padding: 1px 5px;
+  border-width: 1.5px;
+}
+
+/* ---------- Niedrige oder sehr breite Fenster ---------- */
+@media (min-width: 900px) and (max-height: 720px),
+  (min-width: 900px) and (min-aspect-ratio: 19/10) {
+  .ma-punktrechnung {
+    --k: 36px;
+  }
+
+  .ma-kreuz :is(th, td) {
+    height: 46px;
+  }
+}
+
+/* ---------- Handy ---------- */
+@media (max-width: 640px) {
+  .ma-punktrechnung {
+    --k: min(36px, calc((100vw - 74px) / var(--n)));
+  }
+
+  .ma-kreuz {
+    font-size: 18px;
+  }
+
+  .ma-kreuz :is(th, td) {
+    min-width: 62px;
+    height: 46px;
+    padding: 2px 4px;
+  }
+
+  .inhalt .ma-kreuzform input {
+    width: 60px;
+    font-size: 17px;
+  }
+}

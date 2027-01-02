@@ -43,6 +43,7 @@ const TRAINING = (() => {
      html(t)               Aussehen
      an(el, t, pruef)      Knöpfe verbinden. pruef(richtig?, Wert). Mit null statt richtig? kommt nur ein Hinweis.
      zeig(el, t, wert)     nach einem Fehler markieren, was falsch ist
+     tipp(el, wert)        eigener Tipp statt h und x, falls das Feld mehr weiß
      loese(el, t)          Lösung eintragen */
   const ZAHLFEHLER = "Schreib nur Ziffern, zum Beispiel 4700 oder 47 000.";
   const KNOPF = '<button type="submit">Prüfen</button>';
@@ -417,7 +418,7 @@ const TRAINING = (() => {
     const knopf = `<button type="button" class="ma-weiter">${weiterText}</button>`;
     f.an(el, t, (gut, w) => {
       if (zu) return;
-      if (gut == null) return sag(`<p class="ma-hinweis">${w}</p>`);
+      if (gut == null) return sag(w ? `<p class="ma-hinweis">${fest(w)}</p>` : "");
       if (gut) {
         return schluss(true, sprich("alba", `<b>${aus(LOB)}</b> ${t.g || ""}`, knopf, "gut"));
       }
@@ -434,7 +435,14 @@ const TRAINING = (() => {
           ),
         );
       }
-      sag(sprich(aus(["deka", "ham-denkt"]), `<b>Noch nicht.</b> ${fest(tippZu(t, w))}`, "", "tipp"));
+      sag(
+        sprich(
+          aus(["deka", "ham-denkt"]),
+          `<b>Noch nicht.</b> ${fest(f.tipp?.(el, w) ?? tippZu(t, w))}`,
+          "",
+          "tipp",
+        ),
+      );
     });
     dispatchEvent(new Event("resize"));
     const erstes = el.kaestchen?.[0] || el.querySelector("input"); // schriftlich geht es rechts los
@@ -448,7 +456,8 @@ const TRAINING = (() => {
   const antworten = t => t.w || (t.links ? t.z : null); // bei schrift und neben sind z die Zahlen
   const einmal = t => antworten(t)?.length == 2;
   // Zwei Aufgaben mit denselben Antworten in anderer Reihenfolge sind auch dieselbe
-  const kennung = t => frageKurz(t) + (t.b || "") + [...(t.w || [])].sort().join() + [t.z, t.m, t.d].join();
+  const kennung = t =>
+    frageKurz(t) + (t.b || "") + [...(t.w || [])].sort().join() + [t.z, t.m, t.d, t.kx, t.ky].join();
 
   /* ---------- Übung mit drei Stufen ---------- */
   const KASTEN = `<div class="ma-training"><div class="ma-kopf"><div class="ma-stufen" role="group" aria-label="Stufe">${STUFEN.map((n, i) => `<button type="button" aria-pressed="false"><i>${"★".repeat(i + 1)}</i>${n}</button>`).join("")}</div><p class="ma-bojen" role="img"></p></div><div class="ma-aufgabe"></div></div>`;

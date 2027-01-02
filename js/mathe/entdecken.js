@@ -61,7 +61,7 @@ const ENTDECKEN = (() => {
         f.an(q, t, (ok, w) => {
           if (zu) return;
           if (ok == null) {
-            echo.innerHTML = `<p class="ma-hinweis">${w}</p>`;
+            echo.innerHTML = w ? `<p class="ma-hinweis">${fest(w)}</p>` : "";
             return passt();
           }
           const x = (t.x || []).find(([a]) =>
@@ -69,7 +69,7 @@ const ENTDECKEN = (() => {
           );
           if (!ok && ++v < (t.versuche || 3)) {
             f.zeig(q, t, w);
-            echo.innerHTML = `<p class="ma-hinweis falsch">${fest(x ? (typeof x[1] == "function" ? x[1](w) : x[1]) : t.h)}</p>`;
+            echo.innerHTML = `<p class="ma-hinweis falsch">${fest(x ? (typeof x[1] == "function" ? x[1](w) : x[1]) : (f.tipp?.(q, w) ?? t.h))}</p>`;
             return passt();
           }
           zu = true;
