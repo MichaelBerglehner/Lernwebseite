@@ -11,6 +11,10 @@ const FILM = (() => {
     weg: '<g fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M5 7h14M9 7V4h6v3M7 7l1 13h8l1-13"/></g>',
     zurueck:
       '<path d="M9 5 4 10l5 5M4 10h10a5 5 0 0 1 0 10h-3" fill="none" stroke="currentColor" stroke-width="2.2"/>',
+    vorwaerts:
+      '<path d="M15 5l5 5-5 5M20 10H10a5 5 0 0 0 0 10h3" fill="none" stroke="currentColor" stroke-width="2.2"/>',
+    wechsel:
+      '<path d="M5 9a7 7 0 0 1 12-3l2 2M19 4v4h-4M19 15a7 7 0 0 1-12 3l-2-2M5 20v-4h4" fill="none" stroke="currentColor" stroke-width="2.2"/>',
     mikro:
       '<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M6 11a6 6 0 0 0 12 0M12 17v4M8 21h8" fill="none" stroke="currentColor" stroke-width="2"/>',
     laden: '<path d="M12 4v11M7 10l5 5 5-5M5 20h14" fill="none" stroke="currentColor" stroke-width="2.2"/>',
