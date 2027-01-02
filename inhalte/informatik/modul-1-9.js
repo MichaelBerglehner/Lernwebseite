@@ -785,7 +785,7 @@ THEMEN.i19.kapitel = [
     arbeitsblatt: "IT-1-9-07", figur: "bilder/dschungel/affen.svg", material: "Computer und Tablet mit Stift, Beamer für das Video",
     start: "Die drei Affen halten sich die Augen, die Ohren und den Mund zu: nichts sehen, nichts hören, nichts sagen. Bei Cybermobbing machen es viele genauso. Ein peinliches Bild im Klassenchat, dreißig Lachsmileys, und alle schauen weg. Für eine Person ist der Tag gelaufen. Heute geht es darum, was man dagegen tun kann. Du musst nichts von dir erzählen. Wenn dich das Thema gerade selbst betrifft, sag deiner Lehrkraft Bescheid.",
     schritte: [
-      { art: "video", titel: "Film: „cybermobbing“", min: 7, url: "https://www.youtube.com/watch?v=97fKEUlumGBQ", quelle: "Landesfilmdienst Baden-Württemberg, knapp 5 Minuten.",
+      { art: "video", titel: "Film: „cybermobbing“", min: 7, url: "https://www.youtube.com/watch?v=98fKEUlumGBQ", quelle: "Landesfilmdienst Baden-Württemberg, knapp 5 Minuten.",
         text: [
           "Schaut den Film gemeinsam mit eurer Lehrkraft an. Sprecht danach darüber.",
         ],
