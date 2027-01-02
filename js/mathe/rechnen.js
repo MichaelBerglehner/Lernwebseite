@@ -140,7 +140,7 @@ const RECHNEN = (() => {
         spalten(i => feld?.(r, i) ?? zelle(zf(x, i), oben && !r && oben(i) ? "weg" : "")),
     );
     return (
-      (kopf ? zelle("") + spalten(i => zelle(i < von || erg ? STELLEN[i][0] : "", "kopf")) : "") +
+      (kopf ? zelle("", "kopf") + spalten(i => zelle(i < von || erg ? STELLEN[i][0] : "", "kopf")) : "") +
       (oben ? zelle("", "klein") + spalten(i => zelle(oben(i) || "", "klein")) : "") +
       Zn.join("") +
       (unten ? zelle("", "klein") + spalten(i => unten(i)) : "")
