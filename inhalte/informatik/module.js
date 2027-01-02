@@ -184,7 +184,7 @@ i273: {
   videos: [],
 },
 i281: {
-  nr: "2.8.1", titel: "Computergrafik", bild: "bilder/informatik/i281.svg", info: "Pixel, Vektoren, Farben, Logo", zeichen: "RGB",
+  nr: "2.8.1", titel: "Computergrafik", bild: "bilder/informatik/i281.svg", rahmen: "Das ist Kuhnst!", info: "Pixel, Vektoren, Farben, eigenes Motiv", zeichen: "RGB",
   // Die Kacheln stehen in modul-2-8-1.js.
 },
 i282: {

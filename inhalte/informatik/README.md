@@ -29,13 +29,13 @@
 | `projekte-2-6-1.js` | die sieben Projekte zur Auswahl in Modul 2.6.1: Beschreibung, Eingabe, Verarbeitung, Ausgabe, Grundgerüst |
 | `beispiele-2-6-1.js` | die 14 Beispiele auf der Seite „Python-Werkstatt“ |
 | `modul-2-7-3.js`, `modul-2-7-3-daten.js` | Künstliche Intelligenz (Sitz, Platz, KI!), 14 Kacheln. In der ersten Datei stehen die Kacheln 1 bis 7, in der zweiten 8 bis 14 |
-| `modul-2-8-1.js` | Computergrafik, 14 Kacheln |
+| `modul-2-8-1.js`, `modul-2-8-1-projekt.js` | Computergrafik (Das ist Kuhnst!), 14 Kacheln. In der ersten Datei stehen die Kacheln 1 bis 10, in der zweiten 11 bis 14 mit dem eigenen Motiv |
 | `modul-2-8-3.js`, `modul-2-8-3-projekt.js` | Audio und Video (Sei kein Frosch!), 14 Kacheln. In der ersten Datei stehen die Kacheln 1 bis 8, in der zweiten 9 bis 14 mit dem eigenen Film |
 | `modul-2-8-4.js` | Webdesign (Justina will zum Mond), 14 Kacheln und die Probeprüfung |
 | `modul-2-8-5.js` | IT-Projekt (Vier im Bau), 14 Kacheln |
 | `auftraege-2-8-5.js` | die neun Projekte zur Auswahl in Modul 2.8.5: Ziele, Pakete für den Plan, Bauhilfe und Vorlagen |
 | `vorlagen-1-5.js` | Startbilder und Ziele für Modul 1.5 |
-| `vorlagen-2-8-1.js` | Startbilder und Ziele für Vektorwerkstatt und Pixelwerkstatt |
+| `vorlagen-2-8-1.js` | Startbilder und Ziele für Modul 2.8.1. Nach einer Änderung einmal `python3 erzeuger/bilder-2-8-1-vorschau.py` starten, dann stimmen auch die kleinen Bilder daneben |
 | `vorlagen-2-8-4.js` | Startseiten und Ziele für die Webwerkstatt, ganz unten die Bildersammlung |
 
 ## So ist eine Kachel aufgebaut
@@ -347,6 +347,7 @@ In Modul 1.5 sind Vektorwerkstatt und Pixelwerkstatt vereinfacht:
 - `zeig`: Diese Knöpfe leuchten auf, wenn man auf „Zeig mir“ oder nach dem letzten Tipp klickt.
 - `sammlung`: Bilder zum Einfügen in der Pixelwerkstatt. Ein Beispiel steht oben in `modul-1-5.js`.
 - `rahmen`: Das fertige Bild hängt danach in der Pixakothek.
+- `kuhnst`: In Modul 2.8.1 liegt das fertige Bild danach als Muster auf der Kuh dieser Stunde, zum Beispiel `kuhnst: "herz"`. Welche Namen es gibt, steht in [`js/geschichten/kuhnst.js`](../../js/geschichten/kuhnst.js) bei `teile`.
 - `mal`: Einstellungen am Anfang, zum Beispiel `gr` (Größe des Pinsels) und `vorn` (Farbe).
 
 Die Kürzel für Werkzeuge und Menüs stehen in [`js/werkstatt/pixel.js`](../../js/werkstatt/pixel.js) und [`vektor.js`](../../js/werkstatt/vektor.js), die Prüfungen dort bei `function pruefe`. Zahlen bei `bereich` sind Pixel im Bild: links, oben, Breite, Höhe.

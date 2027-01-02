@@ -32,7 +32,7 @@
 | `kabelsalat.css` | Modul 1.8: Werkbank mit dem eigenen PC, Einschalten und Gesellenbrief |
 | `kabelsalat-werkzeuge.css` | Spiele in Modul 1.8 |
 | `kabelsalat-rechner.css` | Modellrechner, Dateimanager und Eingabeaufforderung in Modul 1.8 |
-| `geschichten.css` | Übersicht, Code und Urkunde in den Modulen 1.4, 1.6, 1.9, 2.1.1, 2.2.1, 2.2.2, 2.3.1, 2.4.1, 2.4.2, 2.4.6, 2.5.1, 2.6.1, 2.7.3, 2.8.3, 2.8.4 und 2.8.5 |
+| `geschichten.css` | Übersicht, Code und Urkunde in den Modulen 1.4, 1.6, 1.9, 2.1.1, 2.2.1, 2.2.2, 2.3.1, 2.4.1, 2.4.2, 2.4.6, 2.5.1, 2.6.1, 2.7.3, 2.8.1, 2.8.3, 2.8.4 und 2.8.5 |
 | `vogelpost.css` | Spiele in Modul 1.4 |
 | `bienen.css` | Spiele in Modul 1.6 |
 | `dschungel.css` | Spiele in Modul 1.9 |
@@ -56,6 +56,7 @@
 | `pythia.css` | Modul 2.6.1: die Reptilienstation über den Kacheln, Spiele und Projektmappe |
 | `kilian.css`, `kilian-werkzeuge.css` | Modul 2.7.3: der Übungsplatz der Hundeschule über den Kacheln, Karten in den Texten und die Spiele |
 | `ki.css` | das KI-Labor in Modul 2.7.3 und die Seite `ki-labor.html` |
+| `kuhnst.css`, `kuhnst-werkzeuge.css` | Modul 2.8.1: die Pixelalm über den Kacheln mit Almabtrieb, die Spiele und die Ausstellungstafel |
 | `paula.css`, `paula-werkzeuge.css` | Modul 2.8.3: der See mit der Leinwand über den Kacheln, Karten in den Texten und die Spiele |
 | `film.css` | das Filmstudio und die Filmmappe in Modul 2.8.3 und die Seite `filmstudio.html` |
 | `drehmaterial.css` | die Seite `drehmaterial.html` |

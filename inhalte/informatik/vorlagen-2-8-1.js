@@ -117,14 +117,6 @@ const VORLAGEN = (() => {
 
   V.japan = nur(300, 200, eckig(150, 100, 300, 200, "#ffffff"), kreis(150, 100, 120, "#c8102e"));
 
-  V.schweiz = nur(
-    320,
-    320,
-    eckig(160, 160, 320, 320, "#c8102e"),
-    eckig(160, 160, 200, 60, "#ffffff"),
-    eckig(160, 160, 60, 200, "#ffffff"),
-  );
-
   V.tschechien = nur(
     300,
     200,
@@ -193,25 +185,7 @@ const VORLAGEN = (() => {
     ),
   );
 
-  /* Kapitel 8: Kurven, Tropfen, Herz, Blatt */
-  const L3 = [
-    ["M60 210C60 40 360 40 360 210", "M60 210C160 180 260 180 360 210"],
-    ["M440 210C440 20 740 400 740 210", "M440 210C540 180 640 180 740 210"],
-    ["M250 440C480 260 320 260 550 440", "M250 440C350 410 450 410 550 440"],
-  ];
-
-  L3.forEach(
-    ([d], i) => (V["linie" + (i + 1)] = nur(800, 500, pfad(d, null, { rand: "#1a6fb8", dicke: 6 }))),
-  );
-  V.linien = nur(800, 500, ...L3.map(([d]) => pfad(d, null, { rand: "#1a6fb8", dicke: 6 })));
-
-  V.linienStart = schablone(
-    800,
-    500,
-    L3.map(l => l[0]),
-    L3.map(l => pfad(l[1], null, { rand: "#1a6fb8", dicke: 6 })),
-  );
-
+  /* Kapitel 8: Tropfen, Herz, Blatt */
   const TROPFEN =
     "M200 60C225 170 310 220 310 320C310 380.75 260.75 430 200 430C139.25 430 90 380.75 90 320C90 220 175 170 200 60Z";
   V.tropfen = nur(400, 500, pfad(TROPFEN, "#1a6fb8"));
@@ -230,21 +204,7 @@ const VORLAGEN = (() => {
   );
 
   V.blattStart = schablone(500, 500, [BLATT, "M70 430C170 330 260 240 360 140"]);
-  /* Kapitel 9: Verknüpfungen zum Ansehen */
-  const kr = (x, f, r = {}) => kreis(x, 130, 160, f, r);
-  const KD =
-    "M130 50C174.2 50 210 85.8 210 130C210 174.2 174.2 210 130 210C85.8 210 50 174.2 50 130C50 85.8 85.8 50 130 50Z";
-
-  V.beide = nur(
-    340,
-    260,
-    kr(130, "#8ed6f8", { rand: INK, dicke: 4 }),
-    kr(210, "#ffb81c", { rand: INK, dicke: 4 }),
-  );
-
-  void KD;
-
-  /* Schlüssel, Haus, Welle, Fisch, Wal */
+  /* Kapitel 9: Schlüssel, Haus, Welle, Wal */
   const RING =
     "M70 200C70 144.77 114.77 100 170 100C225.23 100 270 144.77 270 200C270 255.23 225.23 300 170 300C114.77 300 70 255.23 70 200ZM120 200C120 227.61 142.39 250 170 250C197.61 250 220 227.61 220 200C220 172.39 197.61 150 170 150C142.39 150 120 172.39 120 200Z";
 
@@ -259,7 +219,6 @@ const VORLAGEN = (() => {
 
   V.schluesselStart = schablone(700, 400, [RING, "M250 175H610V305H550V225H510V285H470V225H250Z"]);
   const WELLE = "M360 220C400 130 450 130 490 220C530 310 580 310 620 220C660 130 710 130 750 220";
-  const FISCH = "M80 220C140 90 330 90 430 210L520 120V310L430 225C330 340 140 340 80 220Z";
   V.haus = nur(820, 420, pfad("M160 60L290 180V370H30V180Z", "#f58220"));
   V.welle = nur(820, 420, pfad(WELLE, null, { rand: "#1a6fb8", dicke: 8 }));
 
@@ -271,103 +230,115 @@ const VORLAGEN = (() => {
   );
 
   V.hausWelleStart = schablone(820, 420, ["M160 60L290 180V370H30V180Z", WELLE]);
-  V.fisch = nur(600, 420, pfad(FISCH, "#4fc3d9"));
-  V.fischStart = schablone(600, 420, FISCH);
   const WAL =
     "M70 300C60 170 190 110 330 130C440 145 500 230 560 230C590 200 590 160 570 120C610 130 640 140 660 170C690 145 720 140 750 145C735 190 700 220 650 235C640 340 520 400 360 400C180 405 80 380 70 300Z";
   V.wal = nur(800, 460, pfad(WAL, "#1a6fb8"), kreis(150, 270, 26, "#ffffff"));
   V.walStart = schablone(800, 460, WAL);
-  /* Kapitel 10: Eule */
-  const HALB = "M300 130C250 125 200 100 160 50C165 130 130 190 130 300C130 430 180 540 300 545Z";
+  /* Kapitel 10: Kuhkopf. Die Skizze dazu zeichnet erzeuger/bilder-2-8-1-vorschau.py aus denselben Zahlen */
+  const HALB =
+    "M300 140C220 138 170 158 92 200C108 262 160 274 206 264C208 330 176 356 176 424C176 496 230 524 300 524Z";
   const GANZ =
-    "M300 130C250 125 200 100 160 50C165 130 130 190 130 300C130 430 180 540 300 545C420 540 470 430 470 300C470 190 435 130 440 50C400 100 350 125 300 130Z";
+    "M300 140C220 138 170 158 92 200C108 262 160 274 206 264C208 330 176 356 176 424C176 496 230 524 300 524C370 524 424 496 424 424C424 356 392 330 394 264C440 274 492 262 508 200C430 158 380 138 300 140Z";
+  const ROSA = "#f6b3b0";
+  const rand8 = { rand: INK, dicke: 8 };
 
   const gesicht = [
-    oval(300, 430, 190, 200, "#d9a066"),
-    kreis(232, 225, 130, "#ffffff", { rand: INK, dicke: 8 }),
-    kreis(368, 225, 130, "#ffffff", { rand: INK, dicke: 8 }),
-    kreis(244, 230, 56, INK),
-    kreis(356, 230, 56, INK),
-    pfad("M300 330L270 275H330Z", "#f58220", { rand: INK, dicke: 6, rund: true }),
+    kreis(252, 262, 92, "#ffffff", rand8),
+    kreis(348, 262, 92, "#ffffff", rand8),
+    kreis(260, 268, 40, INK),
+    kreis(340, 268, 40, INK),
+    oval(300, 434, 236, 150, ROSA, rand8),
+    oval(252, 418, 26, 34, "#dd8683"),
+    oval(348, 418, 26, 34, "#dd8683"),
+  ];
+  const hoerner = [
+    pfad("M196 166L176 44L262 142Z", "#f0dfb8", { ...rand8, rund: true }),
+    pfad("M404 166L424 44L338 142Z", "#f0dfb8", { ...rand8, rund: true }),
   ];
 
-  const skizze = { art: "bild", q: "bilder/werkstatt/skizze-eule.png", x: 300, y: 300, b: 600, h: 600 };
-  V.euleHalb = nur(600, 600, pfad(HALB, "#7a4a21"));
-  V.euleKoerper = nur(600, 600, pfad(GANZ, "#7a4a21"));
-
-  V.eule = nur(
+  const skizze = { art: "bild", q: "bilder/werkstatt/skizze-kuh.png", x: 300, y: 300, b: 600, h: 600 };
+  V.kuhHalb = nur(600, 600, pfad(HALB, "#b06a3b"));
+  V.kuhKoerper = nur(600, 600, pfad(GANZ, "#b06a3b"));
+  V.kuh = nur(
     600,
     600,
     pfad(GANZ, "#ffe14d", { rand: "#ffe14d", dicke: 40, rund: true }),
-    pfad(GANZ, "#7a4a21"),
+    ...hoerner,
+    pfad(GANZ, "#b06a3b"),
     ...gesicht,
   );
+  V.kuhSkizze = { b: 600, h: 600, ebenen: [{ name: "Ebene 1", o: [skizze] }] };
 
-  V.skizze = { b: 600, h: 600, ebenen: [{ name: "Ebene 1", o: [skizze] }] };
-
-  V.euleStart = {
+  const mitSkizze = o => ({
     b: 600,
     h: 600,
     ebenen: [
       { name: "Skizze", zu: true, vor: true, deck: 0.45, o: [skizze] },
-      { name: "Zeichnung", o: [] },
+      { name: "Zeichnung", o },
     ],
-  };
+  });
+  V.kuhStart = mitSkizze([]);
+  V.kuhFertig = mitSkizze([pfad(GANZ, "#b06a3b")]);
 
-  V.euleFertig = {
-    b: 600,
-    h: 600,
-    ebenen: [
-      { name: "Skizze", zu: true, vor: true, deck: 0.45, o: [skizze] },
-      { name: "Zeichnung", o: [pfad(GANZ, "#7a4a21")] },
-    ],
-  };
-
-  /* Kapitel 11 bis 14: Beispiel-Logos (erfunden) */
-  const MONT = "montserrat";
-
+  /* Kapitel 11 bis 14: Beispiele für ein Abschlussmotiv (erfunden) */
   const text = (x, y, t, gr, fuell, r = {}) => ({
     art: "text",
     x,
     y,
     text: t,
-    schrift: MONT,
+    schrift: "montserrat",
     gr,
     lauf: 0,
     bogen: 0,
     fuell,
     ...r,
   });
+  const DUNKEL = "#22303c";
+  const GOLD = "#ffb81c";
 
-  V.logoGut = nur(
+  // Glocke, Hut, Quaste, Jahreszahl: in dieser Reihenfolge entsteht das Bild „Vier Schritte“
+  V.motivGut = nur(
     600,
     600,
-    kreis(300, 300, 520, "#123a7a"),
-    pfad("M130 400L255 215L320 305L370 240L470 400Z", "#ffffff"),
-    pfad("M255 215L292 266L262 258L246 286L226 258Z", "#8ed6f8"),
-    kreis(400, 175, 70, "#ffb81c"),
-    text(300, 470, "BERGRAD", 58, "#ffffff", { lauf: 4 }),
+    oval(300, 512, 110, 74, DUNKEL),
+    pfad("M196 196H404C408 316 452 396 492 470H108C148 396 192 316 196 196Z", GOLD),
+    pfad("M204 158H396V214C352 246 248 246 204 214Z", DUNKEL),
+    pfad("M300 62L508 140L300 218L92 140Z", DUNKEL),
+    pfad("M300 140L452 168V262", null, { rand: "#e8483b", dicke: 12, rund: true }),
+    kreis(452, 274, 34, "#e8483b"),
+    text(300, 372, "2027", 104, DUNKEL),
   );
 
-  V.logoVoll = nur(
+  V.motivVoll = nur(
     600,
     600,
     eckig(300, 300, 560, 560, "#b9e38c", { rand: "#c8102e", dicke: 12 }),
     ...[0, 1, 2, 3, 4, 5, 6, 7, 8].map(i =>
-      stern(70 + i * 58, 80, 7, 0.4, 46, 46, ["#f04e3e", "#6a4bc4", "#ffb81c"][i % 3], {
+      stern(70 + i * 58, 74, 7, 0.4, 46, 46, ["#f04e3e", "#6a4bc4", "#ffb81c"][i % 3], {
         rand: INK,
         dicke: 1,
       }),
     ),
-    kreis(180, 250, 150, "#8ed6f8", { rand: INK, dicke: 2 }),
-    kreis(420, 250, 150, "#e868a2", { rand: INK, dicke: 2 }),
-    ...[0, 1, 2, 3, 4, 5, 6, 7].map(i => eckig(180, 250, 4, 140, INK, { w: i * 22.5 })),
-    ...[0, 1, 2, 3, 4, 5, 6, 7].map(i => eckig(420, 250, 4, 140, INK, { w: i * 22.5 })),
-    pfad("M180 250L270 170L390 170L420 250M270 170L300 250L390 170", null, { rand: "#6a4bc4", dicke: 6 }),
-    text(300, 385, "Fahrradverein der Freunde des Radsports", 22, "#4caf50", { schrift: "crimson" }),
-    text(300, 430, "und des Bergwanderns im Tal gegr. 1987", 20, "#f58220", { schrift: "comic" }),
-    oval(300, 510, 420, 70, "#ffe14d", { rand: INK, dicke: 1 }),
-    text(300, 510, "Komm vorbei! Jeden Dienstag 18 Uhr", 18, "#c8102e", { schrift: "fein" }),
+    ...[0, 1, 2, 3].map(i => {
+      const [x, y] = [46 + i * 130, 158 + (i % 2) * 26];
+      const P = (...L) => "M" + L.map(([u, v]) => `${x + u} ${y + v}`).join("L") + "Z";
+      return pfad(
+        P([0, 0], [60, -24], [120, 0], [98, 9], [98, 36], [22, 36], [22, 9]),
+        ["#8ed6f8", "#e868a2", "#ffe14d", "#6a4bc4"][i],
+        { rand: INK, dicke: 2 },
+      );
+    }),
+    ...[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11].map(i =>
+      eckig(66 + i * 43, 254, 26, 10, ["#1a6fb8", "#e8483b", "#3aa01e"][i % 3], { w: i * 31 }),
+    ),
+    text(300, 312, "Abschlussjahrgang 2027 der Klasse", 25, "#1a6fb8", { schrift: "crimson" }),
+    text(300, 354, "Endlich geschafft nach all den Jahren", 23, "#f58220", { schrift: "comic" }),
+    text(300, 396, "Danke an alle Lehrkräfte und Eltern", 22, "#6a4bc4", { schrift: "crimson" }),
+    oval(300, 462, 460, 66, "#ffe14d", { rand: INK, dicke: 1 }),
+    text(300, 462, "Wir werden uns nie vergessen!!!", 22, "#c8102e", { schrift: "fein" }),
+    ...[0, 1, 2, 3, 4, 5].map(i =>
+      kreis(80 + i * 88, 532, 42, ["#8ed6f8", "#e868a2", "#4caf50"][i % 3], { rand: INK, dicke: 1 }),
+    ),
   );
 
   /* Fotos und Montagen für die Pixelwerkstatt */

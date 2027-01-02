@@ -73,7 +73,7 @@ Die Seiten selbst liegen hier oben:
 | Aufträge in Word und was der Word-Check prüft | [`inhalte/informatik/modul-1-3.js`](inhalte/informatik/modul-1-3.js) und [`modul-2-1-1.js`](inhalte/informatik/modul-2-1-1.js), der Serienbrief in [`modul-2-3-1-abfragen.js`](inhalte/informatik/modul-2-3-1-abfragen.js): nach `auftraege` suchen |
 | Aufträge in Excel und was der Excel-Check prüft | [`inhalte/informatik/modul-2-2-1.js`](inhalte/informatik/modul-2-2-1.js) und [`modul-2-2-2.js`](inhalte/informatik/modul-2-2-2.js): nach `auftraege` suchen. Alle Regeln stehen oben in [`js/tabelle/pruefen.js`](js/tabelle/pruefen.js). |
 | Aufgaben in der Blockwerkstatt | [`inhalte/informatik/modul-1-2.js`](inhalte/informatik/modul-1-2.js): nach `karte` suchen |
-| Aufträge in Vektorwerkstatt und Pixelwerkstatt | [`inhalte/informatik/modul-1-5.js`](inhalte/informatik/modul-1-5.js) und [`modul-2-8-1.js`](inhalte/informatik/modul-2-8-1.js): nach `auftraege` suchen |
+| Aufträge in Vektorwerkstatt und Pixelwerkstatt | [`inhalte/informatik/modul-1-5.js`](inhalte/informatik/modul-1-5.js), [`modul-2-8-1.js`](inhalte/informatik/modul-2-8-1.js) und für das eigene Motiv [`modul-2-8-1-projekt.js`](inhalte/informatik/modul-2-8-1-projekt.js): nach `auftraege` suchen |
 | Verdächtige und Spuren in Modul 1.5 | [`js/bilder/pixakothek.js`](js/bilder/pixakothek.js): ganz oben `LEUTE` und `SPUREN` |
 | Tiere und Nachrichten in Modul 1.9 | [`js/geschichten/dschungel.js`](js/geschichten/dschungel.js): ganz oben `TIERE` |
 | Bienen und Zettel am Schwarzen Brett in Modul 1.6 | [`js/geschichten/bienen.js`](js/geschichten/bienen.js): ganz oben `KACHELN` und `BERUFE` |
@@ -89,7 +89,7 @@ Die Seiten selbst liegen hier oben:
 | Spiele auf dem Leuchtfest in Modul 2.2.2 | [`inhalte/informatik/modul-2-2-2.js`](inhalte/informatik/modul-2-2-2.js): nach `daten` suchen. Was dort stehen kann, steht oben in [`werkzeuge-2-2-2.js`](js/werkzeuge/werkzeuge-2-2-2.js) und [`werkzeuge-2-2-2-daten.js`](js/werkzeuge/werkzeuge-2-2-2-daten.js) |
 | Webseite, Wünsche der Mäuse und Flughöhen in Modul 2.8.4 | [`js/geschichten/justina.js`](js/geschichten/justina.js): ganz oben `HOEHE`, `NEU` und `CREW`, darunter `seite` und `stil` |
 | Spiele mit den Mäusen in Modul 2.8.4 | [`inhalte/informatik/modul-2-8-4.js`](inhalte/informatik/modul-2-8-4.js): nach `justina-` suchen. Was hinter `daten` stehen kann, steht oben in [`werkzeuge-2-8-4.js`](js/werkzeuge/werkzeuge-2-8-4.js) |
-| Tier links neben den Aufgaben (Module 1.1 bis 1.9, 2.1.1, 2.2.1, 2.2.2, 2.3.1, 2.4.1, 2.4.2, 2.4.6, 2.5.1, 2.6.1, 2.7.3, 2.8.3, 2.8.4 und 2.8.5) | [`inhalte/informatik/`](inhalte/informatik): bei der Kachel oder beim Schritt hinter `figur`. Die Tiere liegen in [`bilder/figuren/`](bilder/figuren). |
+| Tier links neben den Aufgaben (Module 1.1 bis 1.9, 2.1.1, 2.2.1, 2.2.2, 2.3.1, 2.4.1, 2.4.2, 2.4.6, 2.5.1, 2.6.1, 2.7.3, 2.8.1, 2.8.3, 2.8.4 und 2.8.5) | [`inhalte/informatik/`](inhalte/informatik): bei der Kachel oder beim Schritt hinter `figur`. Die Tiere liegen in [`bilder/figuren/`](bilder/figuren). |
 | Link zur Webseite der Schule | [`index.html`](index.html): nach `gbr.m-bildung.de` suchen, die Adresse kommt dreimal vor |
 | Vögel und Nachricht in Modul 1.4 | [`js/geschichten/vogelpost.js`](js/geschichten/vogelpost.js): ganz oben `NACHRICHT` und `VOEGEL` |
 | Spiele, Dateien und Programme in Modul 1.8 | [`inhalte/informatik/modul-1-8.js`](inhalte/informatik/modul-1-8.js): nach `daten` suchen |
@@ -110,6 +110,9 @@ Die Seiten selbst liegen hier oben:
 | Aufgaben im KI-Labor (Modul 2.7.3) | [`inhalte/informatik/modul-2-7-3.js`](inhalte/informatik/modul-2-7-3.js) und [`modul-2-7-3-daten.js`](inhalte/informatik/modul-2-7-3-daten.js): nach `"ki"` suchen. Wie eine Aufgabe aufgebaut ist, steht in der [Anleitung daneben](inhalte/informatik/README.md). |
 | Geräte auf dem Übungsplatz, Kilians Kunststücke und was die Hunde sagen (Modul 2.7.3) | [`js/geschichten/kilian.js`](js/geschichten/kilian.js): ganz oben `PLAETZE` und `SAETZE` |
 | Ideen und Einstellungen auf der Seite „KI-Labor“ | [`js/ki/frei.js`](js/ki/frei.js): ganz oben `LABOR` |
+| Kühe auf der Pixelalm und was die Leute dort sagen (Modul 2.8.1) | [`js/geschichten/kuhnst.js`](js/geschichten/kuhnst.js): ganz oben `KUEHE` und `SAETZE` |
+| Spiele in Modul 2.8.1 | [`inhalte/informatik/modul-2-8-1.js`](inhalte/informatik/modul-2-8-1.js): nach `kuh-` suchen. Was hinter `daten` stehen kann, steht oben in [`werkzeuge-2-8-1.js`](js/werkzeuge/werkzeuge-2-8-1.js) und [`werkzeuge-2-8-1-teil-2.js`](js/werkzeuge/werkzeuge-2-8-1-teil-2.js) |
+| Fragen auf der Ausstellungstafel (Modul 2.8.1) | [`js/werkzeuge/tafel-2-8-1.js`](js/werkzeuge/tafel-2-8-1.js): bei `TEILE` |
 | Aufgaben im Filmstudio (Modul 2.8.3) | [`inhalte/informatik/modul-2-8-3.js`](inhalte/informatik/modul-2-8-3.js): nach `"dreh"` suchen. Wie eine Aufgabe aufgebaut ist, steht in der [Anleitung daneben](inhalte/informatik/README.md). Das eigene Filmprojekt steht in [`modul-2-8-3-projekt.js`](inhalte/informatik/modul-2-8-3-projekt.js). |
 | Brief an die Eltern und Einwilligung zum Filmen (Modul 2.8.3) | [`word/`](word): beide Word-Dateien anpassen und mit demselben Namen hochladen |
 | Fragen und Blätter in der Filmmappe (Modul 2.8.3) | [`js/film/blaetter.js`](js/film/blaetter.js) |
