@@ -4,7 +4,9 @@
                      wie im Schulbuch.
    MZ.lies("47 380") 47380. Leerzeichen und Tausenderpunkte sind erlaubt. NaN, wenn es keine Zahl ist.
    MZ.wort(47380)    "siebenundvierzigtausenddreihundertachtzig", bis zu den Billionen
-   MZ.fest("12 + 9") kurze Rechnungen im Text mit festen Leerzeichen. MZ.fest(text, 20) hält auch längere zusammen
+   MZ.fest("12 + 9") hält im Text zusammen, was zusammengehört: kurze Rechnungen, große Zahlen, 100 € und 3-mal.
+                     MZ.fest(text, 20) lässt auch längere Rechnungen in einer Zeile
+   MZ.eine(e)        für ein Kästchen mit einer einzigen Ziffer: die zuletzt getippte
    MZ.STELLEN        alle Stellen von den Einern bis zu den Billionen: [Abkürzung, Name, „auf Tausender“] */
 const MZ = (() => {
   const z = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
@@ -102,11 +104,19 @@ const MZ = (() => {
             .replace(/\d+-mal/g, '<span class="ma-fest">$&</span>'),
     );
 
+  // Kästchen für eine einzige Ziffer: Steht schon eine da, gewinnt die neue, egal auf welcher Seite der Cursor steht.
+  // e ist das Ereignis input, heraus kommt die Ziffer oder ein leerer Text
+  const eine = e => {
+    const da = e.target.value.replace(/\D/g, "");
+    const neu = String(e.data || "").replace(/\D/g, "");
+    return da && (neu || da).slice(-1);
+  };
+
   const ziffer = (n, s) => Math.floor(n / 10 ** s) % 10; // s = 0 sind die Einer
   const quer = n => [...String(n)].reduce((s, c) => s + +c, 0);
   const runde = (n, s) => Math.floor((n + 10 ** s / 2) / 10 ** s) * 10 ** s; // s = 2 heißt auf Hunderter
 
-  return { z, aus, misch, bis, de, lies, wort, STELLEN, fest, ziffer, quer, runde };
+  return { z, aus, misch, bis, de, lies, wort, STELLEN, fest, eine, ziffer, quer, runde };
 })();
 
 if (typeof module != "undefined") module.exports = MZ;

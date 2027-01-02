@@ -8,14 +8,14 @@
   const { lang, falsch, merk, geholt, entbuendelt, gitter, wort, steine, schrift, neben, wert, geklammert } =
     RECHNEN;
   const KNOPF = '<button type="submit">Prüfen</button>';
-  const nur = s => s.replace(/\D/g, "").slice(-1);
   const ganz = (el, q) => [...el.querySelectorAll(q)];
 
   // Von Kästchen zu Kästchen springen. I ist die Liste in der Reihenfolge, in der man rechnet.
   function springen(I, neu = () => {}) {
     I.forEach((i, k) => {
-      i.oninput = () => {
-        i.value = nur(i.value);
+      i.onclick = () => i.select(); // damit die neue Ziffer die alte ersetzt
+      i.oninput = e => {
+        i.value = MZ.eine(e);
         i.classList.remove("nein", "ja");
         if (i.value && I[k + 1]) I[k + 1].focus({ preventScroll: true });
         neu();

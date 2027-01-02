@@ -71,8 +71,9 @@
 
     S.forEach(s =>
       s.I.forEach((i, e) => {
-        i.oninput = () => {
-          i.value = i.value.replace(/\D/g, "").slice(-1);
+        i.onclick = () => i.select(); // damit die neue Ziffer die alte ersetzt
+        i.oninput = ev => {
+          i.value = MZ.eine(ev);
           i.classList.remove("nein");
           if (!i.value) return;
           // Weiter zum nächsten Kästchen, in dem noch etwas fehlt oder falsch ist
