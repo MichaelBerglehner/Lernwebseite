@@ -4694,7 +4694,7 @@
                 h: "Nach fünfmal sind es 32 Lagen. Verdopple noch fünfmal.",
                 x: [
                   [20, "Das ist 10 · 2. Aber bei jedem Falten verdoppelt sich der ganze Stapel."],
-                  [512, "Das sind erst neun Mal. Einmal musst du noch falten."],
+                  [512, "So viele sind es nach neunmal. Einmal musst du noch falten."],
                 ],
                 l: "2<sup>10</sup> = 1024",
               },
@@ -4725,7 +4725,7 @@
             ],
             ende: [
               "alba-jubelt",
-              "Nach 42-mal wäre der Stapel höher als der Weg <b>bis zum Mond</b>! In echt ist meist nach sieben Mal Schluss. Eine Schülerin aus Kalifornien hat es zwölfmal geschafft, mit einer über einen Kilometer langen Papierrolle.",
+              "Nach 42-mal Falten würde der Stapel <b>bis zum Mond</b> reichen! In echt ist meist nach sieben Mal Schluss. Eine Schülerin aus Kalifornien hat es zwölfmal geschafft, mit einer über einen Kilometer langen Papierrolle.",
             ],
           },
           {
@@ -4834,7 +4834,7 @@
               "Zu d): Welche Zahl mal sich selbst endet auf 6?",
             ],
             text: [
-              "<b>a)</b> Schreibe die Quadratzahlen von 1<sup>2</sup> bis 20<sup>2</sup> untereinander auf und rahme sie ein. Lerne sie in den nächsten Tagen auswendig.",
+              "<b>a)</b> Schreibe die Quadratzahlen von 1<sup>2</sup> bis 20<sup>2</sup> auf und lerne sie in den nächsten Tagen auswendig.",
               "<b>b)</b> Berechne 13<sup>2</sup> + 4<sup>2</sup> und 17<sup>2</sup> − 8<sup>2</sup>.",
               "<b>c)</b> Welche zwei Zahlen aus deiner Liste ergeben zusammen 100?",
               "<b>d)</b> Ein quadratischer Platz ist mit 196 Platten belegt. Wie viele liegen in einer Reihe?",
@@ -4842,7 +4842,7 @@
             ],
             kontrolle: { frage: "Zähle deine beiden Ergebnisse aus b) zusammen:", code: "410" },
             loesung:
-              "<p><b>a)</b> 1, 4, 9, 16, 25, 36, 49, 64, 81, 100, 121, 144, 169, 196, 225, 256, 289, 324, 361, 400</p><p><b>b)</b> 169 + 16 = 185 und 289 − 64 = 225</p><p><b>c)</b> 36 + 64 = 100</p><p><b>d)</b> 14, denn 14 · 14 = 196</p><p><b>e)</b> In der Mitte stehen 36 und 36, ganz oben 1296 = 36<sup>2</sup>. Auf jedem Stein steht eine Quadratzahl.</p>",
+              "<p><b>a)</b> 1, 4, 9, 16, 25, 36, 49, 64, 81, 100, 121, 144, 169, 196, 225, 256, 289, 324, 361, 400</p><p><b>b)</b> 169 + 16 = 185 und 289 − 64 = 225 <b>c)</b> 36 und 64 <b>d)</b> 14, denn 14 · 14 = 196</p><p><b>e)</b> In der Mitte 36 und 36, oben 1296 = 36<sup>2</sup>: lauter Quadratzahlen!</p>",
           },
         ],
       },
@@ -4852,7 +4852,7 @@
         ohne: true,
         bild: B + "nat-29.svg",
         start:
-          "Nacht über Kap Hoch. Kein Licht weit und breit, dafür ein Himmel voller Sterne. „Ungefähr 300 Milliarden hat allein unsere Milchstraße“, sagt Alba. Ham Ster will die Zahl ins Logbuch schreiben und verzählt sich schon zum dritten Mal bei den Nullen.",
+          "Nacht über Kap Hoch. Kein Licht weit und breit, dafür ein Himmel voller Sterne. „Vielleicht 300 Milliarden hat allein unsere Milchstraße“, sagt Alba. Ham Ster will die Zahl ins Logbuch schreiben und verzählt sich schon zum dritten Mal bei den Nullen.",
         material: "Papier und Stift",
         lehrer: { heft: "S. 18 und S. 23, Nr. 1" },
         schritte: [
@@ -4934,7 +4934,7 @@
                   "Ja, aber nur, wenn man sie ausschreibt.",
                 ],
                 a: 1,
-                h: "Erinnere dich an die allererste Kachel: Wer hat am Ende gewonnen?",
+                h: "Erinnere dich an die allererste Kachel: Hast du dort eine größte Zahl gefunden?",
                 l: "Zu jeder Zahl gibt es eine größere. Auch zu 10<sup>200</sup>.",
               },
             ],
@@ -5060,7 +5060,7 @@
               "Zu c): 50 € sind 5000 Cent. Setz deine Tabelle einfach fort.",
             ],
             text: [
-              "<b>a)</b> Am 1. Tag bekommst du 1 Cent, am 2. Tag 2 Cent, am 3. Tag 4 Cent, jeden Tag doppelt so viel. Schreibe die Beträge für die ersten zwölf Tage auf.",
+              "<b>a)</b> Am 1. Tag bekommst du 1 Cent, am 2. Tag 2 Cent, am 3. Tag 4 Cent, immer doppelt so viel. Schreibe die Beträge für zwölf Tage auf.",
               "<b>b)</b> Wie viel Cent sind es am 12. Tag? Schreibe die Zahl auch als Potenz.",
               "<b>c)</b> An welchem Tag bekommst du zum ersten Mal mehr als 50 €?",
               "<b>d)</b> In einem Glas sind 5 Algen. Jeden Tag sind es dreimal so viele wie am Tag davor. Wie viele sind es nach 4 Tagen?",
@@ -5068,7 +5068,7 @@
             ],
             kontrolle: { frage: "Zähle deine Ergebnisse aus b) und d) zusammen:", code: "2453" },
             loesung:
-              "<p><b>a)</b> 1, 2, 4, 8, 16, 32, 64, 128, 256, 512, 1024, 2048</p><p><b>b)</b> 2048 Cent = 2<sup>11</sup> Cent</p><p><b>c)</b> Am 14. Tag, da sind es 8192 Cent. Am 13. Tag sind es erst 4096 Cent.</p><p><b>d)</b> 5 · 3<sup>4</sup> = 5 · 81 = 405</p><p><b>e)</b> Jeden Tag 10 € sind nach 30 Tagen 300 €. Beim Angebot mit dem Cent sind es zusammen mehr als 10 Millionen Euro!</p>",
+              "<p><b>a)</b> 1, 2, 4, 8, 16, 32, 64, 128, 256, 512, 1024, 2048</p><p><b>b)</b> 2048 = 2<sup>11</sup> <b>c)</b> am 14. Tag (8192 Cent) <b>d)</b> 5 · 3<sup>4</sup> = 5 · 81 = 405</p><p><b>e)</b> Jeden Tag 10 € sind in 30 Tagen 300 €. Mit dem Cent sind es zusammen über 10 Millionen Euro!</p>",
           },
         ],
       },
@@ -5220,7 +5220,7 @@
             ],
             kontrolle: { frage: "Zähle deine Ergebnisse aus a), d) und e) zusammen:", code: "1450" },
             loesung:
-              "<p><b>a)</b> 5<sup>4</sup> = 625 <b>b)</b> 324 und 1600 <b>c)</b> 9 000 000</p><p><b>d)</b> 100 − 3 · 25 = 100 − 75 = 25</p><p><b>e)</b> [32 − 24] · 100 = 8 · 100 = 800</p><p><b>f)</b> 4<sup>5</sup> = 1024</p>",
+              "<p><b>a)</b> 5<sup>4</sup> = 625 <b>b)</b> 324 und 1600 <b>c)</b> 9 000 000</p><p><b>d)</b> 100 − 3 · 25 = 100 − 75 = 25</p><p><b>e)</b> [32 − 24] · 100 = 8 · 100 = 800 <b>f)</b> 4<sup>5</sup> = 1024</p>",
           },
         ],
       },

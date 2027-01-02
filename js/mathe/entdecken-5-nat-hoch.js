@@ -271,7 +271,7 @@
         (ort, B) => {
           B.sag(
             "ham-denkt",
-            "So viele Sterne hat unsere Milchstraße ungefähr. Ich muss die Zahl abschreiben, aber ich verzähle mich dauernd!",
+            "So viele Sterne könnte unsere Milchstraße haben. Ich will die Zahl abschreiben, aber ich verzähle mich dauernd!",
           );
           B.frage(
             {
