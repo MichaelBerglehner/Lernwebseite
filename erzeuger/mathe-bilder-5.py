@@ -846,8 +846,8 @@ def _():
     s += L("M-10 262Q130 330 270 268Q400 330 530 268Q660 330 790 262", 4, "#fff6c9")
     for x, y, f in ((60, 292, ROT), (130, 299, GOLD), (200, 290, "#8ccf6a"), (335, 292, "#8ed6f8"), (400, 299, ROT), (465, 290, GOLD), (595, 292, "#8ccf6a"), (660, 299, "#8ed6f8"), (725, 290, ROT)):
         s += P(f"M{x - 13} {y}H{x + 13}L{x} {y + 25}Z", f, 4)
-    t = an(168, 502, 0.86, alba("jubelt")) + an(392, 500, 0.9, deka("jubelt")) + an(612, 504, 0.94, ham("jubelt"))
-    return s + mitte(t, 84, 696)
+    # Rechts unten steht auf der Kachel „Selbsttest“
+    return s + an(164, 500, 0.72, alba("jubelt")) + an(312, 498, 0.72, deka("jubelt")) + an(446, 502, 0.8, ham("jubelt"))
 
 
 

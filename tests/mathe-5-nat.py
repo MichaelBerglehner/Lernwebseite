@@ -6,6 +6,7 @@ python3 tests/mathe-5-nat.py                  alles
 python3 tests/mathe-5-nat.py 2 6              nur diese Kacheln (Nummer aus der Adresse, 6 ist 1.6 Runden), 6-2 nur die 2. Stunde
 python3 tests/mathe-5-nat.py 2 bilder         dazu Bilder von jedem Zwischenstand in /tmp/w/mathe5
 python3 tests/mathe-5-nat.py 1024x690         anderer Bildschirm
+python3 tests/mathe-5-nat.py texte            keine Kachel, nur die Rechnungen in den Texten und die Seekarte
 """
 
 import json
@@ -21,6 +22,7 @@ WAS = sys.argv[1:]
 B, H = next((map(int, x.split("x")) for x in WAS if re.fullmatch(r"\d+x\d+", x)), (1366, 768))
 NUR = [x for x in WAS if re.fullmatch(r"\d+(-\d+)?", x)]
 BILDER = "bilder" in WAS
+TEXTE = "texte" in WAS
 INSELN = (1, 9, 12, 18, 27, 32, 35)  # erste Kachel jeder Insel
 ORT = "/tmp/w/mathe5/"
 os.makedirs(ORT, exist_ok=True)
@@ -1724,7 +1726,7 @@ with sync_playwright() as p:
         rechnungen(h, ALLE)
         karte(h, ALLE)
         zum_anfassen(h, ALLE)
-    for i, k in enumerate(ALLE, 1):
+    for i, k in enumerate([] if TEXTE else ALLE, 1):
         if not fertig(k) or any(s["art"] == "film" for s in stunden(k)[0]["schritte"]):
             continue  # hier wird noch gebaut
         for j, st in enumerate(stunden(k), 1):
