@@ -961,7 +961,6 @@
   /* ---------- 7.6 Mit Primfaktoren ---------- */
   const steinPaar = (a, b) =>
     `<div class="ma-mengenpaar">${[a, b].map(n => `<p class="ma-steinzeile"><b>${n}</b> ${steine(zerlegt(n))}</p>`).join("")}</div>`;
-  const gemeinsame = (a, b) => zerlegt(ggt(a, b));
   const ausSteinen = bild => () => {
     const [a, b] = bild
       ? paar(12, 90, (a, b) => zerlegt(ggt(a, b)).length > 1 && kgv(a, b) < 400 && [a, b].every(n => zerlegt(n).every(p => p < 12)))

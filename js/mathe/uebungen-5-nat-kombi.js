@@ -414,7 +414,6 @@
   TRAINING.neu("zaehlprinzip", { titel: "Zählprinzip", stufen: [frei, mitUndOhne, schlau] });
 
   /* ---------- 6.2 Welche Rechnung passt? ---------- */
-  const ohneFrage = f => f.replace(/ (?:Wie viele|Auf wie viele)[^?]*\?$/, "");
   const passend = () => {
     const [f, N] = bis(
       () => aus(FREI)(),
