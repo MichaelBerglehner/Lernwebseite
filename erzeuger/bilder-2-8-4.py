@@ -1,7 +1,7 @@
 # Zeichnungen in den Stunden von Modul 2.8.4 Webdesign. Die Titelbilder und die Maeuse zeichnet bilder-2-8-4-maeuse.py,
 # es holt sich von hier Browserfenster, Programmtext und Planeten.
 from ort import *;import os,math,re;os.chdir(SEITE)
-_q=open(HIER+'bilder-2-8-1.py').read().split('\n');exec('\n'.join(_q[:next(i for i,z in enumerate(_q) if z.startswith('# 1 Herz'))]))
+exec(open(HIER+'zeichnen_grafik.py').read())
 sv=lambda n,b:save(f'i284-{n}',b)
 from fontTools.ttLib import TTFont;from fontTools.pens.svgPathPen import SVGPathPen
 MF=TTFont('/usr/share/fonts/truetype/dejavu/DejaVuSansMono-Bold.ttf');MG=MF.getGlyphSet();MC=MF.getBestCmap();MU=MF['head'].unitsPerEm
