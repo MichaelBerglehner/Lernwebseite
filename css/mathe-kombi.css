@@ -419,6 +419,13 @@
   }
 }
 
+/* Sehr niedrige Fenster: Ein Baum im Tipp links bleibt flach, damit der Text daneben lesbar groß ist */
+@media (min-width: 900px) and (max-height: 620px) {
+  .tippfeld .ma-baumdia {
+    max-height: 148px;
+  }
+}
+
 /* ---------- Handy ---------- */
 @media (max-width: 640px) {
   .ma-moeglich {
