@@ -107,7 +107,10 @@ const PALASTSPIELE = (() => {
   const zahl = (x, n = 1) => x.toLocaleString("de-DE", { maximumFractionDigits: n });
   // Ein Spiel, das erst das Zeichenprogramm braucht
   const spiel = (name, o) =>
-    SPIELKASTEN("f28", name, { ...o, bau: (el, d, gut, k) => kern(el, () => o.bau(el, d, gut, k), d.schrift) });
+    SPIELKASTEN("f28", name, {
+      ...o,
+      bau: (el, d, gut, k) => kern(el, () => o.bau(el, d, gut, k), d.schrift),
+    });
 
   /* ---------- Filme nebeneinander ansehen ----------
      daten: { filme: [{ werk, n: Name, text, takt }], schrift: true, wenn in einem Werk Text vorkommt } */
@@ -549,7 +552,11 @@ const PALASTSPIELE = (() => {
       "Stell zuerst die Werte ein, die der Auftrag mindestens verlangt. Dann spar bei dem, was übrig ist.",
     ],
     bau(el, d, gut, k) {
-      const [BR, FA, BI] = [[160, 240, 320, 480, 640], [2, 4, 8, 16, 32, 64, 128, 256], [4, 5, 10, 20, 25]];
+      const [BR, FA, BI] = [
+        [160, 240, 320, 480, 640],
+        [2, 4, 8, 16, 32, 64, 128, 256],
+        [4, 5, 10, 20, 25],
+      ];
       const W = werk(d.werk);
       let n = 0;
       let stand = { b: 480, f: 128, t: 20 };
@@ -633,7 +640,7 @@ const PALASTSPIELE = (() => {
       addEventListener("folie", los);
       setTimeout(los);
       el.loese = async () => {
-        for (; n < d.auftraege.length; ) {
+        for (; n < d.auftraege.length;) {
           stand = A().loesung;
           await presse();
           const war = n;
@@ -705,12 +712,15 @@ const PALASTSPIELE = (() => {
       };
       const dreh = () => {
         if (dreht) return;
-        if (fest.every(Boolean)) return k.melde("Alle drei Walzen sind festgehalten. Lasst eine los.", "nein");
+        if (fest.every(Boolean))
+          return k.melde("Alle drei Walzen sind festgehalten. Lasst eine los.", "nein");
         dreht = true;
         n++;
         const ziel = d.walzen.map((w, i) => (fest[i] ? da[i] : (da[i] + 1 + Math.floor(Math.random() * (w.length - 1))) % w.length)); // prettier-ignore
         const schritt = j => {
-          da = ziel.map((z, i) => (fest[i] || j >= 6 + i * 4 ? z : Math.floor(Math.random() * d.walzen[i].length)));
+          da = ziel.map((z, i) =>
+            fest[i] || j >= 6 + i * 4 ? z : Math.floor(Math.random() * d.walzen[i].length),
+          );
           W.forEach((w, i) => w.classList.toggle("dreht", !fest[i] && j < 6 + i * 4));
           zeig();
           if (j < 14) return k.warte(85, () => schritt(j + 1));

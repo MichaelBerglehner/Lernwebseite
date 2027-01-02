@@ -34,6 +34,8 @@ Zu Modul 2.7.3 gibt es einen Spickzettel `IT-2-7-3-spickzettel.pdf`: Seite 1 zei
 
 Zu Modul 2.8.1 gibt es P. Ixels und V. Ektors Spickzettel `IT-2-8-1-spickzettel.pdf`: Seite 1 zeigt Pixelgrafik und Vektorgrafik im Vergleich, Auflösung, Dateigröße, Formate, RGB und CMYK, Masken und Rechte, Seite 2 Tasten, SVG-Code, Knoten, Verknüpfungen, Symmetrie und die Merkmale guter Motive. Für die Ideen in Stunde 11 gibt es `IT-2-8-1-skizzenblatt.pdf` mit sechs Feldern.
 
+Zu Modul 2.8.2 gibt es Flips und Kays Spickzettel `IT-2-8-2-spickzettel.pdf`: Seite 1 ist für Daumenkino, GIF und Stop Motion mit Bildraten, Abständen, Fotos ausrechnen, Set-Regeln und der Geschichte in sechs Bildern, Seite 2 für die Vektoranimation mit Schlüsselbildern, Übergängen, SVG-Code, sechs Tricks der Profis und den Formaten.
+
 Zu Modul 2.8.3 gibt es Carmens und Hartmuts Spickzettel `IT-2-8-3-spickzettel.pdf`: Seite 1 ist für den Dreh mit Einstellungsgrößen, Perspektiven, Kommandos und Ton, Seite 2 für den Schnitt mit der App, Export, Formaten, Dateigröße und Rechten. Zum Zeichnen auf Papier gibt es `IT-2-8-3-storyboard.pdf` mit sechs Bildern je Blatt. Der Brief an die Eltern und die Einwilligung zum Filmen liegen als Word-Dateien im Ordner [`word/`](../word).
 
 Zu Modul 2.8.5 gibt es `IT-2-8-5-auftraege.pdf` mit neun Aushängen für die Auftragsbörse in Stunde 2 und `IT-2-8-5-entwurf.pdf` mit sechs Entwurfsblättern für Stunde 4: Skizze, Storyboard, Spielplan, Wegeplan, Seitenaufteilung und Rätselkette. Jedes Team braucht nur das Blatt, das zu seinem Projekt passt.

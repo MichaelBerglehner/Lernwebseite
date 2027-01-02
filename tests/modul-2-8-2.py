@@ -1089,10 +1089,11 @@ def mappe(s, u):
     hin("5/5")
     offen("Storyboard")
     for i in range(6):
+        g.locator(f'[data-bild="{i}"]').click()
         feld(f"bilder.{i}.was", f"Bild {i + 1}: Der Radiergummi flieht.")
-        c = g.locator(".stift canvas").nth(i)
-        c.scroll_into_view_if_needed()
-        r = c.bounding_box()
+        for _ in range(4):
+            g.locator('[data-dauer="1"]').click()
+        r = g.locator(".fb-stift canvas").first.bounding_box()
         s.mouse.move(r["x"] + 20, r["y"] + 20)
         s.mouse.down()
         s.mouse.move(r["x"] + 90, r["y"] + 60, steps=4)
@@ -1100,33 +1101,33 @@ def mappe(s, u):
     fertig("Storyboard")
     pr(wo + ": sechs Zeichnungen", s.evaluate("TRICKMAPPE.d.bilder.filter(b => b.bild.startsWith('data:image')).length") == 6)  # fmt: skip
     hin("6/3")
-    feld("tempo", "5")
-    for k in g.locator(".tm-set input[type=checkbox]").all():
-        k.check()
+    offen("Plan")
+    g.locator('[data-f="tempo"]').select_option("5")
+    for i, (t, wer) in enumerate((("Radiergummi", "Mia"), ("Spitzer", "Can"))):
+        feld(f"dinge.{i}.t", t)
+        feld(f"dinge.{i}.wer", wer)
+    for k in g.locator("[data-set]").all():
+        k.check(force=True)
     fertig("Plan")
     hin("8/4")
     offen("Kritik")
     for z in g.locator(".tm-pruef tbody tr").all():
         z.locator("input").first.check(force=True)
-    for f in ("gut", "schwer", "naechstes"):
-        if g.locator(f'[data-f="{f}"]').count():
-            feld(f, "Die Pause vor dem Sprung sitzt, das haben wir geübt.")
-    if g.locator('[data-f="film"]').count():
-        feld("film", "Flucht.mp4")
-    for f in ("arbeit.0", "arbeit.1"):
-        if g.locator(f'[data-f="{f}"]').count():
-            feld(f, "Kamera und Schnitt")
+    for f in ("arbeit.0", "arbeit.1", "gut", "schwer", "naechstes"):
+        feld(f, "Die Pause vor dem Sprung sitzt.")
     fertig("Kritik")
     alt = s.evaluate("JSON.stringify(TRICKMAPPE.d)")
     with s.expect_download() as d:
-        g.locator("[data-w=speichern], [data-w=sichern]").first.click()
+        g.locator("[data-l=speichern]").click()
     d.value.save_as(f"{ORT}/mappe.html")
     t = open(f"{ORT}/mappe.html", encoding="utf-8").read()
     pr(wo + ": Datei zeigt den Titel entschärft", "Rad &amp; &lt;i&gt;los" in t or "&#60;i&#62;los" in t, t[:200])
     s.goto("about:blank")
     s.goto(u + "#10-iiib-i282-8/4")
     s.wait_for_selector(".folie:not([hidden]) [data-w=neu]")
-    g.locator("input[type=file]").first.set_input_files(f"{ORT}/mappe.html")
+    with s.expect_file_chooser() as f:
+        g.locator("[data-w=auf]").click()
+    f.value.set_files(f"{ORT}/mappe.html")
     s.wait_for_timeout(600)
     pr(wo + ": alles wieder da", s.evaluate("JSON.stringify(TRICKMAPPE.d)") == alt)
     fertig("geöffnet")
@@ -1201,7 +1202,7 @@ def frei(s, u):
     # Premiere: erst ohne, dann mit eigener Animation
     wo = "Premiere"
     s.goto("about:blank")
-    s.goto(u + "informatik.html#10-iiib-i282-9/6")
+    s.goto(u + "informatik.html#10-iiib-i282-13/5")
     s.wait_for_function("document.querySelector('.folie:not([hidden]) .ki')?.w")
     s.evaluate("document.querySelector('.folie:not([hidden]) .ki').w.nimm({ dauer: 2, ebenen: [{ n: 'Stern', keys: [{ x: 200, y: 200, form: 'stern' }, { t: 2, x: 700 }] }] })")  # fmt: skip
     s.evaluate("PALAST.S.fertig = PALAST.S.fertig.map((_, i) => i < 2)")
@@ -1209,14 +1210,22 @@ def frei(s, u):
     s.wait_for_selector(".as-ab")
     s.locator(".as-ab").click()
     T = set()
-    for _ in range(400):
+    for _ in range(200):
         T.add(s.locator(".as-schirm").inner_text().strip())
-        if s.evaluate("!!document.querySelector('.as-schirm canvas')"):
-            T.add("eigene Animation")
-        if any("Ende" in t for t in T):
+        if any("Fortsetzung" in t for t in T):
             break
         s.wait_for_timeout(100)
-    pr(wo + ": beide Faultiere und die eigene Animation kommen vor", "eigene Animation" in T and any("Stillfried" in t for t in T) and any("Flip" in t for t in T), T)  # fmt: skip
+    pr(wo + ": beide geschafften Faultiere treten auf", all(any(n in t for t in T) for n in ("Stillfried", "Flip", "Fortsetzung")), T)  # fmt: skip
+    s.locator("[data-eigen]").click()
+    bunt = lambda: s.evaluate("""() => { const c = document.querySelector('.as-schirm canvas'), g = c.getContext('2d').getImageData(0, 0, 960, 540).data;
+      let x = 0, n = 0; for (let i = 0; i < g.length; i += 4) if (g[i] > 200 && g[i + 1] > 30 && g[i + 1] < 110 && g[i + 2] < 90) (x += (i / 4) % 960), n++; return n ? x / n : 0 }""")  # fmt: skip
+    s.wait_for_timeout(300)
+    a = bunt()
+    s.wait_for_timeout(600)
+    b = bunt()
+    pr(wo + ": das eigene Intro läuft auf der Leinwand", a and b and abs(a - b) > 30, [a, b])
+    s.locator(".as-premiere .zu").click()
+    pr(wo + ": lässt sich schließen", s.locator(".as-premiere").count() == 0)
 
 
 with sync_playwright() as p:

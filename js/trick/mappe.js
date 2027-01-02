@@ -402,7 +402,13 @@ const TRICKMAPPE = (() => {
     function male() {
       alt = false;
       if (!D().da) {
-        blatt.innerHTML = `<div class="pm-wahl"><button type="button" class="hell" data-w="auf"><img src="bilder/palast/mappe-auf.svg" alt=""><b>Trickmappe öffnen</b><small>die Datei „Trickmappe …“ von euch</small></button><button type="button" class="hell" data-w="neu"><img src="bilder/palast/mappe-neu.svg" alt=""><b>Neue Trickmappe</b><small>Ihr habt noch keine? Dann fangt hier an.</small></button></div>`;
+        const W = [
+          ["auf", "Trickmappe öffnen", "die Datei „Trickmappe …“ von euch"],
+          ["neu", "Neue Trickmappe", "Ihr habt noch keine? Dann fangt hier an."],
+        ];
+        // Auf dem ersten Blatt hat noch niemand eine Mappe, deshalb steht dort die neue vorn
+        if (k == "idee") W.reverse();
+        blatt.innerHTML = `<div class="pm-wahl">${W.map(([w, n, t]) => `<button type="button" class="hell" data-w="${w}"><img src="bilder/palast/mappe-${w}.svg" alt=""><b>${n}</b><small>${t}</small></button>`).join("")}</div>`; // prettier-ignore
         blatt.querySelector("[data-w=neu]").onclick = () => M.aendere(() => {});
         blatt.querySelector("[data-w=auf]").onclick = () =>
           M.oeffnen((t, gut) => gut || ((satz.className = "pm-satz nein"), (satz.innerHTML = t)));

@@ -17,7 +17,8 @@
   const GRUND = { gruen: ["Grün", "#63b148"], gelb: ["Gelb", "#ffd766"], nacht: ["Nachtblau", "#1d2b57"], bunt: ["Bunt", "#f7c5d8"] }; // prettier-ignore
   const LICHT = { vorn: "von vorn", unten: "von unten", hinten: "von hinten" };
   const NAH = { nah: "nah dran", weit: "weit weg" };
-  const teil = (d, f, w = 5, s = S) => `<path d="${d}" fill="${f}"${w ? ` stroke="${s}" stroke-width="${w}"` : ""}/>`;
+  const teil = (d, f, w = 5, s = S) =>
+    `<path d="${d}" fill="${f}"${w ? ` stroke="${s}" stroke-width="${w}"` : ""}/>`;
   const knete = (f, hell) =>
     `<g stroke-linecap="round"><path d="M-26 62L-22 14L-52 -18M26 62L22 14L52 -18" fill="none" stroke="${S}" stroke-width="25"/><path d="M-26 62L-22 14L-52 -18M26 62L22 14L52 -18" fill="none" stroke="${f}" stroke-width="16"/>${teil("M-28 18C-34 -36 34 -36 28 18C20 34 -20 34 -28 18Z", f)}${teil("M-30 -48A30 30 0 1 1 30 -48A30 30 0 1 1 -30 -48Z", f)}${hell}</g>`;
   SPIELKASTEN("f28", "pal-kulisse", {
@@ -44,7 +45,8 @@
         const y = w.nah == "nah" ? 205 : 262;
         const schein = { vorn: '<ellipse cx="300" cy="200" rx="300" ry="190" fill="#fff" opacity=".28"/>', unten: `<path d="M210 338L120 0H480L390 338Z" fill="#dff7a8" opacity=".34"/>`, hinten: '<circle cx="300" cy="170" r="120" fill="#fff" opacity=".75"/>' }[w.licht]; // prettier-ignore
         const augen = dunkel ? "" : teil("M-16 -52A6 7 0 1 1 -4 -52A6 7 0 1 1 -16 -52ZM4 -52A6 7 0 1 1 16 -52A6 7 0 1 1 4 -52Z", "#fff", 2.5) + teil("M-12 -51A2.5 3 0 1 1 -7 -51A2.5 3 0 1 1 -12 -51ZM8 -51A2.5 3 0 1 1 13 -51A2.5 3 0 1 1 8 -51Z", S, 0) + `<path d="M-10 -36Q0 -28 10 -36" fill="none" stroke="${S}" stroke-width="3.5"/>${w.licht == "unten" ? teil("M-22 -62L-4 -60M22 -62L4 -60", "none", 5) + teil("M-26 -30C-12 -14 12 -14 26 -30C16 -22 -16 -22 -26 -30Z", "#e8ffb0", 0) : ""}`; // prettier-ignore
-        q(".fw-sucher").innerHTML = `<svg viewBox="0 0 600 338" role="img" aria-label="Blick durch die Kamera">${teil("M0 0H600V338H0Z", farbe, 0)}${muster}${sterne}${teil(`M0 ${w.nah == "nah" ? 300 : 292}H600V338H0Z`, w.grund == "nacht" ? "#10193a" : "#c98f55", 5)}${w.licht == "vorn" ? "" : schein}<g transform="translate(300 ${y}) scale(${gross})">${knete(f, augen)}</g>${w.licht == "vorn" ? schein : ""}<path d="M24 66V24H66M534 24H576V66M576 272V314H534M66 314H24V272" fill="none" stroke="#fff" stroke-width="5"/></svg>`;
+        q(".fw-sucher").innerHTML =
+          `<svg viewBox="0 0 600 338" role="img" aria-label="Blick durch die Kamera">${teil("M0 0H600V338H0Z", farbe, 0)}${muster}${sterne}${teil(`M0 ${w.nah == "nah" ? 300 : 292}H600V338H0Z`, w.grund == "nacht" ? "#10193a" : "#c98f55", 5)}${w.licht == "vorn" ? "" : schein}<g transform="translate(300 ${y}) scale(${gross})">${knete(f, augen)}</g>${w.licht == "vorn" ? schein : ""}<path d="M24 66V24H66M534 24H576V66M576 272V314H534M66 314H24V272" fill="none" stroke="#fff" stroke-width="5"/></svg>`;
         el.querySelectorAll(".fw-wahl button").forEach(b => {
           const [e] = Object.keys(b.dataset);
           b.setAttribute("aria-pressed", w[e] == b.dataset[e]);
@@ -135,7 +137,10 @@
         const b = e.target.closest("[data-i]");
         if (!b || fertig) return;
         const i = +b.dataset.i;
-        H[i] = Math.max(1, Math.min(36, H[i] + +b.dataset.s * (H[i] >= 12 && H[i] + +b.dataset.s > 12 ? 2 : 1)));
+        H[i] = Math.max(
+          1,
+          Math.min(36, H[i] + +b.dataset.s * (H[i] >= 12 && H[i] + +b.dataset.s > 12 ? 2 : 1)),
+        );
         zeig();
       });
       q(".fw-los").onclick = () => {
@@ -180,7 +185,11 @@
       };
       const zeig = () => {
         const I = [...el.querySelectorAll(".fw-werte input")];
-        const W = [R().von, ...I.map(f => (f.value.trim() == "" ? null : +f.value.replace(",", "."))), R().bis];
+        const W = [
+          R().von,
+          ...I.map(f => (f.value.trim() == "" ? null : +f.value.replace(",", "."))),
+          R().bis,
+        ];
         // Beim Ort steht darunter ein Lineal
         const lineal = R().art == "x" ? Array.from({ length: 11 }, (_, i) => `<path d="M${60 + i * 84} 182v14" stroke="#8a7a66" stroke-width="3"/><text x="${60 + i * 84}" y="176" class="mass">${i * 100}</text>`).join("") : ""; // prettier-ignore
         q(".fw-strecke").innerHTML = `<path d="M40 190H920" stroke="#8a7a66" stroke-width="3"${lineal ? "" : ' stroke-dasharray="3 9"'}/>${lineal}${W.map((v, i) => (v == null || Number.isNaN(v) ? "" : figur(i, v, !i || i == W.length - 1))).join("")}`; // prettier-ignore
@@ -190,7 +199,8 @@
         const [name, e] = EIG[art];
         el.dataset.r = r;
         q(".fw-auftrag").innerHTML = text;
-        q(".fw-werte").innerHTML = `<span><small>Schlüsselbild</small><b>${von}${e}</b></span>${Array.from({ length: n }, (_, i) => `<label><small>Bild ${i + 1}</small><input type="text" inputmode="decimal" autocomplete="off" aria-label="${name} in Bild ${i + 1}"></label>`).join("")}<span><small>Schlüsselbild</small><b>${bis}${e}</b></span><button class="fw-los">Prüfen</button>`;
+        q(".fw-werte").innerHTML =
+          `<span><small>Schlüsselbild</small><b>${von}${e}</b></span>${Array.from({ length: n }, (_, i) => `<label><small>Bild ${i + 1}</small><input type="text" inputmode="decimal" autocomplete="off" aria-label="${name} in Bild ${i + 1}"></label>`).join("")}<span><small>Schlüsselbild</small><b>${bis}${e}</b></span><button class="fw-los">Prüfen</button>`;
         k.melde(`${name}: Trage die Zwischenwerte ein.`);
         zeig();
       };
@@ -218,7 +228,9 @@
       neu();
       el.loese = () => {
         for (let s = 0; s < d.runden.length; s++) {
-          el.querySelectorAll(".fw-werte input").forEach((f, i) => (f.value = zahl(soll(i + 1)).replace(".", "")));
+          el.querySelectorAll(".fw-werte input").forEach(
+            (f, i) => (f.value = zahl(soll(i + 1)).replace(".", "")),
+          );
           zeig();
           q(".fw-werte .fw-los").click();
           q(".sp-fuss .weiter")?.click();
@@ -244,7 +256,9 @@
   spiel("pal-zuordnen", {
     titel: "Was gehört zusammen?",
     tipps: d => [
-      d.filme[0].kurve ? "Sieh dir immer nur einen Ball an: Wo ist er schnell, wo langsam?" : "Sieh dir immer nur einen Film an. Die Pausenknöpfe helfen dabei.",
+      d.filme[0].kurve
+        ? "Sieh dir immer nur einen Ball an: Wo ist er schnell, wo langsam?"
+        : "Sieh dir immer nur einen Film an. Die Pausenknöpfe helfen dabei.",
       "Mit „Zeitlupe“ erkennst du besser, wo es schneller und wo es langsamer wird.",
       el => d.filme[el.dataset.hier || 0].warum,
     ],
@@ -299,7 +313,9 @@
         }
         da.add(i);
         b.disabled = true;
-        el.querySelector(`figure[data-f="${i}"] span`).innerHTML = F[i].kurve ? kurve(F[i].kurve) : F[i].karte;
+        el.querySelector(`figure[data-f="${i}"] span`).innerHTML = F[i].kurve
+          ? kurve(F[i].kurve)
+          : F[i].karte;
         k.stand(da.size);
         const n = [...F.keys()].find(j => !da.has(j));
         if (n == null) {
@@ -329,7 +345,14 @@
     bau(el, d, gut, k) {
       let V = [40, 80, 20, 50, 10];
       let fertig = false;
-      el.innerHTML = `<div class="fw-ebenen">${kino({ alt: "Blick aus dem Zugfenster" })}<div class="fw-pult">${EBENEN.map((n, i) => `<label><span>${n}</span><input type="range" min="0" max="100" step="5" value="${V[i]}" data-i="${i}"><b></b></label>`).reverse().join("")}<button type="button" class="fw-los">Zug ab!</button></div></div>${k.fuss(0, "Stell ein, wie schnell jede Ebene am Fenster vorbeizieht.")}`;
+      el.innerHTML = `<div class="fw-ebenen">${kino({ alt: "Blick aus dem Zugfenster" })}<div class="fw-pult">${EBENEN.map(
+        (n, i) =>
+          `<label><span>${n}</span><input type="range" min="0" max="100" step="5" value="${V[i]}" data-i="${i}"><b></b></label>`,
+      )
+        .reverse()
+        .join(
+          "",
+        )}<button type="button" class="fw-los">Zug ab!</button></div></div>${k.fuss(0, "Stell ein, wie schnell jede Ebene am Fenster vorbeizieht.")}`;
       const q = s => el.querySelector(s);
       const weg = [0, 0, 0, 0, 0];
       let war = 0;
@@ -383,7 +406,9 @@
         },
       }); // prettier-ignore
       const zeig = () =>
-        el.querySelectorAll("label").forEach(l => (l.querySelector("b").textContent = l.querySelector("input").value));
+        el
+          .querySelectorAll("label")
+          .forEach(l => (l.querySelector("b").textContent = l.querySelector("input").value));
       el.addEventListener("input", e => {
         if (fertig || e.target.dataset.i == null) return;
         V[e.target.dataset.i] = +e.target.value;
@@ -457,7 +482,8 @@
         zeig();
       };
       t.oninput = () => {
-        if (!zeig()) k.melde("So versteht es der Browser nicht. Fehlt ein Anführungszeichen, ein &lt; oder ein &gt;?", "nein"); // prettier-ignore
+        if (!zeig())
+          k.melde("So versteht es der Browser nicht. Fehlt ein Anführungszeichen, ein &lt; oder ein &gt;?", "nein"); // prettier-ignore
         else k.melde("Ändere den Code. Rechts siehst du sofort, was passiert.");
       };
       // Die Pfeiltasten gehören hier zum Text und blättern nicht um
@@ -465,7 +491,9 @@
       q("[data-vorn]").onclick = neu;
       q(".fw-los").onclick = () => {
         const s = zeig();
-        const f = s ? R().pruef(s) : "Der Code hat noch einen Fehler. Rechts bleibt das letzte richtige Bild stehen.";
+        const f = s
+          ? R().pruef(s)
+          : "Der Code hat noch einen Fehler. Rechts bleibt das letzte richtige Bild stehen.";
         if (f) return k.melde(f, "nein");
         t.disabled = true;
         q(".fw-los").hidden = true;
@@ -503,7 +531,11 @@
       let n = 0;
       let treffer = 0;
       let erst = true;
-      el.innerHTML = `<div class="fw-kunde"><img alt=""><p></p></div><div class="sp-wahl fw-formate">${Object.entries(d.formate).map(([f, [t, s]]) => `<button type="button" data-f="${f}"><b>${t}</b><small>${s}</small></button>`).join("")}</div>${k.fuss(d.kunden.length)}`;
+      el.innerHTML = `<div class="fw-kunde"><img alt=""><p></p></div><div class="sp-wahl fw-formate">${Object.entries(
+        d.formate,
+      )
+        .map(([f, [t, s]]) => `<button type="button" data-f="${f}"><b>${t}</b><small>${s}</small></button>`)
+        .join("")}</div>${k.fuss(d.kunden.length)}`;
       const q = s => el.querySelector(s);
       const C = () => d.kunden[n];
       const neu = () => {

@@ -116,7 +116,7 @@ THEMEN.i282.kapitel.push(
           ]),
           "Dazu kommt der <b>Bogen</b>: Fast nichts in der Natur bewegt sich auf einer geraden Linie. Im Studio ziehst du dafür am orangen Punkt in der Mitte der Strecke.",
         ],
-        hilfe: ["Ein Übergang gehört immer zu einem Stück zwischen zwei Rauten. In der Zeitleiste ist das ein blauer Balken. Klickst du ihn an, stehen rechts die Kurven."],
+        hilfe: ["Ein Übergang gehört immer zu einem Stück zwischen zwei Rauten. In der Zeitleiste ist das ein blauer Balken. Klickst du ihn an, stehen rechts die Kurven.", "Der orange Punkt ist weg, wenn das Objekt gerade darauf steht. Stell die Zeit auf den Anfang der Strecke, dann siehst du ihn."],
       },
       { art: "trick", titel: "Ein Ball mit Gewicht", min: 13, programm: "keyframes", text: "<p>Der Ball soll <b>endlos springen</b>, und man soll glauben, dass er aus Gummi ist.</p>",
         daten: { start: { dauer: 1, ebenen: [{ n: "Ball", keys: [{ x: 480, y: 430, c: "#e2432f" }] }] }, neu: [], fest: ["Ball"], ausgabe: false, ...ZEIT },

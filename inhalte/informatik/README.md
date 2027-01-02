@@ -30,6 +30,8 @@
 | `beispiele-2-6-1.js` | die 14 Beispiele auf der Seite „Python-Werkstatt“ |
 | `modul-2-7-3.js`, `modul-2-7-3-daten.js` | Künstliche Intelligenz (Sitz, Platz, KI!), 14 Kacheln. In der ersten Datei stehen die Kacheln 1 bis 7, in der zweiten 8 bis 14 |
 | `modul-2-8-1.js`, `modul-2-8-1-projekt.js` | Computergrafik (Das ist Kuhnst!), 14 Kacheln. In der ersten Datei stehen die Kacheln 1 bis 10, in der zweiten 11 bis 14 mit dem eigenen Motiv |
+| `modul-2-8-2.js`, `modul-2-8-2-vektor.js` | Computeranimation (Filmpalast), 14 Kacheln. In der ersten Datei stehen die Kacheln 1 bis 8 mit Daumenkino, GIF und dem eigenen Stop-Motion-Film, in der zweiten 9 bis 14 mit Schlüsselbildern |
+| `werke-2-8-2.js` | bewegte Bilder für die Spiele und Aufgaben in Modul 2.8.2 |
 | `modul-2-8-3.js`, `modul-2-8-3-projekt.js` | Audio und Video (Sei kein Frosch!), 14 Kacheln. In der ersten Datei stehen die Kacheln 1 bis 8, in der zweiten 9 bis 14 mit dem eigenen Film |
 | `modul-2-8-4.js` | Webdesign (Justina will zum Mond), 14 Kacheln und die Probeprüfung |
 | `modul-2-8-5.js` | IT-Projekt (Vier im Bau), 14 Kacheln |
@@ -258,6 +260,28 @@ Alle Angaben stehen noch einmal kurz in [`aufgabe.js`](../../js/ki/aufgabe.js).
 ## Blätter der Filmmappe
 
 `{ art: "filmmappe", titel: "Storyboard", min: 25, mappe: "board", daten: { bilder: 6 } }` zeigt ein Blatt der Filmmappe. Es gibt `idee`, `buch` (Drehbuch), `board` (Storyboard), `plan` (Drehplan), `recht` (Rechte), `test` (Testpublikum), `ende` (Rückblick) und `blick` (Überblick). Die Zahlen bei `daten` sagen, wie viel ausgefüllt sein muss, zum Beispiel sechs Bilder oder mit `szenen: 1` eine Szene. Die Fragen auf den Blättern stehen in [`js/film/blaetter.js`](../../js/film/blaetter.js).
+
+## Aufgabe im Trickstudio ändern
+
+```js
+{ art: "trick", titel: "Von hier nach dort", min: 9, programm: "keyframes", text: "<p>Dein erstes Schlüsselbild ist schon da.</p>",
+  daten: { start: { dauer: 2, ebenen: [{ n: "Ball", keys: [{ x: 130, y: 400, c: "#e2432f" }] }] }, neu: [], grund: false },
+  ziele: [
+    { t: "Zieh den Ball bei 2 Sekunden nach <b>rechts</b>.", wenn: w => w.K("Ball").some(k => k.t >= 1.8 && k.x > 680) },
+    { t: "Drück auf <b>Abspielen</b>.", wenn: w => w.gespielt > 0 },
+  ],
+  loesung: w => { w.nimm({ dauer: 2, ebenen: [{ n: "Ball", keys: [{ x: 130, y: 400 }, { t: 2, x: 820, y: 400 }] }] }); w.gespielt = 1; },
+},
+```
+
+- `programm`: `daumenkino`, `stopmotion` oder `keyframes`.
+- `daten`: die Einstellungen. Was ein Programm versteht, steht oben in [`studio.js`](../../js/trick/studio.js) (Daumenkino und Stop Motion) und [`keyframes.js`](../../js/trick/keyframes.js) bei „daten“. Die Bühne ist immer 960 breit und 540 hoch, links oben ist 0|0.
+- `daten: { projekt: "film" }`: Alle Aufgaben mit demselben Namen arbeiten am selben Film. So geht der eigene Film in der nächsten Stunde weiter.
+- `ziele` und `loesung`: genau wie im KI-Labor.
+
+Ein Blatt der Trickmappe zeigt `{ art: "trickmappe", titel: "Euer Storyboard", min: 17, mappe: "board" }`. Es gibt `idee`, `board` (Storyboard), `plan` (Drehplan) und `ende` (Rückblick).
+
+`python3 tests/modul-2-8-2.py loesungen` baut jede Lösung ein und meldet, wenn ein Ziel damit nicht erreicht wird. `node tests/trick.js` rechnet Zwischenbilder, GIF, ZIP und alle Zahlen in den Aufgaben nach.
 
 ## Level zum Tippen ändern
 

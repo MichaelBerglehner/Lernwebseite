@@ -798,8 +798,7 @@
           const s = (k.h - x) * kasten(E, k)[3];
           const r = (k.w * Math.PI) / 180;
           hierher(E, { h: x, b: grenze((k.b * k.h) / x), x: +(k.x - Math.sin(r) * s).toFixed(2), y: +(k.y + Math.cos(r) * s).toFixed(2) }); // prettier-ignore
-        }
-        else hierher(E, { [a]: x });
+        } else hierher(E, { [a]: x });
       }, a + w.wahl);
     });
     raum.addEventListener("change", e => {

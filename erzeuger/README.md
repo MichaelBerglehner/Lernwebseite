@@ -67,6 +67,9 @@ Mit diesen Programmen hat Claude die Bilder, Arbeitsblätter, Excel-Dateien und 
 | `bilder-2-8-1-vorschau.py` | Modul 2.8.1: die kleinen Bilder neben den Aufträgen für die Vektorwerkstatt und die Skizze der Kuh. Liest `inhalte/informatik/vorlagen-2-8-1.js`. |
 | `bilder-2-8-1-fotos.py` | Fotos und Montagen zum Üben in `bilder/werkstatt/` |
 | `blaetter-2-8-1.py` | Spickzettel und Skizzenblatt zu Modul 2.8.1 als PDF. Meldet, wenn etwas nicht auf die Seite passt. |
+| `bilder-2-8-2.js` | Modul 2.8.2: alle Faultiere und Hek Tick, als bewegte und als stehende Bilder, der Baum mit dem Kino, Zeichnungen zu den Erklärungen und Titelbilder. Läuft mit Node und benutzt dieselben Puppen wie das Keyframe-Studio. Mit `figuren`, `palast`, `kacheln`, `schritte` oder `buchstaben` dahinter nur dieser Teil. |
+| `klang-2-8-2.py` | Modul 2.8.2: zehn Geräusche fürs Trickstudio, alles ausgerechnet. Mit Namen dahinter nur diese Dateien. |
+| `blaetter-2-8-2.py` | Spickzettel zu Modul 2.8.2 als PDF. Meldet, wenn etwas nicht auf die Seite passt. |
 | `bilder-2-8-3.py` | Modul 2.8.3: Paula und alle anderen vom Filmset, der See mit Seerosen und Leinwand, Standbilder aus den Klipps, Zeichnungen zu den Erklärungen, QR-Codes und Titelbilder. Braucht `bilder-2-3-1.py` als Baukasten. Mit Namen dahinter nur diese Bilder. |
 | `klang-2-8-3.py` | Modul 2.8.3: Stimmen, Geräusche und Musik, alles ausgerechnet. Schreibt auch `js/film/klangdaten.js`. Mit Namen dahinter nur diese Dateien. |
 | `klipps-2-8-3.py` | Modul 2.8.3: die zehn Klipps als MP4 für das Handy, mit `musik` dahinter die Musikstücke als Video. Vorher muss `klang-2-8-3.py` laufen. |

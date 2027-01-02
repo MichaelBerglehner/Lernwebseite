@@ -4,7 +4,12 @@
    Aufbau eines Werks: siehe oben in js/trick/tween.js. Bühne 960 × 540, Zeiten in Sekunden. Bei jedem Schlüsselbild genügt, was sich
    gegenüber dem vorigen ändert. Übergänge (z): gleich, los (wird schneller), stopp (wird langsamer), weich, feder, halt. */
 const WERKE282 = (() => {
-  const form = (n, form, keys, o = {}) => ({ n, art: "form", ...o, keys: [{ form, ...keys[0] }, ...keys.slice(1)] });
+  const form = (n, form, keys, o = {}) => ({
+    n,
+    art: "form",
+    ...o,
+    keys: [{ form, ...keys[0] }, ...keys.slice(1)],
+  });
   const pfad = (n, d, keys, o = {}) => ({ n, art: "text", pfad: d, ...o, keys }); // ein eigener Umriss
   const faul = (n, c, dazu, keys, o = {}) => ({ n, art: "figur", f: "faultier", look: { dazu, ...o.look }, keys: [{ c, ...keys[0] }, ...keys.slice(1)] }); // prettier-ignore
   const strich = (n, keys) => ({ n, art: "figur", f: "strich", keys });
@@ -84,7 +89,7 @@ const WERKE282 = (() => {
   };
   // Erst hebt Lou den Arm, dann winkt sie regelmäßig: Der Anfang der Schleife muss mit
   W.hebtwinkt = {
-    dauer: 3,
+    dauer: 3.2,
     ebenen: [faul("Lou", "#c98d5b", ["band"], [{ x: 480, y: 320, b: 1.7, h: 1.7, pose: { aR: [10, 0.95, 1], auf: 0 }, z: "weich" }, { t: 0.5, pose: { aR: [120, 0.92, -1], auf: 0.5 }, z: "weich" }, ...[1, 2, 3, 4, 5, 6, 7, 8].map(i => ({ t: 0.5 + i / 3, pose: { aR: [i % 2 ? 170 : 120, 0.92, -1], auf: 0.5 }, z: "weich" }))])], // prettier-ignore
   };
   // Der Prüfling für die GIF-Presse
@@ -92,14 +97,23 @@ const WERKE282 = (() => {
     dauer: 1.6,
     grund: "buehne",
     ebenen: [
-      form("Strahl", "stern", [{ x: 480, y: 270, b: 4.6, h: 4.6, c: "#ffd766", w: 0 }, { t: 1.6, w: 72 }], { u: false }),
+      form(
+        "Strahl",
+        "stern",
+        [
+          { x: 480, y: 270, b: 4.6, h: 4.6, c: "#ffd766", w: 0 },
+          { t: 1.6, w: 72 },
+        ],
+        { u: false },
+      ),
       form("Ball", "kreis", [{ x: 180, y: 380, b: 0.8, h: 0.8, c: "#1d7ca1", g: [0, -240] }, { t: 0.8, x: 780, c: "#a5140d", g: [0, -240] }, { t: 1.6, x: 180, c: "#1d7ca1" }]), // prettier-ignore
       faul("Lou", "#c98d5b", ["band"], [0, 1, 2, 3, 4].map(i => ({ t: i * 0.4, x: 480, y: i % 2 ? 260 : 320, b: 1.7, h: 1.7, pose: { aL: [i % 2 ? 160 : 100, 0.95, -1], aR: [i % 2 ? 160 : 100, 0.95, -1], auf: i % 2, kopf: [0, 10, 0, -10, 0][i] }, z: "weich" }))), // prettier-ignore
     ],
   };
 
   /* ---------- Stunde 7: der Gag mit der Schale, fünf Bilder bei t = 0, 1, 2, 3, 4 ---------- */
-  const SCHALE = "M0 -16C14 -46 44 -36 62 -6C40 -18 24 -8 12 6C20 18 24 28 18 38C6 30 -2 22 -6 8C-22 12 -42 16 -58 6C-44 -6 -20 -12 0 -16Z";
+  const SCHALE =
+    "M0 -16C14 -46 44 -36 62 -6C40 -18 24 -8 12 6C20 18 24 28 18 38C6 30 -2 22 -6 8C-22 12 -42 16 -58 6C-44 -6 -20 -12 0 -16Z";
   W.schale = {
     dauer: 5,
     ebenen: [
@@ -111,9 +125,18 @@ const WERKE282 = (() => {
         { t: 3, x: 600, y: 200, w: -88, pose: { zu: 0, mund: -0.6, auf: 1, bL: [30, 0.95, 1], bR: [30, 0.95, 1], aL: [140, 0.95, -1], aR: [140, 0.95, -1] }, z: "halt" },
         { t: 4, x: 590, y: 400, w: -90, pose: { zu: 0.9, mund: 0.2, bL: [20, 0.9, 1], bR: [30, 0.9, 1], aL: [70, 0.9, -1], aR: [70, 0.9, -1] } },
       ]), // prettier-ignore
-      form("Stern 1", "stern", [{ x: 420, y: 280, b: 0.4, h: 0.4, c: "#ffd21f", d: 0, z: "halt" }, { t: 4, d: 1 }]),
-      form("Stern 2", "stern", [{ x: 500, y: 240, b: 0.5, h: 0.5, c: "#ffd21f", d: 0, z: "halt" }, { t: 4, d: 1 }]),
-      form("Stern 3", "stern", [{ x: 340, y: 340, b: 0.35, h: 0.35, c: "#ffd21f", d: 0, z: "halt" }, { t: 4, d: 1 }]),
+      form("Stern 1", "stern", [
+        { x: 420, y: 280, b: 0.4, h: 0.4, c: "#ffd21f", d: 0, z: "halt" },
+        { t: 4, d: 1 },
+      ]),
+      form("Stern 2", "stern", [
+        { x: 500, y: 240, b: 0.5, h: 0.5, c: "#ffd21f", d: 0, z: "halt" },
+        { t: 4, d: 1 },
+      ]),
+      form("Stern 3", "stern", [
+        { x: 340, y: 340, b: 0.35, h: 0.35, c: "#ffd21f", d: 0, z: "halt" },
+        { t: 4, d: 1 },
+      ]),
     ],
   };
 
@@ -171,8 +194,14 @@ const WERKE282 = (() => {
     dauer: 2.2,
     ebenen: [
       faul("Anne", "#9c8f88", ["schleife"], [{ x: 380, y: 330, b: 1.4, h: 1.4, pose: { zu: 0.5, bx: 1 }, z: "halt" }, { t: 0.7, z: "stopp" }, { t: 0.85, y: 250, b: 1.1, h: 1.9, pose: { zu: 0, bx: 1, auf: 1, mund: 1, aL: [165, 0.98, -1], aR: [165, 0.98, -1] }, z: "weich" }, { t: 1.2, y: 330, b: 1.55, h: 1.25, z: "weich" }, { t: 1.5, b: 1.4, h: 1.4, pose: { zu: 0.1, bx: 1, auf: 0.8, mund: 1, aL: [120, 0.9, -1], aR: [120, 0.9, -1] }, z: "halt" }, { t: 2.2 }], { look: { wimpern: 1 } }), // prettier-ignore
-      form("Torte", "quadrat", [{ x: 760, y: 410, b: 1.5, h: 0.6, c: "#ef8fb0", d: 0, z: "halt" }, { t: 0.6, d: 1 }]),
-      form("Kirsche", "kreis", [{ x: 760, y: 368, b: 0.32, h: 0.32, c: "#c8231b", d: 0, z: "halt" }, { t: 0.6, d: 1 }]),
+      form("Torte", "quadrat", [
+        { x: 760, y: 410, b: 1.5, h: 0.6, c: "#ef8fb0", d: 0, z: "halt" },
+        { t: 0.6, d: 1 },
+      ]),
+      form("Kirsche", "kreis", [
+        { x: 760, y: 368, b: 0.32, h: 0.32, c: "#c8231b", d: 0, z: "halt" },
+        { t: 0.6, d: 1 },
+      ]),
     ],
   };
 
@@ -198,7 +227,11 @@ const WERKE282 = (() => {
     dauer: 4,
     grund: "nacht",
     ebenen: [
-      form("Mond", "kreis", [{ x: 480, y: 640, b: 2.6, h: 2.6, c: "#ffe38a", z: "stopp" }, { t: 1.2, y: 190 }, { t: 4 }]),
+      form("Mond", "kreis", [
+        { x: 480, y: 640, b: 2.6, h: 2.6, c: "#ffe38a", z: "stopp" },
+        { t: 1.2, y: 190 },
+        { t: 4 },
+      ]),
       wort("FILMPALAST", "anton", [{ x: -400, y: 340, b: 1.5, h: 1.5, c: "#e2432f", z: "halt" }, { t: 0.8, z: "stopp" }, { t: 1.5, x: 480 }, { t: 4 }]), // prettier-ignore
       wort("Kino für Langsame", "poppins", [{ x: 480, y: 440, b: 0.55, h: 0.55, c: "#ffffff", d: 0, z: "halt" }, { t: 1.6, z: "weich" }, { t: 2.1, d: 1 }, { t: 4 }]), // prettier-ignore
     ],

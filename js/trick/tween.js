@@ -209,8 +209,9 @@ const TWEEN = (() => {
     if (u <= 0) return 0;
     if (u >= 1) return 1;
     if (z == "halt") return 0;
+    if (z == "gleich" || !ZUEGE[z]) return u;
     if (z == "feder") return 1 - Math.cos(3 * Math.PI * u) * (1 - u) ** 2.2;
-    const [a, b, c, d] = (ZUEGE[z] || ZUEGE.gleich)[1];
+    const [a, b, c, d] = ZUEGE[z][1];
     const f = (p, q, s) => 3 * p * s * (1 - s) ** 2 + 3 * q * s * s * (1 - s) + s ** 3;
     let [u0, u1] = [0, 1];
     for (let i = 0; i < 24; i++) {
