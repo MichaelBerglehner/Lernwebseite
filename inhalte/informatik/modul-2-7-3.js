@@ -175,7 +175,7 @@ THEMEN.i273.kapitel = [
           ["Es klingelt, und Kilian schläft. Was folgt am Ende?", ["nur: Bello bellt", "*Kilian sucht sein Stöckchen", "Das kann man nicht wissen"], "Regel 1, dann Regel 2, dann Regel 3: eine Kette aus drei Schlüssen."],
           ["Kilian ist wach, und es klingelt. Was folgt?", ["*Bello bellt, sonst nichts", "Kilian sucht sein Stöckchen", "Kilian wacht auf"], "Für Regel 2 müsste Kilian schlafen. Die Kette reißt nach Regel 1."],
           ["Bello bellt. Folgt daraus, dass es geklingelt hat?", ["ja", "*nein"], "Die Regel gilt nur in eine Richtung. Vielleicht kam auch die Katze vorbei."],
-          ["Wie viele Regeln werden benutzt, wenn es klingelt und Kilian schläft?", "3|drei", "Alle drei, eine nach der anderen."],
+          ["Wie viele Regeln werden benutzt, wenn es klingelt und Kilian schläft?", "3~drei", "Alle drei, eine nach der anderen."],
         ],
       },
       { art: "ordnen", titel: "Stärke oder Schwäche?", min: 4, info: "Was spricht für ein Expertensystem, was dagegen?", gruppen: ["Stärke", "Schwäche"], dinge: [["Jeder Schluss lässt sich begründen.", 0], ["Jemand muss alle Regeln aufschreiben.", 1], ["Gleiche Fakten führen immer zum gleichen Schluss.", 0], ["Bei etwas Neuem fällt ihm nichts ein.", 1], ["Es braucht keine Trainingsdaten.", 0], ["Manches Wissen lässt sich kaum in Regeln fassen.", 1]],
@@ -276,7 +276,7 @@ THEMEN.i273.kapitel = [
       },
       { art: "aufgaben", titel: "Blick in den Napf", min: 5, aufgaben: [
         ["In einem Napf liegen 3 blaue und 1 orangefarbenes Leckerli. Mit welcher Wahrscheinlichkeit zieht Kilian Blau?", ["25 %", "50 %", "*75 %"], "3 von 4 Leckerli sind blau."],
-        ["Kilian zieht Blau und verliert. Wie viele blaue liegen danach im Napf?", "2|zwei", "Eines kommt weg: 3 − 1 = 2"],
+        ["Kilian zieht Blau und verliert. Wie viele blaue liegen danach im Napf?", "2~zwei", "Eines kommt weg: 3 − 1 = 2"],
         ["Ein Napf ist ganz leer. Was bedeutet das?", ["Kilian hat Hunger", "*Jeder Zug in dieser Stellung hat zur Niederlage geführt", "Kilian war noch nie in dieser Stellung"], "Dann gibt er auf. Und der Zug, der ihn hierher gebracht hat, ist der nächste, der verschwindet."],
         ["Warum nimmt man das <b>letzte</b> Leckerli weg und nicht das erste?", ["*Der letzte Zug war am ehesten der Fehler", "Das letzte schmeckt am besten", "Das ist egal"], "Der Zug kurz vor der Niederlage war sicher schlecht. Ob es der erste auch war, weiß man noch nicht."],
       ] },
@@ -396,7 +396,7 @@ THEMEN.i273.kapitel = [
         [`${baumbild}Die Sonne scheint, es hat 33 Grad. Wann geht Kilian raus?`, ["lange Runde", "kurze Runde", "*erst am Abend"], "Regnet es? Nein. Heißer als 30 Grad? Ja."],
         [`${baumbild}Es regnet, und der Schirm ist weg. Was nun?`, ["lange Runde", "*kurze Runde", "erst am Abend"], "Regnet es? Ja. Schirm? Nein."],
         [`${baumbild}Es regnet bei 33 Grad. Welche Frage wird <b>nicht</b> gestellt?`, ["Regnet es?", "Hast du einen Schirm?", "*Ist es heißer als 30 Grad?"], "Nach „ja“ geht es links weiter. Die Temperatur kommt nur auf der rechten Seite vor."],
-        [`${baumbild}Wie viele <b>Blätter</b> hat der Baum?`, "4|vier", "Ganz unten stehen vier Ergebnisse."],
+        [`${baumbild}Wie viele <b>Blätter</b> hat der Baum?`, "4~vier", "Ganz unten stehen vier Ergebnisse."],
       ] },
       { art: "ki", titel: "Bau einen Baum", min: 13, programm: "baum", text: "<p>Acht Hunde mit Label. Klick auf die Gruppe und stell ihr eine Frage. Dann teilt sie sich.</p><p>Ziel: In jeder Gruppe sind am Ende alle gleich.</p>", daten: { modus: "hand", testen: true },
         ziele: [

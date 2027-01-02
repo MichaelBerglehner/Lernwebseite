@@ -1,0 +1,272 @@
+/* Sei kein Frosch!: Übersicht von Modul 2.8.3. Das gemeinsame Gerüst (Code, letzte Seite, Urkunde) steht in geschichten.css,
+   die Spiele und die Karten in den Texten stehen in paula-werkzeuge.css, das Filmstudio in film.css.
+   Klassen der Übersicht beginnen mit ts-. */
+.paula {
+  --hell: #dff1fb;
+  --rand: #1d7ca1;
+}
+
+/* ---------- Der See ----------
+   Breit 1000 x 590, am Handy 500 x 800. Jedes Blatt und Paula bringen zwei Stellen mit: --x und --y für das breite Bild,
+   --a und --b für das hohe. */
+.ts-rahmen {
+  container: see / inline-size;
+}
+.ts-see {
+  position: relative;
+  aspect-ratio: 1000/590;
+  overflow: hidden;
+  background: #6ebfe7 url(../bilder/paula/see.svg) 50% / 100% 100% no-repeat;
+}
+.ts-leinwand {
+  position: absolute;
+  top: 5.76%;
+  left: 66.4%;
+  display: grid;
+  place-items: center;
+  width: 28.8%;
+  height: 27.46%;
+  overflow: hidden;
+  background: #11181b;
+  color: #fff;
+}
+.ts-leinwand img {
+  grid-area: 1/1;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.ts-leinwand b {
+  grid-area: 1/1;
+  font-size: max(15px, 2.1cqw);
+}
+.inhalt .ts-ab,
+.paula .ts-ab {
+  grid-area: 1/1;
+  z-index: 1;
+  min-height: 0;
+  padding: 0.5cqw 2cqw;
+  border: max(2px, 0.35cqw) solid #fff;
+  border-radius: 6cqw;
+  background: #a5140d;
+  color: #fff;
+  font:
+    700 max(15px, 1.9cqw) / 1.3 Poppins,
+    sans-serif;
+  cursor: pointer;
+}
+.ts-leinwand.leer .ts-ab {
+  align-self: end;
+  margin-bottom: 8%;
+}
+.paula .ts-ab:hover {
+  background: #c52d18;
+}
+.paula .ts-ab:focus-visible {
+  outline: 4px solid #e08a00;
+  outline-offset: 2px;
+}
+.inhalt .ts-blatt,
+.paula .ts-blatt {
+  position: absolute;
+  top: var(--y);
+  left: var(--x);
+  display: grid;
+  place-items: center;
+  width: 14.2cqw;
+  aspect-ratio: 200/124;
+  background: url(../bilder/paula/blatt.svg) 50% / 100% 100% no-repeat;
+  color: #11181b;
+  text-decoration: none;
+  translate: -50% -50%;
+  transition: scale 0.2s;
+}
+.ts-blatt:hover {
+  scale: 1.07;
+}
+.ts-blatt:focus-visible {
+  outline: 4px solid #e08a00;
+  outline-offset: 2px;
+}
+.ts-blatt b {
+  font:
+    700 max(17px, 3cqw) / 1 Poppins,
+    sans-serif;
+}
+.paula .ts-blatt.da {
+  background-image: url(../bilder/paula/blatt-da.svg);
+}
+.ts-blatt img {
+  position: absolute;
+  top: -18%;
+  left: 27%;
+  width: 46%;
+}
+.ts-blatt.da b {
+  position: absolute;
+  bottom: 6%;
+  left: 12%;
+  display: grid;
+  place-items: center;
+  width: max(23px, 2.9cqw);
+  aspect-ratio: 1;
+  border: 2.5px solid #11181b;
+  border-radius: 50%;
+  background: #7ed957;
+  font-size: max(13px, 1.5cqw);
+}
+.paula .ts-blatt.hier {
+  filter: drop-shadow(0 0 0.9cqw #ffd21f) drop-shadow(0 0 0.3cqw #ffd21f);
+}
+.paula .ts-blatt.hier b {
+  translate: 0 90%;
+  padding: 0.15em 0.5em;
+  border: max(2.5px, 0.3cqw) solid #11181b;
+  border-radius: 1em;
+  background: #ffd21f;
+  font-size: max(15px, 2.2cqw);
+}
+
+/* ---------- Paula ---------- */
+.ts-paula {
+  position: absolute;
+  z-index: 3;
+  top: var(--y);
+  left: var(--x);
+  width: 9cqw;
+  translate: -50% -88%;
+  pointer-events: none;
+}
+.ts-paula.s5 {
+  width: 8cqw;
+  translate: -50% -84%;
+}
+.ts-paula img {
+  display: block;
+  width: 100%;
+  animation: ts-schaukel 2.6s ease-in-out infinite;
+}
+@keyframes ts-schaukel {
+  50% {
+    transform: translateY(5%) rotate(2.5deg);
+  }
+}
+
+/* ---------- Was dabei gesagt wird ---------- */
+.ts-rede {
+  display: grid;
+  grid-template-columns: 76px minmax(0, 1fr);
+  gap: 16px;
+  align-items: center;
+  min-height: 86px;
+  padding: 6px 20px;
+  border-top: 4px solid var(--ink);
+  background: #e6f4fb;
+}
+.ts-rede img {
+  display: block;
+  width: 76px;
+  height: 74px;
+  object-fit: contain;
+}
+.paula .ts-rede p {
+  max-width: none;
+  margin: 0;
+  font-size: 18.5px;
+  line-height: 1.42;
+}
+.ts-dazu h4 {
+  margin: 0 0 8px;
+}
+.paula .ts-dazu ul {
+  margin: 0 0 14px;
+  padding-left: 22px;
+}
+.paula .ts-dazu li {
+  margin: 0 0 4px;
+}
+
+/* ---------- Kino: Paulas Film groß ---------- */
+.ts-kino {
+  width: min(1040px, 96vw, calc((100vh - 235px) * 16 / 9));
+  max-width: none;
+  max-height: 96vh;
+  margin: auto;
+  padding: 14px;
+  border: 4px solid var(--ink);
+  border-radius: 18px;
+  background: #11181b;
+}
+.ts-kino::backdrop {
+  background: rgb(0 0 0 / 82%);
+}
+.ts-kino .ki {
+  border-radius: 9px;
+  background: #e8f1f7;
+  overflow: hidden;
+}
+.ts-kino .ki-auftrag {
+  display: none;
+}
+.ts-kino .ki-mitte {
+  border: 0;
+}
+.ts-kino .sn-oben {
+  flex: none;
+}
+.ts-kino .sn-schau {
+  width: 100%;
+  height: auto;
+}
+.ts-kino > .zu {
+  display: block;
+  margin: 12px auto 0;
+}
+
+/* ---------- Handy: hoch statt breit ---------- */
+@container see (max-width: 640px) {
+  .ts-see {
+    aspect-ratio: 500/800;
+    background-image: url(../bilder/paula/see-hoch.svg);
+  }
+  .ts-leinwand {
+    top: 8.75%;
+    left: 35.2%;
+    width: 57.6%;
+    height: 20.25%;
+  }
+  .ts-leinwand b {
+    font-size: 17px;
+  }
+  .inhalt .ts-ab,
+  .paula .ts-ab {
+    padding: 5px 18px;
+    font-size: 17px;
+  }
+  .inhalt .ts-blatt,
+  .paula .ts-blatt {
+    top: var(--b);
+    left: var(--a);
+    width: 27cqw;
+  }
+  .ts-blatt b {
+    font-size: 22px;
+  }
+  .ts-blatt.da b {
+    width: 26px;
+    font-size: 15px;
+  }
+  .ts-paula {
+    top: var(--b);
+    left: var(--a);
+    width: 17cqw;
+  }
+  .ts-paula.s5 {
+    width: 15cqw;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ts-paula img {
+    animation: none;
+  }
+}

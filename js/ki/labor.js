@@ -1,6 +1,7 @@
 /* KI-Labor, Teil 2: der Rahmen. Links der Auftrag mit den Zielen, rechts das Programm aus KI.PROGRAMME.
-   Wie ein Schritt aufgebaut ist, steht in aufgabe.js, was ein Programm können muss, in kern.js */
-const KILABOR = (el, s, { gut = () => {}, ort, neben = "" } = {}) => {
+   Wie ein Schritt aufgebaut ist, steht in aufgabe.js, was ein Programm können muss, in kern.js.
+   Auch das Filmstudio aus Modul 2.8.3 (js/film) benutzt diesen Rahmen. stand: wo sich das Labor merkt, was gelöst ist */
+const KILABOR = (el, s, { gut = () => {}, ort, neben = "", stand = KISTAND } = {}) => {
   const ZIELE = s.ziele || [];
   const P = KI.PROGRAMME[s.programm];
   const q = x => el.querySelector(x);
@@ -82,7 +83,7 @@ const KILABOR = (el, s, { gut = () => {}, ort, neben = "" } = {}) => {
   /* ---------- Aufträge ---------- */
   const merke = () => {
     if (ort)
-      KISTAND.arbeit[ort] = { antworten: { ...W.antworten }, gezeigt: W.gezeigt, st: W.w?.stand?.() ?? null };
+      stand.arbeit[ort] = { antworten: { ...W.antworten }, gezeigt: W.gezeigt, st: W.w?.stand?.() ?? null };
   };
   W.merke = merke;
   const auftrag = q(".ki-auftrag");
@@ -135,8 +136,8 @@ const KILABOR = (el, s, { gut = () => {}, ort, neben = "" } = {}) => {
       : `<b>Alles erledigt!</b> ${s.ende || ""}`;
     if (neu) zeige(f);
     if (W.gezeigt) return;
-    if (ort) KISTAND.sterne[ort] = 1;
-    KISTAND.merken();
+    if (ort) stand.sterne[ort] = 1;
+    stand.merken();
     merke();
     gut();
   };
@@ -209,6 +210,7 @@ const KILABOR = (el, s, { gut = () => {}, ort, neben = "" } = {}) => {
   el.loese = async zaehlt => {
     W.vonVorn();
     W.gezeigt = !zaehlt;
+    await W.w.bereit; // Töne müssen erst geladen sein
     await s.loesung?.(W.w);
     ZIELE.forEach((z, i) => {
       if (!z.frage && !z.antwort) return;
@@ -227,7 +229,7 @@ const KILABOR = (el, s, { gut = () => {}, ort, neben = "" } = {}) => {
   if (typeof ResizeObserver != "undefined") new ResizeObserver(messe).observe(el);
   messe();
 
-  const alt = ort && KISTAND.arbeit[ort];
+  const alt = ort && stand.arbeit[ort];
   try {
     baue(alt?.st);
   } catch (e) {

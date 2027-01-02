@@ -37,6 +37,7 @@ MODULE = {
     "2.5.1": ("i251", "ANNETTE", "annette251", ".nt-szene a.da"),
     "2.6.1": ("i261", "PYTHIA", "pythia261", ".g6-regal a.da"),
     "2.7.3": ("i273", "KILIAN", "kilian273", ".hs-szene a.da"),
+    "2.8.3": ("i283", "PAULA", "paula283", ".ts-see a.da"),
     "2.8.4": ("i284", "JUSTINA", "justina284", ".j8-kaese a.da"),
     "2.8.5": ("i285", "BAU", "bau285", ".vb-szene a.da"),
 }
@@ -51,6 +52,7 @@ KLASSE = {
     "i251": "9-ii",
     "i261": "9-i",
     "i273": "10-i",
+    "i283": "10-i",
     "i284": "9-i",
 }  # alle anderen Module gibt es in Klasse 8, Zweig I
 KACHELN = [int(x) for x in WAS if x.isdigit()]
