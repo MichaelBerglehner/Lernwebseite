@@ -1177,17 +1177,14 @@
 }
 
 .kw-form {
-  display: grid;
-  flex: 0 1 128px;
-  grid-template-columns: 1fr auto;
+  display: flex;
   gap: 8px;
   align-items: center;
 }
 
 .kw-form svg {
   display: block;
-  width: 100%;
-  min-width: 78px;
+  width: 108px;
   border: 3px solid var(--ink);
   border-radius: 9px;
   background: #fff;
@@ -1225,9 +1222,12 @@
   text-align: center;
 }
 
+.kw-legende span {
+  margin: 0 7px;
+  white-space: nowrap;
+}
+
 .kw-legende b {
-  display: inline-block;
-  margin-left: 14px;
   font-size: 18px;
 }
 
@@ -1255,7 +1255,7 @@
   }
 
   .kw-form svg {
-    min-width: 46px;
+    width: 58px;
   }
 }
 

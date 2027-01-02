@@ -372,7 +372,7 @@
       let [r, fehler] = [0, 0];
       let A = [];
       let schonMal = new Set();
-      el.innerHTML = `<div class="kw-rechnen"><figure><canvas width="600" height="400" data-c="ziel" role="img" aria-label="Ziel"></canvas><figcaption>Das soll herauskommen</figcaption></figure><figure><canvas width="600" height="400" data-c="ist" role="img" aria-label="Dein Ergebnis"></canvas><figcaption>Dein Ergebnis</figcaption></figure></div><div class="kw-term"></div><p class="kw-legende"><b>+</b> Vereinigung <b>−</b> Differenz <b>∩</b> Überschneidung <b>⇄</b> tauschen</p>${k.fuss(d.runden.length, "")}`;
+      el.innerHTML = `<div class="kw-rechnen"><figure><canvas width="600" height="400" data-c="ziel" role="img" aria-label="Ziel"></canvas><figcaption>Das soll herauskommen</figcaption></figure><figure><canvas width="600" height="400" data-c="ist" role="img" aria-label="Dein Ergebnis"></canvas><figcaption>Dein Ergebnis</figcaption></figure></div><div class="kw-term"></div><p class="kw-legende"><span><b>+</b> Vereinigung</span> <span><b>−</b> Differenz</span> <span><b>∩</b> Überschneidung</span> <span><b>⇄</b> tauschen</span></p>${k.fuss(d.runden.length, "")}`;
       const q = s => el.querySelector(s);
       const fuelle = (g, f, c, op) => {
         g.globalCompositeOperation = op;
