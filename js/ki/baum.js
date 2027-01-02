@@ -380,11 +380,12 @@ KI.PROGRAMME.baum = {
       male();
     };
     const male = () => {
+      // Steht daneben gerade die Liste mit den Fragen, kann der Baum weniger Platz haben. Deshalb zuerst die Klasse
+      q(".ki-bau").classList.toggle("fragt", gewaehlt != null);
       q(".ki-krone").innerHTML = gross() ? "" : `<div class="ki-klein">${ast(w.baum, "")}</div>`;
       if (gross()) gestrueppe();
       else passe();
       neben();
-      raum.querySelector(".ki-bau").classList.toggle("fragt", gewaehlt != null);
     };
 
     /* ---------- Kleiner Baum mit Karten ---------- */
