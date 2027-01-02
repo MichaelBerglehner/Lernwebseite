@@ -111,7 +111,7 @@ const SYSTEME = (() => {
       x += b;
       return g;
     });
-    return `<svg class="ma-hoelzer" viewBox="0 0 ${x + 8} 72" role="img" aria-label="Aus Hölzchen gelegt: ${text}"><g class="rand">${teile.join("")}</g><g class="holz">${teile.join("")}</g></svg>`;
+    return `<svg class="ma-roemholz" viewBox="0 0 ${x + 8} 72" role="img" aria-label="Aus Hölzchen gelegt: ${text}"><g class="rand">${teile.join("")}</g><g class="holz">${teile.join("")}</g></svg>`;
   }
 
   return {

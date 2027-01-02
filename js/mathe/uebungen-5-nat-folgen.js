@@ -399,7 +399,7 @@
             [n + 1, `Für Bild ${n + 1} bräuchte er ${anzahl(n + 1)} ${was}. So viele hat er nicht.`],
             [n - 1, "Fast! Ein Bild weiter reicht es auch noch."],
           ],
-          l: `Bild ${n} braucht ${R.a} + ${n - 1} · ${R.d} = ${anzahl(n)} ${was}, Bild ${n + 1} schon ${anzahl(n + 1)}. Es bleiben ${hat - anzahl(n)} übrig.`,
+          l: `Bild ${n} braucht ${R.a} + ${n - 1} · ${R.d} = ${anzahl(n)} ${was}, Bild ${n + 1} schon ${anzahl(n + 1)}. Es ${hat - anzahl(n) == 1 ? "bleibt" : "bleiben"} ${hat - anzahl(n)} übrig.`,
         };
       }),
     ],
