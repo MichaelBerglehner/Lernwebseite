@@ -2669,7 +2669,7 @@
               },
             ],
           },
-          { art: "training", was: "freunde", titel: "Zahlen, die zusammenpassen", min: 9, info: STERNE },
+          { art: "training", was: "freunde", titel: "Passende Paare", min: 9, info: STERNE },
           {
             art: "training",
             was: "fast-rund",
@@ -2729,7 +2729,7 @@
             titel: "Faul rechnen",
             zusatz: "Hausaufgabe",
             hilfe: [
-              "Zu a): Unterstreiche Zahlen, die zusammenpassen, in derselben Farbe.",
+              "Zu a): Unterstreiche Zahlen, die gut zusammenpassen, in derselben Farbe.",
               "Zu b): Rechne mit 100 statt 99. Musst du danach 1 dazuzählen oder abziehen?",
             ],
             text: [

@@ -760,7 +760,7 @@
   };
 
   TRAINING.neu("freunde", {
-    titel: "Zahlen, die zusammenpassen",
+    titel: "Passende Paare",
     stufen: [
       ersteZwei,
       () => {
