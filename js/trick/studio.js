@@ -2,7 +2,9 @@
    Die Reiter stehen in foto.js, zeichnen.js, ton.js und fertig.js und melden sich bei STUDIO.reiter an.
 
    daten: {
-     film: "film"      unter diesem Namen merkt sich die Seite den Film, solange sie offen ist (TRICKSTAND.filme)
+     projekt: "film"   ein Film über mehrere Stunden. Die Seite merkt ihn sich in TRICKSTAND.filme, mit Häkchen auch das Gerät
+     film: "ball"      eine Übung: „Von vorn“ leert sie. Der Name sagt nur, wie sie in der Premiere heißt (js/geschichten/palast.js)
+     start: F => …     füllt den Film einer Übung am Anfang, zum Beispiel mit fertigen Blättern
      reiter: [...]     nur diese Reiter zeigen, der erste ist am Anfang offen
      fps: 12           Bilder in der Sekunde am Anfang
      leer: 1           so viele leere Blätter am Anfang (Daumenkino)
@@ -12,7 +14,8 @@
      still: true       Dateien nicht herunterladen (für Tests)
    }
    Zustand w: F (der Film, siehe kern.js), i und bis (markierter Bereich), reiter, zahl() (Bilder), dauer(), gespielt,
-              fotos (mit der Kamera gemacht), geladen (aus Dateien), fertig { film, gif, bilder, projekt } */
+              fotos (mit der Kamera gemacht), geladen (aus Dateien), fertig { film, gif, bilder, projekt }
+   w.nimm(F) setzt einen ganzen Film ein, so bauen die Aufgaben ihre Lösung ein */
 const STUDIO = (() => {
   const reiter = {};
   const { symbol } = FILM;
@@ -20,8 +23,8 @@ const STUDIO = (() => {
     `<button type="button" data-tat="${tat}"${art ? ` class="${art}"` : ""}>${sym ? symbol(sym) : ""}<span>${text}</span></button>`;
 
   function bau(raum, d, W, { arten }) {
-    const ORT = d.film || "film";
-    const alt = TRICKSTAND.filme[ORT];
+    const ORT = d.projekt || d.film || "uebung";
+    const alt = d.projekt && TRICKSTAND.filme[ORT];
     const w = {
       F: alt || TRICK.neu({ fps: d.fps || 12, vorlage: d.vorlage || "", bilder: Array.from({ length: d.leer || 0 }, () => ({ f: "", h: 1, s: [] })) }), // prettier-ignore
       i: 0,
@@ -35,7 +38,21 @@ const STUDIO = (() => {
       offen: false, // gibt es Änderungen, die nirgends gesichert sind?
     };
     if (alt && d.vorlage && !alt.bilder.length) w.F.vorlage = d.vorlage;
+    if (!alt) d.start?.(w.F);
     TRICKSTAND.filme[ORT] = w.F;
+    // „Von vorn“ löscht einen Film, an dem man Stunden gearbeitet hat, nicht einfach so
+    if (d.projekt)
+      raum.addEventListener(
+        "click",
+        e => {
+          if (!e.target.closest(".ki-vorn")) return;
+          if (w.zahl() && !confirm("Diesen Film wirklich löschen und neu anfangen?"))
+            return e.stopPropagation();
+          delete TRICKSTAND.filme[ORT];
+          if (TRICKSTAND.merkt()) TRICK.geraet.sichere(ORT, TRICK.neu({})).catch(() => {});
+        },
+        true,
+      );
     const R = (d.reiter || arten).filter(r => reiter[r]);
     w.reiter = R[0];
     w.zahl = () => w.F.bilder.length;
@@ -109,7 +126,7 @@ const STUDIO = (() => {
     /* ---------- Merken auf diesem Gerät, kurz nach jeder Änderung ---------- */
     let uhr = 0;
     const merke = () => {
-      if (!TRICKSTAND.merkt() || d.probefilm) return;
+      if (!TRICKSTAND.merkt() || !d.projekt) return;
       clearTimeout(uhr);
       uhr = setTimeout(async () => {
         try {
@@ -142,7 +159,7 @@ const STUDIO = (() => {
     w.zeigeStand = () => {
       const n = w.zahl();
       const gesichert =
-        TRICKSTAND.merkt() && !w.offen ? ' <i title="Auf diesem Gerät gemerkt">gemerkt</i>' : "";
+        TRICKSTAND.merkt() && d.projekt && !w.offen ? ' <i title="Auf diesem Gerät gemerkt">gemerkt</i>' : "";
       q(".sm-stand").innerHTML = n
         ? `<b>${n}</b> ${n == 1 ? "Bild" : "Bilder"}, <b>${FILM.sekunden(w.dauer())}</b>${gesichert}`
         : "";
@@ -339,7 +356,7 @@ const STUDIO = (() => {
     new ResizeObserver(() => !P && raum.isConnected && w.male()).observe(C);
     // Ein gemerkter Film vom letzten Mal
     w.bereit = (async () => {
-      if (!alt && TRICKSTAND.merkt() && !d.probefilm) {
+      if (!alt && TRICKSTAND.merkt() && d.projekt) {
         try {
           const F = await TRICK.geraet.hole(ORT);
           if (F?.bilder.length) {
@@ -354,8 +371,17 @@ const STUDIO = (() => {
       await document.fonts?.load?.("700 40px Poppins").catch(() => {});
       w.geh(w.reiter);
     })();
+    w.nimm = F => {
+      for (const k of Object.keys(w.F)) delete w.F[k];
+      Object.assign(w.F, TRICK.neu({ fps: d.fps || 12, vorlage: d.vorlage || "" }), F);
+      w.markiere(0);
+      w.geaendert();
+      w.alles();
+    };
+    // Ein Projekt liegt in TRICKSTAND.filme, eine Übung merkt sich das Labor
+    w.stand = () => (d.projekt ? null : TRICK.kopie(w.F));
+    w.setze = s => s && w.nimm(s);
     w.geh(w.reiter);
-    w.stand = () => null; // der Film liegt in TRICKSTAND.filme
     return w;
   }
 
@@ -441,6 +467,5 @@ KI.PROGRAMME.stopmotion = {
 };
 KI.PROGRAMME.daumenkino = {
   name: "Daumenkino",
-  bau: (raum, d, W) =>
-    STUDIO.bau(raum, { leer: 1, film: "kino", ...d }, W, { arten: ["zeichnen", "film", "fertig"] }),
+  bau: (raum, d, W) => STUDIO.bau(raum, { leer: 1, ...d }, W, { arten: ["zeichnen", "film", "fertig"] }),
 };

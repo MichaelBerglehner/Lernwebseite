@@ -14,7 +14,7 @@
         "Zeig, wie ein Apfel von Geisterhand verschwindet.",
         "Nimm zwölf Fotos für jede Sekunde Film.",
       ],
-      daten: { film: "film", probe: true },
+      daten: { projekt: "film", probe: true },
     },
     {
       was: "daumenkino",
@@ -26,7 +26,7 @@
         "Ein Strichmännchen winkt.",
         "Aus einem Ei schlüpft etwas, mit dem niemand rechnet.",
       ],
-      daten: { film: "kino" },
+      daten: { projekt: "kino" },
     },
     {
       was: "keyframes",

@@ -43,48 +43,13 @@
         }
     return a > c ? [-40, -40, 40, 40] : [a, b, c, d];
   }
-  // Text → Umriss der Buchstaben, Mitte bei 0 | 0, Großbuchstaben etwa 90 hoch
-  function textpfad(t, schrift = "poppins") {
-    const S_ = TWEEN.schriften[schrift] || TWEEN.schriften.poppins;
-    const P = [];
-    let x = 0;
-    for (const c of t) {
-      const [breit, d] = S_.z[c] || S_.z[" "];
-      if (d) P.push(...TWEEN.setze(TWEEN.lies(d), [0.13, 0, 0, 0.13, x, 0]));
-      x += breit * 0.13;
-    }
-    return TWEEN.text(TWEEN.setze(P, [1, 0, 0, 1, -x / 2, S_.gross * 0.065]));
-  }
-
-  const leeresWerk = o => ({ dauer: 3, fps: 25, grund: "himmel", ebenen: [], ...o });
-  // Angaben aus den Inhalten ergänzen
-  function voll(q) {
-    const V = leeresWerk(TRICK.kopie(q || {}));
-    V.ebenen = V.ebenen.map((E, i) => {
-      const e = { id: i + 1, art: "form", n: "Objekt", ...E };
-      if (e.art == "text" && !e.pfad) e.pfad = textpfad(e.text || "Text", e.schrift);
-      let war = {};
-      e.keys = (e.keys?.length ? e.keys : [{}]).map(k => {
-        const { g, z, ...rest } = k; // Bogen und Übergang gelten nur für ein Stück
-        war = { ...war, ...rest };
-        const aus = TWEEN.neu({
-          ...(e.art == "figur" ? { pose: {}, c: TWEEN.puppen[e.f]?.farbe } : {}),
-          ...war,
-        });
-        if (z) aus.z = z;
-        if (g) aus.g = g;
-        return aus;
-      });
-      return e;
-    });
-    return V;
-  }
+  const { werk: voll, textpfad } = TWEEN;
 
   /* ---------- Fremde Dateien: nur übernehmen, was in ein Werk gehört ---------- */
   const zahl = (x, a, b, sonst) => (Number.isFinite(+x) ? Math.max(a, Math.min(b, +x)) : sonst);
   const farbe = (c, sonst = "#e2432f") => (/^#[0-9a-f]{6}$/i.test(c) ? c : sonst);
   function sauber(q) {
-    const V = leeresWerk({
+    const V = TWEEN.werk({
       dauer: zahl(q?.dauer, 0.5, 30, 3),
       fps: 25,
       grund: Object.hasOwn(TWEEN.kulissen, q?.grund) ? q.grund : "weiss",
@@ -132,7 +97,18 @@
 
   function bau(raum, d, W) {
     const V = (d.werk && TRICKSTAND.werke[d.werk]) || voll(d.start);
-    if (d.werk) TRICKSTAND.werke[d.werk] = V;
+    if (d.werk) {
+      TRICKSTAND.werke[d.werk] = V;
+      raum.addEventListener(
+        "click",
+        e => {
+          if (!e.target.closest(".ki-vorn")) return;
+          if (V.ebenen.length && !confirm("Diese Animation wirklich löschen und neu anfangen?")) return e.stopPropagation(); // prettier-ignore
+          delete TRICKSTAND.werke[d.werk];
+        },
+        true,
+      );
+    }
     const darf = d.neu || ["formen", "text", "figur", "bild"];
     const w = { werk: V, t: 0, wahl: 0, key: -1, gespielt: 0, fertig: {}, schleife: true, geister: false, fest: false, kopie: null }; // prettier-ignore
     w.E = n => V.ebenen.find(E => E.n == n || E.id == n);

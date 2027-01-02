@@ -1,7 +1,7 @@
 /* Zeichnet alle Bilder zu Modul 2.8.2 (Filmpalast). Die Faultiere sind dieselben Puppen wie im Keyframe-Studio (js/trick/puppen.js),
    bewegt werden sie mit denselben Schlüsselbildern (js/trick/tween.js).
 
-   Aufruf im Ordner der Webseite, braucht nur Node:
+   Aufruf im Ordner der Webseite, braucht Node, für den QR-Code auch Python mit OpenCV:
      node erzeuger/bilder-2-8-2.js               alles
      node erzeuger/bilder-2-8-2.js figuren       nur einen Teil: figuren, palast, kacheln, schritte, buchstaben
    Ergebnis: bilder/figuren/, bilder/palast/, bilder/informatik/i282….svg und js/trick/buchstaben.js */
@@ -523,6 +523,112 @@ if (will("kacheln")) {
   kacheln.forEach((f, i) => schreib(`bilder/informatik/i282-${i + 1}.svg`, f()));
   // Das Modul auf der Seite der Klasse
   schreib("bilder/informatik/i282.svg", kachel(`${R(96, 12, 198, 118, "#6d4322", 8, 6)}${R(110, 26, 170, 90, "#fff", 2, 4)}${L("M118 102H272", 3.5)}${[0, 1, 2, 3, 4].map(i => ball(136 + i * 29, 90 - huepf(i / 4) * 44, 9, "#e2432f", i % 4 ? 1 : 1.25, i % 4 ? 1 : 0.75, 0.3 + 0.17 * i)).join("")}${laub(20, 66, 0.72)}${laub(372, 58, 0.72)}${ast("M-10 210C90 200 300 216 400 202", 20)}${G(stand(() => PALAST.stillfried.f(0.3)), 68, 142, 0.82)}${faul("anni", 196, 142, 0.82, { ...sitz, aR: [30, 0.6, 1], aL: [30, 0.6, 1], mund: 1 })}${G(stand(() => PALAST.tim.f(0.2)), 322, 142, 0.82)}`)); // prettier-ignore
+}
+
+/* ---------- Bilder in den Stunden ---------- */
+// Knetmännchen, das in vielen Bildern vorkommt
+const knete = (x, y, s = 1, { arme = [-38, -38], beine = [0, 0], f = "#3aa01e", w = 0, mund = 1, blick = 0 } = {}) =>
+  G(`${L(`M-12 20L${-15 + beine[0]} 58M12 20L${15 + beine[1]} 58`, 23)}${L(`M-12 20L${-15 + beine[0]} 58M12 20L${15 + beine[1]} 58`, 14, f)}${L(`M-18 -8L-40 ${r1(-8 - arme[0] * 0.5)}M18 -8L40 ${r1(-8 - arme[1] * 0.5)}`, 20)}${L(`M-18 -8L-40 ${r1(-8 - arme[0] * 0.5)}M18 -8L40 ${r1(-8 - arme[1] * 0.5)}`, 11, f)}${P("M-23 14C-28 -32 28 -32 23 14C17 30 -17 30 -23 14Z", f)}${K(0, -44, 25, f)}${K(-9 + blick * 3, -47, 5, "#fff", 2.4)}${K(9 + blick * 3, -47, 5, "#fff", 2.4)}${K(-8 + blick * 5, -46, 2.2, S, 0)}${K(10 + blick * 5, -46, 2.2, S, 0)}${L(mund > 0 ? "M-9 -34Q0 -27 9 -34" : "M-8 -31Q0 -37 8 -31", 3)}`, x, y, s, w); // prettier-ignore
+const schere = L("M0 0L44 -30M0 -30L44 0", 6, "#8b969b") + K(-8, 6, 9, "none", 5, "#d3261b") + K(-8, -36, 9, "none", 5, "#d3261b");
+const tablet = (x, y, s, innen, w = 0) => G(`${R(-84, -56, 168, 112, "#23292d", 10)}${R(-74, -47, 148, 94, "#fff", 3, 3)}${innen}`, x, y, s, w);
+const buecher = (x, y, L_) => L_.map(([b, h, f], i) => R(x - b / 2 + ((i * 7) % 11) - 5, y - L_.slice(0, i + 1).reduce((s, q) => s + q[1], 0), b, h, f, 3, 4)).join(""); // prettier-ignore
+
+const schritte = {
+  // Das Set mit sieben Pannen, 800 × 450
+  "set-pannen": () => { // prettier-ignore
+    const X = [];
+    X.push(`<rect width="800" height="450" fill="#e7d8c3"/>`);
+    X.push(P("M-5 356H805V455H-5Z", "#c98f55", 6), L("M0 392H800M0 424H800", 3, "#8f5f31"));
+    // 1 Fenster mit Sonne
+    X.push(P("M560 40L330 356H640L740 40Z", "#fff3a8", 0, S, 0.5), R(590, 26, 178, 142, "#bfe6fa", 4, 7), K(706, 74, 27, "#ffd21f", 4), L("M679 26V168M590 97H768", 7), G(P("M-30 10C-44 10 -44 -10 -26 -10C-22 -26 4 -26 8 -10C24 -12 26 10 10 10Z", "#fff", 3.5), 638, 66));
+    // 2 Hintergrund zu schmal: daneben sieht man das Regal
+    X.push(R(300, 96, 46, 262, "#8a5a33", 2, 5), ...[110, 176, 242, 306].map((y, i) => `${L(`M300 ${y + 44}H346`, 4)}${R(306, y + 8, 9, 34, ["#d3261b", "#1d7ca1", "#3aa01e", "#ffc629"][i], 1, 3)}${R(317, y + 12, 8, 30, "#f4efe2", 1, 3)}${R(328, y + 6, 10, 36, ["#7a3fa0", "#e0a01b", "#a5140d", "#1d7ca1"][i], 1, 3)}`));
+    X.push(P("M348 92H540V330L556 372H330L348 330Z", "#8fd0ee", 5), P("M348 250C400 232 470 262 540 240V330H348Z", "#8fcf6a", 4));
+    // Figur
+    X.push(knete(446, 306, 1, { arme: [-30, 40], blick: 1 }));
+    // 3 Hand im Bild
+    X.push(G(P("M150 30C96 8 54 -4 20 -2C2 0 -2 14 12 18L34 22C18 26 4 32 6 42C8 52 22 50 32 46C26 56 28 66 40 64C52 62 58 48 70 44C96 52 122 62 150 70Z", "#e7b48c", 5) + R(140, 20, 60, 60, "#d3261b", 6, 5), 484, 250));
+    // 4 wackliges Stativ: Handy lehnt an einer Tasse
+    X.push(R(92, 312, 58, 48, "#1d7ca1", 6, 5), P("M92 322C66 320 66 350 92 348", "none", 6), P("M104 312C108 304 102 300 106 292M124 312C128 304 122 300 126 292", "none", 3, "#8b969b"));
+    X.push(G(`${R(-62, -36, 124, 72, "#23292d", 9)}${R(-54, -28, 96, 56, "#8fd0ee", 3, 0)}${knete(-8, 6, 0.34)}${K(52, 0, 4, "#55636a", 0)}`, 150, 292, 1, -15));
+    X.push(L("M76 236Q84 222 100 222M226 306Q238 318 234 332", 4, "#a5140d"));
+    // 5 Akku leer
+    X.push(G(`${R(-16, -8, 30, 16, "#fff", 3, 3)}${R(-13, -5, 5, 10, "#d3261b", 1, 0)}${R(15, -4, 4, 8, S, 1, 0)}`, 176, 268, 0.9, -15));
+    // 6 Kabel hängt ins Bild
+    X.push(L("M420 -6C428 60 398 104 420 150C436 184 472 168 478 196", 9), L("M420 -6C428 60 398 104 420 150C436 184 472 168 478 196", 3.5, "#fff"), R(470, 194, 16, 22, "#fff", 3, 4));
+    // 7 Lampe hinter der Figur? Nein: Hek Tick sitzt auf der Tischkante und wackelt
+    X.push(G(kolibri(0, 0), 262, 318, 0.56), L("M214 350Q206 360 214 370M300 350Q310 360 302 370", 3.5, "#a5140d"));
+    // Lampe, die ist in Ordnung
+    X.push(G(`${L("M0 0V-150L-54 -196", 12)}${L("M0 0V-150L-54 -196", 5, "#c9d3d8")}${P("M-46 -222L-22 -190L-78 -166L-98 -206Z", "#ffc629")}${R(-34, -6, 68, 13, "#3c4a52", 4)}`, 716, 360));
+    return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450"><g stroke-linecap="round" stroke-linejoin="round">${X.join("")}</g></svg>\n`;
+  },
+  // So ist es richtig, mit Beschriftung
+  "set-gut": () => { // prettier-ignore
+    const X = [`<rect width="800" height="400" fill="#fdf6ec"/>`, P("M-5 306H805V405H-5Z", "#c98f55", 6), L("M0 342H800M0 372H800", 3, "#8f5f31")];
+    X.push(P("M382 60H640V280C640 320 620 330 600 334H352C372 318 382 300 382 270Z", "#8fd0ee", 5), P("M382 226C440 208 560 240 640 216V280C640 320 620 330 600 334H352C372 318 382 300 382 270Z", "#8fcf6a", 4));
+    X.push(knete(500, 262, 0.95, { arme: [-30, 46], blick: 0 }));
+    X.push(buecher(150, 312, [[120, 24, "#d3261b"], [104, 22, "#1d7ca1"], [112, 26, "#3aa01e"]]), G(`${R(-62, -40, 124, 76, "#23292d", 9)}${R(-54, -32, 100, 60, "#8fd0ee", 3, 0)}${knete(-4, 2, 0.36)}`, 150, 200), R(106, 234, 88, 9, "#ffd21f", 2, 3));
+    X.push(...[[84, 318], [196, 318], [356, 346], [606, 346]].map(([x, y]) => G(R(-20, -5, 40, 10, "#d94a8c", 1, 3), x, y, 1, x == 84 || x == 356 ? 0 : 90)));
+    X.push(G(`${P("M-86 -190L-282 -110L-226 34L-32 -158Z", "#fff3a8", 0, S, 0.6)}${L("M0 0V-150L-44 -186", 12)}${L("M0 0V-150L-44 -186", 5, "#c9d3d8")}${P("M-36 -212L-12 -180L-68 -156L-88 -196Z", "#ffc629")}${R(-34, -6, 68, 13, "#3c4a52", 4)}`, 720, 312));
+    const schild = (n, x, y) => K(x, y, 19, "#a5140d", 4) + wort(String(n), x, y, 17, "#fff");
+    X.push(schild(1, 150, 132), schild(2, 236, 318), schild(3, 704, 96), schild(4, 412, 92));
+    return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 400"><g stroke-linecap="round" stroke-linejoin="round">${X.join("")}</g></svg>\n`;
+  },
+  // Vier Techniken, je 390 × 220
+  "technik-knete": () => bildchen(`${DIELE2}${[0, 1, 2].map(i => O(knete(96 + i * 96, 132, 0.98, { arme: [[-34, 46], [10, 10], [46, -34]][i], beine: [[-6, 0], [0, 0], [0, 6]][i] }), i == 2 ? 1 : 0.42 + i * 0.16)).join("")}${G(P("M-30 0A30 20 0 1 1 30 0A30 20 0 1 1 -30 0Z", "#f0a01c") + P("M-10 -14A18 14 0 1 1 26 -14A18 14 0 1 1 -10 -14Z", "#1d7ca1"), 340, 184, 0.8)}`, "#e3edf0"), // prettier-ignore
+  "technik-lege": () => bildchen(`<rect width="390" height="220" fill="#ffe9a8"/>${P("M-5 168C90 130 250 190 395 150V225H-5Z", "#fff", 4)}${G(P("M-70 10C-60 -30 20 -40 44 -14C60 -34 76 -30 74 -10C72 8 56 12 46 10L50 48H38L28 18H-26L-34 48H-46L-44 16C-60 20 -74 24 -84 40C-88 22 -80 14 -70 10Z", "#23292d", 0), 190, 116, 1.15)}${[[134, 124], [226, 124]].map(([x, y]) => K(x, y, 5, "#ffe9a8", 2.5)).join("")}${G(schere, 320, 60, 1.05, 14)}${G(P("M0 0L26 -44L52 0Z", "#23292d", 0), 30, 160)}`, "#ffe9a8"), // prettier-ignore
+  "technik-bau": () => bildchen(`${DIELE2}${[[70, 150, "#d3261b"], [118, 150, "#ffc629"], [94, 120, "#1d7ca1"]].map(([x, y, f]) => G(`${R(-24, -15, 48, 30, f, 2, 4)}${R(-16, -23, 12, 8, f, 1, 4)}${R(5, -23, 12, 8, f, 1, 4)}`, x, y)).join("")}${G(`${[[-30, 24, 26, 28, "#a5140d"], [6, 24, 26, 28, "#a5140d"], [-36, -6, 74, 30, "#1d7ca1"], [-28, -32, 58, 26, "#3aa01e"], [-22, -64, 46, 32, "#ef8fb0"]].map(([x, y, b, h, f]) => R(x, y, b, h, f, 2, 4.5)).join("")}${R(-14, -72, 12, 8, "#ef8fb0", 1, 4)}${R(6, -72, 12, 8, "#ef8fb0", 1, 4)}${K(-9, -51, 5, "#fff", 2.5)}${K(11, -51, 5, "#fff", 2.5)}${K(-8, -50, 2.2, S, 0)}${K(12, -50, 2.2, S, 0)}${L("M-7 -40Q1 -35 9 -40", 3)}${R(-62, -2, 26, 14, "#ffc629", 2, 4)}${G(R(0, -14, 30, 14, "#ffc629", 2, 4), 38, 8, 1, -42)}`, 226, 116)}${G(`${R(-38, -20, 76, 30, "#3aa01e", 3, 4.5)}${K(-20, 14, 11, "#23292d", 3)}${K(20, 14, 11, "#23292d", 3)}${R(4, -40, 26, 20, "#bfe6fa", 2, 4)}`, 330, 146)}`, "#f3e6d2"), // prettier-ignore
+  "technik-pixi": () => bildchen(`${P("M-5 172H395V225H-5Z", "#8fcf6a", 5)}${G(kamera(0, 0, 0.62), 50, 104)}${[0, 1, 2].map(i => { const E = { id: 1, art: "figur", f: "strich", look: {}, keys: [neu({ x: 138 + i * 82, y: 154, b: 0.84, h: 0.84, c: ["#d3b3b1", "#bb7d78", "#a5140d"][i], pose: { aL: [64, 0.96, 1], aR: [-30, 0.96, 1], bL: [88, 0.99, -1], bR: [91, 0.99, -1], rumpf: -6 } })] }; return gruppe(T.eintrag(E, E.keys[0])); }).join("")}${L("M128 190H300M150 204H270", 4, "#5d8f45", ' stroke-dasharray="26 12"')}`, "#cfeefc"), // prettier-ignore
+  // Zwiebelhaut: das vorige Blatt scheint durch
+  zwiebelhaut: () => bildchen(`${R(70, 18, 250, 176, "#fff", 6, 6)}${L("M96 168H294", 4)}${ball(140, 148, 20, "#f6b9b1", 1, 1, 0.55)}${ball(190, 92, 20, "#ef8c80", 1, 1, 0.8)}${ball(244, 70, 20, "#e2432f")}${G(`${P("M0 0L14 -34L24 -30L10 4L-2 12Z", "#ffc629", 4)}${P("M14 -34L20 -50L32 -46L24 -30Z", "#1d7ca1", 4)}`, 262, 58, 1.25, 12)}`, "#ffe9a8"), // prettier-ignore
+  // Papier-Daumenkino bauen
+  "heft-bauen": () => bildchen(`${DIELE2}${[0, 1, 2, 3].map(i => G(R(-50, -32, 100, 64, "#fff", 2, 4) + L("M-50 -32", 0) + P("M-50 -32H-26V32H-50Z", "#eadfc6", 3) + ball(6 + i * 7, 14 - huepf(i / 3) * 24, 7), 74 + (i % 2) * 14, 62 + i * 24, 1, -6 + i * 4)).join("")}${pfeil(150, 104, 190, 104, 7)}${[4, 3, 2, 1, 0].map(i => R(212 + i * 3, 64 + i * 4, 120, 78, i ? "#f0e7d2" : "#fffdf4", 3, 4)).join("")}${P("M212 64H240V142H212Z", "#eadfc6", 3)}${ball(292, 104, 9)}${G(P("M-16 -26H16L10 8H-10Z", "#23292d", 4) + L("M-12 8C-26 30 -12 40 0 26C12 40 26 30 12 8", 4, "#8b969b"), 226, 58, 0.86, -90)}`, "#ffe9a8"), // prettier-ignore
+  // Zeitleiste mit Fachwörtern
+  zeitleiste: () => { // prettier-ignore
+    const X = [`<rect width="800" height="300" fill="#fff"/>`, R(0, 0, 800, 196, "#cfeaf8", 0, 0), P("M0 164C200 150 500 176 800 160V196H0Z", "#a9d98a", 0)];
+    for (let i = 0; i <= 6; i++) X.push(ball(190 + i * 88, 142 - 92 * huepf(i / 6), 24, "#e2432f", 1, 1, i % 6 ? 0.34 : 1));
+    X.push(R(0, 196, 800, 104, "#fff", 0, 0), L("M0 196H800", 5), R(0, 236, 800, 40, "#fff7d1", 0, 0), L("M126 216H780", 2.5, "#8a7a66"));
+    X.push(...[0, 1, 2, 3, 4, 5, 6].map(i => L(`M${190 + i * 88} 208V224`, 3, "#8a7a66")), R(190, 251, 528, 10, "#1d7ca1", 0, 0), raute(190, 256, 15), raute(718, 256, 15), wort("Ball", 82, 256, 17), L("M0 236H800M0 276H800", 2, "#d8cdbf"));
+    const schild = (n, x, y) => K(x, y, 18, "#a5140d", 4) + wort(String(n), x, y, 16, "#fff");
+    X.push(schild(1, 148, 104), schild(2, 454, 96), schild(3, 760, 216), schild(4, 32, 256));
+    return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 300"><g stroke-linecap="round" stroke-linejoin="round">${X.join("")}</g></svg>\n`;
+  },
+  // Ein Faultier mit seinen Drehpunkten
+  gelenke: () => { // prettier-ignore
+    const pose = { aR: [120, 0.8, -1], aL: [34, 0.9, 1], bL: [14, 0.95, 1], bR: [14, 0.95, 1], kopf: 8 };
+    const P_ = T.puppen.faultier;
+    const punkte = [...Object.values(P_.glieder).map(g => g.an), P_.hals, P_.dreh];
+    return bildchen(`${DIELE2}${G(faul("marion", 0, 0, 1, pose) + punkte.map(([x, y]) => K(x, y, 7.5, "#ffd21f", 3.5)).join(""), 130, 104, 0.86)}${G(`${L("M0 0L0 0", 0)}${[70, 100, 130, 150].map((w, i) => O(G(L("M0 0V-84", 21) + L("M0 0V-84", 12, "#b5946b") + K(0, -84, 9, "#f8edd2", 3.5), 0, 0, 1, 180 - w - 20), 0.25 + i * 0.25)).join("")}${K(0, 0, 9, "#ffd21f", 4)}${P("M34 -96A100 100 0 0 1 96 -30", "none", 5, "#a5140d")}${L("M84 -44L97 -28L110 -46", 5, "#a5140d")}`, 268, 138)}`, "#f6ead2");
+  },
+  "mappe-auf": () => svg("-80 -62 160 124", `${P("M-66 -40H-18L-8 -28H62V46H-66Z", "#c8231b")}${P("M-50 -14H76L62 46H-66Z", "#e2432f")}${G(P(blattform, "#63b148", 4), -18, 20, 0.8, -20)}`), // prettier-ignore
+  "mappe-neu": () => svg("-80 -62 160 124", `${P("M-66 -40H-18L-8 -28H62V46H-66Z", "#e2432f")}${G(P(blattform, "#63b148", 4), -44, 16, 0.8, -20)}${K(44, 30, 23, "#ffd21f")}${L("M44 18V42M32 30H56", 7)}`), // prettier-ignore
+};
+const DIELE2 = P("M-5 168H395V225H-5Z", "#c98f55") + L("M0 192H390", 3, "#8f5f31");
+function bildchen(inhalt, f) {
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 390 220"><g stroke-linecap="round" stroke-linejoin="round"><rect width="390" height="220" fill="${f}"/>${inhalt}</g></svg>\n`; // prettier-ignore
+}
+// Das Beispiel-Storyboard „Radierkrimi“, sechs Bilder 320 × 180
+const skizze = inhalt => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 180"><g stroke-linecap="round" stroke-linejoin="round"><rect width="320" height="180" fill="#fffdf6"/>${L("M0 140H320", 3)}${inhalt}</g></svg>\n`; // prettier-ignore
+const gummi = (x, y, w = 0, s = 1, angst) => G(`${R(-26, -14, 52, 28, "#fff", 3, 3.5)}${R(-8, -14, 34, 28, "#c9dbe6", 3, 3.5)}${K(-17, -4, 2.6, S, 0)}${L(angst ? "M-22 8Q-16 3 -11 8" : "M-22 4Q-16 10 -11 4", 2.6)}${L("M-16 14V24M14 14V24", 3)}`, x, y, s, w); // prettier-ignore
+const spitzer = (x, y, w = 0, s = 1) => G(`${P("M-20 -14H16L22 -6V14H-14L-20 8Z", "#f3b9b3", 3.5)}${P("M-13 -7H10L14 -2V6H-9Z", "#fff", 2.5)}${K(-12, 17, 4, "#fff", 3)}${K(12, 17, 4, "#fff", 3)}`, x, y, s, w); // prettier-ignore
+const board = [
+  () => skizze(`${R(28, 66, 92, 74, "#eadfc6", 10, 3.5)}${L("M28 88H120", 3)}${gummi(140, 116, -6)}${L("M172 96L190 88M174 112H194", 3)}`),
+  () => skizze(`${gummi(60, 116)}${P("M224 84H290L280 140H234Z", "#fff", 3.5)}${L("M232 100H284M236 116H280", 2.5)}${L("M96 100C130 60 170 60 206 88M206 88L192 86M206 88L202 74", 3, "#a5140d")}`), // prettier-ignore
+  () => skizze(`${gummi(80, 116, 0, 1, true)}${spitzer(204, 120, -12)}${L("M238 112H262M240 126H258M236 98H252", 3)}${wort("!", 80, 70, 26, "#a5140d")}`),
+  () => skizze(`${P("M0 0H78V140H0Z", "#eadfc6", 3.5)}${gummi(108, 116, 6, 1, true)}${spitzer(188, 112, 0, 1.5)}${L("M128 60Q132 52 128 44M116 62Q112 54 116 46", 3)}`), // prettier-ignore
+  () => skizze(`${gummi(104, 116, -8)}${spitzer(152, 120, -8)}${P("M196 34C196 14 276 14 276 36C276 58 214 58 208 54L196 64L200 50C197 46 196 40 196 34Z", "#fff", 3.5)}${wort("Fang mich!", 236, 36, 8)}`), // prettier-ignore
+  () => skizze(`${spitzer(214, 120, -10)}${gummi(140, 110, -10)}${L("M90 104H62M94 120H70M92 90H74", 3)}${G(P(T.text(T.formpfad("herz")), "#e2432f", 9), 180, 58, 0.24)}`),
+];
+// QR-Code für das Handy. Gerechnet wird er mit Python und OpenCV
+const qr = adresse => {
+  const q = "import cv2,sys;m=cv2.QRCodeEncoder.create().encode(sys.argv[1]);n=len(m);print(n,''.join(f'M{x} {y}h1v1h-1z' for y in range(n) for x in range(n) if m[y][x]<128),sep='|')";
+  const [n, d] = require("child_process").execFileSync("python3", ["-c", q, adresse], { encoding: "utf8" }).trim().split("|");
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="-2 -2 ${+n + 4} ${+n + 4}" shape-rendering="crispEdges"><path d="M-2 -2h${+n + 4}v${+n + 4}h-${+n + 4}z" fill="#fff"/><path d="${d}"/></svg>\n`;
+}; // prettier-ignore
+if (will("schritte")) {
+  schreib("bilder/palast/qr-trickstudio.svg", qr("https://www.herrberglehner.de/trickstudio.html#stopmotion"));
+  for (const n in schritte) schreib(`bilder/palast/${n}.svg`, schritte[n]());
+  board.forEach((f, i) => schreib(`bilder/palast/board-${i + 1}.svg`, f()));
 }
 
 module.exports = { faul, hand, kolibri, LEUTE, NAMEN };

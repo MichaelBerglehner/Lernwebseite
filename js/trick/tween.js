@@ -240,6 +240,35 @@ const TWEEN = (() => {
     }
     return z;
   };
+  /* Text → Umriss der Buchstaben, Mitte bei 0 | 0, Großbuchstaben etwa 90 hoch. Die Schriften kommen aus buchstaben.js */
+  function textpfad(t, schrift = "poppins") {
+    const Z = ALLES.schriften?.[schrift] || ALLES.schriften?.poppins;
+    if (!Z) return "";
+    const P = [];
+    let x = 0;
+    for (const c of t) {
+      const [breit, d] = Z.z[c] || Z.z[" "];
+      if (d) P.push(...setze(lies(d), [0.13, 0, 0, 0.13, x, 0]));
+      x += breit * 0.13;
+    }
+    return text(setze(P, [1, 0, 0, 1, -x / 2, Z.gross * 0.065]));
+  }
+  /* Aus kurzen Angaben ein vollständiges Werk machen: Bei Schlüsselbildern genügt, was sich gegenüber dem vorigen ändert */
+  function werk(q) {
+    const W = JSON.parse(JSON.stringify({ dauer: 3, fps: 25, grund: "himmel", ebenen: [], ...q }));
+    W.ebenen = W.ebenen.map((E, i) => {
+      const e = { id: i + 1, art: "form", n: "Objekt", ...E };
+      if (e.art == "text" && !e.pfad) e.pfad = textpfad(e.text || "Text", e.schrift);
+      let war = e.art == "figur" ? { pose: {}, c: puppen[e.f]?.farbe } : {};
+      e.keys = (e.keys?.length ? e.keys : [{}]).map(k => {
+        const { g, z, ...rest } = k; // Bogen und Übergang gelten nur für ein Stück
+        war = { ...war, ...rest };
+        return neu({ ...war, ...(z ? { z } : {}), ...(g ? { g } : {}) });
+      });
+      return e;
+    });
+    return W;
+  }
   // Zwischen welchen Schlüsselbildern liegt t? [Nummer, Anteil der Zeit]
   function wo(E, t) {
     const K = E.keys;
@@ -420,9 +449,10 @@ const TWEEN = (() => {
     return huelle(dazu + alles, b, h, kasten ? ` ${kasten}` : "");
   }
 
-  return {
+  const ALLES = {
     B, H, S, FORMEN, ZUEGE, GRUND, puppen, kulissen, lies, text, setze, mal, lage, punkt, umriss, ring, vieleck, flaeche, formpfad,
-    zug, neu, misch, farbe, haltung, wo, wert, teile, eintrag, liste, gruppe, innen, huelle, svg, spur, male, film,
+    zug, neu, werk, textpfad, misch, farbe, haltung, wo, wert, teile, eintrag, liste, gruppe, innen, huelle, svg, spur, male, film,
   }; // prettier-ignore
+  return ALLES;
 })();
 if (typeof module != "undefined") module.exports = TWEEN;

@@ -150,7 +150,7 @@
           .join(
             "",
           )}</select></div><div class="sm-reihe">${malt ? knopf("drucken", "", "Zum Ausdrucken") : knopf("bilder", "laden", "Einzelbilder")}</div></div>
-        <div class="sm-gruppe"><h4>Später weitermachen</h4><div class="sm-reihe">${knopf("projekt", "laden", "Projekt sichern")}<label class="sm-datei"><input type="file">${symbol("ordner")}<span>Projekt öffnen</span></label></div>${w.d.probefilm ? "" : `<label class="sm-hin"><input type="checkbox" data-e="merken"${TRICKSTAND.merkt() ? " checked" : ""}> Auf diesem Gerät merken. Nur auf deinem eigenen!</label>`}</div>
+        <div class="sm-gruppe"><h4>Später weitermachen</h4><div class="sm-reihe">${knopf("projekt", "laden", "Projekt sichern")}<label class="sm-datei"><input type="file">${symbol("ordner")}<span>Projekt öffnen</span></label></div>${!w.d.projekt ? "" : `<label class="sm-hin"><input type="checkbox" data-e="merken"${TRICKSTAND.merkt() ? " checked" : ""}> Auf diesem Gerät merken. Nur auf deinem eigenen!</label>`}</div>
         <ul class="sm-fertig"></ul><div class="sm-balken" hidden><span></span><progress max="1"></progress></div>`;
       el.onchange = async e => {
         const t = e.target;

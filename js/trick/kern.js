@@ -328,7 +328,10 @@ const TRICK = (() => {
           z[a + i] += y[v + i] * K.laut * Math.min(1, i / 300, (l - i) / weich);
       }
     }
-    for (const z of aus) for (let i = 0; i < n; i++) z[i] = Math.max(-1, Math.min(1, z[i]));
+    // Wird es zusammen zu laut, alles gleichmäßig leiser stellen. Sonst knackt es
+    let spitze = 1;
+    for (const z of aus) for (let i = 0; i < n; i++) spitze = Math.max(spitze, Math.abs(z[i]));
+    if (spitze > 1) for (const z of aus) for (let i = 0; i < n; i++) z[i] *= 0.97 / spitze;
     return aus;
   }
 

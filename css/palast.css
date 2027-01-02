@@ -1,0 +1,1086 @@
+/* Filmpalast: Übersicht von Modul 2.8.2 (Klassen as-) und die Spiele dazu (Klassen fw-, js/werkzeuge/werkzeuge-2-8-2.js und
+   -teil-2.js). Das gemeinsame Gerüst steht in geschichten.css und spielkasten.css, das Trickstudio in trick.css. */
+.palast {
+  --hell: #fdeee0;
+  --rand: #a5140d;
+}
+
+/* ---------- Der Baum ----------
+   Breit 1600 x 900, am Handy 900 x 1860. Jedes Faultier bringt zwei Stellen mit: --x und --y für das breite Bild, --a und --b für
+   das hohe. Gemeint ist die Mitte des Rumpfs. */
+.as-rahmen {
+  container: palast / inline-size;
+}
+.as-baum {
+  position: relative;
+  aspect-ratio: 1600/900;
+  overflow: hidden;
+  background: #dff1cf url(../bilder/palast/baum.svg) 50% / 100% 100% no-repeat;
+}
+.as-film {
+  position: absolute;
+  top: var(--y);
+  left: var(--x);
+  width: var(--g);
+}
+.inhalt .as-wer,
+.palast .as-wer {
+  position: absolute;
+  top: var(--y);
+  left: var(--x);
+  width: 16.5%;
+  color: #11181b;
+  text-decoration: none;
+  /* Die Mitte des Rumpfs liegt im Bild bei 50 % und 53 % */
+  transform: translate(-50%, -53%);
+}
+.as-wer img {
+  display: block;
+  width: 100%;
+  filter: grayscale(1) contrast(0.8) brightness(1.15);
+  transition: transform 0.25s;
+}
+.as-wer.da img {
+  filter: none;
+}
+.as-wer.hier img {
+  filter: grayscale(0.25) drop-shadow(0 0 5px #fff) drop-shadow(0 0 9px #ffd21f);
+}
+.as-wer:hover img {
+  transform: scale(1.06);
+}
+.as-wer:focus-visible {
+  outline: 4px solid #e08a00;
+  border-radius: 14px;
+}
+/* Die Nummer sitzt auf dem Bauch, die meisten tragen sonst nichts darunter */
+.as-wer b {
+  position: absolute;
+  top: 73%;
+  left: 62%;
+  display: grid;
+  place-items: center;
+  width: 2.6em;
+  aspect-ratio: 1;
+  border: 0.18em solid #11181b;
+  border-radius: 50%;
+  background: #fff;
+  font:
+    700 max(9.5px, 1.05cqw) / 1 Poppins,
+    sans-serif;
+}
+.as-wer.da b {
+  background: #ffd21f;
+}
+.as-wer.hier b {
+  background: #a5140d;
+  color: #fff;
+}
+.inhalt .as-ab,
+.palast .as-ab {
+  position: absolute;
+  z-index: 3;
+  bottom: 3.5%;
+  left: 50%;
+  min-height: 0;
+  padding: 0.55cqw 2.4cqw;
+  border: max(2.5px, 0.3cqw) solid var(--ink);
+  border-radius: 6cqw;
+  background: #a5140d;
+  color: #fff;
+  font:
+    700 max(15px, 1.9cqw) / 1.3 Poppins,
+    sans-serif;
+  transform: translateX(-50%);
+  cursor: pointer;
+}
+.palast .as-ab:hover {
+  background: #c52d18;
+}
+.palast .as-ab:focus-visible {
+  outline: 4px solid #e08a00;
+  outline-offset: 2px;
+}
+@container palast (max-width: 640px) {
+  .as-baum {
+    aspect-ratio: 900/1860;
+    background-image: url(../bilder/palast/baum-hoch.svg);
+  }
+  .as-film {
+    top: var(--b);
+    left: var(--a);
+    width: var(--k);
+  }
+  .inhalt .as-wer,
+  .palast .as-wer {
+    top: var(--b);
+    left: var(--a);
+    width: 36.7%;
+  }
+  .as-wer b {
+    font-size: max(10px, 2.4cqw);
+  }
+  .inhalt .as-ab,
+  .palast .as-ab {
+    bottom: 1%;
+    left: 81%;
+    padding: 1.6cqw 3.4cqw;
+  }
+}
+.as-rede {
+  display: grid;
+  grid-template-columns: 84px minmax(0, 1fr);
+  gap: 16px;
+  align-items: center;
+  min-height: 92px;
+  padding: 6px 20px;
+  border-top: 4px solid var(--ink);
+  background: #fff3c4;
+}
+.as-rede img {
+  display: block;
+  width: 84px;
+  height: 84px;
+  object-fit: contain;
+}
+.palast .as-rede p {
+  max-width: none;
+  margin: 0;
+  font-size: 18.5px;
+  line-height: 1.42;
+}
+.palast h3 em {
+  color: #2c8217;
+  font-style: normal;
+}
+.as-dazu h4 {
+  margin: 0 0 8px;
+}
+.palast .as-dazu ul {
+  margin: 0 0 14px;
+  padding-left: 22px;
+}
+.palast .as-dazu li {
+  margin: 0 0 4px;
+}
+.palast.ge-ende figure img {
+  width: min(300px, 100%);
+  margin: auto;
+}
+
+/* ---------- Premiere ---------- */
+.as-premiere {
+  width: min(1060px, 97vw, calc((100vh - 130px) * 16 / 9));
+  max-width: none;
+  max-height: 97vh;
+  margin: auto;
+  padding: 12px;
+  border: 4px solid var(--ink);
+  border-radius: 18px;
+  background: #fff;
+}
+.as-premiere::backdrop {
+  background: rgb(0 0 0 / 82%);
+}
+.as-saal {
+  position: relative;
+  container: saal / inline-size;
+  aspect-ratio: 16/9;
+  overflow: hidden;
+  border: 4px solid var(--ink);
+  border-radius: 10px;
+  background: #11181b;
+}
+.as-schirm,
+.as-schirm canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.as-tafel {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  height: 100%;
+  padding: 2cqw 3cqw 2.6cqw;
+  background: radial-gradient(circle at 50% 44%, #fff 0 20%, #ffe9a8 46%, #e6b95c 100%);
+}
+.as-tafel img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.as-premiere .as-tafel p {
+  grid-row: 2;
+  max-width: none;
+  margin: 0;
+  font-size: max(14px, 2.7cqw);
+  line-height: 1.3;
+  text-align: center;
+}
+.as-tafel b {
+  display: block;
+  font-size: 1.7em;
+  line-height: 1.15;
+}
+.as-tafel:not(:has(img)) {
+  align-content: center;
+}
+.as-links,
+.as-rechts {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 51%;
+  background: repeating-linear-gradient(90deg, #b3231a 0 2.6cqw, #8c130d 2.6cqw 3.4cqw, #c8362a 3.4cqw 5cqw);
+  transition: transform 1.6s ease-in-out;
+}
+.as-links {
+  left: 0;
+  border-right: 3px solid #5d0b07;
+}
+.as-rechts {
+  right: 0;
+  border-left: 3px solid #5d0b07;
+}
+.auf .as-links {
+  transform: translateX(-93%);
+}
+.auf .as-rechts {
+  transform: translateX(93%);
+}
+
+/* ================= Spiele ================= */
+.f28 {
+  --pult: #fdf6ec;
+}
+.f28 .fw-auftrag {
+  margin: 0 0 10px;
+  font-size: 18px;
+  line-height: 1.45;
+}
+.f28 .fw-auftrag small {
+  display: block;
+  color: #7a3a10;
+  font-weight: 700;
+  font-size: 14px;
+}
+.fw-pult {
+  display: grid;
+  align-content: start;
+  gap: 11px;
+  padding: 13px 16px;
+  border: var(--rand);
+  border-radius: 14px;
+  background: var(--pult);
+}
+.f28 .fw-pult .fw-auftrag {
+  margin: 0;
+}
+.fw-pult label {
+  display: grid;
+  gap: 3px;
+  font-weight: 600;
+  font-size: 15.5px;
+}
+.f28 input[type="range"] {
+  width: 100%;
+  height: 32px;
+  accent-color: #a5140d;
+}
+.inhalt .f28 .fw-los {
+  justify-self: start;
+  min-height: 46px;
+  padding: 6px 20px;
+  border: var(--rand);
+  border-radius: 12px;
+  background: #a5140d;
+  color: #fff;
+  font:
+    700 17px/1.3 Poppins,
+    sans-serif;
+}
+.inhalt .f28 .fw-los:hover:not(:disabled) {
+  background: #7f100b;
+}
+.inhalt .f28 .fw-los:disabled {
+  opacity: 0.45;
+}
+.fw-warten {
+  padding: 40px 0;
+  text-align: center;
+}
+
+/* Kleine Leinwand mit Pausenknopf */
+.fw-kino {
+  position: relative;
+  overflow: hidden;
+  border: var(--rand);
+  border-radius: 10px;
+  background: #fff;
+}
+.fw-kino canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.inhalt .f28 .fw-halt {
+  position: absolute;
+  right: 6px;
+  bottom: 6px;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  min-height: 36px;
+  padding: 0;
+  border: 2px solid #fff;
+  border-radius: 50%;
+  background: rgb(17 24 27 / 62%);
+}
+.fw-halt svg {
+  width: 17px;
+  height: 17px;
+  fill: #fff;
+}
+.fw-kino.steht .fw-halt {
+  background: #a5140d !important;
+}
+.fw-wackel {
+  animation: fw-wackel 0.4s;
+}
+@keyframes fw-wackel {
+  25% {
+    transform: translateX(-7px);
+  }
+  75% {
+    transform: translateX(7px);
+  }
+}
+
+/* Filme nebeneinander */
+.fw-schau {
+  display: grid;
+  grid-template-columns: repeat(var(--n), minmax(0, 1fr));
+  gap: 14px;
+}
+.fw-schau figure,
+.fw-paare figure {
+  margin: 0;
+}
+.fw-schau figcaption {
+  padding-top: 7px;
+  font-size: 16.5px;
+  line-height: 1.4;
+}
+.fw-schau b {
+  display: block;
+}
+.f28 .fw-tempo {
+  margin: 10px 0 0;
+}
+.inhalt .f28 :is(.fw-tempo button, .fw-lupe) {
+  min-height: 40px;
+  padding: 4px 16px;
+  border: 2.5px solid var(--ink);
+  border-radius: 10px;
+  background: #fff;
+  font:
+    700 15.5px/1.3 Poppins,
+    sans-serif;
+}
+.inhalt .f28 [aria-pressed="true"] {
+  background: #ffd21f !important;
+}
+
+/* Zweispaltig: links der Film, rechts das Pult */
+.fw-rate,
+.fw-schleife,
+.fw-pause,
+.fw-kulisse,
+.fw-ebenen {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+  gap: 16px;
+  align-items: start;
+}
+.fw-fps b {
+  display: inline-block;
+  min-width: 1.3em;
+  font-size: 34px;
+  line-height: 1;
+  text-align: right;
+}
+
+/* Bildersalat */
+.fw-salat {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 31%;
+  gap: 14px;
+  align-items: center;
+}
+.fw-haufen,
+.fw-streifen {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.fw-streifen {
+  flex-wrap: nowrap;
+  margin-top: 12px;
+  padding: 12px 10px;
+  border-radius: 6px;
+  background:
+    radial-gradient(circle at 8px 5px, #fff 2.3px, transparent 3px) 0 0 / 16px 9px repeat-x,
+    radial-gradient(circle at 8px 5px, #fff 2.3px, transparent 3px) 0 100% / 16px 9px repeat-x,
+    #23292d;
+}
+.inhalt .f28 :is(.fw-haufen, .fw-streifen) button,
+.fw-loch {
+  flex: 0 1 calc(25% - 6px);
+  min-width: 0;
+  min-height: 0;
+  padding: 0;
+  aspect-ratio: 16/9;
+  overflow: hidden;
+  border: 2.5px solid var(--ink);
+  border-radius: 8px;
+  background: #fff;
+}
+.fw-haufen canvas,
+.fw-streifen canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.inhalt .f28 .fw-haufen button:hover {
+  border-color: #e08a00;
+  box-shadow: 0 0 0 2px #e08a00;
+}
+.fw-loch {
+  display: grid;
+  place-items: center;
+  border-style: dashed;
+  border-color: #9aa7ad;
+  background: none;
+  color: #9aa7ad;
+  font-style: normal;
+  font-weight: 700;
+}
+.inhalt .f28 .fw-streifen button,
+.fw-streifen .fw-loch {
+  flex: 1 1 0;
+  border-color: #6b7a82;
+}
+
+/* Abstände */
+.fw-abstand svg {
+  display: block;
+  width: 100%;
+  border: var(--rand);
+  border-radius: 12px 12px 0 0;
+  background: #fff;
+  touch-action: none;
+  user-select: none;
+}
+.fw-abstand .fw-kino {
+  border-top: 0;
+  border-radius: 0 0 12px 12px;
+}
+.fw-abstand .linie {
+  fill: none;
+  stroke: #c9bba8;
+  stroke-width: 3;
+  stroke-dasharray: 4 8;
+}
+.fw-abstand g path {
+  stroke: #11181b;
+  stroke-width: 4;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+.fw-abstand .fest path {
+  opacity: 0.45;
+}
+.fw-abstand [data-i] {
+  cursor: ew-resize;
+}
+.fw-abstand [data-i]:focus-visible {
+  outline: 4px solid #e08a00;
+}
+.fw-abstand text {
+  font:
+    700 19px Poppins,
+    sans-serif;
+  text-anchor: middle;
+}
+.fw-abstand .masse path {
+  stroke: #a5140d;
+  stroke-width: 3;
+}
+.fw-abstand .masse text {
+  fill: #a5140d;
+}
+
+/* Schleife */
+.fw-band {
+  display: flex;
+  gap: 2px;
+  margin-top: 12px;
+  padding: 9px 6px;
+  border-radius: 6px;
+  background: #23292d;
+}
+.fw-band canvas {
+  flex: 1 1 0;
+  min-width: 0;
+  height: auto;
+  aspect-ratio: 16/10;
+  object-fit: cover;
+  opacity: 0.35;
+}
+.fw-band .an {
+  outline: 2px solid #ffd21f;
+  opacity: 1;
+}
+.fw-sprung {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 600;
+}
+.fw-sprung i,
+.fw-lacher i,
+.fw-waage i {
+  position: relative;
+  flex: 1;
+  height: 18px;
+  overflow: hidden;
+  border: 2.5px solid var(--ink);
+  border-radius: 9px;
+  background: #fff;
+}
+:is(.fw-sprung, .fw-lacher, .fw-waage) i::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: var(--w, 0);
+  background: #d9452f;
+  transition: width 0.3s;
+}
+.fw-sprung.gut i::before {
+  min-width: 7px;
+  background: #6bbf3a;
+}
+
+/* GIF-Presse */
+.fw-presse {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+  gap: 16px;
+  align-items: start;
+}
+.fw-gif {
+  position: relative;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 16/10;
+  border: var(--rand);
+  border-radius: 12px;
+  background: #e9e2d8;
+}
+.fw-gif img {
+  max-width: 100%;
+  max-height: 100%;
+}
+.f28 .fw-rechnet {
+  position: absolute;
+  margin: 0;
+  padding: 3px 14px;
+  border-radius: 20px;
+  background: #11181b;
+  color: #fff;
+  font-weight: 700;
+}
+.fw-wahl {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px;
+}
+.fw-wahl span {
+  flex: 1 1 100%;
+  font-weight: 600;
+  font-size: 15px;
+}
+.inhalt .f28 .fw-wahl button {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 36px;
+  padding: 2px 10px;
+  border: 2.5px solid var(--ink);
+  border-radius: 9px;
+  background: #fff;
+  font:
+    700 15px/1.25 Poppins,
+    sans-serif;
+}
+.fw-wahl button i {
+  width: 18px;
+  height: 18px;
+  border: 1.5px solid var(--ink);
+  border-radius: 5px;
+}
+.fw-waage {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.fw-waage i::before {
+  background: #6bbf3a;
+}
+.fw-waage.viel i::before {
+  background: #d9452f;
+}
+.fw-waage i::after {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 80%;
+  width: 2.5px;
+  background: var(--ink);
+}
+
+/* Pannen am Set */
+.fw-set {
+  display: grid;
+  grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
+  gap: 16px;
+  align-items: start;
+}
+.fw-bild {
+  position: relative;
+  overflow: hidden;
+  border: var(--rand);
+  border-radius: 12px;
+}
+.fw-bild img {
+  display: block;
+  width: 100%;
+}
+.inhalt .f28 .fw-bild button {
+  position: absolute;
+  top: var(--y);
+  left: var(--x);
+  width: var(--r);
+  min-height: 0;
+  aspect-ratio: 1;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  transform: translate(-50%, -50%);
+}
+.inhalt .f28 .fw-bild .da {
+  border: 4px solid #a5140d;
+  background: rgb(255 210 31 / 30%);
+  color: #a5140d;
+  font:
+    700 24px/1 Poppins,
+    sans-serif;
+}
+.fw-funde {
+  display: grid;
+  gap: 5px;
+  margin: 0;
+  padding: 0 0 0 26px;
+  font-size: 15px;
+  line-height: 1.35;
+}
+
+/* Ideenautomat */
+.fw-automat {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  padding: 16px;
+  border: 4px solid var(--ink);
+  border-radius: 18px;
+  background: #a5140d;
+}
+.fw-automat section {
+  display: grid;
+  gap: 9px;
+  justify-items: center;
+}
+.fw-automat h4 {
+  margin: 0;
+  color: #ffd21f;
+}
+.f28 .fw-walze {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  min-height: 118px;
+  margin: 0;
+  padding: 8px 10px;
+  border: 4px solid var(--ink);
+  border-radius: 12px;
+  background: linear-gradient(#cfc6b8, #fff 26%, #fff 74%, #cfc6b8);
+  font-weight: 700;
+  font-size: 19px;
+  line-height: 1.35;
+  text-align: center;
+}
+.fw-walze.dreht {
+  color: #8a7a66;
+  filter: blur(1.2px);
+}
+.inhalt .f28 .fw-automat button {
+  min-height: 38px;
+  padding: 3px 18px;
+  border: 2.5px solid var(--ink);
+  border-radius: 10px;
+  background: #fff;
+}
+.f28 .fw-hebel {
+  margin: 14px 0 0;
+}
+
+/* Kulisse */
+.fw-sucher svg {
+  display: block;
+  width: 100%;
+  border: var(--rand);
+  border-radius: 12px;
+  background: #11181b;
+}
+
+/* Pausen */
+.fw-pause {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 0.9fr);
+  align-items: center;
+}
+.fw-lacher {
+  display: grid;
+  gap: 9px;
+  font-weight: 700;
+}
+.fw-lacher i::before {
+  background: #ffb52e;
+}
+.fw-takte {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 9px;
+  margin-top: 12px;
+}
+.fw-takte canvas {
+  display: block;
+  width: 100%;
+  border: 2.5px solid var(--ink);
+  border-radius: 8px;
+}
+.f28 .fw-takte p {
+  margin: 4px 0;
+  font-size: 14.5px;
+  line-height: 1.3;
+  text-align: center;
+}
+.fw-takte span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font-size: 14px;
+}
+.fw-takte b {
+  font-size: 18px;
+}
+.inhalt .f28 .fw-takte button {
+  width: 34px;
+  min-height: 34px;
+  padding: 0;
+  border: 2.5px solid var(--ink);
+  border-radius: 9px;
+  background: #fff;
+  font-size: 19px;
+  line-height: 1;
+}
+
+/* Zwischenbilder */
+.fw-strecke {
+  display: block;
+  width: 100%;
+  border: var(--rand);
+  border-radius: 12px;
+  background: #fff;
+}
+.fw-strecke text {
+  font:
+    700 22px Poppins,
+    sans-serif;
+  text-anchor: middle;
+}
+.fw-werte {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 9px;
+  margin-top: 12px;
+}
+.fw-werte :is(span, label) {
+  display: grid;
+  justify-items: center;
+  gap: 2px;
+}
+.fw-werte small {
+  font-weight: 600;
+  font-size: 13.5px;
+}
+.fw-werte span b {
+  display: grid;
+  place-items: center;
+  min-width: 74px;
+  min-height: 48px;
+  padding: 0 10px;
+  border-radius: 10px;
+  background: #ffd21f;
+  font-size: 18px;
+}
+.inhalt .f28 .fw-werte input {
+  width: 84px;
+  min-height: 48px;
+  padding: 2px 6px;
+  border: var(--rand);
+  border-radius: 10px;
+  font:
+    700 18px Poppins,
+    sans-serif;
+  text-align: center;
+}
+.inhalt .f28 .fw-werte .falsch {
+  border-color: #c8231b;
+  background: #fdeadd;
+}
+
+/* Filme zuordnen */
+.fw-paare {
+  display: grid;
+  grid-template-columns: repeat(var(--n), minmax(0, 1fr));
+  gap: 10px;
+}
+.fw-paare figure {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  border-radius: 12px;
+}
+.fw-paare .hier {
+  outline: 5px solid #e08a00;
+}
+.fw-paare figcaption {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 42px;
+  padding: 3px 4px;
+  font-weight: 700;
+  font-size: 15.5px;
+  line-height: 1.25;
+}
+.inhalt .f28 .fw-paare figcaption button {
+  min-height: 32px;
+  padding: 2px 10px;
+  border: 2px solid var(--ink);
+  border-radius: 8px;
+  background: #fff;
+  font-size: 14.5px;
+}
+.fw-paare .da figcaption button {
+  visibility: hidden;
+  width: 0;
+  padding: 0;
+}
+.fw-paare .da .fw-kino {
+  border-color: #2c8217;
+}
+.fw-paare span svg {
+  width: 46px;
+  height: 46px;
+}
+:is(.fw-paare span, .fw-karten) svg {
+  overflow: visible;
+  fill: none;
+  stroke: #a5140d;
+  stroke-width: 7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+:is(.fw-paare span, .fw-karten) .achse {
+  stroke: #9aa7ad;
+  stroke-width: 4;
+}
+.fw-karten {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+  margin-top: 11px;
+}
+.inhalt .f28 .fw-karten [data-k] {
+  min-height: 46px;
+  padding: 6px 15px;
+  border: var(--rand);
+  border-radius: 12px;
+  background: #fff;
+  font:
+    700 16.5px/1.3 Poppins,
+    sans-serif;
+}
+.inhalt .f28 .fw-karten [data-k]:hover:not(:disabled) {
+  background: #ffe98a;
+}
+.inhalt .f28 .fw-karten [data-k]:disabled {
+  opacity: 0.3;
+}
+.inhalt .f28 .kurven [data-k] {
+  width: 92px;
+  padding: 9px;
+}
+.fw-karten .fw-lupe {
+  align-self: center;
+  margin-left: auto;
+}
+
+/* Parallaxe */
+.fw-ebenen label {
+  grid-template-columns: 116px minmax(0, 1fr) 34px;
+  align-items: center;
+}
+.fw-ebenen label b {
+  text-align: right;
+}
+
+/* SVG-Code */
+.fw-code {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  gap: 14px;
+}
+.inhalt .f28 .fw-code textarea {
+  width: 100%;
+  min-height: 236px;
+  padding: 12px 14px;
+  border: var(--rand);
+  border-radius: 12px;
+  background: #23292d;
+  color: #f2f5f6;
+  font:
+    500 15.5px/1.6 Consolas,
+    "Courier New",
+    monospace;
+  white-space: pre;
+  overflow: auto;
+  resize: vertical;
+}
+.fw-ansicht {
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  border: var(--rand);
+  border-radius: 12px;
+  background: #fff;
+}
+.fw-ansicht svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.fw-ansicht.kaputt {
+  border-color: #c8231b;
+  opacity: 0.5;
+}
+.f28 .ziele {
+  margin: 10px 0 0;
+}
+
+/* Filmverleih */
+.fw-kunde {
+  display: grid;
+  grid-template-columns: 130px minmax(0, 1fr);
+  gap: 18px;
+  align-items: center;
+  margin-bottom: 14px;
+}
+.fw-kunde img {
+  width: 130px;
+  height: 128px;
+  object-fit: contain;
+}
+.f28 .fw-kunde p {
+  margin: 0;
+  padding: 14px 18px;
+  border: var(--rand);
+  border-radius: 16px;
+  background: #fff;
+  font-size: 18px;
+  line-height: 1.45;
+}
+.inhalt .fw-formate button {
+  flex: 1 1 150px;
+  display: grid;
+  justify-items: center;
+  text-align: center;
+}
+.fw-formate small {
+  font-weight: 500;
+  font-size: 13.5px;
+}
+
+/* ---------- Schmale Spalten ---------- */
+@container spiel (max-width: 620px) {
+  .fw-rate,
+  .fw-schleife,
+  .fw-pause,
+  .fw-kulisse,
+  .fw-ebenen,
+  .fw-presse,
+  .fw-set,
+  .fw-code,
+  .fw-salat {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .fw-schau {
+    grid-template-columns: repeat(min(2, var(--n)), minmax(0, 1fr));
+  }
+  .fw-paare {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .fw-streifen {
+    flex-wrap: wrap;
+  }
+  .inhalt .f28 .fw-streifen button,
+  .fw-streifen .fw-loch {
+    flex: 0 1 calc(33% - 6px);
+  }
+  .fw-takte {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .fw-automat {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .f28 .fw-walze {
+    min-height: 58px;
+  }
+  .fw-kunde {
+    grid-template-columns: 84px minmax(0, 1fr);
+    gap: 10px;
+  }
+  .fw-kunde img {
+    width: 84px;
+    height: 84px;
+  }
+}
+@container spiel (max-width: 420px) {
+  .fw-schau {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
