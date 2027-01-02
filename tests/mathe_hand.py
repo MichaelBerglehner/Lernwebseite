@@ -533,7 +533,7 @@ def rechnungen(h, K, FALSCH=(), mindestens=100):
         t = re.sub(r"<br>", " ", re.sub(r"\[\[([^|\]]*)\|.*?\]\]", r"\1", t))
         t = re.sub(r"<[^>]*>|\{[bgp]:|\}", "", t).replace("&lt;", "<")
         h.soll(not re.search(r"\d \d{3}(?!\d)", t), f"große Zahl kann umbrechen: {t[:90]}")
-        t = re.sub(r"(?<=\d)\u00a0(?=\d{3})", "\u202f", t)
+        t = re.sub(r"(?<=\d)\u00a0(?=\d{3})", "\u202f", t).replace("\u00a0", " ")
         t = t.replace("°", "")
         if not re.search(r"\d[ \u00a0]m\b", t):  # Meter und Zentimeter in einer Zeile: Dann wird umgerechnet, nicht gleichgesetzt
             t = re.sub(r"(?<=\d)[ \u00a0]cm\b", "", t)

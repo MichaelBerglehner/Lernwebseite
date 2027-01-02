@@ -686,6 +686,18 @@
   stroke-width: 2.5;
 }
 /* Haus der Vierecke im Hefteintrag */
+/* Haus der Vierecke: Auf dem Handy steht der Name unter der Form, damit man ihn lesen kann */
+.mg-haus.schmal {
+  display: none;
+}
+@media (max-width: 599px) {
+  .mg-haus {
+    display: none;
+  }
+  .mg-haus.schmal {
+    display: block;
+  }
+}
 .mg-hauswand {
   fill: #f4ecdb;
   stroke: #b79f74;

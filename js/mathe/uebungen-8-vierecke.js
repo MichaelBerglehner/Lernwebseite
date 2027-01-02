@@ -95,13 +95,12 @@
     const γ = z(min, max);
     return [α, β, γ, 360 - α - β - γ];
   };
-  // Viereck mit genau diesen Winkeln
-  const ausWinkeln = ([α, β, γ]) =>
-    bis(
-      () => vierecke({ a: z(8, 13) / 2, b: z(7, 12) / 2, α, β, γ }).V[0],
-      E => !!E && SEITEN.every(s => stuecke(E)[s] > 2.2 && stuecke(E)[s] < 9),
-      400,
-    );
+  // Viereck mit genau diesen Winkeln. Manche Winkel gehen nur mit einer winzigen Seite, dann kommt null
+  const ausWinkeln = ([α, β, γ]) => {
+    const gut = E => !!E && SEITEN.every(s => stuecke(E)[s] > 2.2 && stuecke(E)[s] < 9);
+    const E = bis(() => vierecke({ a: z(8, 13) / 2, b: z(7, 12) / 2, α, β, γ }).V[0], gut, 400);
+    return gut(E) ? E : null;
+  };
   const MITWINKEL = () =>
     bis(
       () => {
@@ -949,7 +948,7 @@
           a: text(E[X]),
           e: "",
           x: [],
-          h: `Die Symmetrieachse geht durch die Mitte von AB. Wie weit ist ${Y} von ihr weg? ${X} ist auf der anderen Seite genauso weit weg.`,
+          h: `Die Achse geht durch die Mitte von AB. Wie weit ist ${Y} von ihr weg? ${X} liegt auf der anderen Seite genauso weit weg.`,
           l: `Die Mitte von AB liegt bei ${quer ? "y" : "x"} = ${de(m)}. ${Y} ist ${k} Kästchen davon entfernt, ${X} auf der anderen Seite auch: ${X}${pt(E[X])}`,
           E,
         };

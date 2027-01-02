@@ -138,41 +138,40 @@
 
   // Haus der Vierecke: unten das allgemeine, oben das Quadrat. Eine Linie heißt: Das obere ist ein besonderes unteres
   const haus = () => {
+    // Ecke der Zimmer: auf dem Tablet, auf dem Handy, Name, Form
     const R = {
-      vier: [380, 310, "allgemeines Viereck", "-34,16 30,20 20,-18 -22,-10"],
-      trap: [250, 248, "Trapez", "-36,16 36,16 16,-16 -22,-16"],
-      gltr: [134, 186, "gleichschenkliges Trapez", "-34,16 34,16 18,-16 -18,-16"],
-      para: [380, 186, "Parallelogramm", "-38,15 22,15 38,-15 -22,-15"],
-      drac: [626, 186, "Drachenviereck", "0,24 18,-8 0,-22 -18,-8"],
-      rech: [262, 124, "Rechteck", "-34,15 34,15 34,-15 -34,-15"],
-      raut: [498, 124, "Raute", "0,20 32,0 0,-20 -32,0"],
-      quad: [380, 62, "Quadrat", "-18,18 18,18 18,-18 -18,-18"],
+      vier: [[380, 310], [186, 452], "allgemeines Viereck", "-34,16 30,20 20,-18 -22,-10"],
+      trap: [[250, 248], [124, 362], "Trapez", "-36,16 36,16 16,-16 -22,-16"],
+      gltr: [[134, 186], [63, 264], "gleichschenkliges Trapez", "-34,16 34,16 18,-16 -18,-16"],
+      para: [[380, 186], [186, 264], "Parallelogramm", "-38,15 22,15 38,-15 -22,-15"],
+      drac: [[626, 186], [309, 264], "Drachenviereck", "0,24 18,-8 0,-22 -18,-8"],
+      rech: [[262, 124], [124, 166], "Rechteck", "-34,15 34,15 34,-15 -34,-15"],
+      raut: [[498, 124], [248, 166], "Raute", "0,20 32,0 0,-20 -32,0"],
+      quad: [[380, 62], [186, 76], "Quadrat", "-18,18 18,18 18,-18 -18,-18"],
     };
-    const L = [
-      "vier trap",
-      "vier drac",
-      "trap gltr",
-      "trap para",
-      "gltr rech",
-      "para rech",
-      "para raut",
-      "drac raut",
-    ]
-      .concat(["rech quad", "raut quad"])
-      .map(x => x.split(" ").map(k => R[k]));
-    const raum = ([x, y, n, P]) => {
+    const L =
+      "vier trap,vier drac,trap gltr,trap para,gltr rech,para rech,para raut,drac raut,rech quad,raut quad"
+        .split(",")
+        .map(x => x.split(" ").map(k => R[k]));
+    const text = (x, y, size, z) => `<text x="${x}" y="${y}" font-size="${size}" class="mg-t">${z}</text>`;
+    const form = (x, y, P) =>
+      `<polygon points="${P}" transform="translate(${x} ${y}) scale(.72)" class="mg-v f-gelb"/>`;
+    // Auf dem Tablet steht der Name neben der Form, auf dem Handy darunter
+    const neben = ([[x, y], , n, P]) => {
       const b = n == "Quadrat" ? 150 : 216;
-      const zeilen = n.length > 16 ? n.split(" ") : [n];
-      return `<g transform="translate(${x} ${y})"><rect x="${-b / 2}" y="-23" width="${b}" height="46" rx="10" class="mg-raum"/><polygon points="${P}" transform="translate(${34 - b / 2} 0) scale(.72)" class="mg-v f-gelb"/>${zeilen
-        .map(
-          (z, i) =>
-            `<text x="${zeilen.length > 1 ? 26 : 30}" y="${zeilen.length > 1 ? i * 16 - 3 : 6}" font-size="${zeilen.length > 1 ? 15.5 : 17}" class="mg-t">${z}</text>`,
-        )
-        .join("")}</g>`;
+      const Z = n.length > 16 ? n.split(" ") : [n];
+      return `<g transform="translate(${x} ${y})"><rect x="${-b / 2}" y="-23" width="${b}" height="46" rx="10" class="mg-raum"/>${form(34 - b / 2, 0, P)}${Z.map((z, i) => (Z[1] ? text(26, i * 16 - 3, 15.5, z) : text(30, 6, 17, z))).join("")}</g>`;
     };
-    return `<svg viewBox="0 0 760 346" class="mg" style="--mb:760px" role="img" aria-label="Haus der Vierecke. Ganz unten wohnt das allgemeine Viereck, darüber das Trapez, dann gleichschenkliges Trapez, Parallelogramm und Drachenviereck, dann Rechteck und Raute, unter dem Dach das Quadrat."><path d="M380 3L754 138V343H6V138Z" class="mg-hauswand"/>${L.map(
-      ([u, o]) => `<path d="M${u[0]} ${u[1] - 23}L${o[0]} ${o[1] + 23}" class="mg-l l-duenn"/>`,
-    ).join("")}${Object.values(R).map(raum).join("")}</svg>`;
+    const drunter = ([, [x, y], n, P]) => {
+      const Z = n.length > 16 ? n.split(" ") : [n];
+      return `<g transform="translate(${x} ${y})"><rect x="-59" y="-35" width="118" height="70" rx="10" class="mg-raum"/>${form(0, Z[1] ? -17 : -11, P)}${Z.map((z, i) => text(0, Z[1] ? 12 + i * 14 : 23, Z[1] ? 11.6 : 13, z)).join("")}</g>`;
+    };
+    const bau = (klasse, breit, hoch, wand, h, zimmer, i) =>
+      `<svg viewBox="0 0 ${breit} ${hoch}" class="mg ${klasse}" style="--mb:${breit}px" role="img" aria-label="Haus der Vierecke. Ganz unten wohnt das allgemeine Viereck, darüber das Trapez, dann gleichschenkliges Trapez, Parallelogramm und Drachenviereck, dann Rechteck und Raute, unter dem Dach das Quadrat."><path d="${wand}" class="mg-hauswand"/>${L.map(([u, o]) => `<path d="M${u[i][0]} ${u[i][1] - h}L${o[i][0]} ${o[i][1] + h}" class="mg-l l-duenn"/>`).join("")}${Object.values(R).map(zimmer).join("")}</svg>`;
+    return (
+      bau("mg-haus", 760, 346, "M380 3L754 138V343H6V138Z", 23, neben, 0) +
+      bau("mg-haus schmal", 372, 496, "M186 3L370 96V493H2V96Z", 35, drunter, 1)
+    );
   };
 
   THEMEN.dv8 = {
