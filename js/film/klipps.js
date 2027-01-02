@@ -413,6 +413,35 @@ const KLIPP = (() => {
     const { K, dinge, o } = k.bild(Math.max(0, Math.min(k.dauer, t)));
     RAUM.male(ctx, b, h, K, dinge, o);
   }
-  return { male, zw, weich, ueb, puls, auf, KAM, klappe, WIESE, SAAL };
+  /* Fertige Filme: [Klipp, von, bis, Übergang davor]. Übergang: "" hart, "weich" Überblendung, "schwarz" Schwarzblende */
+  const FILME = {
+    // So kann der Film am Ende von Stunde 5 aussehen
+    fertig: [
+      ["brunnen", 1.7, 7.4],
+      ["kugel", 0.3, 3.6],
+      ["weint", 1.4, 4.4],
+      ["quak", 1.7, 5.7],
+      ["deal", 0.3, 3.85],
+      ["deal", 6.6, 9.6],
+      ["flucht", 0.4, 5.2],
+      ["tuer", 0.3, 5.8, "schwarz"],
+      ["teller", 0.3, 4.9],
+      ["wurf", 1.1, 5.4],
+    ],
+    premiere: [
+      ["brunnen", 1.9, 7.2, "schwarz"],
+      ["kugel", 0.3, 3.2],
+      ["weint", 1.5, 4.2],
+      ["quak", 1.8, 5.6],
+      ["deal", 0.4, 3.8],
+      ["deal", 6.7, 9.5],
+      ["flucht", 0.5, 4.8],
+      ["tuer", 0.3, 5.7, "schwarz"],
+      ["teller", 0.4, 4.6],
+      ["wurf", 1.1, 5.2],
+      ["doch", 0.6, 5.6, "weich"],
+    ],
+  };
+  return { male, zw, weich, ueb, puls, auf, KAM, klappe, WIESE, SAAL, FILME };
 })();
 if (typeof module != "undefined") module.exports = { KLIPPS, KLIPP };

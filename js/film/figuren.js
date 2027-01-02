@@ -592,8 +592,8 @@ const SET = {};
     s = (s * 16807) % 2147483647;
     return s / 2147483647;
   };
-  // Wiese am See, rundherum Bäume. o.set: mit Scheinwerfer und Regiestuhl
-  SET.wald = (b, { set = false, t = 0, brunnen = {} } = {}) => {
+  // Wiese am See, rundherum Bäume. set: mit Scheinwerfer und Regiestuhl, weit: Die Bäume lassen der Kamera mehr Platz
+  SET.wald = (b, { set = false, t = 0, brunnen = {}, weit = false } = {}) => {
     b.kreis([0, 0, -0.01], 60, "#8fd06a", { rand: false, vor: -900, n: 40 });
     b.flaeche(
       Array.from({ length: 30 }, (_, i) => {
@@ -619,11 +619,11 @@ const SET = {};
     const z = zufall(77);
     for (let i = 0; i < 30; i++) {
       const w = i * 12 + z() * 7;
-      const r = 15 + z() * 7;
+      const r = (weit ? 25 : 15) + z() * 7;
       const [x, y] = [r * Math.sin(w * G), r * Math.cos(w * G)];
       if (Math.hypot(x + 9, y - 9) < 7.4 || (y > 0 && Math.abs(x - y * 0.3) < 2.9)) continue;
       b.in([x, y, 0], () =>
-        b.gruppe(() => DING.baum(b, 3.6 + z() * 2.2, ["#4fa63d", "#5bb148", "#3f9338"][i % 3])),
+        b.gruppe(() => DING.baum(b, (weit ? 5 : 3.6) + z() * 2.2, ["#4fa63d", "#5bb148", "#3f9338"][i % 3])),
       );
     }
     b.in([9.6, 30, 0], () => b.gruppe(() => DING.monopteros(b)), { k: 1.15 });

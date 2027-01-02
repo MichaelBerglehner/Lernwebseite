@@ -79,6 +79,7 @@ const FOLIEN = (() => {
       '<path d="M6 15L24 6l18 9v18l-18 9L6 33z"/><path class="v" d="M6 15l18 9v18L6 33z"/><path d="M24 24l18-9" fill="none"/>',
     netz: '<path d="M24 14v10M12 34v-8h24v8"/><rect class="v" x="15" y="4" width="18" height="12" rx="3"/><rect class="v" x="3" y="32" width="18" height="12" rx="3"/><rect class="v" x="27" y="32" width="18" height="12" rx="3"/>',
     ki: '<path d="M17 4v8M31 4v8M17 36v8M31 36v8M4 17h8M4 31h8M36 17h8M36 31h8"/><rect x="10" y="10" width="28" height="28" rx="6"/><circle class="v" cx="19" cy="21" r="1.6"/><circle class="v" cx="29" cy="21" r="1.6"/><path d="M18 29q6 5 12 0" fill="none"/>',
+    dreh: '<path d="M5 20h38v22H5z"/><path class="v" d="M4 13L40 4l2.500 8.500L6.500 21z"/><path d="M13 11l5 7M23 8.500l5 7M33 6l5 7M12 29h24M12 35h14" fill="none"/>',
     daten:
       '<path d="M7 11v26c0 9 34 9 34 0V11"/><path class="v" d="M7 11c0-9 34-9 34 0 0 9-34 9-34 0z"/><path d="M7 20c0 9 34 9 34 0M7 29c0 9 34 9 34 0" fill="none"/>',
     programm:

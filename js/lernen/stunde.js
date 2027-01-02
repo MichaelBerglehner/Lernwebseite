@@ -424,7 +424,7 @@ const STUNDE = (() => {
 
   // Weitere Arten von Schritten, zum Beispiel aus pruef-schritte.js: STUNDE.neu("python", {name, pruefbar,
   // html(s), aktiv(el, s, h, gut), tipps(s), folie}). tipps ist nur nötig, wenn jede Aufgabe dieser Art Hilfen hat.
-  // folie: Die Seite sieht aus wie eine andere Art.
+  // folie: Die Seite sieht aus wie eine andere Art. zeichen: Bild neben dem Namen, siehe ZEICHEN in folien.js
   // eigeneHilfe: true, wenn tipps die Texte aus hilfe schon enthält.
   const MEHR = {};
 
@@ -647,7 +647,7 @@ const STUNDE = (() => {
             s.wort ||
             (s.art != "werkzeug" && s.name) ||
             (/video|film/.test(s.art) && s.zusatz ? "Schau dir an" : wort(s)),
-          zeichen: s.zeichen,
+          zeichen: s.zeichen || MEHR[s.art]?.zeichen,
           titel: s.titel,
           info: s.info,
           stopp: s.stopp,
