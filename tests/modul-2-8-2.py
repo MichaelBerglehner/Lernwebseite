@@ -107,7 +107,7 @@ class Studio:
         """Eine Meldung wegklicken, damit sie nichts verdeckt"""
         m = self.g.locator(".ki-meldung:not([hidden]) button")
         if m.count():
-            m.click()
+            m.evaluate("b => b.click()")
 
     def klick(self, wo, **k):
         self.zu()
@@ -251,14 +251,23 @@ class Studio:
         self.s.wait_for_timeout(40)
 
     def schieb(self, name, x, y):
-        """Ein Objekt an eine neue Stelle ziehen, angefasst weit genug weg von allen Griffen"""
+        """Ein Objekt an eine neue Stelle ziehen, angefasst möglichst in der Mitte, aber nicht an einem Griff"""
         self.waehle(name)
         k = self.js("return w.wert(a, w.t)", name)
-        art = self.js("return w.E(a).art", name)
-        dy = 62 * k["h"] if art == "figur" and self.js("return w.E(a).f", name) != "strich" else 0
-        if art == "figur" and not dy:
-            dy = -14 * k["h"]
-        self.zieh(self.punkt(k["x"], k["y"] + dy), self.punkt(x, y + dy))
+        b = self.g.locator(".ky-buehne").bounding_box()
+        d = self.js(
+            """const nr = w.E(a[0]).id, [x0, y0, k] = a.slice(1);
+            for (let r = 0; r < 90; r += 4) for (let i = 0; i < 16; i++) {
+              const [x, y] = [x0 + r * Math.cos(i / 16 * 6.2832 + 1.57) * k, y0 + r * Math.sin(i / 16 * 6.2832 + 1.57) * k];
+              const e = document.elementFromPoint(x, y);
+              if (e?.closest('[data-e="' + nr + '"]') && !e.closest('[data-griff], [data-raute]')) return [x - x0, y - y0];
+            } return null""",
+            [name, *self.punkt(k["x"], k["y"]), b["width"] / 960],
+        )
+        pr(f"{self.wo}: {name} lässt sich anfassen", d is not None and abs(d[0]) + abs(d[1]) < 60, d)
+        d = d or [0, 0]
+        (ax, ay), (zx, zy) = self.punkt(k["x"], k["y"]), self.punkt(x, y)
+        self.zieh((ax + d[0], ay + d[1]), (zx + d[0], zy + d[1]))
 
     def griff(self, art, x, y):
         b = self.g.locator(f'[data-griff="{art}"]').bounding_box()
@@ -505,19 +514,19 @@ def h8_1(l):
         l.tat("rechts")
     l.tat("geraeusche")
     boing = l.js("return TRICK.REGAL.geraeusche.findIndex(x => x[0] == 't-boing')")
-    l.klick(f'[data-regal="geraeusche.{boing}"] >> span')
+    l.klick(f'[data-regal="geraeusche.{boing}"]', position={"x": 14, "y": 14})
     l.s.wait_for_function("document.querySelector('.folie:not([hidden]) .ki').w.F.ton.length == 1", timeout=10000)
     l.ziel(1, False)
     # ein Bild zu früh: weiterrücken und „Hier beginnen“
     l.tat("rechts")
     l.js("w.klang = w.F.ton[0].id; w.alles()")
-    l.tat("hier")
+    l.tat("hierher")
     l.ziel(1)
     for i in range(8):
         l.tat("rechts")
     if not l.g.locator(f'[data-regal="geraeusche.{boing}"]').is_visible():
         l.tat("geraeusche")
-    l.klick(f'[data-regal="geraeusche.{boing}"] >> span')
+    l.klick(f'[data-regal="geraeusche.{boing}"]', position={"x": 14, "y": 14})
     l.ziel(2, warte=3)
     l.spiele()
     l.ziel(3)
@@ -531,7 +540,7 @@ def h8_2(l):
         l.js("w.markiere(a); w.alles()", bei)
         if not l.g.locator(f'[data-regal="geraeusche.{i}"]').is_visible():
             l.tat("geraeusche")
-        l.klick(f'[data-regal="geraeusche.{i}"] >> span')
+        l.klick(f'[data-regal="geraeusche.{i}"]', position={"x": 14, "y": 14})
         l.s.wait_for_timeout(600)
     l.ziel(1)
     l.js("w.markiere(0); w.alles()")
@@ -540,7 +549,7 @@ def h8_2(l):
     l.tat("aufnahme")
     l.ziel(2, warte=5)
     l.tat("musik")
-    l.klick('[data-regal="musik.0"] >> span')
+    l.klick('[data-regal="musik.0"]', position={"x": 14, "y": 14})
     l.s.wait_for_timeout(900)
     l.js("w.klang = w.F.ton.find(K => K.spur == 2).id; w.alles()")
     l.regler('[data-e="laut"]', 1)
@@ -636,8 +645,8 @@ def h10_3(l):
     l.zeit(0)
     l.g.locator('[data-e="fest"]').check()
     l.regler('[data-e="h"]', 0.7)
-    boden = l.js("const k = w.K('Ball')[0]; return k.y + 50 * k.h")
-    pr(l.wo + ": platter Ball liegt noch auf dem Boden", abs(boden - 480) < 1.5, boden)
+    boden = l.js("const k = w.K('Ball')[0]; return k.y + 60 * k.h")
+    pr(l.wo + ": platter Ball liegt noch auf dem Boden", abs(boden - 490) < 1.5, boden)
     l.ziel(3, False)
     l.zeit(1)
     l.regler('[data-e="h"]', 0.7)

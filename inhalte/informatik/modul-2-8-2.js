@@ -533,8 +533,8 @@ THEMEN.i282.kapitel = [
         daten: { film: "boing", reiter: ["ton", "film"],
           start: F_ => Object.assign(F_, { name: "Boing", fps: 12, vorlage: "boden", bilder: Array.from({ length: 24 }, (_, i) => { const u = (i % 8) / 8; const t = i < 8 ? 0.5 + u / 2 : u; const y = i == 23 ? 400 : 414 - 300 * 4 * t * (1 - t) * (i > 15 ? 0.5 : 1); return H.blatt(H.kreis(130 + i * 30, y, i == 8 || i == 16 ? 54 : 42, i == 8 || i == 16 ? 30 : 42)); }) }) },
         ziele: [
-          { t: "Such mit den Pfeilen das Bild, auf dem der Ball zum <b>ersten Mal</b> platt ist, und füg dort ein <b>Boing</b> ein.", wenn: w => w.F.ton.some(K => Math.abs(K.ab - 8 / 12) < 0.09 && K.spur < 2), tipp: "Mit den Knöpfen neben „Abspielen“ gehst du Bild für Bild. Es ist Bild 9. Dann „Geräusche“ und „Boing“." },
-          { t: "Beim <b>zweiten</b> Aufprall noch eines.", wenn: w => w.F.ton.some(K => Math.abs(K.ab - 16 / 12) < 0.09 && K.spur < 2), tipp: "Das ist Bild 17. Liegt der Klang daneben, schieb ihn in der Spur oder drück auf „Hier beginnen“." },
+          { t: "Such mit den Pfeilen das Bild, auf dem der Ball zum <b>ersten Mal</b> platt ist, und füg dort ein <b>Boing</b> ein.", wenn: w => w.F.ton.some(K => Math.abs(K.ab - 8 / 12) < 0.05 && K.spur < 2), tipp: "Mit den Knöpfen neben „Abspielen“ gehst du Bild für Bild. Es ist Bild 9. Dann „Geräusche“ und „Boing“." },
+          { t: "Beim <b>zweiten</b> Aufprall noch eines.", wenn: w => w.F.ton.some(K => Math.abs(K.ab - 16 / 12) < 0.05 && K.spur < 2), tipp: "Das ist Bild 17. Liegt der Klang daneben, schieb ihn in der Spur oder drück auf „Hier beginnen“." },
           { t: "Hör es dir an.", wenn: w => w.gespielt > 0 && w.F.ton.length > 1 },
           { t: "Was passiert, wenn das Geräusch eine halbe Sekunde zu spät kommt?", frage: ["Man merkt es nicht", "*Es wirkt, als gehöre es zu etwas anderem", "Der Film wird lauter"] },
         ],

@@ -37,7 +37,7 @@
     sans-serif;
 }
 .trickstudio .ki-kopf {
-  gap: 6px 8px;
+  gap: 6px;
 }
 .trickstudio .ki-kopf button span:empty {
   display: none;
@@ -729,6 +729,8 @@
   stroke: #11181b;
   stroke-width: 3;
   stroke-dasharray: none;
+}
+.ky-spur [data-raute] {
   cursor: pointer;
   pointer-events: auto;
 }

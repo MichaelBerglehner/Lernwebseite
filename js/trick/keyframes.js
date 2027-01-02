@@ -200,6 +200,12 @@
       const P = (x, y) => TWEEN.punkt(m, x, y);
       return { ecken: [P(a, b), P(c, b), P(c, e), P(a, e)], oben: P((a + c) / 2, b), rechts: P(c, (b + e) / 2), eck: P(c, e), dreh: P((a + c) / 2, b), m, kasten: [a, b, c, e] }; // prettier-ignore
     };
+    // Ein Punkt der Bühne in den Maßen des Objekts
+    const innen = (m, x, y) => {
+      const det = m[0] * m[3] - m[1] * m[2] || 1;
+      const [u, v] = [x - m[4], y - m[5]];
+      return [(m[3] * u - m[2] * v) / det, (m[0] * v - m[1] * u) / det];
+    };
     const teilSvg = L => (L.bild ? `<g data-e="${L.id}" opacity="${L.d}" transform="matrix(${L.m.map(x => x.toFixed(3)).join(" ")})"><use href="#kyb${L.id}"/></g>` : TWEEN.gruppe(L)); // prettier-ignore
     const ring = (x, y, art, dazu = "", r = 11) => `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r}" data-griff="${art}" class="${dazu}"/>`; // prettier-ignore
     function male() {
@@ -214,6 +220,14 @@
       } else x = TWEEN.liste(V, w.t).map(teilSvg).join("");
       bild.innerHTML = x;
       if (P || !E) return (spur.innerHTML = griffe.innerHTML = "");
+      const k = TWEEN.wert(E, w.t);
+      const Q = punkte(E, k);
+      // Liegt das Objekt über diesem Punkt? Dort soll man das Objekt fassen und nichts, was zum Weg gehört
+      const verdeckt = (px, py, rand) => {
+        const [x, y] = innen(Q.m, px, py);
+        const [l, o, r, u] = Q.kasten;
+        return x > l - rand / k.b && x < r + rand / k.b && y > o - rand / k.h && y < u + rand / k.h;
+      };
       // Der Weg: eine Linie, dazu für jede Zwölftelsekunde ein Punkt. Enge Punkte heißen langsam
       let weg = "";
       if (E.keys.length > 1) {
@@ -226,12 +240,10 @@
             const k = TWEEN.wert(E, t);
             weg += `<circle cx="${k.x.toFixed(1)}" cy="${k.y.toFixed(1)}" r="3.4"/>`;
           }
-          weg += E.keys.map((k, i) => `<path class="raute${i == w.key ? " an" : ""}" data-raute="${i}" d="M${k.x} ${k.y - 9}l9 9l-9 9l-9 -9z"/>`).join(""); // prettier-ignore
+          weg += E.keys.map((k, i) => `<path class="raute${i == w.key ? " an" : ""}"${verdeckt(k.x, k.y, 6) ? "" : ` data-raute="${i}"`} d="M${k.x} ${k.y - 9}l9 9l-9 9l-9 -9z"/>`).join(""); // prettier-ignore
         }
       }
       spur.innerHTML = weg;
-      const k = TWEEN.wert(E, w.t);
-      const Q = punkte(E, k);
       const [ox, oy] = Q.oben;
       const l = Math.hypot(ox - k.x, oy - k.y) || 1;
       const dr = [ox + ((ox - k.x) / l) * 34, oy + ((oy - k.y) / l) * 34];
@@ -243,8 +255,9 @@
       const [i] = TWEEN.wo(E, w.t);
       const [p, n] = [E.keys[i], E.keys[i + 1]];
       if (n && p.z != "halt" && Math.hypot(n.x - p.x, n.y - p.y) > 30) {
+        // Der Griff, der den Weg verbiegt
         const b = [(p.x + n.x) / 2 + (p.g?.[0] || 0), (p.y + n.y) / 2 + (p.g?.[1] || 0)];
-        g += ring(...b, "bogen:" + i, "bogen", 10);
+        if (!verdeckt(...b, 16)) g += ring(...b, "bogen:" + i, "bogen", 10);
       }
       griffe.innerHTML = g;
     }
@@ -468,11 +481,7 @@
             hierher(E, { h: nh, x: Math.round(k.x - Math.sin(r) * s), y: Math.round(k.y + Math.cos(r) * s), ...(w.fest ? { b: grenze((k.b * k.h) / nh) } : {}) }); // prettier-ignore
           }
         } else if (art.startsWith("glied:")) {
-          const m = Q.m;
-          const det = m[0] * m[3] - m[1] * m[2] || 1;
-          const [u, v] = [x - m[4], y - m[5]];
-          const innen = [(m[3] * u - m[2] * v) / det, (m[0] * v - m[1] * u) / det];
-          const pose = TWEEN.greife(E.f, Z.pose || k.pose, art.slice(6), innen);
+          const pose = TWEEN.greife(E.f, Z.pose || k.pose, art.slice(6), innen(Q.m, x, y));
           Z.pose = pose;
           hierher(E, { pose });
         } else if (art.startsWith("bogen:")) {
@@ -498,7 +507,8 @@
       ab(e) {
         halt();
         menuesZu();
-        const bahn = e.target.closest(".ky-bahn");
+        // Auch ein Klick knapp neben das Ende zählt, sonst trifft man die letzte Sekunde kaum
+        const bahn = e.target.closest(".ky-zeile")?.querySelector(".ky-bahn");
         const name = e.target.closest("[data-name]");
         if (name) {
           w.wahl = +name.dataset.name;
@@ -507,7 +517,7 @@
         }
         if (!bahn) return false;
         const r = bahn.getBoundingClientRect();
-        const zeit = x => ((x - r.left) / r.width) * V.dauer;
+        const zeit = x => Math.max(0, Math.min(V.dauer, ((x - r.left) / r.width) * V.dauer));
         const raute = e.target.closest("[data-key]");
         const zeile = +(bahn.parentElement.dataset.zeile || 0);
         if (raute) {
@@ -528,7 +538,7 @@
       },
       zug(dx, dy, e) {
         if (!Y) return;
-        const t = rund(Math.max(0, Math.min(V.dauer, Y.zeit(e.clientX))));
+        const t = rund(Y.zeit(e.clientX));
         if (Y.k) {
           if (!Y.da && Math.abs(dx) < 4) return;
           if (!Y.da) {
@@ -699,6 +709,7 @@
           Object.assign(V, N);
           w.wahl = 0;
         });
+        menuesZu();
         W.melde("Willkommen zurück! Deine Animation ist wieder da.", "ja");
       } catch (e) {
         W.melde("Das ist keine Projektdatei aus diesem Studio. Sie endet auf .key.", "nein");
