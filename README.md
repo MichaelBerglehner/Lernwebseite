@@ -42,6 +42,7 @@ Die Seiten selbst liegen hier oben:
 | [`jahrgangsstufentest-6.html`](jahrgangsstufentest-6.html) | Jahrgangsstufentest Mathematik in Klasse 6: Termin, echte Tests seit 2017 mit Lösungen und Videos, Übungsaufgaben. Der Link ist die Kachel „0: Jahrgangsstufentest“ in Mathematik, Klasse 6. |
 | [`jahrgangsstufentest.html`](jahrgangsstufentest.html) | dasselbe für Klasse 8 II/III |
 | [`grundwissentest-7.html`](grundwissentest-7.html) | dasselbe für den Grundwissentest in Klasse 7 |
+| [`grundwissentest-9-i.html`](grundwissentest-9-i.html), [`grundwissentest-9-ii.html`](grundwissentest-9-ii.html) | dasselbe für den Grundwissentest in Klasse 9, Zweig I und Zweig II/III |
 | [`blockwerkstatt.html`](blockwerkstatt.html) | Blockwerkstatt ohne Aufgabe: Ardubot, Strand, Disco und Schnecke |
 | [`pythonwerkstatt.html`](pythonwerkstatt.html) | Python-Werkstatt ohne Aufgabe: 14 Beispiele zum Umbauen, eigene Programme als Link verschicken, Struktogramme zeichnen |
 | [`netzlabor.html`](netzlabor.html) | Netzlabor ohne Aufgabe: Netzwerke bauen und ausprobieren, sechs Beispiele, Netze als Datei speichern und öffnen, Störungen suchen |
@@ -135,7 +136,7 @@ Die Seiten selbst liegen hier oben:
 | Alle Stunden zu „Terme und Gleichungen“ in Klasse 8 II/III | [`inhalte/mathe/klasse-8-terme-gleichungen.js`](inhalte/mathe/klasse-8-terme-gleichungen.js) |
 | Übungen mit drei Stufen in Mathematik | [`js/mathe/`](js/mathe): `uebungen-5-nat.js`, eine Datei je Lernbereich |
 | Welcher Lernbereich kommt in welcher Klasse? | [`inhalte/mathe/klassen.js`](inhalte/mathe/klassen.js) |
-| Jahrgangsstufentest und Grundwissentest: Termin, neuer Test, Erklärungen | `tests.js` im Ordner [`inhalte/mathe/jahrgangsstufentest-6/`](inhalte/mathe/jahrgangsstufentest-6), [`grundwissentest-7/`](inhalte/mathe/grundwissentest-7) oder [`jahrgangsstufentest-8/`](inhalte/mathe/jahrgangsstufentest-8) |
+| Jahrgangsstufentest und Grundwissentest: Termin, neuer Test, Erklärungen | `tests.js` im Ordner [`inhalte/mathe/jahrgangsstufentest-6/`](inhalte/mathe/jahrgangsstufentest-6), [`grundwissentest-7/`](inhalte/mathe/grundwissentest-7) oder [`jahrgangsstufentest-8/`](inhalte/mathe/jahrgangsstufentest-8), für Klasse 9 `tests-i.js` und `tests-ii.js` in [`grundwissentest-9/`](inhalte/mathe/grundwissentest-9) |
 | Übungsaufgaben zu diesen Tests | in denselben Ordnern, eine Datei je Kachel, zum Beispiel `1-rechnen.js` |
 | Übungsaufgaben für die Abschlussprüfungen | [`inhalte/pruefungen/`](inhalte/pruefungen): Ordner `mathe-1` und `mathe-2-3`, für IT `training-it.js` |
 | Aufgaben im 10-Minuten-Training | [`js/spiele/aufgaben.js`](js/spiele/aufgaben.js) |

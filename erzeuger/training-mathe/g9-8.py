@@ -125,7 +125,7 @@ kachel(
             [s2 + "Welche Packung ist günstiger?", ["die kleine", "*die große", "beide gleich"], "Groß: 3,50 : 5 = 0,70 € für 100 g. Klein: 0,80 €", ["Rechne auch bei der großen Packung den Preis für 100 g aus."], 3.5 / 5 < 2.8 / 3.5],
             ["Tim trifft 12 von 30 Würfen, Ali 14 von 35. Wer trifft besser?", ["Tim", "Ali", "*beide gleich gut"], "{12/30} = {2/5} und {14/35} = {2/5}, also beide 40 %", ["Kürze beide Brüche."], 12 / 30 == 14 / 35],
             ["In der 9a fahren 18 von 24 Kindern mit dem Bus, in der 9b 20 von 25. In welcher Klasse ist der Anteil größer?", ["9a", "*9b", "in beiden gleich"], "{18/24} = 75 % und {20/25} = 80 %", ["Kürze den ersten Bruch und erweitere den zweiten auf Hundertstel."], 20 / 25 > 18 / 24],
-            ["Welches Angebot ist für ein Spiel zu 40 € das beste?", ["10 % Rabatt", "*6 € weniger", "zahl 4, nimm 5, wenn du nur eines brauchst"], "10 % von 40 € sind nur 4 €. Das dritte Angebot hilft dir bei einem Spiel nicht.", ["Wie viel Euro sind 10 % von 40 €?"], 6 > 40 * 0.1],
+            ["Ein Spiel kostet 40 €. Welches Angebot ist am besten?", ["10 % Rabatt", "*6 € weniger", "jetzt nur noch 35 €"], "10 % von 40 € sind 4 €, das macht 36 €. 6 € weniger sind 34 €.", ["Rechne bei jedem Angebot aus, was du zahlst."], min(40 * 0.9, 40 - 6, 35) == 34],
         ]),
         A("Prozent hintereinander", 9, "Nimm als Startwert 100 €, wenn keiner dasteht.", [
             ["Eine Aktie steigt zuerst um 10 % und fällt dann um 10 %. Wo steht sie im Vergleich zum Anfang?", ["*etwas niedriger", "genau gleich", "etwas höher"], "100 → 110 → 99. Die zweiten 10 % rechnest du vom größeren Wert.", ["Rechne mit 100 €."], round(100 * 1.1 * 0.9, 6) == 99],

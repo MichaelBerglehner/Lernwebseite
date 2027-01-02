@@ -9,6 +9,7 @@
 | `klasse-8-terme-gleichungen.js` | Klasse 8 II/III, Terme und Gleichungen: 17 Kacheln mit 22 Stunden, 3.1 bis 3.17, dazu der Pausenhof, der mit jedem Stern weiter wächst. Ganz oben steht, wie man Terme und Gleichungen schreibt |
 | `jahrgangsstufentest-6/` | Jahrgangsstufentest in Klasse 6, aufgebaut wie der für Klasse 8 |
 | `grundwissentest-7/` | Grundwissentest in Klasse 7, genauso aufgebaut |
+| `grundwissentest-9/` | Grundwissentest in Klasse 9. Zweig I und Zweig II/III schreiben verschiedene Tests, deshalb gibt es `tests-i.js` und `tests-ii.js`. Sieben Themen sind gleich, Geraden und Pfeile gibt es in zwei Fassungen |
 | `jahrgangsstufentest-8/` | Jahrgangsstufentest in Klasse 8 II/III. `tests.js`: Termin, Notenschlüssel und die echten Tests seit 2017 mit einer Erklärung zu jeder Aufgabe. `1-potenzen.js` bis `9-daten.js`: neun Kacheln zum Üben mit je zehn Aufgaben |
 
 Kommt ein Lernbereich in mehreren Klassen vor, steht er in der Datei der niedrigsten Klasse. Darüber steht dann zum Beispiel `// auch in Klasse 9`.
@@ -66,7 +67,7 @@ Ein ausgebauter Lernbereich wie `klasse-5-natuerliche-zahlen.js` besteht aus Kac
 
 ## Jahrgangsstufentest und Grundwissentest: neuer Termin, neuer Test
 
-Alles steht in `tests.js` im Ordner `jahrgangsstufentest-6/`, `grundwissentest-7/` oder `jahrgangsstufentest-8/`, die Erklärung dazu ganz oben in der Datei.
+Alles steht in `tests.js` im Ordner `jahrgangsstufentest-6/`, `grundwissentest-7/` oder `jahrgangsstufentest-8/`, für Klasse 9 in `tests-i.js` und `tests-ii.js` im Ordner `grundwissentest-9/`. Die Erklärung dazu steht ganz oben in der Datei.
 
 - **Termin:** Bei `termin` steht zuerst nur der Monat, zum Beispiel `"2027-09"`. Steht der Tag fest, schreibst du ihn dazu: `"2027-09-28"`. Dann zählt die Seite die Tage herunter. Bei `zuletzt` steht der Tag vom letzten Test.
 - **Neuer Test im Herbst:** Das ISB stellt ihn nach dem Termin ins Netz. Den Block vom letzten Jahr kopieren, darüber einfügen und Jahr, Dateinamen und Aufgaben anpassen. Am einfachsten macht das Claude.

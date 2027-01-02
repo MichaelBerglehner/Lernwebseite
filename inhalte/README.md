@@ -49,4 +49,5 @@ Klick dich bis zur Aufgabe und kopiere die Adresse.
 | `jahrgangsstufentest.html#m8/2025-6` | dieser Test, Erklärung zu Aufgabe 6 |
 | `jahrgangsstufentest-6.html#m6-3` | dasselbe für Klasse 6, mit `m6` statt `m8` |
 | `grundwissentest-7.html#m7-3` | dasselbe für den Grundwissentest in Klasse 7, mit `m7` |
+| `grundwissentest-9-ii.html#m92-3` | dasselbe für den Grundwissentest in Klasse 9, Zweig II und III, mit `m92`. Zweig I: `grundwissentest-9-i.html` mit `m91` |
 | `spiele.html#training` | 10-Minuten-Training |

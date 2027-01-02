@@ -93,7 +93,7 @@ kachel(
         A("Häufigkeiten", 6, "Absolut: wie oft? Relativ: welcher Anteil?", [
             [wurf + "Ein Würfel wurde mehrmals geworfen. Wie viele Würfe waren es insgesamt?", "§30", "4 + 6 + 5 + 3 + 7 + 5 = 30", ["Zähle alle Säulen zusammen."], sum(WURF)],
             [wurf + "Wie groß ist die absolute Häufigkeit der 5?", "§7", "Die Säule bei 5 ist 7 hoch.", ["Absolut heißt: Wie oft kam die 5?"], WURF[4]],
-            [wurf + "Insgesamt wurde 30-mal gewürfelt. Wie groß ist die relative Häufigkeit der 2 in Prozent?", "§20|%", "{6/30} = {1/5} = 20 %", ["Die 2 kam 6-mal."], WURF[1] / sum(WURF) * 100],
+            [wurf + "Es waren 30 Würfe. Wie groß ist die relative Häufigkeit der 2 in Prozent?", "§20|%", "{6/30} = {1/5} = 20 %", ["Die 2 kam 6-mal."], WURF[1] / sum(WURF) * 100],
             [wurf + "Wie oft kam eine gerade Zahl?", "§14", "2, 4 und 6: 6 + 3 + 5 = 14", ["Gerade Zahlen auf dem Würfel sind 2, 4 und 6."], WURF[1] + WURF[3] + WURF[5]],
             ["8 von 25 Kindern haben ein Haustier. Wie groß ist die relative Häufigkeit in Prozent?", "§32|%", "{8/25} = {32/100} = 32 %", ["Erweitere auf Hundertstel."], 8 / 25 * 100],
         ]),
@@ -119,7 +119,7 @@ kachel(
             ["60 von 400 Jugendlichen kommen zu Fuß zur Schule. Wie groß ist ihr Winkel im Kreisdiagramm?", "§54|°", "{60/400} = 15 % und 15 · 3,6° = 54°", ["Rechne zuerst den Anteil in Prozent aus."], 60 / 400 * 360],
         ]),
         A("Mittelwert rückwärts", 7, "Mittelwert mal Anzahl ergibt die Summe aller Werte.", [
-            ["Nele lernt an 5 Tagen durchschnittlich 3 Stunden. Von Montag bis Donnerstag waren es 4, 2, 5 und 1 Stunde. Wie lange lernt sie am Freitag?", "§3|h", "5 · 3 = 15 Stunden insgesamt. 15 − 4 − 2 − 5 − 1 = 3", ["Wie viele Stunden sind es in der ganzen Woche?"], 5 * 3 - (4 + 2 + 5 + 1)],
+            ["Nele lernt von Montag bis Freitag durchschnittlich 3 Stunden am Tag. Die ersten vier Tage waren es 4, 2, 5 und 1 Stunde. Wie lange lernt sie am Freitag?", "§3|h", "5 · 3 = 15 Stunden insgesamt. 15 − 4 − 2 − 5 − 1 = 3", ["Wie viele Stunden sind es in der ganzen Woche?"], 5 * 3 - (4 + 2 + 5 + 1)],
             ["Drei Pakete wiegen im Mittel 6 kg. Zwei davon wiegen 5 kg und 4 kg. Wie schwer ist das dritte?", "§9|kg", "3 · 6 = 18 und 18 − 5 − 4 = 9", ["Zusammen wiegen sie 18 kg."], 3 * 6 - 5 - 4],
             ["Vier Zahlen haben den Mittelwert 10. Es kommt die Zahl 20 dazu. Wie groß ist der Mittelwert jetzt?", "§12", "4 · 10 + 20 = 60 und 60 : 5 = 12", ["Jetzt sind es fünf Zahlen."], (4 * 10 + 20) / 5],
             ["Die Zahlen x, 8 und 10 haben den Mittelwert 7. Wie groß ist x?", "§3", "3 · 7 = 21 und 21 − 8 − 10 = 3", ["Die Summe ist 21."], 3 * 7 - 18],

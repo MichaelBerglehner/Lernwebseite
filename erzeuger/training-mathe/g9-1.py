@@ -213,7 +213,7 @@ kachel(
             [b3 + "Welche zwei Geraden stehen senkrecht aufeinander?", ["*B und C", "A und B", "A und C", "A und D"], "−{1/2} · 2 = −1", ["Die Steigungen ergeben malgenommen −1."], F(-1, 2) * 2 == -1],
             ["Du zeichnest y = −{2/5}x + 3. Welcher Punkt liegt auf deiner Geraden?", ["*(5 | 1)", "(2 | −2)", "(5 | 5)", "(0 | −3)"], "Von (0 | 3) geht es 5 nach rechts und 2 nach unten: (5 | 1)", ["Beginne bei (0 | 3)."], F(-2, 5) * 5 + 3 == 1],
         ]),
-        A("Nullstelle und y-Achse", 7, "x-Achse: y ist 0. y-Achse: x ist 0.", [
+        A("Schnitt mit den Achsen", 7, "Auf der x-Achse ist y = 0. Auf der y-Achse ist x = 0.", [
             ["Wie groß ist die Nullstelle von y = 2x − 6?", "§3", "0 = 2x − 6, also x = 3", ["Setz y = 0."], 6 / 2],
             ["Wie groß ist die Nullstelle von y = −{1/3}x + 2?", "§6", "{1/3}x = 2, also x = 6", ["0 = −{1/3}x + 2. Bring {1/3}x auf die andere Seite."], 2 * 3],
             ["Wo schneidet die Gerade y = 4x − 7 die y-Achse? Gib den Punkt an.", "§(0|-7)", "Auf der y-Achse ist x = 0, also y = −7: (0 | −7)", ["Welcher x-Wert gilt auf der ganzen y-Achse?"], (0, -7)],

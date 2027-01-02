@@ -36,7 +36,7 @@ JST_UEBEN.push({
       aufgaben: [
         ["<img class=\"fragebild\" src=\"bilder/pruefung/g9-9a.svg\" alt=\"Säulendiagramm zu Würfelergebnissen. Die 1 kam 4-mal, die 2 6-mal, die 3 5-mal, die 4 3-mal, die 5 7-mal und die 6 5-mal.\">Ein Würfel wurde mehrmals geworfen. Wie viele Würfe waren es insgesamt?", "§30", "4 + 6 + 5 + 3 + 7 + 5 = 30", ["Zähle alle Säulen zusammen."]],
         ["<img class=\"fragebild\" src=\"bilder/pruefung/g9-9a.svg\" alt=\"Säulendiagramm zu Würfelergebnissen. Die 1 kam 4-mal, die 2 6-mal, die 3 5-mal, die 4 3-mal, die 5 7-mal und die 6 5-mal.\">Wie groß ist die absolute Häufigkeit der 5?", "§7", "Die Säule bei 5 ist 7 hoch.", ["Absolut heißt: Wie oft kam die 5?"]],
-        ["<img class=\"fragebild\" src=\"bilder/pruefung/g9-9a.svg\" alt=\"Säulendiagramm zu Würfelergebnissen. Die 1 kam 4-mal, die 2 6-mal, die 3 5-mal, die 4 3-mal, die 5 7-mal und die 6 5-mal.\">Insgesamt wurde 30-mal gewürfelt. Wie groß ist die relative Häufigkeit der 2 in Prozent?", "§20|%", "<span class=\"br\" role=\"img\" aria-label=\"6 durch 30\"><i>6</i><i>30</i></span> = <span class=\"br\" role=\"img\" aria-label=\"1 durch 5\"><i>1</i><i>5</i></span> = 20 %", ["Die 2 kam 6-mal."]],
+        ["<img class=\"fragebild\" src=\"bilder/pruefung/g9-9a.svg\" alt=\"Säulendiagramm zu Würfelergebnissen. Die 1 kam 4-mal, die 2 6-mal, die 3 5-mal, die 4 3-mal, die 5 7-mal und die 6 5-mal.\">Es waren 30 Würfe. Wie groß ist die relative Häufigkeit der 2 in Prozent?", "§20|%", "<span class=\"br\" role=\"img\" aria-label=\"6 durch 30\"><i>6</i><i>30</i></span> = <span class=\"br\" role=\"img\" aria-label=\"1 durch 5\"><i>1</i><i>5</i></span> = 20 %", ["Die 2 kam 6-mal."]],
         ["<img class=\"fragebild\" src=\"bilder/pruefung/g9-9a.svg\" alt=\"Säulendiagramm zu Würfelergebnissen. Die 1 kam 4-mal, die 2 6-mal, die 3 5-mal, die 4 3-mal, die 5 7-mal und die 6 5-mal.\">Wie oft kam eine gerade Zahl?", "§14", "2, 4 und 6: 6 + 3 + 5 = 14", ["Gerade Zahlen auf dem Würfel sind 2, 4 und 6."]],
         ["8 von 25 Kindern haben ein Haustier. Wie groß ist die relative Häufigkeit in Prozent?", "§32|%", "<span class=\"br\" role=\"img\" aria-label=\"8 durch 25\"><i>8</i><i>25</i></span> = <span class=\"br\" role=\"img\" aria-label=\"32 durch 100\"><i>32</i><i>100</i></span> = 32 %", ["Erweitere auf Hundertstel."]],
       ],
@@ -86,7 +86,7 @@ JST_UEBEN.push({
       titel: "Mittelwert rückwärts", min: 7,
       info: "Mittelwert mal Anzahl ergibt die Summe aller Werte.",
       aufgaben: [
-        ["Nele lernt an 5 Tagen durchschnittlich 3 Stunden. Von Montag bis Donnerstag waren es 4, 2, 5 und 1 Stunde. Wie lange lernt sie am Freitag?", "§3|h", "5 · 3 = 15 Stunden insgesamt. 15 − 4 − 2 − 5 − 1 = 3", ["Wie viele Stunden sind es in der ganzen Woche?"]],
+        ["Nele lernt von Montag bis Freitag durchschnittlich 3 Stunden am Tag. Die ersten vier Tage waren es 4, 2, 5 und 1 Stunde. Wie lange lernt sie am Freitag?", "§3|h", "5 · 3 = 15 Stunden insgesamt. 15 − 4 − 2 − 5 − 1 = 3", ["Wie viele Stunden sind es in der ganzen Woche?"]],
         ["Drei Pakete wiegen im Mittel 6 kg. Zwei davon wiegen 5 kg und 4 kg. Wie schwer ist das dritte?", "§9|kg", "3 · 6 = 18 und 18 − 5 − 4 = 9", ["Zusammen wiegen sie 18 kg."]],
         ["Vier Zahlen haben den Mittelwert 10. Es kommt die Zahl 20 dazu. Wie groß ist der Mittelwert jetzt?", "§12", "4 · 10 + 20 = 60 und 60 : 5 = 12", ["Jetzt sind es fünf Zahlen."]],
         ["Die Zahlen x, 8 und 10 haben den Mittelwert 7. Wie groß ist x?", "§3", "3 · 7 = 21 und 21 − 8 − 10 = 3", ["Die Summe ist 21."]],

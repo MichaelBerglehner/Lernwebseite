@@ -69,10 +69,10 @@ JST_UEBEN.push({
       ],
     },
 
-    // ---------- 4: Nullstelle und y-Achse (mittel) ----------
+    // ---------- 4: Schnitt mit den Achsen (mittel) ----------
     {
-      titel: "Nullstelle und y-Achse", min: 7,
-      info: "x-Achse: y ist 0. y-Achse: x ist 0.",
+      titel: "Schnitt mit den Achsen", min: 7,
+      info: "Auf der x-Achse ist y = 0. Auf der y-Achse ist x = 0.",
       aufgaben: [
         ["Wie groß ist die Nullstelle von y = 2x − 6?", "§3", "0 = 2x − 6, also x = 3", ["Setz y = 0."]],
         ["Wie groß ist die Nullstelle von y = −<span class=\"br\" role=\"img\" aria-label=\"1 durch 3\"><i>1</i><i>3</i></span>x + 2?", "§6", "<span class=\"br\" role=\"img\" aria-label=\"1 durch 3\"><i>1</i><i>3</i></span>x = 2, also x = 6", ["0 = −<span class=\"br\" role=\"img\" aria-label=\"1 durch 3\"><i>1</i><i>3</i></span>x + 2. Bring <span class=\"br\" role=\"img\" aria-label=\"1 durch 3\"><i>1</i><i>3</i></span>x auf die andere Seite."]],
