@@ -570,7 +570,7 @@
         ["Tag 4", W[4]],
       ],
       h: `Womit wird ${s} malgenommen, damit ${W[1]} herauskommt? Und ${W[1]}, damit ${W[2]} herauskommt?`,
-      l: `Immer · ${k}: ${W.map(de).join(", ")}`,
+      l: `Immer mal ${k}: ${W.map(de).join(", ")}`,
     };
   };
   const GESCHICHTEN = [
@@ -670,8 +670,8 @@
       a: e,
       h: "Kommt immer gleich viel dazu, oder wird immer gleich oft malgenommen?",
       l: mal_
-        ? `Immer · ${k}: ${html(`${s} · ${k}^${n}`)} = ${de(e)}`
-        : `Immer + ${k}: ${s} + ${n} · ${k} = ${e}`,
+        ? `Immer mal ${k}: ${html(`${s} · ${k}^${n}`)} = ${de(e)}`
+        : `Immer plus ${k}: ${s} + ${n} · ${k} = ${e}`,
     };
   };
   const angebot = () => {

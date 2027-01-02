@@ -78,7 +78,10 @@ const POTENZ = (() => {
   }
 
   const LEER = '<span class="ma-kaestchen">?</span>';
-  const html = s => String(s).replace(/\^(\?|\d+)/g, (_, n) => `<sup>${n == "?" ? LEER : n}</sup>`);
+  const html = s =>
+    String(s)
+      .replace(/(\d+)\^\?/g, `<span class="ma-fest">$1<sup>${LEER}</sup></span>`)
+      .replace(/\^(\d+)/g, "<sup>$1</sup>");
 
   /* ---------- Bilder ---------- */
   // Steine in Reihen. Der Stein in Zeile i und Spalte j gehört zum Winkel Nummer max(i, j)
@@ -118,7 +121,7 @@ if (typeof TRAINING != "undefined") {
     `<input type="text" inputmode="numeric" autocomplete="off" class="${k}" aria-label="${was}">`;
   TRAINING.FELDER.hoch = {
     html: t =>
-      `<form class="ma-form ma-hochform"><span class="ma-hochfeld">${t.davor ? `<b class="davor">${t.davor}</b>` : ""}${t.basis ? `<b class="unten">${t.basis}</b>` : feld("unten", "Basis, unten und groß")}${t.exponent ? `<b class="oben">${t.exponent}</b>` : feld("oben", "Exponent, oben und klein")}${t.danach ? `<b class="danach">${t.danach}</b>` : ""}</span><button type="submit">Prüfen</button></form>`,
+      `<form class="ma-form ma-hochform"><span class="ma-hochfeld">${t.davor ? `<b class="davor">${t.davor}</b>` : ""}<span>${t.basis ? `<b class="unten">${t.basis}</b>` : feld("unten", "Basis, unten und groß")}${t.exponent ? `<b class="oben">${t.exponent}</b>` : feld("oben", "Exponent, oben und klein")}${t.danach ? `<b class="danach">${t.danach}</b>` : ""}</span></span><button type="submit">Prüfen</button></form>`,
     an(el, t, pruef) {
       const I = [...el.querySelectorAll("input")];
       I.forEach(i => (i.oninput = () => i.classList.remove("nein", "ja")));

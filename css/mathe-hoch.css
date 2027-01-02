@@ -25,30 +25,34 @@ sup > .ma-kaestchen {
   align-items: flex-end;
 }
 
-.ma-hochfeld {
+.ma-hochfeld,
+.ma-hochfeld > span {
   display: inline-flex;
-  flex-wrap: wrap;
   align-items: flex-end;
   gap: 5px;
 }
 
-.ma-hochfeld > b {
+.ma-hochfeld {
+  flex-wrap: wrap;
+}
+
+.ma-hochfeld b {
   padding-bottom: 6px;
   font-size: 40px;
   line-height: 1;
 }
 
-.ma-hochfeld > b.oben {
+.ma-hochfeld b.oben {
   margin-bottom: 30px;
   padding-bottom: 0;
   font-size: 28px;
 }
 
-.ma-hochfeld > b.davor {
+.ma-hochfeld b.davor {
   padding-right: 4px;
 }
 
-.ma-hochfeld > b.danach {
+.ma-hochfeld b.danach {
   padding-left: 8px;
 }
 
@@ -327,6 +331,23 @@ sup > .ma-kaestchen {
 
 /* ---------- Handy ---------- */
 @media (max-width: 640px) {
+  .ma-hochfeld b {
+    font-size: 32px;
+  }
+
+  .ma-hochfeld b.davor {
+    font-size: 24px;
+    line-height: 1.3;
+  }
+
+  .ma-hochfeld b.danach {
+    font-size: 27px;
+  }
+
+  .ma-hochfeld b.oben {
+    font-size: 24px;
+  }
+
   .ma-steinquadrat,
   .ma-steinreihe {
     --g: 26px;
