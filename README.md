@@ -21,7 +21,7 @@ Jeder Ordner hat eine eigene kurze Anleitung. Sie erscheint, wenn du ihn anklick
 | [`uebung/`](uebung) | Probeprüfung zu Modul 2.8.4 und Dateien für das Training zur IT-Prüfung |
 | [`druckteile/`](druckteile) | Teile für den 3D-Drucker: Informatik-Module 2.4.1, 2.4.2 und 2.4.6, Zählwerk für Mathematik 5 |
 | [`lernpakete/`](lernpakete) | Module für die ByCS-Lernplattform. Dort speichert ByCS bei jedem Kind, wie weit es ist. |
-| [`medien/`](medien) | Ton und Film für die Module 2.8.3 und 2.8.4, alles selbst erzeugt |
+| [`medien/`](medien) | Ton und Film für die Module 2.8.2, 2.8.3 und 2.8.4, alles selbst erzeugt |
 | [`arduino/`](arduino) | Grundprogramm für den Ardubot (Modul 1.2) |
 | [`css/`](css) | Aussehen: Farben, Größen, Abstände |
 | [`js/`](js) | Programme, die aus den Inhalten die Seiten machen |
@@ -38,14 +38,14 @@ Die Seiten selbst liegen hier oben:
 | [`informatik.html`](informatik.html) | Informatik |
 | [`spiele.html`](spiele.html) | Lernspiele |
 | [`pruefungen.html`](pruefungen.html) | Abschlussprüfungen |
-| [`werkstatt.html`](werkstatt.html) | Blockwerkstatt, Python-Werkstatt, Netzlabor, Datenwerkstatt, KI-Labor, Filmstudio, Vektorwerkstatt, Pixelwerkstatt und Webwerkstatt zum freien Arbeiten |
+| [`werkstatt.html`](werkstatt.html) | Blockwerkstatt, Python-Werkstatt, Netzlabor, Datenwerkstatt, KI-Labor, Trickstudio, Filmstudio, Vektorwerkstatt, Pixelwerkstatt und Webwerkstatt zum freien Arbeiten |
 | [`jahrgangsstufentest.html`](jahrgangsstufentest.html) | Jahrgangsstufentest Mathematik in Klasse 8 II/III: Termin, echte Tests seit 2017 mit Lösungen und Videos, Übungsaufgaben. Der Link ist die Kachel „0: Jahrgangsstufentest“ in Mathematik, Klasse 8. |
-| [`werkstatt.html`](werkstatt.html) | Blockwerkstatt, Python-Werkstatt, Netzlabor, Datenwerkstatt, KI-Labor, Vektorwerkstatt, Pixelwerkstatt und Webwerkstatt zum freien Arbeiten |
 | [`blockwerkstatt.html`](blockwerkstatt.html) | Blockwerkstatt ohne Aufgabe: Ardubot, Strand, Disco und Schnecke |
 | [`pythonwerkstatt.html`](pythonwerkstatt.html) | Python-Werkstatt ohne Aufgabe: 14 Beispiele zum Umbauen, eigene Programme als Link verschicken, Struktogramme zeichnen |
 | [`netzlabor.html`](netzlabor.html) | Netzlabor ohne Aufgabe: Netzwerke bauen und ausprobieren, sechs Beispiele, Netze als Datei speichern und öffnen, Störungen suchen |
 | [`datenwerkstatt.html`](datenwerkstatt.html) | Datenwerkstatt ohne Aufgabe: eigene Datenbanken mit Tabellen, Formularen, Abfragen, SQL, Berichten und Serienbriefen, drei Beispiele, Datenbanken als Datei speichern und öffnen, CSV-Dateien einlesen |
 | [`ki-labor.html`](ki-labor.html) | KI-Labor ohne Aufgabe: Bauernschach, Stöckchen-Garten, Regelbuch, Baumschule, Bilderkenner mit Kamera, Rudelfinder, Netzwerkstatt und Plapperkasten, mit Ideen zum Ausprobieren. Eigene Bilder und Regeln lassen sich als Datei speichern |
+| [`trickstudio.html`](trickstudio.html) | Trickstudio ohne Aufgabe: Stop-Motion-Studio mit Kamera, Ton und Schnitt, Daumenkino und Keyframe-Studio für Vektoranimationen. Filme, GIFs, Ausdrucke und Projekte als Datei. Fotos bleiben auf dem Gerät |
 | [`filmstudio.html`](filmstudio.html) | Filmstudio ohne Aufgabe: Kamerakran, Tonstudio, Schneidetisch, Filmpresse, Filmklappe, Film-Check und Filmmappe. Eigene Videos und Töne bleiben auf dem Gerät |
 | [`drehmaterial.html`](drehmaterial.html) | Drehmaterial für das Handy: zehn Klipps, sechs Musikstücke und neun Geräusche zu Modul 2.8.3. Ein QR-Code in Stunde 6 führt hierher |
 | [`ardubot.html`](ardubot.html) | Ardubots vorbereiten, testen und einstellen. Für Lehrkräfte, der Link steht in Modul 1.2 unter den Kacheln. |
@@ -89,7 +89,7 @@ Die Seiten selbst liegen hier oben:
 | Spiele auf dem Leuchtfest in Modul 2.2.2 | [`inhalte/informatik/modul-2-2-2.js`](inhalte/informatik/modul-2-2-2.js): nach `daten` suchen. Was dort stehen kann, steht oben in [`werkzeuge-2-2-2.js`](js/werkzeuge/werkzeuge-2-2-2.js) und [`werkzeuge-2-2-2-daten.js`](js/werkzeuge/werkzeuge-2-2-2-daten.js) |
 | Webseite, Wünsche der Mäuse und Flughöhen in Modul 2.8.4 | [`js/geschichten/justina.js`](js/geschichten/justina.js): ganz oben `HOEHE`, `NEU` und `CREW`, darunter `seite` und `stil` |
 | Spiele mit den Mäusen in Modul 2.8.4 | [`inhalte/informatik/modul-2-8-4.js`](inhalte/informatik/modul-2-8-4.js): nach `justina-` suchen. Was hinter `daten` stehen kann, steht oben in [`werkzeuge-2-8-4.js`](js/werkzeuge/werkzeuge-2-8-4.js) |
-| Tier links neben den Aufgaben (Module 1.1 bis 1.9, 2.1.1, 2.2.1, 2.2.2, 2.3.1, 2.4.1, 2.4.2, 2.4.6, 2.5.1, 2.6.1, 2.7.3, 2.8.1, 2.8.3, 2.8.4 und 2.8.5) | [`inhalte/informatik/`](inhalte/informatik): bei der Kachel oder beim Schritt hinter `figur`. Die Tiere liegen in [`bilder/figuren/`](bilder/figuren). |
+| Tier links neben den Aufgaben (Module 1.1 bis 1.9, 2.1.1, 2.2.1, 2.2.2, 2.3.1, 2.4.1, 2.4.2, 2.4.6, 2.5.1, 2.6.1, 2.7.3, 2.8.1, 2.8.2, 2.8.3, 2.8.4 und 2.8.5) | [`inhalte/informatik/`](inhalte/informatik): bei der Kachel oder beim Schritt hinter `figur`. Die Tiere liegen in [`bilder/figuren/`](bilder/figuren). |
 | Link zur Webseite der Schule | [`index.html`](index.html): nach `gbr.m-bildung.de` suchen, die Adresse kommt dreimal vor |
 | Vögel und Nachricht in Modul 1.4 | [`js/geschichten/vogelpost.js`](js/geschichten/vogelpost.js): ganz oben `NACHRICHT` und `VOEGEL` |
 | Spiele, Dateien und Programme in Modul 1.8 | [`inhalte/informatik/modul-1-8.js`](inhalte/informatik/modul-1-8.js): nach `daten` suchen |
@@ -113,6 +113,10 @@ Die Seiten selbst liegen hier oben:
 | Kühe auf der Pixelalm und was die Leute dort sagen (Modul 2.8.1) | [`js/geschichten/kuhnst.js`](js/geschichten/kuhnst.js): ganz oben `KUEHE` und `SAETZE` |
 | Spiele in Modul 2.8.1 | [`inhalte/informatik/modul-2-8-1.js`](inhalte/informatik/modul-2-8-1.js): nach `kuh-` suchen. Was hinter `daten` stehen kann, steht oben in [`werkzeuge-2-8-1.js`](js/werkzeuge/werkzeuge-2-8-1.js) und [`werkzeuge-2-8-1-teil-2.js`](js/werkzeuge/werkzeuge-2-8-1-teil-2.js) |
 | Fragen auf der Ausstellungstafel (Modul 2.8.1) | [`js/werkzeuge/tafel-2-8-1.js`](js/werkzeuge/tafel-2-8-1.js): bei `TEILE` |
+| Aufgaben im Trickstudio (Modul 2.8.2) | [`inhalte/informatik/modul-2-8-2.js`](inhalte/informatik/modul-2-8-2.js) für Daumenkino, GIF und Stop Motion, [`modul-2-8-2-vektor.js`](inhalte/informatik/modul-2-8-2-vektor.js) für die Vektoranimation: nach `"trick"` suchen. Wie eine Aufgabe aufgebaut ist, steht in der [Anleitung daneben](inhalte/informatik/README.md). |
+| Fragen und Blätter in der Trickmappe (Modul 2.8.2) | [`js/trick/mappe.js`](js/trick/mappe.js): oben `AKTE`, `SET` und `PRUEF`, darunter die vier Blätter |
+| Faultiere im Filmpalast und was sie sagen (Modul 2.8.2) | [`js/geschichten/palast.js`](js/geschichten/palast.js): ganz oben `LEUTE` und `SAETZE` |
+| Spiele in Modul 2.8.2 | [`inhalte/informatik/modul-2-8-2.js`](inhalte/informatik/modul-2-8-2.js): nach `pal-` suchen. Was hinter `daten` stehen kann, steht oben in [`werkzeuge-2-8-2.js`](js/werkzeuge/werkzeuge-2-8-2.js) und [`werkzeuge-2-8-2-teil-2.js`](js/werkzeuge/werkzeuge-2-8-2-teil-2.js). Die bewegten Bilder stehen in [`werke-2-8-2.js`](inhalte/informatik/werke-2-8-2.js) |
 | Aufgaben im Filmstudio (Modul 2.8.3) | [`inhalte/informatik/modul-2-8-3.js`](inhalte/informatik/modul-2-8-3.js): nach `"dreh"` suchen. Wie eine Aufgabe aufgebaut ist, steht in der [Anleitung daneben](inhalte/informatik/README.md). Das eigene Filmprojekt steht in [`modul-2-8-3-projekt.js`](inhalte/informatik/modul-2-8-3-projekt.js). |
 | Brief an die Eltern und Einwilligung zum Filmen (Modul 2.8.3) | [`word/`](word): beide Word-Dateien anpassen und mit demselben Namen hochladen |
 | Fragen und Blätter in der Filmmappe (Modul 2.8.3) | [`js/film/blaetter.js`](js/film/blaetter.js) |

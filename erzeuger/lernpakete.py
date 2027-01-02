@@ -43,6 +43,7 @@ MODULE = {
     "i261": "2.6.1 Pythia versteht dich",
     "i273": "2.7.3 Sitz, Platz, KI",
     "i281": "2.8.1 Das ist Kuhnst",
+    "i282": "2.8.2 Filmpalast",
     "i283": "2.8.3 Sei kein Frosch",
     "i284": "2.8.4 Justina will zum Mond",
     "i285": "2.8.5 Vier im Bau",
@@ -93,8 +94,9 @@ def baue(ordner, was, titel, klasse):
     seite = (HIER / "lernpaket/index.html").read_text(encoding="utf-8")
     for k, v in {"SEITE": SEITE, "WO": f"informatik.html#{klasse}-{was}", "WAS": was, "TITEL": escape(titel)}.items():
         seite = seite.replace(f"§{k}§", v)
-    # Nach einem Klick dürfen der Bilderkenner die Kamera und das Tonstudio das Mikrofon benutzen
-    if geraet := {"i273": "camera", "i283": "microphone; autoplay"}.get(was):
+    # Nach einem Klick dürfen Bilderkenner und Trickstudio die Kamera, Tonstudio und Trickstudio das Mikrofon benutzen
+    GERAETE = {"i273": "camera", "i282": "camera; microphone; autoplay", "i283": "microphone; autoplay"}
+    if geraet := GERAETE.get(was):
         alt, neu = 'serial; usb"', f'serial; usb; {geraet}"'
         assert seite.count(alt) == 1
         seite = seite.replace(alt, neu)

@@ -33,7 +33,7 @@
 | `kabelsalat.css` | Modul 1.8: Werkbank mit dem eigenen PC, Einschalten und Gesellenbrief |
 | `kabelsalat-werkzeuge.css` | Spiele in Modul 1.8 |
 | `kabelsalat-rechner.css` | Modellrechner, Dateimanager und Eingabeaufforderung in Modul 1.8 |
-| `geschichten.css` | Übersicht, Code und Urkunde in den Modulen 1.4, 1.6, 1.9, 2.1.1, 2.2.1, 2.2.2, 2.3.1, 2.4.1, 2.4.2, 2.4.6, 2.5.1, 2.6.1, 2.7.3, 2.8.1, 2.8.3, 2.8.4 und 2.8.5 |
+| `geschichten.css` | Übersicht, Code und Urkunde in den Modulen 1.4, 1.6, 1.9, 2.1.1, 2.2.1, 2.2.2, 2.3.1, 2.4.1, 2.4.2, 2.4.6, 2.5.1, 2.6.1, 2.7.3, 2.8.1, 2.8.2, 2.8.3, 2.8.4 und 2.8.5 |
 | `vogelpost.css` | Spiele in Modul 1.4 |
 | `bienen.css` | Spiele in Modul 1.6 |
 | `dschungel.css` | Spiele in Modul 1.9 |
@@ -58,13 +58,15 @@
 | `kilian.css`, `kilian-werkzeuge.css` | Modul 2.7.3: der Übungsplatz der Hundeschule über den Kacheln, Karten in den Texten und die Spiele |
 | `ki.css` | das KI-Labor in Modul 2.7.3 und die Seite `ki-labor.html` |
 | `kuhnst.css`, `kuhnst-werkzeuge.css` | Modul 2.8.1: die Pixelalm über den Kacheln mit Almabtrieb, die Spiele und die Ausstellungstafel |
+| `palast.css` | Modul 2.8.2: der Baum mit dem Kino über den Kacheln, die Premiere, Karten in den Texten und die Spiele |
+| `trick.css` | das Trickstudio und die Trickmappe in Modul 2.8.2 und die Seite `trickstudio.html`. Knöpfe und Farben kommen aus `film.css` |
 | `paula.css`, `paula-werkzeuge.css` | Modul 2.8.3: der See mit der Leinwand über den Kacheln, Karten in den Texten und die Spiele |
 | `film.css` | das Filmstudio und die Filmmappe in Modul 2.8.3 und die Seite `filmstudio.html` |
 | `drehmaterial.css` | die Seite `drehmaterial.html` |
 | `justina.css`, `justina-spiele.css` | Modul 2.8.4: die Weltraum-AG der Mäuse über den Kacheln, die Spiele und die Karten in den Texten |
 | `bau.css` | Modul 2.8.5: der Bau der Erdmännchen über den Kacheln, dazu die Seiten „IT-Projekt vorbereiten“ und „Produktentwicklung vorbereiten“ |
 | `bau-werkzeuge.css` | Spiele in Modul 2.8.5: Auftragsbörse, Zeitplan, Uhr, Bauzeit … |
-| `projektmappe.css` | Modul 2.8.5: die Blätter der Projektmappe und das große Fenster. Die Filmmappe in Modul 2.8.3 benutzt sie mit |
+| `projektmappe.css` | Modul 2.8.5: die Blätter der Projektmappe und das große Fenster. Trickmappe (2.8.2) und Filmmappe (2.8.3) benutzen sie mit |
 | `praegewerk.css` | Modul 2.8.5: das Prägewerk |
 | `spielkasten.css` | was alle Spiele aus dem Spielkasten gemeinsam haben: Meldung, Punkte, Sterne |
 | `spiele.css` | Lernspiele |

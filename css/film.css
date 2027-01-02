@@ -1700,6 +1700,10 @@
   font-weight: 700;
   font-size: 16px;
 }
+.fb .fb-arten small {
+  color: inherit;
+  font-size: inherit;
+}
 .fb-arten :checked + span {
   background: #ffe14d;
 }
@@ -1719,6 +1723,15 @@
   gap: 14px;
   margin-top: 9px;
 }
+.fb-zwei.regie {
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr) auto;
+}
+.fb-zwei > .pm-l {
+  align-content: start;
+}
+.fb-zwei.gleich {
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+}
 .fb :is(.fb-drei, .fb-zwei) .pm-l + .pm-l {
   margin-top: 0;
 }
@@ -1735,6 +1748,15 @@
 .fb-team small {
   color: #59656b;
   font-weight: 500;
+}
+.fb-team > div {
+  display: grid;
+  gap: 5px;
+  align-content: start;
+}
+/* Nach dem Schwerpunkt wird erst gefragt, wenn ein Name dasteht */
+.fb-team > div:has(> input:placeholder-shown) select {
+  visibility: hidden;
 }
 
 /* Zeitbalken: bei 80 % steht das Ziel */
@@ -1958,9 +1980,6 @@
   grid-template-columns: repeat(3, minmax(0, 1fr));
   margin-top: 0;
 }
-.fb-felder .fb-drei + .pm-l {
-  margin-top: 9px;
-}
 .fb-dauer {
   display: flex;
   gap: 6px;
@@ -2006,6 +2025,25 @@
   background: #fff;
   color: var(--ink);
   overflow: hidden;
+}
+/* In der Ecke steht, wer bei diesem Bild Regie führt */
+.fb-streifen button {
+  position: relative;
+}
+.fb-streifen em {
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  display: grid;
+  place-items: center;
+  width: 21px;
+  height: 21px;
+  border-radius: 50%;
+  background: #a5140d;
+  color: #fff;
+  font:
+    700 12.5px/1 Poppins,
+    sans-serif;
 }
 .inhalt .fb .fb-streifen [aria-current] {
   border-color: #ffd21f;
@@ -2324,6 +2362,127 @@
   .fb-material .pm-weg {
     grid-row: 1;
     grid-column: 3;
+  }
+}
+
+/* Film- und Trickmappe auf niedrigen Bildschirmen: Auch ein volles Blatt soll ohne Rollen zu sehen sein */
+@media (min-width: 900px) and (max-height: 780px) {
+  .folie .fb .fb-board {
+    grid-template-columns: minmax(0, 480px) minmax(0, 1fr);
+  }
+  .folie .fb-orte {
+    max-height: max(200px, calc(100vh - 340px));
+  }
+}
+@media (min-width: 900px) and (max-height: 700px) {
+  .folie .fb-text:has(+ .fb) p {
+    margin-bottom: 5px;
+    font-size: 15px;
+    line-height: 1.35;
+  }
+  .folie .fb .pm-leiste {
+    margin-bottom: 7px;
+    padding-block: 3px;
+  }
+  .folie .fb .pm-l + .pm-l {
+    margin-top: 5px;
+  }
+  .folie .fb :is(.fb-drei, .fb-zwei, .tm-drei) .pm-l + .pm-l {
+    margin-top: 0;
+  }
+  .folie .fb :is(.fb-drei, .fb-zwei) {
+    margin-top: 5px;
+  }
+  .folie .fb .fb-felder .fb-drei {
+    margin-top: 0;
+  }
+  /* Filmarten in einer Reihe. Was gemeint ist, steht darunter, sobald man eine angetippt hat */
+  .folie .fb-x-idee .fb-arten {
+    position: relative;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    padding-bottom: 23px;
+  }
+  .folie .fb-x-idee .fb-arten label {
+    position: static;
+  }
+  .folie .fb-x-idee .fb-arten legend {
+    margin-bottom: 3px;
+  }
+  .folie .fb-x-idee .fb-arten span {
+    padding: 4px;
+    text-align: center;
+  }
+  .folie .fb-x-idee .fb-arten b {
+    font-size: 15px;
+  }
+  .folie .fb-x-idee .fb-arten small {
+    position: absolute;
+    inset: auto 0 0;
+    visibility: hidden;
+    text-align: left;
+  }
+  .folie .fb-x-idee .fb-arten :checked + span small {
+    visibility: visible;
+  }
+  .folie .fb-x-idee .fb-arten:not(:has(:checked))::after {
+    content: "Tippt an, was ihr drehen wollt.";
+    position: absolute;
+    bottom: 0;
+    font-size: 14.5px;
+  }
+  .folie .inhalt .fb .fb-dauer button {
+    min-height: 32px;
+  }
+  .folie .fb .pm-blatt > * + * {
+    margin-top: 8px;
+  }
+  .folie .inhalt .fb :is(input[type="text"], select) {
+    min-height: 32px;
+    padding-block: 2px;
+  }
+  .folie .inhalt .fb textarea {
+    min-height: 44px;
+    padding-block: 3px;
+    line-height: 1.3;
+  }
+  .folie .fb .fb-team {
+    margin-top: 5px;
+  }
+  .folie .fb .pm-satz {
+    margin-top: 6px !important;
+  }
+  .folie .fb .fb-board {
+    grid-template-columns: minmax(0, 368px) minmax(0, 1fr);
+    gap: 5px 16px;
+  }
+  .folie .fb .fb-streifen {
+    padding-block: 9px;
+  }
+  .folie .fb .fb-streifen li {
+    width: 74px;
+  }
+}
+@media (min-width: 900px) and (max-height: 600px) {
+  .folie .fb-text:has(+ .fb .pm-leiste:not([hidden])) {
+    display: none;
+  }
+}
+/* Breit und niedrig: Knöpfe und Länge stehen neben dem Filmstreifen */
+@media (min-width: 1200px) and (max-height: 700px) {
+  .folie :is(.fb-x-board, .tm-x-board) .pm-blatt {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 0 18px;
+    align-items: center;
+  }
+  .folie .fb .fb-board {
+    grid-column: 1 / -1;
+  }
+  .folie .fb .fb-unten {
+    flex-wrap: wrap;
+  }
+  .folie .fb .fb-unten .fb-zeit {
+    flex: 1 0 100%;
   }
 }
 

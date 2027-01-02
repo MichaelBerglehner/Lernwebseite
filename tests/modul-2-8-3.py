@@ -854,6 +854,11 @@ def mappe(s, u):
     g.locator('input[type="radio"][value="sketch"]').check(force=True)
     for f, t in (("thema", "Ein Radiergummi will nicht mehr radieren."), ("botschaft", "Auch kleine Dinge wollen gefragt werden."), ("titel", "Radlos & <i>froh</i>"), ("publikum", "die 5. Klassen"), ("klasse", "10a"), ("team.0", "Mia"), ("team.1", "Can")):  # fmt: skip
         feld(f, t)
+    offen("Idee ohne Schwerpunkt")
+    for i in (0, 1):
+        g.locator(f'[data-f="rolle.{i}"]').select_option("ton")
+    offen("Idee, zweimal derselbe Schwerpunkt")
+    g.locator('[data-f="rolle.0"]').select_option("bild")
     fertig("Idee")
     hin("9/6")
     feld("szenen.0.ort", "Klassenzimmer")
@@ -885,6 +890,11 @@ def mappe(s, u):
         s.mouse.down()
         s.mouse.move(r["x"] + 130, r["y"] + 90, steps=4)
         s.mouse.up()
+    offen("Storyboard ohne Regie")
+    for i in range(6):
+        g.locator(f'[data-bild="{i}"]').click()
+        g.locator(f'[data-f="bilder.{i}.wer"]').select_option(str(i % 2))
+    pr(wo + ": Anfangsbuchstaben am Filmstreifen", "".join(g.locator(".fb-streifen em").all_inner_texts()) == "MCMCMC")
     fertig("Storyboard")
     pr(
         wo + ": Zeichnungen sind in der Mappe",
@@ -918,7 +928,7 @@ def mappe(s, u):
     feld("kiwas", "das Hintergrundbild in Szene 1")
     fertig("Rechte, Material")
     ab = g.locator(".fb-abspann").inner_text()
-    pr(wo + ": Abspann", all(x in ab for x in ("Seerose", "Mia", "KI")), ab)
+    pr(wo + ": Abspann", all(x in ab for x in ("Seerose", "Mia", "KI", "Bild: Mia, Ton: Can")), ab)
     hin("14/1")
     for i in (0, 1):
         feld(f"test.{i}.wer", f"Team {i}")
@@ -945,7 +955,8 @@ def mappe(s, u):
     t = open(datei, encoding="utf-8").read()
     pr(
         wo + ": Datei lässt sich lesen",
-        all(x in t for x in ("Radiergummi", "Testpublikum", "Dienstag")) and "<i>froh</i>" not in t,
+        all(x in t for x in ("Radiergummi", "Testpublikum", "Dienstag", "Regie: Mia", "Can (Ton)"))
+        and "<i>froh</i>" not in t,
     )
     s.goto("about:blank")
     s.goto(u + "#10-i-i283-9/3")

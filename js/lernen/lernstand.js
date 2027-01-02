@@ -50,6 +50,8 @@ const LERNSTAND = (() => {
     ki273: "{}",
     kuhnst281: "{}",
     tafel281: "{}",
+    palast282: "{}",
+    trick282: "{}",
     paula283: "{}",
     film283: "{}",
     justina284: "{}",

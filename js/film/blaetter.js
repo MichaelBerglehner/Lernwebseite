@@ -13,7 +13,7 @@
      recht: { nur: "personen" oder "material" } */
 const FILMBLAETTER = (() => {
   const M = FILMMAPPE;
-  const { esc, aendere, ARTEN, GROESSEN, BLICKE, WEGE, MATERIAL, LIZENZEN, WIE, ZEILE } = M;
+  const { esc, aendere, ARTEN, GROESSEN, BLICKE, WEGE, MATERIAL, LIZENZEN, WIE, ROLLEN, ZEILE } = M;
   const D = () => M.d;
   const S = {};
   const voll = (t, n = 3) => String(t || "").trim().length >= n;
@@ -63,10 +63,17 @@ const FILMBLAETTER = (() => {
     [150, "2½ Minuten"],
     [180, "3 Minuten"],
   ];
+  // Alle brauchen einen Schwerpunkt, und zwar verschiedene. Erst die vierte Person teilt sich einen.
+  const ohneRolle = d => d.team.find((n, i) => n.trim() && !d.rolle[i]);
+  const rollenOk = d => {
+    const R = d.rolle.filter((r, i) => d.team[i].trim());
+    return !ohneRolle(d) && new Set(R).size >= Math.min(3, R.length);
+  };
   S.idee = {
     n: "Idee",
     fertig: d =>
       M.leute(d).length > 0 &&
+      rollenOk(d) &&
       !!d.art &&
       voll(d.titel, 2) &&
       voll(d.thema, 10) &&
@@ -83,16 +90,25 @@ const FILMBLAETTER = (() => {
               ? "Was soll vom Film hängen bleiben? Schreibt einen ganzen Satz."
               : !voll(d.publikum)
                 ? "Für wen ist der Film?"
-                : "Gebt dem Film einen Titel. Ändern könnt ihr ihn jederzeit.",
+                : !voll(d.titel, 2)
+                  ? "Gebt dem Film einen Titel. Ändern könnt ihr ihn jederzeit."
+                  : ohneRolle(d)
+                    ? `Worum kümmert sich ${esc(ohneRolle(d).trim())} im ganzen Film: Bild, Ton oder Schnitt?`
+                    : "Teilt euch auf: Jede Person nimmt einen anderen Schwerpunkt.",
     html: d => `<fieldset class="fb-arten"><legend>Das wird unser Film</legend>${Object.entries(ARTEN)
       .map(
         ([k, [n, t]]) =>
-          `<label><input type="radio" name="fb-art" value="${k}"${d.art == k ? " checked" : ""}><span><b>${n}</b>${t}</span></label>`,
+          `<label><input type="radio" name="fb-art" value="${k}"${d.art == k ? " checked" : ""}><span><b>${n}</b><small>${t}</small></span></label>`,
       )
       .join("")}</fieldset>
-      <div class="pm-zwei"><div>${feld("thema", { n: "Darum geht es", p: "Jemand findet sein Fahrrad nicht mehr.", z: 2, m: 260 })}${feld("botschaft", { n: "Das soll hängen bleiben <small>ein Satz</small>", p: "Wer sein Rad codieren lässt, bekommt es eher zurück.", z: 2, m: 200 })}</div>
+      <div class="pm-zwei"><div>${feld("thema", { n: "Darum geht es", p: "Jemand findet sein Fahrrad nicht mehr.", z: 2, m: 260 })}${feld("botschaft", { n: "Das soll hängen bleiben, in einem Satz", p: "Wer sein Rad codieren lässt, bekommt es eher zurück.", z: 2, m: 200 })}</div>
       <div>${feld("titel", { n: "Filmtitel", p: "Radlos", m: 40 })}<div class="fb-drei">${feld("publikum", { n: "Publikum", p: "die 5. und 6. Klassen", m: 60 })}${wahl("laenge", LAENGEN, { n: "Länge" })}${feld("klasse", { n: "Klasse", p: "10a", m: 8 })}</div>
-      <div class="fb-team"><b>Team <small>nur Vornamen</small></b>${d.team.map((n, i) => feld(`team.${i}`, { b: `Vorname ${i + 1}`, p: ["Mia", "Can", "Ben", ""][i], m: 24 })).join("")}</div></div></div>`,
+      <div class="fb-team"><b>Team <small>Vorname und Schwerpunkt im ganzen Film</small></b>${d.team
+        .map(
+          (n, i) =>
+            `<div>${feld(`team.${i}`, { b: `Vorname ${i + 1}`, p: ["Mia", "Can", "Ben", ""][i], m: 24 })}${wahl(`rolle.${i}`, Object.entries(ROLLEN), { b: `Schwerpunkt von Person ${i + 1}`, leer: "wählen …" })}</div>`,
+        )
+        .join("")}</div></div></div>`,
     an(el) {
       el.querySelectorAll("[name^=fb-art]").forEach(
         r => (r.onchange = () => aendere(d => (d.art = r.value), "text")),
@@ -231,11 +247,19 @@ const FILMBLAETTER = (() => {
 
   /* ---------- Stunde 10: Storyboard ---------- */
   const gutesBild = b => !!b.g && (!!b.bild || voll(b.was, 8)) && voll(b.was, 4);
+  // Im Team steht bei jedem Bild, wer Regie führt
+  const ohneRegie = (d, b) => M.leute(d).length > 1 && !M.regie(b, d);
+  // Der erste Buchstabe vom Namen, in der Ecke des kleinen Bilds
+  const schildchen = b => {
+    const r = M.regie(b);
+    return r ? `<em title="Regie: ${esc(r)}">${esc([...r][0].toUpperCase())}</em>` : "";
+  };
   S.board = {
     n: "Storyboard",
     nr: 0,
     fertig: (d, o) =>
       d.bilder.filter(gutesBild).length >= (o?.bilder || 6) &&
+      !d.bilder.some(b => gutesBild(b) && ohneRegie(d, b)) &&
       new Set(d.bilder.map(b => b.g).filter(Boolean)).size > 2,
     fehlt: (d, o) => {
       const n = d.bilder.filter(gutesBild).length;
@@ -245,20 +269,24 @@ const FILMBLAETTER = (() => {
         ? !b.g
           ? `Bild ${S.board.nr + 1}: Welche Einstellungsgröße?`
           : `Bild ${S.board.nr + 1}: Was passiert hier?`
-        : n < soll
-          ? `${n} von ${soll} Bildern sind fertig.`
-          : "Wechselt öfter die Einstellungsgröße. Mindestens drei verschiedene sollen vorkommen.";
+        : b && gutesBild(b) && ohneRegie(d, b)
+          ? `Bild ${S.board.nr + 1}: Wer führt hier Regie?`
+          : n < soll
+            ? `${n} von ${soll} Bildern sind fertig.`
+            : d.bilder.some(x => gutesBild(x) && ohneRegie(d, x))
+              ? "Bei jedem Bild soll stehen, wer Regie führt."
+              : "Wechselt öfter die Einstellungsgröße. Mindestens drei verschiedene sollen vorkommen.";
     },
     vor: d => mindestens(d.bilder, 1, ZEILE.bild),
     html: d => {
       const i = (S.board.nr = Math.min(S.board.nr, d.bilder.length - 1));
       return `<div class="fb-board"><div class="fb-stift"></div><div class="fb-felder"><div class="fb-drei">${wahl(`bilder.${i}.g`, Object.entries(GROESSEN), { n: "Einstellungsgröße", leer: "wählen …" })}${wahl(`bilder.${i}.p`, Object.entries(BLICKE), { n: "Perspektive" })}${wahl(`bilder.${i}.b`, Object.entries(WEGE), { n: "Kamera" })}</div>
-        ${feld(`bilder.${i}.was`, { n: "Das passiert", p: "Mia läuft zum Radständer. Er ist leer.", z: 2, m: 160 })}${feld(`bilder.${i}.ton`, { n: "Das hört man", p: "Schritte auf Kies, dann Stille", m: 160 })}
-        <div class="fb-zwei"><label class="pm-l">Szene<select data-f="bilder.${i}.szene">${(d.szenen.length ? d.szenen : [null]).map((s, j) => `<option value="${j}"${d.bilder[i].szene == j ? " selected" : ""}>${j + 1}${s?.ort ? `: ${esc(s.ort)}` : ""}</option>`).join("")}</select></label><label class="pm-l">Dauer<span class="fb-dauer"><button type="button" class="hell" data-dauer="-1" aria-label="kürzer">−</button><b>${d.bilder[i].s} s</b><button type="button" class="hell" data-dauer="1" aria-label="länger">+</button></span></label></div></div></div>
+        <div class="fb-zwei gleich">${feld(`bilder.${i}.was`, { n: "Das passiert", p: "Mia läuft zum Radständer. Er ist leer.", z: 2, m: 160 })}${feld(`bilder.${i}.ton`, { n: "Das hört man", p: "Schritte auf Kies, dann Stille", z: 2, m: 160 })}</div>
+        <div class="fb-zwei${M.leute(d).length > 1 ? " regie" : ""}"><label class="pm-l">Szene<select data-f="bilder.${i}.szene">${(d.szenen.length ? d.szenen : [null]).map((s, j) => `<option value="${j}"${d.bilder[i].szene == j ? " selected" : ""}>${j + 1}${s?.ort ? `: ${esc(s.ort)}` : ""}</option>`).join("")}</select></label>${M.leute(d).length > 1 ? wahl(`bilder.${i}.wer`, [[-1, "wer?"], ...d.team.map((n, j) => [j, esc(n.trim())]).filter(([, n]) => n)], { n: "Regie" }) : ""}<label class="pm-l">Dauer<span class="fb-dauer"><button type="button" class="hell" data-dauer="-1" aria-label="kürzer">−</button><b>${d.bilder[i].s} s</b><button type="button" class="hell" data-dauer="1" aria-label="länger">+</button></span></label></div></div></div>
       <div class="fb-streifen"><ol>${d.bilder
         .map(
           (b, j) =>
-            `<li><button type="button" data-bild="${j}"${j == i ? ' aria-current="true"' : ""} aria-label="Bild ${j + 1}${b.g ? `, ${GROESSEN[b.g]}` : ""}">${b.bild ? `<img src="${b.bild}" alt="">` : "<i></i>"}<span>${j + 1}${b.g ? ` ${GROESSEN[b.g]}` : ""}</span></button></li>`,
+            `<li><button type="button" data-bild="${j}"${j == i ? ' aria-current="true"' : ""} aria-label="Bild ${j + 1}${b.g ? `, ${GROESSEN[b.g]}` : ""}">${b.bild ? `<img src="${b.bild}" alt="">` : "<i></i>"}<span>${j + 1}${b.g ? ` ${GROESSEN[b.g]}` : ""}</span>${schildchen(b)}</button></li>`,
         )
         .join(
           "",
@@ -323,8 +351,11 @@ const FILMBLAETTER = (() => {
       const b = el.querySelector(".fb-zeit");
       if (b) b.outerHTML = balken(M.boarddauer(d), d.laenge, "zusammen");
       const i = S.board.nr;
-      const s = el.querySelector(`[data-bild="${i}"] span`);
-      if (s) s.textContent = `${i + 1}${d.bilder[i].g ? ` ${GROESSEN[d.bilder[i].g]}` : ""}`;
+      const k = el.querySelector(`[data-bild="${i}"]`);
+      if (!k) return;
+      k.querySelector("span").textContent = `${i + 1}${d.bilder[i].g ? ` ${GROESSEN[d.bilder[i].g]}` : ""}`;
+      k.querySelector("em")?.remove();
+      k.insertAdjacentHTML("beforeend", schildchen(d.bilder[i]));
     },
   };
 
@@ -367,7 +398,7 @@ const FILMBLAETTER = (() => {
           g =>
             `<section><h4>${esc(g.ort)}</h4><ul>${g.L.map(
               ([b, i]) =>
-                `<li class="${b.ok ? "ok" : ""}">${b.bild ? `<img src="${b.bild}" alt="">` : "<i></i>"}<div><b>${i + 1}</b> ${GROESSEN[b.g] || ""}${b.p != "normal" ? `, ${BLICKE[b.p]}` : ""}<small>${esc(b.was)}</small></div><div class="fb-takes"><button type="button" class="hell" data-take="${i}" title="Noch ein Take">${b.takes ? `Take ${b.takes}` : "Take"} +</button><label title="im Kasten"><input type="checkbox" data-kasten="${i}"${b.ok ? " checked" : ""}> im Kasten</label></div></li>`,
+                `<li class="${b.ok ? "ok" : ""}">${b.bild ? `<img src="${b.bild}" alt="">` : "<i></i>"}<div><b>${i + 1}</b> ${GROESSEN[b.g] || ""}${b.p != "normal" ? `, ${BLICKE[b.p]}` : ""}${M.regie(b) ? `, Regie: ${esc(M.regie(b))}` : ""}<small>${esc(b.was)}</small></div><div class="fb-takes"><button type="button" class="hell" data-take="${i}" title="Noch ein Take">${b.takes ? `Take ${b.takes}` : "Take"} +</button><label title="im Kasten"><input type="checkbox" data-kasten="${i}"${b.ok ? " checked" : ""}> im Kasten</label></div></li>`,
             ).join("")}</ul></section>`,
         )
         .join("") ||
@@ -539,7 +570,7 @@ const FILMBLAETTER = (() => {
           ? "Worauf seid ihr stolz?"
           : "Was war schwer?";
     },
-    html: d => `<div class="pm-zwei"><div><h4>Wer hat was gemacht?</h4>${d.team.map((n, i) => (n.trim() ? feld(`wer.${i}`, { n: esc(n), p: ["Kamera in Szene 1 und 2, Schnitt", "Drehbuch, Ton, hat Gerd gespielt"][i] || "", z: 2, m: 200 }) : "")).join("")}</div>
+    html: d => `<div class="pm-zwei"><div><h4>Wer hat was gemacht?</h4>${d.team.map((n, i) => (n.trim() ? feld(`wer.${i}`, { n: `<span>${esc(n)}${M.rolle(i) ? ` <small>Schwerpunkt ${M.rolle(i)}</small>` : ""}</span>`, p: ["Kamera in Szene 1 und 2, Schnitt", "Drehbuch, Ton, hat Gerd gespielt"][i] || "", z: 2, m: 200 }) : "")).join("")}</div>
       <div>${feld("stolz", { n: "Darauf sind wir stolz", z: 2, m: 300 })}${feld("schwer", { n: "Das war schwer. So haben wir es gelöst", z: 2, m: 300 })}${feld("naechstes", { n: "Beim nächsten Film machen wir anders", z: 2, m: 300 })}</div></div>`,
   };
 

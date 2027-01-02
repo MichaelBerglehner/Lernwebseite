@@ -12,13 +12,14 @@ Diese Dateien machen aus den Inhalten die fertigen Seiten. Oben in jeder Datei s
 | `daten/` | Modul 2.3.1: die Datenwerkstatt, ein Datenbankprogramm mit Tabellen, Formularen, Abfragen, SQL, Berichten und Serienbriefen |
 | `netz/` | Modul 2.5.1: das Netzlabor, eine Simulation von Netzwerken mit Kabeln, WLAN, Switch, Router, DHCP, DNS, Web und E-Mail |
 | `ki/` | Modul 2.7.3: das KI-Labor mit acht Programmen, von Bauernschach bis Bilderkenner. Alles rechnet im Browser, ohne fremde Dienste |
+| `trick/` | Modul 2.8.2: das Trickstudio mit Stop-Motion-Studio, Daumenkino und Keyframe-Studio, dazu die Trickmappe. Alles rechnet im Browser, Fotos bleiben auf dem Gerät |
 | `film/` | Modul 2.8.3: das Filmstudio mit acht Programmen vom Kamerakran bis zum Film-Check und die Filmmappe. Alles rechnet im Browser, eigene Videos bleiben auf dem Gerät |
 | `praesentation/` | Modul 1.7: Aufträge in PowerPoint mit Folien-Check, Straßenbahnlinie über den Kacheln |
 | `textverarbeitung/` | Module 1.3, 2.1.1 und 2.3.1: Aufträge in Word mit Word-Check, PDF-Check. Dazu Schaukasten und Tempokurve über den Kacheln von Modul 1.3 |
 | `tabelle/` | Module 2.2.1 und 2.2.2: rechnet wie Excel, liest Excel-Dateien, prüft sie mit dem Excel-Check und zeichnet Datenflussdiagramme und Struktogramme |
 | `bilder/` | Modul 1.5: die Pixakothek mit Museumssaal und Ermittlungsakte über den Kacheln |
 | `rechner/` | Modul 1.8: das Café Kabelsalat mit dem eigenen PC über den Kacheln, Modellrechner, Dateimanager |
-| `geschichten/` | Module 1.4, 1.6, 1.9, 2.1.1, 2.2.1, 2.2.2, 2.3.1, 2.4.1, 2.4.2, 2.4.6, 2.5.1, 2.6.1, 2.7.3, 2.8.1, 2.8.3, 2.8.4 und 2.8.5: die Vogelpost, die Bienen-AG, der digitale Dschungel, die Eisdiele Kalte Flosse, der Gerichtssaal unterm Apfelbaum, das Leuchtfest an der Isar, die Ermittlungswand der Detektei, die Murmelbahn, das Murmelrennen, das Erfinderwerk, das Netz in der Nordsee, die Reptilienstation, der Übungsplatz der Hundeschule, die Pixelalm mit den weißen Kühen, Paulas See mit der Leinwand, die Weltraum-AG der Mäuse und der Bau der Erdmännchen über den Kacheln |
+| `geschichten/` | Module 1.4, 1.6, 1.9, 2.1.1, 2.2.1, 2.2.2, 2.3.1, 2.4.1, 2.4.2, 2.4.6, 2.5.1, 2.6.1, 2.7.3, 2.8.1, 2.8.2, 2.8.3, 2.8.4 und 2.8.5: die Vogelpost, die Bienen-AG, der digitale Dschungel, die Eisdiele Kalte Flosse, der Gerichtssaal unterm Apfelbaum, das Leuchtfest an der Isar, die Ermittlungswand der Detektei, die Murmelbahn, das Murmelrennen, das Erfinderwerk, das Netz in der Nordsee, die Reptilienstation, der Übungsplatz der Hundeschule, die Pixelalm mit den weißen Kühen, der Filmpalast der Faultiere, Paulas See mit der Leinwand, die Weltraum-AG der Mäuse und der Bau der Erdmännchen über den Kacheln |
 | `zeichnen/` | Modul 2.4.1: rechnet eckige Körper aus und zeichnet Raumbilder, Ansichten und Dreitafelbilder |
 | `projekt/` | Modul 2.8.5: die Projektmappe mit allen Blättern und das Prägewerk für den 3D-Drucker |
 | `produkt/` | Modul 2.4.6: die Produktakte mit allen Blättern und das Plakat |
@@ -242,6 +243,30 @@ Pythia versteht echtes Python, aber ohne Installation und ohne Internet: Alles h
 
 **Zufall:** Wo etwas ausgelost wird, steht bei `daten` eine `saat`. Mit derselben Zahl kommt immer dasselbe heraus. So passen die Lösungen zu den Aufgaben.
 
+## trick
+
+| Datei | Aufgabe |
+| --- | --- |
+| `aufgabe.js` | kommt mit der Seite und lädt den Rest erst, wenn jemand eine Kachel mit dem Trickstudio öffnet. Den Rahmen mit Zielen und Tipps stellt `ki/labor.js`, Knöpfe und Klänge kommen aus `film/` |
+| `kern.js` | gemeinsame Helfer: Filmdaten, Schneiden, Fotolager, Merken, Projektdatei, Ausgabe als Film, GIF und Druckbogen |
+| `studio.js` | Rahmen für Daumenkino und Stop-Motion-Studio: Bühne, Filmstreifen, Abspielen, Rückgängig |
+| `foto.js` | Reiter „Fotos“: Kamera, Zwiebelhaut, Serie, Bilder und Animationen laden |
+| `zeichnen.js` | Reiter „Zeichnen“ im Daumenkino |
+| `ton.js` | Reiter „Ton“: Stimme aufnehmen, Geräusche und Musik |
+| `fertig.js` | Reiter „Fertig“: Titel, Vorspann, Abspann, Speichern |
+| `vorlagen.js` | Zeichnungen hinter den Blättern und die Übungsfotos ohne Kamera |
+| `tween.js` | rechnet aus Schlüsselbildern alle Zwischenbilder und macht daraus SVG oder ein Bild auf der Leinwand |
+| `puppen.js` | Faultier, Strichfigur und Kulissen. Aus denselben Puppen sind die Figuren im Filmpalast |
+| `keyframes.js` | das Keyframe-Studio: Bühne mit Griffen, Zeitleiste, Übergänge, Ebenen |
+| `buchstaben.js` | Umrisse der drei Schriften, erzeugt mit `node erzeuger/bilder-2-8-2.js buchstaben` |
+| `gif.js`, `zip.js` | schreiben GIF- und ZIP-Dateien, ganz ohne fremde Programme |
+| `mappe.js` | die Trickmappe: Idee, Storyboard, Drehplan, Rückblick und die Seite zum Abgeben |
+| `frei.js` | Seite `trickstudio.html`: Reiter, Ideen |
+
+**Kamera und Mikrofon:** Beides geht erst nach einem Klick an und beim Weiterblättern wieder aus. Nichts wird verschickt. Mit dem Häkchen „Auf diesem Gerät merken“ legt der Browser Fotos und Töne in einer IndexedDB mit dem Namen `trickstudio` ab. Ohne Häkchen ist nach dem Schließen alles weg, außer man drückt auf „Projekt sichern“.
+
+**Dateien:** `.trick` ist ein ZIP mit `projekt.json`, allen Fotos und Tönen, `.key` eine Textdatei mit den Schlüsselbildern. Umbenannt in `.zip` lässt sich eine `.trick`-Datei auch ohne das Studio öffnen.
+
 ## film
 
 | Datei | Aufgabe |
@@ -348,13 +373,14 @@ Pythia versteht echtes Python, aber ohne Installation und ohne Internet: Alles h
 | `pythia.js` | Modul 2.6.1: die Reptilienstation mit 14 Terrarien, das Programm `station.py`, „Nachtschicht!“, Eckis Käfersammlung und das Diplom in Schlangensprache |
 | `kilian.js` | Modul 2.7.3: der Übungsplatz der Hundeschule mit 14 Geräten, „Kilian, zeig’s!“, bei dem der Roboterdackel alle gelernten Kunststücke vorführt, und der KI-Hundeführerschein. Merkt sich auf Wunsch auch, welche Aufgaben im KI-Labor gelöst sind |
 | `kuhnst.js` | Modul 2.8.1: die Pixelalm mit vierzehn weißen Kühen, die nach jeder Stunde ein Muster bekommen, am liebsten das eigene Bild aus der Werkstatt, der Almabtrieb durch München und das Kuhnst-Diplom. Merkt sich auf Wunsch auch die eigenen Bilder |
+| `palast.js` | Modul 2.8.2: der Baum voller Faultiere mit eigenem Kino. Jede Stunde bringt eines in Bewegung, auf „Film ab!“ läuft die Premiere, auch mit den eigenen Filmen, solange die Seite offen ist. Dazu der Goldene Ast. Merkt sich auf Wunsch auch, welche Aufgaben im Trickstudio gelöst sind |
 | `paula.js` | Modul 2.8.3: der See mit 14 Seerosen, Paula, die vom Ei zum Frosch wächst, „Film ab!“ mit allen Filmstücken, die schon freigeschaltet sind, und die Goldene Seerose. Merkt sich auf Wunsch auch, welche Aufgaben im Filmstudio gelöst sind |
 | `justina.js` | Modul 2.8.4: die Webseite der Mäuse, die mit jeder Stunde ein Stück HTML oder CSS dazubekommt (Knopf `</>` zeigt den Code), die fünf Mäuse mit ihren Wünschen, „Testflug!“ vom Schulhof bis zum Mond und das Diplom |
 | `bau.js` | Modul 2.8.5: der Bau mit 14 Kammern, „Wachwechsel!“ mit vier Erdmännchen, die Tafel mit dem eigenen Projekt und die Urkunde |
 
-**Zeichen leichter oder schwerer verdienen:** In `geschichte.js` steht `GENUG = 0.7`. So viel muss man in einer Stunde lösen, damit sie zählt. Ab wann es die Urkunde gibt, steht in `vogelpost.js`, `bienen.js`, `dschungel.js`, `pola.js`, `wiebke.js`, `hulda.js`, `abe.js`, `annette.js`, `kilian.js`, `kuhnst.js`, `paula.js` und `justina.js` bei `urkunde` hinter `ab`, in `murmelbahn.js`, `filomena.js`, `edi.js`, `pythia.js` und `bau.js` bei `AB`.
+**Zeichen leichter oder schwerer verdienen:** In `geschichte.js` steht `GENUG = 0.7`. So viel muss man in einer Stunde lösen, damit sie zählt. Ab wann es die Urkunde gibt, steht in `vogelpost.js`, `bienen.js`, `dschungel.js`, `pola.js`, `wiebke.js`, `hulda.js`, `abe.js`, `annette.js`, `kilian.js`, `kuhnst.js`, `palast.js`, `paula.js` und `justina.js` bei `urkunde` hinter `ab`, in `murmelbahn.js`, `filomena.js`, `edi.js`, `pythia.js` und `bau.js` bei `AB`.
 
-**Was ein Tier am Ende sagt:** In `vogelpost.js` bei `VOEGEL`, in `bienen.js` bei `KACHELN`, in `dschungel.js` bei `TIERE`, in `pola.js` bei `SORTEN` und `GAESTE`, in `wiebke.js` bei `BEWEISE` und `REDEN`, in `hulda.js` bei `RATEN` und `REDEN`, in `abe.js` bei `FUNDE` und `SAETZE`, in `murmelbahn.js` und `filomena.js` bei `TEILE`, in `edi.js` bei `STATIONEN`, in `annette.js` bei `PLAETZE`, in `kilian.js` und `paula.js` bei `PLAETZE` und `SAETZE`, in `kuhnst.js` bei `KUEHE` und `SAETZE`, in `pythia.js` bei `TERRARIEN`, in `justina.js` bei `NEU`, in `bau.js` bei `KAMMERN`. Dort stehen auch die Zettel am Schwarzen Brett, die Nachrichten an Flo, das Bautagebuch und das Spinnbuch.
+**Was ein Tier am Ende sagt:** In `vogelpost.js` bei `VOEGEL`, in `bienen.js` bei `KACHELN`, in `dschungel.js` bei `TIERE`, in `pola.js` bei `SORTEN` und `GAESTE`, in `wiebke.js` bei `BEWEISE` und `REDEN`, in `hulda.js` bei `RATEN` und `REDEN`, in `abe.js` bei `FUNDE` und `SAETZE`, in `murmelbahn.js` und `filomena.js` bei `TEILE`, in `edi.js` bei `STATIONEN`, in `annette.js` bei `PLAETZE`, in `kilian.js` und `paula.js` bei `PLAETZE` und `SAETZE`, in `kuhnst.js` bei `KUEHE` und `SAETZE`, in `palast.js` bei `LEUTE` und `SAETZE`, in `pythia.js` bei `TERRARIEN`, in `justina.js` bei `NEU`, in `bau.js` bei `KAMMERN`. Dort stehen auch die Zettel am Schwarzen Brett, die Nachrichten an Flo, das Bautagebuch und das Spinnbuch.
 
 ## zeichnen
 
@@ -448,7 +474,7 @@ Die Produktakte funktioniert wie die Projektmappe aus Modul 2.8.5, nur gehört s
 ## Gut zu wissen
 
 - Die Seiten laden die Dateien in einer festen Reihenfolge, sie steht unten in jeder HTML-Datei.
-- Hinter jedem Namen steht dort eine Versionsnummer, zum Beispiel `?v=105`. Zählt man sie überall hoch, holen sich alle Browser sofort die neue Fassung. Ohne das dauert es bis zu zehn Minuten.
+- Hinter jedem Namen steht dort eine Versionsnummer, zum Beispiel `?v=108`. Zählt man sie überall hoch, holen sich alle Browser sofort die neue Fassung. Ohne das dauert es bis zu zehn Minuten.
 - Nichts wird verschickt. Auf dem Gerät speichern nur der Tippberg (Spielstand), die Linie 1.7 (Stempel), der Ardubot-Führerschein (Felder, Sterne, Programme), das Studio GBR (Aufträge, Tempo, Sterne), die Pixakothek (Bilder, Spuren), das Café Kabelsalat (Teile, Farben), die Vogelpost, die Bienen-AG, der Dschungel, die Murmelbahn, das Murmelrennen, das Erfinderwerk, die Weltraum-AG und der Bau (Stunden), die Eisdiele (Stunden, bestes Tempo), die Reptilienstation und die Python-Werkstatt (Sterne, Käfer, Programme, Projekt) die Seekarte und die Bühne in Mathematik (Sterne) und das Üben für die Mathematikprüfung (Fahnen) etwas, und auch das nur, wenn man das Häkchen dafür setzt. Mit dem Häkchen merkt sich `lernen/lernstand.js` auch angefangene Stunden. Steckt ein Modul in einem Lernpaket, geht der Stand an den ByCS-Kurs, und auf dem Gerät bleibt nichts. Videos von YouTube laden erst nach einem Klick.
-- Hinter jedem Namen steht dort eine Versionsnummer, zum Beispiel `?v=105`. Zählt man sie überall hoch, holen sich alle Browser sofort die neue Fassung. Ohne das dauert es bis zu zehn Minuten.
+- Hinter jedem Namen steht dort eine Versionsnummer, zum Beispiel `?v=108`. Zählt man sie überall hoch, holen sich alle Browser sofort die neue Fassung. Ohne das dauert es bis zu zehn Minuten.
 - Nichts wird verschickt. Auf dem Gerät speichern nur der Tippberg (Spielstand), die Linie 1.7 (Stempel), der Ardubot-Führerschein (Felder, Sterne, Programme), das Studio GBR (Aufträge, Tempo, Sterne), die Pixakothek (Bilder, Spuren), das Café Kabelsalat (Teile, Farben), die Vogelpost, die Bienen-AG, der Dschungel, die Murmelbahn, das Murmelrennen, das Erfinderwerk, die Weltraum-AG und der Bau (Stunden), die Eisdiele (Stunden, bestes Tempo), die Reptilienstation und die Python-Werkstatt (Sterne, Käfer, Programme, Projekt) die Seekarte in Mathematik (Sterne) und das Üben für die Mathematikprüfung (Fahnen) etwas, und auch das nur, wenn man das Häkchen dafür setzt. Mit dem Häkchen merkt sich `lernen/lernstand.js` auch angefangene Stunden. Steckt ein Modul in einem Lernpaket, geht der Stand an den ByCS-Kurs, und auf dem Gerät bleibt nichts. Videos von YouTube laden erst nach einem Klick.
