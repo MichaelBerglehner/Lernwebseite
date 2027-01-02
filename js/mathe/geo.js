@@ -9,14 +9,15 @@
                                         viele: true, wenn unendlich viele passen
    GEO.ecken(d, "c")                    Eckpunkte { A, B, C } dazu, die Seite c liegt unten
    GEO.bild({ breite, hoehe }, f => { ... }, "Beschreibung")
-                                        Zeichnung als SVG. Die Größe passt sich von selbst an. f kann:
+                                        Zeichnung als SVG. Die Größe passt sich von selbst an, um: [P, Q] hält sie größer,
+                                        fest: true richtet sie nur nach um. Zum Ziehen mit dem Finger: szene.js. f kann:
      flaeche(E, art)                    Vieleck ohne Rand, art ist "hell", "gelb", "blau", "rot", "gruen", "grau"
      vieleck(E, art)                    Vieleck mit Rand
      strecke(P, Q, art)                 art: "", "duenn", "strich", "blau", "rot", "gelb"
      kreis(M, r, art)                   bogen(M, r, von, bis, art)
      punkt(P, art)
-     ecke(P, "A", M)                    Name außen neben der Ecke, weg von M
-     mass(P, Q, "6 cm", M, art)         Beschriftung neben der Strecke, weg von M
+     ecke(P, "A", M, art, d)            Name außen neben der Ecke, weg von M. d ist der Abstand in Bildpunkten
+     mass(P, Q, "6 cm", M, art, weg)    Beschriftung neben der Strecke, weg von M, weg ist der Abstand in Bildpunkten
      winkel(S, P, Q, "α", art)          Winkel zwischen [SP und [SQ. art: "geg" gelb, "neu" blau, "recht" mit Punkt
      gleich(P, Q, n)                    n kleine Striche: gleich lang
      parallel(P, Q, n)                  n kleine Pfeile: parallel
@@ -178,7 +179,7 @@ const GEO = (() => {
   };
 
   function bild(
-    { breite = 420, hoehe = 260, rand = 30, u: einheit, klasse = "", size = 20, um },
+    { breite = 420, hoehe = 260, rand = 30, u: einheit, klasse = "", size = 20, um, fest, merke },
     malen,
     alt = "",
   ) {
@@ -237,13 +238,12 @@ const GEO = (() => {
         const [x, y] = p(P);
         schrift(x, y, t, art && "t-" + art);
       },
-      ecke(P, t, M, art = "") {
+      ecke(P, t, M, art = "", d = 15) {
         const e = einheitsvektor(p(M), p(P));
         const [x, y] = p(P);
-        const d = 15;
         schrift(x + e[0] * (d + breit(t, size) * 0.18), y + e[1] * d, t, art || "t-ecke");
       },
-      mass(P, Q, t, M, art = "") {
+      mass(P, Q, t, M, art = "", weg = 7) {
         const A = p(P);
         const B = p(Q);
         const m = [(A[0] + B[0]) / 2, (A[1] + B[1]) / 2];
@@ -251,7 +251,7 @@ const GEO = (() => {
         let n = [-e[1], e[0]];
         const innen = p(M);
         if ((innen[0] - m[0]) * n[0] + (innen[1] - m[1]) * n[1] > 0) n = [-n[0], -n[1]];
-        const d = (Math.abs(n[0]) * breit(t, size)) / 2 + Math.abs(n[1]) * size * 0.45 + 7;
+        const d = (Math.abs(n[0]) * breit(t, size)) / 2 + Math.abs(n[1]) * size * 0.45 + weg;
         schrift(m[0] + n[0] * d, m[1] + n[1] * d, t, art && "t-" + art);
       },
       winkel(S, P, Q, t = "", art = "geg", r) {
@@ -339,12 +339,17 @@ const GEO = (() => {
     };
 
     malen(f);
+    if (fest) {
+      x0 = y0 = Infinity;
+      x1 = y1 = -Infinity;
+    }
     if (um) um.forEach(nimm);
     u = einheit || Math.min((breite - 2 * rx) / (x1 - x0 || 1), (hoehe - 2 * ry) / (y1 - y0 || 1));
     fx = breite / 2 - ((x0 + x1) / 2) * u;
     fy = hoehe / 2 + ((y0 + y1) / 2) * u;
     messen = false;
     L = [];
+    merke?.({ u, fx, fy });
     malen(f);
     return `<svg viewBox="0 0 ${breite} ${hoehe}" class="mg ${klasse}" style="--mb:${breite}px"${alt ? ` role="img" aria-label="${alt}"` : ' aria-hidden="true"'}>${L.join("")}</svg>`;
   }
