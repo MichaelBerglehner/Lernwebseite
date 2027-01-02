@@ -1,6 +1,6 @@
 /* Rahmen für „Dreiecke und Vierecke“ in Klasse 8 II/III: Auf dem Schulfest entsteht eine Bühne. Zu jeder Kachel gehört ein
-   Teil davon. Es ist zuerst nur blass zu sehen und steht, sobald jede Übung der Kachel mindestens einen Stern hat. Die beiden
-   Kacheln mit Selbsttest und Übungszirkel haben keine eigenen Übungen: Ihr Teil steht, wenn alle anderen des Abschnitts stehen.
+   Teil davon. Es ist zuerst nur blass zu sehen und steht, sobald jede Übung der Kachel mindestens einen Stern hat. Bei den
+   beiden Kacheln mit Selbsttest und Übungszirkel müssen auch alle anderen Teile des Abschnitts stehen.
    Neben den Sprechblasen stehen Dinge von der Bühnentechnik statt der Crew aus Klasse 5.
 
    BUEHNE() meldet die Übersicht an, gerufen am Ende der Inhalte. Sterne und Kacheln kommen aus reise.js.
@@ -15,6 +15,7 @@ const BUEHNE = (() => {
   MZ.figur.tausch[8] = {
     funk,
     licht,
+    plan,
     alba: richtig,
     "alba-jubelt": konfetti,
     deka: funk,
@@ -60,9 +61,9 @@ const BUEHNE = (() => {
   const abschnitt = n => (n < ABSCHNITTE[1][2] ? [1, 8] : [9, 14]);
 
   const fertig = (n, h) => {
-    const [, alle] = h.sterne(n);
-    if (alle) return !h.offen(n);
+    if (h.offen(n)) return false;
     const [von, bis] = abschnitt(n);
+    if (n != bis) return !!h.sterne(n)[1];
     for (let i = von; i < bis; i++) if (!h.sterne(i)[1] || h.offen(i)) return false;
     return true;
   };

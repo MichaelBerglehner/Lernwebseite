@@ -9,6 +9,8 @@
     "js/mathe/geo.js",
     "js/mathe/brett.js", // Zeichenbrett zum Konstruieren
     "js/mathe/szene.js", // Zeichnungen zum Ziehen und Schieben
+    "js/mathe/gitter.js", // Ecken auf Gitterpunkte setzen
+    "js/mathe/werkbank.js", // Helfer für die Werkstätten
   ];
   const PAKETE = {
     dv8: [
@@ -17,6 +19,8 @@
       "js/mathe/buehne.js",
       "js/mathe/uebungen-8-dreiecke.js",
       "js/mathe/entdecken-8-dreiecke.js",
+      "js/mathe/uebungen-8-vierecke.js",
+      "js/mathe/entdecken-8-vierecke.js",
       "inhalte/mathe/klasse-8-dreiecke-vierecke.js",
     ],
   };

@@ -52,10 +52,26 @@ def regler(h, wert, i=0):
           const r = document.querySelectorAll(s)[i];
           r.value = w;
           r.dispatchEvent(new Event("input", { bubbles: true }));
+          r.dispatchEvent(new Event("change", { bubbles: true }));
         }""",
         [F + ".mg-regler input", i, wert],
     )
     h.g.wait_for_timeout(40)
+
+
+def knoepfe(h):
+    """Die Knöpfe − und + an jedem Schieberegler: einen Schritt vor und wieder zurück"""
+    R = h.g.locator(F + ".mg-regler")
+    for i in range(R.count()):
+        r = R.nth(i)
+        if r.locator("input").is_disabled():
+            continue
+        wert = lambda: float(r.locator("input").input_value())
+        v, schritt = wert(), float(r.locator("input").get_attribute("step"))
+        r.locator("button").nth(1).click()
+        h.soll(abs(wert() - v - schritt) < 0.001, f"Knopf + am Regler {i + 1}: {v} wird zu {wert()}")
+        r.locator("button").nth(0).click()
+        h.soll(abs(wert() - v) < 0.001, f"Knopf − am Regler {i + 1}: {wert()} statt {v}")
 
 
 def stelle(h, um, rand, P):
@@ -113,6 +129,7 @@ def stangen(h, s):
 
 
 def leiter(h, s):
+    knoepfe(h)
     for w in (30, 60, 85):
         regler(h, w)
     h.soll(h.g.locator(F + ".ma-antwort").count() == 0, "Frage kommt zu früh")
@@ -208,6 +225,7 @@ def zirkel_(h, s):
 
 
 def kran(h, s):
+    knoepfe(h)
     for w in (60, 120):
         regler(h, w)
         h.schau(f"{w}°")
@@ -236,6 +254,7 @@ def see(h, s):
 
 def peilung(h, s):
     for a, b in ((55, 42), (70, 45)):
+        knoepfe(h)
         regler(h, a, 0)
         h.schau(f"α = {a}°")
         regler(h, b, 1)
@@ -247,6 +266,7 @@ def peilung(h, s):
 
 
 def pendel(h, s):
+    knoepfe(h)
     for a in (4, 4.5, 5, 6, 8, 3.5):
         regler(h, a)
         h.schau(f"Seil {a} m")
@@ -254,6 +274,166 @@ def pendel(h, s):
     waehle(h, "Wenn das Seil a länger")
     h.weiter()
     waehle(h, "a = 7 cm", falsch=False)
+
+
+# ---------- Werkstätten zu Vierecken ----------
+def mehrfach(h, falsch, richtig):
+    """Mehrere Antworten antippen, zuerst die falschen, dann die richtigen Nummern"""
+    K = h.g.locator(F + ".ma-antwort [data-i]")
+    for i, L in enumerate((falsch, richtig)):
+        for j in range(K.count()):
+            if (K.nth(j).get_attribute("aria-pressed") == "true") != (j in L):
+                K.nth(j).click()
+        h.klick(".ma-antwort button[type=submit]")
+        if not i:
+            h.soll(h.g.locator(F + ".ma-hinweis.falsch").count() == 1, f"Auswahl {L} zählt")
+            h.schau("Auswahl falsch")
+
+
+def gitter(h, ziel, falsch=True):
+    """Ecken auf dem Gitter mit der Maus an ihr Ziel ziehen, zum Beispiel {"D": (2, 3)}. Vorher einmal falsch prüfen"""
+    if falsch:
+        h.klick("[data-pruef]")
+        h.soll(h.g.locator(F + ".ma-hinweis.falsch").count() == 1, "Anfangslage zählt als richtig")
+        h.schau("Gitter falsch")
+    x0, y0, x1, y1, rand = map(float, h.g.locator(F + ".mg-szene").get_attribute("data-um").split(","))
+    for i, (X, P) in enumerate(ziel.items()):
+        zieh(h, X, stelle(h, [(x0, y0), (x1, y1)], rand, P))
+        if i == len(ziel) - 1:  # die letzte Ecke noch einmal durch Tippen: erst daneben, dann wieder richtig
+            h.g.mouse.click(*stelle(h, [(x0, y0), (x1, y1)], rand, (P[0] - 1, P[1])))
+            h.g.mouse.click(*stelle(h, [(x0, y0), (x1, y1)], rand, P))
+    h.g.wait_for_timeout(40)
+    h.klick("[data-pruef]")
+    h.soll(h.g.locator(F + ".ma-weiter").count() == 1 or h.bereit(), f"Lage {ziel} zählt nicht")
+    h.schau("Gitter richtig")
+
+
+def rahmen(h, s):
+    UM = [(-2.5, -0.9), (8.2, 6)]
+    for w in (55, 122):
+        zieh(h, "D", stelle(h, UM, 6, ab(w, 3)))
+        h.schau(f"α = {w}°")
+    waehle(h, "die Seiten")
+    h.weiter()
+    # Ecken antippen: D liegt bei 86°, C 4 m von D und 5 m von B entfernt
+    D = ab(86, 3)
+    e = math.dist(D, (6, 0))
+    x = (e * e + 16 - 25) / (2 * e)
+    hoch = math.sqrt(16 - x * x)
+    u = ((6 - D[0]) / e, -D[1] / e)
+    C = (D[0] + x * u[0] - hoch * u[1], D[1] + x * u[1] + hoch * u[0])
+    for P in ((0, 0), (6, 0)):
+        h.g.mouse.click(*stelle(h, UM, 6, P))
+    h.soll("schon eine Latte" in h.text(".mg-sagt"), "Seite AB geht als fünfte Latte")
+    h.schau("AB")
+    h.g.wait_for_timeout(80)
+    for P in ((0, 0), C):
+        h.g.mouse.click(*stelle(h, UM, 6, P))
+    h.soll("Fest!" in h.text(".mg-sagt"), "Diagonale hält nicht")
+    h.schau("AC")
+    h.weiter()
+    waehle(h, "5")
+    h.weiter()
+    h.klick("[data-um]")
+    h.g.wait_for_timeout(80)
+    h.schau("umgeklappt")
+    waehle(h, "eine innen")
+
+
+def rampe(h, s):
+    knoepfe(h)
+    for w in (40, 60, 80):
+        regler(h, w)
+        h.schau(f"{w}°")
+    waehle(h, "α und δ sind zusammen")
+    h.weiter()
+    waehle(h, "Stufenwinkel")
+    h.weiter()
+    h.zahl(65)
+    h.soll("nicht 90" in h.text(".ma-echo"), "kein eigener Tipp zu 65")
+    h.schau("65 falsch")
+    h.zahl(155)
+    h.weiter()
+    waehle(h, "α und β")
+
+
+def box(h, s):
+    gitter(h, {"B": (4, 0), "C": (2, 4)})
+    h.weiter()
+    mehrfach(h, (0, 1, 3), (0, 1, 2, 5))
+    h.weiter()
+    h.zahl(30)
+    h.soll("zwei Seiten" in h.text(".ma-echo"), "kein eigener Tipp zu 30")
+    h.schau("30 falsch")
+    h.zahl(15)
+
+
+def drache(h, s):
+    knoepfe(h)
+    regler(h, 0, 0)
+    h.schau("in der Mitte")
+    regler(h, 90, 1)
+    h.schau("senkrecht")
+    h.weiter()
+    knoepfe(h)
+    for w in (2, 4):
+        regler(h, w)
+        h.schau(f"{w} dm")
+    mehrfach(h, (0, 1, 2, 3), (0, 1, 2))
+    h.weiter()
+    h.zahl(110)
+    h.soll("Hälfte" in h.text(".ma-echo"), "kein eigener Tipp zu 110")
+    h.schau("110 falsch")
+    h.zahl(220)
+
+
+def schere(h, s):
+    knoepfe(h)
+    for w in (70, 90, 120, 150):
+        regler(h, w)
+        h.schau(f"{w}°")
+    mehrfach(h, (0, 1, 2, 4), (0, 1, 2))
+    h.weiter()
+    knoepfe(h)
+    regler(h, 90)
+    h.soll("Rechteck" in h.text(".mg-sagt"), "90° ergibt kein Rechteck")
+    h.schau("Rechteck")
+    h.klick("[data-d='4']")
+    h.soll("Quadrat" in h.text(".mg-sagt"), "4 m und 90° ergeben kein Quadrat")
+    h.schau("Quadrat")
+    regler(h, 50)
+    h.soll("Raute" in h.text(".mg-sagt"), "4 m und 50° ergeben keine Raute")
+    h.schau("Raute")
+    h.weiter()
+    h.zahl(6)
+    h.schau("6 falsch")
+    h.zahl(3)
+
+
+def plan(h, s):
+    gitter(h, {"D": (-2, 3)})
+    h.weiter()
+    waehle(h, "C minus B", falsch=False)
+    h.weiter()
+    h.zahl("(2|3)")
+    h.soll("Setze ihn jetzt an A an" in h.text(".ma-echo"), "kein eigener Tipp zum Pfeil")
+    h.schau("Pfeil statt Punkt")
+    h.zahl("(-1|5)")
+    h.weiter()
+    gitter(h, {"M": (1, 0)})
+
+
+def latten(h, s):
+    for i, (n, *W) in enumerate((("Rechteck", 0, 0, 1), ("Quadrat", 0, 0, 0), ("Raute", 1, 0, 0), ("Drachenviereck", 1, 1, 0), ("allgemeines Viereck", 1, 1, 1), ("gleichschenkliges Trapez", 0, 2, 1))):
+        for k, w in zip(("lang", "kreuz", "winkel"), W):
+            h.klick(f"[data-k='{k}'][data-i='{w}']")
+        h.soll(f"{n}." in h.text(".mg-sagt"), f"{W}: {h.text('.mg-sagt')} statt {n}")
+        h.schau(n)
+    h.soll(h.g.locator(F + ".mg-auftrag .ja").count() == 5, "nicht alle fünf erledigt")
+    h.weiter()
+    mehrfach(h, (0, 1), (0, 1, 2))
+    h.weiter()
+    waehle(h, "Die Latten dürfen verschieden")
 
 
 WERKE = {
@@ -266,6 +446,13 @@ WERKE = {
     "d8-see": see,
     "d8-peilung": peilung,
     "d8-pendel": pendel,
+    "v8-rahmen": rahmen,
+    "v8-rampe": rampe,
+    "v8-box": box,
+    "v8-drache": drache,
+    "v8-schere": schere,
+    "v8-plan": plan,
+    "v8-latten": latten,
     "kette": kette,
 }
 

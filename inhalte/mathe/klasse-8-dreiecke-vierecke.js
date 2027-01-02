@@ -28,6 +28,11 @@
     sws: ["1.5 Kongruenzsatz SWS", "EF8msYX3hac", "4:37"],
     wsw: ["1.6 Kongruenzsatz WSW", "r7kbTR4-g48", "3:46"],
     sswg: ["1.7 Kongruenzsatz SSWg", "ZX5mAkrBEU0", "5:39"],
+    vierecke: ["Vierecke konstruieren", "FCq1JEK4Xx0", "6:43"],
+    trapez: ["1.10 Trapeze", "es5nEvEnpGs", "5:53"],
+    gleich: ["1.11 Gleichschenklige Trapeze", "WFeLEZ1f69Q", "6:59"],
+    drachen: ["1.12 Drachenvierecke", "nSU59qKALr8", "5:41"],
+    para: ["1.13 Parallelogramme", "SZZO4A9LY48", "4:43"],
   };
 
   const LOS = "Jede Aufgabe kommt einmal dran. Nach einem Fehler siehst du gleich, wie es geht.";
@@ -69,8 +74,105 @@
     versuche: 1,
   });
   const MUSTER = o => BRETT.bildchen({ stuecke: o }); // fertige Konstruktion mit allen Hilfslinien
-  const pfeil = (x, y) =>
-    `<span class="vek" role="img" aria-label="${GEO.de(x)}, ${GEO.de(y)}"><i>${GEO.de(x)}</i><i>${GEO.de(y)}</i></span>`;
+  // Pfeil mit Koordinaten untereinander: Zahlen oder Rechnungen als Text
+  const pfeil = (...W) => {
+    const [x, y] = W.map(w => (typeof w == "number" ? GEO.de(w) : w));
+    return `<span class="vek" role="img" aria-label="${x}, ${y}"><i>${x}</i><i>${y}</i></span>`;
+  };
+
+  /* ---------- Vierecke ---------- */
+  const MUSTER4 = o => BRETT.bildchen({ vier: true, ...o });
+  const AB = (S, w, r) => GEO.ab(S, w, r);
+  const trapez = (a, b, β, c) => {
+    const C = AB([a, 0], 180 - β, b);
+    return { A: [0, 0], B: [a, 0], C, D: [C[0] - c, C[1]] };
+  };
+  // Gleichschenkliges Trapez aus den Grundseiten a und c und dem Winkel α
+  const symmetrisch = (a, c, α) => {
+    const u = (a - c) / 2;
+    const h = u * Math.tan((α * Math.PI) / 180);
+    return { A: [0, 0], B: [a, 0], C: [a - u, h], D: [u, h] };
+  };
+  // Drachenviereck mit der Achse AC. hoch: Die Achse steht aufrecht, A ist unten
+  const drachen = (e, a, b, hoch) => {
+    const [D, E] = GEO.kreise([0, 0], a, [e, 0], b);
+    const P = ([x, y]) => (hoch ? [-y, x] : [x, y]);
+    return { A: [0, 0], B: P(E), C: P([e, 0]), D: P(D) };
+  };
+  const schief = (a, b, β) => {
+    const C = AB([a, 0], 180 - β, b);
+    return { A: [0, 0], B: [a, 0], C, D: [C[0] - a, C[1]] };
+  };
+  const PARALLEL = { k: "p", art: "parallel", text: "c ∥ a", zu: "AB", neu: "CD" };
+  const ACHSE_AC = { k: "s", art: "spiegel", text: "Achse AC", achse: "AC", neu: "BD" };
+  const ALLGEMEIN = GEO.vierecke({ a: 6.4, b: 4.4, c: 5, β: 78, γ: 104 }).V[0];
+  const P4 = E => ["A", "B", "C", "D"].map(X => E[X]);
+
+  // Zu a = 6, b = 5, β = 75°, c = 4,5 und d = 3,5 gibt es ein konvexes und ein konkaves Viereck
+  const ZWEI_VIERECKE = () => {
+    const [A, E] = [
+      [0, 0],
+      [6, 0],
+    ];
+    const C = AB(E, 180 - 75, 5);
+    const [D1, D2] = GEO.kreise(A, 3.5, C, 4.5);
+    return GEO.bild(
+      { breite: 300, hoehe: 240, rand: 30, size: 18 },
+      f => {
+        const M = GEO.mitte(A, E, C);
+        f.flaeche([A, E, C, D1], "hell");
+        f.flaeche([A, E, C, D2], "gelb");
+        f.vieleck([A, E, C, D1], "ohne");
+        f.vieleck([A, E, C, D2], "ohne");
+        [
+          [A, "A"],
+          [E, "B"],
+          [C, "C"],
+          [D1, "D₁"],
+        ].forEach(([P, n]) => f.ecke(P, n, M));
+        f.ecke(D2, "D₂", D1);
+      },
+      "Ein konvexes und ein konkaves Viereck mit denselben Maßen",
+    );
+  };
+
+  // Haus der Vierecke: unten das allgemeine, oben das Quadrat. Eine Linie heißt: Das obere ist ein besonderes unteres
+  const haus = () => {
+    // Ecke der Zimmer: auf dem Tablet, auf dem Handy, Name, Form
+    const R = {
+      vier: [[380, 310], [186, 452], "allgemeines Viereck", "-34,16 30,20 20,-18 -22,-10"],
+      trap: [[250, 248], [124, 362], "Trapez", "-36,16 36,16 16,-16 -22,-16"],
+      gltr: [[134, 186], [63, 264], "gleichschenkliges Trapez", "-34,16 34,16 18,-16 -18,-16"],
+      para: [[380, 186], [186, 264], "Parallelogramm", "-38,15 22,15 38,-15 -22,-15"],
+      drac: [[626, 186], [309, 264], "Drachenviereck", "0,24 18,-8 0,-22 -18,-8"],
+      rech: [[262, 124], [124, 166], "Rechteck", "-34,15 34,15 34,-15 -34,-15"],
+      raut: [[498, 124], [248, 166], "Raute", "0,20 32,0 0,-20 -32,0"],
+      quad: [[380, 62], [186, 76], "Quadrat", "-18,18 18,18 18,-18 -18,-18"],
+    };
+    const L =
+      "vier trap,vier drac,trap gltr,trap para,gltr rech,para rech,para raut,drac raut,rech quad,raut quad"
+        .split(",")
+        .map(x => x.split(" ").map(k => R[k]));
+    const text = (x, y, size, z) => `<text x="${x}" y="${y}" font-size="${size}" class="mg-t">${z}</text>`;
+    const form = (x, y, P) =>
+      `<polygon points="${P}" transform="translate(${x} ${y}) scale(.72)" class="mg-v f-gelb"/>`;
+    // Auf dem Tablet steht der Name neben der Form, auf dem Handy darunter
+    const neben = ([[x, y], , n, P]) => {
+      const b = n == "Quadrat" ? 150 : 216;
+      const Z = n.length > 16 ? n.split(" ") : [n];
+      return `<g transform="translate(${x} ${y})"><rect x="${-b / 2}" y="-23" width="${b}" height="46" rx="10" class="mg-raum"/>${form(34 - b / 2, 0, P)}${Z.map((z, i) => (Z[1] ? text(26, i * 16 - 3, 15.5, z) : text(30, 6, 17, z))).join("")}</g>`;
+    };
+    const drunter = ([, [x, y], n, P]) => {
+      const Z = n.length > 16 ? n.split(" ") : [n];
+      return `<g transform="translate(${x} ${y})"><rect x="-59" y="-35" width="118" height="70" rx="10" class="mg-raum"/>${form(0, Z[1] ? -17 : -11, P)}${Z.map((z, i) => text(0, Z[1] ? 12 + i * 14 : 23, Z[1] ? 11.6 : 13, z)).join("")}</g>`;
+    };
+    const bau = (klasse, breit, hoch, wand, h, zimmer, i) =>
+      `<svg viewBox="0 0 ${breit} ${hoch}" class="mg ${klasse}" style="--mb:${breit}px" role="img" aria-label="Haus der Vierecke. Ganz unten wohnt das allgemeine Viereck, darüber das Trapez, dann gleichschenkliges Trapez, Parallelogramm und Drachenviereck, dann Rechteck und Raute, unter dem Dach das Quadrat."><path d="${wand}" class="mg-hauswand"/>${L.map(([u, o]) => `<path d="M${u[i][0]} ${u[i][1] - h}L${o[i][0]} ${o[i][1] + h}" class="mg-l l-duenn"/>`).join("")}${Object.values(R).map(zimmer).join("")}</svg>`;
+    return (
+      bau("mg-haus", 760, 346, "M380 3L754 138V343H6V138Z", 23, neben, 0) +
+      bau("mg-haus schmal", 372, 496, "M186 3L370 96V493H2V96Z", 35, drunter, 1)
+    );
+  };
 
   THEMEN.dv8 = {
     ...THEMEN.dv8,
@@ -1468,28 +1570,991 @@
         titel: "1.9 Allgemeines Viereck",
         ohne: true,
         bild: B + "dv-9.svg",
-        lehrer: { std: 1 },
-        schritte: [],
+        start:
+          "Vier Latten, vier Schrauben, fertig ist der Rahmen für den Bühnenboden. Doch kaum steht jemand darauf, kippt er zur Seite. Was fehlt ihm?",
+        material: ZEUG,
+        lehrer: {
+          buch: "S. 69 und 70",
+          heft: "S. 31 bis 33",
+          bett: "Winkel in Vierecken berechnen (44QD)",
+        },
+        schritte: [
+          {
+            art: "warm",
+            titel: "Fünf schnelle Aufgaben",
+            min: 5,
+            info: LOS,
+            aus: [
+              ["v8-winkel", 0],
+              ["v8-winkel", 0],
+              ["d8-stuecke", 0],
+              ["d8-stuecke", 1],
+              ["d8-seitewinkel", 1],
+            ],
+          },
+          { art: "entdecken", was: "v8-rahmen", titel: "Der wacklige Rahmen", min: 9, info: RATE },
+          {
+            art: "kino",
+            titel: "Aus zwei mach eins",
+            min: 7,
+            info: FILM,
+            film: V.vierecke,
+            fragen: [
+              [
+                "Welcher Trick hilft beim Konstruieren?",
+                ["*ein Dreieck suchen, zu dem ein Kongruenzsatz passt", "mit allen vier Winkeln anfangen"],
+              ],
+              [
+                "Wie heißen die Diagonalen?",
+                ["*e von A nach C, f von B nach D", "a von A nach C, b von B nach D"],
+              ],
+              [
+                "Im letzten Beispiel gibt es zwei Punkte für A. Was heißt das?",
+                ["*Mit diesen Maßen gibt es zwei verschiedene Vierecke.", "Jemand hat sich vermessen."],
+              ],
+            ],
+          },
+          {
+            art: "heftseite",
+            titel: "Für dein Heft",
+            min: 8,
+            info: HEFT,
+            ueber: "Das allgemeine Viereck",
+            zeilen: [
+              {
+                neben: [
+                  {
+                    bild: figur(
+                      ALLGEMEIN,
+                      {
+                        breite: 260,
+                        hoehe: 190,
+                        size: 17,
+                        rand: [30, 28],
+                        seiten: { a: "a", b: "b", c: "c", d: "d" },
+                        diagonalen: { e: "", f: "" },
+                        dazu(f) {
+                          const M = GEO.mitte(...P4(ALLGEMEIN));
+                          const { A, B, C, D } = ALLGEMEIN;
+                          f.mass(A, GEO.mitte(A, C), "e", [M[0], 9], "blau");
+                          f.mass(B, GEO.mitte(B, D), "f", [M[0], 9], "blau");
+                        },
+                      },
+                      "Viereck ABCD mit den Seiten a, b, c, d und den Diagonalen e und f",
+                    ),
+                  },
+                  {
+                    kasten: [
+                      "Beschrifte Vierecke [[gegen den|im]] Uhrzeigersinn. Die {b:Diagonalen} sind e = AC und f = BD.",
+                      "{g:Konvex:} Beide Diagonalen liegen innen. {p:Konkav:} Eine liegt [[außen|innen]].",
+                      "Für ein Viereck brauchst du [[fünf|vier]] Stücke: drei für ein Teildreieck und zwei für die vierte Ecke.",
+                    ],
+                  },
+                ],
+              },
+              { text: "<b>Gegeben:</b> a = 6 cm, b = 4 cm, c = 5 cm, d = 4 cm, e = 7 cm" },
+              {
+                neben: [
+                  { bild: MUSTER4({ stuecke: { a: 6, b: 4, e: 7, c: 5, d: 4 } }) },
+                  {
+                    ohne: true,
+                    bsp: [
+                      "1. Teildreieck ABC mit a, b und e nach dem Satz [[SSS|SWS]]",
+                      "2. Kreis um A mit d = 4 cm, Kreis um C mit c = 5 cm",
+                      "3. Die Kreise schneiden sich in [[D|B]].",
+                    ],
+                  },
+                ],
+              },
+            ],
+          },
+          { art: "training", was: "v8-teildreieck", titel: "Womit fängst du an?", min: 5, info: STERNE },
+          { art: "training", was: "v8-bau", titel: "Auf dem Zeichenbrett", min: 11, info: DREI },
+          {
+            art: "training",
+            was: "v8-winkel",
+            titel: "Winkel im Viereck",
+            zusatz: "Für Schnelle",
+            info: "Alle vier Winkel sind zusammen 360° groß, das kennst du aus Klasse 7. Hier kannst du es auffrischen.",
+          },
+          {
+            art: "blatt",
+            wort: "Bau es nach",
+            titel: "Ein Viereck mit Gelenken",
+            zusatz: "Für Schnelle",
+            text: [
+              "Schneide vier Streifen aus Pappe, 2 cm breit und verschieden lang. Loche die Enden und verbinde die Streifen mit Musterklammern zu einem Viereck.",
+              "<b>a)</b> Drück es zusammen. Welche Formen findest du? Wird es auch einmal konkav?",
+              "<b>b)</b> Mach das Viereck mit einem fünften Streifen fest. An welchen zwei Stellen geht das?",
+              "<b>c)</b> Nimm statt der längsten Seite einen noch längeren Streifen. Ab wann lässt sich das Viereck nicht mehr schließen?",
+            ],
+            loesung:
+              "<p><b>b)</b> Der fünfte Streifen muss eine Diagonale sein, also von A nach C oder von B nach D.</p><p><b>c)</b> Das Viereck schließt sich nur, wenn die längste Seite kürzer ist als die drei anderen zusammen. Beim Dreieck war es genauso.</p>",
+          },
+          {
+            art: "blatt",
+            wort: "Konstruiere im Heft",
+            titel: "Vierecke mit Kontrollmaß",
+            zusatz: "Hausaufgabe",
+            hilfe: [
+              "Zu a): Das Teildreieck ABC kennst du ganz, denn a, b und e sind gegeben.",
+              "Zu b): Fang mit dem Dreieck ABC an, a und b schließen β ein. Die beiden Kreise für D schneiden sich zweimal.",
+            ],
+            text: [
+              "Zeichne zu jeder Aufgabe zuerst eine Planfigur.",
+              "<b>a)</b> Konstruiere das Viereck ABCD mit a = 7 cm, b = 4 cm, c = 5 cm, d = 4,5 cm und e = 8 cm. Miss die Diagonale f.",
+              "<b>b)</b> Konstruiere ABCD mit a = 6 cm, b = 5 cm, β = 75°, c = 4,5 cm und d = 3,5 cm. Diesmal findest du sogar zwei Vierecke, ein konvexes und ein konkaves. Zeichne beide und miss jeweils f.",
+            ],
+            kontrolle: { frage: "Wie lang ist f bei a) ungefähr? (in cm)", code: cm(6.3, 6.7) },
+            loesung: reihe([
+              [MUSTER4({ stuecke: { a: 7, b: 4, e: 8, c: 5, d: 4.5 } }), "<b>a)</b> f ≈ 6,5 cm"],
+              [ZWEI_VIERECKE(), "<b>b)</b> konvex mit D₁: f ≈ 6,6 cm<br>konkav mit D₂: f ≈ 2,6 cm"],
+            ]),
+          },
+        ],
       },
-      { titel: "1.10 Trapez", ohne: true, bild: B + "dv-10.svg", lehrer: { std: 1 }, schritte: [] },
+      {
+        titel: "1.10 Trapez",
+        ohne: true,
+        bild: B + "dv-10.svg",
+        start:
+          "Das Schlagzeug ist schwer. Über eine Rampe rollt es auf die Bühne, aber nur, wenn oben und unten alles genau waagrecht liegt. Was hat das mit Winkeln zu tun?",
+        material: ZEUG,
+        lehrer: {
+          buch: "S. 71",
+          heft: "S. 34, Nr. 2 und 3",
+          bett: "Winkel in besonderen Vierecken (RC6B, AL2C)",
+        },
+        schritte: [
+          {
+            art: "warm",
+            titel: "Fünf schnelle Aufgaben",
+            min: 5,
+            info: LOS,
+            aus: [
+              ["v8-winkel", 0],
+              ["v8-winkel", 1],
+              ["v8-teildreieck", 0],
+              ["v8-teildreieck", 0],
+              ["v8-teildreieck", 1],
+            ],
+          },
+          { art: "entdecken", was: "v8-rampe", titel: "Die Rampe", min: 9, info: RATE },
+          {
+            art: "kino",
+            titel: "Zwei Seiten sind parallel",
+            min: 6,
+            info: FILM,
+            film: V.trapez,
+            fragen: [
+              [
+                "Welche Winkel sind zusammen 180° groß, wenn AB und CD parallel sind?",
+                ["*α und δ, β und γ", "α und γ, β und δ"],
+              ],
+              ["Wie heißen die beiden parallelen Seiten?", ["*Grundseiten", "Schenkel"]],
+              [
+                "Womit geht es im letzten Beispiel los?",
+                [
+                  "*mit dem Teildreieck ABD und dem Satz SSW<sub>g</sub>",
+                  "mit dem Teildreieck ABC und dem Satz SSS",
+                ],
+              ],
+            ],
+          },
+          {
+            art: "heftseite",
+            titel: "Für dein Heft",
+            min: 8,
+            info: HEFT,
+            ueber: "Das Trapez",
+            zeilen: [
+              {
+                neben: [
+                  {
+                    bild: figur(
+                      trapez(7.5, 4, 70, 4),
+                      {
+                        breite: 260,
+                        hoehe: 170,
+                        size: 17,
+                        rand: 28,
+                        winkel: { α: ["α", "geg"], β: ["β", "neu"], γ: ["γ", "neu"], δ: ["δ", "geg"] },
+                        parallel: { a: 1, c: -1 },
+                      },
+                      "Trapez ABCD mit AB parallel zu CD, α und δ sowie β und γ haben dieselbe Farbe",
+                    ),
+                  },
+                  {
+                    kasten: [
+                      "Ein {b:Trapez} hat zwei parallele Seiten, die [[Grundseiten|Schenkel]]. Die beiden anderen sind die {g:Schenkel}.",
+                      "Winkel am selben Schenkel sind zusammen [[180°|360°]]: α + δ = 180° und β + γ = 180°",
+                    ],
+                  },
+                ],
+              },
+              { text: "<b>Gegeben:</b> AB ∥ CD, a = 7,5 cm, b = 4 cm, c = 4 cm, β = 70°" },
+              {
+                neben: [
+                  {
+                    bild: MUSTER4({
+                      E: trapez(7.5, 4, 70, 4),
+                      stuecke: { a: 7.5, b: 4, β: 70, c: 4 },
+                      dazu: [PARALLEL],
+                    }),
+                  },
+                  {
+                    ohne: true,
+                    bsp: [
+                      "1. Teildreieck ABC mit a, β und b nach dem Satz [[SWS|WSW]]",
+                      `2. Parallele zu ${strecke("AB")} durch C`,
+                      "3. Kreis um [[C|A]] mit c = 4 cm, er trifft die Parallele in D",
+                    ],
+                  },
+                ],
+              },
+              { text: "<b>Achtung:</b> Sind AD und BC parallel, dann gilt α + β = 180° und γ + δ = 180°." },
+            ],
+          },
+          { art: "training", was: "v8-trapez", titel: "Winkel im Trapez", min: 6, info: STERNE },
+          { art: "training", was: "v8-trapezbau", titel: "Auf dem Zeichenbrett", min: 11, info: DREI },
+          {
+            art: "blatt",
+            wort: "Probier es aus",
+            titel: "Ecken abreißen",
+            zusatz: "Für Schnelle",
+            text: [
+              "Die langen Kanten eines Blatts sind parallel. Schneide das Blatt zweimal schräg durch, aber nicht gleich schräg. Dazwischen bleibt ein Trapez übrig.",
+              "Beschrifte die vier Winkel und reiß die Ecken ab. Leg immer zwei Ecken mit den Spitzen aneinander. Welche ergeben zusammen eine gerade Linie? Was kommt heraus, wenn du alle vier zusammenlegst?",
+            ],
+            loesung:
+              "<p>Die zwei Ecken, die am selben Schnitt liegen, also am selben Schenkel, ergeben eine gerade Linie: 180°. Alle vier zusammen ergeben einen vollen Kreis: 360°.</p>",
+          },
+          {
+            art: "blatt",
+            wort: "Rechne und konstruiere",
+            titel: "Trapeze",
+            zusatz: "Hausaufgabe",
+            hilfe: [
+              "Zu a): Welche Winkel liegen am selben Schenkel?",
+              "Zu b): Fang mit dem Teildreieck ABD an. Dann kommt durch D die Parallele zu AB.",
+              "Zu c): Diesmal ist BC eine Grundseite. Zeichne zuerst b und trage γ an.",
+            ],
+            text: [
+              "<b>a)</b> Im Trapez ABCD mit AB ∥ CD ist α = 72° und γ = 118°. Berechne β und δ.",
+              "<b>b)</b> Konstruiere das Trapez ABCD mit AB ∥ CD, a = 8 cm, c = 4,5 cm, d = 4 cm und α = 70°. Miss die Seite b.",
+              "<b>c)</b> Konstruiere das Trapez ABCD mit AD ∥ BC, b = 7 cm, c = 4 cm, d = 4,5 cm und γ = 65°. Miss die Seite a.",
+            ],
+            kontrolle: { frage: "Wie lang ist b bei b) ungefähr? (in cm)", code: cm(4.1, 4.5) },
+            loesung:
+              "<p><b>a)</b> β = 180° − 118° = 62°, δ = 180° − 72° = 108°</p><p><b>b)</b> b ≈ 4,3 cm</p><p><b>c)</b> a ≈ 3,7 cm</p>",
+          },
+        ],
+      },
       {
         titel: "1.11 Gleichschenkliges Trapez",
         ohne: true,
         bild: B + "dv-11.svg",
-        lehrer: { std: 1 },
-        schritte: [],
+        start:
+          "Am Dach hängen die Lautsprecher, eine Box unter der anderen. Jede ist ein Trapez, und links muss alles genauso sein wie rechts. Sonst hängt sie schief, und der Ton geht in die falsche Richtung.",
+        material: ZEUG,
+        lehrer: {
+          buch: "S. 72",
+          heft: "S. 34, Nr. 1",
+          bett: "Symmetrieachsen (66WD), gleich große Winkel (RC6B)",
+        },
+        schritte: [
+          {
+            art: "warm",
+            titel: "Fünf schnelle Aufgaben",
+            min: 5,
+            info: LOS,
+            aus: [
+              ["v8-trapez", 0],
+              ["v8-trapez", 1],
+              ["v8-trapez", 2],
+              ["v8-teildreieck", 1],
+              ["d8-arten", 2],
+            ],
+          },
+          { art: "entdecken", was: "v8-box", titel: "Die Box an der Achse", min: 9, info: RATE },
+          {
+            art: "kino",
+            titel: "Links wie rechts",
+            min: 7,
+            info: FILM,
+            film: V.gleich,
+            fragen: [
+              [
+                "Was passiert, wenn man dieses Trapez in der Mitte faltet?",
+                ["*Die beiden Hälften liegen genau aufeinander.", "Auf einer Seite steht eine Ecke über."],
+              ],
+              [
+                "Was ist außer den Schenkeln noch gleich lang?",
+                ["*die beiden Diagonalen", "die beiden Grundseiten"],
+              ],
+              [
+                "Woher kommen die 1,5 cm im letzten Beispiel?",
+                ["*(7 − 4) : 2, so weit steht a auf jeder Seite über", "Das ist die Höhe des Trapezes."],
+              ],
+            ],
+          },
+          {
+            art: "heftseite",
+            titel: "Für dein Heft",
+            min: 8,
+            info: HEFT,
+            ueber: "Das gleichschenklige Trapez",
+            zeilen: [
+              {
+                neben: [
+                  {
+                    bild: (() => {
+                      const E = symmetrisch(8, 5, 65);
+                      return figur(
+                        E,
+                        {
+                          breite: 260,
+                          hoehe: 180,
+                          size: 17,
+                          rand: 28,
+                          winkel: { α: ["α", "geg"], β: ["β", "geg"], γ: ["γ", "neu"], δ: ["δ", "neu"] },
+                          gleich: { b: 1, d: 1 },
+                          diagonalen: { e: "", f: "" },
+                          achse: [
+                            [4, -0.7],
+                            [4, 3.9],
+                          ],
+                        },
+                        "Gleichschenkliges Trapez mit Symmetrieachse und Diagonalen",
+                      );
+                    })(),
+                  },
+                  {
+                    kasten: [
+                      "Das gleichschenklige Trapez ist {b:achsensymmetrisch}. Die Achse geht durch die Mitten der [[Grundseiten|Schenkel]].",
+                      "Gleich groß sind die Schenkel b = d, die Diagonalen [[e = f|a = c]] und die Winkel α = β, γ = δ.",
+                    ],
+                  },
+                ],
+              },
+              { text: "<b>Gegeben:</b> AB ∥ CD, a = 8 cm, c = 5 cm, α = 65°" },
+              {
+                neben: [
+                  {
+                    bild: MUSTER4({
+                      E: symmetrisch(8, 5, 65),
+                      stuecke: { a: 8, α: 65 },
+                      dazu: [
+                        { k: "l", art: "lot", text: "Überstand", wert: 1.5, von: "A", zu: "B", neu: "D" },
+                        { k: "s", art: "spiegel", text: "Achse", mitte: "AB", neu: "CD" },
+                      ],
+                    }),
+                  },
+                  {
+                    ohne: true,
+                    bsp: [
+                      "1. Überstand: (8 cm − 5 cm) : 2 = [[1,5 cm|3 cm]]",
+                      `2. ${strecke("AB")} zeichnen, in A den Winkel α = 65° antragen`,
+                      "3. 1,5 cm von A entfernt die Senkrechte zeichnen. Schnittpunkt: D",
+                      "4. D an der Achse spiegeln. Spiegelbild: [[C|B]]",
+                    ],
+                  },
+                ],
+              },
+            ],
+          },
+          { art: "training", was: "v8-gleich", titel: "Gleiche Stücke finden", min: 6, info: STERNE },
+          { art: "training", was: "v8-gleichbau", titel: "Auf dem Zeichenbrett", min: 10, info: DREI },
+          {
+            art: "blatt",
+            wort: "Knobel",
+            titel: "Drei Dreiecke, ein Trapez",
+            zusatz: "Für Schnelle",
+            text: [
+              "Lege drei gleichseitige Dreiecke mit 4 cm Seitenlänge so aneinander, dass ein gleichschenkliges Trapez entsteht. Zeichne es ins Heft.",
+              "<b>a)</b> Wie lang sind die vier Seiten, wie groß sind die Winkel?",
+              "<b>b)</b> Wie lang sind die Diagonalen? Miss nach und begründe, warum beide gleich lang sind.",
+              "<b>c)</b> Mit wie vielen dieser Dreiecke kannst du das nächstgrößere Trapez legen, das genauso aussieht?",
+            ],
+            hilfe: ["Zu c): Das größere Trapez hat überall doppelt so lange Seiten."],
+            kontrolle: { frage: "Wie lang ist eine Diagonale ungefähr? (in cm)", code: cm(6.7, 7.1) },
+            loesung:
+              "<p><b>a)</b> Eine Seite ist 8 cm lang, die drei anderen 4 cm. Die Winkel sind 60°, 60°, 120° und 120° groß.</p><p><b>b)</b> Beide sind ungefähr 6,9 cm lang. Beim Falten an der Achse liegen sie aufeinander.</p><p><b>c)</b> Mit 12 Dreiecken, das sind viermal so viele.</p>",
+          },
+          {
+            art: "blatt",
+            wort: "Konstruiere im Heft",
+            titel: "Ein Graben im Querschnitt",
+            zusatz: "Hausaufgabe",
+            hilfe: [
+              "1 : 100 heißt: 1 cm in der Zeichnung sind 1 m in Wirklichkeit.",
+              "Oben ist der Graben breiter. Wie weit steht die obere Kante auf jeder Seite über?",
+            ],
+            text: [
+              "Am Festplatz verläuft ein Graben. Sein Querschnitt ist ein gleichschenkliges Trapez: oben 6 m breit, unten am Boden 2 m breit. Die Böschung fällt auf beiden Seiten mit 50° ab.",
+              "<b>a)</b> Zeichne den Querschnitt im Maßstab 1 : 100.",
+              "<b>b)</b> Wie tief ist der Graben? Wie lang ist eine Böschung?",
+              "<b>c)</b> Wie groß sind die Winkel unten am Boden? Rechne, ohne zu messen.",
+            ],
+            kontrolle: { frage: "Wie tief ist der Graben ungefähr? (in m)", code: cm(2.3, 2.5) },
+            loesung:
+              "<p><b>a)</b> Überstand: (6 cm − 2 cm) : 2 = 2 cm. Dort steht die Senkrechte.</p><p><b>b)</b> ungefähr 2,4 m tief, die Böschung ist ungefähr 3,1 m lang</p><p><b>c)</b> 180° − 50° = 130°</p>",
+          },
+        ],
       },
-      { titel: "1.12 Drachenviereck", ohne: true, bild: B + "dv-12.svg", lehrer: { std: 1 }, schritte: [] },
-      { titel: "1.13 Parallelogramm", ohne: true, bild: B + "dv-13.svg", lehrer: { std: 2 }, schritte: [] },
+      {
+        titel: "1.12 Drachenviereck",
+        ohne: true,
+        bild: B + "dv-12.svg",
+        start:
+          "Über der Bühne sollen Drachen steigen. Du brauchst zwei Leisten, Papier und eine Schnur außen herum. Doch nur wenn die Leisten richtig sitzen, fliegt der Drachen gerade.",
+        material: ZEUG,
+        lehrer: {
+          buch: "S. 73",
+          heft: "S. 35",
+          bett: "Besondere Vierecke erkennen (AWLD), Eigenschaften zuordnen (FJGA)",
+        },
+        schritte: [
+          {
+            art: "warm",
+            titel: "Fünf schnelle Aufgaben",
+            min: 5,
+            info: LOS,
+            aus: [
+              ["v8-gleich", 0],
+              ["v8-gleich", 1],
+              ["v8-winkel", 1],
+              ["v8-trapez", 1],
+              ["v8-teildreieck", 1],
+            ],
+          },
+          { art: "entdecken", was: "v8-drache", titel: "Zwei Leisten und eine Schnur", min: 9, info: RATE },
+          {
+            art: "kino",
+            titel: "Die Diagonale als Achse",
+            min: 6,
+            info: FILM,
+            film: V.drachen,
+            fragen: [
+              [
+                "AC ist die Symmetrieachse. Welche Seiten sind gleich lang?",
+                ["*a und d, b und c", "a und b, c und d"],
+              ],
+              ["Welche Winkel halbiert die Achse AC?", ["*α und γ", "β und δ"]],
+              [
+                "Wie kommt man im ersten Beispiel zur Ecke D?",
+                ["*mit zwei Kreisen, um A und um C", "mit einer Parallelen durch C"],
+              ],
+            ],
+          },
+          {
+            art: "heftseite",
+            titel: "Für dein Heft",
+            min: 8,
+            info: HEFT,
+            ueber: "Das Drachenviereck",
+            zeilen: [
+              {
+                neben: [
+                  {
+                    bild: (() => {
+                      const E = drachen(8, 6, 4, true);
+                      return figur(
+                        E,
+                        {
+                          breite: 220,
+                          hoehe: 232,
+                          size: 17,
+                          rand: 24,
+                          seiten: { a: "a", b: "b", c: "c", d: "d" },
+                          winkel: { β: ["β", "neu"], δ: ["δ", "neu"] },
+                          gleich: { a: 1, d: 1, b: 2, c: 2 },
+                          diagonalen: { f: "" },
+                          achse: [
+                            [0, -0.8],
+                            [0, 8.8],
+                          ],
+                        },
+                        "Drachenviereck ABCD mit der Achse AC",
+                      );
+                    })(),
+                  },
+                  {
+                    kasten: [
+                      "Beim {b:Drachenviereck} ist eine Diagonale die [[Symmetrieachse|Grundseite]].",
+                      "Ist es AC, dann gilt: a = [[d|b]], b = c und β = [[δ|γ]].",
+                      "Die Achse halbiert die Winkel, durch die sie geht, und die andere Diagonale. Beide Diagonalen stehen {g:senkrecht} aufeinander.",
+                      "Ist BD die Achse: a = b, c = d, α = γ.",
+                    ],
+                  },
+                ],
+              },
+              { text: "<b>Gegeben:</b> Achse AC, a = 4 cm, b = 6 cm, e = 8 cm" },
+              {
+                neben: [
+                  {
+                    bild: MUSTER4({
+                      E: drachen(8, 4, 6),
+                      stuecke: { e: 8, a: 4, b: 6 },
+                      dazu: [ACHSE_AC],
+                    }),
+                  },
+                  {
+                    ohne: true,
+                    bsp: [
+                      "1. Teildreieck ABC mit a, b und e nach dem Satz SSS",
+                      "2. B an der Achse AC spiegeln. Das Spiegelbild ist [[D|C]].",
+                      "Auch möglich: Kreis um A mit 4 cm und Kreis um C mit [[6 cm|8 cm]].",
+                    ],
+                  },
+                ],
+              },
+            ],
+          },
+          { art: "training", was: "v8-drachen", titel: "Seiten und Winkel", min: 6, info: STERNE },
+          { art: "training", was: "v8-drachenbau", titel: "Auf dem Zeichenbrett", min: 11, info: DREI },
+          {
+            art: "blatt",
+            wort: "Plane und baue",
+            titel: "Dein eigener Drachen",
+            zusatz: "Für Schnelle",
+            hilfe: ["Im Maßstab 1 : 10 wird aus 10 cm in Wirklichkeit 1 cm in der Zeichnung."],
+            text: [
+              "Die Längsleiste ist 80 cm lang, die Querleiste 60 cm. Sie wird 20 cm unter der Spitze festgebunden, genau in ihrer Mitte und senkrecht.",
+              "<b>a)</b> Zeichne den Drachen im Maßstab 1 : 10.",
+              "<b>b)</b> Wie lang muss die Schnur sein, die außen herumläuft? Miss und rechne um.",
+              "<b>c)</b> Besorg dir zwei dünne Holzleisten und bau ihn wirklich. Plane beim Papier auf jeder Seite 2 cm zum Umkleben ein.",
+            ],
+            kontrolle: { frage: "Wie viele Zentimeter Schnur sind es ungefähr?", code: ganz(200, 212) },
+            loesung:
+              "<p>In der Zeichnung messen die kurzen Seiten ungefähr 3,6 cm und die langen 6,7 cm. Zusammen sind das 2 · 3,6 cm + 2 · 6,7 cm = 20,6 cm, in Wirklichkeit also rund 206 cm. Für die Knoten kommt noch etwas dazu.</p>",
+          },
+          {
+            art: "blatt",
+            wort: "Rechne und konstruiere",
+            titel: "Drachenvierecke",
+            zusatz: "Hausaufgabe",
+            hilfe: [
+              "Zu a): δ ist genauso groß wie β.",
+              "Zu b): Fang mit der Achse e an, dann zwei Kreise um A und um C.",
+              "Zu c): Verbessere so, dass der Satz stimmt. Falte in Gedanken an der Achse BD.",
+            ],
+            text: [
+              "<b>a)</b> Im Drachenviereck ABCD mit der Achse AC ist α = 80° und β = 105°. Berechne γ und δ.",
+              "<b>b)</b> Konstruiere das Drachenviereck ABCD mit der Achse AC, a = 4 cm, b = 7 cm und e = 9 cm. Miss die Diagonale f.",
+              "<b>c)</b> Nuri sagt: „Ist BD die Achse, dann sind a und d gleich lang.“ Stimmt das? Verbessere, wenn nötig.",
+            ],
+            kontrolle: { frage: "Wie lang ist f bei b) ungefähr? (in cm)", code: cm(5.8, 6.2) },
+            loesung:
+              "<p><b>a)</b> δ = 105°, γ = 360° − 80° − 2 · 105° = 70°</p><p><b>b)</b> f ≈ 6 cm</p><p><b>c)</b> Nein. Ist BD die Achse, dann sind a und b gleich lang und c und d.</p>",
+          },
+        ],
+      },
+      {
+        titel: "1.13 Parallelogramm",
+        ohne: true,
+        bild: B + "dv-13.svg",
+        stunden: [
+          {
+            titel: "Die Hebebühne",
+            start:
+              "Die Techniker fahren mit der Hebebühne nach oben. Die Streben klappen auf und zu, und trotzdem bleibt die Plattform immer genau waagrecht. Wie geht das?",
+            material: ZEUG,
+            lehrer: {
+              buch: "S. 74, Nr. 1 bis 3",
+              heft: "S. 36",
+              bett: "Winkel in besonderen Vierecken (AL2C), Aussagen (23CE)",
+            },
+            schritte: [
+              {
+                art: "warm",
+                titel: "Fünf schnelle Aufgaben",
+                min: 5,
+                info: LOS,
+                aus: [
+                  ["v8-drachen", 0],
+                  ["v8-drachen", 1],
+                  ["v8-drachen", 2],
+                  ["v8-trapez", 2],
+                  ["v8-gleich", 1],
+                ],
+              },
+              { art: "entdecken", was: "v8-schere", titel: "Hoch und runter", min: 9, info: RATE },
+              {
+                art: "kino",
+                titel: "Gegenüber ist alles gleich",
+                min: 5,
+                info: FILM,
+                film: V.para,
+                fragen: [
+                  [
+                    "Welche Winkel sind im Parallelogramm gleich groß?",
+                    ["*α und γ, β und δ", "α und β, γ und δ"],
+                  ],
+                  [
+                    "Ist ein Parallelogramm achsensymmetrisch?",
+                    ["*Nein, beim Falten passen die Hälften nicht aufeinander.", "Ja, an jeder Diagonale."],
+                  ],
+                  [
+                    "Im letzten Beispiel sind a, b und e bekannt. Mit welchem Satz geht es los?",
+                    ["*mit SSS", "mit WSW"],
+                  ],
+                ],
+              },
+              {
+                art: "heftseite",
+                titel: "Für dein Heft",
+                min: 9,
+                info: HEFT,
+                ueber: "Das Parallelogramm",
+                zeilen: [
+                  {
+                    neben: [
+                      {
+                        bild: (() => {
+                          const E = schief(6, 3.8, 115);
+                          const M = GEO.mitte(E.A, E.C);
+                          return figur(
+                            E,
+                            {
+                              breite: 280,
+                              hoehe: 180,
+                              size: 17,
+                              rand: 28,
+                              winkel: { α: ["α", "geg"], β: ["β", "neu"], γ: ["γ", "geg"], δ: ["δ", "neu"] },
+                              parallel: { a: 1, c: -1, b: 2, d: -2 },
+                              diagonalen: { e: "", f: "" },
+                              dazu(f) {
+                                f.punkt(M);
+                                f.text(GEO.schieb(M, [0, -0.55]), "M");
+                              },
+                            },
+                            "Parallelogramm ABCD mit Diagonalen und Schnittpunkt M",
+                          );
+                        })(),
+                      },
+                      {
+                        kasten: [
+                          "Gegenüberliegende Seiten sind {b:parallel} und [[gleich lang|verschieden lang]].",
+                          "Gegenüberliegende Winkel sind gleich groß, benachbarte zusammen [[180°|90°]].",
+                          "Die Diagonalen [[halbieren sich|sind gleich lang]] in M.",
+                        ],
+                      },
+                    ],
+                  },
+                  { text: "<b>Besondere Parallelogramme:</b>" },
+                  {
+                    bild: reihe([
+                      [
+                        winzig(drachen(6, 3.8, 3.8), { gleich: { a: 1, b: 1, c: 1, d: 1 } }, "Raute"),
+                        "<b>Raute:</b> vier gleich lange [[Seiten|Winkel]]",
+                      ],
+                      [
+                        winzig(
+                          { A: [0, 0], B: [5, 0], C: [5, 3], D: [0, 3] },
+                          {
+                            winkel: {
+                              α: ["", "recht"],
+                              β: ["", "recht"],
+                              γ: ["", "recht"],
+                              δ: ["", "recht"],
+                            },
+                          },
+                          "Rechteck",
+                        ),
+                        "<b>Rechteck:</b> vier [[rechte|spitze]] Winkel",
+                      ],
+                      [
+                        winzig(
+                          { A: [0, 0], B: [3.4, 0], C: [3.4, 3.4], D: [0, 3.4] },
+                          {
+                            gleich: { a: 1, b: 1, c: 1, d: 1 },
+                            winkel: { α: ["", "recht"], γ: ["", "recht"] },
+                          },
+                          "Quadrat",
+                        ),
+                        "<b>Quadrat:</b> beides zusammen",
+                      ],
+                    ]),
+                  },
+                  {
+                    text: "<b>Konstruieren:</b> Zuerst ein Teildreieck, zum Beispiel ABC. Dann findest du D mit zwei Kreisen, denn d = [[b|a]] und c = a.",
+                  },
+                ],
+              },
+              {
+                art: "training",
+                was: "v8-parallel",
+                titel: "Seiten, Winkel, Diagonalen",
+                min: 6,
+                info: STERNE,
+              },
+              { art: "training", was: "v8-parallelbau", titel: "Auf dem Zeichenbrett", min: 11, info: DREI },
+              {
+                art: "blatt",
+                wort: "Bau es nach",
+                titel: "Lineal für Parallelen",
+                zusatz: "Für Schnelle",
+                text: [
+                  "Seeleute zeichnen Kurse mit einem Parallelenlineal: zwei Lineale, verbunden durch zwei gleich lange Streben.",
+                  "Bau es aus Pappstreifen nach: zwei mit 20 cm und zwei mit 8 cm Länge, vier Musterklammern. Die Löcher auf den langen Streifen müssen genau gleich weit auseinanderliegen.",
+                  "Zeichne damit fünf Parallelen. Erkläre, warum es immer funktioniert. Was passiert, wenn eine Strebe kürzer ist als die andere?",
+                ],
+                loesung:
+                  "<p>Gegenüberliegende Seiten sind immer gleich lang, also ist es in jeder Stellung ein Parallelogramm, und die Lineale bleiben parallel. Mit verschieden langen Streben ist es ein anderes Viereck, und die Linien laufen schräg zueinander.</p>",
+              },
+              {
+                art: "blatt",
+                wort: "Rechne und konstruiere",
+                titel: "Parallelogramme",
+                zusatz: "Hausaufgabe",
+                hilfe: [
+                  "Zu b): a, b und e bilden das Teildreieck ABC. Für D gilt: d = b und c = a.",
+                  "Zu c): Denk an die vier Seiten und an die Winkel.",
+                ],
+                text: [
+                  "<b>a)</b> In einem Parallelogramm ist α = 65°. Berechne die anderen Winkel.",
+                  "<b>b)</b> Konstruiere das Parallelogramm ABCD mit a = 6 cm, b = 4 cm und e = 8 cm. Miss die Diagonale f.",
+                  "<b>c)</b> Ist jedes Quadrat auch eine Raute? Begründe mit den Seiten.",
+                ],
+                kontrolle: { frage: "Wie lang ist f bei b) ungefähr? (in cm)", code: cm(6.1, 6.5) },
+                loesung:
+                  "<p><b>a)</b> γ = 65°, β = δ = 180° − 65° = 115°</p><p><b>b)</b> f ≈ 6,3 cm</p><p><b>c)</b> Ja. Eine Raute ist ein Viereck mit vier gleich langen Seiten, und die hat jedes Quadrat.</p>",
+              },
+            ],
+          },
+          {
+            titel: "Im Koordinatensystem",
+            start:
+              "Auf dem Plan vom Festplatz hat jeder Stand vier Ecken mit Koordinaten. Bei manchen sind nur drei eingetragen, die vierte hat der Regen verwischt. Du findest sie trotzdem.",
+            material: "Heft mit Kästchen, Bleistift und Geodreieck",
+            lehrer: {
+              buch: "S. 74, Nr. 4",
+              heft: "S. 37",
+              bett: "Vierecke im Karoraster zeichnen (UF7B)",
+            },
+            schritte: [
+              {
+                art: "warm",
+                titel: "Fünf schnelle Aufgaben",
+                min: 5,
+                info: LOS,
+                aus: [
+                  ["v8-parallel", 0],
+                  ["v8-parallel", 1],
+                  ["v8-parallel", 1],
+                  ["v8-parallel", 2],
+                  ["v8-drachen", 1],
+                ],
+              },
+              { art: "entdecken", was: "v8-plan", titel: "Der Plan vom Festplatz", min: 10, info: RATE },
+              {
+                art: "heftseite",
+                titel: "Für dein Heft",
+                min: 7,
+                info: HEFT,
+                ueber: "Fehlende Ecken berechnen",
+                zeilen: [
+                  {
+                    kasten: [
+                      "Im Parallelogramm ABCD führt von B nach C {b:derselbe Pfeil} wie von [[A nach D|D nach A]].",
+                      "Der Schnittpunkt {g:M} der Diagonalen liegt in der Mitte: Von A nach M ist es derselbe Pfeil wie von [[M nach C|C nach M]].",
+                    ],
+                  },
+                  { text: "<b>Gegeben:</b> A(−3|−1), B(4|−2), C(5|3)" },
+                  {
+                    neben: [
+                      {
+                        bild: GEO.bild(
+                          {
+                            breite: 300,
+                            hoehe: 236,
+                            rand: 6,
+                            size: 16,
+                            um: [
+                              [-4.4, -3.3],
+                              [6.9, 5],
+                            ],
+                          },
+                          f => {
+                            const E = { A: [-3, -1], B: [4, -2], C: [5, 3], D: [-2, 4] };
+                            f.flaeche(P4(E), "gelb");
+                            GEO.koordinaten(f, -4, 6, -3, 4);
+                            f.vieleck(P4(E), "ohne");
+                            f.pfeil(E.B, E.C, "rotdick");
+                            f.pfeil(E.A, E.D, "rotdick");
+                            const M = [1, 1];
+                            ["A", "B", "C", "D"].forEach(X => {
+                              f.punkt(E[X]);
+                              f.ecke(E[X], X, M, "", 13);
+                            });
+                            f.punkt(M);
+                            f.ecke(M, "M", [0, 0], "", 13);
+                          },
+                          "Parallelogramm im Koordinatensystem mit gleichen Pfeilen von B nach C und von A nach D",
+                        ),
+                      },
+                      {
+                        ohne: true,
+                        bsp: [
+                          `Pfeil von B nach C, also [[C minus B|B minus C]]: ${pfeil("5 − 4", "3 − (−2)")} = ${pfeil(1, 5)}`,
+                          "An A angesetzt: D(−3 + 1 | −1 + 5) = D(−2|4)",
+                          `Pfeil von A nach C: ${pfeil(8, 4)}, davon [[die Hälfte|das Doppelte]]: ${pfeil(4, 2)}`,
+                          "An A angesetzt: M(−3 + 4 | −1 + 2) = M(1|1)",
+                        ],
+                      },
+                    ],
+                  },
+                ],
+              },
+              { art: "training", was: "v8-punkte", titel: "Ecken finden", min: 13, info: STERNE },
+              {
+                art: "blatt",
+                wort: "Zeichne im Heft",
+                titel: "Der dritte Stand",
+                min: 8,
+                hilfe: ["Rechne zuerst den Pfeil von B nach C aus: Spitze minus Fuß."],
+                text: [
+                  "Gegeben sind A(−4|−1), B(2|−3) und C(6|1).",
+                  "<b>a)</b> Zeichne die Punkte in ein Koordinatensystem. Berechne D so, dass ABCD ein Parallelogramm ist, und zeichne es fertig.",
+                  "<b>b)</b> Zeichne die Diagonalen ein und lies ihren Schnittpunkt M ab. Prüfe ihn mit dem halben Pfeil von A nach C.",
+                ],
+                kontrolle: { frage: "Welche Koordinaten hat D?", code: "(0|3)" },
+                loesung: `<p><b>a)</b> Pfeil von B nach C: ${pfeil(4, 4)}, also D(−4 + 4 | −1 + 4) = D(0|3)</p><p><b>b)</b> Pfeil von A nach C: ${pfeil(10, 2)}, die Hälfte ist ${pfeil(5, 1)}. Also M(1|0).</p>`,
+              },
+              {
+                art: "blatt",
+                wort: "Knobel",
+                titel: "Drei Punkte, drei Parallelogramme",
+                zusatz: "Für Schnelle",
+                text: [
+                  "P(−2|−1), Q(3|0) und R(1|3) sind drei Ecken eines Parallelogramms. In welcher Reihenfolge sie stehen, weiß niemand mehr.",
+                  "Deshalb gibt es drei verschiedene Möglichkeiten für die vierte Ecke. Zeichne alle drei. Was fällt dir auf, wenn du die drei neuen Ecken verbindest?",
+                ],
+                loesung:
+                  "<p>Die vierte Ecke liegt bei (6|4), (−4|2) oder (0|−4). Verbindest du die drei, entsteht ein großes Dreieck. P, Q und R liegen genau in der Mitte seiner Seiten.</p>",
+              },
+              {
+                art: "blatt",
+                wort: "Rechne und zeichne",
+                titel: "Fehlende Ecken",
+                zusatz: "Hausaufgabe",
+                hilfe: [
+                  "Zu b): Von M nach C ist es derselbe Pfeil wie von A nach M.",
+                  "Zu c): Vergleiche den Pfeil von A nach B mit dem Pfeil von D nach C. Und wie lang sind benachbarte Seiten?",
+                ],
+                text: [
+                  "<b>a)</b> A(−5|−2), B(1|−1) und C(3|4) sind Ecken eines Parallelogramms. Berechne D.",
+                  "<b>b)</b> Von einem Parallelogramm kennst du A(−3|−2), B(4|−1) und den Diagonalenschnittpunkt M(1|1). Berechne C und D.",
+                  "<b>c)</b> Zeichne A(−2|−1), B(2|−2), C(3|2) und D(−1|3). Was für ein besonderes Viereck ist das? Miss nach.",
+                ],
+                kontrolle: { frage: "Welche Koordinaten hat D bei a)?", code: "(-3|3)" },
+                loesung: `<p><b>a)</b> Pfeil von B nach C: ${pfeil(2, 5)}, also D(−3|3)</p><p><b>b)</b> Von A nach M: ${pfeil(4, 3)}, also C(5|4). Von B nach M: ${pfeil(-3, 2)}, also D(−2|3).</p><p><b>c)</b> Alle Seiten sind gleich lang, und alle Winkel sind 90° groß: ein Quadrat.</p>`,
+              },
+            ],
+          },
+        ],
+      },
       {
         titel: "1.14 Vermischte Übungen",
         ohne: true,
         bild: B + "dv-14.svg",
-        lehrer: { std: 1 },
-        schritte: [],
+        start:
+          "Morgen ist Schulfest, heute ist Generalprobe! Du ordnest alle Vierecke, die beim Aufbau vorgekommen sind. Danach prüfst du, was schon sitzt. Und dann heißt es: Vorhang auf!",
+        material: ZEUG,
+        lehrer: {
+          buch: "S. 68, 75 und S. 77, Nr. 5 und 6",
+          heft: "S. 38",
+          bett: "Vierecke zeichnen und ordnen (WXTC), Aussagen über Vierecke (23CE)",
+        },
+        schritte: [
+          { art: "entdecken", was: "v8-latten", titel: "Zwei Latten über Kreuz", min: 8, info: RATE },
+          {
+            art: "heftseite",
+            titel: "Für dein Heft",
+            min: 7,
+            info: "Tippe an, was in die Lücken gehört. Dann zeichne das Haus in dein Heft.",
+            ueber: "Haus der Vierecke",
+            zeilen: [
+              { bild: haus() },
+              {
+                kasten: [
+                  "Jede {b:Raute} ist auch ein Parallelogramm und ein [[Drachenviereck|Rechteck]].",
+                  "Jedes {g:Quadrat} ist auch ein Rechteck, eine Raute und ein [[Trapez|Dreieck]].",
+                  "Umgekehrt gilt das [[nicht|auch]]: Nicht jede Raute ist ein Quadrat.",
+                ],
+              },
+            ],
+          },
+          { art: "training", was: "v8-haus", titel: "Wer wohnt wo?", min: 7, info: STERNE },
+          {
+            art: "test",
+            titel: "Sitzt alles?",
+            min: 12,
+            info: "Zehn Aufgaben, jede nur einmal. Danach weißt du, was schon sitzt und was du noch üben kannst.",
+            themen: [
+              ["Winkel im Viereck", "v8-winkel", 0],
+              ["Welches Teildreieck?", "v8-teildreieck", 1],
+              ["Winkel im Trapez", "v8-trapez", 1],
+              ["Gleichschenkliges Trapez", "v8-gleich", 1],
+              ["Drachenviereck", "v8-drachen", 1],
+              ["Parallelogramm", "v8-parallel", 1],
+              ["Ecken berechnen", "v8-punkte", 1],
+              ["Vierecke erkennen", "v8-haus", 0],
+              ["Wahr oder falsch?", "v8-haus", 2],
+              ["Konstruktion", "v8-bau", 0],
+            ],
+          },
+          {
+            art: "zirkel",
+            titel: "Übungszirkel",
+            min: 11,
+            info: "Fang mit dem an, was im Test noch nicht geklappt hat. Jede geschaffte Stufe bringt einen Stern.",
+            gruppen: [
+              ["Winkel und Seiten", ["v8-winkel", "v8-trapez", "v8-gleich", "v8-drachen", "v8-parallel"]],
+              ["Erkennen und ordnen", ["v8-teildreieck", "v8-haus", "v8-punkte"]],
+              ["Konstruieren", ["v8-bau", "v8-trapezbau", "v8-gleichbau", "v8-drachenbau", "v8-parallelbau"]],
+            ],
+          },
+          {
+            art: "blatt",
+            wort: "Schreib selbst",
+            titel: "Steckbriefe zum Raten",
+            zusatz: "Für Schnelle",
+            text: [
+              "Such dir heimlich ein Viereck aus dem Haus aus. Schreib einen Steckbrief mit drei Eigenschaften, den schwersten Hinweis zuerst.",
+              "Lies die Hinweise einzeln vor. Wer das Viereck nach dem ersten errät, bekommt drei Punkte, nach dem zweiten zwei, nach dem dritten einen. Aufpassen: Nach dem dritten Hinweis muss es eindeutig sein!",
+            ],
+          },
+          {
+            art: "blatt",
+            wort: "Begründe und konstruiere",
+            titel: "Generalprobe",
+            zusatz: "Hausaufgabe",
+            hilfe: [
+              "Zu a): Falsch ist eine Aussage schon, wenn du ein einziges Gegenbeispiel findest.",
+              "Zu c): Die Diagonalen einer Raute stehen senkrecht aufeinander und halbieren sich.",
+            ],
+            text: [
+              "<b>a)</b> Wahr oder falsch? Begründe. (1) Im Parallelogramm halbieren sich die Diagonalen. (2) Eine Raute hat vier rechte Winkel. (3) Im gleichschenkligen Trapez sind alle Seiten gleich lang. (4) Im Drachenviereck gibt es zwei Paare gleich langer Seiten.",
+              "<b>b)</b> Ein Viereck hat gleich lange Diagonalen, die sich halbieren, aber nicht senkrecht aufeinanderstehen. Wie heißt es?",
+              "<b>c)</b> Konstruiere die Raute ABCD mit e = 8 cm und f = 6 cm. Miss die Seite a.",
+            ],
+            kontrolle: { frage: "Wie lang ist a bei c) ungefähr? (in cm)", code: cm(4.9, 5.1) },
+            loesung:
+              "<p><b>a)</b> (1) wahr (2) falsch, nur das Quadrat (3) falsch, gleich lang sind sicher nur die Schenkel (4) wahr, bei der Achse AC sind es a = d und b = c</p><p><b>b)</b> Rechteck</p><p><b>c)</b> Zeichne die Diagonalen so, dass sie sich in der Mitte senkrecht schneiden: a = 5 cm</p>",
+          },
+        ],
       },
     ],
   };
+
+  // Im Heft und in der Hausaufgabe bleiben Maße wie c = 4,5 cm in einer Zeile
+  for (const s of THEMEN.dv8.kapitel.flatMap(k => k.stunden || [k]).flatMap(x => x.schritte || []))
+    if (s.art == "blatt") {
+      s.text = s.text.map(t => MZ.fest(t));
+      if (s.loesung) s.loesung = MZ.fest(s.loesung);
+    }
 
   ANKERPLATZ.verbinde("8-ii-dv8", THEMEN.dv8.kapitel);
   BUEHNE();

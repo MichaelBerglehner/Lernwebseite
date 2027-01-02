@@ -8,6 +8,11 @@
                                         satz: SSS, SWS, WSW, SWW, SSWg, SSW (Gegenwinkel der kleineren Seite), WWW oder ""
                                         viele: true, wenn unendlich viele passen
    GEO.ecken(d, "c")                    Eckpunkte { A, B, C } dazu, die Seite c liegt unten
+   GEO.vierecke({ a, b, β, c, d })      alle konvexen Vierecke mit diesen Stücken: { offen: false, V: [{ A, B, C, D }] }. Erlaubt
+                                        sind die Seiten a = AB bis d = DA, die Diagonalen e = AC und f = BD und die vier Winkel.
+                                        offen: true, wenn man damit nicht über ein Teildreieck zur vierten Ecke kommt
+   GEO.stuecke(E)                       alle zehn Stücke eines Vierecks mit den Ecken E = { A, B, C, D }
+   GEO.arten(E)                         alle Namen, die zu einem Viereck passen, der genaueste steht zuletzt
    GEO.bild({ breite, hoehe }, f => { ... }, "Beschreibung")
                                         Zeichnung als SVG. Die Größe passt sich von selbst an, um: [P, Q] hält sie größer,
                                         fest: true richtet sie nur nach um. Zum Ziehen mit dem Finger: szene.js. f kann:
@@ -163,7 +168,95 @@ const GEO = (() => {
   const ENDEN = { a: "BC", b: "CA", c: "AB" };
   const ECKE = { α: "A", β: "B", γ: "C", δ: "D" };
 
-  const SEITEN4 = { a: "AB", b: "BC", c: "CD", d: "DA", e: "AC", f: "BD" }; // e und f sind die Diagonalen im Viereck
+  /* ---------- Vierecke ----------
+     Die Ecken stehen gegen den Uhrzeigersinn. a = AB, b = BC, c = CD, d = DA, e und f sind die Diagonalen */
+  const SEITEN4 = { a: "AB", b: "BC", c: "CD", d: "DA", e: "AC", f: "BD" };
+  const ECKEN4 = ["A", "B", "C", "D"];
+  const WINKEL4 = ["α", "β", "γ", "δ"];
+  const seite4 = (X, Y) => Object.keys(SEITEN4).find(k => SEITEN4[k] == X + Y || SEITEN4[k] == Y + X);
+
+  // Biegt der Weg durch alle Ecken immer nach links ab?
+  const konvex = L =>
+    L.every((p, i) => {
+      const q = L[(i + 1) % L.length];
+      const r = L[(i + 2) % L.length];
+      return (q[0] - p[0]) * (r[1] - q[1]) - (q[1] - p[1]) * (r[0] - q[0]) > 1e-6;
+    });
+
+  const stuecke = E => ({
+    ...Object.fromEntries(Object.entries(SEITEN4).map(([k, [X, Y]]) => [k, weit(E[X], E[Y])])),
+    ...Object.fromEntries(
+      WINKEL4.map((w, i) => [w, winkel(E[ECKEN4[i]], E[ECKEN4[(i + 1) % 4]], E[ECKEN4[(i + 3) % 4]])]),
+    ),
+  });
+
+  function vierecke(o) {
+    const s = { ...o };
+    const offen = WINKEL4.filter(w => s[w] == null);
+    if (offen.length == 1) s[offen[0]] = 360 - WINKEL4.reduce((n, w) => n + (s[w] || 0), 0);
+    const K = Object.keys(o);
+    const V = [];
+    let gefunden = false;
+    ECKEN4.forEach((U, i) => {
+      // Teildreieck UVW mit dem ganzen Winkel bei V, es fehlt die Ecke X
+      const [V1, W, X] = [1, 2, 3].map(n => ECKEN4[(i + n) % 4]);
+      const w = Y => s[WINKEL4[ECKEN4.indexOf(Y)]];
+      const t = { c: s[seite4(U, V1)], a: s[seite4(V1, W)], b: s[seite4(U, W)], β: w(V1) };
+      Object.keys(t).forEach(k => t[k] == null && delete t[k]);
+      if (Object.keys(t).length < 3) return;
+      dreiecke(t).D.forEach(d => {
+        const E = ecken(d);
+        const P = { [U]: E.A, [V1]: E.B, [W]: E.C };
+        // Kreise und Schenkel, auf denen X liegt
+        const L = [U, V1, W].filter(Y => s[seite4(Y, X)] != null).map(Y => ({ M: P[Y], r: s[seite4(Y, X)] }));
+        if (w(U) != null) L.push({ S: P[U], g: richtung(P[U], P[V1]) + w(U) });
+        if (w(W) != null) L.push({ S: P[W], g: richtung(P[W], P[V1]) - w(W) });
+        if (L.length < 2) return;
+        gefunden = true;
+        const [l, m] = L;
+        const ger = x => [x.S, ab(x.S, x.g, 1)];
+        const Q = l.M
+          ? m.M
+            ? kreise(l.M, l.r, m.M, m.r)
+            : kreisGerade(l.M, l.r, ...ger(m))
+          : [geraden(...ger(l), ...ger(m))].filter(Boolean);
+        Q.forEach(q => {
+          const E4 = { ...P, [X]: q };
+          if (!konvex(ECKEN4.map(Y => E4[Y]))) return;
+          const m4 = stuecke(E4);
+          if (!K.every(k => Math.abs(m4[k] - s[k]) < 1e-6 * Math.max(1, s[k]))) return;
+          // Dasselbe Viereck über ein anderes Teildreieck zählt nur einmal
+          const neu = Object.values(m4);
+          if (V.some(v => Object.values(stuecke(v)).every((x, j) => Math.abs(x - neu[j]) < 1e-5))) return;
+          V.push(Object.fromEntries(ECKEN4.map(Y => [Y, E4[Y]])));
+        });
+      });
+    });
+    return { offen: !gefunden, V };
+  }
+
+  function arten(E) {
+    if (!konvex(ECKEN4.map(X => E[X]))) return [];
+    const m = stuecke(E);
+    const gl = (...L) => L.every(x => Math.abs(x - L[0]) < 1e-6 * Math.max(1, L[0]));
+    const ac = gl(m.α + m.δ, 180);
+    const bd = gl(m.α + m.β, 180);
+    const rechteck = gl(m.α, m.β, m.γ, m.δ);
+    const raute = gl(m.a, m.b, m.c, m.d);
+    return [
+      ["Viereck", true],
+      ["Trapez", ac || bd],
+      ["gleichschenkliges Trapez", (ac && gl(m.α, m.β)) || (bd && gl(m.α, m.δ))],
+      ["Drachenviereck", (gl(m.a, m.b) && gl(m.c, m.d)) || (gl(m.a, m.d) && gl(m.b, m.c))],
+      ["Parallelogramm", ac && bd],
+      ["Raute", raute],
+      ["Rechteck", rechteck],
+      ["Quadrat", raute && rechteck],
+    ]
+      .filter(([, ja]) => ja)
+      .map(([n]) => n);
+  }
+
   const de = (x, n = 1) =>
     String(Math.round(x * 10 ** n + 1e-9) / 10 ** n)
       .replace("-", "−")
@@ -204,6 +297,8 @@ const GEO = (() => {
       return [fx + P[0] * u, fy - P[1] * u];
     };
     const z = P => p(P).map(r1).join(" ");
+    // Punkt, der nur eine Richtung angibt und nicht mit aufs Bild muss
+    const still = P => [fx + P[0] * u, fy - P[1] * u];
     const kl = (...k) => ` class="${k.filter(Boolean).join(" ")}"`;
     // Winkel auf dem Bildschirm: y zeigt dort nach unten
     const einheitsvektor = (A, B) => {
@@ -239,7 +334,7 @@ const GEO = (() => {
         schrift(x, y, t, art && "t-" + art);
       },
       ecke(P, t, M, art = "", d = 15) {
-        const e = einheitsvektor(p(M), p(P));
+        const e = einheitsvektor(still(M), p(P));
         const [x, y] = p(P);
         schrift(x + e[0] * (d + breit(t, size) * 0.18), y + e[1] * d, t, art || "t-ecke");
       },
@@ -249,7 +344,7 @@ const GEO = (() => {
         const m = [(A[0] + B[0]) / 2, (A[1] + B[1]) / 2];
         const e = einheitsvektor(A, B);
         let n = [-e[1], e[0]];
-        const innen = p(M);
+        const innen = still(M);
         if ((innen[0] - m[0]) * n[0] + (innen[1] - m[1]) * n[1] > 0) n = [-n[0], -n[1]];
         const d = (Math.abs(n[0]) * breit(t, size)) / 2 + Math.abs(n[1]) * size * 0.45 + weg;
         schrift(m[0] + n[0] * d, m[1] + n[1] * d, t, art && "t-" + art);
@@ -444,6 +539,10 @@ const GEO = (() => {
     dreiecke,
     ausSeiten,
     ecken,
+    vierecke,
+    stuecke,
+    arten,
+    konvex,
     bild,
     breit,
     SEITEN,

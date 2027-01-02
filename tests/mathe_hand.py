@@ -86,7 +86,8 @@ BRETT = """(e, o, falsch) => {
     tippe(`[data-k="${k}"]`);
     const f = e.querySelector(".mg-rechne");
     if (!f) return;
-    f.querySelector("input").value = String(o.stuecke[k]).replace(".", ",");
+    const w = o.stuecke[k] ?? o.dazu.find(d => d.k == k).wert;
+    f.querySelector("input").value = String(w).replace(".", ",");
     f.querySelector("button").click();
     tippe(`[data-k="${k}"]`);
   };
@@ -197,6 +198,11 @@ ANTWORTE = """([falsch]) => {
     else t.s.slice(da).forEach((_, i) => knopf(i + da).click());
   }
   if (art == "brett") (BRETTSCHRITTE)(e, t.brett, falsch);
+  // Ecken auf dem Gitter: Mit einem Fehler bleibt alles, wie es am Anfang war
+  if (art == "gitter") {
+    if (!falsch) e.gitter.lege(t.a);
+    e.querySelector("[data-pruef]").click();
+  }
   if (art == "strahl") { e.griff.setze(falsch ? (t.a == t.s.bis ? t.s.von : t.s.bis) : t.a); pruefe(); }
   return (t.w || (t.links && t.z) || []).length;
 }""".replace("BRETTSCHRITTE", BRETT).replace("SCHRITTE", SCHRITTE)
@@ -521,12 +527,13 @@ def rechnungen(h, K, FALSCH=(), mindestens=100):
     kette_ = re.compile(rf"(?<![\d\u202f])(?<![+−·=?] )(?<! : ){term}(?: = {term})+(?! [+−·:] )(?!,?[\d₂^])")
     n = 0
     for t in texte(K):
+        t = re.sub(r'<span class="vek".*?</span>', "Pfeil", t)  # Koordinaten stehen untereinander, das ist keine Rechnung
         t = re.sub(r"<sub>2</sub>", "₂", t)
         t = re.sub(r"<sup>(\d+)</sup>", r"^\1", t).replace("²", "^2")
         t = re.sub(r"<br>", " ", re.sub(r"\[\[([^|\]]*)\|.*?\]\]", r"\1", t))
         t = re.sub(r"<[^>]*>|\{[bgp]:|\}", "", t).replace("&lt;", "<")
         h.soll(not re.search(r"\d \d{3}(?!\d)", t), f"große Zahl kann umbrechen: {t[:90]}")
-        t = re.sub(r"(?<=\d)\u00a0(?=\d{3})", "\u202f", t)
+        t = re.sub(r"(?<=\d)\u00a0(?=\d{3})", "\u202f", t).replace("\u00a0", " ")
         t = t.replace("°", "")
         if not re.search(r"\d[ \u00a0]m\b", t):  # Meter und Zentimeter in einer Zeile: Dann wird umgerechnet, nicht gleichgesetzt
             t = re.sub(r"(?<=\d)[ \u00a0]cm\b", "", t)
