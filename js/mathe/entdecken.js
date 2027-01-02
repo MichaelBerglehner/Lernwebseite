@@ -16,8 +16,7 @@
      { art: "entdecken", was: "kette", wer: "ham", sagt: "…", kette: [Aufgabe, ...], ende: ["alba", "…"], schluss: "HTML" }
      Aufgabe wie in training.js. dann: ["deka", "…"] ändert danach die Sprechblase. */
 const ENTDECKEN = (() => {
-  const { fest } = MZ;
-  const F = "bilder/mathe/figuren/";
+  const { fest, figur } = MZ;
   const WERK = {};
   const neu = (name, bau) => {
     WERK[name] = bau;
@@ -25,7 +24,7 @@ const ENTDECKEN = (() => {
   const passt = () => dispatchEvent(new Event("resize")); // folien.js passt die Größe neu an
 
   function buehne(el, phasen, gut) {
-    el.innerHTML = `<div class="ma-sprech"><img src="${F}deka.svg" alt=""><p aria-live="polite"></p></div><div class="ma-ort"></div><div class="ma-unten"><p class="ma-punkte" aria-hidden="true">${phasen.map(() => "<i></i>").join("")}</p></div>`;
+    el.innerHTML = `<div class="ma-sprech"><img src="${figur("deka")}" alt=""><p aria-live="polite"></p></div><div class="ma-ort"></div><div class="ma-unten"><p class="ma-punkte" aria-hidden="true">${phasen.map(() => "<i></i>").join("")}</p></div>`;
     const ort = el.querySelector(".ma-ort");
     const unten = el.querySelector(".ma-unten");
     let n = -1;
@@ -34,7 +33,7 @@ const ENTDECKEN = (() => {
 
     const B = {
       sag(wer, text) {
-        el.querySelector(".ma-sprech img").src = `${F}${wer}.svg`;
+        el.querySelector(".ma-sprech img").src = figur(wer);
         el.querySelector(".ma-sprech p").innerHTML = fest(text);
         passt();
       },

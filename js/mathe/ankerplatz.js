@@ -9,12 +9,11 @@
 
    ANKERPLATZ.wo gehört dem Lernbereich und wird in den Inhalten gefüllt: { runden: { uebe: "#5-nat-6/5", heft: "#5-nat-6/4" } } */
 const ANKERPLATZ = (() => {
-  const { UEBUNGEN, KASTEN, TIPPS, ZIEL, standVon, stelle, uebe, bojen } = TRAINING;
-  const F = "bilder/mathe/figuren/";
+  const { UEBUNGEN, KASTEN, TIPPS, stelle, uebe, bojen } = TRAINING;
   const wo = {};
   const passt = () => dispatchEvent(new Event("resize")); // folien.js passt die Größe neu an
   const sterne = id => {
-    const n = standVon(id).filter(x => x >= ZIEL).length;
+    const n = TRAINING.sterne(id);
     return `<span class="ma-sterne" role="img" aria-label="${n} von 3 Sternen">${"★".repeat(n)}<i>${"★".repeat(3 - n)}</i></span>`;
   };
 
@@ -38,7 +37,7 @@ const ANKERPLATZ = (() => {
       kopf();
       t = null;
       gut();
-      ort.innerHTML = `<div class="ma-sprech"><img src="${F}${anteil >= 0.8 ? "alba-jubelt" : anteil >= 0.5 ? "alba" : "deka"}.svg" alt=""><p><b>${n} von ${T.length} richtig.</b> ${n == T.length ? "Alles sitzt. Du bist startklar!" : anteil >= 0.5 ? "Das sitzt schon gut. Den Rest holst du dir jetzt." : "Gut, dass du nachgesehen hast. Jetzt weißt du genau, was du üben kannst."}</p></div><ul class="ma-ergebnis">${T.map(
+      ort.innerHTML = `<div class="ma-sprech"><img src="${MZ.figur(anteil >= 0.8 ? "alba-jubelt" : anteil >= 0.5 ? "alba" : "deka")}" alt=""><p><b>${n} von ${T.length} richtig.</b> ${n == T.length ? "Alles sitzt. Du bist startklar!" : anteil >= 0.5 ? "Das sitzt schon gut. Den Rest holst du dir jetzt." : "Gut, dass du nachgesehen hast. Jetzt weißt du genau, was du üben kannst."}</p></div><ul class="ma-ergebnis">${T.map(
         ([name, id], i) => {
           const ja = R[i] == "an";
           const w = wo[id] || {};
@@ -85,7 +84,7 @@ const ANKERPLATZ = (() => {
   function zirkel(el, s, gut) {
     const ort = el.querySelector(".ma-zirkel");
     const alle = s.gruppen.flatMap(g => g[1]);
-    const summe = () => alle.reduce((n, id) => n + standVon(id).filter(x => x >= ZIEL).length, 0);
+    const summe = () => alle.reduce((n, id) => n + TRAINING.sterne(id), 0);
 
     const wahl = () => {
       const n = summe();

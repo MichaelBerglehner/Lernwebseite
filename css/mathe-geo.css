@@ -1,0 +1,431 @@
+/* Mathematik: Zeichnungen aus js/mathe/geo.js und das Zeichenbrett aus js/mathe/brett.js. Alle Namen beginnen mit mg- */
+
+/* ---------- Zeichnungen ---------- */
+.mg {
+  display: block;
+  width: min(100%, var(--mb, 420px));
+  height: auto;
+  overflow: visible;
+}
+.mg-l,
+.mg-v {
+  fill: none;
+  stroke: #11181b;
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.mg-f {
+  stroke: none;
+}
+.f-hell {
+  fill: #eef6f9;
+}
+.f-weiss {
+  fill: #fff;
+}
+.f-gelb {
+  fill: #fff0b3;
+}
+.f-blau {
+  fill: #cfe9f7;
+}
+.f-rot {
+  fill: #ffd9d2;
+}
+.f-gruen {
+  fill: #d9f0cd;
+}
+.f-grau {
+  fill: #e4e4e0;
+}
+.f-lila {
+  fill: #e6dcf8;
+}
+.f-ohne {
+  fill: none;
+}
+.l-duenn {
+  stroke-width: 1.8;
+}
+.l-marke {
+  stroke-width: 2.6;
+}
+.l-strich {
+  stroke-width: 2.2;
+  stroke-dasharray: 8 7;
+}
+.l-hilfe {
+  stroke: #6b7f88;
+  stroke-width: 1.8;
+}
+.l-achse {
+  stroke: #c62a1e;
+  stroke-width: 2.4;
+  stroke-dasharray: 14 6 3 6;
+}
+.l-gitter {
+  stroke: #cfdfe6;
+  stroke-width: 1.2;
+}
+.l-achsen {
+  stroke-width: 2;
+}
+.t-zahl {
+  font-weight: 500;
+  stroke-width: 3px;
+}
+.l-blau {
+  stroke: #1668a8;
+}
+.l-rot {
+  stroke: #c62a1e;
+}
+.l-gruen {
+  stroke: #2f7d32;
+}
+.l-gelb,
+.l-gelbdick {
+  stroke: #d97a00;
+}
+.l-gelbdick {
+  stroke-width: 6;
+}
+.l-dick {
+  stroke-width: 5.5;
+}
+.mg-p {
+  fill: #11181b;
+}
+.p-blau {
+  fill: #1668a8;
+}
+.p-rot {
+  fill: #c62a1e;
+}
+.mg-w {
+  stroke: #d97a00;
+  stroke-width: 2.4;
+  stroke-linejoin: round;
+  fill: #ffd95e;
+}
+.w-neu {
+  stroke: #1668a8;
+  fill: #a9dbf5;
+}
+.w-recht {
+  stroke: #11181b;
+  fill: #fff;
+}
+.w-rot {
+  stroke: #c62a1e;
+  fill: #ffc9c0;
+}
+.w-gruen {
+  stroke: #2f7d32;
+  fill: #c6e8b6;
+}
+.mg-t {
+  fill: #11181b;
+  text-anchor: middle;
+  font-family: inherit;
+  font-weight: 500;
+  paint-order: stroke;
+  stroke: #fff;
+  stroke-width: 4px;
+  stroke-linejoin: round;
+}
+.t-winkel {
+  stroke-width: 0;
+}
+.t-ecke {
+  font-weight: 600;
+}
+.t-blau {
+  fill: #1668a8;
+  font-weight: 700;
+}
+.t-rot {
+  fill: #b3241a;
+  font-weight: 700;
+}
+.t-gruen {
+  fill: #256428;
+  font-weight: 700;
+}
+.t-gelb {
+  fill: #9a5600;
+  font-weight: 700;
+}
+
+/* ---------- Zeichenbrett ---------- */
+.mg-brett {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 236px;
+  gap: 12px 16px;
+  align-items: start;
+  text-align: left;
+}
+.mg-brett.selbst .mg-oben,
+.mg-brett.selbst .mg-flaeche {
+  pointer-events: none;
+}
+.mg-oben {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 18px;
+}
+.mg-masse {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.inhalt .mg-masse button {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 46px;
+  padding: 5px 14px 5px 9px;
+  border: 3px solid var(--ink);
+  border-radius: 12px;
+  background: #fff;
+  color: var(--ink);
+  font-size: 1em;
+  font-weight: 700;
+}
+.mg-masse svg {
+  width: 24px;
+  height: 24px;
+  fill: none;
+  stroke: #1a6f8f;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.inhalt .mg-masse button:hover {
+  background: #e9f5fa;
+}
+.inhalt .mg-masse [aria-pressed="true"] {
+  background: #ffe14d;
+}
+.inhalt .mg-masse .fertig {
+  border-color: #8aa183;
+  background: #e7efe3;
+  color: #4b5b46;
+  opacity: 1;
+}
+.mg-masse .fertig > span::after {
+  content: " ✓";
+}
+.mg-masse .wackel {
+  animation: mg-wackel 0.4s;
+}
+@keyframes mg-wackel {
+  25% {
+    transform: translateX(-6px);
+  }
+  50% {
+    transform: translateX(6px);
+  }
+  75% {
+    transform: translateX(-4px);
+  }
+}
+/* Was als Nächstes dran ist oder warum ein Schritt nicht passt */
+.mg-sagt {
+  flex: 1 1 320px;
+  font-weight: 700;
+  line-height: 1.35;
+}
+.mg-sagt.falsch {
+  color: #a5241a;
+}
+.mg-sagt.gut {
+  color: #256428;
+}
+/* Ein Maß zuerst ausrechnen */
+.mg-rechne {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 9px;
+}
+.inhalt .mg-rechne input {
+  width: 92px;
+  min-height: 44px;
+  border: 3px solid var(--ink);
+  font-size: 1.05em;
+  font-weight: 700;
+}
+.inhalt .mg-rechne input.nein {
+  border-color: var(--nein);
+  background: #ffe3df;
+}
+.inhalt .mg-rechne button {
+  min-height: 44px;
+}
+.mg-rechne p {
+  flex-basis: 100%;
+  color: #a5241a;
+  font-size: 0.92em;
+}
+.mg-rechne p:empty {
+  display: none;
+}
+.mg-flaeche {
+  overflow: hidden;
+  border: 3px solid var(--ink);
+  border-radius: 14px;
+  background: #fff;
+}
+.mg-zeichnung {
+  width: 100%;
+  overflow: hidden;
+  touch-action: manipulation;
+}
+.mg-karo {
+  fill: none;
+  stroke: #d8e6ec;
+  stroke-width: 1;
+}
+.mg-leer {
+  fill: #5d6d74;
+}
+.l-bau {
+  stroke: #7a8d96;
+  stroke-width: 2;
+}
+.mg-malt {
+  stroke-dasharray: 100;
+  animation: mg-malt 0.75s ease-in-out both;
+}
+@keyframes mg-malt {
+  from {
+    stroke-dashoffset: 100;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+.mg-zirkel {
+  animation: mg-zirkel 0.95s ease-in-out both;
+  pointer-events: none;
+}
+.mg-zirkel path {
+  fill: none;
+  stroke: #1a6f8f;
+  stroke-width: 5;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+.mg-zirkel circle {
+  fill: #1a6f8f;
+}
+@keyframes mg-zirkel {
+  0% {
+    transform: rotate(0);
+    opacity: 1;
+  }
+  80% {
+    transform: rotate(-360deg);
+    opacity: 1;
+  }
+  100% {
+    transform: rotate(-360deg);
+    opacity: 0;
+  }
+}
+.mg-treff {
+  fill: transparent;
+}
+.mg-punkt.an {
+  cursor: pointer;
+}
+.mg-punkt.an .mg-p {
+  fill: #c62a1e;
+  animation: mg-puls 1.1s ease-in-out infinite alternate;
+}
+.mg-punkt:focus-visible,
+.mg-frei:focus-visible {
+  outline: none;
+}
+.mg-punkt:focus-visible .mg-treff,
+.mg-frei:focus-visible .mg-treff {
+  fill: #ffd95e88;
+  stroke: #11181b;
+  stroke-width: 2;
+}
+.mg-frei {
+  cursor: pointer;
+}
+.mg-ring {
+  fill: #fff;
+  stroke: #c62a1e;
+  stroke-width: 3.5;
+  animation: mg-puls 0.8s ease-in-out infinite alternate;
+}
+@keyframes mg-puls {
+  to {
+    stroke-width: 7;
+    stroke: #c62a1e;
+  }
+}
+.mg-rechts {
+  display: grid;
+  gap: 10px;
+  font-size: 0.86em;
+}
+.mg-skizze {
+  padding: 8px 12px 4px;
+  border-radius: 12px;
+  background: #fff6d6;
+}
+.mg-skizze .mg {
+  margin: 0 auto;
+}
+.mg-text {
+  min-height: 8em;
+  padding: 8px 12px 10px;
+  border-radius: 12px;
+  background: #eaf4f8;
+}
+.mg-text ol,
+.mg-liste {
+  margin: 4px 0 0;
+  padding-left: 1.35em;
+  line-height: 1.35;
+}
+.mg-text li,
+.mg-liste li {
+  margin: 3px 0;
+}
+.inhalt .mg-knoepfe button {
+  min-height: 42px;
+  padding: 4px 14px;
+  font-size: 1em;
+}
+@media (max-width: 760px) {
+  .mg-brett {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .mg-rechts {
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  }
+  .mg-text {
+    min-height: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mg-malt,
+  .mg-zirkel,
+  .mg-ring,
+  .mg-punkt.an .mg-p,
+  .mg-masse .wackel {
+    animation: none;
+  }
+  .mg-zirkel {
+    display: none;
+  }
+}

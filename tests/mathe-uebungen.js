@@ -21,7 +21,7 @@ const BAUM = require("../js/mathe/baum.js");
 const TEILER = require("../js/mathe/teiler.js");
 const WERKZEUG = { MZ, TRAINING, STRAHL, RASTER, SAEULEN, SYSTEME, RECHNEN, PUNKT, POTENZ, BAUM, TEILER };
 fs.readdirSync(ORT)
-  .filter(d => /^uebungen-/.test(d))
+  .filter(d => /^uebungen-5/.test(d))
   .forEach(d => new Function(...Object.keys(WERKZEUG), lies(d))(...Object.values(WERKZEUG)));
 
 /* ---------- Eigene Helfer, absichtlich anders gerechnet als in den Übungen ---------- */

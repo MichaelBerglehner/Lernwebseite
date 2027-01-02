@@ -316,6 +316,54 @@
   font-size: 15px;
 }
 
+/* Schritte der Reihe nach */
+.ma-folge {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: schritt;
+}
+
+.ma-folge:empty {
+  display: none;
+}
+
+.ma-folge li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: fit-content;
+  padding: 4px 0;
+  counter-increment: schritt;
+}
+
+.ma-folge li::before {
+  content: counter(schritt);
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 1.75em;
+  height: 1.75em;
+  border: 3px solid var(--ink);
+  border-radius: 50%;
+  background: #ffe14d;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.ma-folge.ja li::before {
+  border-color: var(--ok);
+  background: #d9f2c4;
+}
+
+.ma-schritte [hidden] {
+  display: none;
+}
+
+.inhalt .ma-schritte button {
+  min-height: 46px;
+}
+
 /* ---------- Rückmeldung ---------- */
 .ma-echo:empty {
   display: none;

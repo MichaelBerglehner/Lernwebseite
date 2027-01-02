@@ -24,7 +24,7 @@ const REISE = o => {
   const T = THEMEN[o.thema];
   const K = T.kapitel;
   const I = o.inseln;
-  const { ZIEL, standVon, stand } = TRAINING;
+  const { zielVon, stand, sterne: stufen } = TRAINING;
   const S = { insel: 0 };
   let merkt = false;
 
@@ -36,7 +36,6 @@ const REISE = o => {
       .flatMap(uebungen)
       .map(s => s.was),
   );
-  const stufen = id => standVon(id).filter(n => n >= ZIEL).length;
   // Sterne in einer oder mehreren Stunden: [gesammelt, möglich]. Kommt eine Übung zweimal vor, zählt sie einmal.
   const sterne = L => {
     const U = [...new Set(L.flatMap(uebungen).map(s => s.was))];
@@ -68,7 +67,7 @@ const REISE = o => {
       MEINE.forEach(id => {
         const alt = d.stand?.[id];
         if (Array.isArray(alt))
-          stand[id] = [0, 1, 2].map(i => Math.min(ZIEL, Math.max(0, Math.round(+alt[i]) || 0)));
+          stand[id] = [0, 1, 2].map(i => Math.min(zielVon(id), Math.max(0, Math.round(+alt[i]) || 0)));
       });
       merkt = true;
     }
