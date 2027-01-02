@@ -276,7 +276,11 @@
   cursor: default;
 }
 
-@container raum (min-width: 640px) {
+.filmstudio .fk-streifen:has(> :nth-child(3):last-child) li {
+  max-width: 128px;
+}
+
+@container raum (min-width: 500px) {
   .fk-karte-da {
     grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
     align-items: start;
@@ -286,9 +290,17 @@
   }
 }
 @media (min-width: 900px) and (min-height: 520px) {
+  .f-ki .fk-karte-da :is(.fk-sucher, .fk-karte),
+  .ki-seite .fk-karte-da :is(.fk-sucher, .fk-karte) {
+    justify-self: center;
+    max-width: calc((100cqh - 258px) * 16 / 9);
+  }
   .f-ki .fk:not(.fk-karte-da) .fk-sucher,
   .ki-seite .fk:not(.fk-karte-da) .fk-sucher {
-    max-width: min(900px, calc((100cqh - 238px) * 16 / 9));
+    max-width: min(900px, calc((100cqh - 268px) * 16 / 9));
+  }
+  .f-ki .fk:has(.fk-streifen > :nth-child(3):last-child) .fk-sucher {
+    max-width: min(900px, calc((100cqh - 290px) * 16 / 9));
   }
   .f-ki .fk:has(.fk-antworten) .fk-sucher {
     max-width: min(900px, calc((100cqh - 190px) * 16 / 9));
@@ -460,6 +472,17 @@
   font-size: 17px;
   line-height: 1.45;
 }
+@container raum (max-width: 640px) {
+  .ft-zoom input,
+  .ft-schieb input {
+    width: 64px !important;
+  }
+}
+@container raum (min-width: 420px) {
+  .ft-sprich {
+    columns: 2;
+  }
+}
 .ft-filter {
   display: grid;
   grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
@@ -497,13 +520,26 @@
   flex: none;
   accent-color: #1d7ca1;
 }
+@media (min-width: 900px) and (max-height: 700px) {
+  .ft {
+    gap: 7px;
+    padding-block: 7px;
+  }
+  .ft-welle {
+    min-height: 96px;
+  }
+}
+.ft small {
+  font-weight: 500;
+  font-size: 1em;
+}
 /* Filter und Mischpult zusammen: nebeneinander */
-@container raum (min-width: 700px) {
+@container raum (min-width: 520px) {
   .ft.voll {
     display: grid;
-    grid-template-rows: auto minmax(110px, 1fr) auto auto auto;
+    grid-template-rows: auto minmax(80px, 1fr) auto auto auto;
     grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
-    gap: 9px 18px;
+    gap: 7px 16px;
   }
   .ft.voll > :not(.ft-filter, .ft-misch) {
     grid-column: 1/-1;
@@ -517,9 +553,25 @@
   .ft.voll .ft-filter canvas {
     height: 84px;
   }
+  .ft.voll small {
+    display: none;
+  }
+  .ft.voll .ft-misch label {
+    font-size: 13px;
+  }
   .ft.voll .ft-misch {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     align-content: center;
+  }
+}
+@container raum (min-width: 800px) {
+  .ft.voll .ft-misch {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+@media (min-width: 900px) and (max-height: 700px) {
+  .ft.voll .ft-filter canvas {
+    display: none;
   }
 }
 .ft-pegel {
@@ -553,7 +605,7 @@
   flex: none;
   min-width: 170px;
 }
-@container raum (max-width: 560px) {
+@container raum (max-width: 519px) {
   .ft-filter {
     grid-template-columns: minmax(0, 1fr);
   }
@@ -1070,7 +1122,7 @@
   height: 66px;
 }
 
-@container raum (max-width: 560px) {
+@container raum (max-width: 519px) {
   .sn-oben {
     flex: none;
     flex-direction: column;
@@ -1425,7 +1477,7 @@
   height: 16px;
   accent-color: #1d7ca1;
 }
-@container raum (max-width: 560px) {
+@container raum (max-width: 519px) {
   .fc-schau {
     grid-template-columns: minmax(0, 1fr);
   }
@@ -1440,7 +1492,19 @@
   font-size: 17px;
 }
 .fb-platz .pm-wahl {
-  margin: 20px auto 0;
+  margin: min(20px, 2vh) auto 0;
+}
+@media (min-width: 900px) and (max-height: 640px) {
+  .fp {
+    gap: 5px;
+    padding-block: 6px;
+  }
+  .fb-platz .pm-wahl img {
+    width: 112px;
+  }
+  .inhalt .fb-platz .pm-wahl button {
+    padding-block: 9px;
+  }
 }
 .inhalt .fb-text p {
   max-width: none;
@@ -2255,6 +2319,25 @@
   max-width: none;
   margin: 0;
 }
+@media (min-width: 900px) and (max-height: 700px) {
+  .klappe3:not(:fullscreen, .ganz) {
+    gap: 9px;
+    padding: 9px;
+  }
+  :not(:fullscreen, .ganz) > .kl3-brett {
+    width: min(100%, 470px);
+    padding-top: 54px;
+  }
+  :not(:fullscreen, .ganz) > .kl3-brett :is(.kl3-arm, .kl3-streif) {
+    height: 40px;
+  }
+  :not(:fullscreen, .ganz) > .kl3-brett .kl3-tafel {
+    padding-block: 8px 9px;
+  }
+  :not(:fullscreen, .ganz) > .kl3-brett .kl3-zahlen b {
+    font-size: 58px;
+  }
+}
 .kl3-titel {
   font-weight: 700;
   font-size: clamp(18px, 4cqw, 30px);
@@ -2497,7 +2580,7 @@
   display: inline;
   background: none;
 }
-@container raum (max-width: 560px) {
+@container raum (max-width: 519px) {
   .fr-plan svg {
     width: 100%;
   }

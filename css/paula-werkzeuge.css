@@ -102,6 +102,21 @@
   padding: 8px 9px;
   font-size: 0.86em;
 }
+@media (min-width: 900px) and (max-height: 700px) {
+  .pq-qr img {
+    width: 92px !important;
+  }
+  .pq-karten.tipps {
+    gap: 9px;
+  }
+  .pq-karten.tipps > div {
+    padding: 7px 10px;
+    font-size: 0.87em;
+  }
+  .pq-karten.tipps img {
+    height: 84px !important;
+  }
+}
 .pq-karten.tipps {
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 190px), 1fr));
 }
@@ -560,7 +575,32 @@
   text-align: center;
 }
 
-@container spiel (max-width: 640px) {
+/* Schmal: Gesicht oben, Text darunter */
+@container spiel (max-width: 560px) {
+  .pq-rufe li {
+    grid-template-columns: 28px minmax(0, 1fr);
+    gap: 4px;
+    padding: 3px 5px;
+    font-size: 13px;
+  }
+  .pq-rufe img {
+    width: 28px;
+    height: 28px;
+  }
+  .inhalt .p28 .pq-wahl button {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1px;
+    justify-items: center;
+    padding: 4px;
+    font-size: 14px;
+    text-align: center;
+  }
+  .pq-wahl img {
+    width: 32px;
+    height: 32px;
+  }
+}
+@container spiel (max-width: 480px) {
   .pq-netz {
     grid-template-columns: minmax(0, 1fr);
     gap: 10px;

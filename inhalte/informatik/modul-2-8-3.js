@@ -38,9 +38,9 @@ THEMEN.i283.kapitel = [
       { art: "lies", titel: "Willkommen in den Tümpelstudios", min: 4, figur: " ",
         text: [
           karten("figuren", [
-            [F + "paula.svg", "Paula Quappe", "führt Regie. Solange sie noch keine Beine hat, sitzt sie im Gurkenglas."],
-            [F + "carmen.svg", "Carmen Ra", "steht hinter der Kamera. Eisvögel treffen alles, auch den Bildausschnitt."],
-            [F + "mick.svg", "Mick Rofon", "nimmt den Ton auf. Er hört Dinge, die niemand hören will."],
+            [F + "paula.svg", "Paula Quappe", "führt Regie. Noch ohne Beine, dafür mit Gurkenglas."],
+            [F + "carmen.svg", "Carmen Ra", "macht die Bilder. Eisvögel treffen alles."],
+            [F + "mick.svg", "Mick Rofon", "macht den Ton. Er hört Dinge, die niemand hören will."],
             [F + "hartmut.svg", "Hartmut Schnitt", "schneidet alles. Auch Kabel, aber das war nur einmal."],
           ]),
           "Ihr Film heißt <b>„Der Froschkönig. Jetzt rede ich.“</b> In 14 Stunden beginnt das Festival „Die Goldene Seerose“. Fehlen tut nur noch eine Kleinigkeit: Niemand will den Frosch spielen.",
@@ -107,7 +107,7 @@ THEMEN.i283.kapitel = [
         ],
         loesung: w => w.loeseAnalyse(),
       },
-      { art: "auftrag", titel: "Bis Stunde 6 erledigen", min: 10, zusatz: "Hausaufgabe", zeichen: "team", wort: "Zu Hause", dateien: [["Zettel für die Eltern (Vorlage, Word)", "arbeitsblaetter/IT-2-8-3-elternbrief.docx"]], liste: [
+      { art: "auftrag", titel: "Bis Stunde 6 erledigen", min: 10, zusatz: "Hausaufgabe", zeichen: "team", wort: "Zu Hause", dateien: [["Zettel für die Eltern (Vorlage, Word)", "word/IT-2-8-3-elternbrief.docx"]], liste: [
         "<b>Frag deine Eltern</b>, ob du für dieses Projekt die App <b>CapCut</b> benutzen darfst. Sie kostet nichts und gehört zu ByteDance, der Firma hinter TikTok. Wer unter 18 ist, braucht laut Nutzungsbedingungen das Einverständnis der Eltern.",
         "<b>Ja?</b> Dann lade sie zu Hause im WLAN. Ein Abo brauchst du nicht, auch kein Probeabo.",
         "<b>Nein, oder kein eigenes Gerät?</b> Kein Problem: Ein Gerät je Team genügt. Außerdem gibt es hier auf der Webseite einen Schneidetisch, der alles kann, was ihr braucht.",
@@ -131,9 +131,9 @@ THEMEN.i283.kapitel = [
       { art: "lies", titel: "Drei Blicke", min: 3, figur: " ",
         text: [
           karten("bilder", [
-            [B + "blick-vogel.jpg", "Vogelperspektive", "Die Kamera schaut von oben herab. Axel wirkt klein und verloren."],
-            [B + "blick-normal.jpg", "Normalperspektive", "Die Kamera ist auf Augenhöhe. Das wirkt neutral und ehrlich."],
-            [B + "blick-frosch.jpg", "Froschperspektive", "Die Kamera liegt am Boden. Axel wirkt mächtig, fast bedrohlich."],
+            [B + "blick-vogel.jpg", "Vogelperspektive", "Von oben herab. Axel wirkt klein und verloren."],
+            [B + "blick-normal.jpg", "Normalperspektive", "Auf Augenhöhe. Das wirkt neutral und ehrlich."],
+            [B + "blick-frosch.jpg", "Froschperspektive", "Vom Boden aus. Axel wirkt mächtig, fast bedrohlich."],
           ]),
           "Es kommt auf die Augen der <b>Figur</b> an. Filmst du einen Dackel auf Augenhöhe, liegst du auf dem Bauch.",
         ],
@@ -186,7 +186,7 @@ THEMEN.i283.kapitel = [
         loesung: w => w.loese(),
         ende: "Zehn Fehler, die dir beim Drehen nicht mehr passieren.",
       },
-      { art: "auftrag", titel: "Der Radiergummi haut ab", min: 11, wort: "Zu zweit mit dem Handy", zeichen: "dreh", info: "Ihr habt genau <b>zehn Minuten</b>.<br><br>Nur Hände und Gegenstände, keine Gesichter, keine Stimmen.<br><br>Das Handy ist heute ausnahmsweise Werkzeug. Danach kommt es wieder weg.",
+      { art: "auftrag", titel: "Der Radiergummi haut ab", min: 11, wort: "Zu zweit mit dem Handy", zeichen: "dreh", info: "Genau <b>zehn Minuten</b>. Nur Hände und Dinge, keine Gesichter, keine Stimmen.<br><br>Das Handy ist ausnahmsweise Werkzeug. Danach kommt es weg.",
         text: ["Die Hauptrolle spielt ein Radiergummi. Er will vom Tisch fliehen. Dreht <b>fünf Einstellungen</b>, jede höchstens fünf Sekunden:"],
         liste: [
           "<b>Totale:</b> der Tisch. Ganz klein mittendrin: der Radiergummi.",
@@ -196,7 +196,7 @@ THEMEN.i283.kapitel = [
           "<b>Detail:</b> eine Hand, die zugreift. Oder zu spät kommt.",
         ],
         hilfe: ["Kein Handy dabei? Ein iPad geht genauso. Sonst filmen zwei Teams nacheinander mit einem Gerät.", "Nach jeder Einstellung kurz ansehen: scharf? gerade? lang genug?"],
-        stopp: "Zeigt euch gegenseitig eure fünf Einstellungen. Versteht man die Geschichte ohne Ton?",
+        stopp: "Zeigt euch eure fünf Einstellungen. Versteht man sie ohne Ton?",
       },
       { art: "auftrag", titel: "Jetzt läuft er wirklich", min: 15, zusatz: "Für Schnelle", info: "<b>Stop-Motion:</b> Ein Film aus lauter Fotos. So wurden schon vor über hundert Jahren Puppen lebendig.", liste: [
         "Stell das Handy ganz fest auf, zum Beispiel zwischen zwei Bücher. Es darf sich nicht mehr bewegen.",
@@ -343,7 +343,7 @@ THEMEN.i283.kapitel = [
         loesung: w => w.setzeSt({ musik: { name: "nachricht", db: -14, ducken: false, aus: 1.5, nach: 1 }, aus: 1.5 }),
         ende: "Abendnachrichten aus dem Tümpel. Bitte bleiben Sie nass.",
       },
-      { art: "ordnen", titel: "Rettbar oder Mülltonne?", min: 4, info: "Mick hat sechs Aufnahmen bekommen. Bei welchen hilft das Tonstudio, und welche müssen noch einmal gemacht werden?", gruppen: ["lässt sich retten", "neu aufnehmen"], dinge: [["Zwischen zwei Sätzen hustet jemand.", 0], ["Der ganze Text ist übersteuert und kratzt.", 1], ["Ein Gerät brummt ganz tief.", 0], ["Genau auf dem wichtigsten Wort knallt eine Tür.", 1], ["Eine Person ist etwas zu leise.", 0], ["Im Treppenhaus hallt alles.", 1]],
+      { art: "ordnen", titel: "Rettbar oder Mülltonne?", min: 4, info: "Mick hat sechs Aufnahmen bekommen. Bei welchen hilft das Tonstudio, und welche müssen noch einmal gemacht werden?", gruppen: ["retten", "neu aufnehmen"], dinge: [["Zwischen zwei Sätzen hustet jemand.", 0], ["Der ganze Text ist übersteuert und kratzt.", 1], ["Ein Gerät brummt ganz tief.", 0], ["Genau auf dem wichtigsten Wort knallt eine Tür.", 1], ["Eine Person ist etwas zu leise.", 0], ["Im Treppenhaus hallt alles.", 1]],
         hilfe: ["Frag dich: Liegt der Fehler <b>neben</b> der Stimme oder <b>in</b> ihr?"],
       },
       { art: "dreh", titel: "Deine Radiosendung", min: 15, zusatz: "Für Schnelle", programm: "ton", text: "<p>Öffne deinen Wetterfrosch aus der letzten Stunde und mach ihn sendefertig.</p>",
@@ -397,9 +397,9 @@ THEMEN.i283.kapitel = [
       { art: "lies", titel: "Hart oder weich?", min: 3, figur: " ",
         text: [
           karten("figuren", [
-            [F + "hartmut.svg", "Hartmut: harter Schnitt", "„Zack, nächstes Bild. Fällt keinem auf, und deshalb ist er fast immer richtig.“"],
-            [F + "blenda.svg", "Blenda: Überblendung", "„Ein Bild fließt ins andere. Das sagt: Es ist Zeit vergangen. Oder: Jemand träumt.“"],
-            [F + "rainer.svg", "Rainer: Schwarzblende", "„Ich mach das Licht aus und wieder an. Ein Kapitel ist zu Ende, ein neues fängt an.“"],
+            [F + "hartmut.svg", "Hartmut: harter Schnitt", "„Zack, nächstes Bild. Fällt keinem auf und ist fast immer richtig.“"],
+            [F + "blenda.svg", "Blenda: Überblendung", "„Ein Bild fließt ins andere. Das sagt: Es ist Zeit vergangen.“"],
+            [F + "rainer.svg", "Rainer: Schwarzblende", "„Licht aus, Licht an. Ein Kapitel ist zu Ende, ein neues fängt an.“"],
           ]),
           "Drehende Würfel, fliegende Seiten, platzende Sterne? Die App bietet Hunderte an. Nimm <b>keinen</b> davon.",
         ],
@@ -455,10 +455,10 @@ THEMEN.i283.kapitel = [
         ],
       },
       { art: "auftrag", titel: "Hol dir das Material", min: 6, wort: "Mit dem Handy", zeichen: "dreh", bild: B + "qr-drehmaterial.svg", alt: "QR-Code zur Seite herrberglehner.de/drehmaterial.html", liste: [
-        "Scanne den Code oder tippe ein: <b>herrberglehner.de/<wbr>drehmaterial.html</b>",
-        "Tippe auf <b>Paket laden</b>. Es sind sechs kurze Videos, zusammen etwa 5 MB.",
-        "iPhone und iPad: Danach auf <b>In Fotos sichern</b> und dann <b>Videos sichern</b> tippen. Android: Sie liegen bei den Downloads.",
-        "Schau in deiner Fotosammlung nach: Sind alle sechs da?",
+        "Scanne den Code, oder geh auf <b>herrberglehner.de/<wbr>drehmaterial.html</b>",
+        "Tippe auf <b>Paket laden</b>. Es sind sechs kurze Videos.",
+        "iPhone und iPad: danach <b>In Fotos sichern</b> und <b>Videos sichern</b>. Android: Sie liegen bei den Downloads.",
+        "Sind alle sechs in deiner Fotosammlung?",
       ], hilfe: ["Der schwarze Streifen oben im Bild ist Absicht. Er sieht aus wie die Löcher in einem alten Filmstreifen, und daran erkennt der Film-Check später deinen Schnitt.", "Lädt nichts? Dann hilft ein anderes Gerät im Team, oder ihr nehmt den Schneidetisch auf der Webseite. Dort liegen alle Klipps schon im Regal."] },
       { art: "ordnen", titel: "Die App hat ein paar Fragen", min: 3, info: "Beim ersten Start will eine Schnitt-App einiges wissen und dürfen. Was braucht sie wirklich?", gruppen: ["erlauben", "ablehnen"], dinge: [["Zugriff auf die Videos, die du auswählst", 0], ["Mikrofon, wenn du einen Kommentar einsprichst", 0], ["deine Kontakte", 1], ["deinen genauen Standort", 1], ["dich in anderen Apps verfolgen", 1], ["sieben Tage Pro gratis, danach kostenpflichtig", 1]],
         hilfe: ["Ein Probeabo verlängert sich meistens von selbst und kostet dann Geld. Such nach dem kleinen Kreuz oder nach „Überspringen“."] },
@@ -528,7 +528,7 @@ THEMEN.i283.kapitel = [
     material: OHR,
     start: "Terry Min hat vier Uhren, einen Zeitplan und einen USB-Stick. Auf dem Stick sind noch 500 Megabyte frei. Paulas Film hat im Rohzustand neun Gigabyte. Je Minute. Terry zählt still bis zehn.",
     schritte: [
-      { art: "aufgaben", titel: "Ein Film ohne Verpackung", min: 7, info: "Ein Bild in Full HD ist <b>1920 Pixel breit</b> und <b>1080 Pixel hoch</b>.<br><br>Für jeden Pixel braucht man <b>3 Byte</b>: Rot, Grün und Blau.<br><br>Nimm den Taschenrechner.",
+      { art: "aufgaben", titel: "Ein Film ohne Verpackung", min: 7, info: "Full HD: <b>1920 Pixel breit</b>, <b>1080 hoch</b>.<br><br>Je Pixel <b>3 Byte</b>: Rot, Grün und Blau.<br><br>Nimm den Taschenrechner.",
         aufgaben: [
           ["Wie viele Pixel hat ein Bild?", "2073600~2 073 600", "1920 · 1080 = 2 073 600. Das sind gut zwei Millionen, also zwei Megapixel."],
           ["Wie viele Megabyte braucht ein Bild? Runde auf eine Stelle nach dem Komma.", "§≈6,2|MB", "2 073 600 · 3 Byte = 6 220 800 Byte ≈ 6,2 MB"],
@@ -574,7 +574,7 @@ THEMEN.i283.kapitel = [
         loesung: async w => { await w.stell({ szene: "weint", abstand: 12 }); await w.stell({ szene: "flucht", abstand: 12 }); },
         ende: "Ruhige Bilder sparen also Platz. Noch ein Grund, das Handy abzustützen.",
       },
-      { art: "aufgaben", titel: "Wie groß wird mein Film?", min: 5, info: "Die <b>Bitrate</b> sagt, wie viele Bit je Sekunde Film in der Datei landen.<br><br><b>Größe in Megabyte = Megabit je Sekunde · Sekunden : 8</b><br><br>Üblich bei Full HD: etwa 8 Megabit je Sekunde.",
+      { art: "aufgaben", titel: "Wie groß wird mein Film?", min: 5, info: "<b>Bitrate:</b> So viele Bit je Sekunde Film landen in der Datei.<br><br><b>Megabyte = Megabit je Sekunde · Sekunden : 8</b><br><br>Full HD: etwa 8 Megabit je Sekunde.",
         aufgaben: [
           ["Dein Film ist 2 Minuten lang, die Bitrate beträgt 8 Megabit je Sekunde. Wie groß wird die Datei?", "§120|MB", "8 · 120 : 8 = 120 MB. Ungepresst wären es fast 19 GB."],
           ["Die Abgabe nimmt nur 100 MB an. Was hilft am wenigsten?", ["eine niedrigere Bitrate", "720p statt 1080p", "*ein kürzerer Dateiname"], "Mit 720p reichen etwa 2,5 Megabit je Sekunde. Dann sind es nur noch rund 40 MB."],
@@ -582,9 +582,8 @@ THEMEN.i283.kapitel = [
         ] },
       { art: "lies", titel: "Die Brotzeitdose", min: 3, bild: B + "brotzeitdose.svg", alt: "Eine offene Brotzeitdose mit dem Schild .MP4. Darin liegen ein Filmstreifen, gepackt mit H.264, eine Tonspur, gepackt mit AAC, und ein Zettel mit Länge und Datum.",
         text: [
-          "<b>MP4</b> ist nur die Dose, der <b>Container</b>. Was darin liegt, sieht man von außen nicht.",
-          "Bild und Ton hat ein <b>Codec</b> gepackt, zum Beispiel H.264 für das Bild und AAC für den Ton.",
-          "Deshalb kann es passieren: Die Datei heißt .mp4, und trotzdem bleibt der Bildschirm schwarz. Dann fehlt dem Gerät der passende Codec zum Auspacken.",
+          "<b>MP4</b> ist nur die Dose, der <b>Container</b>. Was darin liegt, hat ein <b>Codec</b> gepackt, zum Beispiel H.264 das Bild und AAC den Ton.",
+          "Die Datei heißt .mp4, und trotzdem bleibt der Bildschirm schwarz? Dann fehlt dem Gerät der passende Codec zum Auspacken.",
         ] },
       { art: "ordnen", titel: "Bild oder nur Ton?", min: 2, gruppen: ["Video", "nur Ton"], dinge: [["MP4", 0], ["MP3", 1], ["MOV", 0], ["WAV", 1], ["AVI", 0], ["M4A", 1]], hilfe: ["MP4 und MP3 klingen verwandt. Das täuscht.", "MOV kommt von Movie. WAV kommt von Wave, der Welle."] },
       { art: "dreh", titel: "Am Exportschalter", min: 6, programm: "presse", text: "<p>Fünf Leute brauchen etwas von dir. Alle etwas anderes, und alle sofort.</p>",
@@ -675,7 +674,7 @@ THEMEN.i283.kapitel = [
         ],
         stopp: "Seid ihr mit den vier Regeln einverstanden? Wo habt ihr noch Fragen?",
       },
-      { art: "auftrag", titel: "Erlaubnis einholen", min: 10, zusatz: "Hausaufgabe", zeichen: "team", wort: "Zu Hause", dateien: [["Einwilligung zum Filmen (Vorlage, Word)", "arbeitsblaetter/IT-2-8-3-einwilligung.docx"]], liste: [
+      { art: "auftrag", titel: "Erlaubnis einholen", min: 10, zusatz: "Hausaufgabe", zeichen: "team", wort: "Zu Hause", dateien: [["Einwilligung zum Filmen (Vorlage, Word)", "word/IT-2-8-3-einwilligung.docx"]], liste: [
         "Überleg, ob du im Film zu sehen oder zu hören sein willst. Beides ist in Ordnung: Ja und Nein.",
         "Bei Ja: Lass den Zettel von deinen Eltern unterschreiben und unterschreib selbst.",
         "Willst du jemanden außerhalb der Klasse filmen, zum Beispiel für ein Interview? Dann braucht auch diese Person einen Zettel.",

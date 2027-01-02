@@ -97,7 +97,7 @@ THEMEN.i283.kapitel.push(
         ],
       },
       { art: "filmmappe", titel: "Unser Storyboard", min: 20, mappe: "board", daten: { bilder: 6 }, text: "<p>Zeichnet mindestens <b>sechs</b> Bilder. Tippt zuerst auf die Einstellungsgröße, dann helfen euch die Schablonen.</p>",
-        hilfe: ["Lieber auf Papier zeichnen? Dann fotografiert eure Skizze und ladet das Foto in das Feld.", "Teilt euch auf: Eine Person zeichnet, eine liest aus dem Drehbuch vor, eine trägt Größe und Ton ein.", "Wechselt die Größe. Drei Totalen hintereinander sind wie drei Ansichtskarten.", "Denkt an die Handlungsachse: Wer links steht, bleibt links."],
+        hilfe: ["Lieber auf Papier zeichnen? Druckt die <a href=\"arbeitsblaetter/IT-2-8-3-storyboard.pdf\" target=\"_blank\" rel=\"noopener\">Vorlage</a>, fotografiert eure Skizzen und ladet die Fotos in die Felder.", "Teilt euch auf: Eine Person zeichnet, eine liest aus dem Drehbuch vor, eine trägt Größe und Ton ein.", "Wechselt die Größe. Drei Totalen hintereinander sind wie drei Ansichtskarten.", "Denkt an die Handlungsachse: Wer links steht, bleibt links."],
       },
       { art: "filmmappe", titel: "Wann, wo, womit?", min: 9, mappe: "plan", text: "<p>Die Mappe sortiert eure Bilder nach dem <b>Drehort</b>. So müsst ihr nicht ständig umziehen.</p>",
         hilfe: ["Gedreht wird fast nie in der Reihenfolge des Films. Erst alles am Radständer, dann alles im Klassenzimmer.", "Im Nebenraum ist es leiser als auf dem Gang. Fragt früh, wer ihn wann benutzen darf."],
