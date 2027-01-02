@@ -3,9 +3,12 @@
    daten: {
      modus: "schnitt"   Klipps ordnen, kürzen, teilen …
             "analyse"   Ein fertiger Film läuft. Man klickt bei jedem Schnitt und füllt ein Filmprotokoll aus
+            "kino"      Ein Film läuft, sonst nichts
      material: ["brunnen", …]   Klipps im Regal, siehe klipps.js. Ohne material ist kein Regal zu sehen
      start: [["brunnen", 0, 8], …]   schon auf der Zeitleiste: [Klipp, von, bis, Übergang]
-     film: "fertig"     oder ein fertiger Film aus KLIPP.FILME
+     film: "fertig"     oder ein fertiger Film aus KLIPP.FILME, auch selbst zusammengestellt wie bei start
+     karten: { a: { t: "Text", dauer: 1.2, bild: "…svg" } }   Tafeln, die man in start und film wie einen Klipp benutzt
+     text, ueber, musik    was schon über und unter dem Film liegt
      werkzeuge: ["ordnen", "kuerzen", "teilen", "loeschen", "blende", "text", "musik", "ton", "filter", "overlay", "datei", "export"]
      protokoll: [["brunnen", "Totale"], …]   nur bei analyse: die Zeilen mit der richtigen Einstellungsgröße
    }
@@ -68,7 +71,7 @@
     if (!K) return;
     if (K.video || K.img) {
       const q = K.video || K.img;
-      const [qb, qh] = [q.videoWidth || q.naturalWidth || 16, q.videoHeight || q.naturalHeight || 9];
+      const [qb, qh] = [q.videoWidth || q.naturalWidth || q.width || 16, q.videoHeight || q.naturalHeight || q.height || 9];
       const [s1, s2] = [b / qb, h / qh];
       // Kleine Unterschiede im Seitenverhältnis abschneiden, große mit schwarzen Balken zeigen
       const s = Math.abs(s1 / s2 - 1) < 0.05 ? Math.max(s1, s2) : Math.min(s1, s2);
@@ -170,17 +173,54 @@
     schrift(x, b, h, T, film.text);
   }
 
+  // Eine Tafel mit Text, auf Wunsch über einem Bild
+  function tafel({ t = "", bild, dauer = 1.2 }, neu) {
+    const c = document.createElement("canvas");
+    [c.width, c.height] = [1280, 720];
+    const x = c.getContext("2d");
+    const male = b => {
+      x.fillStyle = "#11181b";
+      x.fillRect(0, 0, 1280, 720);
+      if (b) {
+        const s = Math.max(1280 / b.naturalWidth, 720 / b.naturalHeight);
+        x.drawImage(b, (1280 - b.naturalWidth * s) / 2, 720 - b.naturalHeight * s, b.naturalWidth * s, b.naturalHeight * s);
+      } else {
+        x.strokeStyle = "#5e7079";
+        x.lineWidth = 6;
+        x.setLineDash([26, 20]);
+        x.strokeRect(60, 60, 1160, 600);
+      }
+      x.textAlign = "center";
+      x.fillStyle = "#fff";
+      t.split("\n").forEach((z, i, L) => {
+        x.font = `${i ? 500 : 700} ${i ? 52 : 74}px Poppins, sans-serif`;
+        x.fillText(z, 640, 385 + (i - (L.length - 1) / 2) * 88);
+      });
+      neu();
+    };
+    male();
+    if (bild) {
+      const b = new Image();
+      b.onload = () => male(b);
+      b.src = bild;
+    }
+    return { name: t.split("\n")[0], dauer, url: "tafel", img: c, stills: [c] };
+  }
+
   KI.PROGRAMME.schnitt = { name: "Schneidetisch", bau };
   KI.Schnitt.filmbild = filmbild;
 
   function bau(raum, d, W) {
-    const analyse = d.modus == "analyse";
+    const kino = d.modus == "kino";
+    const analyse = d.modus == "analyse" || kino;
     const kann = k => (d.werkzeuge || []).includes(k);
     const q = x => raum.querySelector(x);
     const esc = KI.esc;
     let nr = 1;
+    let neu = true; // Bild neu malen
     const eintrag = ([klip, von, bis, blende = "", mehr]) => ({ id: nr++, klip, von: von ?? 0, bis: bis ?? alle[klip].dauer, blende, filter: "", stumm: false, ...mehr });
-    const alle = { ...KLIPPS }; // dazu kommen eigene Dateien
+    const alle = { ...KLIPPS }; // dazu kommen Tafeln und eigene Dateien
+    for (const [k, o] of Object.entries(d.karten || {})) alle[k] = { kuerzel: k, ...tafel(o, () => (neu = true)) };
     const w = {
       film: { bild: [], text: [], ueber: [], musik: d.musik ? { name: d.musik, db: -12 } : null },
       T: 0,
@@ -194,10 +234,11 @@
       exportiert: null,
       klang: {},
     };
-    w.film.bild = (d.film ? KLIPP.FILME[d.film] : d.start || []).map(eintrag);
+    w.film.bild = (typeof d.film == "string" ? KLIPP.FILME[d.film] : d.film || d.start || []).map(eintrag);
     if (d.text) w.film.text = d.text.map(t => ({ id: nr++, ...t }));
+    if (d.ueber) w.film.ueber = d.ueber.map(t => ({ id: nr++, ecke: "or", von: 0, ...t }));
 
-    raum.innerHTML = `${W.kopf(`<b>${d.titel || (analyse ? "Filmanalyse" : "Schneidetisch")}</b><span class="sn-zeit"></span>${kann("export") ? `<span class="ki-luft"></span><span class="sn-datei-info"></span><progress max="1" value="0" hidden></progress>${FILM.knopf("bauen", "laden", "Exportieren", "ki-haupt")}` : ""}`)}
+    raum.innerHTML = `${W.kopf(`<b>${d.titel || (kino ? "Kino" : analyse ? "Filmanalyse" : "Schneidetisch")}</b><span class="sn-zeit"></span>${kann("export") ? `<span class="ki-luft"></span><span class="sn-datei-info"></span><progress max="1" value="0" hidden></progress>${FILM.knopf("bauen", "laden", "Exportieren", "ki-haupt")}` : ""}`)}
       <div class="sn${d.material ? " mit-regal" : ""}${analyse ? " sn-analyse" : ""}">
         <div class="sn-oben">
           <div class="sn-schau"><canvas role="img" aria-label="Vorschau"></canvas>${analyse ? "" : '<p class="sn-leer" hidden>Hol dir einen Klipp aus dem Regal.</p>'}</div>
@@ -205,7 +246,9 @@
           ${analyse && d.protokoll ? `<div class="sn-protokoll" hidden></div>` : ""}
         </div>
         <div class="sn-leiste">${FILM.knopf("spiel", "spiel", "Abspielen", "ki-haupt")}${
-          analyse
+          kino
+            ? ""
+            : analyse
             ? `${FILM.knopf("marke", "schere", "Schnitt!", "ft-rot sn-marke")}<span class="sn-stand" role="status"></span>`
             : `${kann("teilen") ? FILM.knopf("teilen", "schere", "Teilen") : ""}${kann("loeschen") ? FILM.knopf("loeschen", "weg", "Löschen") : ""}${kann("ordnen") ? FILM.knopf("links", "links", "", "sn-eng") + FILM.knopf("rechts", "rechts", "", "sn-eng") : ""}${kann("ton") ? FILM.knopf("stumm", "ton", "Ton aus") : ""}${kann("text") ? FILM.knopf("text", "", "+ Text") : ""}${FILM.knopf("zurueck", "zurueck", "Rückgängig", "sn-zur")}`
         }</div>
@@ -218,7 +261,6 @@
     const x = c.getContext("2d");
     const tisch = q(".sn-tisch");
     let P = null; // läuft gerade: { t0, T0, knoten }
-    let neu = true;
     let skala = 12; // so viele Sekunden passen auf die Zeitleiste
     const laenge = () => gesamt(w.film.bild);
     const ende = () => Math.max(laenge(), 0);
@@ -904,6 +946,7 @@
       if (s) s.innerHTML = `<mark>${w.treffer}</mark> gefunden${w.daneben ? `, ${w.daneben} daneben` : ""}`;
     };
     function fertigAnalyse() {
+      if (kino) return;
       const s = schnitte();
       tisch.hidden = false;
       zeige();
@@ -991,6 +1034,7 @@
       },
       eigene,
       exportiere,
+      spiele,
       stand: () => ({ film: JSON.parse(JSON.stringify(w.film)), gesehen: w.gesehen, marken: w.marken, treffer: w.treffer, daneben: w.daneben, protokoll: w.protokoll, exportiert: w.exportiert }),
       setze(s) {
         Object.assign(w, s);
@@ -999,7 +1043,7 @@
         nr = Math.max(nr, ...[...w.film.bild, ...w.film.text, ...w.film.ueber].map(e => e.id + 1));
         if (analyse) {
           stand();
-          if (w.gesehen) {
+          if (w.gesehen && !kino) {
             tisch.hidden = false;
             protokolliere();
           }

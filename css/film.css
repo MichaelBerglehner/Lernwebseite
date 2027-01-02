@@ -1,49 +1,49 @@
 /* Filmstudio (js/film): Kamerakran, Tonstudio, Schneidetisch, Filmpresse und Film-Check. Modul 2.8.3 und filmstudio.html.
    Auftrag, Ziele, Meldungen und die Aufteilung der Seite kommen aus ki.css. Hier stehen nur die Programme selbst */
-.f-ki:has(.film) {
+.f-ki:has(.filmstudio) {
   --ton: #c9dff0;
 }
-.film {
+.filmstudio {
   --wasser: #cfe6f3;
   --gelb: #ffd21f;
 }
-.inhalt .film button:hover:not(:disabled) {
+.inhalt .filmstudio button:hover:not(:disabled) {
   background: #e6f2fa;
 }
-.inhalt .film button[aria-pressed="true"] {
+.inhalt .filmstudio button[aria-pressed="true"] {
   background: var(--gelb);
 }
-.inhalt .film .ki-haupt {
+.inhalt .filmstudio .ki-haupt {
   border-color: #0f4f69;
   background: #1d7ca1;
   color: #fff;
 }
-.inhalt .film .ki-haupt:hover:not(:disabled) {
+.inhalt .filmstudio .ki-haupt:hover:not(:disabled) {
   background: #155f7c;
 }
-.film input[type="range"] {
+.filmstudio input[type="range"] {
   accent-color: #1d7ca1;
 }
-.film .ki-mitte {
+.filmstudio .ki-mitte {
   background: #e9f2f7;
 }
-.film button svg {
+.filmstudio button svg {
   width: 20px;
   height: 20px;
   flex: none;
   fill: currentColor;
   vertical-align: -4px;
 }
-.inhalt .film button:has(> svg) {
+.inhalt .filmstudio button:has(> svg) {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 7px;
 }
-.film .ki-kopf b {
+.filmstudio .ki-kopf b {
   font-weight: 700;
 }
-.film mark {
+.filmstudio mark {
   padding: 2px 9px;
   border: 2px solid var(--ink);
   border-radius: 8px;
@@ -54,7 +54,7 @@
 
 /* ---------- Kamerakran ---------- */
 /* Die Meldung oben, damit man unten sieht, wie sich der Filmstreifen füllt */
-.film[data-programm="kamera"] .ki-meldung {
+.filmstudio[data-programm="kamera"] .ki-meldung {
   top: 60px;
   bottom: auto;
 }
@@ -133,7 +133,7 @@
     opacity: 0;
   }
 }
-.inhalt .film .fk-aus {
+.inhalt .filmstudio .fk-aus {
   position: absolute;
   right: 22px;
   bottom: 20px;
@@ -143,7 +143,7 @@
   background: #c52d18;
   font-size: 16px;
 }
-.inhalt .film .fk-aus:hover:not(:disabled) {
+.inhalt .filmstudio .fk-aus:hover:not(:disabled) {
   background: #a5140d;
 }
 .fk-regler {
@@ -179,16 +179,16 @@
   align-items: center;
   font-weight: 600;
 }
-.inhalt .film .fk-antworten .ja {
+.inhalt .filmstudio .fk-antworten .ja {
   border-color: #1f6b0f;
   background: #bfe6ab;
   opacity: 1;
 }
-.inhalt .film .fk-antworten .nein {
+.inhalt .filmstudio .fk-antworten .nein {
   border-color: #a5140d;
   background: #fbdcd8;
 }
-.film .fk-streifen {
+.filmstudio .fk-streifen {
   display: flex;
   gap: 4px;
   width: 100%;
@@ -205,7 +205,7 @@
 .fk-streifen:empty {
   display: none;
 }
-.film .fk-streifen li {
+.filmstudio .fk-streifen li {
   display: grid;
   flex: 1 1 0;
   min-width: 0;
@@ -239,7 +239,7 @@
   text-overflow: ellipsis;
   white-space: nowrap;
 }
-.inhalt .film .fk-streifen button {
+.inhalt .filmstudio .fk-streifen button {
   display: block;
   width: 100%;
   min-height: 0;
@@ -262,12 +262,12 @@
 .fk-plan {
   cursor: crosshair;
 }
-.film .fk-legende {
+.filmstudio .fk-legende {
   margin-top: 5px;
   font-size: 14px;
 }
 /* Die Karte klein im Bild, sobald die Bewegung erkannt ist */
-.film .fk-klein {
+.filmstudio .fk-klein {
   position: absolute;
   right: 14px;
   bottom: 14px;
@@ -295,10 +295,10 @@
   }
 }
 @media (max-width: 479px) {
-  .film .fk-streifen {
+  .filmstudio .fk-streifen {
     flex-wrap: wrap;
   }
-  .film .fk-streifen li {
+  .filmstudio .fk-streifen li {
     flex: 1 0 23%;
   }
   .fk-ecken {
@@ -308,7 +308,7 @@
     top: 15px;
     left: 18px;
   }
-  .inhalt .film .fk-aus {
+  .inhalt .filmstudio .fk-aus {
     right: 12px;
     bottom: 12px;
     min-height: 40px;
@@ -354,7 +354,7 @@
 .ft-welle canvas {
   cursor: text;
 }
-.film .ft-leer {
+.filmstudio .ft-leer {
   position: absolute;
   inset: 0;
   display: grid;
@@ -393,12 +393,12 @@
   gap: 8px 12px;
   align-items: center;
 }
-.inhalt .film .ft-rot {
+.inhalt .filmstudio .ft-rot {
   border-color: #7d0f09;
   background: #c52d18;
   color: #fff;
 }
-.inhalt .film .ft-rot:hover:not(:disabled) {
+.inhalt .filmstudio .ft-rot:hover:not(:disabled) {
   background: #a5140d;
 }
 .ft-datei {
@@ -452,7 +452,7 @@
 .ft-messer[data-art="rot"] i {
   background: #d3261b;
 }
-.film .ft-sprich {
+.filmstudio .ft-sprich {
   flex: 1 0 100%;
   padding: 7px 14px;
   border-left: 5px solid #1d7ca1;
@@ -490,7 +490,7 @@
   align-items: center;
   min-height: 38px;
 }
-.film input[type="checkbox"] {
+.filmstudio input[type="checkbox"] {
   width: 20px;
   height: 20px;
   margin: 0;
@@ -508,7 +508,7 @@
   max-height: 400px;
   touch-action: auto;
 }
-.film .ft-text {
+.filmstudio .ft-text {
   padding: 8px 14px;
   border: 2px solid var(--ink);
   border-radius: 9px;
@@ -573,7 +573,7 @@
   border-radius: 8px;
   background: #000;
 }
-.film .sn-leer {
+.filmstudio .sn-leer {
   position: absolute;
   inset: 0;
   display: grid;
@@ -594,7 +594,7 @@
 .sn-karte {
   position: relative;
 }
-.inhalt .film .sn-karte > button:first-child {
+.inhalt .filmstudio .sn-karte > button:first-child {
   display: grid;
   width: 100%;
   min-height: 0;
@@ -626,7 +626,7 @@
   font-style: normal;
   font-size: 11.5px;
 }
-.inhalt .film .sn-drauf {
+.inhalt .filmstudio .sn-drauf {
   display: block;
   width: 100%;
   min-height: 26px;
@@ -668,7 +668,7 @@
 .sn-export label {
   justify-content: space-between;
 }
-.inhalt .film :is(.sn-leiste, .sn-extra, .sn-export) button {
+.inhalt .filmstudio :is(.sn-leiste, .sn-extra, .sn-export) button {
   padding-inline: 10px;
   font-size: 14px;
 }
@@ -744,7 +744,7 @@
   height: 66px;
   margin-top: 5px;
 }
-.inhalt .film .sn-klip {
+.inhalt .filmstudio .sn-klip {
   position: absolute;
   top: 0;
   display: block;
@@ -802,7 +802,7 @@
   width: 13px !important;
   height: 13px !important;
 }
-.inhalt .film .sn-klip.an {
+.inhalt .filmstudio .sn-klip.an {
   z-index: 2;
   border-color: var(--gelb);
   box-shadow: 0 0 0 1.5px #11181b;
@@ -829,7 +829,7 @@
 .sn-klip.an > span {
   left: 15px;
 }
-.inhalt .film .sn-blende {
+.inhalt .filmstudio .sn-blende {
   position: absolute;
   z-index: 3;
   top: 19px;
@@ -857,7 +857,7 @@
 .sn-blende.schwarz::after {
   background: linear-gradient(#11181b 0 0) 50% / 13px 13px no-repeat;
 }
-.inhalt .film .sn-blende.an {
+.inhalt .filmstudio .sn-blende.an {
   border-color: #11181b;
   background: var(--gelb);
 }
@@ -865,7 +865,7 @@
   height: 25px;
   margin-top: 3px;
 }
-.inhalt .film .sn-chip {
+.inhalt .filmstudio .sn-chip {
   position: absolute;
   height: 24px;
   min-height: 0;
@@ -882,10 +882,10 @@
   white-space: nowrap;
   touch-action: none;
 }
-.inhalt .film .sn-ueber .sn-chip {
+.inhalt .filmstudio .sn-ueber .sn-chip {
   background: #c9a7f0;
 }
-.inhalt .film .sn-chip.an {
+.inhalt .filmstudio .sn-chip.an {
   border-color: #fff;
 }
 .sn-chip i {
@@ -953,14 +953,14 @@
   border-radius: 8px;
   background: #fff;
 }
-.film .sn-protokoll table {
+.filmstudio .sn-protokoll table {
   width: 100%;
   margin: 0;
   border: 0;
   border-collapse: collapse;
   font-size: 14px;
 }
-.film .sn-protokoll :is(th, td) {
+.filmstudio .sn-protokoll :is(th, td) {
   padding: 3px 7px;
   border: 0;
   border-bottom: 1.5px solid #cfd8dc;
@@ -977,17 +977,17 @@
   font-weight: 600;
   line-height: 1.2;
 }
-.film .sn-protokoll select {
+.filmstudio .sn-protokoll select {
   width: 100%;
   min-height: 30px;
   padding: 2px 6px;
   font-size: 14px;
 }
-.film select.ja {
+.filmstudio select.ja {
   border-color: #1f6b0f;
   background: #d3efc6;
 }
-.film select.nein {
+.filmstudio select.nein {
   border-color: #a5140d;
   background: #fbdcd8;
 }
@@ -1054,7 +1054,7 @@
   font-weight: 700;
   font-size: 14.5px;
 }
-.inhalt .film .fp-wahl button {
+.inhalt .filmstudio .fp-wahl button {
   min-height: 34px;
   padding: 2px 10px;
   font-size: 14px;
@@ -1070,7 +1070,7 @@
   gap: 8px 14px;
   align-items: center;
 }
-.film .fp-rechnung {
+.filmstudio .fp-rechnung {
   flex: 1 1 260px;
 }
 .fp-paar {
@@ -1079,7 +1079,7 @@
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 12px;
 }
-.film .fp-paar figure {
+.filmstudio .fp-paar figure {
   display: grid;
   gap: 3px;
   margin: 0;
@@ -1095,7 +1095,7 @@
   cursor: crosshair;
   touch-action: none;
 }
-.film .fp-paar figcaption {
+.filmstudio .fp-paar figcaption {
   margin: 0;
   color: #41525b;
   font-weight: 600;
@@ -1121,7 +1121,7 @@
   border-radius: 8px;
   background: #fff;
 }
-.inhalt .film .fp-balken button {
+.inhalt .filmstudio .fp-balken button {
   display: flex;
   align-items: flex-end;
   min-height: 0;
@@ -1139,7 +1139,7 @@
 .fp-balken .ganz i {
   background: #1d7ca1;
 }
-.inhalt .film .fp-balken .dran {
+.inhalt .filmstudio .fp-balken .dran {
   background: #fff0b0;
 }
 .fp-balken .dran i {
@@ -1160,7 +1160,7 @@
   height: 92px;
   object-fit: contain;
 }
-.film .fp-kunde p {
+.filmstudio .fp-kunde p {
   font-size: 17px;
 }
 .fp-schalter {
@@ -1277,7 +1277,7 @@
   border-radius: 8px;
   background: #000;
 }
-.film .fc-schau ul {
+.filmstudio .fc-schau ul {
   display: grid;
   gap: 5px;
   max-height: 100%;
@@ -1286,7 +1286,7 @@
   overflow: auto;
   list-style: none;
 }
-.film .fc-schau li {
+.filmstudio .fc-schau li {
   display: grid;
   grid-template-columns: 22px minmax(0, 1fr);
   gap: 8px;
@@ -1299,11 +1299,11 @@
   font-size: 14.5px;
   line-height: 1.35;
 }
-.film .fc-schau li.nein {
+.filmstudio .fc-schau li.nein {
   border-color: #a5140d;
   background: #fdeadd;
 }
-.film .fc-schau li.egal {
+.filmstudio .fc-schau li.egal {
   border-color: #8fa1aa;
   background: #fff;
 }
@@ -2304,5 +2304,139 @@
   0%,
   22% {
     filter: brightness(3.4) contrast(0.4);
+  }
+}
+
+/* ---------- Mikrofone und ihre Richtung ---------- */
+.fr {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 9px;
+  justify-content: center;
+  min-height: 0;
+  padding: 10px 14px;
+}
+.fr-plan {
+  display: flex;
+  flex: 0 1 auto;
+  justify-content: center;
+  min-height: 0;
+}
+.fr-plan svg {
+  display: block;
+  align-self: center;
+  width: min(100%, calc((100cqh - 200px) * 640 / 330));
+  height: auto;
+  aspect-ratio: 640/330;
+  border: 3px solid var(--ink);
+  border-radius: 10px;
+  cursor: grab;
+  touch-action: none;
+}
+.fr-plan image {
+  pointer-events: none;
+}
+.fr-regler {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) minmax(0, 1fr);
+  gap: 6px 22px;
+  align-items: end;
+}
+.fr-regler label {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: 0 8px;
+  align-items: center;
+  font-size: 14.5px;
+}
+.fr-regler label span {
+  grid-column: 1/-1;
+  font-weight: 700;
+}
+.fr-regler em {
+  color: #41525b;
+  font-style: normal;
+}
+.fr-regler label:not(:has(em)) input {
+  grid-column: 1/-1;
+}
+.fr-messer {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) minmax(0, 1fr);
+  gap: 6px 18px;
+  align-items: center;
+}
+.fr-messer > div {
+  display: grid;
+  grid-template-columns: 48px minmax(0, 1fr) 62px;
+  gap: 8px;
+  align-items: center;
+  font-weight: 600;
+  font-size: 14.5px;
+}
+.fr-messer i {
+  height: 20px;
+  border: 2.5px solid var(--ink);
+  border-radius: 7px;
+  background: #fff;
+  overflow: hidden;
+}
+.fr-messer b {
+  display: block;
+  height: 100%;
+  background: #1d7ca1;
+}
+.fr-messer .c b {
+  background: #c52d18;
+}
+.fr-messer em {
+  font-style: normal;
+  text-align: right;
+}
+.filmstudio .fr-satz {
+  grid-column: 2/-1;
+  font-size: 15.5px;
+}
+.filmstudio .fr-satz b {
+  display: inline;
+  background: none;
+}
+@container raum (max-width: 560px) {
+  .fr-plan svg {
+    width: 100%;
+  }
+  .fr-regler,
+  .fr-messer {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .filmstudio .fr-satz {
+    grid-column: 1;
+  }
+}
+
+/* ---------- Seite filmstudio.html ---------- */
+.fb-frei {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  height: 100%;
+  padding: 14px max(16px, calc((100% - 1160px) / 2));
+  overflow: auto;
+}
+.filmlab .pm-reiter {
+  flex: none;
+}
+.fb-mehr {
+  margin-top: 12px !important;
+  font-weight: 600;
+}
+.filmlab .kilab-wahl img {
+  width: 38px;
+  height: 38px;
+}
+@media (max-width: 899px) {
+  .fb-frei {
+    height: auto;
   }
 }

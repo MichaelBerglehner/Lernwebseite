@@ -1,0 +1,585 @@
+/* Spiele und Karten in den Texten von Modul 2.8.3 (Sei kein Frosch!). Alles beginnt mit pq-.
+   Programm: js/werkzeuge/werkzeuge-2-8-3.js. Die Übersicht steht in paula.css, das Filmstudio in film.css. */
+.inhalt .p28 button {
+  border: 3px solid var(--ink);
+  background: #fff;
+  color: var(--ink);
+}
+.inhalt .p28 button:hover:not(:disabled) {
+  background: #e6f2fa;
+}
+.inhalt .p28 button.ja,
+.inhalt .p28 button.ja:disabled {
+  background: #c9efbb;
+  opacity: 1;
+}
+.inhalt .p28 button.nein:disabled {
+  background: #ffd9d4;
+  opacity: 0.75;
+}
+.inhalt .p28 .weiter {
+  background: var(--fach);
+  color: #fff;
+}
+.inhalt .p28 .weiter:hover:not(:disabled) {
+  background: #174f0b;
+}
+.p28 :is(ol, ul) {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.p28 li {
+  margin: 0;
+}
+.p28 figure {
+  margin: 0;
+}
+@keyframes pq-wackel {
+  25% {
+    translate: -7px 0;
+  }
+  60% {
+    translate: 6px 0;
+  }
+}
+.pq-wackel {
+  animation: pq-wackel 0.28s 2;
+}
+
+/* ---------- Karten und Bilder in den Texten ---------- */
+.pq-karten {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr));
+  gap: 12px;
+}
+.pq-karten > div {
+  padding: 10px 14px;
+  border: 3px solid var(--ink);
+  border-radius: 14px;
+  background: #e6f2fa;
+  font-size: 0.92em;
+  line-height: 1.42;
+}
+.pq-karten.weiss > div {
+  background: #fff;
+}
+.pq-karten > div > b:first-child {
+  display: block;
+  margin-bottom: 2px;
+}
+.pq-karten :is(img, video) {
+  display: block;
+  width: 100%;
+}
+.pq-karten.figuren img {
+  height: 118px;
+  margin: 0 auto 6px;
+  object-fit: contain;
+}
+.pq-karten.tipps {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 190px), 1fr));
+}
+.pq-karten.tipps img {
+  height: 112px;
+  margin-bottom: 4px;
+  object-fit: contain;
+}
+.pq-karten.bilder img {
+  margin-bottom: 7px;
+  border: 2.5px solid var(--ink);
+  border-radius: 7px;
+}
+/* Ein Filmstreifen aus Standbildern */
+.pq-streifen {
+  display: flex;
+  gap: 5px;
+  padding: 15px 8px;
+  border-radius: 8px;
+  background:
+    repeating-linear-gradient(90deg, #fff 0 9px, transparent 9px 19px) 6px 4px / 100% 6px no-repeat,
+    repeating-linear-gradient(90deg, #fff 0 9px, transparent 9px 19px) 6px calc(100% - 4px) / 100% 6px no-repeat,
+    #1c262b;
+}
+.pq-streifen > * {
+  flex: 1 1 0;
+  min-width: 0;
+}
+.pq-streifen img {
+  display: block;
+  width: 100%;
+  border-radius: 3px;
+}
+.pq-streifen i {
+  position: relative;
+  display: block;
+}
+.pq-streifen i img + img {
+  position: absolute;
+  inset: 0;
+  opacity: 0.5;
+}
+.pq-klammer {
+  display: grid;
+  gap: 6px;
+  margin-top: 8px;
+}
+.pq-klammer div {
+  display: flex;
+  gap: 5px;
+  padding: 0 8px;
+}
+.pq-klammer span {
+  flex: var(--n, 1) 1 0;
+  min-width: 0;
+  padding: 4px 6px 3px;
+  border: 3px solid var(--ink);
+  border-top: 0;
+  border-radius: 0 0 9px 9px;
+  background: var(--f, #fff);
+  font-weight: 700;
+  font-size: 0.86em;
+  line-height: 1.3;
+  text-align: center;
+}
+.pq-klammer .frei {
+  visibility: hidden;
+}
+.pq-zwei {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+  gap: 16px;
+  align-items: start;
+}
+.pq-breit {
+  display: block;
+  width: 100%;
+  max-height: 300px;
+  object-fit: contain;
+}
+.pq-hinweis {
+  padding: 10px 16px;
+  border: 3px solid var(--ink);
+  border-radius: 12px;
+  background: #fff1b8;
+}
+.pq-drehbuch {
+  padding: 14px 20px;
+  border: 3px solid var(--ink);
+  border-radius: 6px;
+  background: #fffdf3;
+  font-family: "Courier Prime", "Courier New", monospace;
+  font-size: 0.92em;
+  line-height: 1.45;
+}
+.inhalt .pq-drehbuch p {
+  max-width: none;
+  margin: 0 0 8px;
+}
+.pq-drehbuch .rolle {
+  width: min(100%, 360px);
+  margin-inline: auto !important;
+  text-align: center;
+}
+.pq-drehbuch .rolle b {
+  display: block;
+}
+.pq-cc {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr));
+  gap: 10px;
+}
+.pq-cc div {
+  display: grid;
+  grid-template-columns: 52px minmax(0, 1fr);
+  gap: 11px;
+  align-items: center;
+  padding: 8px 12px;
+  border: 3px solid var(--ink);
+  border-radius: 12px;
+  background: #fff;
+  font-size: 0.9em;
+  line-height: 1.35;
+}
+.pq-cc b {
+  display: grid;
+  place-items: center;
+  height: 52px;
+  border: 3px solid var(--ink);
+  border-radius: 50%;
+  background: #cfe6f3;
+  font-size: 19px;
+}
+
+/* ---------- Sprechzeichen ---------- */
+.pq-legende {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px 20px;
+  font-size: 15.5px;
+}
+.pq-legende :is(b, u) {
+  color: #a5140d;
+  font-weight: 700;
+}
+.pq-text {
+  display: grid;
+  gap: 8px;
+  margin-top: 12px;
+  padding: 12px 16px;
+  border: 3px solid var(--ink);
+  border-radius: 12px;
+  background: #fff;
+}
+.spk .pq-text p {
+  display: flex;
+  flex-wrap: wrap;
+  row-gap: 6px;
+  align-items: center;
+  margin: 0;
+  padding: 3px 6px;
+  border-radius: 9px;
+}
+.pq-text .ok {
+  background: #e4f5da;
+}
+.inhalt .p28 .pq-text button {
+  min-height: 40px;
+  padding: 2px 4px;
+  border: 0;
+  border-radius: 7px;
+  background: none;
+  font-weight: 500;
+  font-size: 20px;
+  line-height: 1.3;
+}
+.inhalt .p28 .pq-text button:hover {
+  background: #e6f2fa;
+}
+.inhalt .p28 .pq-text .wort.an {
+  color: #a5140d;
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-thickness: 3px;
+  text-underline-offset: 5px;
+}
+.inhalt .p28 .pq-text .luecke {
+  width: 22px;
+  padding: 0;
+  background: radial-gradient(#b9c6ce 0 2.5px, transparent 3px) 50% / 8px 8px no-repeat;
+  color: #a5140d;
+  font-weight: 700;
+}
+.inhalt .p28 .pq-text .luecke.an {
+  background: none;
+}
+.inhalt .p28 .pq-text .ton {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  min-height: 32px;
+  height: 32px;
+  margin-left: 3px;
+  padding: 0;
+  border: 2px solid #8fa1aa;
+  border-radius: 50%;
+  color: #a5140d;
+  font-weight: 700;
+}
+.inhalt .p28 .pq-text .nein {
+  outline: 2.5px solid #c52d18;
+}
+
+/* ---------- Robs Netz ---------- */
+.pq-netz {
+  display: grid;
+  grid-template-columns: 190px minmax(0, 1fr);
+  gap: 20px;
+  align-items: center;
+}
+.pq-netz figure img {
+  display: block;
+  height: 180px;
+  margin: 0 auto;
+}
+.pq-netz figcaption {
+  margin-top: 4px;
+  font-weight: 600;
+  font-size: 15px;
+  line-height: 1.3;
+  text-align: center;
+}
+.pq-fang {
+  display: grid;
+  grid-template-columns: 128px minmax(0, 1fr);
+  gap: 18px;
+  align-items: center;
+  min-height: 176px;
+  padding: 16px 20px;
+  border: 3px solid var(--ink);
+  border-radius: 16px;
+  background:
+    repeating-linear-gradient(45deg, rgb(29 124 161 / 13%) 0 2px, transparent 2px 20px),
+    repeating-linear-gradient(-45deg, rgb(29 124 161 / 13%) 0 2px, transparent 2px 20px),
+    #fff;
+  font-size: 19px;
+  line-height: 1.4;
+  transition: opacity 0.25s;
+}
+.pq-fang.weg {
+  opacity: 0.45;
+}
+.pq-fang img {
+  width: 128px;
+}
+.pq-fang b {
+  font-weight: 600;
+}
+.pq-kisten {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 170px), 1fr));
+  gap: 12px;
+  margin-top: 16px;
+}
+.inhalt .p28 .pq-kisten button {
+  min-height: 62px;
+  border-bottom-width: 9px;
+  border-bottom-color: var(--f);
+  font-size: 18px;
+}
+
+/* ---------- Ideen angeln ---------- */
+.pq-see {
+  display: grid;
+  grid-template-columns: minmax(150px, 0.62fr) minmax(0, 2fr);
+  gap: 16px;
+  align-items: center;
+}
+.pq-see > img {
+  width: 100%;
+  border: 3px solid var(--ink);
+  border-radius: 12px;
+}
+.pq-fische {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  min-height: 210px;
+}
+.pq-fische article {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 10px 13px;
+  border: 3px solid var(--ink);
+  border-radius: 14px;
+  background: #e6f2fa;
+  font-size: 15.5px;
+  line-height: 1.38;
+}
+.p28 :is(.pq-fische, .pq-korb) h4 {
+  margin: 0;
+  font-size: 15px;
+}
+.pq-fische h4 {
+  color: #0f5a78;
+}
+.pq-fische p {
+  margin: 0;
+  font-weight: 600;
+}
+.pq-fische .erst {
+  font-weight: 500;
+  font-size: 14px;
+}
+.inhalt .p28 .pq-fische button {
+  min-height: 38px;
+  margin-top: auto;
+  padding: 2px 10px;
+  font-size: 15px;
+}
+.pq-korb {
+  margin-top: 12px;
+}
+.pq-korb ul {
+  display: grid;
+  gap: 5px;
+}
+.pq-korb li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 12px;
+  align-items: center;
+  font-size: 15.5px;
+  line-height: 1.35;
+}
+.inhalt .p28 .pq-korb button {
+  min-height: 34px;
+  padding: 1px 12px;
+  font-size: 14.5px;
+}
+
+/* ---------- Kommandos ---------- */
+.p28 .pq-rufe {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 7px;
+  padding: 16px 10px;
+  border-radius: 10px;
+  background:
+    repeating-linear-gradient(90deg, #fff 0 9px, transparent 9px 19px) 6px 4px / 100% 6px no-repeat,
+    repeating-linear-gradient(90deg, #fff 0 9px, transparent 9px 19px) 6px calc(100% - 4px) / 100% 6px no-repeat,
+    #1c262b;
+}
+.pq-rufe li {
+  display: grid;
+  grid-template-columns: 48px minmax(0, 1fr);
+  gap: 7px;
+  align-items: center;
+  min-height: 62px;
+  padding: 4px 8px;
+  border-radius: 6px;
+  background: #3a4a53;
+  font-weight: 600;
+  font-size: 14.5px;
+  line-height: 1.25;
+}
+.pq-rufe .da {
+  background: #fff;
+}
+.pq-rufe .dran {
+  background: #ffd21f;
+}
+.pq-rufe img {
+  width: 48px;
+  height: 48px;
+}
+.pq-rufe small,
+.pq-wahl small {
+  display: block;
+  color: #41525b;
+  font-weight: 500;
+  font-size: 13px;
+}
+.pq-wahl {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 9px;
+  margin-top: 12px;
+}
+.inhalt .p28 .pq-wahl button {
+  display: grid;
+  grid-template-columns: 50px minmax(0, 1fr);
+  gap: 8px;
+  align-items: center;
+  min-height: 72px;
+  padding: 4px 10px;
+  font-size: 15.5px;
+  line-height: 1.25;
+  text-align: left;
+}
+.inhalt .p28 .pq-wahl button:disabled {
+  opacity: 0.25;
+}
+.pq-wahl img {
+  width: 50px;
+  height: 50px;
+}
+
+/* ---------- Anschlussfehler ---------- */
+.pq-paar {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+.pq-paar figure {
+  position: relative;
+}
+.pq-paar img {
+  display: block;
+  width: 100%;
+  border: 3px solid var(--ink);
+  border-radius: 10px;
+}
+.pq-paar .such {
+  cursor: crosshair;
+}
+.pq-paar svg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  aspect-ratio: 390/251;
+  pointer-events: none;
+}
+.pq-paar circle {
+  fill: rgb(126 217 87 / 25%);
+  stroke: #2c8217;
+  stroke-width: 4;
+}
+.pq-paar figcaption {
+  margin-top: 4px;
+  font-weight: 600;
+  font-size: 15px;
+  text-align: center;
+}
+
+@container spiel (max-width: 640px) {
+  .pq-netz {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+  }
+  .pq-netz figure {
+    display: grid;
+    grid-template-columns: 90px minmax(0, 1fr);
+    gap: 12px;
+    align-items: center;
+  }
+  .pq-netz figure img {
+    height: 92px;
+  }
+  .pq-netz figcaption {
+    text-align: left;
+  }
+  .pq-see,
+  .pq-fische,
+  .pq-paar {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .pq-see > img {
+    max-height: 150px;
+    object-fit: cover;
+  }
+  .p28 .pq-rufe,
+  .pq-wahl {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@container spiel (max-width: 420px) {
+  .pq-fang {
+    grid-template-columns: 84px minmax(0, 1fr);
+    gap: 12px;
+    min-height: 130px;
+    padding: 12px;
+    font-size: 17px;
+  }
+  .pq-fang img {
+    width: 84px;
+  }
+  .pq-rufe li {
+    grid-template-columns: 34px minmax(0, 1fr);
+    font-size: 13px;
+  }
+  .pq-rufe img {
+    width: 34px;
+    height: 34px;
+  }
+  .inhalt .p28 .pq-wahl button {
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: center;
+    text-align: center;
+  }
+  .pq-korb li {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

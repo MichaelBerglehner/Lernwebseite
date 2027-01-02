@@ -8,7 +8,8 @@
    Kamera: { x, y, z, dreh, neig, weite }   dreh 0 = Blick nach hinten (+y), 90 = nach rechts. neig > 0 = Blick nach oben.
                                             weite = Bildwinkel von oben nach unten, kleiner bedeutet: näher herangezoomt
 
-   RAUM.male(ctx, b, h, kamera, dinge, o)   malt ein Bild. dinge: Liste aus RAUM.bau(), o: { himmel: [oben, unten], boden }
+   RAUM.male(ctx, b, h, kamera, dinge, o)   malt ein Bild. dinge: Liste aus RAUM.bau(), o: { himmel: [oben, unten], boden,
+                                            leer: true (ohne Himmel und Boden, der Hintergrund bleibt durchsichtig) }
    RAUM.punkt(kamera, b, h, [x, y, z])      wo liegt dieser Punkt im Bild? [x, y, Entfernung] oder null, wenn hinter der Kamera
    RAUM.bau()                               Baukasten für eine Figur, siehe unten */
 const RAUM = (() => {
@@ -299,8 +300,8 @@ const RAUM = (() => {
     v.addColorStop(0, oben);
     v.addColorStop(1, unten);
     ctx.fillStyle = v;
-    ctx.fillRect(0, 0, b, h);
-    if (o.boden) {
+    if (!o.leer) ctx.fillRect(0, 0, b, h);
+    if (o.boden && !o.leer) {
       ctx.fillStyle = o.boden;
       if (horizont < h) ctx.fillRect(0, Math.max(0, horizont), b, h);
       if (K.neig < -80) ctx.fillRect(0, 0, b, h);

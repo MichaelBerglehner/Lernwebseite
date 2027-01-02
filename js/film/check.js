@@ -215,6 +215,9 @@
           w.datei = datei.name;
           w.punkte = urteil(B, d);
           w.gut = w.punkte.filter(p => p.ok).length;
+          // Der eigene Film kommt mit seinem Ergebnis in die Filmmappe
+          if (d.modus == "film" && typeof FILMMAPPE != "undefined" && FILMMAPPE.d.da)
+            FILMMAPPE.aendere(x => (x.film = { name: B.name, dauer: B.dauer, b: B.b, h: B.h, groesse: B.groesse, gut: w.gut, von: w.punkte.length }), "text");
           q("video").src = F.url;
           zeige();
           const fehlt = w.punkte.filter(p => p.ok === false).length;

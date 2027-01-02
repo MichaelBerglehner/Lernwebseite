@@ -1235,6 +1235,38 @@ def _():
     return mappe283(False)
 
 
+@teil("angeln", 250, 250)
+def _():
+    o = r(0, 0, 250, 250, "#cfeefc", 0, 0) + P("M-5 92C60 82 170 96 256 86V112H-5Z", "#8cc873", 3) + monopteros(54, 84, 0.3)
+    o += r(-5, 106, 260, 150, WASSER, 0, 4) + "".join(L(f"M{a} {c}h{d}", 3.4, WASSER_H) for a, c, d in ((14, 128, 30), (200, 132, 30), (20, 214, 26), (150, 226, 34)))
+    o += P("M24 168H176C170 198 156 206 140 206H58C40 206 28 192 24 168Z", "#a8743f", 5) + L("M30 182H170", 3, "#6e4620")
+    o += L("M132 128C160 96 184 78 204 70", 7) + L("M132 128C160 96 184 78 204 70", 2.6, "#c98a4b") + L("M204 70C210 106 210 150 208 182", 2.4) + gluehbirne(208, 204, 0.56, True, 8)
+    return o + paula(98, 188, 0.96, 3, blick=(1, 0.5), mund="offen", schild_="")
+
+
+def qr283(adresse):
+    import cv2
+
+    m = cv2.QRCodeEncoder.create().encode(adresse)
+    n = m.shape[0]
+    punkte = "".join(f"M{x} {y}h1v1h-1z" for y in range(n) for x in range(n) if m[y][x] < 128)
+    return f'<svg x="0" y="0" width="200" height="200" viewBox="-2 -2 {n + 4} {n + 4}" shape-rendering="crispEdges"><path d="M-2 -2h{n + 4}v{n + 4}h-{n + 4}z" fill="#fff"/><path d="{punkte}" fill="#000"/></svg>'
+
+
+@teil("qr-drehmaterial", 200, 200)
+def _():
+    return qr283("https://www.herrberglehner.de/drehmaterial.html")
+
+
+@teil("qr-klappe", 200, 200)
+def _():
+    return qr283("https://www.herrberglehner.de/filmstudio.html#klappe")
+
+
+for _i, _w in enumerate(("totale", "nah", "zwei", "vogel", "kugel", "frosch")):
+    teil(f"skizze-{_w}", 240, 135)(lambda w=_w: r(0, 0, 240, 135, "#fff", 0, 0) + skizze(3, 3, 234, 129, w).replace('stroke-width="2.2"', 'stroke-width="3.6"').replace('stroke-width="2.4"', 'stroke-width="3.8"').replace('stroke-width="2"', 'stroke-width="3.4"'))
+
+
 # ---------- Sechs Tipps für die Kamera im Handy, je 200 mal 140 ----------
 def tipp(name):
     return teil("tipp-" + name, 200, 140)

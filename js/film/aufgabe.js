@@ -9,6 +9,8 @@
                "presse"    Filmpresse            presse.js    Abtastung, Auflösung, Kompression, Dateigröße
                "check"     Film-Check            check.js     prüft eine Videodatei
                "klappe"    digitale Filmklappe   klappe.js    führt durch die Kommandos am Set und zählt die Takes
+               "pannen"    Pannendreh            pannen.js    typische Fehler beim Filmen erkennen
+               "richtung"  Mikrofone             richtung.js  Kugel, Niere und Keule: Stimme laut, Chips leise
      daten: { … }          Einstellungen für das Programm, stehen oben in der jeweiligen Datei
      ziele, loesung, ende  genauso wie im KI-Labor, siehe js/ki/aufgabe.js }
 
@@ -27,8 +29,10 @@ const FILMSTAND = {
     ton: ["film/klang", "film/klangdaten", "film/ton"],
     schnitt: [...SET, "film/klang", "film/schnitt"],
     presse: [...SET, "film/klang", "film/presse"],
-    check: [...SET, "film/klang", "film/check"],
+    check: [...SET, "film/klang", "film/stift", "film/mappe", "film/ausdruck", "film/blaetter", "film/check"],
     klappe: ["film/stift", "film/mappe", "film/ausdruck", "film/blaetter", "film/klappe"],
+    pannen: [...SET, "film/pannen"],
+    richtung: ["film/klang", "film/richtung"],
   };
   const MAPPENTEILE = ["film/studio", "film/stift", "film/mappe", "film/ausdruck", "film/blaetter"];
   const geladen = {};
@@ -85,7 +89,7 @@ const FILMSTAND = {
       folie: "ki", // dieselbe Aufteilung wie im KI-Labor
       zeichen: "dreh",
       pruefbar: true,
-      html: () => '<div class="ki film"><p class="ki-warten">Das Filmstudio wird geladen …</p></div>',
+      html: () => '<div class="ki filmstudio"><p class="ki-warten">Das Filmstudio wird geladen …</p></div>',
       tipps: s =>
         s.loesung
           ? [() => 'Soll ich es dir zeigen? <button type="button" data-dreh-loese>Lösung einbauen</button>']
