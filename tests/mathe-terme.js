@@ -6,12 +6,20 @@
 const fs = require("fs");
 const MZ = require("../js/mathe/zahl.js");
 const TERM = require("../js/mathe/term.js");
+const PLATTEN = new Function(
+  fs.readFileSync(__dirname + "/../js/mathe/platten.js", "utf8") + ";return PLATTEN",
+)();
 const ORT = __dirname + "/../js/mathe/";
 const N = 2000;
 const U = {};
 const TRAINING = { neu: (id, o) => (U[id] = o), FELDER: {} };
 for (const d of fs.readdirSync(ORT).filter(d => /^uebungen-8-(terme|gleich|extrem)/.test(d)))
-  new Function("MZ", "TERM", "TRAINING", fs.readFileSync(ORT + d, "utf8"))(MZ, TERM, TRAINING);
+  new Function("MZ", "TERM", "PLATTEN", "TRAINING", fs.readFileSync(ORT + d, "utf8"))(
+    MZ,
+    TERM,
+    PLATTEN,
+    TRAINING,
+  );
 
 /* ---------- Ein eigener Rechner: Term als Text, Zahlen für die Variablen ---------- */
 const HOCH = "⁰¹²³⁴⁵⁶⁷⁸⁹";
@@ -20,6 +28,7 @@ const glatt = h =>
     .replace(/<sup>(\d+)<\/sup>/g, (_, n) => [...n].map(c => HOCH[c]).join(""))
     .replace(/<br>|<span class="mt-weg">/g, " | ")
     .replace(/<\/span>/g, /mt-stein/.test(h) ? " ; " : "")
+    .replace(/<\/t[hd]>/g, " ; ")
     .replace(/<[^>]*>/g, "")
     .replace(/&lt;/g, "<")
     .replace(/[\u00a0\u202f]/g, " ");
@@ -77,7 +86,12 @@ function rechne(text, W) {
   return r;
 }
 const BELEGUNG = [0, 1, 2].map(k =>
-  Object.fromEntries([..."abcdmnpqxy"].map((v, i) => [v, [1.7, -2.3, 3.1, 0.6, -1.4, 2.9, 1.1, -0.7, 2.2, -3.3][(i + 3 * k) % 10]])),
+  Object.fromEntries(
+    [..."abcdkmnpqxy"].map((v, i) => [
+      v,
+      [1.7, -2.3, 3.1, 0.6, 1.3, -1.4, 2.9, 1.1, -0.7, 2.2, -3.3][(i + 3 * k) % 11],
+    ]),
+  ),
 );
 const nah = (a, b) => Math.abs(a - b) < 1e-7 * Math.max(1, Math.abs(a), Math.abs(b));
 const gleich = (a, b) => BELEGUNG.every(W => nah(rechne(a, W), rechne(b, W)));
@@ -296,6 +310,20 @@ for (const id of Object.keys(U)) {
                   gleich(x, `(${R[i + 1][j]}) + (${R[i + 1][j + 1]})`) || bad.push("Mauer stimmt nicht"),
               ),
             );
+          } else if (/mt-kreuz/.test(t.m)) {
+            const K = [...voll.matchAll(/<tr>(.*?)<\/tr>/g)].map(r =>
+              [...r[1].matchAll(/<t[hd]>(.*?)<\/t[hd]>/g)].map(x => x[1]),
+            );
+            if (K.length != 3 || K.some(r => r.length != 3)) bad.push("Malkreuz unvollständig");
+            K.slice(1).forEach(r =>
+              r
+                .slice(1)
+                .forEach(
+                  (x, j) => gleich(x, `(${K[0][j + 1]}) · (${r[0]})`) || bad.push("Malkreuz stimmt nicht"),
+                ),
+            );
+            const [s, e] = glatt(t.l).split(": ")[1].split(" = ");
+            if (!gleich(s, e) || !glatt(t.f).includes(s)) bad.push("Ergebnis zum Malkreuz stimmt nicht");
           } else {
             const [l, r] = glatt(voll).split(" = ");
             if (!gleich(l, r)) bad.push("Lücken stimmen nicht");
@@ -332,6 +360,57 @@ for (const id of Object.keys(U)) {
       `${id} ${"★".repeat(s + 1)}: ${N} geprüft, ${muster.size} verschiedene, ${[...arten].join("/")}`,
     );
   });
+}
+
+/* ---------- Jede Gleichung mit Variablen, die in den Texten der Stunden steht ---------- */
+// Hier steht mit Absicht etwas Falsches: Fehler zum Suchen und Aussagen, die erst geprüft werden
+const ABSICHT = [
+  "8x − 2 · 3x = 6 · 3x = 18x",
+  "4a · 3a + 2a² = 12a + 2a² = 14a²",
+  "(3y)² − 5y² = 3y² − 5y² = −2y²",
+  "x + 2 = 3",
+];
+if (!nur.length) {
+  const THEMEN = { ter8b: {} };
+  new Function(
+    "MZ",
+    "TERM",
+    "PLATTEN",
+    "THEMEN",
+    "ANKERPLATZ",
+    "PAUSENHOF",
+    fs.readFileSync(ORT + "../../inhalte/mathe/klasse-8-terme-gleichungen.js", "utf8"),
+  )(MZ, TERM, PLATTEN, THEMEN, { verbinde() {} }, () => {});
+  const texte = x =>
+    typeof x == "string" ? [x] : x && typeof x == "object" ? Object.values(x).flatMap(texte) : [];
+  let n = 0;
+  for (const t of texte(THEMEN.ter8b.kapitel).concat(
+    texte(fs.readFileSync(ORT + "entdecken-8-terme.js", "utf8").match(/"[^"\n]*"/g)),
+  )) {
+    const klar = glatt(t.replace(/<b>[a-h]\)<\/b>/g, "§").replace(/\[\[([^|\]]*)\|.*?\]\]/g, "$1"))
+      .replace(/\{[bgp]:|[}"]/g, "")
+      .replace(/\d+-mal|\d+ (?=€|m|cm)|, |(?<! ):/g, "§")
+      .replace(
+        /[A-Za-zÄÖÜäöüß]{3,}|[A-ZÄÖÜ]\w*|(?<![a-z\d])(?:um|an|am|im|in|so|es|er|du|zu|da|wo|ob|je)(?![a-z])|[^\wäöü ()+−·:=,²³⁰-⁹[\]¹]/g,
+        "§",
+      );
+    for (const teil of klar.split("§")) {
+      if (!/=/.test(teil) || !/[a-z]/.test(teil)) continue;
+      const S = teil.split("=").map(x => x.trim().replace(/^[,:. ]+|[,:. ]+$/g, ""));
+      if (S.some(x => !x)) continue;
+      const g = S.join(" = ");
+      // x = 5 ist eine Belegung, keine Umformung
+      if (S.length == 2 && S.some(x => /^[a-z]$/.test(x))) continue;
+      n++;
+      try {
+        const ok = S.every(x => gleich(x, S[0]));
+        soll(ok != ABSICHT.includes(g), `Text: ${g} stimmt ${ok ? "und steht in ABSICHT" : "nicht"}`);
+      } catch (e) {
+        soll(false, `Text nicht lesbar: ${g} (${e.message})`);
+      }
+    }
+  }
+  console.log(n, "Gleichungen mit Variablen in den Texten");
 }
 console.log(fehler ? `${fehler} Fehler` : "Alles richtig.");
 process.exit(fehler ? 1 : 0);

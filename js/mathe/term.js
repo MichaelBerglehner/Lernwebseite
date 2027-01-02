@@ -395,8 +395,11 @@ const TERM = (() => {
   }
 
   /* ---------- Anzeigen ---------- */
+  // Die Schrift kennt nur ¹, ² und ³. Kommt eine andere Hochzahl vor, werden alle klein hochgestellt, damit sie gleich aussehen
   const html = s =>
-    String(s).replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹]+/g, h => `<sup>${[...h].map(c => HOCH.indexOf(c)).join("")}</sup>`);
+    !/[⁰⁴-⁹]/.test(s)
+      ? String(s)
+      : String(s).replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹]+/g, h => `<sup>${[...h].map(c => HOCH.indexOf(c)).join("")}</sup>`);
   const zeig = t => html((typeof t == "string" ? t : einfach(t)).replace(/ ([·:]) /g, "\u00a0$1\u00a0"));
 
   return {

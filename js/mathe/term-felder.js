@@ -30,8 +30,15 @@ const TERMFELD = (() => {
     "=": "gleich",
   };
 
-  // Variablen aus einem Term, alphabetisch
-  const variablen = s => [...new Set(String(s).match(/[a-z]/g) || [])].sort();
+  // Variablen aus einem Term, alphabetisch. Wörter und HTML zählen nicht mit
+  const variablen = s =>
+    [
+      ...new Set(
+        String(s)
+          .replace(/<[^>]*>|[A-Za-zÄÖÜäöüß]{3,}/g, "")
+          .match(/[a-z]/g) || [],
+      ),
+    ].sort();
 
   /* ---------- Schreibweise: Leerzeichen um Rechenzeichen, 2 statt ^2 ---------- */
   function schoen(s) {
@@ -74,7 +81,7 @@ const TERMFELD = (() => {
       ...(gl ? [taste("=")] : []),
     ];
     const O = [taste("+"), taste("−"), taste("·"), taste(":")];
-    return `<div class="mt-tasten" role="group" aria-label="Tasten"><div class="mt-zahlen">${Z.join("")}<button type="button" data-weg aria-label="Letztes Zeichen löschen">${WEG}</button></div><div class="mt-mitte">${M.join("")}</div><div class="mt-ops">${O.join("")}<button type="button" data-gehe="-1" aria-label="Cursor nach links">${PFEIL(-1)}</button><button type="button" data-gehe="1" aria-label="Cursor nach rechts">${PFEIL(1)}</button></div></div>`;
+    return `<div class="mt-tasten" style="--m:${Math.ceil(M.length / 3)}" role="group" aria-label="Tasten"><div class="mt-zahlen">${Z.join("")}<button type="button" data-weg aria-label="Letztes Zeichen löschen">${WEG}</button></div><div class="mt-mitte">${M.join("")}</div><div class="mt-ops">${O.join("")}<button type="button" data-gehe="-1" aria-label="Cursor nach links">${PFEIL(-1)}</button><button type="button" data-gehe="1" aria-label="Cursor nach rechts">${PFEIL(1)}</button></div></div>`;
   }
   const ein = name =>
     `<input type="text" class="mt-ein" inputmode="none" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="${name}">`;
@@ -170,11 +177,13 @@ const TERMFELD = (() => {
     return t.form == "produkt" ? "" : TERM.tipp(t.a, text);
   }
 
-  const zeigA = t => TERM.zeig(t.form == "produkt" || t.form == "egal" ? t.a : TERM.einfach(t.a));
+  // Die Lösung: so geschrieben wie in der Aufgabe, außer sie lässt sich noch vereinfachen
+  const fertigA = t => (t.form || TERM.fertig(t.a) === null ? t.a : TERM.einfach(t.a));
+  const zeigA = t => TERM.zeig(fertigA(t));
 
   FELDER.term = {
     html: t =>
-      `<form class="ma-form mt-form"><div class="mt-zeile">${t.links ? `<span class="mt-links">${TERM.html(t.links)}</span>` : ""}${ein("Dein Term")}${t.e ? `<span class="einheit">${t.e}</span>` : ""}${KNOPF}</div>${tasten(t.v || variablen(t.a + (t.f || "").replace(/<[^>]*>|[A-Za-zÄÖÜäöüß]{2,}/g, "")))}</form>`,
+      `<form class="ma-form mt-form"><div class="mt-zeile">${t.links ? `<span class="mt-links">${TERM.html(t.links)}</span>` : ""}${ein("Dein Term")}${t.e ? `<span class="einheit">${t.e}</span>` : ""}${KNOPF}</div>${tasten(t.v || variablen(t.a + " " + (t.f || "")))}</form>`,
     an(el, t, pruef) {
       const i = el.querySelector(".mt-ein");
       fuehre(i);
@@ -194,8 +203,7 @@ const TERMFELD = (() => {
       const i = el.querySelector(".mt-ein");
       const da = i.value.trim();
       // Eine richtige eigene Schreibweise bleibt stehen
-      if (!da || i.classList.contains("nein") || pruefe(da, t)[0] !== true)
-        i.value = schoen(t.form ? t.a : TERM.einfach(t.a));
+      if (!da || i.classList.contains("nein") || pruefe(da, t)[0] !== true) i.value = schoen(fertigA(t));
       i.className = "mt-ein ja";
       el.querySelector(".mt-tasten").hidden = true;
     },
@@ -204,7 +212,7 @@ const TERMFELD = (() => {
   /* ---------- Zeile für Zeile ---------- */
   FELDER.zeilen = {
     html: t =>
-      `<form class="ma-form mt-form"><ol class="mt-blatt"><li>${t.links ? `<span class="mt-links">${TERM.html(t.links)} =</span>` : ""}<span>${TERM.zeig(t.s)}</span></li></ol><div class="mt-zeile"><span class="mt-links">=</span>${ein("Nächste Zeile")}${KNOPF}</div>${tasten(t.v || variablen(t.s + t.a))}</form>`,
+      `<form class="ma-form mt-form"><ol class="mt-blatt"><li>${t.links ? `<span class="mt-links">${TERM.html(t.links)} =</span>` : ""}<span>${TERM.zeig(t.s)}</span></li></ol><div class="mt-zeile"><span class="mt-links">=</span>${ein("Nächste Zeile")}${KNOPF}</div>${tasten(t.v || variablen(t.s + " " + t.a))}</form>`,
     an(el, t, pruef) {
       const i = el.querySelector(".mt-ein");
       const blatt = el.querySelector(".mt-blatt");

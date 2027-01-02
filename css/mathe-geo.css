@@ -563,10 +563,10 @@
 }
 /* Viele Werte oder Knöpfe haben darunter keinen Platz und stehen schon früher daneben */
 @container (min-width: 640px) {
-  .mg-werk:has(.mg-werte, .mg-wahl) {
+  .mg-werk:has(.mg-werte, .mg-wahl, .mt-platz) {
     grid-template-columns: minmax(0, 1fr) clamp(220px, 38cqw, 290px);
   }
-  .mg-werk:has(.mg-werte, .mg-wahl) > div + div {
+  .mg-werk:has(.mg-werte, .mg-wahl, .mt-platz) > div + div {
     display: grid;
     gap: 11px;
   }
@@ -603,7 +603,7 @@
     }
   }
   @container (min-width: 640px) {
-    .mg-werk:has(.mg-werte, .mg-wahl) .mg-szene .mg {
+    .mg-werk:has(.mg-werte, .mg-wahl, .mt-platz) .mg-szene .mg {
       max-height: 62vh;
     }
   }

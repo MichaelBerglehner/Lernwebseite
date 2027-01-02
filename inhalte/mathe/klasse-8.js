@@ -128,6 +128,24 @@ dat8: {
   ],
   videos: [],
 },
+// Für Zweig II und III. Alle Stunden dazu stehen in klasse-8-terme-gleichungen.js und werden erst beim Öffnen geladen
+// (js/mathe/laden.js)
+ter8b: {
+  titel: "Terme und Gleichungen", bild: "bilder/mathe/ter8b.svg", info: "Klammern, binomische Formeln, Extremwerte, Gleichungen", zeichen: "(a + b)²", rahmen: "Der neue Pausenhof",
+  merke: [
+    "a · (b + c) = a · b + a · c",
+    "(a + b)² = a² + 2ab + b²",
+    "(a − b)² = a² − 2ab + b²",
+    "(a + b) · (a − b) = a² − b²",
+  ],
+  beispiel: ["Multipliziere (2x + 5)² aus", "(2x)² + 2 · 2x · 5 + 5²", "4x² + 20x + 25"],
+  aufgaben: [
+    ["Multipliziere aus: (x + 3)²", ["x² + 9", "x² + 3x + 9", "*x² + 6x + 9"], "x² + 2 · x · 3 + 9 = x² + 6x + 9."],
+    ["Multipliziere aus: (x − 4)(x + 4)", ["*x² − 16", "x² + 16", "x² − 8x + 16"], "Dritte binomische Formel: x² − 4² = x² − 16."],
+    ["Löse 5x − 3 = 2x + 9. x = ?", "4", "3x = 12, also x = 4."],
+  ],
+  videos: [],
+},
 // Alle Stunden dazu stehen in klasse-8-dreiecke-vierecke.js und werden erst beim Öffnen geladen (js/mathe/laden.js)
 dv8: {
   titel: "Dreiecke und Vierecke", bild: "bilder/mathe/dv8.svg", info: "Konstruktion, Kongruenz, besondere Vierecke", zeichen: "SSS", rahmen: "Bühne frei!",

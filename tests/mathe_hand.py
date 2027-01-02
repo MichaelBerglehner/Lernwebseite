@@ -1,4 +1,4 @@
-"""Helfer für die Tests der Mathematik-Stunden (mathe-5-nat.py, mathe-8-dv.py): bedient jede Art von Seite wie ein Kind,
+"""Helfer für die Tests der Mathematik-Stunden (mathe-5-nat.py, mathe_8.py): bedient jede Art von Seite wie ein Kind,
 zuerst mit einem Fehler, dann richtig, und prüft bei jedem Zwischenstand, ob alles auf den Bildschirm passt."""
 
 import math
@@ -197,6 +197,16 @@ ANTWORTE = """([falsch]) => {
     if (falsch) knopf(t.s.length - 1).click();
     else t.s.slice(da).forEach((_, i) => knopf(i + da).click());
   }
+  // Terme: Mit einem Fehler ist der Wert um 1 zu groß
+  if (art == "term" || art == "zeilen") {
+    I[0].value = falsch ? `(${t.a}) + 1` : t.form ? t.a : TERM.einfach(t.a);
+    pruefe();
+  }
+  if (art == "luecken") {
+    const L = [...t.m.matchAll(/\\[\\[(.+?)\\]\\]/g)].map(m => m[1]);
+    I.forEach((i, j) => (i.value = L[j] + (j ? "" : falsch ? " + 1" : "")));
+    pruefe();
+  }
   if (art == "brett") (BRETTSCHRITTE)(e, t.brett, falsch);
   // Ecken auf dem Gitter: Mit einem Fehler bleibt alles, wie es am Anfang war
   if (art == "gitter") {
@@ -265,6 +275,11 @@ class Hand:
     def zahl(self, *w):
         for i, n in enumerate(w):
             self.g.locator(F + ".ma-ort input").nth(i).fill(str(n))
+        self.klick(".ma-ort button[type=submit]")
+
+    def term(self, text):
+        """Einen Term eintippen und prüfen, in einer Werkstatt"""
+        self.g.locator(F + ".ma-ort .mt-ein").first.fill(text)
         self.klick(".ma-ort button[type=submit]")
 
     def ziffern(self, n):
@@ -497,6 +512,8 @@ def kette(h, s):
         elif t.get("art") == "mauer":
             W = [t["m"][int(r)][int(c)] for r, c in (o.split(",") for o in sorted(t["offen"]))]
             h.zahl(W[0] + falsch, *W[1:])
+        elif t.get("art") in ("term", "zeilen"):
+            h.term(f"({t['a']}) + 1" if falsch else t["a"])
         else:
             h.zahl(t["a"] + falsch)
 
@@ -511,8 +528,9 @@ def kette(h, s):
 
 
 # ---------- Texte, Startseite und letzte Seite ----------
-def rechnungen(h, K, FALSCH=(), mindestens=100):
-    """Jede Rechnung, die in einem Text steht, wird nachgerechnet, auch mit Kommazahlen, Grad und Zentimetern"""
+def rechnungen(h, K, FALSCH=(), mindestens=100, terme=False):
+    """Jede Rechnung, die in einem Text steht, wird nachgerechnet, auch mit Kommazahlen, Grad und Zentimetern.
+    terme: Alles mit Variablen bleibt weg, das rechnet mathe-terme.js nach"""
     h.wo = "Rechnungen im Text"
 
     def texte(x):
@@ -535,6 +553,8 @@ def rechnungen(h, K, FALSCH=(), mindestens=100):
         h.soll(not re.search(r"\d \d{3}(?!\d)", t), f"große Zahl kann umbrechen: {t[:90]}")
         t = re.sub(r"(?<=\d)\u00a0(?=\d{3})", "\u202f", t).replace("\u00a0", " ")
         t = t.replace("°", "")
+        if terme:
+            t = re.sub(r"(?<![A-Za-zÄÖÜäöüß])[(\[]*[\d,]*[a-z]{1,2}(?![a-zäöüß])(?:\^\d+|[⁴-⁹)\]])*(?:\([^ ]*)*", "§", t.replace(")(", ") · ("))
         if not re.search(r"\d[ \u00a0]m\b", t):  # Meter und Zentimeter in einer Zeile: Dann wird umgerechnet, nicht gleichgesetzt
             t = re.sub(r"(?<=\d)[ \u00a0]cm\b", "", t)
         for a, d, q, r in re.findall(r"(\d+) : (\d+) = (\d+) Rest (\d+)", t):

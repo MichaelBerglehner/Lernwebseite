@@ -12,10 +12,11 @@
     "js/mathe/gitter.js", // Ecken auf Gitterpunkte setzen
     "js/mathe/werkbank.js", // Helfer für die Werkstätten
   ];
+  const PLAN = ["css/mathe-bauplan.css", "js/mathe/bauplan.js"]; // Übersicht als Bild aus Teilen
   const PAKETE = {
     dv8: [
       ...GEO,
-      "css/mathe-buehne.css",
+      ...PLAN,
       "js/mathe/buehne.js",
       "js/mathe/uebungen-8-dreiecke.js",
       "js/mathe/entdecken-8-dreiecke.js",
@@ -23,7 +24,31 @@
       "js/mathe/entdecken-8-vierecke.js",
       "inhalte/mathe/klasse-8-dreiecke-vierecke.js",
     ],
+    ter8b: [
+      "css/mathe-geo.css",
+      "js/mathe/geo.js",
+      "js/mathe/szene.js",
+      "js/mathe/werkbank.js",
+      ...PLAN,
+      "js/mathe/pausenhof.js",
+      "css/mathe-term.css",
+      "js/mathe/term.js", // rechnet mit Termen
+      "js/mathe/term-felder.js", // Terme eintippen
+      "js/mathe/platten.js", // Terme als Platten zeichnen
+      "js/mathe/uebungen-8-terme.js",
+      "js/mathe/entdecken-8-terme.js",
+      "inhalte/mathe/klasse-8-terme-gleichungen.js",
+    ],
   };
+
+  // Alte Adressen gelten weiter: [Anfang der alten, neuer Anfang]
+  const UMZUG = [[/^#8-ii-ter8(?!b)/, "#8-ii-ter8b"]];
+  const ziehUm = () => {
+    for (const [alt, neu] of UMZUG)
+      if (alt.test(location.hash)) history.replaceState(null, "", location.hash.replace(alt, neu));
+  };
+  ziehUm();
+  addEventListener("hashchange", ziehUm); // vor lernen.js angemeldet, also vorher dran
 
   const VERSION = (document.currentScript.src.match(/\?.*$/) || [""])[0];
   const geholt = new Map(); // jede Datei nur einmal

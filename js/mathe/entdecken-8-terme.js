@@ -77,8 +77,8 @@
             "Jonas schreibt statt 4x + 6y kürzer <b>10xy</b>. Darf er das? Probier verschiedene Längen aus und vergleiche.",
           );
           B.tipp("Setz Zahlen für x und y ein. Kommt bei beiden Termen immer dasselbe heraus?");
-          const { links, seite } = werk(ort, "<div></div><div></div><div></div>");
-          const [r1, r2, platz] = seite.children;
+          const { links, seite, unten: platz } = werk(ort, "<div></div><div></div>");
+          const [r1, r2] = seite.children;
           links.innerHTML = '<div></div><div class="mt-platz"></div>';
           const [bild, werte] = links.children;
           let [x, y] = [90, 40];
@@ -180,8 +180,8 @@
             "Eine Terrassenplatte ist <b>x</b> breit und <b>y</b> hoch. Leg verschieden große Flächen und zähle die Platten.",
           );
           B.tipp("Wie viele Platten liegen in einer Reihe? Und wie viele Reihen sind es?");
-          const { links, seite } = werk(ort, "<div></div><div></div><div></div><div></div>");
-          const [r1, r2, werte, platz] = seite.children;
+          const { links, seite, unten: platz } = werk(ort, "<div></div><div></div><div></div>");
+          const [r1, r2, werte] = seite.children;
           let [n, m] = [3, 2];
           const war = new Set(["3,2"]);
           const fragen = nurEinmal(() =>
@@ -357,7 +357,7 @@
               gh: 17.6,
               text: `${k * k} Platten`,
             });
-            werte.innerHTML = formel(k == 1 ? "x² = 1 Platte" : `(${k}x)² = ${k}x · ${k}x = ${k * k}x²`);
+            werte.innerHTML = formel(k == 1 ? "x · x = x²" : `(${k}x)² = ${k}x · ${k}x = ${k * k}x²`);
           };
           regler(
             r1,
@@ -455,8 +455,8 @@
         (ort, B) => {
           B.sag("plan", "Ändere Preis und Rabatt. Welche Rechnung ohne Klammer stimmt immer?");
           B.tipp("Du zahlst zuerst den vollen Preis. Den Rabatt bekommst du wieder zurück.");
-          const { links, seite } = werk(ort, "<div></div><div></div><div></div>");
-          const [r1, r2, platz] = seite.children;
+          const { links, seite, unten: platz } = werk(ort, "<div></div><div></div>");
+          const [r1, r2] = seite.children;
           links.innerHTML = '<div></div><div class="mt-platz"></div>';
           const [bild, werte] = links.children;
           let [p, r] = [400, 50];
@@ -467,6 +467,7 @@
                 f: "Was passiert mit den Zeichen in der Klammer, wenn ein Minus davorsteht?",
                 w: ["Beide drehen sich um.", "Nur das erste dreht sich um.", "Sie bleiben gleich."],
                 a: 0,
+                kurz: true,
                 h: "Vergleiche: 900 − (p − r) und 900 − p + r. Was ist aus dem Minus vor r geworden?",
                 l: "",
               },
@@ -540,8 +541,8 @@
             "Links wachsen Kräuter, rechts Blumen. Beide Beete sind gleich tief. Wie groß sind sie zusammen? Probier verschiedene Maße aus.",
           );
           B.tipp("Rechne einmal beide Beete einzeln und einmal das ganze Rechteck auf einmal.");
-          const { links, seite } = werk(ort, "<div></div><div></div><div></div><div></div>");
-          const [r1, r2, r3, platz] = seite.children;
+          const { links, seite, unten: platz } = werk(ort, "<div></div><div></div><div></div>");
+          const [r1, r2, r3] = seite.children;
           links.innerHTML = '<div></div><div class="mt-platz"></div>';
           const [bild, werte] = links.children;
           let [a, b, c] = [3, 5, 2];
@@ -661,7 +662,7 @@
           links.innerHTML = leer;
           const MELD = {
             2: "9x : 2 = 4,5x. Das geht nicht ganz auf.",
-            "6x": "9x : 6x = 1,5. Das geht nicht ganz auf.",
+            "6x": "9x : (6x) = 1,5. Das geht nicht ganz auf.",
           };
           const knoepfe = seite.querySelectorAll("[data-h]");
           knoepfe.forEach(
@@ -920,10 +921,12 @@
           B.tipp(
             "Erst fällt rechts ein Streifen weg, dann unten. Die rote Ecke unten rechts wird dabei zweimal abgezogen.",
           );
-          const { links, seite } = werk(ort, "<div></div><div></div>");
-          const [r1, platz] = seite.children;
-          links.innerHTML = '<div></div><div class="mt-platz"></div>';
-          const [bild, werte] = links.children;
+          const {
+            links,
+            seite,
+            unten: platz,
+          } = werk(ort, '<div></div><div class="mt-platz mt-breit"></div>');
+          const [r1, werte] = seite.children;
           let b = 1;
           const war = new Set([1]);
           const fragen = nurEinmal(() =>
@@ -946,7 +949,7 @@
             const u = 20;
             const g = (x, y, w, h, k) =>
               `<rect x="${8 + x * u}" y="${8 + y * u}" width="${w * u}" height="${h * u}" class="mp ${k}"/>`;
-            bild.innerHTML = `<svg viewBox="0 0 216 216" class="mg mp-bild" style="--mb:216px" role="img" aria-label="Quadrat mit der Seite 10, rechts und unten fehlen Streifen mit der Breite ${b}">${g(0, 0, 10 - b, 10 - b, "f-pxx")}${g(10 - b, 0, b, 10 - b, "mp-rot")}${g(0, 10 - b, 10 - b, b, "mp-rot")}${g(10 - b, 10 - b, b, b, "mp-ecke")}</svg>`;
+            links.innerHTML = `<svg viewBox="0 0 216 216" class="mg mp-bild" style="--mb:216px" role="img" aria-label="Quadrat mit der Seite 10, rechts und unten fehlen Streifen mit der Breite ${b}">${g(0, 0, 10 - b, 10 - b, "f-pxx")}${g(10 - b, 0, b, 10 - b, "mp-rot")}${g(0, 10 - b, 10 - b, b, "mp-rot")}${g(10 - b, 10 - b, b, b, "mp-ecke")}</svg>`;
             werte.innerHTML = tafel([
               ["(x − b)²", `${10 - b}² = <b>${(10 - b) ** 2}</b>`, "ja"],
               ["x² − 2bx + b²", `100 − ${20 * b} + ${b * b} = <b>${100 - 20 * b + b * b}</b>`, "ja"],
@@ -1155,11 +1158,12 @@
             : `Diese Platten sollen ein <b>Quadrat</b> werden: x² + ${n}x + ${m}. Wie viele Streifen kommen nach rechts, wie viele nach unten?`,
         );
         B.tipp("Ein Quadrat ist rechts und unten gleich breit. Verteile die Streifen gerecht.");
-        const { links, seite } = werk(
-          ort,
-          '<div></div><div class="mt-platz"></div><p class="mg-sagt" role="status"></p><div></div>',
-        );
-        const [r1, werte, sagt, platz] = seite.children;
+        const {
+          links,
+          seite,
+          unten: platz,
+        } = werk(ort, '<div></div><div class="mt-platz"></div><p class="mg-sagt" role="status"></p>');
+        const [r1, werte, sagt] = seite.children;
         let r = 1;
         let fertig = false;
         const zeig = () => {
@@ -1168,7 +1172,7 @@
           links.innerHTML = PLATTEN.bild({
             breit: { x: 1, 1: r },
             hoch: { x: 1, 1: u },
-            hoehe: 310,
+            hoehe: 290,
             breite: 330,
             x: 4.4,
             gb: 4.4 + n - 1,
@@ -1181,12 +1185,8 @@
             ["rechts", `${r} Streifen`],
             ["unten", `${u} Streifen`],
             [
-              "Einer in der Ecke",
-              fehlt > 0
-                ? `${m}, es ${fehlt == 1 ? "fehlt" : "fehlen"} ${fehlt}`
-                : fehlt < 0
-                  ? `${m}, ${-fehlt} ${fehlt == -1 ? "bleibt" : "bleiben"} übrig`
-                  : `${m}, passt genau`,
+              "Ecke",
+              `${m} Einer, ${fehlt > 0 ? `${fehlt} ${fehlt == 1 ? "fehlt" : "fehlen"}` : fehlt < 0 ? `${-fehlt} übrig` : "passt"}`,
               fehlt ? "nein" : "ja",
             ],
           ]);

@@ -4,11 +4,11 @@
                      wie im Schulbuch.
    MZ.lies("47 380") 47380. Leerzeichen und Tausenderpunkte sind erlaubt. NaN, wenn es keine Zahl ist.
    MZ.wort(47380)    "siebenundvierzigtausenddreihundertachtzig", bis zu den Billionen
-   MZ.fest("12 + 9") hält im Text zusammen, was zusammengehört: kurze Rechnungen, große Zahlen, 100 € und 3-mal.
+   MZ.fest("12 + 9") hält im Text zusammen, was zusammengehört: kurze Rechnungen und Terme, große Zahlen, 100 € und 3-mal.
                      MZ.fest(text, 20) lässt auch längere Rechnungen in einer Zeile
    MZ.gleich([...])  verbindet die Schritte einer Rechnung mit =. Umgebrochen wird nur vor einem Gleichheitszeichen
    MZ.eine(e)        für ein Kästchen mit einer einzigen Ziffer: die zuletzt getippte
-   MZ.figur("deka")  Bild der Figur neben einer Aufgabe. Jede Klasse kann eigene haben: MZ.figur.tausch[8] = { deka: "Pfad" }
+   MZ.figur("deka")  Bild der Figur neben einer Aufgabe. Ein Lernbereich kann eigene haben: MZ.figur.tausch["8-ii-dv8"] = { deka: "Pfad" }
    MZ.rahmen(el)     Lage auf dem Bildschirm, { left, top, width, height } passend zu e.clientX. Immer statt
                      getBoundingClientRect nehmen, denn folien.js verkleinert volle Seiten
    MZ.STELLEN        alle Stellen von den Einern bis zu den Billionen: [Abkürzung, Name, „auf Tausender“] */
@@ -98,6 +98,11 @@ const MZ = (() => {
   // In der Frage ist mehr Platz: bis = 20. Solange gesucht wird, stehen \ue000 und \ue001 für <sup> und </sup>.
   const ZAHL = "[([]*\\d[\\d\u00a0]*(?:\ue000\\d+\ue001|[)\\]])*";
   const RECHNUNG = new RegExp(`${ZAHL}(?: [+−·:] ${ZAHL})+`, "g");
+  // Terme mit Variablen: x² + 6x + 9, (x + 4)(x + 6), a · b + a · c
+  const GLIED =
+    "(?:\\d[\\d\u00a0]*(?:,\\d+)?[a-zα-ω]{0,2}|[a-zα-ω]{1,2})(?:[¹²³⁴-⁹]|\ue000\\d+\ue001|[)\\]}])*";
+  const TEIL = `[([{]*${GLIED}(?:[([{]+${GLIED})*`;
+  const TERME = new RegExp(`(?<![\\wäöüßÄÖÜ,])−?${TEIL}(?: [+−·:] ${TEIL})+(?![\\wäöüß])`, "g");
   const fest = (t, bis = 12) =>
     String(t)
       .replace(/<sup>(\d+)<\/sup>/g, "\ue000$1\ue001")
@@ -109,13 +114,18 @@ const MZ = (() => {
               .replace(RECHNUNG, r =>
                 r.replace(/[\ue000\ue001]/g, "").length <= bis ? r.replace(/ /g, "\u00a0") : r,
               )
+              .replace(TERME, r =>
+                /[a-zα-ω]/.test(r) && r.replace(/[\ue000\ue001]/g, "").length <= bis + 4
+                  ? r.replace(/ /g, "\u00a0")
+                  : r,
+              )
               .replace(/([\d\ue001]) (?=(?:€|km|cm|dm|mm|m|kg|g|l|Uhr)(?![\wäöü]))/g, "$1\u00a0")
               .replace(
                 /(^|[\s(„])([a-zα-ω]|∢[A-Z]{3}) = (?=[\d−?]|[a-zα-ω](?![\wäöüα-ω]))/g,
                 "$1$2\u00a0=\u00a0",
               ) // c = 5, a = b
               .replace(/ ∥ /g, "\u00a0∥\u00a0")
-              .replace(/= (?=[\d([?])/g, "=\u00a0")
+              .replace(/= (?=[\d([?−]|[a-zα-ω]{1,2}(?![a-zäöüß]))/g, "=\u00a0")
               .replace(/(?:ggT|kgV)\([\d; ]+\)/g, t => t.replace(/ /g, "\u00a0"))
               .replace(/\d+-mal/g, '<span class="ma-fest">$&</span>'),
       )
@@ -137,7 +147,8 @@ const MZ = (() => {
 
   // Die Crew aus Klasse 5. Andere Klassen tauschen sie aus
   const figur = n => {
-    const T = figur.tausch[parseInt(location.hash.slice(1))];
+    const ort = location.hash.slice(1);
+    const T = figur.tausch[Object.keys(figur.tausch).find(k => ort.startsWith(k))];
     return T?.[n] || `bilder/mathe/figuren/${n}.svg`;
   };
   figur.tausch = {};

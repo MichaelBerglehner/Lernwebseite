@@ -39,6 +39,10 @@
     ["p", "q"],
   ];
   const zahlwert = s => TERM.einfach(s);
+  // Durch 3x teilen heißt : (3x), durch 3 oder x geht es ohne Klammer. Genauso beim Quadrieren: (3x)², aber x² und 3²
+  const allein = s => /^(\d+(,\d+)?|[a-z])$/.test(s);
+  const teiler = s => (allein(s) ? s : `(${s})`);
+  const quadrat = s => `${teiler(s)}²`;
 
   /* ---------- Termwerte, Wiederholung aus Klasse 7 ---------- */
   neu("t8-wert", {
@@ -491,7 +495,7 @@
               m: `${reihe([[a, v]])} · ([[${s}]]) = ${e}`,
               warum: ([t]) => TERM.tipp(s, t),
               h: "Teile: Zahl durch Zahl, und bei jeder Variablen schaust du, wie viele noch fehlen.",
-              l: `${TERM.html(`${e} : (${reihe([[a, v]])}) = ${s}`)}`,
+              l: TERM.html(`${e} : ${teiler(reihe([[a, v]]))} = ${s}`),
             };
           },
           () => {
@@ -986,6 +990,10 @@
     );
   const ausklammern = ([n, v], L, f = "Klammere so viel wie möglich aus.") => {
     const e = kl(L);
+    const vorn = reihe([[n, v]]);
+    const einzeln = L.map(
+      ([m, w], i) => (m < 0 ? (i ? " − " : "−") : i ? " + " : "") + `${vorn} · ${betrag(m, w)}`,
+    ).join("");
     const r = `${reihe([[n, v]])}${e}`;
     const s = L.map(([m, w]) => [...TERM.poly(`${reihe([[n, v]])} · (${reihe([[m, w]])})`)][0])
       .map(
@@ -999,7 +1007,7 @@
       form: "produkt",
       a: r,
       h: "Such zuerst die größte Zahl, die in allen Gliedern steckt, dann die Variablen. Bleibt nichts übrig, steht in der Klammer eine 1.",
-      l: `In jedem Glied steckt ${TERM.html(reihe([[n, v]]))}.${weg(s, r)}Probe: Multipliziere wieder aus.`,
+      l: `In jedem Glied steckt ${TERM.html(reihe([[n, v]]))}.${weg(s, einzeln, r)}Probe: Multipliziere wieder aus.`,
     };
   };
   neu("t8-faktor", {
@@ -1088,7 +1096,26 @@
             ),
     };
   };
-  const gutSu = f => bis(f, t => TERM.poly(t.a).size > 2 && t.x.every(([w]) => !TERM.gleich(w, t.a)));
+  const gutSu = f =>
+    bis(f, t => t.m || (TERM.poly(t.a).size > 2 && t.x.every(([w]) => !TERM.gleich(w, t.a))));
+  // Dieselbe Rechnung im Malkreuz, wie im Buch
+  const malkreuz = (A, B) => {
+    const G = L => L.map(g => reihe([g]));
+    const P = B.map(b => A.map(a => einfach(`(${reihe([a])}) · (${reihe([b])})`)));
+    const s = `${kl(A)}${kl(B)}`;
+    return {
+      f: `Fülle das Malkreuz für ${TERM.html(s)} aus.`,
+      art: "luecken",
+      m: PLATTEN.kreuz(
+        G(A),
+        G(B),
+        P.map(r => r.map(t => `[[${t}]]`)),
+      ),
+      v: [A[0][1]],
+      h: "In jedes Feld kommt ein Produkt: das Glied von oben mal das Glied von links.",
+      l: `Alle vier Felder zusammen: ${TERM.html(`${s} = ${einfach(s)}`)}`,
+    };
+  };
   neu("t8-summen", {
     titel: "Summenterme multiplizieren",
     stufen: [
@@ -1126,6 +1153,17 @@
                 [
                   [1, "a"],
                   [z(1, 9), ""],
+                ],
+              ),
+            () =>
+              malkreuz(
+                [
+                  [1, "x"],
+                  [z(2, 9), ""],
+                ],
+                [
+                  [1, "x"],
+                  [ganz(), ""],
                 ],
               ),
           ])(),
@@ -1241,11 +1279,12 @@
     ["m", "n"],
     ["c", "d"],
   ];
+  const ausgeschrieben = (P, Q, minus) =>
+    `${quadrat(P)} ${minus ? "−" : "+"} 2 · ${P} · ${Q} + ${quadrat(Q)}`;
   // (p ± q)² mit p = [Zahl, Variable]
   const binom = (p, q, minus) => {
     const [P, Q] = [reihe([p]), reihe([q])];
     const s = `(${P} ${minus ? "−" : "+"} ${Q})²`;
-    const hk = t => (/^[a-z]$|^\d+(,\d+)?$/.test(t) ? t : `(${t})`);
     return {
       f: "Wende die passende binomische Formel an.",
       b: gross(s),
@@ -1271,7 +1310,7 @@
           : []),
       ],
       h: TERM.html(`${FORMEL[minus ? 1 : 0]}. Hier ist a = ${P} und b = ${Q}.`),
-      l: weg(s, `${hk(P)}² ${minus ? "−" : "+"} 2 · ${P} · ${Q} + ${hk(Q)}²`, einfach(s)),
+      l: weg(s, ausgeschrieben(P, Q, minus), einfach(s)),
     };
   };
   const gutB = f => bis(f, t => TERM.poly(t.a).size == 3);
@@ -1343,11 +1382,12 @@
       `(${Q} + ${P})(${P} − ${Q})`,
       `(−${Q} + ${P})(${P} + ${Q})`,
     ][art];
+    const e = `${einfach(`(${P})²`)} − ${einfach(`(${Q})²`)}`; // 49 − x², nicht −x² + 49
     return {
       f: "Wende die dritte binomische Formel an.",
       b: gross(s),
       art: "term",
-      a: einfach(s),
+      a: e,
       x: [
         [`(${P})² + (${Q})²`, "Zwischen den Quadraten steht ein Minus."],
         [
@@ -1356,12 +1396,7 @@
         ],
       ],
       h: TERM.html(`${FORMEL[2]}. Was hat in beiden Klammern dasselbe Zeichen?`),
-      l:
-        weg(
-          s,
-          `${/^[a-z]$|^\d+$/.test(P) ? P : `(${P})`}² − ${/^[a-z]$|^\d+$/.test(Q) ? Q : `(${Q})`}²`,
-          einfach(s),
-        ) + "Die mittleren Glieder heben sich auf.",
+      l: weg(s, `${quadrat(P)} − ${quadrat(Q)}`, e) + "Die mittleren Glieder heben sich auf.",
     };
   };
   neu("t8-binom3", {
@@ -1411,13 +1446,15 @@
           // Welche Formel passt?
           () => {
             const [n, m] = [z(2, 7), z(2, 9)];
-            const [s, i] = aus([
-              [`(${n}x + ${m})(${n}x + ${m})`, 0],
-              [`(${n}x − ${m})(${n}x − ${m})`, 1],
-              [`(${m} + ${n}x)(${n}x − ${m})`, 2],
-              [`(${n}x − ${m})(−${m} + ${n}x)`, 1],
-              [`(${m} + ${n}x)(${n}x + ${m})`, 0],
-              [`(${n}x + ${m})(x + ${m})`, 3],
+            const [plus, minus] = [`${n}x + ${m}`, `${n}x − ${m}`];
+            // u: wie es nach dem Umstellen aussieht
+            const [s, i, u] = aus([
+              [`(${plus})(${plus})`, 0, `(${plus})²`],
+              [`(${minus})(${minus})`, 1, `(${minus})²`],
+              [`(${m} + ${n}x)(${minus})`, 2, `(${plus})(${minus})`],
+              [`(${minus})(−${m} + ${n}x)`, 1, `(${minus})²`],
+              [`(${m} + ${n}x)(${plus})`, 0, `(${plus})²`],
+              [`(${plus})(x + ${m})`, 3],
             ]);
             const W = ["die erste", "die zweite", "die dritte", "keine davon"];
             return {
@@ -1427,7 +1464,7 @@
               h: "Ordne beide Klammern gleich an: zuerst das Glied mit x, das Zeichen wandert mit.",
               l:
                 i < 3
-                  ? `Es ist ${W[i]}: ${TERM.html(`${s} = ${einfach(s)}`)}`
+                  ? `Anders geschrieben steht da ${TERM.html(u)}. Das ist ${W[i]}: ${TERM.html(einfach(s))}`
                   : `Die Glieder mit x sind verschieden, ${n}x und x. Da hilft nur Ausmultiplizieren.`,
             };
           },
@@ -1504,7 +1541,7 @@
   });
 
   /* ---------- 3.9 Mit binomischen Formeln zerlegen ---------- */
-  const rueck = (r, h, f = "Schreib als Produkt.") => {
+  const rueck = (r, h, mitte, f = "Schreib als Produkt.") => {
     const s = einfach(r);
     return {
       f,
@@ -1513,7 +1550,7 @@
       form: "produkt",
       a: r,
       h,
-      l: weg(s, r) + "Probe: Multipliziere aus.",
+      l: weg(s, mitte, r) + "Probe: Multipliziere aus.",
     };
   };
   neu("t8-rueck", {
@@ -1523,12 +1560,22 @@
         const [x, n] = [aus(BX), z(1, 12)];
         return aus([
           () =>
-            rueck(`(${x} + ${n})²`, `Zwei Quadrate, ${x}² und ${n * n}. Passt die Mitte zu 2 · ${x} · ${n}?`),
-          () => rueck(`(${x} − ${n})²`, `Zwei Quadrate, ${x}² und ${n * n}. In der Mitte steht ein Minus.`),
+            rueck(
+              `(${x} + ${n})²`,
+              `Zwei Quadrate, ${x}² und ${n * n}. Passt die Mitte zu 2 · ${x} · ${n}?`,
+              ausgeschrieben(x, n, false),
+            ),
+          () =>
+            rueck(
+              `(${x} − ${n})²`,
+              `Zwei Quadrate, ${x}² und ${n * n}. In der Mitte steht ein Minus.`,
+              ausgeschrieben(x, n, true),
+            ),
           () =>
             rueck(
               `(${x} + ${n})(${x} − ${n})`,
               "Zwei Quadrate mit einem Minus dazwischen: Das ist die dritte Formel.",
+              `${x}² − ${n}²`,
             ),
         ])();
       },
@@ -1543,16 +1590,22 @@
         const [P, Q] = [betrag(p, x), `${q}${y}`];
         return aus([
           () =>
-            rueck(`(${P} + ${Q})²`, `Was hoch zwei ergibt das erste Glied, was das letzte? Prüfe die Mitte.`),
+            rueck(
+              `(${P} + ${Q})²`,
+              `Was hoch zwei ergibt das erste Glied, was das letzte? Prüfe die Mitte.`,
+              ausgeschrieben(P, Q, false),
+            ),
           () =>
             rueck(
               `(${P} − ${Q})²`,
               `Was hoch zwei ergibt das erste Glied, was das letzte? In der Mitte steht ein Minus.`,
+              ausgeschrieben(P, Q, true),
             ),
           () =>
             rueck(
               `(${P} + ${Q})(${P} − ${Q})`,
               "Zwei Quadrate mit einem Minus dazwischen: Das ist die dritte Formel.",
+              `${quadrat(P)} − ${quadrat(Q)}`,
             ),
         ])();
       },
@@ -1560,9 +1613,11 @@
         aus([
           () => {
             const [n, m] = [z(2, 5), z(1, 9)];
+            const k = aus([`(x + ${m})²`, `(x − ${m})²`, `(x + ${m})(x − ${m})`]);
             return rueck(
-              aus([`${n}(x + ${m})²`, `${n}(x − ${m})²`, `${n}(x + ${m})(x − ${m})`]),
+              `${n}${k}`,
               `Klammere zuerst die ${n} aus. Dann siehst du die Formel.`,
+              `${n}(${einfach(k)})`,
               "Schreib als Produkt. Klammere zuerst aus.",
             );
           },
