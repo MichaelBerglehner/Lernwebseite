@@ -18,7 +18,7 @@
 | `mathe-teiler.css` | Mangos in Kisten, die Hundertertafel, Ziffernkarten, Leuchttürme, Seile und Steine mit Primzahlen |
 | `mathe-geo.css` | Zeichnungen, Zeichenbrett und bewegliche Zeichnungen in Geometrie |
 | `mathe-bauplan.css` | das Bild aus Teilen über den Kacheln in Klasse 8 (Bühne, Pausenhof), Lampen statt Bojen |
-| `mathe-term.css` | Terme: Eingabefeld, Tasten, Platten, Malkreuz, Termmauer |
+| `mathe-term.css` | Terme und Gleichungen: Eingabefeld, Tasten, Platten, Malkreuz, Termmauer, Gleichungen Zeile für Zeile, Wertetabellen und Pfeilbilder, Wippe |
 | `mathe-jahrgangsstufentest.css` | Seite „Jahrgangsstufentest“: Notenschlüssel, echte Tests, Erklärungen, Determinanten und große Rechnungen in den Übungen |
 | `mathe-zaehlwerk.css` | Seite „Zählwerk drucken“ für Lehrkräfte |
 | `tippen.css` | Tippberg in Modul 1.1 und Tipptest |

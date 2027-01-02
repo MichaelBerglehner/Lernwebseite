@@ -111,8 +111,10 @@ const GLEICHUNG = (() => {
     }
     return Z;
   }
+  // In der schmalen Hilfe steht nur „tauschen“
+  const op = was => (was == TAUSCH ? '<span class="mt-lang">Seiten </span>tauschen' : TERM.html(was));
   const zeile = ([l, r, was], k = "") =>
-    `<span class="mt-glz${k && " " + k}"><span>${TERM.zeig(l)}</span><span>=</span><span>${TERM.zeig(r)}</span><span class="mt-op">${was ? "| " + TERM.html(was) : ""}</span></span>`;
+    `<span class="mt-glz${k && " " + k}"><span>${TERM.zeig(l)}</span><span>=</span><span>${TERM.zeig(r)}</span><span class="mt-op">${was ? "| " + op(was) : ""}</span></span>`;
   const html = Z => `<span class="mt-gl">${Z.map(z => zeile(z)).join("")}</span>`;
   const menge = s => {
     const g = gl(s);

@@ -12,7 +12,7 @@ Diese Programme bedienen die Webseite automatisch und melden, wenn etwas nicht s
 | `mathe-8-dv.py` | Mathematik, Klasse 8 II/III, „Dreiecke und Vierecke“: dasselbe für die Bühne, die Werkstätten und das Zeichenbrett. Mit `1180x746` auf dem iPad, mit `safari` rechnet der Browser wie ältere iPads |
 | `mathe-8-te.py` | dasselbe für „Terme und Gleichungen“: Pausenhof, Werkstätten, Terme eintippen. Was beide brauchen, steht in `mathe_8.py` |
 | `mathe-uebungen-8.js` | rechnet die Übungen zu Dreiecken und Vierecken nach, Zeichnungen über ihre Punkte: `node tests/mathe-uebungen-8.js` |
-| `mathe-terme.js` | rechnet die Übungen mit Termen nach, dazu jede Gleichung mit Variablen in den Texten: `node tests/mathe-terme.js` |
+| `mathe-terme.js` | rechnet die Übungen mit Termen, Extremwerten und Gleichungen nach, dazu jede Gleichung mit Variablen in den Texten: `node tests/mathe-terme.js`. Mit `liste` dahinter zeigt es alle Gleichungen aus den Texten mit ihrer Lösung |
 | `mathe-geo.js` | prüft die Rechnungen in `js/mathe/geo.js`: Dreiecke, Vierecke, Schnittpunkte, Spiegelbilder |
 | `mathe_hand.py` | kein eigener Test, sondern die Handgriffe für alle Mathematik-Stunden: bedient Aufgaben, Videos, Hefteinträge und Selbsttest wie ein Kind |
 | `mathe-jahrgangsstufentest.py` | Seite „Jahrgangsstufentest“: alle echten Tests mit Punkten, Noten, Erklärungen, Videofenster und Merken, dazu jede Übungsaufgabe mit falscher und richtiger Antwort. Mit `tests`, `ueben` oder Zahlen dahinter nur dieser Teil, mit `1024x690` in dieser Bildschirmgröße. |

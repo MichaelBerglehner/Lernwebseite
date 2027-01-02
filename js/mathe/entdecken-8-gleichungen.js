@@ -258,9 +258,9 @@
               breit: { x: 1, 1: b },
               hoch: { x: 1, 1: h },
               x,
-              u: 15.5,
-              breite: 300,
-              hoehe: 260,
+              u: 14,
+              breite: 290,
+              hoehe: 235,
               text: t,
             });
           const zeig = () => {

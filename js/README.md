@@ -166,14 +166,20 @@ Pythia versteht echtes Python, aber ohne Installation und ohne Internet: Alles h
 | `entdecken-8-dreiecke.js`, `entdecken-8-vierecke.js` | die Werkstätten dazu: Stangen zusammenbauen, Stehleiter, Schablone, Funkgerät, Kamerakran, Scheinwerfer und das Seil am schiefen Mast, danach wackliger Rahmen, Rampe, Lautsprecherbox, Drache, Hebebühne, Bühnenplan und zwei Latten über Kreuz |
 | `term.js` | rechnet mit Termen: lesen, zusammenfassen, ausmultiplizieren, zerlegen, zwei Terme vergleichen, sagen, was noch nicht fertig ist. Alles als Brüche, ohne Rundungsfehler. Kommt ohne Webseite aus |
 | `term-felder.js` | Antwortfelder für Terme mit eigenen Tasten für x, Hochzahlen und Rechenzeichen: ein Term, Zeile für Zeile wie im Heft, Lücken in einer Formel |
+| `gleichung-felder.js` | Antwortfelder für Gleichungen: Zeile für Zeile, rechts daneben steht von selbst, was auf beiden Seiten gerechnet wurde. Dazu Felder für Extremwerte und für eine einzelne Zahl. Löst lineare Gleichungen und schreibt den Lösungsweg |
+| `wertetabelle.js` | Wertetabellen und Pfeilbilder zu quadratischen Termen |
 | `platten.js` | zeichnet Terme als Flächen aus Platten x², Streifen x und Einern, dazu das Malkreuz |
 | `uebungen-8-terme.js`, `entdecken-8-terme.js` | Übungen und Werkstätten zu „Terme und Gleichungen“ in Klasse 8: vom Zusammenfassen über Klammern und Ausklammern bis zu den binomischen Formeln |
+| `uebungen-8-extrem.js`, `entdecken-8-extrem.js` | Extremwerte in Klasse 8: Wertetabelle, Extremwert ablesen, quadratische Ergänzung, Gehege mit dem größten Platz |
+| `uebungen-8-gleichungen.js`, `entdecken-8-gleichungen.js` | Gleichungen in Klasse 8: Wippe, Klammern, Bruch vor dem x, Lösungsmenge, Zahlenrätsel, Figuren und Alltag |
 
 **Mehrere Stunden in einer Kachel:** In den Inhalten statt `schritte` eine Liste `stunden: [{ titel, start, material, lehrer, schritte }, ...]` angeben. Jede Stunde bekommt einen Knopf auf der Kachel und eine eigene Adresse, zum Beispiel `mathe.html#5-nat-6-2`. Das geht auch mit zehn Stunden.
 
 **Großer Lernbereich, eigene Dateien:** In `laden.js` bei `PAKETE` das Kürzel mit seinen Dateien eintragen, die Inhalte zuletzt. Bis sie geladen sind, und wenn das nicht klappt, zeigt die Seite den kurzen Inhalt aus `klasse-….js`.
 
 **Terme:** Terme stehen überall so da, wie man sie liest: `4x² − 12xy + 9y²`, Hochzahlen als ², ³, ⁴. Eine Aufgabe zum Eintippen heißt `{ f: "Multipliziere aus.", b: "3 · (x + 2)", art: "term", a: "3x + 6" }`. Die Reihenfolge der Glieder ist egal. Stimmt ein Term, ist aber noch nicht fertig, sagt die Seite das und zählt keinen Fehler. Bei `x` stehen typische Fehler mit ihrem Tipp, verglichen wird der Wert. Mehr dazu oben in `term-felder.js`.
+
+**Gleichungen:** Eine Gleichung zum Lösen heißt `{ art: "gleichung", s: "5x + 2 = 2x + 17" }`. Die Lösung und den Lösungsweg rechnet die Seite selbst aus, auch für „keine Lösung“ und „jede Zahl“. Mit `leicht: true` fehlen die Knöpfe für diese beiden Fälle. Ein Extremwert heißt `{ art: "extrem", a: ["max", 9, 3] }`, also größter Wert 9 für x = 3.
 
 **Konstruieren:** Eine Aufgabe auf dem Zeichenbrett heißt `{ art: "brett", brett: { stuecke: { c: 6, α: 50, b: 4 } } }`. Mehr braucht es bei Dreiecken nicht. Ein Viereck bekommt dazu `vier: true`. Dort ist a = AB, b = BC, c = CD, d = DA, e = AC und f = BD. Reichen Kreise und Winkel nicht, stehen unter `dazu` weitere Werkzeuge, zum Beispiel `{ k: "p", art: "parallel", text: "c ∥ a", zu: "AB", neu: "CD" }`. Alles andere steht oben in `brett.js`. Ein fertiges Bild für den Hefteintrag liefert `BRETT.bildchen(...)`.
 

@@ -259,6 +259,9 @@
 }
 
 /* Beispiel hinter dem Hilfe-Knopf, in der schmalen Spalte links */
+.tippfeld .mt-lang {
+  display: none;
+}
 .tippfeld .mt-gl {
   gap: 1px 4px;
   font-size: 0.82em;
@@ -520,6 +523,11 @@
 }
 .mg-werk > div > .mt-platz:not(:empty) {
   margin-top: 0;
+}
+/* Beschriftung und Knöpfe in einer Zeile */
+.mt-reihe > span {
+  flex-basis: auto;
+  margin-right: 6px;
 }
 /* kleiner und großer Würfel nebeneinander */
 .mt-paar {

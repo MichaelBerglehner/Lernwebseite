@@ -139,7 +139,7 @@
             unten: platz,
           } = werk(
             ort,
-            '<div></div><div class="mg-wahl" role="group" aria-label="Zeichen vor der Klammer"><span>vor der Klammer</span><button type="button" data-a="1" aria-pressed="true">+</button><button type="button" data-a="-1" aria-pressed="false">−</button></div><div></div><div></div>',
+            '<div></div><div class="mg-wahl mt-reihe" role="group" aria-label="Zeichen vor der Klammer"><span>vor der Klammer</span><button type="button" data-a="1" aria-pressed="true">+</button><button type="button" data-a="-1" aria-pressed="false">−</button></div><div></div><div></div>',
           );
           const [term, , r1, r2] = seite.children;
           let [a, m, n] = [1, 2, 3];
