@@ -142,6 +142,7 @@ Die Seiten selbst liegen hier oben:
 | Ein Spiel ausblenden | [`spiele.html`](spiele.html): die Zeile mit seinem Namen löschen |
 | Arbeitsblatt austauschen | [`arbeitsblaetter/`](arbeitsblaetter): PDF mit demselben Namen hochladen |
 | Überschrift der Titelseite | [`index.html`](index.html): nach `<h1>` suchen |
+| Fahrräder auf der Titelseite | [`index.html`](index.html): nach `#rad` suchen. Jedes Rad ist eine Zeile, `color` ist die Farbe des Rahmens, `fill` die des Sattels |
 | Farben und Größen der Titelseite | [`css/titelseite.css`](css/titelseite.css): ganz oben stehen die Farben |
 | Farben der Aufgabenseiten | [`css/folien.css`](css/folien.css): nach `--ton` suchen |
 | Schulfarben und Schaukasten in Modul 1.3 | [`css/studio.css`](css/studio.css) |

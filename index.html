@@ -6,7 +6,7 @@
 <title>Kostenlose Lernwebseite – Herr Berglehner</title>
 <meta name="description" content="Kostenlose Lernwebseite für Mathematik und Informatik an der Realschule in Bayern.">
 <link rel="preload" href="schriften/poppins-fett.woff" as="font" type="font/woff" crossorigin>
-<link rel="stylesheet" href="css/titelseite.css?v=111">
+<link rel="stylesheet" href="css/titelseite.css?v=112">
 </head>
 <body>
 <div class="seite">
@@ -59,8 +59,16 @@
   </header>
 
   <!-- ========== Zeichnung der Schule ========== -->
-  <svg class="schule" viewBox="0 0 1440 446" preserveAspectRatio="xMidYMax meet" role="img" aria-label="Comiczeichnung der Georg-Büchner-Realschule mit Turnhalle, Vorplatz, Skulptur und rotem Ahorn, an dem ein Eichhörnchen hochklettert">
-    <defs><pattern id="pkt" width="14" height="14" patternUnits="userSpaceOnUse"><circle cx="4" cy="4" r="2.1" fill="#bfe0ec"/><circle cx="11" cy="11" r="2.1" fill="#bfe0ec"/></pattern><pattern id="sch" width="8" height="8" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.6" fill="#8d897d"/><circle cx="6" cy="6" r="1.6" fill="#8d897d"/></pattern><linearGradient id="aus" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/></linearGradient></defs>
+  <svg class="schule" viewBox="0 0 1440 446" preserveAspectRatio="xMidYMax meet" role="img" aria-label="Comiczeichnung der Georg-Büchner-Realschule mit Turnhalle, Fahrradständern, Vorplatz, Skulptur und rotem Ahorn, an dem ein Eichhörnchen hochklettert">
+    <defs><pattern id="pkt" width="14" height="14" patternUnits="userSpaceOnUse"><circle cx="4" cy="4" r="2.1" fill="#bfe0ec"/><circle cx="11" cy="11" r="2.1" fill="#bfe0ec"/></pattern><pattern id="sch" width="8" height="8" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.6" fill="#8d897d"/><circle cx="6" cy="6" r="1.6" fill="#8d897d"/></pattern><linearGradient id="aus" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/></linearGradient>
+<!-- Bausteine für die Fahrradplätze. So steht ein Rad im Bild: <use href="#rad" transform="translate(x y) scale(Größe)" color="Farbe des Rahmens" fill="Farbe des Sattels"/> -->
+<g id="staender" fill="none"><path d="M0 0V-33Q0 -41 8 -41H15Q21 -41 21 -35V-33M0 -19Q12 -18 12 -9" stroke-width="6.4"/><path d="M0 0V-33Q0 -41 8 -41H15Q21 -41 21 -35V-33M0 -19Q12 -18 12 -9" stroke="#8a969d" stroke-width="2.6"/></g>
+<g id="rad"><g fill="none"><path d="M-22 -28V-2M-35 -15H-9M-31 -24L-13 -6M-31 -6L-13 -24M24 -28V-2M11 -15H37M15 -24L33 -6M15 -6L33 -24" stroke="#8a969d" stroke-width="1"/>
+<circle cx="-22" cy="-15" r="14" stroke-width="3.4"/><circle cx="24" cy="-15" r="14" stroke-width="3.4"/>
+<path d="M-22 -15L-3 -14L-9 -37M-22 -15L-8 -33L16 -36L-3 -14M15 -40L24 -15" stroke-width="6.6"/><path d="M-22 -15L-3 -14L-9 -37M-22 -15L-8 -33L16 -36L-3 -14M15 -40L24 -15" stroke="currentColor" stroke-width="3.2"/>
+<path d="M15 -40L13 -46Q12 -49 16 -49H22" stroke-width="3.4"/></g>
+<path d="M-18 -43Q-10 -44 -1 -42Q0 -38 -6 -38Q-12 -38 -16 -39Q-20 -40 -18 -43Z" stroke-width="2"/><circle cx="-3" cy="-14" r="4.6" fill="#8a969d" stroke-width="2"/><path d="M-3 -14L1 -5M-2 -4H5" fill="none" stroke-width="2.6"/></g>
+</defs>
     <g stroke="#111" stroke-linejoin="round" stroke-linecap="round">
 <rect x="-1500" width="4440" height="340" fill="url(#pkt)" stroke="none"/><rect x="-1500" width="4440" height="340" fill="url(#aus)" stroke="none"/>
 <path transform="translate(700 46) scale(1)" d="M-70 24Q-98 22 -92 2Q-86 -14 -66 -8Q-58 -38 -28 -28Q-8 -50 20 -30Q48 -36 52 -10Q84 -14 84 8Q84 26 58 24Z" fill="#fff" stroke-width="2.5"/>
@@ -551,6 +559,18 @@
 <path d="M529 243q6 -8 13 -1q7 -6 12 2" fill="none" stroke-width="2"/>
 <path d="M530 239q6 -8 13 -1q7 -6 12 2" fill="none" stroke-width="2"/>
 <path d="M524 244q6 -8 13 -1q7 -6 12 2" fill="none" stroke-width="2"/>
+<!-- Stufen, Rampe mit Geländer und Holzbank am Eingang -->
+<g>
+<path d="M594 335H844L850 340H588Z" fill="#efece3" stroke-width="2"/><path d="M588 340H850V344H588Z" fill="#bdb9ac" stroke-width="2"/>
+<path d="M588 344H850L856 348H582Z" fill="#efece3" stroke-width="2"/><path d="M582 348H856V352H582Z" fill="#bdb9ac" stroke-width="2"/>
+<path d="M594 335L472 343L462 350L588 340Z" fill="#efece3" stroke-width="2"/><path d="M588 340L462 350H588Z" fill="#bdb9ac" stroke-width="2"/>
+<path d="M464 349V332L588 321V340M495 347V329M526 344V327M557 342V324" fill="none" stroke-width="3.8"/><path d="M464 349V332L588 321V340M495 347V329M526 344V327M557 342V324" fill="none" stroke="#d5dce0" stroke-width="1.6"/>
+</g>
+<g>
+<path d="M465 365V377M500 365V377M535 365V377M468 360V344M502 360V344" fill="none" stroke-width="3"/>
+<path d="M464 341H506V345H464ZM464 347H506V351H464ZM464 353H506V357H464Z" fill="#dba66f" stroke-width="1.6"/>
+<path d="M461 360H539L542 366H458Z" fill="#e6b680" stroke-width="2"/>
+</g>
 <path d="M1050 340V250" fill="none" stroke-width="7"/>
 <path d="M1097 205A20 20 0 0 1 1096 240A18 18 0 0 1 1077 266A15 15 0 0 1 1050 264A15 15 0 0 1 1023 266A18 18 0 0 1 1004 240A20 20 0 0 1 999 205A18 18 0 0 1 1012 176A19 19 0 0 1 1024 144A15 15 0 0 1 1050 145A15 15 0 0 1 1077 144A18 18 0 0 1 1094 172A19 19 0 0 1 1097 205Z" fill="#8cc64a" stroke-width="3"/>
 <path d="M1019 228Q1045 268 1085 225Q1075 274 1048 268Q1025 264 1019 228Z" fill="#66a532" stroke="none"/>
@@ -566,8 +586,118 @@
 <path d="M113 384v-20q0 -8 8 -8t8 8v20" fill="none" stroke-width="3.5"/>
 <path d="M134 380v-20q0 -8 8 -8t8 8v20" fill="none" stroke-width="3.5"/>
 <path d="M155 376v-20q0 -8 8 -8t8 8v20" fill="none" stroke-width="3.5"/>
+<!-- Fahrradplätze links an der Turnhalle -->
+<g>
+<path d="M76.2 434L272.8 344.6" fill="none" stroke-width="5"/><path d="M76.2 434L272.8 344.6" fill="none" stroke="#8a969d" stroke-width="1.8"/>
+<use href="#staender" transform="translate(272.8 344.6) scale(0.42 0.42)"/>
+<use href="#staender" transform="translate(260.1 350.4) scale(0.47 0.47)"/>
+<use href="#staender" transform="translate(245.6 357) scale(0.54 0.54)"/>
+<use href="#staender" transform="translate(229.4 364.4) scale(0.61 0.61)"/>
+<use href="#rad" transform="translate(251.5 365.7) scale(-0.67 0.67)" color="#d02a1e" fill="#111"/>
+<use href="#staender" transform="translate(211 372.7) scale(0.68 0.68)"/>
+<use href="#staender" transform="translate(190.2 382.2) scale(0.77 0.77)"/>
+<use href="#staender" transform="translate(166.7 392.9) scale(0.87 0.87)"/>
+<use href="#rad" transform="translate(198.5 394.8) scale(-0.97 0.97)" color="#2081a4" fill="#111"/>
+<use href="#staender" transform="translate(140.1 405) scale(0.99 0.99)"/>
+<use href="#staender" transform="translate(110.1 418.6) scale(1.11 1.11)"/>
+<use href="#staender" transform="translate(76.2 434) scale(1.26 1.26)"/>
+<use href="#rad" transform="translate(122.2 436.8) scale(-1.39 1.39)" color="#f7d117" fill="#3aa01e"/>
+</g>
+<!-- Fahrradplätze rechts hinter den Masten -->
+<g>
+<path d="M1170 374H1236" fill="none" stroke-width="5"/><path d="M1170 374H1236" fill="none" stroke="#8a969d" stroke-width="1.8"/>
+<use href="#staender" transform="translate(1170 374) scale(-0.74 0.74)"/>
+<use href="#staender" transform="translate(1192 374) scale(-0.74 0.74)"/>
+<use href="#staender" transform="translate(1214 374) scale(-0.74 0.74)"/>
+<use href="#staender" transform="translate(1236 374) scale(-0.74 0.74)"/>
+<path d="M1274 374H1362" fill="none" stroke-width="5"/><path d="M1274 374H1362" fill="none" stroke="#8a969d" stroke-width="1.8"/>
+<use href="#staender" transform="translate(1274 374) scale(-0.74 0.74)"/>
+<use href="#staender" transform="translate(1296 374) scale(-0.74 0.74)"/>
+<use href="#staender" transform="translate(1318 374) scale(-0.74 0.74)"/>
+<use href="#staender" transform="translate(1340 374) scale(-0.74 0.74)"/>
+<use href="#staender" transform="translate(1362 374) scale(-0.74 0.74)"/>
+<path d="M1400 374H1510" fill="none" stroke-width="5"/><path d="M1400 374H1510" fill="none" stroke="#8a969d" stroke-width="1.8"/>
+<use href="#staender" transform="translate(1400 374) scale(-0.74 0.74)"/>
+<use href="#staender" transform="translate(1422 374) scale(-0.74 0.74)"/>
+<use href="#staender" transform="translate(1444 374) scale(-0.74 0.74)"/>
+<use href="#staender" transform="translate(1466 374) scale(-0.74 0.74)"/>
+<use href="#staender" transform="translate(1488 374) scale(-0.74 0.74)"/>
+<use href="#staender" transform="translate(1510 374) scale(-0.74 0.74)"/>
+<path d="M1550 374H1660" fill="none" stroke-width="5"/><path d="M1550 374H1660" fill="none" stroke="#8a969d" stroke-width="1.8"/>
+<use href="#staender" transform="translate(1550 374) scale(-0.74 0.74)"/>
+<use href="#staender" transform="translate(1572 374) scale(-0.74 0.74)"/>
+<use href="#staender" transform="translate(1594 374) scale(-0.74 0.74)"/>
+<use href="#staender" transform="translate(1616 374) scale(-0.74 0.74)"/>
+<use href="#staender" transform="translate(1638 374) scale(-0.74 0.74)"/>
+<use href="#staender" transform="translate(1660 374) scale(-0.74 0.74)"/>
+</g>
+<g>
+<path d="M1700 374H1810" fill="none" stroke-width="5"/><path d="M1700 374H1810" fill="none" stroke="#8a969d" stroke-width="1.8"/>
+<use href="#staender" transform="translate(1700 374) scale(-0.74 0.74)"/>
+<use href="#staender" transform="translate(1722 374) scale(-0.74 0.74)"/>
+<use href="#staender" transform="translate(1744 374) scale(-0.74 0.74)"/>
+<use href="#staender" transform="translate(1766 374) scale(-0.74 0.74)"/>
+<use href="#staender" transform="translate(1788 374) scale(-0.74 0.74)"/>
+<use href="#staender" transform="translate(1810 374) scale(-0.74 0.74)"/>
+<path d="M1850 374H1960" fill="none" stroke-width="5"/><path d="M1850 374H1960" fill="none" stroke="#8a969d" stroke-width="1.8"/>
+<use href="#staender" transform="translate(1850 374) scale(-0.74 0.74)"/>
+<use href="#staender" transform="translate(1872 374) scale(-0.74 0.74)"/>
+<use href="#staender" transform="translate(1894 374) scale(-0.74 0.74)"/>
+<use href="#staender" transform="translate(1916 374) scale(-0.74 0.74)"/>
+<use href="#staender" transform="translate(1938 374) scale(-0.74 0.74)"/>
+<use href="#staender" transform="translate(1960 374) scale(-0.74 0.74)"/>
+<path d="M2000 374H2110" fill="none" stroke-width="5"/><path d="M2000 374H2110" fill="none" stroke="#8a969d" stroke-width="1.8"/>
+<use href="#staender" transform="translate(2000 374) scale(-0.74 0.74)"/>
+<use href="#staender" transform="translate(2022 374) scale(-0.74 0.74)"/>
+<use href="#staender" transform="translate(2044 374) scale(-0.74 0.74)"/>
+<use href="#staender" transform="translate(2066 374) scale(-0.74 0.74)"/>
+<use href="#staender" transform="translate(2088 374) scale(-0.74 0.74)"/>
+<use href="#staender" transform="translate(2110 374) scale(-0.74 0.74)"/>
+<path d="M2150 374H2260" fill="none" stroke-width="5"/><path d="M2150 374H2260" fill="none" stroke="#8a969d" stroke-width="1.8"/>
+<use href="#staender" transform="translate(2150 374) scale(-0.74 0.74)"/>
+<use href="#staender" transform="translate(2172 374) scale(-0.74 0.74)"/>
+<use href="#staender" transform="translate(2194 374) scale(-0.74 0.74)"/>
+<use href="#staender" transform="translate(2216 374) scale(-0.74 0.74)"/>
+<use href="#staender" transform="translate(2238 374) scale(-0.74 0.74)"/>
+<use href="#staender" transform="translate(2260 374) scale(-0.74 0.74)"/>
+<path d="M2300 374H2410" fill="none" stroke-width="5"/><path d="M2300 374H2410" fill="none" stroke="#8a969d" stroke-width="1.8"/>
+<use href="#staender" transform="translate(2300 374) scale(-0.74 0.74)"/>
+<use href="#staender" transform="translate(2322 374) scale(-0.74 0.74)"/>
+<use href="#staender" transform="translate(2344 374) scale(-0.74 0.74)"/>
+<use href="#staender" transform="translate(2366 374) scale(-0.74 0.74)"/>
+<use href="#staender" transform="translate(2388 374) scale(-0.74 0.74)"/>
+<use href="#staender" transform="translate(2410 374) scale(-0.74 0.74)"/>
+<path d="M2450 374H2560" fill="none" stroke-width="5"/><path d="M2450 374H2560" fill="none" stroke="#8a969d" stroke-width="1.8"/>
+<use href="#staender" transform="translate(2450 374) scale(-0.74 0.74)"/>
+<use href="#staender" transform="translate(2472 374) scale(-0.74 0.74)"/>
+<use href="#staender" transform="translate(2494 374) scale(-0.74 0.74)"/>
+<use href="#staender" transform="translate(2516 374) scale(-0.74 0.74)"/>
+<use href="#staender" transform="translate(2538 374) scale(-0.74 0.74)"/>
+<use href="#staender" transform="translate(2560 374) scale(-0.74 0.74)"/>
+<path d="M2600 374H2710" fill="none" stroke-width="5"/><path d="M2600 374H2710" fill="none" stroke="#8a969d" stroke-width="1.8"/>
+<use href="#staender" transform="translate(2600 374) scale(-0.74 0.74)"/>
+<use href="#staender" transform="translate(2622 374) scale(-0.74 0.74)"/>
+<use href="#staender" transform="translate(2644 374) scale(-0.74 0.74)"/>
+<use href="#staender" transform="translate(2666 374) scale(-0.74 0.74)"/>
+<use href="#staender" transform="translate(2688 374) scale(-0.74 0.74)"/>
+<use href="#staender" transform="translate(2710 374) scale(-0.74 0.74)"/>
+<path d="M2750 374H2860" fill="none" stroke-width="5"/><path d="M2750 374H2860" fill="none" stroke="#8a969d" stroke-width="1.8"/>
+<use href="#staender" transform="translate(2750 374) scale(-0.74 0.74)"/>
+<use href="#staender" transform="translate(2772 374) scale(-0.74 0.74)"/>
+<use href="#staender" transform="translate(2794 374) scale(-0.74 0.74)"/>
+<use href="#staender" transform="translate(2816 374) scale(-0.74 0.74)"/>
+<use href="#staender" transform="translate(2838 374) scale(-0.74 0.74)"/>
+<use href="#staender" transform="translate(2860 374) scale(-0.74 0.74)"/>
+</g>
+<use href="#rad" transform="translate(1204 379) scale(0.86 0.86)" color="#3aa01e" fill="#111"/>
+<use href="#rad" transform="translate(1334 379) scale(0.86 0.86)" color="#d02a1e" fill="#111"/>
+<use href="#rad" transform="translate(1462 379) scale(-0.86 0.86)" color="#7b4bb0" fill="#111"/>
+<use href="#rad" transform="translate(1752 379) scale(-0.86 0.86)" color="#f7d117" fill="#111"/>
+<use href="#rad" transform="translate(2060 379) scale(0.86 0.86)" color="#2081a4" fill="#111"/>
+<use href="#rad" transform="translate(2340 379) scale(0.86 0.86)" color="#d02a1e" fill="#111"/>
 <path d="M1246 392V112h6V392Z" fill="#eee" stroke-width="2.2"/>
 <path d="M1372 392V112h6V392Z" fill="#eee" stroke-width="2.2"/>
+<path d="M1522 392V112h6V392Z" fill="#eee" stroke-width="2.2"/>
 <!-- Vorderseite der Turnhalle, sichtbar auf breiten Bildschirmen -->
 <g>
 <rect x="-1516" y="30" width="1500" height="356" fill="#f3f1ea" stroke-width="3.5"/>
@@ -714,6 +844,57 @@
 <path d="M-1452 389q6 -8 13 -1q7 -6 12 2" fill="none" stroke-width="2"/>
 <path d="M-1468 378q6 -8 13 -1q7 -6 12 2" fill="none" stroke-width="2"/>
 <path d="M-1472 374q6 -8 13 -1q7 -6 12 2" fill="none" stroke-width="2"/>
+</g>
+<!-- vordere Reihe links -->
+<g>
+<path d="M-1480 440H-6" fill="none" stroke-width="5"/><path d="M-1480 440H-6" fill="none" stroke="#8a969d" stroke-width="1.8"/>
+<use href="#staender" transform="translate(-1480 440) scale(1.12 1.12)"/>
+<use href="#staender" transform="translate(-1446 440) scale(1.12 1.12)"/>
+<use href="#staender" transform="translate(-1412 440) scale(1.12 1.12)"/>
+<use href="#staender" transform="translate(-1378 440) scale(1.12 1.12)"/>
+<use href="#staender" transform="translate(-1344 440) scale(1.12 1.12)"/>
+<use href="#staender" transform="translate(-1310 440) scale(1.12 1.12)"/>
+<use href="#staender" transform="translate(-1276 440) scale(1.12 1.12)"/>
+<use href="#staender" transform="translate(-1242 440) scale(1.12 1.12)"/>
+<use href="#staender" transform="translate(-1208 440) scale(1.12 1.12)"/>
+<use href="#staender" transform="translate(-1174 440) scale(1.12 1.12)"/>
+<use href="#staender" transform="translate(-1140 440) scale(1.12 1.12)"/>
+<use href="#staender" transform="translate(-1106 440) scale(1.12 1.12)"/>
+<use href="#staender" transform="translate(-1072 440) scale(1.12 1.12)"/>
+<use href="#staender" transform="translate(-1038 440) scale(1.12 1.12)"/>
+<use href="#staender" transform="translate(-1004 440) scale(1.12 1.12)"/>
+<use href="#staender" transform="translate(-970 440) scale(1.12 1.12)"/>
+<use href="#staender" transform="translate(-936 440) scale(1.12 1.12)"/>
+<use href="#staender" transform="translate(-902 440) scale(1.12 1.12)"/>
+<use href="#staender" transform="translate(-868 440) scale(1.12 1.12)"/>
+<use href="#staender" transform="translate(-834 440) scale(1.12 1.12)"/>
+<use href="#staender" transform="translate(-800 440) scale(1.12 1.12)"/>
+<use href="#staender" transform="translate(-766 440) scale(1.12 1.12)"/>
+<use href="#staender" transform="translate(-732 440) scale(1.12 1.12)"/>
+<use href="#staender" transform="translate(-698 440) scale(1.12 1.12)"/>
+<use href="#staender" transform="translate(-664 440) scale(1.12 1.12)"/>
+<use href="#staender" transform="translate(-630 440) scale(1.12 1.12)"/>
+<use href="#staender" transform="translate(-596 440) scale(1.12 1.12)"/>
+<use href="#staender" transform="translate(-562 440) scale(1.12 1.12)"/>
+<use href="#staender" transform="translate(-528 440) scale(1.12 1.12)"/>
+<use href="#staender" transform="translate(-494 440) scale(1.12 1.12)"/>
+<use href="#staender" transform="translate(-460 440) scale(1.12 1.12)"/>
+<use href="#staender" transform="translate(-426 440) scale(1.12 1.12)"/>
+<use href="#staender" transform="translate(-392 440) scale(1.12 1.12)"/>
+<use href="#staender" transform="translate(-358 440) scale(1.12 1.12)"/>
+<use href="#staender" transform="translate(-324 440) scale(1.12 1.12)"/>
+<use href="#staender" transform="translate(-290 440) scale(1.12 1.12)"/>
+<use href="#staender" transform="translate(-256 440) scale(1.12 1.12)"/>
+<use href="#staender" transform="translate(-222 440) scale(1.12 1.12)"/>
+<use href="#staender" transform="translate(-188 440) scale(1.12 1.12)"/>
+<use href="#staender" transform="translate(-154 440) scale(1.12 1.12)"/>
+<use href="#staender" transform="translate(-120 440) scale(1.12 1.12)"/>
+<use href="#staender" transform="translate(-86 440) scale(1.12 1.12)"/>
+<use href="#staender" transform="translate(-52 440) scale(1.12 1.12)"/>
+<use href="#staender" transform="translate(-18 440) scale(1.12 1.12)"/>
+<use href="#rad" transform="translate(-300 443) scale(1.28 1.28)" color="#e8792b" fill="#111"/>
+<use href="#rad" transform="translate(-640 443) scale(1.28 1.28)" color="#3aa01e" fill="#111"/>
+<use href="#rad" transform="translate(-980 443) scale(1.28 1.28)" color="#7b4bb0" fill="#111"/>
 </g>
 <ellipse cx="925" cy="394" rx="104" ry="13" fill="#8dbb55" stroke-width="2.5"/>
 <path d="M900 392 908 374H942L950 392Z" fill="#8d979d" stroke-width="3"/>

@@ -33,6 +33,7 @@ KI.Regeln = {
             "bauen"    Man baut die Regeln selbst und testet sie an allen Patienten
      beobachten: ["…"]  Fakten, die man im Modus „zeigen“ selbst ankreuzen kann (eigener Patient)
      bausteine: { wenn: ["…"], dann: ["…"] }         Auswahl beim Bauen, frei: true erlaubt eigene Wörter
+   In einer Prüfung (pruefung: true beim Schritt) steht beim Testen nur, was das Regelbuch sagt, aber nicht, ob es stimmt.
    Zustand: patient (Nummer), fakten, schritte, fertig, behandelt (Namen der Patienten, die fertig sind), ohne (Namen, bei denen es
    keinen Schluss gab), warum (Fakten, nach denen man gefragt hat), fehler (falsche Regeln im Modus hand), regeln, richtig (so viele
    Patienten stimmen beim Bauen), getestet, eigene (Fakten des eigenen Patienten) */
@@ -62,6 +63,7 @@ KI.PROGRAMME.regeln = {
     };
     const q = x => raum.querySelector(x);
     const bauen = d.modus == "bauen";
+    const pruefung = !!W.s?.pruefung;
     const art = f => (f.startsWith(ZIEL) ? "k-ziel" : w.schritte.some(s => s.neu == f) ? "neu" : "");
     const kurz = f => KI.esc(f);
     const patient = () => PATIENTEN[w.patient] || { name: "Dein Hund", fakten: w.eigene };
@@ -239,9 +241,9 @@ KI.PROGRAMME.regeln = {
         if (!li) return;
         const [a, b, c] = [...li.querySelectorAll("select, input")].map(x => x.value.trim());
         w.regeln[+li.dataset.i] = { wenn: [...new Set([a, b].filter(Boolean))], dann: c };
+        // Was beim letzten Test herauskam, gilt nach einer Änderung nicht mehr
         w.getestet = 0;
-        if (d.frei) q(".ki-patienten").innerHTML = patienten();
-        else raum.querySelectorAll(".ki-patienten li").forEach(x => (x.className = ""));
+        q(".ki-patienten").innerHTML = patienten();
         W.pruefe();
       };
     };
@@ -265,14 +267,14 @@ KI.PROGRAMME.regeln = {
       return `<ul>${PATIENTEN.map((p, i) => {
         const e = w.getestet ? ergebnis(p.fakten) : null;
         const ok = e && e.ende == p.soll;
-        return `<li class="${e ? (ok ? "k-ja" : "k-nein") : ""}"><img src="${KISTAND.bild("kopf-kilian")}" alt="" style="filter:hue-rotate(${i * 70}deg)"><div><b>${p.name}</b> ${p.fakten.map(f => `<span>${KI.esc(f)}</span>`).join("")}<p>Richtig wäre: <b>${KI.esc(p.soll.replace(ZIEL, "") || "keine Antwort")}</b></p>${e ? `<p>${ok ? "✓ Stimmt." : `✗ Dein Regelbuch sagt: <b>${KI.esc(e.ende.replaceAll(ZIEL, "") || "nichts")}</b>`}</p>` : ""}</div></li>`;
+        return `<li class="${e && !pruefung ? (ok ? "k-ja" : "k-nein") : ""}"><img src="${KISTAND.bild("kopf-kilian")}" alt="" style="filter:hue-rotate(${i * 70}deg)"><div><b>${p.name}</b> ${p.fakten.map(f => `<span>${KI.esc(f)}</span>`).join("")}<p>Richtig wäre: <b>${KI.esc(p.soll.replaceAll(ZIEL, "") || "keine Antwort")}</b></p>${e ? `<p>${ok && !pruefung ? "✓ Stimmt." : `${pruefung ? "" : "✗ "}Dein Regelbuch sagt: <b>${KI.esc(e.ende.replaceAll(ZIEL, "") || "nichts")}</b>`}</p>` : ""}</div></li>`;
       }).join("")}</ul>`;
     };
     const teste = () => {
       w.getestet++;
       w.richtig = PATIENTEN.filter(p => ergebnis(p.fakten).ende == p.soll).length;
       q(".ki-patienten").innerHTML = patienten();
-      if (!d.frei)
+      if (!d.frei && !pruefung)
         W.melde(
           w.richtig == PATIENTEN.length
             ? "Alle Hunde bekommen die richtige Behandlung!"
