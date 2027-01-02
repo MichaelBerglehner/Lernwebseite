@@ -253,7 +253,17 @@
   line-height: 1.35;
 }
 
+@container strasse (max-width: 560px) {
+  .kn-zug .kn-ruf {
+    right: 15%;
+    padding: 1px 9px;
+    border-width: 2px;
+    font-size: 12px;
+  }
+}
+
 .kn-zug .ziele {
+  max-width: none;
   margin: 12px 0 0;
   justify-content: center;
 }

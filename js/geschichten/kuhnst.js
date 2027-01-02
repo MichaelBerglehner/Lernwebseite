@@ -91,7 +91,7 @@ const KUHNST = (() => {
       1,
       [50, 81.5, 18.5],
       [50, 69],
-      { teile: ["herz", "tropfen"], q: 21, versetzt: 1, grund: "#e6f4fb" },
+      { teile: ["herz", "tropfen"], q: 25, versetzt: 1, grund: "#e6f4fb" },
       "Knotilde hat <b>die Kurve gekriegt</b>. Den Knoten im Schwanz behält sie.",
     ),
     kuehe(
@@ -109,7 +109,7 @@ const KUHNST = (() => {
       1,
       [90, 81.5, 18.5],
       [18, 84],
-      { teile: ["sticker"], q: 21, versetzt: 1, grund: "#ffe9a8" },
+      { teile: ["sticker"], q: 26, versetzt: 1, grund: "#ffe9a8" },
       "Stiftanie ist voller Kühe. <b>Eine halbe</b> hast du gezeichnet, die andere Hälfte war geschenkt.",
     ),
     kuehe(
@@ -127,7 +127,7 @@ const KUHNST = (() => {
       0,
       [38, 99.6, 21],
       [82, 84],
-      { teile: ["motiv"], q: 24, versetzt: 1 },
+      { teile: ["motiv"], q: 26, versetzt: 1 },
       "Umrissa trägt <b>dein Motiv</b>. Noch ohne Feinschliff, aber man erkennt es schon.",
     ),
     kuehe(
@@ -136,7 +136,7 @@ const KUHNST = (() => {
       0,
       [62.5, 99, 21],
       [30, 99.5],
-      { teile: ["fertig"], q: 27, versetzt: 1 },
+      { teile: ["fertig"], art: "druck", grund: "#fff", q: 20 },
       "Polly Tur glänzt. Dein Motiv ist <b>fertig</b> und funktioniert groß, klein und schwarzweiß.",
     ),
     kuehe(
@@ -315,11 +315,11 @@ const KUHNST = (() => {
     const flaeche = `<rect width="${B_}" height="${H_}" fill="url(#${i}p)"/>`;
     if (!o.da) innen += "";
     else if (M.art == "foto") innen += foto(eigen[0] || M.foto);
-    else if (M.art == "druck") {
+    else if (M.art == "druck" && (eigen[0] || M.grund[0] != "#")) {
       if (/svg$/.test(M.grund)) {
         defs = beispiel(M.grund);
         innen += flaeche;
-      } else innen += foto(M.grund);
+      } else if (M.grund[0] != "#") innen += foto(M.grund);
       if (eigen[0])
         innen += M.q ? bild(eigen[0], x - 36, y - 38, 72, 72) : bild(eigen[0], x - 46, y - 32, 92, 62);
     } else if (!eigen.length) {

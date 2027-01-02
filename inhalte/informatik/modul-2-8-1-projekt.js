@@ -28,7 +28,7 @@ THEMEN.i281.kapitel.push(
           "<b>Abgeben:</b> die SVG-Datei, ein PNG mit durchsichtigem Hintergrund und deine Ausstellungstafel. Geachtet wird auf die Idee, auf saubere Technik, darauf, ob es auch klein funktioniert, und auf deine Begründung.",
         ],
       },
-      { art: "finde", titel: "Was würde Graf Ik sagen?", min: 3, info: "Zwei Motive für einen Abschluss. Klicke alles an, was am unteren misslungen ist.", bild: "bilder/informatik/i281-motivvergleich.svg", alt: "Oben eine goldene Glocke mit Doktorhut und der Zahl 2027, unten ein überladenes Quadrat mit vielen Hüten, Sternen und vier Zeilen Text",
+      { art: "finde", titel: "Was würde Graf Ik sagen?", min: 3, figur: F + "graf-oje.svg", info: "Zwei Motive für einen Abschluss. Klicke alles an, was am unteren misslungen ist.", bild: "bilder/informatik/i281-motivvergleich.svg", alt: "Oben eine goldene Glocke mit Doktorhut und der Zahl 2027, unten ein überladenes Quadrat mit vielen Hüten, Sternen und vier Zeilen Text",
         teile: [
           ["Es enthält viel zu viel Text.", "Klein gedruckt kann das niemand lesen."],
           ["Es zeigt Doktorhüte.", ""],
@@ -258,7 +258,7 @@ THEMEN.i281.kapitel.push(
           ],
         },
       },
-      { art: "check", titel: "Schätz dich selbst ein", min: 4, info: "Hake ab, was du jemandem erklären könntest. Der Rest steht auf dem Spickzettel.",
+      { art: "check", titel: "Schätz dich selbst ein", min: 4, figur: F + "ixel-jubelt.svg", info: "Hake ab, was du jemandem erklären könntest. Der Rest steht auf dem Spickzettel.",
         liste: [
           "den Unterschied zwischen Pixelgrafik und Vektorgrafik",
           "Dateigröße und ppi berechnen",

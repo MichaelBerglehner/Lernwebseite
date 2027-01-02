@@ -2073,7 +2073,7 @@ def _():
     return b + kuhnr(11, 96, 284, 0.86, fell=fell(11, 1))
 
 
-@teil("knoten", 520, 280)
+@teil("../informatik/i281-knoten", 520, 280)
 def _():
     """Kurve mit drei Knoten und ihren Griffen, zum Lesen in Stunde 8"""
     g = L("M60 230L90 90M190 60L330 180M460 70L420 200", 3, "#1766b0")
@@ -2371,17 +2371,10 @@ KOEPFE.update(
         # Zeichnung, linker Rand, oberer Rand, Breite
         "ixel": (lambda: ixel(0, 0), -62, -178, 124),
         "ektor": (lambda: ektor(0, 0), -66, -188, 132),
-        "graf": (lambda: graf(0, 0), -46, -202, 100),
-        "graf-froh": (lambda: graf(0, 0, 1, "froh"), -46, -202, 100),
-        "graf-oje": (lambda: graf(0, 0, 1, "entsetzt"), -46, -202, 100),
         "rgbaer": (lambda: rgbaer(0, 0), -54, -176, 108),
         "yak": (lambda: yak(0, 0), -62, -184, 124),
         "gams": (lambda: gams(0, 0), -106, -198, 110),
         "gans": (lambda: gans(0, 0), -86, -158, 92),
-        "fink": (lambda: fink(0, 0, bilder=False, schild=""), -72, -98, 84),
-        "geier": (lambda: geier(0, 0), -46, -152, 92),
-        "fuchs-tif": (lambda: fuchs281(0, 0), -48, -146, 96),
-        "bea": (lambda: bea281(0, 0, bahn=False), -72, -124, 92),
     }
 )
 

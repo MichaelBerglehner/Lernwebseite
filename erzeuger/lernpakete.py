@@ -42,7 +42,7 @@ MODULE = {
     "i251": "2.5.1 Meer Netz",
     "i261": "2.6.1 Pythia versteht dich",
     "i273": "2.7.3 Sitz, Platz, KI",
-    "i281": "2.8.1 Grafik",
+    "i281": "2.8.1 Das ist Kuhnst",
     "i283": "2.8.3 Sei kein Frosch",
     "i284": "2.8.4 Justina will zum Mond",
     "i285": "2.8.5 Vier im Bau",

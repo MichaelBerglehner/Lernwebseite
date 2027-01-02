@@ -167,7 +167,7 @@ THEMEN.i281.kapitel = [
           "Pixel geteilt durch Zoll ergibt ppi. Pixel geteilt durch ppi ergibt Zoll. Zoll mal ppi ergibt Pixel.",
         ],
       },
-      { art: "lies", titel: "Farbtiefe und Dateigröße", min: 3,
+      { art: "lies", titel: "Farbtiefe und Dateigröße", min: 3, figur: F + "ixel-zeigt.svg",
         text: [
           "Die <b>Farbtiefe</b> sagt, wie viele Bit für die Farbe eines Pixels gespeichert werden. Üblich sind <b>24 Bit</b>: 8 Bit für Rot, 8 für Grün, 8 für Blau. Damit gibt es rund 16,8 Millionen Farben.",
           "<b>So rechnest du die Größe ohne Kompression aus:</b> Breite mal Höhe mal Farbtiefe, dann durch 8. Das Ergebnis sind Byte.",
@@ -553,7 +553,7 @@ THEMEN.i281.kapitel = [
           "Der Pfeil ist in fast allen Programmen zum Auswählen da. Die Pipette saugt etwas auf: eine Farbe.",
         ],
       },
-      { art: "lies", titel: "Zwei Tasten, die du ständig brauchst", min: 2,
+      { art: "lies", titel: "Zwei Tasten, die du ständig brauchst", min: 2, figur: F + "ektor-zeigt.svg",
         text: [
           "<ul><li><b>Strg</b> macht gleichmäßig: Kreis statt Ellipse, Quadrat statt Rechteck. Beim Drehen geht es in 15°-Schritten, beim Verschieben genau waagrecht oder senkrecht.</li><li><b>Umschalt</b> zeichnet aus der Mitte heraus. Beim Auswählen nimmst du damit weitere Objekte dazu.</li></ul>",
           "Auf dem Tablet tippst du unten links auf die Knöpfe „Strg“ und „Umschalt“. Beide Tasten wirken auch in Inkscape und vielen anderen Programmen so.",
@@ -834,7 +834,7 @@ THEMEN.i281.kapitel = [
           {"k": "Alles wird eins", "t": "Wähle alles aus und klicke auf <b>Vereinigung</b>. Aus vier Teilen wird eine einzige Form.", "p": [{"deckung": "schluessel", "min": 0.88}, {"objekte": 1}], "zeig": ["r-pfad", "plus"]},
         ],
       },
-      { art: "lies", titel: "Das Kurvenwerkzeug", min: 2,
+      { art: "lies", titel: "Das Kurvenwerkzeug", min: 2, figur: F + "ektor-zeigt.svg",
         text: [
           "Mit dem Werkzeug <b>Kurve</b> setzt du Knoten für Knoten:",
           "<ul><li><b>Klick:</b> Du bekommst eine Ecke.</li><li><b>Klick und Ziehen:</b> Du bekommst eine Rundung. Die Richtung, in die du ziehst, ist die Richtung der Linie.</li><li><b>Klick auf den ersten Punkt:</b> Die Form wird geschlossen.</li><li><b>Enter oder Doppelklick:</b> Die Linie bleibt offen.</li></ul>",

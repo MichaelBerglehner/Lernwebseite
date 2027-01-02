@@ -62,6 +62,10 @@ Mit diesen Programmen hat Claude die Bilder, Arbeitsblätter, Excel-Dateien und 
 | `blaetter-2-6-1.py` | Pythias Spickzettel und das Planungsblatt fürs Projekt als PDF. Der Spickzettel liest `js/python/spickzettel.js`. Bricht ab, wenn etwas nicht auf die Seite passt. |
 | `bilder-2-7-3.py` | Modul 2.7.3: Kilian, Bello, Dr. Ferenz, der Professor und alle anderen aus der Hundeschule, der Übungsplatz mit 14 Geräten, Dinge für die Spiele, Zeichnungen zu den Erklärungen und Titelbilder. Braucht `bilder-2-3-1.py` als Baukasten. Mit Namen dahinter nur diese Bilder. |
 | `blaetter-2-7-3.py` | Spickzettel zu Modul 2.7.3 als PDF. Meldet, wenn etwas nicht auf die Seite passt. |
+| `bilder-2-8-1.py` | Modul 2.8.1: P. Ixel, V. Ektor, Graf Ik und alle anderen von der Pixelalm, die vierzehn Kühe mit ihren Mustern, Almabtrieb, Ebenen und Dinge für die Spiele, Titelbilder. Braucht `bilder-2-8-3.py` als Baukasten. Mit Namen dahinter nur diese Bilder. |
+| `bilder-2-8-1-vorschau.py` | Modul 2.8.1: die kleinen Bilder neben den Aufträgen für die Vektorwerkstatt und die Skizze der Kuh. Liest `inhalte/informatik/vorlagen-2-8-1.js`. |
+| `bilder-2-8-1-fotos.py` | Fotos und Montagen zum Üben in `bilder/werkstatt/` |
+| `blaetter-2-8-1.py` | Spickzettel und Skizzenblatt zu Modul 2.8.1 als PDF. Meldet, wenn etwas nicht auf die Seite passt. |
 | `bilder-2-8-3.py` | Modul 2.8.3: Paula und alle anderen vom Filmset, der See mit Seerosen und Leinwand, Standbilder aus den Klipps, Zeichnungen zu den Erklärungen, QR-Codes und Titelbilder. Braucht `bilder-2-3-1.py` als Baukasten. Mit Namen dahinter nur diese Bilder. |
 | `klang-2-8-3.py` | Modul 2.8.3: Stimmen, Geräusche und Musik, alles ausgerechnet. Schreibt auch `js/film/klangdaten.js`. Mit Namen dahinter nur diese Dateien. |
 | `klipps-2-8-3.py` | Modul 2.8.3: die zehn Klipps als MP4 für das Handy, mit `musik` dahinter die Musikstücke als Video. Vorher muss `klang-2-8-3.py` laufen. |
