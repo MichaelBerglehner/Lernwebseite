@@ -316,6 +316,54 @@
   font-size: 15px;
 }
 
+/* Schritte der Reihe nach */
+.ma-folge {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: schritt;
+}
+
+.ma-folge:empty {
+  display: none;
+}
+
+.ma-folge li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: fit-content;
+  padding: 4px 0;
+  counter-increment: schritt;
+}
+
+.ma-folge li::before {
+  content: counter(schritt);
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 1.75em;
+  height: 1.75em;
+  border: 3px solid var(--ink);
+  border-radius: 50%;
+  background: #ffe14d;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.ma-folge.ja li::before {
+  border-color: var(--ok);
+  background: #d9f2c4;
+}
+
+.ma-schritte [hidden] {
+  display: none;
+}
+
+.inhalt .ma-schritte button {
+  min-height: 46px;
+}
+
 /* ---------- Rückmeldung ---------- */
 .ma-echo:empty {
   display: none;
@@ -798,6 +846,13 @@ b.ham {
   }
 }
 
+/* Auf dem Handy so hoch wie nötig: Der Hinweis zu YouTube muss ganz zu sehen sein */
+@media (max-width: 600px) {
+  .ma-kino:not(.laeuft) .film-bild {
+    aspect-ratio: auto;
+  }
+}
+
 /* ---------- Hefteintrag ---------- */
 .ma-heft {
   width: 100%;
@@ -842,13 +897,27 @@ b.ham {
   background: #ffffffd9;
 }
 
-.ma-bsp {
+.ma-bsp,
+.ma-blatt > .zl + .ma-kasten {
   margin-top: 12px;
 }
 
 .ma-blatt > .zl,
 .ma-heftbild {
   margin-top: 12px;
+}
+
+/* Zeichnung links, Beschreibung rechts daneben */
+.ma-neben {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 232px), 1fr));
+  gap: 0 22px;
+  align-items: start;
+  margin-top: 12px;
+}
+
+.ma-neben > div > :first-child {
+  margin-top: 0;
 }
 
 /* Zugedeckte Zeilen behalten ihren Platz, damit beim Aufdecken nichts springt */

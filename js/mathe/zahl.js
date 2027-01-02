@@ -8,6 +8,9 @@
                      MZ.fest(text, 20) lässt auch längere Rechnungen in einer Zeile
    MZ.gleich([...])  verbindet die Schritte einer Rechnung mit =. Umgebrochen wird nur vor einem Gleichheitszeichen
    MZ.eine(e)        für ein Kästchen mit einer einzigen Ziffer: die zuletzt getippte
+   MZ.figur("deka")  Bild der Figur neben einer Aufgabe. Jede Klasse kann eigene haben: MZ.figur.tausch[8] = { deka: "Pfad" }
+   MZ.rahmen(el)     Lage auf dem Bildschirm, { left, top, width, height } passend zu e.clientX. Immer statt
+                     getBoundingClientRect nehmen, denn folien.js verkleinert volle Seiten
    MZ.STELLEN        alle Stellen von den Einern bis zu den Billionen: [Abkürzung, Name, „auf Tausender“] */
 const MZ = (() => {
   const z = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
@@ -91,7 +94,7 @@ const MZ = (() => {
   ];
 
   // Was beim Umbrechen zusammenbleibt: große Zahlen wie 15 000, Zahl und Einheit wie 100 €, 3-mal, ggT(12; 18), das Gleichheitszeichen
-  // mit der Zahl dahinter und kurze Rechnungen wie 4 · 17 · 25, auch mit Hochzahlen. Längere Rechnungen dürfen umbrechen.
+  // mit der Zahl dahinter, Maße wie c = 5 cm und kurze Rechnungen wie 4 · 17 · 25, auch mit Hochzahlen. Längere Rechnungen dürfen umbrechen.
   // In der Frage ist mehr Platz: bis = 20. Solange gesucht wird, stehen \ue000 und \ue001 für <sup> und </sup>.
   const ZAHL = "[([]*\\d[\\d\u00a0]*(?:\ue000\\d+\ue001|[)\\]])*";
   const RECHNUNG = new RegExp(`${ZAHL}(?: [+−·:] ${ZAHL})+`, "g");
@@ -107,6 +110,7 @@ const MZ = (() => {
                 r.replace(/[\ue000\ue001]/g, "").length <= bis ? r.replace(/ /g, "\u00a0") : r,
               )
               .replace(/([\d\ue001]) (?=(?:€|km|cm|m|kg|g|l|Uhr)(?![\wäöü]))/g, "$1\u00a0")
+              .replace(/(^|[\s(„])([a-zα-ω]|∢[A-Z]{3}) = (?=[\d−?])/g, "$1$2\u00a0=\u00a0") // c = 5
               .replace(/= (?=[\d([?])/g, "=\u00a0")
               .replace(/(?:ggT|kgV)\([\d; ]+\)/g, t => t.replace(/ /g, "\u00a0"))
               .replace(/\d+-mal/g, '<span class="ma-fest">$&</span>'),
@@ -127,7 +131,48 @@ const MZ = (() => {
   const quer = n => [...String(n)].reduce((s, c) => s + +c, 0);
   const runde = (n, s) => Math.floor((n + 10 ** s / 2) / 10 ** s) * 10 ** s; // s = 2 heißt auf Hunderter
 
-  return { z, aus, misch, bis, de, lies, wort, STELLEN, fest, gleich, eine, ziffer, quer, runde };
+  // Die Crew aus Klasse 5. Andere Klassen tauschen sie aus
+  const figur = n => {
+    const T = figur.tausch[parseInt(location.hash.slice(1))];
+    return T?.[n] || `bilder/mathe/figuren/${n}.svg`;
+  };
+  figur.tausch = {};
+
+  // In älteren Safari-Versionen sind die Werte von getBoundingClientRect durch den zoom aller Elemente darüber geteilt, die
+  // Koordinaten von Finger und Maus aber nicht. Ein Kästchen mit halbem zoom zeigt, wie dieser Browser rechnet.
+  let alt = null;
+  const rahmen = el => {
+    if (alt == null) {
+      const d = document.createElement("div");
+      d.style.cssText = "position:absolute;width:100px;zoom:.5";
+      document.body.append(d);
+      alt = d.getBoundingClientRect().width > 75;
+      d.remove();
+    }
+    const r = el.getBoundingClientRect();
+    let k = 1;
+    if (alt) for (let e = el; e; e = e.parentElement) k *= +getComputedStyle(e).zoom || 1;
+    return { left: r.left * k, top: r.top * k, width: r.width * k, height: r.height * k };
+  };
+
+  return {
+    rahmen,
+    figur,
+    z,
+    aus,
+    misch,
+    bis,
+    de,
+    lies,
+    wort,
+    STELLEN,
+    fest,
+    gleich,
+    eine,
+    ziffer,
+    quer,
+    runde,
+  };
 })();
 
 if (typeof module != "undefined") module.exports = MZ;

@@ -119,7 +119,7 @@ const STRAHL = (() => {
       zeig(still);
     };
     const maus = e => {
-      const k = svg.getBoundingClientRect();
+      const k = MZ.rahmen(svg);
       setze(lies(((e.clientX - k.left) / k.width) * W));
     };
     let zieht = false;

@@ -1,0 +1,80 @@
+/* Übersicht „Dreiecke und Vierecke“ in Klasse 8: die Bühne aus einzelnen Teilen. Das Programm dazu ist js/mathe/buehne.js,
+   der Rest der Übersicht steht in mathe-reise.css. */
+.mb-bild {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 1200 / 470;
+  border-bottom: 3px solid var(--ink);
+  background: #5b6aa3;
+}
+.mb-bild img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+/* Was noch nicht steht, ist nur als blasser Plan zu sehen */
+.mb-bild img:not(.da, :first-child) {
+  opacity: 0.16;
+  filter: grayscale(1);
+}
+.mb-stand {
+  display: grid;
+  gap: 8px;
+  justify-items: start;
+  padding: 14px 18px;
+  border-radius: 14px;
+  background: #fff6d6;
+}
+.mb-stand p {
+  max-width: none;
+}
+.mb-stand a {
+  display: inline-block;
+  padding: 9px 18px;
+  border-radius: 10px;
+  background: var(--fach);
+  color: #fff;
+  font-weight: 700;
+  text-decoration: none;
+}
+.mb-stand a:hover {
+  background: var(--ink);
+}
+.klasse8 .themen + .mr-hier {
+  margin-top: 34px;
+}
+.mb-neu {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  max-width: none;
+}
+.mb-neu img {
+  flex: none;
+  width: 58px;
+  height: 58px;
+  object-fit: contain;
+}
+
+/* Lampen statt Bojen: Jede richtige Antwort bringt eine zum Leuchten */
+.klasse8 .ma-bojen i {
+  width: 27px;
+  height: 27px;
+  border-radius: 50%;
+}
+.klasse8 .ma-bojen .an {
+  background: radial-gradient(#fff6c4 12%, #ffd21f 58%);
+  box-shadow: 0 0 0 4px #ffe98a;
+}
+.klasse8 .ma-bojen {
+  gap: 11px;
+}
+
+/* Kleiner Bildschirm: Die Bühne bleibt groß genug, die Ränder fallen weg */
+@media (max-width: 700px) {
+  .mb-bild {
+    aspect-ratio: 1.75;
+  }
+}

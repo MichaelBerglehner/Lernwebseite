@@ -1,6 +1,6 @@
 # Prüft alle Aufgaben beider Fächer in der Seitenansicht: leere und falsche Antworten, richtige Lösung, Pfeile, Schlösser, Berg
 # Nur ein Modul: NUR=i211 python3 tests/alle-aufgaben.py
-# „Natürliche Zahlen“ in Mathematik 5 prüft mathe-5-nat.py
+# „Natürliche Zahlen“ in Mathematik 5 prüft mathe-5-nat.py, „Dreiecke und Vierecke“ in Klasse 8 II/III mathe-8-dv.py
 # Die Werkzeuge von Modul 1.3 prüft modul-1-3.py, die Spiele der Module 1.5 und 1.8 prüfen modul-1-5.py und modul-1-8.py, die der Module 1.4, 1.6 und 1.9 geschichten.py, die aller Module ab 2.1.1 modul-2-1-1.py, modul-2-2-1.py, modul-2-2-2.py und so weiter
 import os
 from seite import *
@@ -12,7 +12,7 @@ with sync_playwright() as p:
         g=b.new_page(viewport={'width':1366,'height':650});g.route('https://**',lambda r:r.abort());er=[];g.on('pageerror',lambda e:er.append(str(e)));g.goto(U+f+'.html');g.wait_for_timeout(200);g.evaluate('void (window.LOESE17='+open(SEITE+'tests/loese-1-7.js',encoding='utf-8').read().split('\n',1)[1]+')')
         r=g.evaluate('''async NUR=>{const w=()=>new Promise(r=>setTimeout(r,2)),bad=[],erledigt=new Set;let n=0,seiten=0,kacheln=0;const da=()=>document.querySelector('.folie:not([hidden])'),vor=()=>document.querySelector('.vor');
         const L=/\\[\\[(.*?)\\]\\]/g;
-        for(const k in KLASSEN)for(const x of KLASSEN[k]){const i=Array.isArray(x)?x[0]:x;if(THEMEN[i].zu||NUR&&i!=NUR)continue;if(i=='nat')continue;for(const c of (THEMEN[i].kapitel?.map((_,j)=>j+1)||[0])){
+        for(const k in KLASSEN)for(const x of KLASSEN[k]){const i=Array.isArray(x)?x[0]:x;if(THEMEN[i].zu||NUR&&i!=NUR)continue;if(i=='nat'||i=='dv8')continue;for(const c of (THEMEN[i].kapitel?.map((_,j)=>j+1)||[0])){
           const T=c?THEMEN[i].kapitel[c-1]:THEMEN[i],ort=k+'-'+i+(c?'-'+c:'');location.hash=ort;await w();await w();kacheln++;
           const F=document.querySelectorAll('.folie').length;if(!F){bad.push([ort,'keine Seiten']);continue}
           for(let j=0;j<F;j++){seiten++;const e=da(),h=location.hash.split('/')[1]||'start',art=[...e.classList].find(z=>/^f-/.test(z)).slice(2),m=[ort,h];

@@ -271,6 +271,8 @@
     const c = h[1] - 1;
     const T = i >= 0 && THEMEN[h[0]];
     if (T?.zu) return location.replace(T.zu);
+    // Große Lernbereiche holen ihre Dateien erst jetzt (js/mathe/laden.js)
+    if (T?.laden) return T.laden(() => zeige(e));
     FOLIEN.weg();
     if (T?.kapitel) {
       if (T.kapitel[c]) {

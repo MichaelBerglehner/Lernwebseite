@@ -12,10 +12,12 @@
      h    Tipp nach dem ersten Fehler
      x    typische Fehler: [[falsche Antwort, Tipp], ...]. Beides darf auch eine Funktion der Antwort sein.
      l    Lösungsweg
+     versuche   Zahl der Versuche, sonst sind es zwei
 
    So läuft es: Beim ersten Fehler kommt ein Tipp, beim zweiten die Lösung mit Rechenweg, danach gibt es neue Zahlen.
    Stehen nur zwei Antworten zur Wahl, kommt die Lösung gleich.
-   Fünf richtige Antworten füllen die fünf Bojen, dann ist die Stufe geschafft.
+   Fünf richtige Antworten füllen die fünf Bojen, dann ist die Stufe geschafft. Bei Übungen, die länger dauern, genügen
+   weniger: TRAINING.neu("d8-sss", { ziel: 3, ... }).
 
    Schritte in den Inhalten:
      { art: "training", was: "runden", titel, info }               Übung mit drei Stufen
@@ -23,27 +25,30 @@
                                                                    kommen aus js/spiele/aufgaben.js.
    Selbsttest und Übungszirkel am Ende eines Abschnitts stehen in ankerplatz.js.
 
-   TRAINING.stand ist { runden: [5, 2, 0] }: richtige Antworten je Stufe, höchstens 5. Nach jeder Änderung gibt es das
-   Ereignis "uebung". Das nutzt die Seekarte (reise.js). */
+   TRAINING.stand ist { runden: [5, 2, 0] }: richtige Antworten je Stufe, höchstens 5. TRAINING.sterne("runden") ist die
+   Zahl der geschafften Stufen. Nach jeder Änderung gibt es das Ereignis "uebung". Das nutzt die Übersicht (reise.js). */
 const TRAINING = (() => {
-  const { de, lies, misch, aus, fest } = MZ;
-  const ZIEL = 5;
+  const { de, lies, misch, aus, fest, figur } = MZ;
   const UEBUNGEN = {};
   const stand = {};
   const STUFEN = ["Grundlage", "Sicher", "Profi"];
-  const F = "bilder/mathe/figuren/";
   const LOB = ["Richtig!", "Stimmt!", "Genau!", "Volltreffer!", "Passt!", "Sauber!"];
 
   const neu = (id, o) => {
     UEBUNGEN[id] = o;
   };
   const standVon = id => (stand[id] = stand[id] || [0, 0, 0]);
+  const zielVon = id => UEBUNGEN[id]?.ziel || 5;
+  const sterne = id => standVon(id).filter(n => n >= zielVon(id)).length;
 
   /* ---------- Antwortfelder ----------
      html(t)               Aussehen
      an(el, t, pruef)      Knöpfe verbinden. pruef(richtig?, Wert). Mit null statt richtig? kommt nur ein Hinweis.
      zeig(el, t, wert)     nach einem Fehler markieren, was falsch ist
      tipp(el, wert)        eigener Tipp statt h und x, falls das Feld mehr weiß
+     hilfe(el)             Text hinter dem Hilfe-Knopf statt h
+     muster(t)             gelöstes Beispiel hinter dem Hilfe-Knopf statt Zeichnung und l
+     still                 true: Das Feld erklärt Fehler selbst, unter der Aufgabe steht dann nichts
      loese(el, t)          Lösung eintragen */
   const ZAHLFEHLER = "Schreib nur Ziffern, zum Beispiel 4700 oder 47 000.";
   const KNOPF = '<button type="submit">Prüfen</button>';
@@ -97,6 +102,93 @@ const TRAINING = (() => {
         const i = el.querySelector("input");
         if (i.classList.contains("nein") || !i.value) i.value = de(t.a);
         i.className = "ja";
+      },
+    },
+
+    // Alles, was antworten.js versteht: Kommazahl, Bruch, Punkt, Term, mehrere Zahlen. a zum Beispiel 4.5, "(3|-1)" oder
+    // "term:180-x". Mit von und bis zählt jede Zahl dazwischen, zum Beispiel beim Messen.
+    antwort: {
+      html: t =>
+        `<form class="ma-form"><input type="text"${typeof t.a == "number" ? ' inputmode="decimal"' : ""} autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Deine Antwort">${t.e ? `<span class="einheit">${t.e}</span>` : ""}${KNOPF}</form>`,
+      an(el, t, pruef) {
+        const i = el.querySelector("input");
+        el.querySelector("form").onsubmit = e => {
+          e.preventDefault();
+          if (!i.value.trim()) return pruef(null, "Schreib zuerst deine Antwort hinein.");
+          if (typeof t.a == "number") {
+            const Z = ANTWORT.zahlen(i.value).map(z => z.v);
+            if (!Z.length) return pruef(null, "Schreib eine Zahl, zum Beispiel 4,5");
+            if (t.von != null)
+              return pruef(
+                Z.some(z => z >= t.von && z <= t.bis),
+                Z[0],
+              );
+            return pruef(ANTWORT.passt(i.value, t.a).ok, Z[0]);
+          }
+          const r = ANTWORT.passt(i.value, t.a);
+          if (!r.ok && /^(Das kann ich nicht lesen|Schreib zwei|Trenne)/.test(r.m || ""))
+            return pruef(null, r.m);
+          el.hinweis = r.ok ? "" : r.m;
+          pruef(r.ok, i.value);
+        };
+        i.oninput = () => i.classList.remove("nein");
+      },
+      tipp: el => el.hinweis || undefined,
+      zeig: el => FELDER.zahl.zeig(el),
+      loese(el, t) {
+        const i = el.querySelector("input");
+        if (t.von == null || i.classList.contains("nein") || !i.value)
+          i.value = ANTWORT.loesung(t.a).replace(/<[^>]*>/g, "");
+        i.className = "ja";
+      },
+    },
+
+    // Schritte in die richtige Reihenfolge bringen: s ist [[Text, nach], ...] in der richtigen Reihenfolge. nach sind die
+    // Nummern der Schritte, die vorher kommen müssen, sonst gilt genau diese Reihenfolge. falsch: Texte, die nicht dazugehören
+    folge: {
+      html: t => {
+        const L = misch([...t.s.keys(), ...(t.falsch || []).map((_, i) => -1 - i)]);
+        const text = i => (i < 0 ? t.falsch[-1 - i] : t.s[i][0]);
+        return `<ol class="ma-folge" aria-live="polite"></ol><div class="ma-wahl ma-schritte">${L.map(i => `<button type="button" data-i="${i}">${text(i)}</button>`).join("")}</div><p class="ma-zurueck"><button type="button" class="hell" disabled>Letzten zurücknehmen</button></p>`;
+      },
+      an(el, t, pruef) {
+        const R = [];
+        const B = [...el.querySelectorAll("[data-i]")];
+        const liste = el.querySelector(".ma-folge");
+        const zurueck = el.querySelector(".ma-zurueck button");
+        const zeig = () => {
+          liste.innerHTML = R.map(i => `<li>${t.s[i][0]}</li>`).join("");
+          B.forEach(b => (b.hidden = R.includes(+b.dataset.i)));
+          zurueck.disabled = !R.length;
+          dispatchEvent(new Event("resize"));
+        };
+        // Darf der Schritt i jetzt kommen?
+        const darf = i => i >= 0 && (t.s[i][1] || [...Array(i).keys()]).every(v => R.includes(v));
+        B.forEach(
+          b =>
+            (b.onclick = () => {
+              const i = +b.dataset.i;
+              B.forEach(x => x.classList.remove("nein"));
+              if (!darf(i)) return pruef(false, i);
+              R.push(i);
+              zeig();
+              if (R.length == t.s.length) pruef(true, R);
+            }),
+        );
+        zurueck.onclick = () => {
+          R.pop();
+          zeig();
+        };
+        el.ordne = () => {
+          R.splice(0, R.length, ...t.s.keys());
+          zeig();
+        };
+      },
+      zeig: (el, t, i) => el.querySelector(`[data-i="${i}"]`)?.classList.add("nein"),
+      loese(el) {
+        el.ordne();
+        el.querySelectorAll(".ma-schritte, .ma-zurueck").forEach(x => (x.hidden = true));
+        el.querySelector(".ma-folge").classList.add("ja");
       },
     },
 
@@ -382,11 +474,10 @@ const TRAINING = (() => {
     return !x ? t.h : typeof x[1] == "function" ? x[1](w) : x[1];
   };
 
-  const bojen = (L, n = ZIEL) =>
-    Array.from({ length: n }, (_, i) => `<i class="${L[i] || ""}"></i>`).join("");
+  const bojen = (L, n) => Array.from({ length: n }, (_, i) => `<i class="${L[i] || ""}"></i>`).join("");
 
   const sprich = (wer, text, knopf = "", klasse = "") =>
-    `<div class="ma-rueck ${klasse}"><img src="${F}${wer}.svg" alt=""><div><div>${text}</div>${knopf}</div></div>`;
+    `<div class="ma-rueck ${klasse}"><img src="${figur(wer)}" alt=""><div><div>${text}</div>${knopf}</div></div>`;
 
   /* ---------- Eine Aufgabe stellen ----------
      ort     Element für die Aufgabe
@@ -406,6 +497,7 @@ const TRAINING = (() => {
     };
     const schluss = (gut, h) => {
       zu = true;
+      el.querySelector("[data-echo]")?.append(echo); // zum Beispiel neben der Zeichnung auf dem Zeichenbrett
       f.loese(el, t);
       sperre(el);
       el.griff?.fest();
@@ -427,6 +519,7 @@ const TRAINING = (() => {
       }
       v++;
       f.zeig(el, t, w);
+      if (f.still && v < versuche) return sag("");
       if (v >= versuche) {
         return schluss(
           false,
@@ -460,7 +553,11 @@ const TRAINING = (() => {
   const einmal = t => antworten(t)?.length == 2;
   // Zwei Aufgaben mit denselben Antworten in anderer Reihenfolge sind auch dieselbe
   const kennung = t =>
-    frageKurz(t) + (t.b || "") + [...(t.w || [])].sort().join() + [t.z, t.m, t.d, t.kx, t.ky].join();
+    frageKurz(t) +
+    (t.b || "") +
+    [...(t.w || [])].sort().join() +
+    [t.z, t.m, t.d, t.kx, t.ky].join() +
+    (t.brett ? JSON.stringify(t.brett.stuecke) : "");
 
   /* ---------- Übung mit drei Stufen ---------- */
   const KASTEN = `<div class="ma-training"><div class="ma-kopf"><div class="ma-stufen" role="group" aria-label="Stufe">${STUFEN.map((n, i) => `<button type="button" aria-pressed="false"><i>${"★".repeat(i + 1)}</i>${n}</button>`).join("")}</div><p class="ma-bojen" role="img"></p></div><div class="ma-aufgabe"></div></div>`;
@@ -470,6 +567,7 @@ const TRAINING = (() => {
     const id = s.was;
     const U = UEBUNGEN[id];
     const S = standVon(id);
+    const ZIEL = zielVon(id);
     const ort = wurzel.querySelector(".ma-aufgabe");
     let stufe =
       s.stufe ??
@@ -487,13 +585,13 @@ const TRAINING = (() => {
         b.classList.toggle("voll", S[i] >= ZIEL);
       });
       const b = wurzel.querySelector(".ma-bojen");
-      b.innerHTML = bojen(Array(S[stufe]).fill("an"));
+      b.innerHTML = bojen(Array(S[stufe]).fill("an"), ZIEL);
       b.setAttribute("aria-label", `${S[stufe]} von ${ZIEL} richtig`);
     };
 
     const geschafft = () => {
       const noch = stufe < 2;
-      ort.innerHTML = `<div class="ma-stufe-voll"><img src="${F}${aus(["alba-jubelt", "deka-jubelt", "ham-jubelt"])}.svg" alt=""><div><p class="gross-text"><b>Fünf richtige! Stufe ${"★".repeat(stufe + 1)} ist geschafft.</b></p><p>${noch ? `Traust du dich an ${"★".repeat(stufe + 2)}? Oder geh mit dem Pfeil zur nächsten Seite.` : "Mehr geht hier nicht. Der Pfeil bringt dich zur nächsten Seite."}</p><p class="knoepfe">${noch ? `<button type="button" class="ma-weiter" data-h>Weiter mit ${"★".repeat(stufe + 2)}</button>` : ""}<button type="button" class="hell" data-m>Noch mehr üben</button></p></div></div>`;
+      ort.innerHTML = `<div class="ma-stufe-voll"><img src="${figur(aus(["alba-jubelt", "deka-jubelt", "ham-jubelt"]))}" alt=""><div><p class="gross-text"><b>${ZIEL == 3 ? "Drei" : "Fünf"} richtige! Stufe ${"★".repeat(stufe + 1)} ist geschafft.</b></p><p>${noch ? `Traust du dich an ${"★".repeat(stufe + 2)}? Oder geh mit dem Pfeil zur nächsten Seite.` : "Mehr geht hier nicht. Der Pfeil bringt dich zur nächsten Seite."}</p><p class="knoepfe">${noch ? `<button type="button" class="ma-weiter" data-h>Weiter mit ${"★".repeat(stufe + 2)}</button>` : ""}<button type="button" class="hell" data-m>Noch mehr üben</button></p></div></div>`;
       ort.querySelector("[data-h]")?.addEventListener("click", () => waehle(stufe + 1));
       ort.querySelector("[data-m]").onclick = naechste;
       ort.querySelector("button").focus({ preventScroll: true });
@@ -505,7 +603,7 @@ const TRAINING = (() => {
       t = MZ.bis(U.stufen[stufe], x => kennung(x) != letzte);
       letzte = kennung(t);
       stelle(ort, t, {
-        versuche: einmal(t) ? 1 : 2, // bei zwei Antworten wäre die zweite geschenkt
+        versuche: t.versuche || (einmal(t) ? 1 : 2), // bei zwei Antworten wäre die zweite geschenkt
         weiter: () => (S[stufe] >= ZIEL && ort.dataset.voll ? geschafft() : naechste()),
         fertig(ok) {
           delete ort.dataset.voll;
@@ -550,13 +648,13 @@ const TRAINING = (() => {
 
     wurzel.querySelectorAll(".ma-stufen button").forEach((b, i) => (b.onclick = () => waehle(i)));
     wurzel.aufgabe = () => t; // für die Tests
-    wurzel.tipp = () => t.h;
+    wurzel.tipp = () => feld(t).hilfe?.(ort.querySelector(".ma-antwort")) ?? t.h;
     // Ein anderes Beispiel dieser Stufe mit Zeichnung und Lösung, schmal genug für die Spalte links
     wurzel.beispiel = () =>
       STRAHL.klein(() => {
         const x = MZ.bis(U.stufen[stufe], x => x.l && kennung(x) != letzte);
-        const bild =
-          x.b || feld(x).bild?.(x) || (x.s ? STRAHL.bild({ ...x.s, marken: [[x.a, "hier"]] }) : "");
+        if (feld(x).muster) return `<b>Beispiel:</b> ${feld(x).muster(x)}`;
+        const bild = x.b || (x.s ? STRAHL.bild({ ...x.s, marken: [[x.a, "hier"]] }) : "");
         return `<b>Beispiel:</b> ${fest(frageKurz(x), 20)}${bild ? `<div class="ma-bild">${bild}</div>` : "<br>"}${Array.isArray(x.d) ? x.a.map(de).join(" &lt; ") + "<br>" : ""}${fest(x.l)}`;
       });
     // Erst beim Öffnen eine Aufgabe ziehen, dann passt die Größe
@@ -581,7 +679,7 @@ const TRAINING = (() => {
       if (R.length == L.length) {
         const n = R.filter(r => r == "an").length;
         gut();
-        ort.innerHTML = `<div class="ma-stufe-voll"><img src="${F}${n > 3 ? "alba-jubelt" : n > 1 ? "deka" : "ham-ups"}.svg" alt=""><div><p class="gross-text"><b>${n} von ${L.length} richtig.</b></p><p>${n == L.length ? "Alles aufgewärmt, Leinen los!" : n > 2 ? "Gut aufgewärmt. Weiter geht es mit dem Pfeil." : "Macht nichts, dafür ist Aufwärmen da. Noch eine Runde?"}</p><p class="knoepfe"><button type="button" class="hell">Noch eine Runde</button></p></div></div>`;
+        ort.innerHTML = `<div class="ma-stufe-voll"><img src="${figur(n > 3 ? "alba-jubelt" : n > 1 ? "deka" : "ham-ups")}" alt=""><div><p class="gross-text"><b>${n} von ${L.length} richtig.</b></p><p>${n == L.length ? "Alles aufgewärmt, es kann losgehen!" : n > 2 ? "Gut aufgewärmt. Weiter geht es mit dem Pfeil." : "Macht nichts, dafür ist Aufwärmen da. Noch eine Runde?"}</p><p class="knoepfe"><button type="button" class="hell">Noch eine Runde</button></p></div></div>`;
         ort.querySelector("button").onclick = start;
         return dispatchEvent(new Event("resize"));
       }
@@ -632,5 +730,5 @@ const TRAINING = (() => {
     tipps: () => [TIPPS[0]],
   });
 
-  return { neu, UEBUNGEN, FELDER, stand, standVon, ZIEL, KASTEN, TIPPS, stelle, uebe, bojen };
+  return { neu, UEBUNGEN, FELDER, stand, standVon, zielVon, sterne, KASTEN, TIPPS, stelle, uebe, bojen };
 })();

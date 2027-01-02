@@ -153,9 +153,22 @@ Pythia versteht echtes Python, aber ohne Installation und ohne Internet: Alles h
 | `entdecken-5-nat.js`, `entdecken-5-nat-folgen.js`, `entdecken-5-nat-systeme.js`, `entdecken-5-nat-strich.js`, `entdecken-5-nat-punkt.js`, `entdecken-5-nat-hoch.js`, `entdecken-5-nat-kombi.js`, `entdecken-5-nat-teiler.js` | die Werkstätten zu „Natürliche Zahlen“, zum Beispiel Muscheln packen, das Zählwerk drehen, Lampen schalten, Kisten zum Abziehen öffnen, gegen den Taschenrechner antreten, ein Palmenfeld zerschneiden, Papier falten, ein Zahlenschloss durchprobieren oder Primzahlen aus der Hundertertafel sieben |
 | `jahrgangsstufentest.js` | Seite „Jahrgangsstufentest“: Termin, Notenschlüssel, echte Tests mit Fehlerliste und Erklärungen |
 | `videofenster.js` | Fenster mit einem oder mehreren Videos. YouTube wird erst nach einem Klick geladen, „Zurück“ schließt das Fenster |
-| `reise.js` | die Seekarte über den Kacheln: Inseln, Schiff, Sterne, ein Knopf für jede Stunde, Merken im Browser |
+| `reise.js` | die Seekarte über den Kacheln: Inseln, Schiff, Sterne, ein Knopf für jede Stunde, Merken im Browser. Geht auch ohne Seekarte, mit eigenem Bild und Gruppen von Kacheln |
+| `laden.js` | holt die Dateien eines großen Lernbereichs erst, wenn ihn jemand öffnet. `PAKETE` sagt, welche das sind |
+| `buehne.js` | Übersicht zu „Dreiecke und Vierecke“ in Klasse 8: eine Bühne aus vierzehn Teilen, die mit den Sternen wächst. Dazu die Bilder neben den Sprechblasen |
+| `geo.js` | ebene Geometrie: rechnet Dreiecke aus beliebigen Stücken aus, Schnittpunkte, Spiegelbilder, und zeichnet Figuren mit Maßen und Winkeln. Kommt beim Rechnen ohne Webseite aus |
+| `brett.js` | Zeichenbrett zum Konstruieren: Maß antippen, Punkt antippen, und der Kreis oder Schenkel entsteht. Schreibt die Konstruktionsbeschreibung mit und sagt, warum ein Schritt nicht passt |
+| `szene.js` | bewegliche Zeichnungen für die Werkstätten: Punkte zum Ziehen, Schieberegler, kurze Bewegungen |
+| `uebungen-8-dreiecke.js` | die Übungen zu Dreiecken in Klasse 8, von der Dreiecksungleichung bis zum Maßstab |
+| `entdecken-8-dreiecke.js` | die Werkstätten dazu: Stangen zusammenbauen, Stehleiter, Schablone, Funkgerät, Kamerakran, Scheinwerfer und das Seil am schiefen Mast |
 
 **Mehrere Stunden in einer Kachel:** In den Inhalten statt `schritte` eine Liste `stunden: [{ titel, start, material, lehrer, schritte }, ...]` angeben. Jede Stunde bekommt einen Knopf auf der Kachel und eine eigene Adresse, zum Beispiel `mathe.html#5-nat-6-2`. Das geht auch mit zehn Stunden.
+
+**Großer Lernbereich, eigene Dateien:** In `laden.js` bei `PAKETE` das Kürzel mit seinen Dateien eintragen, die Inhalte zuletzt. Bis sie geladen sind, und wenn das nicht klappt, zeigt die Seite den kurzen Inhalt aus `klasse-….js`.
+
+**Konstruieren:** Eine Aufgabe auf dem Zeichenbrett heißt `{ art: "brett", brett: { stuecke: { c: 6, α: 50, b: 4 } } }`. Mehr braucht es bei Dreiecken nicht. Alles andere steht oben in `brett.js`. Ein fertiges Bild für den Hefteintrag liefert `BRETT.bildchen(...)`.
+
+**Finger und Maus:** Für die Stelle unter dem Finger immer `MZ.rahmen(el)` nehmen, nie `getBoundingClientRect`. Ältere Safari-Versionen auf dem iPad rechnen in verkleinerten Seiten anders.
 
 **Hefteintrag, Video oder mehr Übung?** Nicht jede Stunde hat alles. Einen Hefteintrag gibt es dort, wo im Schulbuch ein Merkkasten steht. Gehört der Eintrag zu zwei Kacheln, steht bei der anderen `eintrag: 2`, also die Nummer der Kachel, in der er zu finden ist. Von den Übungen aus führt dann ein Knopf dorthin. Gilt das nur für eine Übung, steht `eintrag` bei diesem Schritt.
 
@@ -420,5 +433,7 @@ Die Produktakte funktioniert wie die Projektmappe aus Modul 2.8.5, nur gehört s
 ## Gut zu wissen
 
 - Die Seiten laden die Dateien in einer festen Reihenfolge, sie steht unten in jeder HTML-Datei.
-- Hinter jedem Namen steht dort eine Versionsnummer, zum Beispiel `?v=101`. Zählt man sie überall hoch, holen sich alle Browser sofort die neue Fassung. Ohne das dauert es bis zu zehn Minuten.
+- Hinter jedem Namen steht dort eine Versionsnummer, zum Beispiel `?v=102`. Zählt man sie überall hoch, holen sich alle Browser sofort die neue Fassung. Ohne das dauert es bis zu zehn Minuten.
+- Nichts wird verschickt. Auf dem Gerät speichern nur der Tippberg (Spielstand), die Linie 1.7 (Stempel), der Ardubot-Führerschein (Felder, Sterne, Programme), das Studio GBR (Aufträge, Tempo, Sterne), die Pixakothek (Bilder, Spuren), das Café Kabelsalat (Teile, Farben), die Vogelpost, die Bienen-AG, der Dschungel, die Murmelbahn, das Murmelrennen, das Erfinderwerk, die Weltraum-AG und der Bau (Stunden), die Eisdiele (Stunden, bestes Tempo), die Reptilienstation und die Python-Werkstatt (Sterne, Käfer, Programme, Projekt) die Seekarte und die Bühne in Mathematik (Sterne) und das Üben für die Mathematikprüfung (Fahnen) etwas, und auch das nur, wenn man das Häkchen dafür setzt. Mit dem Häkchen merkt sich `lernen/lernstand.js` auch angefangene Stunden. Steckt ein Modul in einem Lernpaket, geht der Stand an den ByCS-Kurs, und auf dem Gerät bleibt nichts. Videos von YouTube laden erst nach einem Klick.
+- Hinter jedem Namen steht dort eine Versionsnummer, zum Beispiel `?v=102`. Zählt man sie überall hoch, holen sich alle Browser sofort die neue Fassung. Ohne das dauert es bis zu zehn Minuten.
 - Nichts wird verschickt. Auf dem Gerät speichern nur der Tippberg (Spielstand), die Linie 1.7 (Stempel), der Ardubot-Führerschein (Felder, Sterne, Programme), das Studio GBR (Aufträge, Tempo, Sterne), die Pixakothek (Bilder, Spuren), das Café Kabelsalat (Teile, Farben), die Vogelpost, die Bienen-AG, der Dschungel, die Murmelbahn, das Murmelrennen, das Erfinderwerk, die Weltraum-AG und der Bau (Stunden), die Eisdiele (Stunden, bestes Tempo), die Reptilienstation und die Python-Werkstatt (Sterne, Käfer, Programme, Projekt) die Seekarte in Mathematik (Sterne) und das Üben für die Mathematikprüfung (Fahnen) etwas, und auch das nur, wenn man das Häkchen dafür setzt. Mit dem Häkchen merkt sich `lernen/lernstand.js` auch angefangene Stunden. Steckt ein Modul in einem Lernpaket, geht der Stand an den ByCS-Kurs, und auf dem Gerät bleibt nichts. Videos von YouTube laden erst nach einem Klick.

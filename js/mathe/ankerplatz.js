@@ -7,14 +7,15 @@
      { art: "zirkel", titel, info, gruppen: [["Runden und Schätzen", ["runden", "raster", ...]], ...] }
          Alle Übungen eines Abschnitts auf einer Seite, mit ihren Sternen. Wer eine antippt, übt gleich hier.
 
-   ANKERPLATZ.wo gehört dem Lernbereich und wird in den Inhalten gefüllt: { runden: { uebe: "#5-nat-6/5", heft: "#5-nat-6/4" } } */
+   ANKERPLATZ.wo sagt zu jeder Übung, wo sie steht und wo der Hefteintrag dazu: { runden: { uebe: "#5-nat-6/5", heft: "#5-nat-6/4" } }.
+   ANKERPLATZ.verbinde("5-nat", kapitel) füllt das am Ende einer Inhaltsdatei aus. Der Hefteintrag steht in derselben Stunde,
+   sonst in derselben Kachel oder in der Kachel mit der Nummer eintrag. */
 const ANKERPLATZ = (() => {
-  const { UEBUNGEN, KASTEN, TIPPS, ZIEL, standVon, stelle, uebe, bojen } = TRAINING;
-  const F = "bilder/mathe/figuren/";
+  const { UEBUNGEN, KASTEN, TIPPS, stelle, uebe, bojen } = TRAINING;
   const wo = {};
   const passt = () => dispatchEvent(new Event("resize")); // folien.js passt die Größe neu an
   const sterne = id => {
-    const n = standVon(id).filter(x => x >= ZIEL).length;
+    const n = TRAINING.sterne(id);
     return `<span class="ma-sterne" role="img" aria-label="${n} von 3 Sternen">${"★".repeat(n)}<i>${"★".repeat(3 - n)}</i></span>`;
   };
 
@@ -38,7 +39,7 @@ const ANKERPLATZ = (() => {
       kopf();
       t = null;
       gut();
-      ort.innerHTML = `<div class="ma-sprech"><img src="${F}${anteil >= 0.8 ? "alba-jubelt" : anteil >= 0.5 ? "alba" : "deka"}.svg" alt=""><p><b>${n} von ${T.length} richtig.</b> ${n == T.length ? "Alles sitzt. Du bist startklar!" : anteil >= 0.5 ? "Das sitzt schon gut. Den Rest holst du dir jetzt." : "Gut, dass du nachgesehen hast. Jetzt weißt du genau, was du üben kannst."}</p></div><ul class="ma-ergebnis">${T.map(
+      ort.innerHTML = `<div class="ma-sprech"><img src="${MZ.figur(anteil >= 0.8 ? "alba-jubelt" : anteil >= 0.5 ? "alba" : "deka")}" alt=""><p><b>${n} von ${T.length} richtig.</b> ${n == T.length ? "Alles sitzt. Du bist startklar!" : anteil >= 0.5 ? "Das sitzt schon gut. Den Rest holst du dir jetzt." : "Gut, dass du nachgesehen hast. Jetzt weißt du genau, was du üben kannst."}</p></div><ul class="ma-ergebnis">${T.map(
         ([name, id], i) => {
           const ja = R[i] == "an";
           const w = wo[id] || {};
@@ -85,7 +86,7 @@ const ANKERPLATZ = (() => {
   function zirkel(el, s, gut) {
     const ort = el.querySelector(".ma-zirkel");
     const alle = s.gruppen.flatMap(g => g[1]);
-    const summe = () => alle.reduce((n, id) => n + standVon(id).filter(x => x >= ZIEL).length, 0);
+    const summe = () => alle.reduce((n, id) => n + TRAINING.sterne(id), 0);
 
     const wahl = () => {
       const n = summe();
@@ -145,5 +146,27 @@ const ANKERPLATZ = (() => {
     ],
   });
 
-  return { wo };
+  function verbinde(lernbereich, kapitel) {
+    const K = kapitel.map(k => k.stunden || [k]);
+    const ort = (i, j, s) =>
+      `#${lernbereich}-${i + 1}${j ? "-" + (j + 1) : ""}/${K[i][j].schritte.indexOf(s) + 1}`;
+    const seite = (i, j) => {
+      const s = K[i][j].schritte.find(s => s.art == "heftseite");
+      return s && ort(i, j, s);
+    };
+    K.forEach((S, i) =>
+      S.forEach((st, j) =>
+        st.schritte
+          .filter(s => s.art == "training")
+          .forEach(s => {
+            const k = (s.eintrag || kapitel[i].eintrag || i + 1) - 1;
+            const erste = K[k].findIndex((_, m) => seite(k, m));
+            s.heft = (k == i && seite(i, j)) || (erste < 0 ? undefined : seite(k, erste));
+            wo[s.was] = wo[s.was] || { heft: s.heft, uebe: ort(i, j, s) };
+          }),
+      ),
+    );
+  }
+
+  return { wo, verbinde };
 })();
