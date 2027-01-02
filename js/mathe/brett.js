@@ -22,7 +22,8 @@
    Zurück kommt { tipp(), loese(), fest() }: nächster Schritt in Worten, von selbst fertig zeichnen, sperren.
 
    BRETT.skizze(auftrag)   Planfigur mit den gegebenen Stücken in Farbe
-   BRETT.muster(auftrag)   fertige Zeichnung mit allen Linien und die Beschreibung dazu, als HTML */
+   BRETT.bildchen(auftrag) fertige Zeichnung mit allen Linien
+   BRETT.muster(auftrag)   dasselbe mit der Beschreibung dazu */
 const BRETT = (() => {
   const { ab, richtung, weit, kreise, kreisGerade, geraden, spiegel, mitte, winkel } = GEO;
   const ENDEN = { a: "AB", b: "BC", c: "CD", d: "DA", e: "AC", f: "BD" }; // beim Viereck
@@ -107,8 +108,9 @@ const BRETT = (() => {
     let neu = false; // letzte Linie mit Bewegung zeichnen
     let uhr = null;
 
-    const schmal = el.clientWidth && el.clientWidth < 520;
-    const [W, H] = schmal ? [350, 300] : [440, 320];
+    // Auf dem Tablet ist es schmaler, aber höher. Die Schrift bleibt so gleich groß
+    const platz = el.clientWidth || 900;
+    const [W, H] = platz >= 700 ? [440, 320] : platz >= 540 ? [400, 330] : [Math.min(platz, 420), 300];
     const art = k => (D[k] ? (D[k].art == "spiegel" ? ACHSE : LINEAL) : istWinkel(k) ? WINKEL : ZIRKEL);
     const masse = [...Object.keys(S), ...Object.keys(D)]
       .map(
@@ -614,10 +616,16 @@ const BRETT = (() => {
     };
   }
 
-  // Fertige Zeichnung und Beschreibung, zum Beispiel für ein Beispiel neben einer Übung
-  function muster(o) {
+  const geloest = o => {
     const el = document.createElement("div");
     bau(el, { ...o, skizze: false }).loese(true);
+    return el;
+  };
+  // Nur die fertige Zeichnung, zum Beispiel für den Hefteintrag
+  const bildchen = o => geloest(o).querySelector("svg.mg-zeichnung").outerHTML;
+  // Zeichnung und Beschreibung, zum Beispiel für ein Beispiel neben einer Übung
+  function muster(o) {
+    const el = geloest(o);
     return `${el.querySelector("svg.mg-zeichnung").outerHTML}<ol class="mg-liste">${el.querySelector("ol").innerHTML}</ol>`;
   }
 
@@ -645,5 +653,5 @@ const BRETT = (() => {
           .join(", ")}${muster(t.brett)}`,
     };
 
-  return { bau, skizze, muster };
+  return { bau, skizze, muster, bildchen };
 })();

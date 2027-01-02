@@ -6317,32 +6317,12 @@
     ],
   };
 
-  // Von jeder Übung führt ein Weg zum Hefteintrag, falls es zu ihr einen gibt. Selbsttest und Übungszirkel (ankerplatz.js)
-  // brauchen dazu noch die Seite, auf der die Übung steht.
-  {
-    const K = THEMEN.nat.kapitel.map(k => k.stunden || [k]);
-    const ort = (i, j, s) => `#5-nat-${i + 1}${j ? "-" + (j + 1) : ""}/${K[i][j].schritte.indexOf(s) + 1}`;
-    const heft = K.map((S, i) => {
-      const j = S.findIndex(st => st.schritte.some(s => s.art == "heftseite"));
-      if (j < 0) return;
-      const seite = S[j].schritte.find(s => s.art == "heftseite");
-      return ort(i, j, seite);
-    });
-    K.forEach((S, i) =>
-      S.forEach((st, j) =>
-        st.schritte
-          .filter(s => s.art == "training")
-          .forEach(s => {
-            s.heft = heft[(s.eintrag || THEMEN.nat.kapitel[i].eintrag || i + 1) - 1];
-            ANKERPLATZ.wo[s.was] = { heft: s.heft, uebe: ort(i, j, s) };
-          }),
-      ),
-    );
-  }
+  // Von jeder Übung führt ein Weg zum Hefteintrag, falls es zu ihr einen gibt
+  ANKERPLATZ.verbinde("5-nat", THEMEN.nat.kapitel);
 
   REISE({
     thema: "nat",
-    klasse: 5,
+    adresse: "5-nat",
     ort: "mathe5nat",
     nr: "Lernbereich 1",
     name: "Kurs Unendlich",

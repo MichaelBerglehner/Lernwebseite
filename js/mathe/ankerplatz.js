@@ -7,7 +7,9 @@
      { art: "zirkel", titel, info, gruppen: [["Runden und Schätzen", ["runden", "raster", ...]], ...] }
          Alle Übungen eines Abschnitts auf einer Seite, mit ihren Sternen. Wer eine antippt, übt gleich hier.
 
-   ANKERPLATZ.wo gehört dem Lernbereich und wird in den Inhalten gefüllt: { runden: { uebe: "#5-nat-6/5", heft: "#5-nat-6/4" } } */
+   ANKERPLATZ.wo sagt zu jeder Übung, wo sie steht und wo der Hefteintrag dazu: { runden: { uebe: "#5-nat-6/5", heft: "#5-nat-6/4" } }.
+   ANKERPLATZ.verbinde("5-nat", kapitel) füllt das am Ende einer Inhaltsdatei aus. Der Hefteintrag steht in derselben Stunde,
+   sonst in derselben Kachel oder in der Kachel mit der Nummer eintrag. */
 const ANKERPLATZ = (() => {
   const { UEBUNGEN, KASTEN, TIPPS, stelle, uebe, bojen } = TRAINING;
   const wo = {};
@@ -144,5 +146,27 @@ const ANKERPLATZ = (() => {
     ],
   });
 
-  return { wo };
+  function verbinde(lernbereich, kapitel) {
+    const K = kapitel.map(k => k.stunden || [k]);
+    const ort = (i, j, s) =>
+      `#${lernbereich}-${i + 1}${j ? "-" + (j + 1) : ""}/${K[i][j].schritte.indexOf(s) + 1}`;
+    const seite = (i, j) => {
+      const s = K[i][j].schritte.find(s => s.art == "heftseite");
+      return s && ort(i, j, s);
+    };
+    K.forEach((S, i) =>
+      S.forEach((st, j) =>
+        st.schritte
+          .filter(s => s.art == "training")
+          .forEach(s => {
+            const k = (s.eintrag || kapitel[i].eintrag || i + 1) - 1;
+            const erste = K[k].findIndex((_, m) => seite(k, m));
+            s.heft = (k == i && seite(i, j)) || (erste < 0 ? undefined : seite(k, erste));
+            wo[s.was] = wo[s.was] || { heft: s.heft, uebe: ort(i, j, s) };
+          }),
+      ),
+    );
+  }
+
+  return { wo, verbinde };
 })();

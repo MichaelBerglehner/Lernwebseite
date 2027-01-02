@@ -5,7 +5,7 @@
 
    REISE({
      thema     Kürzel des Lernbereichs, zum Beispiel "nat"
-     klasse    5, steht in der Adresse
+     adresse   so beginnt die Adresse, zum Beispiel "5-nat" oder "8-ii-dv8"
      ort       Name, unter dem sich der Browser den Stand merkt
      nr        Zeile über der Überschrift, zum Beispiel "Lernbereich 1"
      name, text   Überschrift und Text unter der Karte
@@ -14,6 +14,11 @@
                ab: Nummer der ersten Kachel. x, y: Namensschild, sx, sy: Platz des Schiffs, beides in Prozent der Karte
      crew      [[Bild, Name, Satz], ...]
    })
+   Ohne Seekarte (Klasse 8, siehe buehne.js): statt karte, inseln und crew
+     oben      (zeile, hilfe) => HTML über den Kacheln. zeile ist die Zeile mit den Sternen und dem Häkchen zum Merken, in
+               hilfe stehen sterne(n) für die Kachel n: [gesammelt, möglich], und offen(n): die erste Übung ohne Stern
+     teile     [[Überschrift, Satz, Nummer der ersten Kachel], ...]: Alle Kacheln sind zu sehen, in Gruppen
+     ende      (n, hilfe) => HTML unter den Sternen auf der letzten Seite einer Stunde
 
    Angaben bei jeder Kachel in den Inhalten:
      stunden   [{ titel: "Ablesen und zeichnen", schritte, lehrer, ... }, ...] oder nur schritte, wenn es eine Stunde ist
@@ -23,7 +28,7 @@
 const REISE = o => {
   const T = THEMEN[o.thema];
   const K = T.kapitel;
-  const I = o.inseln;
+  const I = o.inseln || [];
   const { zielVon, stand, sterne: stufen } = TRAINING;
   const S = { insel: 0 };
   let merkt = false;
@@ -51,7 +56,7 @@ const REISE = o => {
       localStorage.setItem(
         o.ort,
         JSON.stringify({
-          insel: S.insel,
+          ...(I.length && { insel: S.insel }),
           stand: Object.fromEntries(Object.entries(stand).filter(([k]) => MEINE.has(k))),
         }),
       );
@@ -88,11 +93,11 @@ const REISE = o => {
 
   // Kacheln, an denen noch gebaut wird, führen zurück zur Karte. Das muss vor lernen.js passieren.
   const fehlt = n => K[n - 1] && !stunden(K[n - 1])[0].schritte.length;
-  const adresse = new RegExp(`^#${o.klasse}-${o.thema}-(\\d+)`);
-  const zur = (n, j) => `#${o.klasse}-${o.thema}-${n}${j ? "-" + (j + 1) : ""}`; // Stunde j, gezählt ab 0
+  const adresse = new RegExp(`^#${o.adresse}-(\\d+)`);
+  const zur = (n, j) => `#${o.adresse}-${n}${j ? "-" + (j + 1) : ""}`; // Stunde j, gezählt ab 0
   const pruefe = () => {
     const m = location.hash.match(adresse);
-    if (m && fehlt(+m[1])) history.replaceState(null, "", `#${o.klasse}-${o.thema}`);
+    if (m && fehlt(+m[1])) history.replaceState(null, "", `#${o.adresse}`);
   };
   pruefe();
   addEventListener("hashchange", pruefe);
@@ -106,9 +111,28 @@ const REISE = o => {
     return `<h3>${I[i].name}</h3><p>${I[i].info} <span>${mehrzahl(A.length, "Kachel", "Kacheln")}, ${mehrzahl(std, "Stunde", "Stunden")}${I[i].buch ? `, Buch ${I[i].buch}` : ""}</span></p>`;
   };
 
+  // Sterne, neu anfangen, merken
+  const zeile = () =>
+    `<p class="mr-summe"><b>★ ${summe()}</b> ${summe() == 1 ? "Stern" : "Sterne"} gesammelt${summe() && !LERNSTAND.paket ? ' <button type="button" class="mr-neu">Neu anfangen</button>' : ""}</p><label class="li-merk"><input type="checkbox"${merkt ? " checked" : ""}> <span>Auf meinem eigenen Gerät merken</span></label>`;
+  const hilfe = {
+    sterne: n => sterne(stunden(K[n - 1])),
+    // Erste Übung einer Kachel, in der noch keine Stufe geschafft ist, mit ihrer Adresse
+    offen(n) {
+      const L = stunden(K[n - 1]);
+      for (const [j, st] of L.entries()) {
+        const s = uebungen(st).find(s => !stufen(s.was));
+        if (s) return { titel: s.titel, zu: `${zur(n, j)}/${st.schritte.indexOf(s) + 1}` };
+      }
+      return null;
+    },
+    zur,
+  };
+
   const oben = () =>
-    `<section class="mr"><div class="mr-karte"><div class="mr-meer"><img src="${o.karte}" alt="Seekarte mit sieben Inseln"><img class="mr-schiff" src="bilder/mathe/schiff.svg" alt=""></div><div class="mr-namen" role="group" aria-label="Insel wählen">${I.map((i, n) => `<button type="button" data-insel="${n}" aria-pressed="false" style="left:${i.x}%;top:${i.y}%"><b>${i.name}</b><span>${i.was}</span></button>`).join("")}</div></div>
-  <div class="mr-text"><div><h3>${o.name}</h3><p>${o.text}</p><p class="mr-summe"><b>★ ${summe()}</b> ${summe() == 1 ? "Stern" : "Sterne"} gesammelt${summe() && !LERNSTAND.paket ? ' <button type="button" class="mr-neu">Neu anfangen</button>' : ""}</p><label class="li-merk"><input type="checkbox"${merkt ? " checked" : ""}> <span>Auf meinem eigenen Gerät merken</span></label></div><ul class="mr-crew">${o.crew.map(([b, n, s]) => `<li><img src="bilder/mathe/figuren/${b}.svg" alt=""><p><b>${n}</b> ${s}</p></li>`).join("")}</ul></div></section><div class="mr-hier" aria-live="polite"></div>`;
+    o.oben
+      ? o.oben(zeile(), hilfe)
+      : `<section class="mr"><div class="mr-karte"><div class="mr-meer"><img src="${o.karte}" alt="Seekarte mit sieben Inseln"><img class="mr-schiff" src="bilder/mathe/schiff.svg" alt=""></div><div class="mr-namen" role="group" aria-label="Insel wählen">${I.map((i, n) => `<button type="button" data-insel="${n}" aria-pressed="false" style="left:${i.x}%;top:${i.y}%"><b>${i.name}</b><span>${i.was}</span></button>`).join("")}</div></div>
+  <div class="mr-text"><div><h3>${o.name}</h3><p>${o.text}</p>${zeile()}</div><ul class="mr-crew">${o.crew.map(([b, n, s]) => `<li><img src="bilder/mathe/figuren/${b}.svg" alt=""><p><b>${n}</b> ${s}</p></li>`).join("")}</ul></div></section><div class="mr-hier" aria-live="polite"></div>`;
 
   // Ein Knopf für jede Stunde der Kachel n. hier ist die Stunde, die gerade offen ist. Auf ihrer Startseite genügen bei vielen
   // Stunden die Nummern.
@@ -156,6 +180,7 @@ const REISE = o => {
         if (h.checked) h.click();
         setTimeout(() => location.reload(), 60); // lernstand.js vergisst nach dem Häkchen auch die angefangenen Stunden
       };
+    if (o.teile) return gruppen(el, L);
     const schiff = el.querySelector(".mr-schiff");
     const zeig = () => {
       const i = S.insel;
@@ -176,6 +201,20 @@ const REISE = o => {
     zeig();
   }
 
+  // Ohne Seekarte: alle Kacheln in Gruppen mit einer Überschrift
+  function gruppen(el, L) {
+    const ul = el.querySelector(".themen");
+    o.teile.forEach(([name, text, ab], i) => {
+      const h = document.createElement("div");
+      h.className = "mr-hier";
+      h.innerHTML = `<h3>${name}</h3><p>${text}</p>`;
+      const neu = ul.cloneNode(false);
+      neu.append(...L.slice(ab - 1, (o.teile[i + 1]?.[2] ?? K.length + 1) - 1));
+      ul.before(h, neu);
+    });
+    ul.remove();
+  }
+
   /* ---------- Startseite einer Stunde ---------- */
   // Nummer der Seite, auf der ein Schritt steht. Nach den Pflichtaufgaben kommt noch der Gipfel dazwischen.
   const seite = (st, i) =>
@@ -188,7 +227,7 @@ const REISE = o => {
   function start(n, j = 0) {
     const k = K[n - 1];
     const st = stunden(k)[j];
-    S.insel = inselVon(n);
+    if (I.length) S.insel = inselVon(n);
     if (merkt) schreib();
     const Z = [
       ["Entdecken", finde(st, s => s.art == "entdecken" && !s.zusatz)],
@@ -213,9 +252,10 @@ const REISE = o => {
   function schluss(n, _, j = 0) {
     const st = stunden(K[n - 1])[j];
     const U = uebungen(st);
-    if (!U.length) return "";
+    const dazu = o.ende?.(n, hilfe) || "";
+    if (!U.length) return dazu;
     const [da, alle] = sterne([st]);
-    return `<div class="mr-ende"><p><b>${da} von ${alle}</b> Sternen hast du hier geholt:</p><ul>${U.map(s => `<li><button type="button" class="hell" data-zu="${seite(st, st.schritte.indexOf(s))}"><span aria-hidden="true">${"★".repeat(stufen(s.was))}<i>${"★".repeat(3 - stufen(s.was))}</i></span>${s.kurz || s.titel}</button></li>`).join("")}</ul></div>`;
+    return `<div class="mr-ende"><p><b>${da} von ${alle}</b> Sternen hast du hier geholt:</p><ul>${U.map(s => `<li><button type="button" class="hell" data-zu="${seite(st, st.schritte.indexOf(s))}"><span aria-hidden="true">${"★".repeat(stufen(s.was))}<i>${"★".repeat(3 - stufen(s.was))}</i></span>${s.kurz || s.titel}</button></li>`).join("")}</ul></div>${dazu}`;
   }
 
   // el ist die Übersicht, die Startseite oder die letzte Seite einer Kachel

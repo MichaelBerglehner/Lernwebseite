@@ -128,8 +128,9 @@ dat8: {
   ],
   videos: [],
 },
+// Alle Stunden dazu stehen in klasse-8-dreiecke-vierecke.js und werden erst beim Öffnen geladen (js/mathe/laden.js)
 dv8: {
-  titel: "Dreiecke und Vierecke", bild: "bilder/mathe/dv8.svg", info: "Konstruktion, Kongruenz, besondere Vierecke", zeichen: "SSS",
+  titel: "Dreiecke und Vierecke", bild: "bilder/mathe/dv8.svg", info: "Konstruktion, Kongruenz, besondere Vierecke", zeichen: "SSS", rahmen: "Bühne frei!",
   merke: [
     "Zwei Dreiecksseiten sind zusammen immer länger als die dritte.",
     "Kongruenzsätze: SSS, SWS, WSW, SsW",

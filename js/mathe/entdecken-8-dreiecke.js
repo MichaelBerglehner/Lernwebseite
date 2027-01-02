@@ -92,7 +92,7 @@
           );
           const { links, seite } = werk(
             ort,
-            `<div class="mg-lager" role="group" aria-label="Stangen">${LAGER.map(n => `<button type="button" data-n="${n}" aria-pressed="false"><span>${n} m</span><i style="width:${n * 10}%"></i></button>`).join("")}</div><button type="button" data-hoch disabled>Hochklappen</button>`,
+            `<div class="mg-lager" role="group" aria-label="Stangen">${LAGER.map(n => `<button type="button" data-n="${n}" aria-pressed="false"><span>${n} m</span><i style="width:${n * 10}%"></i></button>`).join("")}<button type="button" data-hoch disabled>Hochklappen</button></div>`,
           );
           links.innerHTML = `<div></div><p class="mg-sagt" role="status"></p><div class="mg-fund"><p><b>Dreieck:</b> <span data-ja>noch keins</span></p><p><b>Kein Dreieck:</b> <span data-nein>noch keins</span></p></div>`;
           const sagt = links.querySelector(".mg-sagt");
@@ -1356,7 +1356,7 @@
           );
           const { links, seite } = werk(
             ort,
-            '<div class="mg-regelplatz"></div><p class="mg-sagt" role="status"></p><table class="mg-tab"><thead><tr><th scope="col">Seil a</th><th scope="col">Stellen</th></tr></thead><tbody></tbody></table>',
+            '<div class="mg-regelplatz"></div><p class="mg-sagt" role="status"></p><ul class="mg-tab" aria-label="Seillänge und Zahl der Stellen"></ul>',
           );
           const sagt = seite.querySelector(".mg-sagt");
           const fund = new Map();
@@ -1397,9 +1397,12 @@
               "Genau <b>eine</b> Stelle.",
               "<b>Zwei</b> Stellen passen!",
             ][n];
-            seite.querySelector("tbody").innerHTML = [...fund]
+            seite.querySelector(".mg-tab").innerHTML = [...fund]
               .sort((x, y) => x[0] - y[0])
-              .map(([x, y]) => `<tr${x == a ? ' class="da"' : ""}><td>${de(x)} m</td><td>${y}</td></tr>`)
+              .map(
+                ([x, y]) =>
+                  `<li class="n${y}${x == a ? " da" : ""}"><b>${de(x)} m</b>${["keine", "eine", "zwei"][y]}</li>`,
+              )
               .join("");
             bild.neu();
             const W = [...fund.values()];
@@ -1435,7 +1438,7 @@
                 "Immer, wenn zwei Seiten und ein Winkel bekannt sind.",
               ],
               a: 0,
-              h: "Schau in deine Tabelle: Bei 4 m und 4,5 m gab es zwei Stellen, bei 6 m und 7 m nur eine.",
+              h: "Denk an deine Versuche: Bei 4 m und 4,5 m gab es zwei Stellen, bei 6 m und 7 m nur eine.",
               l: "",
             },
             { danach: () => B.weiter() },
