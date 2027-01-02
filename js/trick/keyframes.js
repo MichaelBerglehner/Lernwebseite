@@ -67,7 +67,10 @@
       e.keys = (e.keys?.length ? e.keys : [{}]).map(k => {
         const { g, z, ...rest } = k; // Bogen und Übergang gelten nur für ein Stück
         war = { ...war, ...rest };
-        const aus = TWEEN.neu({ ...(e.art == "figur" ? { pose: {}, c: TWEEN.puppen[e.f]?.farbe } : {}), ...war });
+        const aus = TWEEN.neu({
+          ...(e.art == "figur" ? { pose: {}, c: TWEEN.puppen[e.f]?.farbe } : {}),
+          ...war,
+        });
         if (z) aus.z = z;
         if (g) aus.g = g;
         return aus;
@@ -137,7 +140,15 @@
     w.wert = (n, t) => (w.E(n) ? TWEEN.wert(w.E(n), t) : null);
 
     raum.innerHTML = `${W.kopf(
-      `<div class="ky-dazu">${darf.length ? knopf("dazu", "", "+ Hinzufügen", "ki-haupt") : ""}<div class="ky-menue" hidden></div></div>${d.grund === false ? "" : `<label class="ky-grund">Kulisse <select data-e="grund">${Object.entries(TWEEN.kulissen).map(([k, x]) => `<option value="${k}">${x.n}</option>`).join("")}</select></label>`}<label class="ky-dauer">Länge <input type="number" data-e="dauer" min="1" max="20" step="0.5"> s</label><button type="button" data-tat="geister" aria-pressed="false" title="Zeigt, wo das Objekt vorher und nachher ist">Zwiebelhaut</button>${d.ausgabe === false ? "" : `<div class="ky-dazu">${knopf("raus", "laden", "Speichern")}<div class="ky-menue ky-raus" hidden></div></div>`}<span class="sm-rueck">${knopf("undo", "zurueck", "")}${knopf("redo", "vorwaerts", "")}</span>`,
+      `<div class="ky-dazu">${darf.length ? knopf("dazu", "", "+ Objekt", "ki-haupt") : ""}<div class="ky-menue" hidden></div></div>${
+        d.grund === false
+          ? ""
+          : `<label class="ky-grund" title="Kulisse"><span>Kulisse</span> <select data-e="grund" aria-label="Kulisse">${Object.entries(
+              TWEEN.kulissen,
+            )
+              .map(([k, x]) => `<option value="${k}">${x.n}</option>`)
+              .join("")}</select></label>`
+      }<label class="ky-dauer">Länge <input type="number" data-e="dauer" min="1" max="20" step="0.5"> s</label><button type="button" data-tat="geister" aria-pressed="false" title="Zeigt, wo das Objekt vorher und nachher ist">Zwiebelhaut</button>${d.ausgabe === false ? "" : `<div class="ky-dazu">${knopf("raus", "laden", "Speichern")}<div class="ky-menue ky-raus" hidden></div></div>`}<span class="sm-rueck">${knopf("undo", "zurueck", "")}${knopf("redo", "vorwaerts", "")}</span>`,
     )}<div class="ky"><div class="ky-platz"><svg class="ky-buehne" viewBox="0 0 ${B} ${H}" stroke-linejoin="round" stroke-linecap="round" role="img" aria-label="Bühne"><defs></defs><g class="ky-bild"></g><g class="ky-spur"></g><g class="ky-griffe"></g></svg></div><div class="ky-werk"></div>
       <div class="ky-zeit"><div class="ky-oben">${knopf("spiel", "spiel", "Abspielen", "ki-haupt")}<label class="sm-rund"><input type="checkbox" data-e="schleife" checked> Schleife</label><output class="ky-uhr"></output><span class="ki-luft"></span>${knopf("setzen", "", "◆ Schlüsselbild hier")}${knopf("weg", "", "◆ löschen")}</div><div class="ky-zeilen"></div></div></div>`;
     const q = x => raum.querySelector(x);
@@ -269,13 +280,14 @@
         return `<div class="ky-zeile${E.id == w.wahl ? " an" : ""}${E.aus ? " aus" : ""}" data-zeile="${E.id}"><button type="button" class="ky-name" data-name="${E.id}"><span>${esc(E.n)}</span></button><div class="ky-bahn">${stuecke}${K.map((k, i) => `<button type="button" class="ky-raute${E.id == w.wahl && i == w.key ? " an" : ""}" data-key="${E.id}.${i}" style="left:${pro(k.t)}" aria-label="Schlüsselbild von ${esc(E.n)} bei ${k.t.toLocaleString("de-DE")} Sekunden"></button>`).join("")}</div></div>`;
       }).join(""); // prettier-ignore
       const hoch = zeilen.scrollTop;
-      zeilen.innerHTML = `<div class="ky-zeile ky-lineal"><span class="ky-name">Sekunden</span><div class="ky-bahn">${Array.from({ length: Math.floor(V.dauer / s) + 1 }, (_, i) => `<b style="left:${pro(i * s)}">${(i * s).toLocaleString("de-DE")}</b>`).join("")}</div></div>${zeilenHtml || '<p class="ky-nichts">Noch keine Objekte. Drück oben auf „+ Hinzufügen“.</p>'}<div class="ky-zeiger"><div></div></div>`;
+      zeilen.innerHTML = `<div class="ky-zeile ky-lineal"><span class="ky-name">Sekunden</span><div class="ky-bahn">${Array.from({ length: Math.floor(V.dauer / s) + 1 }, (_, i) => `<b style="left:${pro(i * s)}">${(i * s).toLocaleString("de-DE")}</b>`).join("")}</div></div>${zeilenHtml || '<p class="ky-nichts">Noch keine Objekte. Drück oben auf „+ Objekt“.</p>'}<div class="ky-zeiger"><div></div></div>`;
       zeilen.scrollTop = hoch;
       zeiger();
     }
     const zeiger = () => {
       zeilen.querySelector(".ky-zeiger > div").style.left = pro(w.t);
-      q(".ky-uhr").innerHTML = `<b>${w.t.toLocaleString("de-DE", { minimumFractionDigits: 1, maximumFractionDigits: 1 })} s</b> von ${V.dauer.toLocaleString("de-DE")} s`;
+      q(".ky-uhr").innerHTML =
+        `<b>${w.t.toLocaleString("de-DE", { minimumFractionDigits: 1, maximumFractionDigits: 1 })} s</b> von ${V.dauer.toLocaleString("de-DE")} s`;
     };
 
     /* ---------- Rechte Spalte: das gewählte Objekt ---------- */
@@ -389,7 +401,10 @@
     const ort = e => {
       const r = buehne.getBoundingClientRect();
       const k = Math.min(r.width / B, r.height / H);
-      return [(e.clientX - r.left - (r.width - B * k) / 2) / k, (e.clientY - r.top - (r.height - H * k) / 2) / k];
+      return [
+        (e.clientX - r.left - (r.width - B * k) / 2) / k,
+        (e.clientY - r.top - (r.height - H * k) / 2) / k,
+      ];
     };
     let Z = null;
     FILM.ziehe(buehne, {
@@ -533,9 +548,9 @@
         } else zeitNeu(t);
       },
       ende() {
+        if (Y?.da) TRICKSTAND.merken();
         Y = null;
         alles();
-        if (Y?.da) TRICKSTAND.merken();
       },
     });
 
@@ -579,7 +594,8 @@
         let [bb, hh] = [b.naturalWidth || 300, b.naturalHeight || 300];
         const k = Math.min(1, 320 / Math.max(bb, hh));
         let daten;
-        if (svg && roh.size < 300000) daten = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(await roh.text()); // prettier-ignore
+        if (svg && roh.size < 300000)
+          daten = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(await roh.text()); // prettier-ignore
         else {
           const f = Math.min(1, 640 / Math.max(bb, hh));
           const c = TRICK.leinwand(bb * f, hh * f);
@@ -599,7 +615,10 @@
       if (!t) return f.querySelector("input").focus();
       const schrift = f.querySelector("select").value;
       if (!f.querySelector("[type=checkbox]").checked)
-        return dazu({ n: t.slice(0, 18), art: "text", text: t, schrift, pfad: textpfad(t, schrift) }, { c: "#1d7ca1" });
+        return dazu(
+          { n: t.slice(0, 18), art: "text", text: t, schrift, pfad: textpfad(t, schrift) },
+          { c: "#1d7ca1" },
+        );
       // Jeder Buchstabe wird eine eigene Ebene, zusammen stehen sie wie das Wort
       const S_ = TWEEN.schriften[schrift].z;
       const breit = c => (S_[c] || S_[" "])[0] * 0.13;
@@ -641,8 +660,10 @@
       let blob;
       const dazu_ = {};
       try {
-        if (art == "svg") blob = new Blob([TWEEN.film(V, { kasten: `width="${B}" height="${H}"`, dazu: "<!-- gemacht im Keyframe-Studio auf herrberglehner.de -->" })], { type: "image/svg+xml" }); // prettier-ignore
-        else if (art == "datei") blob = new Blob([JSON.stringify({ art: "keyframes", v: 1, V }, null, 1)], { type: "application/json" }); // prettier-ignore
+        if (art == "svg")
+          blob = new Blob([TWEEN.film(V, { kasten: `width="${B}" height="${H}"`, dazu: "<!-- gemacht im Keyframe-Studio auf herrberglehner.de -->" })], { type: "image/svg+xml" }); // prettier-ignore
+        else if (art == "datei")
+          blob = new Blob([JSON.stringify({ art: "keyframes", v: 1, V }, null, 1)], { type: "application/json" }); // prettier-ignore
         else {
           const bilder = await ladeBilder();
           W.melde(art == "gif" ? "Das GIF wird gerechnet …" : "Die Animation läuft einmal durch. Lass die Seite offen."); // prettier-ignore
@@ -735,8 +756,7 @@
       if (D.raus) return speichere(D.raus);
       if (D.farbe) return aendere(() => hierher(gewaehlt(), { c: D.farbe }));
       if (D.form) return aendere(() => hierher(gewaehlt(), { form: D.form }));
-      if (D.zug)
-        return aendere(() => (gewaehlt().keys[TWEEN.wo(gewaehlt(), w.t)[0]].z = D.zug));
+      if (D.zug) return aendere(() => (gewaehlt().keys[TWEEN.wo(gewaehlt(), w.t)[0]].z = D.zug));
       if (D.neu == "motiv") {
         const m = TAFEL.motiv();
         return fetch(m).then(r => r.blob()).then(b => ladeBild(new File([b], "Motiv.svg", { type: b.type }))); // prettier-ignore
@@ -757,7 +777,8 @@
         const E = gewaehlt();
         const k = TWEEN.wert(E, w.t);
         if (a == "mund" || a == "zu") hierher(E, { pose: { ...k.pose, [a]: x } });
-        else if (w.fest && (a == "b" || a == "h")) hierher(E, a == "b" ? { b: x, h: grenze((k.b * k.h) / x) } : { h: x, b: grenze((k.b * k.h) / x) }); // prettier-ignore
+        else if (w.fest && (a == "b" || a == "h"))
+          hierher(E, a == "b" ? { b: x, h: grenze((k.b * k.h) / x) } : { h: x, b: grenze((k.b * k.h) / x) }); // prettier-ignore
         else hierher(E, { [a]: x });
       }, a + w.wahl);
     });

@@ -166,7 +166,8 @@ const GIFBAU = (() => {
       const neu = new Uint8Array(b * h);
       let [x0, y0, x1, y1] = [b, h, -1, -1];
       const gleich = i =>
-        alt && Math.abs(d[i] - alt[i]) + Math.abs(d[i + 1] - alt[i + 1]) + Math.abs(d[i + 2] - alt[i + 2]) < 9;
+        alt &&
+        Math.abs(d[i] - alt[i]) + Math.abs(d[i + 1] - alt[i + 1]) + Math.abs(d[i + 2] - alt[i + 2]) < 9;
       // Gestreut wird nach Floyd und Steinberg: Der Fehler eines Punkts geht an seine Nachbarn
       let [E, F] = [new Float32Array((b + 2) * 3), new Float32Array((b + 2) * 3)];
       for (let y = 0; y < h; y++) {

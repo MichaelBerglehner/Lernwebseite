@@ -92,7 +92,8 @@ const TRICKSTAND = {
       folie: "ki", // dieselbe Aufteilung wie im KI-Labor
       zeichen: "trick",
       pruefbar: true,
-      html: () => '<div class="ki trickstudio"><p class="ki-warten">Das Trickstudio wird geladen …</p></div>',
+      html: () =>
+        '<div class="ki filmstudio trickstudio"><p class="ki-warten">Das Trickstudio wird geladen …</p></div>',
       tipps: s =>
         s.loesung && !s.ohneLoesung
           ? [() => 'Soll ich es dir zeigen? <button type="button" data-trick-loese>Lösung einbauen</button>']

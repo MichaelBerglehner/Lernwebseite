@@ -54,7 +54,14 @@
   STUDIO.reiter.zeichnen = {
     n: "Zeichnen",
     an(w, el) {
-      const Z = (w.zeichnen ||= { c: FARBEN[0][0], w: DICK[1], a: "stift", zurueck: 2, voraus: false, strich: null });
+      const Z = (w.zeichnen ||= {
+        c: FARBEN[0][0],
+        w: DICK[1],
+        a: "stift",
+        zurueck: 2,
+        voraus: false,
+        strich: null,
+      });
       el.innerHTML = `<div class="sm-gruppe"><div class="sm-reihe sm-farben" role="group" aria-label="Farbe">${FARBEN.map(([f, n]) => `<button type="button" data-tat="farbe" data-c="${f}" aria-label="${n}" title="${n}"><i style="background:${f}"></i></button>`).join("")}</div><div class="sm-reihe" role="group" aria-label="Strich">${DICK.map((d, i) => `<button type="button" data-tat="dick" data-w="${d}" aria-label="${["dünn", "mittel", "dick"][i]}" title="${["dünn", "mittel", "dick"][i]}"><i class="sm-punkt" style="--d:${d}px"></i></button>`).join("")}${knopf("flaeche", "", "Fläche")}${knopf("weg", "", "Radierer")}</div></div>
         <div class="sm-gruppe"><h4>Blätter</h4><div class="sm-reihe">${knopf("neu", "", "+ Leeres Blatt", "ki-haupt")}${knopf("gleich", "", "+ Kopie")}</div><div class="sm-reihe">${knopf("leeren", "", "Blatt leeren")}${knopf("loeschen", "weg", "Löschen")}</div></div>
         <div class="sm-gruppe"><h4>Durchscheinen</h4><div class="sm-reihe"><button type="button" data-tat="haut" data-n="0">aus</button><button type="button" data-tat="haut" data-n="1">1 Blatt</button><button type="button" data-tat="haut" data-n="2">2 Blätter</button></div><label class="sm-hin"><input type="checkbox" data-e="voraus"${Z.voraus ? " checked" : ""}> auch das nächste (blau)</label></div>`;
@@ -97,11 +104,13 @@
     frisch(w) {
       const Z = w.zeichnen;
       if (!w.laeuft()) male(w);
-      w.q(".sm-werk").querySelectorAll("button").forEach(k => {
-        const d = k.dataset;
-        const an = { farbe: d.c == Z.c && Z.a != "weg", dick: +d.w == Z.w, flaeche: Z.a == "flaeche", weg: Z.a == "weg", haut: +d.n == Z.zurueck }[d.tat]; // prettier-ignore
-        if (an != null) k.setAttribute("aria-pressed", an);
-      });
+      w.q(".sm-werk")
+        .querySelectorAll("button")
+        .forEach(k => {
+          const d = k.dataset;
+          const an = { farbe: d.c == Z.c && Z.a != "weg", dick: +d.w == Z.w, flaeche: Z.a == "flaeche", weg: Z.a == "weg", haut: +d.n == Z.zurueck }[d.tat]; // prettier-ignore
+          if (an != null) k.setAttribute("aria-pressed", an);
+        });
       w.sm.style.setProperty("--stift", Z.a == "weg" ? "#9aa7ad" : Z.c);
     },
     taten: {

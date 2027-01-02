@@ -50,7 +50,7 @@ const STUDIO = (() => {
         "",
       )}</nav><span class="sm-stand" role="status"></span><span class="sm-rueck">${knopf("undo", "zurueck", "")}${knopf("redo", "vorwaerts", "")}</span>`,
     )}<div class="sm"><div class="sm-platz"><div class="sm-buehne"><canvas class="sm-bild" aria-label="Filmbild"></canvas></div></div><div class="sm-werk"></div>
-      <div class="sm-lauf">${knopf("spiel", "spiel", "Abspielen", "ki-haupt")}<button type="button" data-tat="links" aria-label="Ein Bild zurück" title="Ein Bild zurück">${symbol("links")}</button><button type="button" data-tat="rechts" aria-label="Ein Bild vor" title="Ein Bild vor">${symbol("rechts")}</button><output class="sm-zeit"></output><label class="sm-fps">Bilder je Sekunde <select aria-label="Bilder je Sekunde">${[4, 5, 6, 8, 10, 12, 15, 24].map(f => `<option${f == w.F.fps ? " selected" : ""}>${f}</option>`).join("")}</select></label><label class="sm-rund"><input type="checkbox" checked> Schleife</label></div>
+      <div class="sm-lauf">${knopf("spiel", "spiel", "Abspielen", "ki-haupt")}<button type="button" data-tat="links" aria-label="Ein Bild zurück" title="Ein Bild zurück">${symbol("links")}</button><button type="button" data-tat="rechts" aria-label="Ein Bild vor" title="Ein Bild vor">${symbol("rechts")}</button><output class="sm-zeit"></output><label class="sm-fps" title="Bilder je Sekunde">Bilder/s <select aria-label="Bilder je Sekunde">${[4, 5, 6, 8, 10, 12, 15, 24].map(f => `<option${f == w.F.fps ? " selected" : ""}>${f}</option>`).join("")}</select></label><label class="sm-rund"><input type="checkbox" checked> Schleife</label></div>
       <div class="sm-streifen" aria-label="Filmstreifen"></div><div class="sm-unten"></div></div>`;
     const q = x => raum.querySelector(x);
     const sm = q(".sm");
@@ -141,7 +141,8 @@ const STUDIO = (() => {
     };
     w.zeigeStand = () => {
       const n = w.zahl();
-      const gesichert = TRICKSTAND.merkt() && !w.offen ? ' <i title="Auf diesem Gerät gemerkt">gemerkt</i>' : "";
+      const gesichert =
+        TRICKSTAND.merkt() && !w.offen ? ' <i title="Auf diesem Gerät gemerkt">gemerkt</i>' : "";
       q(".sm-stand").innerHTML = n
         ? `<b>${n}</b> ${n == 1 ? "Bild" : "Bilder"}, <b>${FILM.sekunden(w.dauer())}</b>${gesichert}`
         : "";
@@ -277,14 +278,17 @@ const STUDIO = (() => {
     w.geh = r => {
       if (!R.includes(r)) return;
       w.halt();
-      reiter[w.reiter].weg?.(w);
+      if (sm.dataset.r) reiter[sm.dataset.r].weg?.(w);
       w.reiter = r;
       sm.dataset.r = r;
       raum.querySelectorAll("[data-r]").forEach(k => k.tagName == "BUTTON" && k.setAttribute("aria-pressed", k.dataset.r == r)); // prettier-ignore
-      q(".sm-werk").innerHTML = "";
+      // Ein neues Feld für die Werkzeuge: So gehen auch alle Zuhörer des alten Reiters mit weg
+      const feld = document.createElement("div");
+      feld.className = "sm-werk";
+      q(".sm-werk").replaceWith(feld);
       q(".sm-unten").innerHTML = "";
       raum.querySelectorAll(".sm-buehne > :not(.sm-bild)").forEach(x => x.remove());
-      reiter[r].an(w, q(".sm-werk"));
+      reiter[r].an(w, feld);
       w.alles();
       setTimeout(w.alles);
     };
@@ -407,7 +411,7 @@ const STUDIO = (() => {
       art == "tafel"
         ? wahl(Object.entries(FARBNAMEN), x?.k?.c)
         : wahl([["unten", "unten"], ["oben", "oben"], ["links", "Blase links"], ["rechts", "Blase rechts"]], x?.t?.wo)
-    }</div>${neu ? `<label class="sm-hin"><input type="checkbox"${w.i >= w.zahl() - 1 && w.zahl() > 1 ? "" : " checked"}> an den Anfang, sonst hinter Bild ${w.i + 1}</label>` : ""}<div class="sm-reihe"><button class="ki-haupt">${neu ? "Einfügen" : "Übernehmen"}</button>${art == "schrift" && x?.t ? knopf("textweg", "", "Schrift weg") : ""}<button type="button" class="zu">Abbrechen</button></div>`; // prettier-ignore
+    }</div>${neu ? `<label class="sm-hin"><input type="checkbox"${w.F.bilder[0]?.k ? "" : " checked"}> an den Anfang, sonst hinter Bild ${w.nach() + 1}</label>` : ""}<div class="sm-reihe"><button class="ki-haupt">${neu ? "Einfügen" : "Übernehmen"}</button>${art == "schrift" && x?.t ? knopf("textweg", "", "Schrift weg") : ""}<button type="button" class="zu">Abbrechen</button></div>`; // prettier-ignore
     const t = f.querySelector("textarea");
     f.querySelector(".zu").onclick = () => (f.hidden = true);
     f.onsubmit = e => {
@@ -437,5 +441,6 @@ KI.PROGRAMME.stopmotion = {
 };
 KI.PROGRAMME.daumenkino = {
   name: "Daumenkino",
-  bau: (raum, d, W) => STUDIO.bau(raum, { leer: 1, film: "kino", ...d }, W, { arten: ["zeichnen", "film", "fertig"] }),
+  bau: (raum, d, W) =>
+    STUDIO.bau(raum, { leer: 1, film: "kino", ...d }, W, { arten: ["zeichnen", "film", "fertig"] }),
 };

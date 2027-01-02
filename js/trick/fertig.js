@@ -28,6 +28,7 @@
       );
     }
     w.arbeitet = false;
+    k.forEach(x => (x.disabled = false));
     b.hidden = true;
     w.alles();
     w.W.pruefe();
@@ -96,7 +97,8 @@
       w.gedruckt = { n, seiten, html };
       if (!w.d.still) {
         const u = URL.createObjectURL(new Blob([html], { type: "text/html" }));
-        if (!open(u, "_blank")) FILM.lade(new Blob([html], { type: "text/html" }), `${dateiname(w)}-Druckbogen.html`);
+        if (!open(u, "_blank"))
+          FILM.lade(new Blob([html], { type: "text/html" }), `${dateiname(w)}-Druckbogen.html`);
         setTimeout(() => URL.revokeObjectURL(u), 60000);
       }
       w.W.pruefe();
@@ -129,14 +131,25 @@
         w.markiere(F.bilder.length - 1);
       }
     });
-    w.W.melde(vorn ? "Der Vorspann steht 2,5 Sekunden am Anfang." : "Der Abspann steht 3 Sekunden am Ende.", "ja");
+    w.W.melde(
+      vorn ? "Der Vorspann steht 2,5 Sekunden am Anfang." : "Der Abspann steht 3 Sekunden am Ende.",
+      "ja",
+    );
   }
   STUDIO.reiter.fertig = {
     n: "Fertig",
     an(w, el) {
       const malt = !!w.zeichnen || w.d.kino;
       el.innerHTML = `<div class="sm-gruppe"><label>Titel <input type="text" maxlength="60" data-e="name" value="${TRICK.esc(w.F.name)}" placeholder="Wie heißt dein Film?"></label>${malt ? "" : `<label>Von <input type="text" maxlength="60" data-e="von" value="${TRICK.esc(w.F.von || "")}" placeholder="Vornamen genügen"></label><div class="sm-reihe">${knopf("vorspann", "", "Vorspann")}${knopf("abspann", "", "Abspann")}</div>`}</div>
-        <div class="sm-gruppe sm-aus">${malt ? "" : `<div class="sm-reihe">${knopf("film", "laden", "Film speichern", "ki-haupt")}<select data-e="guete" aria-label="Auflösung"><option value="720">1280 × 720</option><option value="1080">1920 × 1080</option></select></div>`}<div class="sm-reihe">${knopf("gif", "laden", "GIF", malt ? "ki-haupt" : "")}<select data-e="gif" aria-label="Größe des GIFs">${Object.entries(GIFS).map(([k, [b, h]]) => `<option value="${k}"${k == "mittel" ? " selected" : ""}>${b} × ${h}</option>`).join("")}</select></div><div class="sm-reihe">${malt ? knopf("drucken", "", "Zum Ausdrucken") : knopf("bilder", "laden", "Einzelbilder")}</div></div>
+        <div class="sm-gruppe sm-aus">${malt ? "" : `<div class="sm-reihe">${knopf("film", "laden", "Film speichern", "ki-haupt")}<select data-e="guete" aria-label="Auflösung"><option value="720">1280 × 720</option><option value="1080">1920 × 1080</option></select></div>`}<div class="sm-reihe">${knopf("gif", "laden", "GIF", malt ? "ki-haupt" : "")}<select data-e="gif" aria-label="Größe des GIFs">${Object.entries(
+          GIFS,
+        )
+          .map(
+            ([k, [b, h]]) => `<option value="${k}"${k == "mittel" ? " selected" : ""}>${b} × ${h}</option>`,
+          )
+          .join(
+            "",
+          )}</select></div><div class="sm-reihe">${malt ? knopf("drucken", "", "Zum Ausdrucken") : knopf("bilder", "laden", "Einzelbilder")}</div></div>
         <div class="sm-gruppe"><h4>Später weitermachen</h4><div class="sm-reihe">${knopf("projekt", "laden", "Projekt sichern")}<label class="sm-datei"><input type="file">${symbol("ordner")}<span>Projekt öffnen</span></label></div>${w.d.probefilm ? "" : `<label class="sm-hin"><input type="checkbox" data-e="merken"${TRICKSTAND.merkt() ? " checked" : ""}> Auf diesem Gerät merken. Nur auf deinem eigenen!</label>`}</div>
         <ul class="sm-fertig"></ul><div class="sm-balken" hidden><span></span><progress max="1"></progress></div>`;
       el.onchange = async e => {

@@ -402,7 +402,8 @@ const TWEEN = (() => {
       else if (E.art == "figur") {
         // Die Puppe besteht immer aus gleich vielen Teilen, jedes bekommt seinen eigenen Pfad
         const L = lauf(E, k => teile(E, k), (p, q) => JSON.stringify(p.pose) == JSON.stringify(q.pose) && p.c == q.c); // prettier-ignore
-        x = L.V[0].map((q, i) => pfad(q, animiere("d", { ...L, V: L.V.map(v => text(v[i].p)) }) + (q.f ? animiere("fill", { ...L, V: L.V.map(v => v[i].f) }) : ""))).join(""); // prettier-ignore
+        const je = (i, f) => ({ ...L, V: L.V.map(v => f(v[i])) });
+        x = L.V[0].map((q, i) => pfad(q, animiere("d", je(i, v => text(v.p))) + (q.f ? animiere("fill", je(i, v => v.f)) : "") + (q.w ? animiere("stroke", je(i, v => v.s)) : ""))).join(""); // prettier-ignore
       } else {
         const wandelt = E.art == "form" && E.keys.some(k => k.form != E.keys[0].form);
         const eck = k => text(Array.isArray(k.form) ? formpfad(k.form) : vieleck(ring(k.form)));

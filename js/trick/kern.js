@@ -46,7 +46,11 @@ const TRICK = (() => {
     },
     vor: (L, a, b) => (a ? [[...L.slice(0, a - 1), ...L.slice(a, b + 1), L[a - 1], ...L.slice(b + 1)], a - 1, b - 1] : [L, a, b]), // prettier-ignore
     nach: (L, a, b) => (b < L.length - 1 ? [[...L.slice(0, a), L[b + 1], ...L.slice(a, b + 1), ...L.slice(b + 2)], a + 1, b + 1] : [L, a, b]), // prettier-ignore
-    laenger: (L, a, b) => [L.map((x, i) => (i >= a && i <= b ? { ...x, h: Math.min(99, x.h + 1) } : x)), a, b],
+    laenger: (L, a, b) => [
+      L.map((x, i) => (i >= a && i <= b ? { ...x, h: Math.min(99, x.h + 1) } : x)),
+      a,
+      b,
+    ],
     kuerzer: (L, a, b) => [L.map((x, i) => (i >= a && i <= b ? { ...x, h: Math.max(1, x.h - 1) } : x)), a, b],
   };
   // Zeiten in Hundertstelsekunden, ohne dass sich Rundungsfehler aufsummieren
@@ -320,7 +324,8 @@ const TRICK = (() => {
       for (let j = 0; j < 2; j++) {
         const y = q.y[j] || q.y[0];
         const z = aus[j];
-        for (let i = Math.max(0, -a); i < l; i++) z[a + i] += y[v + i] * K.laut * Math.min(1, i / 300, (l - i) / weich);
+        for (let i = Math.max(0, -a); i < l; i++)
+          z[a + i] += y[v + i] * K.laut * Math.min(1, i / 300, (l - i) / weich);
       }
     }
     for (const z of aus) for (let i = 0; i < n; i++) z[i] = Math.max(-1, Math.min(1, z[i]));
@@ -519,7 +524,8 @@ const TRICK = (() => {
           if (!da.has("b" + f) && lager.has(f)) neue.push(["b" + f, await lager.get(f).blob.arrayBuffer()]);
         for (const k of new Set(F.ton.filter(x => x.art == "lager").map(x => x.q))) {
           const t = toene.get(k);
-          if (!da.has("t" + k) && t) neue.push(["t" + k, t.blob ? await t.blob.arrayBuffer() : TONWERK.wav(t.y)]);
+          if (!da.has("t" + k) && t)
+            neue.push(["t" + k, t.blob ? await t.blob.arrayBuffer() : TONWERK.wav(t.y)]);
         }
         const T = db.transaction(["filme", "dateien"], "readwrite");
         neue.forEach(([k, v]) => T.objectStore("dateien").put(v, k));
@@ -539,7 +545,10 @@ const TRICK = (() => {
         const holen = k => warte(O.get(k));
         const fotos = [...new Set(F.bilder.map(x => x.f).filter(Boolean))].filter(f => !lager.has(f));
         const klaenge = [...new Set(F.ton.filter(x => x.art == "lager").map(x => x.q))].filter(k => !toene.has(k)); // prettier-ignore
-        const daten = await Promise.all([...fotos.map(f => holen("b" + f)), ...klaenge.map(k => holen("t" + k))]);
+        const daten = await Promise.all([
+          ...fotos.map(f => holen("b" + f)),
+          ...klaenge.map(k => holen("t" + k)),
+        ]);
         for (let i = 0; i < fotos.length; i++)
           if (daten[i]) await ablegen(new Blob([daten[i]], { type: "image/jpeg" }), fotos[i]);
         for (let i = 0; i < klaenge.length; i++) {

@@ -15,7 +15,8 @@
       "Der Browser darf die Kamera nicht benutzen. Tippe oben in der Adresszeile auf das Schloss oder das Kamerasymbol und erlaube sie.",
     NotFoundError:
       "An diesem Gerät ist keine Kamera. Nimm das Tablet oder Handy, oder lade fertige Fotos mit „Bilder laden“.",
-    NotReadableError: "Ein anderes Programm benutzt gerade die Kamera. Schließe es und versuche es noch einmal.",
+    NotReadableError:
+      "Ein anderes Programm benutzt gerade die Kamera. Schließe es und versuche es noch einmal.",
   };
 
   async function an(w, geraet) {
@@ -138,12 +139,11 @@
         `<video class="sm-video" playsinline muted hidden></video><img class="sm-haut" alt="" hidden><svg class="sm-raster" viewBox="0 0 3 3" preserveAspectRatio="none" hidden aria-hidden="true"><path d="M1 0V3M2 0V3M0 1H3M0 2H3"/></svg><output class="sm-zahl" hidden></output><div class="sm-blitz"></div><div class="sm-leer"><p>Noch kein Foto. Wie willst du anfangen?</p><div>${knopf("kamera", "foto", "Kamera einschalten", "ki-haupt")}<label class="sm-datei"><input type="file" accept="image/*" multiple>${symbol("ordner")}<span>Bilder laden</span></label>${w.d.probe ? knopf("probe", "film", "Übungsfotos nehmen") : ""}</div></div>`,
       );
       K.video = w.q(".sm-video");
-      el.innerHTML = `<button type="button" class="sm-knips" data-tat="knips" disabled><i></i><span>Foto machen</span></button>
+      el.innerHTML = `<button type="button" class="sm-knips" data-tat="knips"><i></i><span>Foto machen</span></button>
         <p class="sm-wohin"></p>
         <div class="sm-gruppe"><label>Voriges Foto durchscheinen lassen <input type="range" min="0" max="0.8" step="0.05" value="${K.haut}" data-e="haut"></label><label>Näher heran <input type="range" min="1" max="3" step="0.05" value="${K.zoom}" data-e="zoom"></label></div>
         <div class="sm-gruppe"><h4>Ohne Berühren</h4><div class="sm-reihe"><label>Serie <select data-e="serie" aria-label="Serie">${SERIE.map(s => `<option value="${s}">${s ? `alle ${s} s` : "aus"}</option>`).join("")}</select></label>${knopf("selbst", "", "In 3 s")}</div></div>
-        <div class="sm-reihe">${knopf("raster", "", "Raster")}${knopf("drehen", "wechsel", "Andere Kamera")}${knopf("kamera", "foto", "Kamera aus")}</div>
-        <div class="sm-reihe"><label class="sm-datei"><input type="file" accept="image/*" multiple>${symbol("ordner")}<span>Bilder laden</span></label>${knopf("letztes", "weg", "Bild löschen")}</div>`;
+        <div class="sm-gruppe"><div class="sm-reihe">${knopf("raster", "", "Raster")}${knopf("drehen", "wechsel", "Andere Kamera")}${knopf("kamera", "foto", "Kamera aus")}</div><div class="sm-reihe"><label class="sm-datei"><input type="file" accept="image/*" multiple>${symbol("ordner")}<span>Bilder laden</span></label>${knopf("letztes", "weg", "Bild löschen")}</div></div>`;
       el.oninput = e => {
         const x = e.target.dataset.e;
         if (x == "haut" || x == "zoom") K[x] = +e.target.value;
@@ -191,14 +191,16 @@
         haut.style.opacity = K.haut;
       }
       w.q(".sm-leer").hidden = live || n > 0;
-      w.q(".sm-knips").disabled = !live;
-      el.querySelector(".sm-knips span").textContent = live ? "Foto machen" : "Kamera ist aus";
+      const k = w.q(".sm-knips");
+      k.dataset.tat = live ? "knips" : "kamera";
+      k.classList.toggle("aus", !live);
+      k.querySelector("span").textContent = live ? "Foto machen" : "Kamera einschalten";
       el.querySelector(".sm-wohin").innerHTML = live
         ? n
           ? `Das nächste Foto kommt hinter <b>Bild ${w.nach() + 1}</b>${w.nach() < n - 1 ? ', nicht ans Ende. <button type="button" data-tat="ende">Ans Ende</button>' : ". Die Leertaste geht auch."}`
           : "Drück auf den roten Knopf oder auf die Leertaste."
         : "";
-      el.querySelector('[data-tat="kamera"] span').textContent = live ? "Kamera aus" : "Kamera an";
+      el.querySelector('.sm-reihe [data-tat="kamera"]').hidden = !live;
       el.querySelector('[data-tat="raster"]').setAttribute("aria-pressed", K.raster);
       el.querySelector('[data-tat="drehen"]').hidden = !live || (K.geraete?.length || 0) < 2;
       el.querySelector('[data-tat="letztes"]').disabled = !n;
@@ -226,7 +228,9 @@
   };
   addEventListener("keydown", e => {
     if (e.key != " " || e.target.closest?.("button, input, select, textarea, a")) return;
-    const v = document.querySelector(".folie:not([hidden]) .sm-video:not([hidden]), .ki-seite .sm-video:not([hidden])");
+    const v = document.querySelector(
+      ".folie:not([hidden]) .sm-video:not([hidden]), .ki-seite .sm-video:not([hidden])",
+    );
     if (!v) return;
     e.preventDefault();
     v.closest(".ki").querySelector(".sm-knips")?.click();

@@ -39,7 +39,9 @@
   }
   const KRALLE = "M-4 -3Q-4.5 12 2 18Q6.500 9 4 -3Z";
   const krallen = (x, y, w, k = 1, farbe = "#f8edd2") =>
-    [-1, 0, 1].flatMap(i => in_([flaeche(KRALLE, farbe, 3)], mal(lage(x, y, w, k), lage(i * 7.5, 0, -i * 7))));
+    [-1, 0, 1].flatMap(i =>
+      in_([flaeche(KRALLE, farbe, 3)], mal(lage(x, y, w, k), lage(i * 7.5, 0, -i * 7))),
+    );
 
   /* ---------- Kleider und Sachen: am Kopf (Mitte des Kopfs ist 0 | 0) oder am Rumpf ---------- */
   const AM_KOPF = {
@@ -51,7 +53,7 @@
     brille: () => [linie("M-29 -4A12 12 0 0 1 -5 -4A12 12 0 0 1 -29 -4ZM5 -4A12 12 0 0 1 29 -4A12 12 0 0 1 5 -4ZM-5 -6Q0 -9 5 -6M-29 -6L-42 -10M29 -6L42 -10", 3.6)],
     sonne: () => [flaeche("M-32 -14H-4C-3 2 -10 9 -18 9C-26 9 -33 2 -32 -14ZM4 -14H32C33 2 26 9 18 9C10 9 3 2 4 -14Z", "#1b2126", 4), linie("M-6 -12H6M-32 -12L-43 -14M32 -12L43 -14", 4), linie("M-25 -8L-19 -1M11 -8L17 -1", 3, "#8fa6b2")],
     hoerer: () => [linie("M-44 2C-48 -60 48 -60 44 2", 13), linie("M-44 2C-48 -60 48 -60 44 2", 5, "#d9452f"), flaeche("M-54 -12H-42V22H-54C-60 16 -60 -6 -54 -12ZM54 -12H42V22H54C60 16 60 -6 54 -12Z", "#d9452f", 4.6)],
-    helm: () => [flaeche("M-38 -14C-40 -60 40 -60 38 -14C14 -28 -14 -28 -38 -14Z", "#c9d3d8", 5), linie("M0 -49V-24", 4), flaeche("M-34 -32C-52 -34 -62 -50 -58 -68C-46 -62 -30 -56 -26 -42ZM34 -32C52 -34 62 -50 58 -68C46 -62 30 -56 26 -42Z", "#fff", 4.6), linie("M-51 -56L-38 -44M51 -56L38 -44", 3)],
+    helm: () => [flaeche("M-38 -14C-40 -60 40 -60 38 -14C14 -28 -14 -28 -38 -14Z", "#c9d3d8", 5), linie("M0 -49V-24", 4), flaeche("M-35 -22C-58 -24 -68 -46 -58 -70C-54 -52 -44 -44 -28 -43ZM35 -22C58 -24 68 -46 58 -70C54 -52 44 -44 28 -43Z", "#f6ead0", 4.6), linie("M-57 -48L-48 -44M57 -48L48 -44", 3)],
     zopf: f => [flaeche("M-37 -6C-58 2 -60 30 -50 44C-44 34 -36 28 -35 14ZM37 -6C58 2 60 30 50 44C44 34 36 28 35 14Z", "#f1c64b", 4.6), linie("M-53 12L-38 8M-55 26L-40 22M53 12L38 8M55 26L40 22", 3), linie("M-58 38L-46 34M58 38L46 34", 7, "#c8231b")],
     band: () => [flaeche("M-43 -16C-34 -32 34 -32 43 -16L42 -6C30 -22 -30 -22 -42 -6Z", "#e2432f", 4.4), linie("M-36 -15C-20 -24 20 -24 36 -15", 2.6, "#fff")],
     schleife: () => [flaeche("M22 -36L6 -52V-26ZM22 -36L40 -52V-24Z", "#d94a8c", 4.4), flaeche("M15 -42H29V-30H15Z", "#a82e66", 4)],
@@ -100,12 +102,26 @@
     const gs = (d, f, w, s) => in_([flaeche(d, f, w, s)], lage(x, 0, 0, 1 - Math.abs(p.kx) * 0.07, 1))[0];
     L.push(gs("M0 -26C26 -28 38 -12 37 3C36 20 20 31 0 31C-20 31 -36 20 -37 3C-38 -12 -26 -28 0 -26Z", look.hell || "#f4e5c8", 0)); // prettier-ignore
     for (const s of [-1, 1])
-      L.push(gs(`M${s * 7} -9C${s * 14} -19 ${s * 30} -16 ${s * 39} 2C${s * 36} 11 ${s * 25} 11 ${s * 10} 2Z`, D, 0));
+      L.push(
+        gs(
+          `M${s * 7} -9C${s * 14} -19 ${s * 30} -16 ${s * 39} 2C${s * 36} 11 ${s * 25} 11 ${s * 10} 2Z`,
+          D,
+          0,
+        ),
+      );
     for (const s of [-1, 1]) {
       const [a, b] = [s * 17 + x, -4];
-      L.push(flaeche(`M${a - 8.4} ${b}A8.4 8.400 0 1 1 ${a + 8.4} ${b}A8.4 8.400 0 1 1 ${a - 8.4} ${b}Z`, "#fff", 3));
+      L.push(
+        flaeche(
+          `M${a - 8.4} ${b}A8.4 8.400 0 1 1 ${a + 8.4} ${b}A8.4 8.400 0 1 1 ${a - 8.4} ${b}Z`,
+          "#fff",
+          3,
+        ),
+      );
       const [u, v] = [a + p.bx * 3.4 + p.kx * 1.5, b + p.by * 3];
-      L.push(flaeche(`M${u - 4.2} ${v}A4.2 4.200 0 1 1 ${u + 4.2} ${v}A4.2 4.200 0 1 1 ${u - 4.2} ${v}Z`, S, 0));
+      L.push(
+        flaeche(`M${u - 4.2} ${v}A4.2 4.200 0 1 1 ${u + 4.2} ${v}A4.2 4.200 0 1 1 ${u - 4.2} ${v}Z`, S, 0),
+      );
       L.push(flaeche(`M${u + 0.1} ${v - 1.6}A1.4 1.400 0 1 1 ${u + 2.9} ${v - 1.6}A1.4 1.400 0 1 1 ${u + 0.1} ${v - 1.6}Z`, "#fff", 0)); // prettier-ignore
       const lid = b - 12 + 22 * p.zu; // so weit reicht das Lid in der Mitte herunter
       L.push(flaeche(`M${a - 9} ${b - 1}A9 9 0 0 1 ${a + 9} ${b - 1}Q${a} ${2 * lid - b + 1} ${a - 9} ${b - 1}Z`, D, 2.6)); // prettier-ignore
@@ -115,7 +131,9 @@
     const b = 17 - 5 * p.auf;
     const t = 14 + (p.mund < 0 ? 8 * -p.mund : 0);
     const m = t + 15 * p.mund;
-    L.push(flaeche(`M${x - b} ${t}Q${x} ${m} ${x + b} ${t}Q${x} ${m + 30 * p.auf} ${x - b} ${t}Z`, "#8c1f14", 3.6));
+    L.push(
+      flaeche(`M${x - b} ${t}Q${x} ${m} ${x + b} ${t}Q${x} ${m + 30 * p.auf} ${x - b} ${t}Z`, "#8c1f14", 3.6),
+    );
     return L;
   }
   function faultier(pose, look = {}, fell = "#a8865f") {
@@ -127,16 +145,26 @@
       const { weg, hand, winkel } = G[k];
       const fuss = k[0] == "b" ? p.fu * FAUL[k].s * -62 : 0;
       return [
-        ...krallen(hand[0] + (fuss ? FAUL[k].s * 5 * p.fu : 0), hand[1], winkel + fuss, k[0] == "b" ? 0.95 : 1),
+        ...krallen(
+          hand[0] + (fuss ? FAUL[k].s * 5 * p.fu : 0),
+          hand[1],
+          winkel + fuss,
+          k[0] == "b" ? 0.95 : 1,
+        ),
         linie(weg, dick + 9),
         linie(weg, dick, c),
       ];
     };
-    const sachen = (wo, liste) => (look.dazu || []).flatMap(n => (wo[n] ? wo[n](fell) : [])).concat(liste || []);
+    const sachen = (wo, liste) =>
+      (look.dazu || []).flatMap(n => (wo[n] ? wo[n](fell) : [])).concat(liste || []);
     const hals = mal(lage(0, 30, p.rumpf), lage(0, -30));
     const k = mal(hals, mal(lage(0, -46, p.kopf), lage(0, -32)));
     const rumpf = [
-      flaeche("M0 -52C26 -52 40 -34 46 -2C51 32 38 52 0 52C-38 52 -51 32 -46 -2C-40 -34 -26 -52 0 -52Z", fell, 5),
+      flaeche(
+        "M0 -52C26 -52 40 -34 46 -2C51 32 38 52 0 52C-38 52 -51 32 -46 -2C-40 -34 -26 -52 0 -52Z",
+        fell,
+        5,
+      ),
       flaeche("M0 -34C16 -34 27 -16 30 8C33 34 22 45 0 45C-22 45 -33 34 -30 8C-27 -16 -16 -34 0 -34Z", H_, 0),
     ];
     const kopf = [
@@ -147,6 +175,8 @@
     ];
     const arme = ["aL", "aR"].map(x => in_(arm(x, 15), hals));
     const vorn = look.vorn || ""; // „L“ oder „R“: Dieser Arm liegt vor dem Gesicht
+    const ohne = look.ohne || ""; // „L“ oder „R“: Diesen Arm zeichnet jemand anderes
+    ["L", "R"].forEach((s, i) => ohne.includes(s) && (arme[i] = []));
     return [
       ...arm("bL", 18),
       ...arm("bR", 18),
@@ -190,7 +220,10 @@
       ...bein("bL", hell),
       ...in_([linie("M0 -54V18", 13, c)], hals),
       ...bein("bR", c),
-      ...in_([flaeche("M-25 0A25 26 0 1 1 25 0A25 26 0 1 1 -25 0Z", "#fff", 9, c), linie("M12 -6V1", 6, c)], kopf),
+      ...in_(
+        [flaeche("M-25 0A25 26 0 1 1 25 0A25 26 0 1 1 -25 0Z", "#fff", 9, c), linie("M12 -6V1", 6, c)],
+        kopf,
+      ),
       ...in_(bein("aR", c), hals),
     ];
   }
@@ -201,7 +234,14 @@
     const h = (Math.sqrt(Math.max(0, lang * lang - r * r)) / 2) * beuge;
     const [dx, dy] = [s * Math.sin(rad(w)), Math.cos(rad(w))];
     const k = [x + (dx * r) / 2 - dy * h, y + (dy * r) / 2 + dx * h];
-    return { weg: [["M", x, y], ["L", ...k], ["L", ...g.hand]], hand: g.hand };
+    return {
+      weg: [
+        ["M", x, y],
+        ["L", ...k],
+        ["L", ...g.hand],
+      ],
+      hand: g.hand,
+    };
   }
   T.puppen.strich = { n: "Strichfigur", farbe: "#11181b", pose: STRICHPOSE, glieder: STRICH, hals: [0, -52], kopf: [2, -78], dreh: [0, 18], bau: strich, kleider: [] }; // prettier-ignore
 
