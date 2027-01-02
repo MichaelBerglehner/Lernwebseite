@@ -997,6 +997,126 @@ def siegestor281(x, y, k=1):
     return an(x, y, k, o)
 
 
+# ================= Bilder für die Spiele =================
+@teil("lupe", 400, 300)
+def _():
+    """Motiv für die Lupe und für die Bilderbestellung: P. Ixel schaut in die Kamera"""
+    b = f'<rect width="400" height="300" fill="#cfeefc"/>' + P("M-6 210L70 90L120 150L190 50L270 170L330 110L406 200V306H-6Z", "#a9bfcc", 6) + P("M160 92L190 50L220 94L200 86L188 104L174 86Z", "#fff", 5) + P("M-6 226C100 200 280 206 406 222V306H-6Z", "#a9d977", 6)
+    K = kuhkopf(WEISS, mund="offen", hoerner=True, schopf="#8a5a33", fleck=eckig_((4, -38, [".###", "####", "####", ".###", "..#"])))
+    return b + ci(352, 48, 26, "#ffe14d", 6) + Gr("translate(196 176) scale(2.5)", K)
+
+
+@teil("kuh-3-steht", KB, KH)
+def _():
+    return Gr(f"translate({KX} {KY})", kuhlinien("steht", kuhkopf(vorn=baskenmuetze(), schopf="", hoerner=False, mund="offen"), band=""))
+
+
+# Ebenen 300 x 200
+E3 = lambda n: teil(f"eb-{n}", 300, 200)
+
+
+@E3("himmel")
+def _():
+    return '<rect width="300" height="200" fill="#cfeefc"/>' + ci(256, 34, 16, "#ffe14d", 4) + wolke(70, 34, 0.7)
+
+
+@E3("berge")
+def _():
+    return P("M-6 150L46 62L82 108L132 30L188 112L222 74L306 160V206H-6Z", "#a9bfcc", 5) + P("M112 62L132 30L154 64L142 60L132 74L122 60Z", "#fff", 4)
+
+
+@E3("wiese")
+def _():
+    return P("M-6 138C80 118 210 124 306 136V206H-6Z", "#a9d977", 5) + blumen((30, 160), (262, 158), (232, 184))
+
+
+@E3("kuh")
+def _():
+    return kuhnr(1, 156, 182, 0.72)
+
+
+@E3("zaun")
+def _():
+    return zaun(-4, 198, 7, 1)
+
+
+@E3("nacht")
+def _():
+    return '<rect width="300" height="200" fill="#1d2a5c"/>' + "".join(ci(a, b, c, "#fff", 0) for a, b, c in ((24, 26, 1.6), (62, 60, 1.2), (98, 20, 1.8), (150, 44, 1.2), (268, 24, 1.6), (284, 76, 1.3), (30, 96, 1.3)))
+
+
+@E3("mond")
+def _():
+    return ci(206, 78, 34, "#ffe9a8", 5) + ci(196, 70, 6, "#eed489", 0) + ci(216, 88, 8, "#eed489", 0) + ci(214, 62, 4, "#eed489", 0)
+
+
+@E3("huegel")
+def _():
+    return P("M-6 140C60 92 120 88 180 104S270 96 306 84V206H-6Z", "#3d6a4a", 5) + tanne(40, 124, 0.7, "#24452f") + tanne(66, 112, 0.5, "#24452f")
+
+
+@E3("nachtkuh")
+def _():
+    return kuhnr(8, 168, 186, 0.72)
+
+
+@E3("nebel")
+def _():
+    return "".join(P(d, "#fff", 0) for d in ("M-10 128C30 112 70 140 120 124S220 112 310 130V160C240 150 190 168 130 156S40 166 -10 154Z", "M-10 168C50 154 110 176 170 164S260 158 310 170V206H-10Z"))
+
+
+@E3("innen")
+def _():
+    return '<rect width="300" height="200" fill="#6b4224"/>' + "".join(L(f"M{x} 0V200", 3, "#50301a") for x in range(20, 300, 32)) + "".join(L(f"M{40 + i * 27} {170 - (i * 17) % 22}l{18 - (i * 7) % 30} {-16 - (i * 5) % 12}", 5, "#e8c45c") for i in range(9))
+
+
+@E3("stallkuh")
+def _():
+    return Gr("translate(150 118) scale(1.16)", kuhkopf(schopf="#c98a4b", mund="froh", blick=(0, 0.3)))
+
+
+@E3("wand")
+def _():
+    b = '<rect width="300" height="200" fill="#c98a4b"/>' + "".join(L(f"M0 {y}H300", 3, "#9a6430") for y in range(25, 200, 25))
+    return b + "".join(r(x, 44, 34, 104, "#a5140d", 2, 5) + L(f"M{x + 6} 50L{x + 28} 142M{x + 28} 50L{x + 6} 142", 4, "#fff") for x in (40, 226)) + r(84, 44, 132, 104, "#8ed6f8", 2, 6) + L("M150 44V148M84 96H216", 6)
+
+
+@E3("blumenkasten")
+def _():
+    return "".join(bluete(x, 146 - (i % 2) * 7, 0.72, f) for i, (x, f) in enumerate(((92, "#e8483b"), (112, "#ffd21f"), (132, "#f27fa8"), (152, "#8ed6f8"), (172, "#e8483b"), (192, "#ffd21f"), (210, "#f27fa8")))) + r(76, 150, 148, 26, "#7a4a21", 3, 5)
+
+
+FENSTERLOCH = "M0 0H300V200H0ZM87 47V145H213V47Z"
+for _n, _d, _k in (("weiss", "M0 0H300V200H0Z", ""), ("fenster", FENSTERLOCH, "M87 47H213V145H87Z"), ("verkehrt", "M87 47H213V145H87Z", FENSTERLOCH), ("schwarz", "M0 0H1V1H0Z", "M0 0H300V200H0Z")):
+    E3("m-" + _n)(lambda d=_d: f'<path d="{d}" fill="#fff"/>')
+    E3("m-" + _n + "-klein")(lambda k=_k: '<rect width="300" height="200" fill="#fff"/>' + (f'<path d="{k}" fill="#111"/>' if k else ""))
+
+
+@teil("kurier", 1080, 430)
+def _():
+    """Ein Platz, vier Geschichten: dichtes Gedränge, leere Stühle, V. Ektor mit Bea Zier, eine Kuh zwischen Lautsprechern"""
+    o = f'<rect width="1080" height="430" fill="#cfeefc"/>' + wolke(520, 46, 1) + wolke(940, 40, 0.9)
+    o += haeuser(214, ["#f3d9a4", "#e9b98a", "#f6e6c3", "#d9c2a0", "#f0cfa0", "#e6c9b0"], 12, 0.35, 1080)
+    o += P("M-6 210H1086V436H-6Z", "#d5cfc3", 5) + "".join(L(f"M{a} 212L{(a - 540) * 1.5 + 540:.0f} 430", 2.2, "#c2bbad") for a in range(-240, 1400, 66)) + L("M-6 262H1086M-6 322H1086M-6 384H1086", 2.2, "#c2bbad")
+    # Gedränge
+    for i, (x, y, k, n) in enumerate(((84, 262, 0.6, 2), (168, 256, 0.6, 9), (250, 264, 0.6, 12), (70, 318, 0.68, 8), (158, 322, 0.7, 4), (248, 316, 0.68, 1), (102, 386, 0.8, 6), (212, 392, 0.82, 11))):
+        o += kuhnr(n, x, y, k, pose="steht", spiegel=i % 2 == 0, mund="offen", fell=fell(n, 0.9))
+    o += "".join(L(f"M{x} {y}V{y - 62}", 5) + P(f"M{x} {y - 62}L{x + 34} {y - 52}L{x} {y - 40}Z", f, 4) for x, y, f in ((38, 226, ROT), (122, 218, BLAU), (206, 222, GRUEN), (288, 236, GOLD)))
+    # Graf Ik und leere Stühle
+    stuhl = lambda x, y, k: an(x, y, k, L("M-14 0V-58M14 0V-26M-14 -26H14", 9) + L("M-14 0V-58M14 0V-26M-14 -26H14", 4, "#c98a4b") + r(-16, -62, 7, 34, "#c98a4b", 2, 3.6))
+    o += "".join(stuhl(388 + i * 42, 330, 0.86) for i in range(4)) + "".join(stuhl(374 + i * 48, 396, 1.04) for i in range(4))
+    o += graf(452, 284, 0.72, "naserümpf", ("huefte", "huefte"))
+    # V. Ektor zeichnet Bea Zier eine Kurve
+    o += r(806, 232, 10, 150, "#8a5a33", 2, 4) + r(770, 196, 82, 104, "#fff", 3, 5) + L("M782 280C796 210 822 210 840 262", 5, "#1766b0") + ci(782, 280, 5, GOLD, 3) + ci(840, 262, 5, GOLD, 3)
+    o += ektor(620, 390, 0.94, ("huefte", "hoch"), ("", Gr("rotate(58)", L("M0 14V-44", 13, TINTE) + L("M0 14V-44", 6.5, GOLD) + P("M-6.5 -44L0 -60L6.5 -44Z", "#ffe0c2", 3.4))), mund="offen", blick=(1, -0.4))
+    o += bea281(722, 250, 0.66, 4, False, False)
+    # Ruhe zwischen zwei Lautsprechern
+    box = lambda x, y, k: an(x, y, k, r(-34, -150, 68, 150, "#2c3a44", 5, 5) + ci(0, -46, 25, "#5d6b75", 5) + ci(0, -46, 9, "#1c262b", 3) + ci(0, -110, 17, "#5d6b75", 5) + ci(0, -110, 6, "#1c262b", 3))
+    o += box(876, 372, 0.84) + box(1060, 372, 0.84) + L("M904 250q12 -10 0 -24M916 260q22 -20 0 -46M1032 250q-12 -10 0 -24M1008 260q-22 -20 0 -46", 5, "#e8483b")
+    o += kuh(970, 410, 0.52, "liegt", fell(7, 0.8), kuhkopf(schopf="", hoerner=False, augen_="zu", vorn=bluete(-24, -32, 0.95) + bluete(24, -32, 0.95, "#8ed6f8", "#fff")), band="")
+    return o
+
+
 # ================= Einzelne Figuren neben den Aufgaben und Gesichter für die Spiele =================
 AUFRECHT = (-106, -192, 218, 196)
 QUER = (-152, -196, 256, 230)
