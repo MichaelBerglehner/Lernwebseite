@@ -228,7 +228,7 @@ KI.PROGRAMME.schach = {
       tiefe: d.tiefe || 0, // 0: bis zum Ende
       geschlagen: {},
       jeTiefe: {},
-      ansicht: d.training ? "nacht" : "spiel",
+      ansicht: d.training && !d.wahl ? "nacht" : "spiel", // auf der freien Seite zuerst das Brett
       trainiert: 0,
       gegen: { zufall: 0, profi: 0 },
       traum: "zufall",
@@ -260,6 +260,8 @@ KI.PROGRAMME.schach = {
 
     const baue = () => {
       const [bild, name, satz] = WER[w.gegner];
+      const nachts = '<button type="button" data-ansicht="nacht">Nachttraining</button>';
+      const spielen = `<button type="button" data-ansicht="spiel">${d.wahl ? "Selbst spielen" : "Selbst gegen ihn spielen"}</button>`;
       raum.innerHTML = `${W.kopf(
         d.wahl
           ? `<label>Gegner <select class="ki-gegnerwahl"><option value="zufall">Kilian zieht irgendwas</option><option value="naepfe">Kilian lernt mit Leckerli</option><option value="professor">Der Professor rechnet</option></select></label><label>Brett <select class="ki-brettwahl">${["3x3", "4x3", "3x4", "4x4"].map(x => `<option value="${x}">${x.replace("x", " × ")}</option>`).join("")}</select></label>`
@@ -268,7 +270,7 @@ KI.PROGRAMME.schach = {
             : `<img src="${KISTAND.bild("kopf-" + bild)}" alt=""><p><b>${name}:</b> <span class="ki-spruch">${satz}</span></p>`,
       ).replace(
         '<span class="ki-luft">',
-        `${d.training && w.gegner == "naepfe" ? `<span class="ki-reiter"><button type="button" data-ansicht="nacht">Nachttraining</button><button type="button" data-ansicht="spiel">${d.wahl ? "Selbst spielen" : "Selbst gegen ihn spielen"}</button></span>` : ""}$&`,
+        `${d.training && w.gegner == "naepfe" ? `<span class="ki-reiter">${d.wahl ? spielen + nachts : nachts + spielen}</span>` : ""}$&`,
       )}<div class="ki-flaeche"></div>`;
       if (d.wahl) {
         q(".ki-gegnerwahl").value = w.gegner;
@@ -367,7 +369,7 @@ KI.PROGRAMME.schach = {
         )}<ul class="ki-urteile">${blick.B.map((x, i) => `<li class="${art[x.wert][0]}"><i style="--f:${FARBEN[i]}"></i>${art[x.wert][1]}</li>`).join("")}</ul></div><p class="ki-angesehen">Angesehen: <b>${KI.zahl(blick.B.angesehen)}</b> ${blick.B.angesehen == 1 ? "Stellung" : "Stellungen"}</p>`;
       } else if (!ende)
         html = `<h3>So gewinnst du</h3><ul class="ki-regelliste"><li>Eine Katze erreicht die oberste Reihe.</li><li>Alle Hunde sind geschlagen.</li><li>Die Hunde können nicht mehr ziehen.</li></ul>`;
-      if (d.tiefeWahl)
+      if (d.tiefeWahl && w.gegner == "professor")
         html += `<label class="ki-regler">Der Professor rechnet <b>${w.tiefe ? `${w.tiefe} ${w.tiefe == 1 ? "Zug" : "Züge"} voraus` : "bis zum Ende"}</b><input type="range" min="1" max="7" value="${w.tiefe || 7}" aria-label="Rechentiefe"></label>`;
       k.innerHTML = html + fuss;
       const r = k.querySelector(".ki-regler input");
@@ -533,7 +535,7 @@ KI.PROGRAMME.schach = {
         if (d.erziehen == "hand") {
           const kann = du ? w.regel != "lob" : w.regel != "strafe";
           karte(
-            `${satz}<button type="button" class="ki-haupt">${!kann ? "Weiter" : du ? (farbe ? `Das ${farbe == "rosa" || farbe == "lila" ? farbe : farbe + "e"} Leckerli wegnehmen` : "Ein Leckerli wegnehmen") : "Leckerli dazulegen"}</button>`,
+            `${satz}<button type="button" class="ki-haupt">${!kann ? "Weiter" : du ? (farbe ? `Das ${farbe == "rosa" || farbe == "lila" ? farbe : farbe.replace("orange", "orangefarben") + "e"} Leckerli wegnehmen` : "Ein Leckerli wegnehmen") : "Leckerli dazulegen"}</button>`,
           );
           q(".ki-haupt").onclick = erziehe;
         } else erziehe();
