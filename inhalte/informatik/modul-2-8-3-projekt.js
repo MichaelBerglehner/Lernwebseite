@@ -68,7 +68,7 @@ THEMEN.i283.kapitel.push(
       { art: "filmmappe", titel: "Unser Drehbuch", min: 14, mappe: "buch", daten: { szenen: 1 }, text: "<p>Schreibt auf, was man <b>sieht</b>, was jemand <b>sagt</b> und was man sonst <b>hört</b>. Die Zeit oben rechnet mit.</p>",
         hilfe: ["Fangt mitten in der Geschichte an. Niemand braucht eine Begrüßung.", "Lest jeden Satz laut. Klingt er wie aus einem Aufsatz? Dann sagt ihn so, wie ihr wirklich redet.", "Kein Dialog? Auch gut. Dann schreibt ihr den Kommentar auf, der später darüber gesprochen wird."],
       },
-      { art: "auftrag", titel: "Mappe sichern", min: 2, wort: "Im Team", zeichen: "team", liste: SICHERN, hilfe: ["In der nächsten Stunde drückt ihr auf „Filmmappe öffnen“ und wählt diese Datei aus."] },
+      { art: "auftrag", titel: "Mappe sichern", min: 2, wort: "Im Team", zeichen: "team", liste: SICHERN, hilfe: ["In der nächsten Stunde drückt ihr auf „Filmmappe öffnen“ und wählt diese Datei aus.", "Arbeitet jede Person an einem eigenen Gerät? Dann öffnen die anderen die Datei bei sich. So gilt die Stunde auch bei ihnen als geschafft."] },
       { art: "auftrag", titel: "Die Leseprobe", min: 10, zusatz: "Für Schnelle", wort: "Im Team", zeichen: "team", liste: [
         "Lest euer Drehbuch mit verteilten Rollen laut vor. Auch die Handlung liest jemand mit.",
         "Stoppt die Zeit. Passt sie zur geplanten Länge?",
@@ -139,18 +139,7 @@ THEMEN.i283.kapitel.push(
         "Licht von vorn, kein Fenster im Rücken.",
         "Alle im Bild haben zugestimmt, im Hintergrund ist niemand.",
       ] },
-      { art: "lies", titel: "Erste Hilfe am Set", min: 3, figur: " ",
-        text: [
-          karten("weiss", [
-            ["", "Jemand muss immer lachen", "Dreht weiter und wartet. Meistens ist der dritte Take der beste."],
-            ["", "Text vergessen", "Schreibt ihn groß auf ein Blatt und haltet es neben die Linse."],
-            ["", "Es ist zu laut", "Näher ran. Oder Bild jetzt, Ton später im Nebenraum."],
-            ["", "Jemand fehlt", "Dreht alles, was ohne diese Person geht: Details, Hände, Orte."],
-            ["", "Es dauert zu lange", "Streicht ein Bild, nicht die Pause davor und danach."],
-            ["", "Streit", "Eine Person hat Regie und entscheidet. Nächste Stunde ist jemand anderes dran."],
-          ]),
-        ],
-      },
+      { art: "paare", titel: "Erste Hilfe am Set", min: 3, info: "Irgendetwas geht immer schief. Was hilft?", paare: [["Jemand muss ständig lachen.", "Weiterdrehen und warten. Der dritte Take wird gut."], ["Der Text ist weg.", "Groß auf ein Blatt schreiben, neben die Linse halten."], ["Auf dem Gang ist es laut.", "Näher ran. Oder den Ton später im Nebenraum aufnehmen."], ["Jemand aus dem Team fehlt.", "Alles drehen, was ohne diese Person geht."], ["Die Zeit läuft davon.", "Ein Bild streichen, das niemand vermisst."], ["Es gibt Streit.", "Die Regie entscheidet. Nächste Stunde ist jemand anderes dran."]] },
       { art: "dreh", titel: "Klappe!", min: 24, programm: "klappe", text: `<p>Ein Gerät filmt, ein zweites zeigt die <b>Klappe</b>. Scannt dafür den Code. Dort könnt ihr auch eure Filmmappe öffnen.</p><p class="pq-qr"><img src="${B}qr-klappe.svg" alt="QR-Code zur Klappe: herrberglehner.de/filmstudio.html#klappe"></p>`,
         ziele: [
           { t: "Dreht den ersten Take und schaut ihn <b>sofort</b> an. Bild scharf? Ton da?", frage: ["*Passt, weiter!", "Noch nicht"] },
@@ -206,9 +195,9 @@ THEMEN.i283.kapitel.push(
       { art: "dreh", titel: "Der Kommentar", min: 11, programm: "ton", text: "<p>Braucht euer Film eine Stimme, die erzählt? Nehmt sie jetzt auf, im Nebenraum und dicht am Mikrofon.</p><p>Kein Kommentar? Dann nehmt ein Geräusch auf, das im Film fehlt.</p>",
         daten: { werkzeuge: ["aufnahme", "schneiden", "stumm", "laut", "filter", "speichern"] },
         ziele: [
-          { t: "Nehmt euren Text auf. Bei einem Versprecher: Pause, dann den <b>ganzen Satz</b> noch einmal.", wenn: w => w.eigene, tipp: "Ihr habt die Aufnahme schon auf dem Handy? Dann „Tondatei öffnen“." },
-          { t: "Schneidet Versprecher heraus und hört euch alles an.", wenn: w => w.eigene && w.gehoert },
-          { t: "<b>Speichert</b> die Datei und bringt sie auf das Gerät, auf dem ihr schneidet.", wenn: w => w.eigene && w.gespeichert, tipp: "Ihr könnt den Kommentar später auch direkt in der Schnitt-App einsprechen. Dort heißt es „Audio“ und dann „Voiceover“ oder „Aufnehmen“." },
+          { t: "Nehmt auf, hier oder am Handy. Bei einem Versprecher: Pause, dann den <b>ganzen Satz</b> noch einmal.", frage: ["*Ist aufgenommen", "Noch nicht"], tipp: "Ihr habt die Aufnahme schon auf dem Handy? Dann „Tondatei öffnen“. Ihr könnt auch direkt in der Schnitt-App einsprechen, meistens unter „Audio“." },
+          { t: "Schneidet Versprecher heraus und hört euch alles noch einmal an.", frage: ["*Klingt gut", "Noch nicht"] },
+          { t: "<b>Speichert</b> die Datei und bringt sie auf das Gerät, auf dem ihr schneidet.", frage: ["*Ist drauf", "Noch nicht"] },
         ],
       },
       { art: "auftrag", titel: "Sichern und aufräumen", min: 5, wort: "Im Team", zeichen: "team", liste: [

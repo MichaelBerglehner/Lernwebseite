@@ -475,7 +475,7 @@ THEMEN.i283.kapitel = [
           ["Fertig! Der Film soll als <b>Datei</b> heraus.", "export", "Der Pfeil nach oben. Daneben steht die Auflösung."],
         ],
       } },
-      { art: "auftrag", titel: "Der Rohschnitt", min: 10, wort: "In der Schnitt-App", zeichen: "dreh", info: "Erst alles in die richtige Reihenfolge, dann kürzen. Schön wird es später.",
+      { art: "auftrag", titel: "Der Rohschnitt", min: 9, wort: "In der Schnitt-App", zeichen: "dreh", info: "Erst alles in die richtige Reihenfolge, dann kürzen. Schön wird es später.",
         text: [`<div class="pq-streifen nr">${[["brunnen", "01"], ["kugel", "02"], ["quak", "04"], ["deal", "05"], ["flucht", "06"], ["tuer", "07"]].map(([k, n]) => `<span><img src="${B}film-${k}.jpg" alt=""><b>${n}</b></span>`).join("")}</div>`],
         liste: [
         "<b>Neues Projekt.</b> Tippe die sechs Klipps in dieser Reihenfolge an, dann auf <b>Hinzufügen</b>.",
@@ -483,7 +483,7 @@ THEMEN.i283.kapitel = [
         "<b>Adebar muss raus:</b> Klipp 01 und 04 antippen und den linken Rand nach rechts ziehen, bis die Klappe weg ist.",
         "<b>Gerd muss raus:</b> In Klipp 05 vor und nach Gerd <b>teilen</b>, das mittlere Stück <b>löschen</b>.",
       ], hilfe: ["Zieh die Zeitleiste mit zwei Fingern auseinander, dann triffst du die Stelle genauer.", "Falscher Klipp an falscher Stelle? Lang drauf drücken, dann lässt er sich verschieben.", "In iMovie heißen die Knöpfe ähnlich. Auch dort tippst du zuerst den Klipp an, dann erscheinen die Werkzeuge."] },
-      { art: "auftrag", titel: "Der Feinschliff", min: 7, wort: "In der Schnitt-App", zeichen: "dreh", liste: [
+      { art: "auftrag", titel: "Der Feinschliff", min: 6, wort: "In der Schnitt-App", zeichen: "dreh", liste: [
         "<b>Übergang:</b> Zwischen „Nix wie weg“ und „Klopf klopf“ vergeht Zeit. Setz dort eine ruhige Überblendung oder eine Schwarzblende. Sonst nirgends.",
         "<b>Titel:</b> Schreib „Der Froschkönig“ auf die ersten drei Sekunden.",
         "<b>Ton:</b> Ist ein Klipp viel lauter als die anderen? Antippen, „Lautstärke“, angleichen.",
@@ -496,7 +496,13 @@ THEMEN.i283.kapitel = [
           "<b>„Jetzt auf TikTok teilen!“</b> Nein. Der Film bleibt auf dem Gerät. Tippe auf „Fertig“, er liegt schon in deiner Fotosammlung.",
         ],
       },
-      { art: "dreh", titel: "Was sagt Anke Unke?", min: 7, programm: "check", text: "<p>Anke ist Filmkritikerin. Meistens sagt sie: „Das wird nichts.“ Öffne deinen Film hier, und sie schaut ihn sich an.</p><p>Er wird nicht hochgeladen. Alles passiert auf deinem Gerät.</p>",
+      { art: "aufgaben", titel: "Hilfe, die App spinnt!", min: 3, aufgaben: [
+        ["Beim Exportieren steht da plötzlich: „Jetzt Pro holen“. Was ist los?", ["Die App ist kaputt", "Der Film ist zu lang", "*Im Film steckt etwas, das nur mit Abo geht"], "Such nach einem Effekt, einer Schrift oder einem Übergang mit Krone und tausch ihn aus."],
+        ["Ein Klipp liegt an der falschen Stelle. Was tust du?", ["Projekt löschen und neu anfangen", "*lange darauf drücken und verschieben", "den Film so lassen"], "Lange drücken, schieben, loslassen. In fast jeder Schnitt-App geht das so."],
+        ["Mitten im Schneiden ist auf einmal ein ganzer Klipp weg.", ["*Rückgängig", "Handy neu starten", "den Klipp noch einmal drehen"], "Der gebogene Pfeil nach links. Er hilft auch, wenn du zehn Schritte zurückwillst."],
+        ["Der Export bricht jedes Mal ab. Woran liegt es am ehesten?", ["am Wetter", "*Auf dem Gerät ist kein Platz mehr frei", "Der Film hat zu viele Schnitte"], "Alte Videos löschen oder woanders speichern, dann noch einmal exportieren."],
+      ] },
+      { art: "dreh", titel: "Was sagt Anke Unke?", min: 6, programm: "check", text: "<p>Anke ist Filmkritikerin. Meistens sagt sie: „Das wird nichts.“ Öffne deinen Film hier, und sie schaut ihn sich an.</p><p>Er wird nicht hochgeladen. Alles passiert auf deinem Gerät.</p>",
         daten: { modus: "uebung", reihe: ["brunnen", "kugel", "quak", "deal", "flucht", "tuer"], blende: ["flucht", "tuer"] },
         ziele: [
           { t: "Lass deinen Film prüfen.", wenn: w => !!w.punkte.length, tipp: "Öffne diese Seite auf dem Gerät, auf dem der Film liegt. Dann „Film öffnen“ und in der Fotosammlung auswählen." },
@@ -597,7 +603,7 @@ THEMEN.i283.kapitel = [
 
   // ---------- 8: Rob Kopie ----------
   {
-    titel: "Hab ich im Netz gefunden!", bild: "bilder/informatik/i283-8.svg", figur: F + "rob.svg", info: "Urheberrecht, eigenes Bild, Lizenzen, KI",
+    titel: "Rob Kopie", bild: "bilder/informatik/i283-8.svg", figur: F + "rob.svg", info: "Urheberrecht, eigenes Bild, Lizenzen, KI",
     material: PC,
     start: "Rob Kopie ist Hecht und hilft gern. Heute kippt er einen ganzen Fang auf den Tisch: einen Hit aus den Charts, ein Logo, ein Foto von Rike im Bademantel. „Alles umsonst!“, strahlt er. Paula wird grün. Grüner.",
     schritte: [

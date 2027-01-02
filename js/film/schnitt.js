@@ -7,7 +7,8 @@
      material: ["brunnen", …]   Klipps im Regal, siehe klipps.js. Ohne material ist kein Regal zu sehen
      start: [["brunnen", 0, 8], …]   schon auf der Zeitleiste: [Klipp, von, bis, Übergang]
      film: "fertig"     oder ein fertiger Film aus KLIPP.FILME, auch selbst zusammengestellt wie bei start
-     karten: { a: { t: "Text", dauer: 1.2, bild: "…svg" } }   Tafeln, die man in start und film wie einen Klipp benutzt
+     karten: { a: { t: "Text", dauer: 1.2, bild: "…svg" } }   Tafeln, die man in start und film wie einen Klipp benutzt.
+                                                              leer: true zeichnet einen gestrichelten Rahmen
      text, ueber, musik    was schon über und unter dem Film liegt
      werkzeuge: ["ordnen", "kuerzen", "teilen", "loeschen", "blende", "text", "musik", "ton", "filter", "overlay", "datei", "export", "projekt"]
      protokoll: [["brunnen", "Totale"], …]   nur bei analyse: die Zeilen mit der richtigen Einstellungsgröße
@@ -174,7 +175,7 @@
   }
 
   // Eine Tafel mit Text, auf Wunsch über einem Bild
-  function tafel({ t = "", bild, dauer = 1.2 }, neu) {
+  function tafel({ t = "", bild, leer, dauer = 1.2 }, neu) {
     const c = document.createElement("canvas");
     [c.width, c.height] = [1280, 720];
     const x = c.getContext("2d");
@@ -183,8 +184,10 @@
       x.fillRect(0, 0, 1280, 720);
       if (b) {
         const s = Math.max(1280 / b.naturalWidth, 720 / b.naturalHeight);
-        x.drawImage(b, (1280 - b.naturalWidth * s) / 2, 720 - b.naturalHeight * s, b.naturalWidth * s, b.naturalHeight * s);
-      } else {
+        x.drawImage(b, (1280 - b.naturalWidth * s) / 2, (720 - b.naturalHeight * s) / 2, b.naturalWidth * s, b.naturalHeight * s);
+        x.fillStyle = "rgba(17,24,27,.58)";
+        x.fillRect(0, 0, 1280, 720);
+      } else if (leer) {
         x.strokeStyle = "#5e7079";
         x.lineWidth = 6;
         x.setLineDash([26, 20]);
@@ -193,8 +196,9 @@
       x.textAlign = "center";
       x.fillStyle = "#fff";
       t.split("\n").forEach((z, i, L) => {
-        x.font = `${i ? 500 : 700} ${i ? 52 : 74}px Poppins, sans-serif`;
-        x.fillText(z, 640, 385 + (i - (L.length - 1) / 2) * 88);
+        x.font = `${i ? 600 : 800} ${i ? 54 : 84}px Poppins, sans-serif`;
+        x.fillStyle = i ? "#fff" : "#ffd21f";
+        x.fillText(z, 640, 390 + (i - (L.length - 1) / 2) * 92);
       });
       neu();
     };

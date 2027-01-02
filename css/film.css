@@ -687,13 +687,14 @@
 }
 .inhalt .filmstudio .sn-los {
   position: absolute;
-  top: 50%;
+  top: 80%;
   left: 50%;
   display: inline-flex;
   gap: 10px;
   align-items: center;
   min-height: 64px;
   padding: 6px 28px;
+  white-space: nowrap;
   transform: translate(-50%, -50%);
   border: 4px solid #fff;
   border-radius: 40px;

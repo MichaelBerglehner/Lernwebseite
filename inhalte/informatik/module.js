@@ -203,7 +203,7 @@ i282: {
   videos: [],
 },
 i283: {
-  nr: "2.8.3", titel: "Audio und Video", bild: "bilder/informatik/i283.svg", info: "Aufnehmen, schneiden, exportieren", zeichen: "MP3",
+  nr: "2.8.3", titel: "Audio und Video", bild: "bilder/informatik/i283.svg", rahmen: "Sei kein Frosch!", info: "Aufnehmen, schneiden, exportieren", zeichen: "MP3",
   merke: [
     "Abtastrate: Messungen pro Sekunde, bei der CD 44 100 Hz.",
     "Storyboard: Plan mit den einzelnen Szenen.",
