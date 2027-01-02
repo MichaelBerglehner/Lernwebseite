@@ -497,6 +497,31 @@
   flex: none;
   accent-color: #1d7ca1;
 }
+/* Filter und Mischpult zusammen: nebeneinander */
+@container raum (min-width: 700px) {
+  .ft.voll {
+    display: grid;
+    grid-template-rows: auto minmax(110px, 1fr) auto auto auto;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+    gap: 9px 18px;
+  }
+  .ft.voll > :not(.ft-filter, .ft-misch) {
+    grid-column: 1/-1;
+  }
+  .ft.voll .ft-welle {
+    min-height: 0;
+  }
+  .ft.voll .ft-filter {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .ft.voll .ft-filter canvas {
+    height: 84px;
+  }
+  .ft.voll .ft-misch {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-content: center;
+  }
+}
 .ft-pegel {
   position: relative;
 }
@@ -1192,6 +1217,26 @@
   justify-content: center;
   min-height: 0;
   padding: 12px 14px;
+}
+.filmstudio .fc-anke {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  justify-content: center;
+}
+.fc-anke img {
+  height: 150px;
+}
+.fc-anke span {
+  padding: 10px 18px;
+  border: 3px solid var(--ink);
+  border-radius: 20px 20px 20px 4px;
+  background: #fff;
+  font-weight: 600;
+  font-size: 18px;
+}
+.filmstudio .voll .fc-anke {
+  display: none;
 }
 .fc.drauf {
   background: #fff6cf;
@@ -2426,6 +2471,23 @@
 }
 .filmlab .pm-reiter {
   flex: none;
+  flex-flow: row wrap;
+  padding: 0;
+  border: 0;
+  background: none;
+  overflow: visible;
+}
+.filmlab .inhalt .pm-reiter button,
+.filmlab .inhalt.ki-seite .pm-reiter button {
+  flex: none;
+  border: 2.5px solid var(--ink);
+  border-radius: 10px;
+}
+.filmlab .inhalt.ki-seite .pm-reiter [aria-current] {
+  margin: 0;
+  padding-left: 10px;
+  background: var(--gelb, #ffd21f);
+  box-shadow: none;
 }
 .fb-mehr {
   margin-top: 12px !important;
@@ -2438,5 +2500,9 @@
 @media (max-width: 899px) {
   .fb-frei {
     height: auto;
+  }
+  /* Die Klappe braucht man am Drehort sofort und groß */
+  .filmlab[data-was="klappe"] .ki-auftrag {
+    display: none;
   }
 }

@@ -64,7 +64,7 @@
 .pq-karten.weiss > div {
   background: #fff;
 }
-.pq-karten > div > b:first-child {
+.pq-karten > div > :is(b:first-child, img + b) {
   display: block;
   margin-bottom: 2px;
 }
@@ -76,6 +76,22 @@
   height: 118px;
   margin: 0 auto 6px;
   object-fit: contain;
+}
+/* Vier Figuren: zwei mal zwei, das Bild steht links */
+.pq-karten.figuren:has(> :nth-child(4)) {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+}
+.pq-karten.figuren:has(> :nth-child(4)) > div {
+  position: relative;
+  min-height: 124px;
+  padding-left: 106px;
+}
+.pq-karten.figuren:has(> :nth-child(4)) img {
+  position: absolute;
+  top: 9px;
+  left: 8px;
+  width: 90px;
+  height: calc(100% - 18px);
 }
 .pq-karten.tipps {
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 190px), 1fr));
@@ -109,6 +125,14 @@
   display: block;
   width: 100%;
   border-radius: 3px;
+}
+.pq-streifen b {
+  display: block;
+  margin-top: 3px;
+  color: #fff;
+  font-size: 14px;
+  line-height: 1.2;
+  text-align: center;
 }
 .pq-streifen i {
   position: relative;
@@ -581,5 +605,73 @@
   }
   .pq-korb li {
     grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* ---------- Die gezeichnete Schnitt-App: rechts das Handy, links die Frage ---------- */
+.spk:has(.pq-handy) {
+  display: grid;
+  grid-template-rows: 1fr auto 1fr;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 14px 30px;
+}
+.spk:has(.pq-handy) .dz-frage {
+  align-self: end;
+  margin: 0;
+  font-size: 1.25em;
+  line-height: 1.4;
+}
+.spk:has(.pq-handy) .dz-zeigen {
+  grid-row: 1/-1;
+  grid-column: 2;
+}
+.spk:has(.pq-handy) .sp-fuss {
+  grid-row: 2;
+  flex-wrap: wrap;
+  margin: 0;
+}
+.pq-handy {
+  position: relative;
+  height: min(520px, calc(100vh - 210px));
+  aspect-ratio: 420/700;
+}
+.pq-handy img {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.pq-handy span {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  border: 3px solid transparent;
+  border-radius: 9px;
+}
+.inhalt .pq-handy span:is(:hover, :focus-visible) {
+  border-color: #ffd21f;
+  outline: 0;
+  background: rgb(255 210 31 / 25%);
+}
+.inhalt .pq-handy span.an {
+  border-color: #6bd13a;
+  background: rgb(107 191 58 / 45%);
+}
+.pq-qr img {
+  display: block;
+  width: 128px;
+  border: 3px solid var(--ink);
+  border-radius: 8px;
+}
+@media (max-width: 719px) {
+  .spk:has(.pq-handy) {
+    grid-template-rows: none;
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .spk:has(.pq-handy) :is(.dz-zeigen, .sp-fuss) {
+    grid-row: auto;
+    grid-column: 1;
+  }
+  .pq-handy {
+    height: 480px;
+    margin: 0 auto;
   }
 }

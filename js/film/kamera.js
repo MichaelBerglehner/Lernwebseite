@@ -461,7 +461,7 @@
         const titel = {
           groesse: "Sieben Bilder für den Filmstreifen",
           perspektive: "Drei Perspektiven",
-          ansage: "Carmen ruft",
+          ansage: "Paula ruft",
           bewegung: "Was macht die Kamera?",
           achse: "Ein Gespräch am Brunnen",
           frei: "Kamerakran",

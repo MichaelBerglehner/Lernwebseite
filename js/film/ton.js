@@ -104,13 +104,13 @@
     let fenster = 0; // Anfang des sichtbaren Ausschnitts
     let neu = true;
 
-    raum.innerHTML = `${W.kopf(`<b>${d.titel || TITEL.spur}</b><span class="ft-laenge"></span>`)}
-      <div class="ft">
+    raum.innerHTML = `${W.kopf(`<b>${d.titel || TITEL.spur}</b><span class="ft-laenge"></span>${kann("speichern") ? `<span class="ki-luft"></span><span class="ft-groesse"></span>${FILM.knopf("speichern", "laden", "Als WAV speichern")}` : ""}`)}
+      <div class="ft${kann("filter") && (kann("blenden") || kann("musik")) ? " voll" : ""}">
         ${kann("aufnahme") ? `<div class="ft-auf">${FILM.knopf("auf", "mikro", "Aufnehmen", "ki-haupt ft-rot")}<label class="ft-datei">${FILM.symbol("ordner")}<span>Tondatei öffnen</span><input type="file" accept="audio/*,.m4a,.mp3,.wav"></label><span class="ft-messer" hidden><i></i></span>${d.sprich ? `<p class="ft-sprich">${d.sprich.replace(/\|/g, "<br>")}</p>` : ""}</div>` : ""}
         <div class="ft-welle"><canvas tabindex="0" role="application" aria-label="Wellenform. Ziehen markiert einen Bereich, die Pfeiltasten verschieben den Abspielkopf, mit Umschalt markieren sie."></canvas><p class="ft-leer">Hier erscheint deine Aufnahme.</p></div>
         <div class="ft-leiste">${FILM.knopf("spiel", "spiel", "Abspielen", "ki-haupt")}${FILM.knopf("auswahl", "spiel", "Nur Auswahl")}${FILM.knopf("zurueck", "zurueck", "Rückgängig")}<span class="ki-luft"></span><label class="ft-zoom"><span>Lupe</span><input type="range" min="1" max="8" step="0.1" value="1"></label><label class="ft-schieb" hidden><span>Ausschnitt</span><input type="range" min="0" max="1" step="0.001" value="0"></label></div>
         <div class="ft-leiste ft-tun">${kann("schneiden") ? FILM.knopf("schneiden", "schere", "Herausschneiden") : ""}${kann("stumm") ? FILM.knopf("stumm", "ton", "Stumm") : ""}${kann("laut") ? FILM.knopf("lauter", "", "Lauter") + FILM.knopf("leiser", "", "Leiser") : ""}${kann("schneiden") || kann("stumm") || kann("laut") ? '<em class="ft-hinweis"></em>' : ""}</div>
-        ${kann("filter") ? `<div class="ft-filter"><canvas role="img" aria-label="So laut sind die tiefen, mittleren und hohen Töne"></canvas><div><label><span>Hochpass: nimmt tiefe Töne weg unter <b data-f="hoch"></b></span><input type="range" data-r="hoch" min="0" max="1" step="0.005"></label><label><span>Tiefpass: nimmt hohe Töne weg über <b data-f="tief"></b></span><input type="range" data-r="tief" min="0" max="1" step="0.005"></label></div></div>` : ""}
+        ${kann("filter") ? `<div class="ft-filter"><canvas role="img" aria-label="So laut sind die tiefen, mittleren und hohen Töne"></canvas><div><label><span>Hochpass (nimmt tiefe Töne weg): <b data-f="hoch"></b></span><input type="range" data-r="hoch" min="0" max="1" step="0.005"></label><label><span>Tiefpass (nimmt hohe Töne weg): <b data-f="tief"></b></span><input type="range" data-r="tief" min="0" max="1" step="0.005"></label></div></div>` : ""}
         ${kann("blenden") || kann("musik") ? `<div class="ft-misch">${
           kann("musik")
             ? `<label><span>Musik</span><select data-m="name"><option value="">keine</option>${Object.entries(MUSIK)
@@ -118,7 +118,6 @@
                 .join("")}</select></label><label><span>Lautstärke der Musik: <b data-f="db"></b></span><input type="range" data-m="db" min="-40" max="0" step="1"></label><label class="ft-haken"><input type="checkbox" data-m="ducken"> leiser, solange jemand spricht</label>`
             : ""
         }${kann("blenden") ? '<label><span>Einblenden: <b data-f="ein"></b></span><input type="range" data-b="ein" min="0" max="3" step="0.1"></label><label><span>Ausblenden: <b data-f="aus"></b></span><input type="range" data-b="aus" min="0" max="3" step="0.1"></label>' : ""}</div>` : ""}
-        ${kann("speichern") ? `<div class="ft-leiste">${FILM.knopf("speichern", "laden", "Als WAV-Datei speichern")}<span class="ft-groesse"></span></div>` : ""}
       </div>`;
 
     const c = q(".ft-welle canvas");
@@ -344,7 +343,7 @@
       raum.querySelectorAll("[data-f]").forEach(e => {
         const k = e.dataset.f;
         const m = w.st.musik;
-        e.textContent = { hoch: F.hoch ? hertz(F.hoch) : "aus", tief: F.tief ? hertz(F.tief) : "aus", ein: FILM.sekunden(w.st.ein), aus: FILM.sekunden(w.st.aus), db: m ? `${m.db}\u00a0dB`.replace("-", "−") : "" }[k];
+        e.textContent = { hoch: F.hoch ? "unter " + hertz(F.hoch) : "aus", tief: F.tief ? "über " + hertz(F.tief) : "aus", ein: FILM.sekunden(w.st.ein), aus: FILM.sekunden(w.st.aus), db: m ? `${m.db}\u00a0dB`.replace("-", "−") : "" }[k];
       });
       raum.querySelectorAll("[data-r]").forEach(r => {
         const k = r.dataset.r;

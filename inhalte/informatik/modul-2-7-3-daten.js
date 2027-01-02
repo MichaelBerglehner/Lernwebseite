@@ -43,7 +43,7 @@ THEMEN.i273.kapitel.push(
         aufgaben: [
           ["Ein Spamfilter kann sich auf zwei Arten irren. Welche ist schlimmer?", ["Eine Werbemail rutscht durch", "*Die Zusage für deine Lehrstelle landet im Spam"], "Hier ist der falsche Alarm schlimmer. Man stellt den Filter deshalb lieber etwas zu vorsichtig ein."],
           ["Eine KI sucht auf Röntgenbildern nach Krebs. Welcher Fehler ist schlimmer?", ["*Krebs übersehen", "Ein falscher Alarm, nach dem noch einmal untersucht wird"], "Ein falscher Alarm macht Angst und kostet Zeit. Übersehener Krebs kann tödlich sein."],
-          ["An einer deutschen Studie nahmen 463 094 Frauen teil. Mit Hilfe einer KI wurden 6,7 statt 5,7 Brustkrebsfälle je 1000 Frauen entdeckt. Wie viele zusätzliche Fälle sind das bei 10 000 Frauen?", "10|zehn", "6,7 − 5,7 = 1 Fall mehr je 1000 Frauen, also 10 bei 10 000. Falsche Alarme gab es dabei nicht mehr als vorher. (Studie PRAIM, 2025)"],
+          ["An einer deutschen Studie nahmen 463 094 Frauen teil. Mit Hilfe einer KI wurden 6,7 statt 5,7 Brustkrebsfälle je 1000 Frauen entdeckt. Wie viele zusätzliche Fälle sind das bei 10 000 Frauen?", "10~zehn", "6,7 − 5,7 = 1 Fall mehr je 1000 Frauen, also 10 bei 10 000. Falsche Alarme gab es dabei nicht mehr als vorher. (Studie PRAIM, 2025)"],
           ["Kilian bellt bei <b>jedem</b> Koffer. Wie groß ist seine Trefferquote?", ["0 %", "50 %", "*100 %"], "Er übersieht nichts. Nützlich ist er trotzdem nicht, denn die Präzision ist miserabel. Eine Kennzahl allein sagt wenig."],
         ],
       },
@@ -462,7 +462,7 @@ THEMEN.i273.kapitel.push(
           ["WENN es schneit, DANN friert Tobias nicht. Es schneit. Was hast du gerade gemacht, wenn du sagst: Tobias friert nicht?", ["gelernt", "*geschlossen", "geraten"], "Aus Fakt und Regel folgt ein Schluss."],
           ["Kilian bekommt nach jeder gewonnenen Partie ein Leckerli dazu. Welche Art zu lernen ist das?", ["überwacht", "unüberwacht", "*verstärkend"], "Belohnung und Strafe: verstärkendes Lernen."],
           ["Zu jedem Trainingsbild steht „Dackel“ oder „Mops“ dabei. Wie heißt so ein Etikett?", "Label", "Beim überwachten Lernen hat jedes Beispiel ein Label."],
-          ["Nach einer Frage steht in der Gruppe „ja“ 5-mal klaut und 2-mal brav, in der Gruppe „nein“ 1-mal klaut und 6-mal brav. Wie viele Fehler bleiben?", "3|drei", "2 in der ersten Gruppe, 1 in der zweiten."],
+          ["Nach einer Frage steht in der Gruppe „ja“ 5-mal klaut und 2-mal brav, in der Gruppe „nein“ 1-mal klaut und 6-mal brav. Wie viele Fehler bleiben?", "3~drei", "2 in der ersten Gruppe, 1 in der zweiten."],
           ["Training 100 %, Test 62 %. Wie nennt man das?", ["*Überanpassung", "Unteranpassung", "ein gutes Modell"], "Auswendig gelernt wie August."],
           ["In 20 Koffern ist Wurst. Kilian meldet 15 davon. Wie groß ist seine Trefferquote in Prozent?", "§75|%", "15 : 20 = 0,75"],
           ["Alle Wölfe im Trainingsalbum stehen im Schnee. Wie heißt das Problem?", "Bias|Verzerrung|Voreingenommenheit", "Die Auswahl der Bilder ist schief."],

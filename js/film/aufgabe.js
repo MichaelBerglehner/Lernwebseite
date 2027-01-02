@@ -24,17 +24,17 @@ const FILMSTAND = {
 {
   const VERSION = (document.currentScript?.src.match(/\?.*$/) || [""])[0];
   const SET = ["film/raum", "film/figuren", "film/klipps"];
+  const MAPPENTEILE = ["film/studio", "film/stift", "film/mappe", "film/ausdruck", "film/blaetter"];
   const PROGRAMME = {
     kamera: [...SET, "film/kamera"],
     ton: ["film/klang", "film/klangdaten", "film/ton"],
     schnitt: [...SET, "film/klang", "film/schnitt"],
     presse: [...SET, "film/klang", "film/presse"],
-    check: [...SET, "film/klang", "film/stift", "film/mappe", "film/ausdruck", "film/blaetter", "film/check"],
-    klappe: ["film/stift", "film/mappe", "film/ausdruck", "film/blaetter", "film/klappe"],
+    check: [...SET, "film/klang", ...MAPPENTEILE, "film/check"],
+    klappe: [...MAPPENTEILE, "film/klappe"],
     pannen: [...SET, "film/pannen"],
     richtung: ["film/klang", "film/richtung"],
   };
-  const MAPPENTEILE = ["film/studio", "film/stift", "film/mappe", "film/ausdruck", "film/blaetter"];
   const geladen = {};
   const hole = f =>
     (geladen[f] =
@@ -51,13 +51,14 @@ const FILMSTAND = {
         document.head.append(s);
       }));
   FILMSTAND.hole = dateien => Promise.all(dateien.map(hole));
-  FILMSTAND.mappe = () => FILMSTAND.hole([...(typeof MAPPE == "undefined" ? ["projekt/mappe"] : []), ...MAPPENTEILE]);
+  const grund = () => (typeof MAPPE == "undefined" ? ["projekt/mappe"] : []); // Bausteine aus der Projektmappe von Modul 2.8.5
+  FILMSTAND.mappe = () => FILMSTAND.hole([...grund(), ...MAPPENTEILE]);
   FILMSTAND.lade = p => {
     if (!Object.hasOwn(PROGRAMME, p))
       return Promise.reject(new Error(`Das Programm „${p}“ gibt es im Filmstudio nicht.`));
     // Hat die Seite das KI-Labor schon geladen, kommen seine Dateien kein zweites Mal
     const rahmen = typeof KILABOR == "undefined" ? ["ki/kern", "ki/labor"] : [];
-    return Promise.all([...rahmen, "film/studio", ...PROGRAMME[p]].map(hole));
+    return Promise.all([...rahmen, ...grund(), "film/studio", ...PROGRAMME[p]].map(hole));
   };
 
   if (typeof STUNDE != "undefined") {
