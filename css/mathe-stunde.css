@@ -763,6 +763,20 @@ b.ham {
   font-size: 0.95em;
 }
 
+.ma-kinotipps {
+  padding: 12px 18px 14px;
+  border: 3px solid var(--ink);
+  border-radius: 14px;
+  background: #fff6c9;
+}
+
+.ma-kinotipps ol {
+  display: grid;
+  gap: 7px;
+  margin: 8px 0 0;
+  padding-left: 22px;
+}
+
 /* Das Video läuft: Es bekommt den ganzen Platz, die Fragen kommen danach */
 .ma-kino.laeuft .ma-kinofragen {
   display: none;

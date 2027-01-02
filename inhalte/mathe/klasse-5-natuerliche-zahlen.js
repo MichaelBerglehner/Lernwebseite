@@ -95,6 +95,7 @@
     "Fünf richtige Antworten füllen die Bojen. Dann bekommst du einen Stern und die nächste Stufe wartet.";
   const RATE = "Erst vermuten, dann ausprobieren. Danebenliegen ist erlaubt!";
   const FILM = "Lies zuerst die Fragen. Dann weißt du, worauf du beim Ansehen achten musst.";
+  const NOCHMAL = "Noch einmal erklärt";
   const HEFTER =
     "Tippe an, was in die Lücken gehört. Vergleiche dann mit deinem Hefter. Fehlt dir der Eintrag? Schreib ihn ab oder druck ihn aus.";
 
@@ -3114,9 +3115,28 @@
           },
           { art: "entdecken", was: "reihen", titel: "24 Kokosnüsse", min: 11, info: RATE },
           {
+            art: "kino",
+            titel: "Namen für Mal und Geteilt",
+            min: 4,
+            info: "Hier geht das Video aus 3.1 weiter. Lies zuerst die Fragen, dann weißt du, worauf es ankommt.",
+            film: V.begriffe,
+            von: 119,
+            fragen: [
+              [
+                "Wie heißen die beiden Zahlen bei einer Malaufgabe?",
+                ["*1. Faktor und 2. Faktor", "Dividend und Divisor"],
+              ],
+              ["Wie heißt die Zahl, die geteilt wird?", ["Divisor", "*Dividend"]],
+              [
+                "Was hilft dir, wenn in einem Text viele Fachwörter stehen?",
+                ["*Ich markiere sie im Text.", "Ich lasse sie weg."],
+              ],
+            ],
+          },
+          {
             art: "heftseite",
             titel: "Für deinen Hefter",
-            min: 9,
+            min: 8,
             info: HEFTER,
             ueber: "Produkt und Quotient",
             zeilen: [
@@ -3131,12 +3151,12 @@
               { bsp: ["Dividiere 136 durch 8: [[136 : 8|8 : 136]] = 17"] },
             ],
           },
-          { art: "training", was: "fachwort-mal", titel: "Fachbegriffe", min: 8, info: STERNE },
+          { art: "training", was: "fachwort-mal", titel: "Fachbegriffe", min: 7, info: STERNE },
           {
             art: "training",
             was: "umkehr-mal",
             titel: "Rückwärts rechnen",
-            min: 9,
+            min: 8,
             info: "Nach oben mal, nach unten geteilt. Das hilft auch bei Aufgaben ohne Mauer.",
           },
           {
@@ -3232,6 +3252,22 @@
             info: "Was passiert, wenn man eine Zahl zehnmal so groß macht? Und noch einmal?",
           },
           { art: "training", was: "stufen", titel: "Stufenzahlen", min: 12, info: STERNE },
+          {
+            art: "kino",
+            titel: "Rechnen mit Null",
+            min: 5,
+            zusatz: NOCHMAL,
+            info: "Achte darauf: Was ist beim Multiplizieren mit 0 anders als beim Dividieren?",
+            film: V.null_,
+          },
+          {
+            art: "kino",
+            titel: "Rechnen mit Stufenzahlen",
+            min: 4,
+            zusatz: NOCHMAL,
+            info: "Zehner, Hunderter und Tausender: Wo kommen die Nullen hin?",
+            film: V.stufen,
+          },
           {
             art: "entdecken",
             was: "kette",
@@ -3351,6 +3387,14 @@
                 titel: "Schriftlich multiplizieren",
                 min: 14,
                 info: "Tippe Ziffer für Ziffer, immer von rechts nach links. Jede Zeile wird gleich geprüft.",
+              },
+              {
+                art: "kino",
+                titel: "Schriftlich rechnen",
+                min: 5,
+                zusatz: NOCHMAL,
+                info: "Ein Video für zwei Kacheln: Multiplizieren und Dividieren. Hier brauchst du das Multiplizieren.",
+                film: V.punkt,
               },
               {
                 art: "entdecken",
@@ -3635,6 +3679,14 @@
                 info: "Der Satz über den Kästchen sagt dir, was als Nächstes kommt.",
               },
               {
+                art: "kino",
+                titel: "Schriftlich rechnen",
+                min: 5,
+                zusatz: NOCHMAL,
+                info: "Dasselbe Video wie in 4.3. Diesmal brauchst du das Dividieren.",
+                film: V.punkt,
+              },
+              {
                 art: "entdecken",
                 was: "kette",
                 titel: "Eine Million Sekunden",
@@ -3890,6 +3942,14 @@
           },
           { art: "training", was: "klammer-punkt", titel: "Klammer oder nicht?", min: 9, info: STERNE },
           {
+            art: "kino",
+            titel: "PoKlaPS",
+            min: 5,
+            zusatz: NOCHMAL,
+            info: "Eine Eselsbrücke für die Reihenfolge. Potenzen kennst du noch nicht, die kommen auf Kap Hoch dran.",
+            film: V.poklaps,
+          },
+          {
             art: "entdecken",
             was: "vierer",
             titel: "Vier Vieren",
@@ -3937,6 +3997,22 @@
             aus: [["mal"], ["geteilt"], ["freunde", 0], ["stufen", 0], ["punkt-strich", 0], ["fast-rund", 0]],
           },
           { art: "entdecken", was: "wege", titel: "Drei Wege", min: 11, info: RATE },
+          {
+            art: "kino",
+            titel: "Dieselben Gesetze beim Malnehmen",
+            min: 4,
+            info: "Den Anfang kennst du aus 3.4. Jetzt kommt der Teil zum Multiplizieren. Lies zuerst die Fragen.",
+            film: V.vorteil,
+            von: 123,
+            fragen: [
+              ["Welche beiden Zahlen nimmst du bei 25 · 13 · 4 · 2 zuerst?", ["*25 und 4", "25 und 13"]],
+              ["Welche Zahl ist der passende Partner zu 125?", ["4", "*8"]],
+              [
+                "Darf man auch beim Dividieren die Zahlen tauschen?",
+                ["Ja, das geht immer.", "*Nein, da kommt etwas anderes heraus."],
+              ],
+            ],
+          },
           {
             art: "heftseite",
             titel: "Für deinen Hefter",
@@ -4082,6 +4158,14 @@
                 titel: "Mit und ohne Klammer",
                 min: 15,
                 info: "Such dir immer den Weg aus, der im Kopf leichter geht.",
+              },
+              {
+                art: "kino",
+                titel: "Distributivgesetz",
+                min: 7,
+                zusatz: NOCHMAL,
+                info: "Das Gesetz hinter den zwei Wegen, noch einmal in Ruhe.",
+                film: V.verteilen,
               },
               {
                 art: "entdecken",

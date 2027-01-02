@@ -260,7 +260,9 @@ def kino(h, s):
     h.soll(not h.g.locator(F + ".ma-kinofragen").is_visible(), "Fragen stören das Video")
     h.schau("Video")
     h.klick(".ma-zufragen")
-    for i, (frage, antworten) in enumerate(s["fragen"]):
+    h.soll(h.g.locator(F + ".ma-kinotipps").count() == ("fragen" not in s), "Tipps zum Ansehen nur ohne Fragen")
+    h.soll("fragen" in s or s.get("zusatz"), "Video im Ablauf ohne Fragen")
+    for i, (frage, antworten) in enumerate(s.get("fragen", [])):
         h.soll(sum(a[0] == "*" for a in antworten) == 1, f"Frage {i + 1} braucht genau eine richtige Antwort")
         r = next(j for j, a in enumerate(antworten) if a[0] == "*")
         K = h.g.locator(F + ".ma-kinofrage").nth(i).locator("button")
