@@ -41,11 +41,11 @@ def messen(name, grad_, alt, u=29):
     for g in range(0, 181, 1):
         r1, r2 = 5.15, 4.55 if g % 10 == 0 else 4.8 if g % 5 == 0 else 4.98
         f.s(strahl_ab(S, g, r1), strahl_ab(S, g, r2), c="#33525f", w=2.6 if g % 10 == 0 else 1.5 if g % 5 == 0 else 0.8)
-    for g in range(0, 181, 20):
+    f.s(S, strahl_ab(S, 0, H - 0.25), w=5).s(S, strahl_ab(S, grad_, 6.9), w=5)
+    for g in range(0, 181, 20):  # Zahlen über dem Schenkel, damit man sie immer lesen kann
         for r_, zahl, farbe, gr in ((3.98, g, INK, 20), (3.22, 180 - g, "#b3341f", 16)):
             x, y = strahl_ab(S, g, r_)
-            f.o += text(f.X(x), f.Y(y), str(zahl), gr, farbe, halo="", rot=90 - g)
-    f.s(S, strahl_ab(S, 0, H - 0.25), w=5).s(S, strahl_ab(S, grad_, 6.9), w=5)
+            f.o += text(f.X(x), f.Y(y), str(zahl), gr, farbe, halo="#dff1f8", rot=90 - g)
     f.winkel(S, 0, grad_, r=1.5, c=BLAU, fill="#8ed6f8aa")
     f.o += text(f.X(1.0 * cos(grad_ / 2)), f.Y(1.0 * sin(grad_ / 2)) + 7, "α", 23, BLAU) + kreis(f.X(0), f.Y(0), 6)
     return f.bild(name, alt)
@@ -260,12 +260,12 @@ def kreuz(name, grad_, namen, alt):
 
 def drei_geraden(name, richtungen, felder, alt, l=3.3):
     """Drei Geraden durch einen Punkt. richtungen: drei Winkel zur Waagrechten, aufsteigend, unter 180. felder: {Nummer: Name}, Feld 0 liegt
-    zwischen der ersten und der zweiten Richtung, dann gegen den Uhrzeigersinn bis 5"""
+    zwischen der ersten und der zweiten Richtung, dann gegen den Uhrzeigersinn bis 5. Ohne Name ist es ein rechter Winkel."""
     f = Winkelbild(-l, l, -2.5, 2.5, u=54, rand=14)
     O = (0, 0)  # noqa: E741
     ri = [*richtungen, *(g + 180 for g in richtungen), richtungen[0] + 360]
     for i, n in felder.items():
-        f.w(O, ri[i], ri[i + 1], n, neu=not n[0].isdigit(), r=1.35, mass=ri[i + 1] - ri[i])
+        f.w(O, ri[i], ri[i + 1], n, neu=bool(n) and not n[0].isdigit(), r=1.35, mass=ri[i + 1] - ri[i])
     for g in richtungen:
         k = min(l, 2.5 / max(abs(sin(g)), 1e-9))
         f.s(strahl_ab(O, g, k), strahl_ab(O, g + 180, k))

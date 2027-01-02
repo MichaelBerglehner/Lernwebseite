@@ -8,6 +8,7 @@
 | `klasse-8-dreiecke-vierecke.js` | Klasse 8 II/III, Dreiecke und Vierecke: 14 Kacheln mit denselben Nummern wie im Unterricht, 1.1 bis 1.14. Wird erst geladen, wenn jemand den Lernbereich öffnet |
 | `klasse-8-terme-gleichungen.js` | Klasse 8 II/III, Terme und Gleichungen: 17 Kacheln mit 22 Stunden, 3.1 bis 3.17, dazu der Pausenhof, der mit jedem Stern weiter wächst. Ganz oben steht, wie man Terme und Gleichungen schreibt |
 | `jahrgangsstufentest-6/` | Jahrgangsstufentest in Klasse 6, aufgebaut wie der für Klasse 8 |
+| `grundwissentest-7/` | Grundwissentest in Klasse 7, genauso aufgebaut |
 | `jahrgangsstufentest-8/` | Jahrgangsstufentest in Klasse 8 II/III. `tests.js`: Termin, Notenschlüssel und die echten Tests seit 2017 mit einer Erklärung zu jeder Aufgabe. `1-potenzen.js` bis `9-daten.js`: neun Kacheln zum Üben mit je zehn Aufgaben |
 
 Kommt ein Lernbereich in mehreren Klassen vor, steht er in der Datei der niedrigsten Klasse. Darüber steht dann zum Beispiel `// auch in Klasse 9`.
@@ -63,9 +64,9 @@ Ein ausgebauter Lernbereich wie `klasse-5-natuerliche-zahlen.js` besteht aus Kac
 - **Reihenfolge nicht ändern:** Die Nummer der Kachel steht in der Adresse und in den gemerkten Sternen.
 - Die Texte über Inseln und Crew stehen ganz unten in der Datei bei `REISE`.
 
-## Jahrgangsstufentest: neuer Termin, neuer Test
+## Jahrgangsstufentest und Grundwissentest: neuer Termin, neuer Test
 
-Alles steht in `tests.js` im Ordner `jahrgangsstufentest-6/` oder `jahrgangsstufentest-8/`, die Erklärung dazu ganz oben in der Datei.
+Alles steht in `tests.js` im Ordner `jahrgangsstufentest-6/`, `grundwissentest-7/` oder `jahrgangsstufentest-8/`, die Erklärung dazu ganz oben in der Datei.
 
 - **Termin:** Bei `termin` steht zuerst nur der Monat, zum Beispiel `"2027-09"`. Steht der Tag fest, schreibst du ihn dazu: `"2027-09-28"`. Dann zählt die Seite die Tage herunter. Bei `zuletzt` steht der Tag vom letzten Test.
 - **Neuer Test im Herbst:** Das ISB stellt ihn nach dem Termin ins Netz. Den Block vom letzten Jahr kopieren, darüber einfügen und Jahr, Dateinamen und Aufgaben anpassen. Am einfachsten macht das Claude.
