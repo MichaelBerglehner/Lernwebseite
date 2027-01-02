@@ -3834,7 +3834,8 @@ const VEKTOR = (() => {
           zu: k.hasAttribute("data-zu"),
           vor: k.hasAttribute("data-vor"),
           deck: +s.opacity,
-          o: geh(k, s, PFADE.verkette(M0, matrixAus(k.getAttribute("transform")))),
+          // Was auf einer ausgeblendeten Ebene liegt, bleibt erhalten. Nur die Ebene selbst ist unsichtbar
+          o: geh(k, { ...s, display: "" }, PFADE.verkette(M0, matrixAus(k.getAttribute("transform")))),
         });
       } else {
         const d = x.createElementNS(NS, "g");

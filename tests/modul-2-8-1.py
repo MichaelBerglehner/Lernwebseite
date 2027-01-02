@@ -10,6 +10,7 @@ python3 tests/modul-2-8-1.py texte       nur Zeiten, Tipps und Angaben
 python3 tests/modul-2-8-1.py spiele      nur die Spiele
 python3 tests/modul-2-8-1.py kuehe       nur die eigenen Bilder auf den Kühen
 python3 tests/modul-2-8-1.py tafel       nur die Ausstellungstafel
+python3 tests/modul-2-8-1.py datei       nur Speichern und Öffnen in der Vektorwerkstatt
 python3 tests/modul-2-8-1.py bilder 9    dazu Bilder vom Anfang und vom Ende in /tmp/w/m281/test
 python3 tests/modul-2-8-1.py 1024x690    anderer Bildschirm
 """
@@ -28,7 +29,7 @@ WAS = sys.argv[1:]
 BILDER = "bilder" in WAS
 KAPITEL = [int(x) for x in WAS if x.isdigit()] or list(range(1, 15))
 B, H = next((map(int, x.split("x")) for x in WAS if re.fullmatch(r"\d+x\d+", x)), (1180, 740))
-ALLES = ["texte", "spiele", "kuehe", "tafel"]
+ALLES = ["texte", "spiele", "kuehe", "tafel", "datei"]
 TEILE = [t for t in ALLES if t in WAS] or (["spiele"] if any(x.isdigit() for x in WAS) else ALLES)
 ORT = "/tmp/w/m281/test"
 os.makedirs(ORT, exist_ok=True)
@@ -663,6 +664,20 @@ def tafel(s, u):
     pr(f"{wo}: Drucken", s.evaluate("gedruckt") == 1, s.evaluate("gedruckt"))
 
 
+def datei(s, u):
+    """Eine SVG-Datei behält alle Ebenen, auch was auf einer ausgeblendeten Ebene liegt"""
+    s.goto(u.replace("informatik.html", "werkstatt.html"))
+    zurueck = s.evaluate("""async () => {
+        const form = { art: "rechteck", x: 90, y: 90, b: 40, h: 40, fuell: "#112233" };
+        VORLAGEN.ebenentest = { b: 200, h: 200, ebenen: [
+            { name: "Motiv", o: [form, { art: "text", text: "GBR", x: 100, y: 150, gr: 30, schrift: "anton", fuell: "#112233" }] },
+            { name: "Skizze", sichtbar: false, zu: true, o: [form, { art: "gruppe", o: [form, { ...form, x: 20 }] }] } ] };
+        return VEKTOR.lies(await VEKTOR.svg("ebenentest")).ebenen.map(e => [e.name, e.sichtbar, e.zu, e.o.map(o => o.art).join()]);
+    }""")
+    soll = [["Motiv", True, False, "rechteck,text"], ["Skizze", False, True, "rechteck,gruppe"]]
+    pr("SVG-Datei: alle Ebenen sind nach dem Öffnen wieder da", zurueck == soll, zurueck)
+
+
 with sync_playwright() as p:
     b = p.chromium.launch()
     c = b.new_context(viewport={"width": B, "height": H}, reduced_motion="reduce", accept_downloads=True)
@@ -675,7 +690,7 @@ with sync_playwright() as p:
     s.goto(u)
     if "spiele" in TEILE:
         spiele(s, u + "#10-iiib-i281", "i281", KAPITEL, Spiel, fehler, ORT)
-    for teil, f in (("texte", texte), ("kuehe", kuehe), ("tafel", tafel)):
+    for teil, f in (("texte", texte), ("kuehe", kuehe), ("tafel", tafel), ("datei", datei)):
         if teil in TEILE:
             try:
                 f(s, u)
