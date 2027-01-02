@@ -5949,7 +5949,7 @@
             titel: "Zwillinge gesucht",
             zusatz: "Hausaufgabe",
             hilfe: [
-              "Zu a): Streich die 1 und alle Vielfachen von 2, 3, 5 und 7. Nur diese vier Zahlen selbst bleiben stehen.",
+              "Zu a): Streich die 1 und alle Vielfachen von 2, 3, 5 und 7. Diese vier Zahlen selbst streichst du aber nicht.",
               "Zu c): Es sind sechs Paare.",
             ],
             text: [
