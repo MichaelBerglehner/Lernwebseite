@@ -636,7 +636,15 @@
 @media (min-width: 900px) and (max-height: 720px),
   (min-width: 900px) and (min-aspect-ratio: 19/10) {
   .ma-punktrechnung {
-    --k: 36px;
+    --k: 34px;
+  }
+
+  .ma-zweigitter .ma-punktrechnung {
+    --k: 28px;
+  }
+
+  .ma-psatz:empty {
+    display: none;
   }
 
   .ma-kreuz :is(th, td) {
@@ -671,6 +679,83 @@
   .inhalt .ma-geschichte button {
     min-height: 44px;
     padding-block: 3px;
+  }
+}
+
+/* Dasselbe, aber breit genug: links steht die Rechnung, rechts daneben Frage, Antworten und Rückmeldung */
+@media (min-width: 1250px) and (max-height: 720px),
+  (min-width: 1250px) and (min-aspect-ratio: 19/10) {
+  .ma-aufgabe:has(.ma-bild > .ma-punktrechnung),
+  .ma-ort:has(> .ma-bild > :is(.ma-punktrechnung, .ma-kacheln, .ma-kreuz)) {
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: start;
+    gap: 10px 26px;
+  }
+
+  .ma-aufgabe:has(.ma-bild > .ma-punktrechnung) {
+    grid-template-rows: repeat(3, auto) 1fr;
+  }
+
+  .ma-aufgabe:has(.ma-bild > .ma-punktrechnung) .ma-frage {
+    display: contents;
+  }
+
+  .ma-aufgabe:has(.ma-bild > .ma-punktrechnung) .ma-frage > p {
+    grid-column: 1/-1;
+  }
+
+  .ma-aufgabe:has(.ma-bild > .ma-punktrechnung) .ma-bild {
+    grid-row: 2 / span 3;
+    margin: 0;
+  }
+
+  .ma-aufgabe:has(.ma-bild > .ma-punktrechnung) > :is(.ma-antwort, .ma-echo) {
+    grid-column: 2;
+  }
+
+  .ma-aufgabe:has(.ma-punktform),
+  :is(.ma-platz, .ma-ort):has(> .ma-antwort > .ma-punktform) {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: 9px 26px;
+  }
+
+  .ma-aufgabe:has(.ma-punktform) > .ma-frage,
+  :is(.ma-platz, .ma-ort):has(> .ma-antwort > .ma-punktform) > .ma-ef {
+    flex: 1 0 100%;
+  }
+
+  .ma-antwort:has(> .ma-punktform) {
+    flex: none;
+  }
+
+  .ma-antwort:has(> .ma-punktform) + .ma-echo {
+    flex: 1 1 200px;
+  }
+
+  .ma-punktform .ma-punktrechnung {
+    --k: min(34px, calc(430px / var(--n)));
+  }
+
+  /* Neben den Kästchen ist kein Platz für die Figur */
+  .ma-aufgabe:has(.ma-punktform) .ma-rueck > img,
+  .ma-aufgabe:has(.ma-punktform) .ma-rueck > div::before {
+    display: none;
+  }
+
+  .ma-aufgabe:has(.ma-punktform) .ma-rueck > div {
+    padding: 8px 14px 11px;
+  }
+
+  /* Der Satz über den Kästchen bricht um, statt die Spalte breiter zu machen */
+  .ma-punktform {
+    min-width: 310px;
+  }
+
+  .ma-psatz {
+    width: 0;
+    min-width: 100%;
   }
 }
 

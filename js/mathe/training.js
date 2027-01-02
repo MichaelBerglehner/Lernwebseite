@@ -414,6 +414,7 @@ const TRAINING = (() => {
         k.focus({ preventScroll: true });
       }
       fertig(gut, v);
+      dispatchEvent(new Event("resize")); // vielleicht ist noch ein zweiter Knopf dazugekommen
     };
     const knopf = `<button type="button" class="ma-weiter">${weiterText}</button>`;
     f.an(el, t, (gut, w) => {

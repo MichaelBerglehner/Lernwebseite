@@ -1092,6 +1092,7 @@ def vierfelder(h, s):
     stelle("y", 10)
     h.soll(leicht() == 3 and h.g.locator(F + ".ma-weiter").count() == 0, f"{leicht()} leichte Felder bei 10 und 10")
     h.schau("drei leichte Felder")
+    h.g.locator(F + ".ma-palmenfeld").scroll_into_view_if_needed()
     r = h.g.locator(F + ".ma-palmenfeld").bounding_box()
     h.g.mouse.click(r["x"] + r["width"] * 20.2 / 24, r["y"] + r["height"] * 9.9 / 13)
     h.soll(leicht() == 4, "Schnitt bei 20 und 10 geht nicht")
