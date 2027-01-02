@@ -22,34 +22,132 @@ const KUHNST = (() => {
   const BILDER = "kuhnst281-bilder";
   const kuehe = (n, f, r, [x, y, g], [a, b], muster, lohn) => ({ n, f, r, x, y, g, a, b, muster, lohn });
   const KUEHE = [
-    kuehe("Karola", "steht", 0, [10, 62.5, 16.5], [18, 36], { teile: ["pixel", "vektor"], q: 20, versetzt: 1 },
-      "Karola trägt jetzt <b>beide Herzen</b>, das eckige und das glatte. P. Ixel und V. Ektor reden trotzdem nicht miteinander."),
-    kuehe("Gitti", "steht", 1, [30, 63.5, 16.5], [50, 37], { teile: ["streifen"], q: 24, hoch: 0.5, px: 1 },
-      "Gittis Muster ist bunt und braucht trotzdem <b>fast keinen Speicher</b>. Sie passt jetzt auf einen USB-Stick."),
-    kuehe("Farbiola", "grast", 0, [51, 62.5, 16.5], [82, 36], { teile: ["tasse"], q: 30, hoch: 2 / 3 },
-      "Farbiola ist jetzt <b>Pop-Art</b>: viermal dieselbe Tasse, jedes Mal in anderen Farben."),
-    kuehe("Fotini", "steht", 0, [71, 63.5, 16.5], [18, 52], { teile: ["auge"], art: "foto", foto: "bilder/informatik/i281-katzenauge.jpg" },
-      "Fotini trägt ihr <b>Lieblingsfoto</b> auf dem Bauch. Die Katze tut so, als wäre das normal."),
-    kuehe("Mona Tage", "liegt", 1, [90.5, 62.5, 16.5], [50, 53], { teile: ["weltall"], art: "druck", grund: "bilder/werkstatt/weltall.jpg" },
-      "Mona Tage ist jetzt die <b>Milchstraße</b>. Lachen sieht man sie trotzdem nicht."),
-    kuehe("Elli Pse", "steht", 0, [9.5, 81, 18.5], [82, 52], { teile: ["formen"], q: 30, hoch: 2 / 3 },
-      "Elli Pse trägt <b>deine ersten Formen</b>. Jede steht genau dort, wo ihre Zahlen es sagen."),
-    kuehe("Orna Ment", "liegt", 0, [29.5, 80.5, 18.5], [18, 68.5], { teile: ["boden"], q: 24 },
-      "Orna Ment ist jetzt <b>gefliest</b>. Eine Fliese hast du gezeichnet, den Rest hat der Computer kopiert."),
-    kuehe("Knotilde", "steht", 1, [50, 81.5, 18.5], [50, 69], { teile: ["herz", "tropfen"], q: 21, versetzt: 1, grund: "#e6f4fb" },
-      "Knotilde hat <b>die Kurve gekriegt</b>. Den Knoten im Schwanz behält sie."),
-    kuehe("Vera Inigung", "steht", 0, [70.5, 81, 18.5], [82, 68], { teile: ["mond"], q: 36, hoch: 9 / 16, grund: "#23337a" },
-      "Vera Inigung ist jetzt ein <b>Nachthimmel</b>. Plus und Minus haben genügt."),
-    kuehe("Stiftanie", "grast", 1, [90, 81.5, 18.5], [18, 84], { teile: ["sticker"], q: 21, versetzt: 1, grund: "#ffe9a8" },
-      "Stiftanie ist voller Kühe. <b>Eine halbe</b> hast du gezeichnet, die andere Hälfte war geschenkt."),
-    kuehe("Genia L.", "steht", 1, [13.5, 99.6, 21], [50, 85], { teile: [], q: 24 },
-      "Genia L. steckt voller <b>Ideen</b>. Eine davon wird dein Motiv."),
-    kuehe("Umrissa", "steht", 0, [38, 99.6, 21], [82, 84], { teile: ["motiv"], q: 24, versetzt: 1 },
-      "Umrissa trägt <b>dein Motiv</b>. Noch ohne Feinschliff, aber man erkennt es schon."),
-    kuehe("Polly Tur", "liegt", 0, [62.5, 99, 21], [30, 99.5], { teile: ["fertig"], q: 27, versetzt: 1 },
-      "Polly Tur glänzt. Dein Motiv ist <b>fertig</b> und funktioniert groß, klein und schwarzweiß."),
-    kuehe("Fina Le", "liegt", 1, [87, 99, 21], [71, 99.5], { teile: ["fertig"], art: "druck", grund: B + "muster-14.svg", q: 20 },
-      "Fina Le kommt immer als Letzte. Heute wird sie deshalb <b>am lautesten</b> beklatscht."),
+    kuehe(
+      "Karola",
+      "steht",
+      0,
+      [10, 62.5, 16.5],
+      [18, 36],
+      { teile: ["pixel", "vektor"], q: 20, versetzt: 1 },
+      "Karola trägt jetzt <b>beide Herzen</b>, das eckige und das glatte. P. Ixel und V. Ektor reden trotzdem nicht miteinander.",
+    ),
+    kuehe(
+      "Gitti",
+      "steht",
+      1,
+      [30, 63.5, 16.5],
+      [50, 37],
+      { teile: ["streifen"], q: 24, hoch: 0.5, px: 1 },
+      "Gittis Muster ist bunt und braucht trotzdem <b>fast keinen Speicher</b>. Sie passt jetzt auf einen USB-Stick.",
+    ),
+    kuehe(
+      "Farbiola",
+      "grast",
+      0,
+      [51, 62.5, 16.5],
+      [82, 36],
+      { teile: ["tasse"], q: 30, hoch: 2 / 3 },
+      "Farbiola ist jetzt <b>Pop-Art</b>: viermal dieselbe Tasse, jedes Mal in anderen Farben.",
+    ),
+    kuehe(
+      "Fotini",
+      "steht",
+      0,
+      [71, 63.5, 16.5],
+      [18, 52],
+      { teile: ["auge"], art: "foto", foto: "bilder/informatik/i281-katzenauge.jpg" },
+      "Fotini trägt ihr <b>Lieblingsfoto</b> auf dem Bauch. Die Katze tut so, als wäre das normal.",
+    ),
+    kuehe(
+      "Mona Tage",
+      "liegt",
+      1,
+      [90.5, 62.5, 16.5],
+      [50, 53],
+      { teile: ["weltall"], art: "druck", grund: "bilder/werkstatt/weltall.jpg" },
+      "Mona Tage ist jetzt die <b>Milchstraße</b>. Lachen sieht man sie trotzdem nicht.",
+    ),
+    kuehe(
+      "Elli Pse",
+      "steht",
+      0,
+      [9.5, 81, 18.5],
+      [82, 52],
+      { teile: ["formen"], q: 30, hoch: 2 / 3 },
+      "Elli Pse trägt <b>deine ersten Formen</b>. Jede steht genau dort, wo ihre Zahlen es sagen.",
+    ),
+    kuehe(
+      "Orna Ment",
+      "liegt",
+      0,
+      [29.5, 80.5, 18.5],
+      [18, 68.5],
+      { teile: ["boden"], q: 24 },
+      "Orna Ment ist jetzt <b>gefliest</b>. Eine Fliese hast du gezeichnet, den Rest hat der Computer kopiert.",
+    ),
+    kuehe(
+      "Knotilde",
+      "steht",
+      1,
+      [50, 81.5, 18.5],
+      [50, 69],
+      { teile: ["herz", "tropfen"], q: 21, versetzt: 1, grund: "#e6f4fb" },
+      "Knotilde hat <b>die Kurve gekriegt</b>. Den Knoten im Schwanz behält sie.",
+    ),
+    kuehe(
+      "Vera Inigung",
+      "steht",
+      0,
+      [70.5, 81, 18.5],
+      [82, 68],
+      { teile: ["mond"], q: 36, hoch: 9 / 16, grund: "#23337a" },
+      "Vera Inigung ist jetzt ein <b>Nachthimmel</b>. Plus und Minus haben genügt.",
+    ),
+    kuehe(
+      "Stiftanie",
+      "grast",
+      1,
+      [90, 81.5, 18.5],
+      [18, 84],
+      { teile: ["sticker"], q: 21, versetzt: 1, grund: "#ffe9a8" },
+      "Stiftanie ist voller Kühe. <b>Eine halbe</b> hast du gezeichnet, die andere Hälfte war geschenkt.",
+    ),
+    kuehe(
+      "Genia L.",
+      "steht",
+      1,
+      [13.5, 99.6, 21],
+      [50, 85],
+      { teile: [], q: 24 },
+      "Genia L. steckt voller <b>Ideen</b>. Eine davon wird dein Motiv.",
+    ),
+    kuehe(
+      "Umrissa",
+      "steht",
+      0,
+      [38, 99.6, 21],
+      [82, 84],
+      { teile: ["motiv"], q: 24, versetzt: 1 },
+      "Umrissa trägt <b>dein Motiv</b>. Noch ohne Feinschliff, aber man erkennt es schon.",
+    ),
+    kuehe(
+      "Polly Tur",
+      "liegt",
+      0,
+      [62.5, 99, 21],
+      [30, 99.5],
+      { teile: ["fertig"], q: 27, versetzt: 1 },
+      "Polly Tur glänzt. Dein Motiv ist <b>fertig</b> und funktioniert groß, klein und schwarzweiß.",
+    ),
+    kuehe(
+      "Fina Le",
+      "liegt",
+      1,
+      [87, 99, 21],
+      [71, 99.5],
+      { teile: ["fertig"], art: "druck", grund: B + "muster-14.svg", q: 20 },
+      "Fina Le kommt immer als Letzte. Heute wird sie deshalb <b>am lautesten</b> beklatscht.",
+    ),
   ];
   const N = KUEHE.length;
   const SAETZE = [
@@ -59,13 +157,29 @@ const KUHNST = (() => {
     ["rgbaer", "R. G. Bär", "Gelbes Licht? Habe ich nicht. Ich mache Rot und Grün an, dann ist es gelb."],
     ["fotini", "Fotini", "Die Katze hat geblinzelt, gegähnt und den Finger angeleckt. Bild 43 war dann gut."],
     ["gans", "P. N. Gans", "Wo nichts ist, lasse ich auch nichts hin. Man nennt das durchsichtig."],
-    ["ektor", "V. Ektor", "Kreis, Mitte 150 | 150, Radius 100. Mehr muss ich nicht wissen, und es ist immer scharf."],
+    [
+      "ektor",
+      "V. Ektor",
+      "Kreis, Mitte 150 | 150, Radius 100. Mehr muss ich nicht wissen, und es ist immer scharf.",
+    ],
     ["fink", "G. I. Fink", "Tschilp tschilp tschilp. Tschilp tschilp tschilp. Tschilp tschilp tschilp."],
-    ["bea-zier", "Bea Zier", "Geradeaus fliegen kann jede. Ich brauche zwei Griffe und ein bisschen Schwung."],
+    [
+      "bea-zier",
+      "Bea Zier",
+      "Geradeaus fliegen kann jede. Ich brauche zwei Griffe und ein bisschen Schwung.",
+    ],
     ["yak", "C. M. Yak", "Neongrün? Gibt’s bei mir nicht. Ich drucke, ich leuchte nicht."],
     ["graf", "Graf Ik", "Eine halbe Kuh, gespiegelt. Hm. Aus der Ferne ist das beinahe … nein. Noch nicht."],
-    ["geier", "S. V. Geier", "Ich kreise hier seit Stunden in tausend Metern Höhe. Euer Motiv ist von oben noch scharf."],
-    ["fuchs-tif", "T. I. Fuchs", "Ich habe alles eingepackt, jedes einzelne Pixel. Kann mir mal jemand tragen helfen?"],
+    [
+      "geier",
+      "S. V. Geier",
+      "Ich kreise hier seit Stunden in tausend Metern Höhe. Euer Motiv ist von oben noch scharf.",
+    ],
+    [
+      "fuchs-tif",
+      "T. I. Fuchs",
+      "Ich habe alles eingepackt, jedes einzelne Pixel. Kann mir mal jemand tragen helfen?",
+    ],
     ["graf", "Graf Ik", "Dreizehn. Ich habe etwas im Auge. Sicher nur ein Pixel."],
     ["graf-froh", "Graf Ik", "Vierzehn Kühe, vierzehn Werke! Ich nehme alles zurück. Das ist KUHNST!"],
   ];
@@ -112,7 +226,12 @@ const KUHNST = (() => {
     const [b, h] = [150, 100];
     const k = leinwand(b * 2, h * 2);
     const g = k.getContext("2d");
-    [[0, 1, 2], [2, 0, 1], [1, 2, 0], [2, 1, 0]].forEach((T, i) => {
+    [
+      [0, 1, 2],
+      [2, 0, 1],
+      [1, 2, 0],
+      [2, 1, 0],
+    ].forEach((T, i) => {
       const t = leinwand(b, h);
       const q = t.getContext("2d");
       const m = Math.max(b / c.width, h / c.height);
@@ -139,7 +258,8 @@ const KUHNST = (() => {
     g.imageSmoothingQuality = "high";
     g.drawImage(c, 0, 0, k.width, k.height);
     if (teil == "tasse") k = popart(k);
-    else if (!klar && M.art != "foto" && teil != "boden" && teil != "streifen" && teil != "weltall") ohneWeiss(k);
+    else if (!klar && M.art != "foto" && teil != "boden" && teil != "streifen" && teil != "weltall")
+      ohneWeiss(k);
     const foto = ["tasse", "auge", "weltall"].includes(teil);
     (S[n] ||= {})[teil] = foto ? k.toDataURL("image/jpeg", 0.86) : k.toDataURL("image/png");
     sichere();
@@ -155,7 +275,10 @@ const KUHNST = (() => {
         // Vektorgrafiken noch einmal ohne weißes Blatt und ohne Skizze zeichnen, damit Weißes weiß bleibt
         VEKTOR.leinwand(VEKTOR.innen().D, 480, { ohneVorlage: true }).then(k => alle(k, true));
         // Das eigene Motiv geht als Vektorgrafik an Anprobe und Ausstellungstafel
-        if (teile.some(([t]) => t == "motiv" || t == "fertig")) VEKTOR.svg().then(TAFEL.motivSvg).catch(() => {});
+        if (teile.some(([t]) => t == "motiv" || t == "fertig"))
+          VEKTOR.svg()
+            .then(TAFEL.motivSvg)
+            .catch(() => {});
       };
     }),
   );
@@ -163,9 +286,12 @@ const KUHNST = (() => {
   /* ---------- Eine Kuh ---------- */
   // Umriss des Körpers wie in erzeuger/bilder-2-8-1.py, 0/0 liegt am Boden zwischen den Beinen
   const RUMPF = {
-    steht: "M-62 -108C-40 -117 44 -118 68 -109C85 -102 88 -82 84 -60C82 -44 74 -37 60 -36C36 -31 -28 -31 -48 -37C-66 -43 -72 -60 -72 -78C-72 -94 -70 -105 -62 -108Z",
-    grast: "M-46 -111C-20 -117 44 -118 68 -109C85 -102 88 -82 84 -60C82 -44 74 -37 60 -36C36 -31 -24 -31 -46 -37C-60 -35 -76 -38 -88 -48C-94 -54 -95 -60 -92 -66C-84 -86 -70 -104 -46 -111Z",
-    liegt: "M-62 -76C-40 -86 46 -88 70 -76C90 -66 96 -44 92 -24C90 -10 80 -4 64 -4H-54C-70 -6 -76 -24 -76 -44C-76 -62 -72 -72 -62 -76Z",
+    steht:
+      "M-62 -108C-40 -117 44 -118 68 -109C85 -102 88 -82 84 -60C82 -44 74 -37 60 -36C36 -31 -28 -31 -48 -37C-66 -43 -72 -60 -72 -78C-72 -94 -70 -105 -62 -108Z",
+    grast:
+      "M-46 -111C-20 -117 44 -118 68 -109C85 -102 88 -82 84 -60C82 -44 74 -37 60 -36C36 -31 -24 -31 -46 -37C-60 -35 -76 -38 -88 -48C-94 -54 -95 -60 -92 -66C-84 -86 -70 -104 -46 -111Z",
+    liegt:
+      "M-62 -76C-40 -86 46 -88 70 -76C90 -66 96 -44 92 -24C90 -10 80 -4 64 -4H-54C-70 -6 -76 -24 -76 -44C-76 -62 -72 -72 -62 -76Z",
   };
   const [B_, H_] = [286, 246]; // Größe der Dateien kuh-….svg
   let nr = 0;
@@ -194,7 +320,8 @@ const KUHNST = (() => {
         defs = beispiel(M.grund);
         innen += flaeche;
       } else innen += foto(M.grund);
-      if (eigen[0]) innen += M.q ? bild(eigen[0], x - 36, y - 38, 72, 72) : bild(eigen[0], x - 46, y - 32, 92, 62);
+      if (eigen[0])
+        innen += M.q ? bild(eigen[0], x - 36, y - 38, 72, 72) : bild(eigen[0], x - 46, y - 32, 92, 62);
     } else if (!eigen.length) {
       defs = beispiel();
       innen += flaeche;
@@ -205,7 +332,8 @@ const KUHNST = (() => {
       defs = muster(
         q,
         M.versetzt
-          ? bild(eigen[0], q * 0.02, q * 0.02, w, w, n == 1 && !!S[1].pixel) + bild(eigen[1] || eigen[0], q * 0.52, q * 0.52, w, w)
+          ? bild(eigen[0], q * 0.02, q * 0.02, w, w, n == 1 && !!S[1].pixel) +
+              bild(eigen[1] || eigen[0], q * 0.52, q * 0.52, w, w)
           : bild(eigen[0], 0, 0, q + 0.3, h + 0.3, M.px),
         h,
       );
@@ -223,7 +351,13 @@ const KUHNST = (() => {
     d.addEventListener("close", () => d.remove());
     d.addEventListener("click", e => e.target == d && d.close());
     const fertig = n == N;
-    d.innerHTML = `<div class="kn-strasse" style="--n:${N}"><div class="kn-reihe">${KUEHE.map((k, i) => `<span class="kn-geht" style="--i:${i}">${kuh(i + 1, { da: da[i], lauf: true })}</span>`).reverse().join("")}</div><img class="kn-graf" src="${F}graf${fertig ? "-froh" : ""}.svg" alt=""><p class="kn-ruf">${fertig ? "Das ist <b>KUHNST!</b>" : `Da ${N - n == 1 ? "fehlt noch <b>eine Kuh</b>" : `fehlen noch <b>${N - n} Kühe</b>`}. Das ist keine Kuhnst.`}</p></div><p class="ziele"><button type="button" class="laden nochmal">Noch einmal</button><button type="button" class="hell zu">Schließen</button></p>`;
+    d.innerHTML = `<div class="kn-strasse" style="--n:${N}"><div class="kn-reihe">${KUEHE.map(
+      (k, i) => `<span class="kn-geht" style="--i:${i}">${kuh(i + 1, { da: da[i], lauf: true })}</span>`,
+    )
+      .reverse()
+      .join(
+        "",
+      )}</div><img class="kn-graf" src="${F}graf${fertig ? "-froh" : ""}.svg" alt=""><p class="kn-ruf">${fertig ? "Das ist <b>KUHNST!</b>" : `Da ${N - n == 1 ? "fehlt noch <b>eine Kuh</b>" : `fehlen noch <b>${N - n} Kühe</b>`}. Das ist keine Kuhnst.`}</p></div><p class="ziele"><button type="button" class="laden nochmal">Noch einmal</button><button type="button" class="hell zu">Schließen</button></p>`;
     document.body.append(d);
     d.querySelector(".zu").onclick = () => d.close();
     d.querySelector(".nochmal").onclick = () => {
@@ -258,7 +392,9 @@ const KUHNST = (() => {
       return `<div class="kn-rahmen"><div class="kn-alm">${KUEHE.map((k, i) => {
         const lage = da[i] ? "bemalt" : i == hier ? "kommt als Nächstes" : "noch weiß";
         return `<a href="#${p}-i281-${i + 1}" class="kn-kuh ${k.f}${k.r ? " rechts" : ""}${da[i] ? " da" : i == hier ? " hier" : ""}" style="--x:${k.x}%;--y:${k.y}%;--g:${k.g}%;--a:${k.a}%;--b:${k.b}%;z-index:${1 + (k.y > 70) + (k.y > 90)}" title="${i + 1}: ${T[i].titel}" aria-label="${i + 1}: ${T[i].titel}, ${k.n}, ${lage}">${kuh(i + 1, { da: da[i] })}<b>${i + 1}</b></a>`;
-      }).join("")}${n ? '<button type="button" class="kn-ab">Almabtrieb!</button>' : ""}</div></div><div class="kn-rede" role="status"><img src="${F}${wer}.svg" alt=""><p><b>${name}:</b> „${satz}“${weiter}</p></div><div class="vb-unten"><div class="vb-text"><h3>Das ist Kuhnst!</h3><p>${
+      }).join(
+        "",
+      )}${n ? '<button type="button" class="kn-ab">Almabtrieb!</button>' : ""}</div></div><div class="kn-rede" role="status"><img src="${F}${wer}.svg" alt=""><p><b>${name}:</b> „${satz}“${weiter}</p></div><div class="vb-unten"><div class="vb-text"><h3>Das ist Kuhnst!</h3><p>${
         n == N
           ? "Vierzehn Kühe, vierzehn Werke. <b>Drück auf „Almabtrieb!“</b> und schick sie nach München."
           : n

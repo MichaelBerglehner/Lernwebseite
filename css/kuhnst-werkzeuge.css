@@ -15,6 +15,12 @@
   animation: kw-wackel 0.16s 2;
 }
 
+/* Hier wird gezogen: Sonst markiert der Browser etwas und bricht das nächste Ziehen ab */
+:is(.kw-foto, .kw-raster, .kw-flug) {
+  -webkit-user-select: none;
+  user-select: none;
+}
+
 .k28 .kw-regler {
   display: block;
   margin: 10px 0 0;
@@ -1280,7 +1286,9 @@
   padding: 2px 12px;
   border: 2.5px solid var(--ink);
   border-radius: 9px;
-  font: 500 17px Poppins, sans-serif;
+  font:
+    500 17px Poppins,
+    sans-serif;
 }
 
 .k28 .kw-chips {
@@ -1539,7 +1547,9 @@
 }
 
 .kw-auf.tab i {
-  font: 500 13px Poppins, sans-serif;
+  font:
+    500 13px Poppins,
+    sans-serif;
   white-space: nowrap;
 }
 
@@ -1816,20 +1826,20 @@
 .k28 .kw-vorschau h1 {
   margin: 0;
   color: inherit;
-  font-size: 4.5cqw;
+  font-size: calc(4.5cqw * var(--s));
   line-height: 1.15;
   overflow-wrap: anywhere;
 }
 
 .k28 .kw-vorschau h2 {
-  margin: 1.2cqw 0 0.2cqw;
-  font-size: 2.2cqw;
+  margin: calc(1.2cqw * var(--s)) 0 0.2cqw;
+  font-size: calc(2.2cqw * var(--s));
 }
 
 .k28 .kw-vorschau p {
   max-width: none;
   margin: 0;
-  font-size: 2.05cqw;
+  font-size: calc(2.05cqw * var(--s));
   line-height: 1.42;
   overflow-wrap: anywhere;
 }

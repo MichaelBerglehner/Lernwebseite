@@ -185,25 +185,7 @@ const VORLAGEN = (() => {
     ),
   );
 
-  /* Kapitel 8: Kurven, Tropfen, Herz, Blatt */
-  const L3 = [
-    ["M60 210C60 40 360 40 360 210", "M60 210C160 180 260 180 360 210"],
-    ["M440 210C440 20 740 400 740 210", "M440 210C540 180 640 180 740 210"],
-    ["M250 440C480 260 320 260 550 440", "M250 440C350 410 450 410 550 440"],
-  ];
-
-  L3.forEach(
-    ([d], i) => (V["linie" + (i + 1)] = nur(800, 500, pfad(d, null, { rand: "#1a6fb8", dicke: 6 }))),
-  );
-  V.linien = nur(800, 500, ...L3.map(([d]) => pfad(d, null, { rand: "#1a6fb8", dicke: 6 })));
-
-  V.linienStart = schablone(
-    800,
-    500,
-    L3.map(l => l[0]),
-    L3.map(l => pfad(l[1], null, { rand: "#1a6fb8", dicke: 6 })),
-  );
-
+  /* Kapitel 8: Tropfen, Herz, Blatt */
   const TROPFEN =
     "M200 60C225 170 310 220 310 320C310 380.75 260.75 430 200 430C139.25 430 90 380.75 90 320C90 220 175 170 200 60Z";
   V.tropfen = nur(400, 500, pfad(TROPFEN, "#1a6fb8"));
@@ -252,7 +234,7 @@ const VORLAGEN = (() => {
     "M70 300C60 170 190 110 330 130C440 145 500 230 560 230C590 200 590 160 570 120C610 130 640 140 660 170C690 145 720 140 750 145C735 190 700 220 650 235C640 340 520 400 360 400C180 405 80 380 70 300Z";
   V.wal = nur(800, 460, pfad(WAL, "#1a6fb8"), kreis(150, 270, 26, "#ffffff"));
   V.walStart = schablone(800, 460, WAL);
-  /* Kapitel 10: Kuhkopf. Die Skizze dazu zeichnet erzeuger/bilder-2-8-1-skizze.py aus denselben Zahlen */
+  /* Kapitel 10: Kuhkopf. Die Skizze dazu zeichnet erzeuger/bilder-2-8-1-vorschau.py aus denselben Zahlen */
   const HALB =
     "M300 140C220 138 170 158 92 200C108 262 160 274 206 264C208 330 176 356 176 424C176 496 230 524 300 524Z";
   const GANZ =
@@ -332,7 +314,10 @@ const VORLAGEN = (() => {
     600,
     eckig(300, 300, 560, 560, "#b9e38c", { rand: "#c8102e", dicke: 12 }),
     ...[0, 1, 2, 3, 4, 5, 6, 7, 8].map(i =>
-      stern(70 + i * 58, 74, 7, 0.4, 46, 46, ["#f04e3e", "#6a4bc4", "#ffb81c"][i % 3], { rand: INK, dicke: 1 }),
+      stern(70 + i * 58, 74, 7, 0.4, 46, 46, ["#f04e3e", "#6a4bc4", "#ffb81c"][i % 3], {
+        rand: INK,
+        dicke: 1,
+      }),
     ),
     ...[0, 1, 2, 3].map(i => {
       const [x, y] = [46 + i * 130, 158 + (i % 2) * 26];
@@ -343,13 +328,17 @@ const VORLAGEN = (() => {
         { rand: INK, dicke: 2 },
       );
     }),
-    ...[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11].map(i => eckig(66 + i * 43, 254, 26, 10, ["#1a6fb8", "#e8483b", "#3aa01e"][i % 3], { w: i * 31 })),
+    ...[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11].map(i =>
+      eckig(66 + i * 43, 254, 26, 10, ["#1a6fb8", "#e8483b", "#3aa01e"][i % 3], { w: i * 31 }),
+    ),
     text(300, 312, "Abschlussjahrgang 2027 der Klasse", 25, "#1a6fb8", { schrift: "crimson" }),
     text(300, 354, "Endlich geschafft nach all den Jahren", 23, "#f58220", { schrift: "comic" }),
     text(300, 396, "Danke an alle Lehrkräfte und Eltern", 22, "#6a4bc4", { schrift: "crimson" }),
     oval(300, 462, 460, 66, "#ffe14d", { rand: INK, dicke: 1 }),
     text(300, 462, "Wir werden uns nie vergessen!!!", 22, "#c8102e", { schrift: "fein" }),
-    ...[0, 1, 2, 3, 4, 5].map(i => kreis(80 + i * 88, 532, 42, ["#8ed6f8", "#e868a2", "#4caf50"][i % 3], { rand: INK, dicke: 1 })),
+    ...[0, 1, 2, 3, 4, 5].map(i =>
+      kreis(80 + i * 88, 532, 42, ["#8ed6f8", "#e868a2", "#4caf50"][i % 3], { rand: INK, dicke: 1 }),
+    ),
   );
 
   /* Fotos und Montagen für die Pixelwerkstatt */

@@ -446,7 +446,7 @@ THEMEN.i281.kapitel = [
     material: PC,
     start: "Mona Tage wünscht sich die Milchstraße aufs Fell. „Die echte“, sagt sie und lächelt so, dass niemand weiß, ob das ein Witz war. Dafür muss man nicht ins All fliegen. Zwei Fotos und eine Maske genügen.",
     schritte: [
-      { art: "spiel", titel: "Ein Foto, vier Schlagzeilen", min: 5, wort: "Probier aus", figur: " ", info: "Nichts wird gefälscht. Du lässt nur etwas weg.", name: "kuh-ausschnitt",
+      { art: "spiel", titel: "Ein Foto, vier Schlagzeilen", min: 6, wort: "Probier aus", figur: " ", info: "Nichts wird gefälscht. Du lässt nur etwas weg.", name: "kuh-ausschnitt",
         daten: { bild: "kurier", b: 1080, h: 430, ende: "Vier Geschichten, ein Foto. Frag bei Bildern deshalb immer: Was ist außerhalb?",
           zeilen: [
             { t: "Tausende feiern auf dem Platz!", x: 168, y: 288, b: 300, tol: 32, toly: 60, tipp: "Du brauchst das Gedränge ganz links. Die leeren Stühle dürfen nicht zu sehen sein.", falsch: "Das sieht nicht nach Tausenden aus. Man darf nur Gedränge sehen.", danach: "Es sind acht Kühe. Wer nur das Gedränge zeigt, macht daraus eine Menschenmenge." },

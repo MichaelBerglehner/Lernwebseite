@@ -30,9 +30,15 @@
     });
   // Zahlen wie in den Texten: 3000, aber 12 000
   const komma = (x, n = 0) =>
-    x.toLocaleString("de-DE", { maximumFractionDigits: n, useGrouping: Math.abs(x) >= 1e4 }).replace(/\./g, "\u00a0");
+    x
+      .toLocaleString("de-DE", { maximumFractionDigits: n, useGrouping: Math.abs(x) >= 1e4 })
+      .replace(/\./g, "\u00a0");
   const gross = b =>
-    b < 1000 ? `${komma(b)} Byte` : b < 1e6 ? `${komma(b / 1000, b < 1e4 ? 1 : 0)} kB` : `${komma(b / 1e6, b < 1e7 ? 1 : 0)} MB`;
+    b < 1000
+      ? `${komma(b)} Byte`
+      : b < 1e6
+        ? `${komma(b / 1000, b < 1e4 ? 1 : 0)} kB`
+        : `${komma(b / 1e6, b < 1e7 ? 1 : 0)} MB`;
 
   /* ---------- Stunde 1: Lupe ---------- */
   WERKZEUGE.lupe = {
@@ -72,13 +78,23 @@
       const offen = k.misch(d.dinge.map((_, i) => i));
       const n = offen.length;
       let [da, fehler, schon] = [0, 0, false];
-      el.innerHTML = `<div class="kw-zettel" aria-live="polite"></div><div class="kw-gatter" style="--n:${d.gatter.length}">${d.gatter.map(([b, t], i) => `<button type="button" data-i="${i}"><span class="kw-figuren">${[].concat(b).map(x => `<img src="${F}${x}.svg" alt="">`).join("")}</span><b>${t}</b></button>`).join("")}</div>${k.fuss(n, d.frage || "Wohin damit? Klick auf ein Gatter.")}`;
+      el.innerHTML = `<div class="kw-zettel" aria-live="polite"></div><div class="kw-gatter" style="--n:${d.gatter.length}">${d.gatter
+        .map(
+          ([b, t], i) =>
+            `<button type="button" data-i="${i}"><span class="kw-figuren">${[]
+              .concat(b)
+              .map(x => `<img src="${F}${x}.svg" alt="">`)
+              .join("")}</span><b>${t}</b></button>`,
+        )
+        .join("")}</div>${k.fuss(n, d.frage || "Wohin damit? Klick auf ein Gatter.")}`;
       const q = s => el.querySelector(s);
       const zeige = () => {
         const [t, , , bild] = d.dinge[offen[0]];
         q(".kw-zettel").innerHTML = `${bild ? `<img src="${bild}" alt="">` : ""}<p>${t}</p>`;
         q(".kw-zettel").classList.remove("fort");
-        el.querySelectorAll(".kw-gatter button").forEach(b => ((b.disabled = false), b.classList.remove("raus", "rein")));
+        el.querySelectorAll(".kw-gatter button").forEach(
+          b => ((b.disabled = false), b.classList.remove("raus", "rein")),
+        );
         schon = false;
         k.passt();
       };
@@ -162,7 +178,8 @@
       const neu = () => {
         const a = d.auftraege[i];
         el.dataset.i = i;
-        q(".kw-auftrag").innerHTML = `<b>${a.name}</b>, ${a.cm < 100 ? `${komma(a.cm)} cm` : `${komma(a.cm / 100, 1)} m`} breit. ${a.text} Gebraucht werden <b>${a.ppi} ppi</b>.`;
+        q(".kw-auftrag").innerHTML =
+          `<b>${a.name}</b>, ${a.cm < 100 ? `${komma(a.cm)} cm` : `${komma(a.cm / 100, 1)} m`} breit. ${a.text} Gebraucht werden <b>${a.ppi} ppi</b>.`;
         zeig();
       };
       r.oninput = zeig;
@@ -224,11 +241,26 @@
     ],
     bau(el, d, gut, k) {
       const [BR, HO] = [24, 12];
-      const FARBE = { W: ["Weiß", "#ffffff"], B: ["Blau", "#1d7ca1"], R: ["Rot", "#e8483b"], G: ["Gelb", "#ffd21f"], S: ["Schwarz", "#22303c"] };
+      const FARBE = {
+        W: ["Weiß", "#ffffff"],
+        B: ["Blau", "#1d7ca1"],
+        R: ["Rot", "#e8483b"],
+        G: ["Gelb", "#ffd21f"],
+        S: ["Schwarz", "#22303c"],
+      };
       const M = Array.from({ length: HO }, () => Array(BR).fill("W"));
       let stift = "B";
       let fertig = false;
-      el.innerHTML = `<div class="kw-streifen"><div class="kw-raster" style="--b:${BR}">${M.map((z, y) => z.map((_, x) => `<i data-p="${x},${y}"></i>`).join("")).join("")}</div><ol class="kw-code">${M.map((_, y) => `<li><button type="button" data-z="${y}" aria-label="Reihe ${y + 1} ganz färben"></button></li>`).join("")}</ol></div><div class="kw-farben" role="group" aria-label="Farbe wählen">${Object.entries(FARBE).map(([f, [n, c]]) => `<button type="button" data-f="${f}" style="--c:${c}" aria-label="${n}" aria-pressed="${f == stift}"><i></i>${f}</button>`).join("")}<button type="button" class="hell" data-weg>Alles weiß</button></div><ul class="kw-ziele"><li>mindestens <b>${d.farben} Farben</b> (Weiß zählt nicht)</li><li>mindestens <b>${d.bemalt} Kästchen</b> bemalt</li><li>höchstens <b>${d.hoechstens} Zeichen</b> Code</li></ul>${k.fuss(0, "Mal Gitti ein Muster. Rechts steht, was der Computer davon speichert.")}`;
+      el.innerHTML = `<div class="kw-streifen"><div class="kw-raster" style="--b:${BR}">${M.map((z, y) => z.map((_, x) => `<i data-p="${x},${y}"></i>`).join("")).join("")}</div><ol class="kw-code">${M.map((_, y) => `<li><button type="button" data-z="${y}" aria-label="Reihe ${y + 1} ganz färben"></button></li>`).join("")}</ol></div><div class="kw-farben" role="group" aria-label="Farbe wählen">${Object.entries(
+        FARBE,
+      )
+        .map(
+          ([f, [n, c]]) =>
+            `<button type="button" data-f="${f}" style="--c:${c}" aria-label="${n}" aria-pressed="${f == stift}"><i></i>${f}</button>`,
+        )
+        .join(
+          "",
+        )}<button type="button" class="hell" data-weg>Alles weiß</button></div><ul class="kw-ziele"><li>mindestens <b>${d.farben} Farben</b> (Weiß zählt nicht)</li><li>mindestens <b>${d.bemalt} Kästchen</b> bemalt</li><li>höchstens <b>${d.hoechstens} Zeichen</b> Code</li></ul>${k.fuss(0, "Mal Gitti ein Muster. Rechts steht, was der Computer davon speichert.")}`;
       const q = s => el.querySelector(s);
       const I = [...el.querySelectorAll(".kw-raster i")];
       const packe = z => z.join("").replace(/(.)\1*/g, m => m.length + m[0]);
@@ -247,7 +279,7 @@
           gut();
         }
         k.melde(
-          `${alle ? "Geschafft! " : ""}<b>${lang} Zeichen</b> statt ${BR * HO}. ${alle ? "Und trotzdem geht kein einziges Kästchen verloren. Das nennt man verlustfrei." : lang > d.hoechstens ? "Zu viele Farbwechsel in einer Reihe kosten Speicher." : ""}`,
+          `${alle ? "Geschafft! " : ""}<b>${lang} Zeichen</b> statt ${BR * HO}. ${alle ? "Und trotzdem geht kein einziges Kästchen verloren. Das nennt man verlustfrei." : lang > BR * HO ? "Das ist sogar mehr als ohne Kompression! Jeder Farbwechsel in einer Reihe kostet zwei Zeichen." : lang > d.hoechstens ? "Zu viele Farbwechsel in einer Reihe kosten Speicher." : ""}`,
           alle ? "ja" : "",
         );
         if (fertig && alle) {
@@ -392,22 +424,44 @@
     bau(el, d, gut, k) {
       const Z = [...(d.rgb || []).map(z => ["rgb", ...z]), ...(d.cmyk || []).map(z => ["cmyk", ...z])];
       const R = {
-        rgb: [["Rot", 255, "#ff2d2d"], ["Grün", 255, "#18b53c"], ["Blau", 255, "#2f55ff"]],
-        cmyk: [["Cyan", 100, "#00aeef"], ["Magenta", 100, "#ec008c"], ["Gelb", 100, "#f2d600"], ["Schwarz", 100, "#1d1d1d"]],
+        rgb: [
+          ["Rot", 255, "#ff2d2d"],
+          ["Grün", 255, "#18b53c"],
+          ["Blau", 255, "#2f55ff"],
+        ],
+        cmyk: [
+          ["Cyan", 100, "#00aeef"],
+          ["Magenta", 100, "#ec008c"],
+          ["Gelb", 100, "#f2d600"],
+          ["Schwarz", 100, "#1d1d1d"],
+        ],
       };
       let n = 0;
       let W = [];
       let warte = false;
-      const RUMPF = "M-62 -108C-40 -117 44 -118 68 -109C85 -102 88 -82 84 -60C82 -44 74 -37 60 -36C36 -31 -28 -31 -48 -37C-66 -43 -72 -60 -72 -78C-72 -94 -70 -105 -62 -108Z";
+      const RUMPF =
+        "M-62 -108C-40 -117 44 -118 68 -109C85 -102 88 -82 84 -60C82 -44 74 -37 60 -36C36 -31 -28 -31 -48 -37C-66 -43 -72 -60 -72 -78C-72 -94 -70 -105 -62 -108Z";
       el.innerHTML = `<div class="kw-licht"><svg viewBox="0 0 360 290" role="img" aria-label="Die Kuh in der gemischten Farbe"></svg><div><div class="kw-proben"><span><i data-z></i><small data-zn></small></span><span><i data-m></i><small>deine Mischung</small></span></div><div class="kw-schieber"></div></div></div>${k.fuss(Z.length, "")}`;
       const q = s => el.querySelector(s);
       const hex = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
       const farbe = () =>
         Z[n][0] == "rgb" ? W : [0, 1, 2].map(i => Math.round(255 * (1 - W[i] / 100) * (1 - W[3] / 100)));
       const szene = art => {
-        const kuh = f => `<g transform="translate(184 268) scale(1.16)"><path d="${RUMPF}" fill="${f}"/></g><image href="${B}kuh-3-steht.svg" x="5" y="-6" width="332" height="285"/>`;
+        const kuh = f =>
+          `<g transform="translate(184 268) scale(1.16)"><path d="${RUMPF}" fill="${f}"/></g><image href="${B}kuh-3-steht.svg" x="5" y="-6" width="332" height="285"/>`;
         return art == "rgb"
-          ? `<rect width="360" height="290" rx="10" fill="#15193a"/><g style="mix-blend-mode:screen">${[[70, 0], [180, 1], [290, 2]].map(([x, i]) => `<path data-l="${i}" d="M${x - 12} 26L${180 + (i - 1) * 34 - 88} 276H${180 + (i - 1) * 34 + 88}L${x + 12} 26Z"/>`).join("")}</g>${[70, 180, 290].map((x, i) => `<path d="M${x - 17} 4h34l-5 26h-24Z" fill="#33424d" stroke="#11181b" stroke-width="4"/><ellipse data-b="${i}" cx="${x}" cy="31" rx="13" ry="5" stroke="#11181b" stroke-width="3.5"/>`).join("")}${kuh("#fff")}`
+          ? `<rect width="360" height="290" rx="10" fill="#15193a"/><g style="mix-blend-mode:screen">${[
+              [70, 0],
+              [180, 1],
+              [290, 2],
+            ]
+              .map(
+                ([x, i]) =>
+                  `<path data-l="${i}" d="M${x - 12} 26L${180 + (i - 1) * 34 - 88} 276H${180 + (i - 1) * 34 + 88}L${x + 12} 26Z"/>`,
+              )
+              .join(
+                "",
+              )}</g>${[70, 180, 290].map((x, i) => `<path d="M${x - 17} 4h34l-5 26h-24Z" fill="#33424d" stroke="#11181b" stroke-width="4"/><ellipse data-b="${i}" cx="${x}" cy="31" rx="13" ry="5" stroke="#11181b" stroke-width="3.5"/>`).join("")}${kuh("#fff")}`
           : `<rect width="360" height="290" rx="10" fill="#dfe6e9"/><rect x="14" y="12" width="332" height="270" fill="#fff" stroke="#11181b" stroke-width="4"/>${kuh("#fff")}`;
       };
       const zeig = () => {
@@ -458,7 +512,10 @@
         q("[data-z]").style.background = soll;
         q("[data-zn]").textContent = `Ziel: ${name}`;
         q(".kw-schieber").innerHTML = R[art]
-          .map(([t, m, c], i) => `<label style="--c:${c}"><span>${t}: <output>${W[i]}</output>${art == "cmyk" ? " %" : ""}</span><input type="range" min="0" max="${m}" value="${W[i]}" data-i="${i}"></label>`)
+          .map(
+            ([t, m, c], i) =>
+              `<label style="--c:${c}"><span>${t}: <output>${W[i]}</output>${art == "cmyk" ? " %" : ""}</span><input type="range" min="0" max="${m}" value="${W[i]}" data-i="${i}"></label>`,
+          )
           .join("");
         el.querySelectorAll(".kw-schieber input").forEach(
           r =>
@@ -477,7 +534,10 @@
           const [art, , soll] = Z[n];
           const h = hex(soll);
           const kk = 1 - Math.max(...h) / 255;
-          W = art == "rgb" ? h : [...h.map(v => Math.round((1 - v / 255 / (1 - kk || 1)) * 100)), Math.round(kk * 100)];
+          W =
+            art == "rgb"
+              ? h
+              : [...h.map(v => Math.round((1 - v / 255 / (1 - kk || 1)) * 100)), Math.round(kk * 100)];
           zeig();
           const w = el.querySelector(".sp-fuss .weiter");
           if (!w) break;
@@ -502,7 +562,8 @@
       let L = [];
       el.innerHTML = `<div class="kw-ebenen"><figure><div class="kw-stapel" data-s="ist"></div><figcaption>Dein Bild</figcaption></figure><figure class="ziel"><div class="kw-stapel" data-s="soll"></div><figcaption>So soll es aussehen</figcaption></figure><div class="kw-liste"></div></div>${k.fuss(d.runden.length, "")}`;
       const q = s => el.querySelector(s);
-      const bild = e => `<img src="${B}${e.b}.svg" alt="" style="opacity:${e.deck ?? 1}${e.m != null && e.masken[e.m] ? `;-webkit-mask:url(${B}${e.masken[e.m]}.svg) 0 0/100% 100%;mask:url(${B}${e.masken[e.m]}.svg) 0 0/100% 100%` : ""}">`;
+      const bild = e =>
+        `<img src="${B}${e.b}.svg" alt="" style="opacity:${e.deck ?? 1}${e.m != null && e.masken[e.m] ? `;-webkit-mask:url(${B}${e.masken[e.m]}.svg) 0 0/100% 100%;mask:url(${B}${e.masken[e.m]}.svg) 0 0/100% 100%` : ""}">`;
       const richtig = () => {
         const R = d.runden[r];
         return R.ebenen.every(
@@ -537,7 +598,13 @@
         const mit = e => ({ ...e, deck: e.regler ? 1 : (e.deck ?? 1), m: e.masken ? 0 : null });
         L = R.start.map(n => mit(R.ebenen.find(e => e.n == n)));
         q("[data-s=soll]").innerHTML = R.ebenen
-          .map(e => bild({ ...e, deck: R.deck?.[e.n] ? (R.deck[e.n][0] + R.deck[e.n][1]) / 2 : (e.deck ?? 1), m: R.maske?.[e.n] ?? null }))
+          .map(e =>
+            bild({
+              ...e,
+              deck: R.deck?.[e.n] ? (R.deck[e.n][0] + R.deck[e.n][1]) / 2 : (e.deck ?? 1),
+              m: R.maske?.[e.n] ?? null,
+            }),
+          )
           .join("");
         k.melde(R.text);
         zeig();
@@ -556,7 +623,13 @@
           [L[i], L[j]] = [L[j], L[i]];
         }
         zeig();
-        (el.querySelector(h != null ? `[data-h="${+h + 1}"]:not(:disabled)` : t != null ? `[data-t="${+t - 1}"]:not(:disabled)` : `[data-m="${m}"]:not(:disabled)`))?.focus({ preventScroll: true });
+        el.querySelector(
+          h != null
+            ? `[data-h="${+h + 1}"]:not(:disabled)`
+            : t != null
+              ? `[data-t="${+t - 1}"]:not(:disabled)`
+              : `[data-m="${m}"]:not(:disabled)`,
+        )?.focus({ preventScroll: true });
       };
       q(".kw-liste").oninput = e => {
         const i = e.target.dataset.d;
@@ -570,7 +643,11 @@
       el.loese = () => {
         for (let s = 0; s < d.runden.length; s++) {
           const R = d.runden[r];
-          L = R.ebenen.map(e => ({ ...e, deck: R.deck?.[e.n] ? (R.deck[e.n][0] + R.deck[e.n][1]) / 2 : (e.deck ?? 1), m: R.maske?.[e.n] ?? (e.masken ? 0 : null) }));
+          L = R.ebenen.map(e => ({
+            ...e,
+            deck: R.deck?.[e.n] ? (R.deck[e.n][0] + R.deck[e.n][1]) / 2 : (e.deck ?? 1),
+            m: R.maske?.[e.n] ?? (e.masken ? 0 : null),
+          }));
           zeig();
           el.querySelector(".sp-fuss .weiter")?.click();
         }
@@ -699,8 +776,11 @@
       const neu = () => {
         const f = d.faelle[i];
         teil = 0;
-        q(".kw-fall").innerHTML = `<small>Fall ${i + 1}</small><p>${f.t}</p><span class="kw-stempel" hidden></span>`;
-        q(".sp-wahl").innerHTML = W.map((w, j) => `<button type="button" data-j="${j}">${w}</button>`).join("");
+        q(".kw-fall").innerHTML =
+          `<small>Fall ${i + 1}</small><p>${f.t}</p><span class="kw-stempel" hidden></span>`;
+        q(".sp-wahl").innerHTML = W.map((w, j) => `<button type="button" data-j="${j}">${w}</button>`).join(
+          "",
+        );
         k.melde("Wie lautet dein Urteil?");
         k.passt();
       };
@@ -718,7 +798,12 @@
           s.hidden = false;
           s.textContent = W[j];
           s.className = `kw-stempel s${j}`;
-          q(".sp-wahl").innerHTML = f.gruende.map((g, x) => `<button type="button" data-j="${x}" data-ok="${g[0] == "*" ? 1 : ""}">${g.replace(/^\*/, "")}</button>`).join("");
+          q(".sp-wahl").innerHTML = f.gruende
+            .map(
+              (g, x) =>
+                `<button type="button" data-j="${x}" data-ok="${g[0] == "*" ? 1 : ""}">${g.replace(/^\*/, "")}</button>`,
+            )
+            .join("");
           k.melde("Stimmt. Und warum?", "ja");
           return k.passt();
         }
@@ -771,7 +856,10 @@
       el.innerHTML = `<div class="kw-ordinaten"><svg viewBox="-40 -26 446 292" role="img" aria-label="Wiese mit Koordinaten"><rect width="${BR}" height="${HO}" rx="4" class="wiese"/><g class="gitter">${gitter}</g><g class="zahlen">${zahlen}</g><g class="ziel"></g><g class="ist"></g></svg><div><p class="kw-auftrag"></p><pre class="kw-quell"></pre></div></div>${k.fuss(d.runden.length, "")}`;
       const q = s => el.querySelector(s);
       const svg = q("svg");
-      const form = (f, a, x) => `<${f} ${Object.entries(a).map(([n, v]) => `${n}="${+v || 0}"`).join(" ")} ${x}/>`;
+      const form = (f, a, x) =>
+        `<${f} ${Object.entries(a)
+          .map(([n, v]) => `${n}="${+v || 0}"`)
+          .join(" ")} ${x}/>`;
       const fertig = t => {
         k.stand(++i);
         q(".kw-quell").classList.add("ok");
@@ -784,7 +872,11 @@
       };
       const zeig = () => {
         const R = d.runden[i];
-        q(".ist").innerHTML = form(R.form, { ...R.a, ...wert }, `fill="${R.farbe || "#ffb81c"}" fill-opacity=".85" stroke="#11181b" stroke-width="3"`);
+        q(".ist").innerHTML = form(
+          R.form,
+          { ...R.a, ...wert },
+          `fill="${R.farbe || "#ffb81c"}" fill-opacity=".85" stroke="#11181b" stroke-width="3"`,
+        );
       };
       const neu = () => {
         const R = d.runden[i];
@@ -800,7 +892,12 @@
         } else {
           R.offen.forEach(n => (wert[n] = ""));
           q(".ziel").innerHTML = form(R.form, R.a, 'class="schablone"');
-          q(".kw-quell").innerHTML = `&lt;${R.form} ${Object.entries(R.a).map(([n, v]) => `${n}="${R.offen.includes(n) ? `<input type="text" inputmode="numeric" maxlength="3" data-n="${n}" aria-label="${n}" autocomplete="off">` : `<b>${v}</b>`}"`).join(" ")}/&gt;`;
+          q(".kw-quell").innerHTML = `&lt;${R.form} ${Object.entries(R.a)
+            .map(
+              ([n, v]) =>
+                `${n}="${R.offen.includes(n) ? `<input type="text" inputmode="numeric" maxlength="3" data-n="${n}" aria-label="${n}" autocomplete="off">` : `<b>${v}</b>`}"`,
+            )
+            .join(" ")}/&gt;`;
           zeig();
           k.melde("Die gestrichelte Form ist das Ziel. Trag die fehlenden Zahlen ein.");
           q(".kw-quell input")?.focus({ preventScroll: true });
@@ -819,7 +916,8 @@
         const R = d.runden[i];
         if (x < 0 || y < 0 || x > BR || y > HO) return;
         const ok = Math.abs(x - R.x) <= 10 && Math.abs(y - R.y) <= 10;
-        q(".ist").innerHTML = `<circle cx="${x}" cy="${y}" r="7" fill="${ok ? "#3aa01e" : "#d33a2c"}" stroke="#11181b" stroke-width="3"/>${ok ? R.zeig || "" : ""}`;
+        q(".ist").innerHTML =
+          `<circle cx="${x}" cy="${y}" r="7" fill="${ok ? "#3aa01e" : "#d33a2c"}" stroke="#11181b" stroke-width="3"/>${ok ? R.zeig || "" : ""}`;
         if (ok) return fertig(R.gut || `Genau: ${R.x} nach rechts, ${R.y} nach unten.`);
         fehler++;
         k.melde(
@@ -866,7 +964,10 @@
     tipps: d => [
       "Zähl die Kästchen bis zur roten Linie. Auf der anderen Seite sind es genauso viele.",
       "Ein Klick macht ein Kästchen blau, der zweite gelb, der dritte wieder leer.",
-      el => (d.runden[el.dataset.r || 0].art == "drehen" ? "Dreh in Gedanken das ganze Viertel um 90° nach rechts: Was links oben außen war, liegt danach rechts oben außen." : "Arbeite Reihe für Reihe."),
+      el =>
+        d.runden[el.dataset.r || 0].art == "drehen"
+          ? "Dreh in Gedanken das ganze Viertel um 90° nach rechts: Was links oben außen war, liegt danach rechts oben außen."
+          : "Arbeite Reihe für Reihe.",
     ],
     bau(el, d, gut, k) {
       let [r, fehler] = [0, 0];
@@ -892,12 +993,21 @@
       const zeig = () => {
         const R = d.runden[r];
         q(".kw-karo").className = `kw-karo ${R.art}`;
-        q(".kw-karo").innerHTML = M.map((z, y) => z.map((f, x) => `<button type="button" data-p="${x},${y}" class="${f == "." ? "" : f}${fest(R.art, x, y) ? " fest" : ""}"${fest(R.art, x, y) ? " tabindex=-1" : ""} aria-label="Reihe ${y + 1}, Spalte ${x + 1}: ${{ ".": "leer", a: "blau", b: "gelb" }[f]}"></button>`).join("")).join("");
+        q(".kw-karo").innerHTML = M.map((z, y) =>
+          z
+            .map(
+              (f, x) =>
+                `<button type="button" data-p="${x},${y}" class="${f == "." ? "" : f}${fest(R.art, x, y) ? " fest" : ""}"${fest(R.art, x, y) ? " tabindex=-1" : ""} aria-label="Reihe ${y + 1}, Spalte ${x + 1}: ${{ ".": "leer", a: "blau", b: "gelb" }[f]}"></button>`,
+            )
+            .join(""),
+        ).join("");
       };
       const neu = () => {
         const R = d.runden[r];
         el.dataset.r = r;
-        S1 = R.muster.map((z, y) => [...z].map((_, x) => R.muster[quelle(R.art, x, y)[1]][quelle(R.art, x, y)[0]]));
+        S1 = R.muster.map((z, y) =>
+          [...z].map((_, x) => R.muster[quelle(R.art, x, y)[1]][quelle(R.art, x, y)[0]]),
+        );
         M = S1.map((z, y) => z.map((f, x) => (fest(R.art, x, y) ? f : ".")));
         q(".kw-auftrag").innerHTML = R.text;
         k.melde("Ergänze das Muster. Ein Klick färbt ein Kästchen.");
@@ -917,7 +1027,10 @@
         if (F1.length) {
           fehler++;
           F1.forEach(p => q(`[data-p="${p}"]`).classList.add("nein"));
-          return k.melde(`${F1.length == 1 ? "Ein Kästchen stimmt" : `${F1.length} Kästchen stimmen`} noch nicht. Sie sind rot umrandet.`, "nein");
+          return k.melde(
+            `${F1.length == 1 ? "Ein Kästchen stimmt" : `${F1.length} Kästchen stimmen`} noch nicht. Sie sind rot umrandet.`,
+            "nein",
+          );
         }
         pr.remove();
         k.stand(r + 1);

@@ -1,4 +1,4 @@
-# Kleine Bausteine fuer Titelbilder: Handy, Herz, Sprechblase, Umschlag, Wolke, Schloss, Lama. Gebraucht von bilder-1-9.py und bilder-2-8-1.py
+# Kleine Bausteine fuer Titelbilder: Handy, Herz, Sprechblase, Umschlag, Wolke, Schloss, Lama. Gebraucht von bilder-1-9.py und zeichnen_grafik.py
 from ort import *
 import os, math
 

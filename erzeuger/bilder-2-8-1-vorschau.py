@@ -42,10 +42,15 @@ def vorschau():
         s = br.new_page()
         s.on("pageerror", lambda e: print("JS", e))
         s.goto(f"file://{SEITE}werkstatt.html")
-        for d in ("js/werkstatt/werkstatt.js", "js/werkstatt/pfade.js", "js/werkstatt/vektor.js", "js/werkstatt/pixel.js"):
-            if not s.evaluate(f"typeof {dict(w='WERKSTATT', p='PFADE', v='VEKTOR', x='PIXEL')['wpvx'[['werkstatt.js', 'pfade.js', 'vektor.js', 'pixel.js'].index(d.split('/')[-1])]]} != 'undefined'"):
-                s.add_script_tag(url=f"file://{SEITE}{d}")
-        s.add_script_tag(url=f"file://{SEITE}inhalte/informatik/vorlagen-2-8-1.js") if s.evaluate("typeof VORLAGEN == 'undefined'") else None
+        for name, datei in (
+            ("WERKSTATT", "js/werkstatt/werkstatt.js"),
+            ("PFADE", "js/werkstatt/pfade.js"),
+            ("VEKTOR", "js/werkstatt/vektor.js"),
+            ("PIXEL", "js/werkstatt/pixel.js"),
+            ("VORLAGEN", "inhalte/informatik/vorlagen-2-8-1.js"),
+        ):
+            if s.evaluate(f"typeof {name} == 'undefined'"):
+                s.add_script_tag(url=f"file://{SEITE}{datei}")
         s.wait_for_timeout(600)
         s.evaluate(JS)
 
@@ -53,18 +58,26 @@ def vorschau():
             with open(f"{ZIEL}{n}.svg", "w", encoding="utf-8") as f:
                 f.write(t)
 
-        for k in "herzVektor ampel bluete fliese boden linien tropfen herzPfad blatt schluessel hausWelle wal motivGut".split():
+        for (
+            k
+        ) in "herzVektor ampel bluete fliese boden tropfen herzPfad blatt schluessel hausWelle wal motivGut".split():
             w(k, s.evaluate("k => svg(lies(k))", k))
         w("halbe", s.evaluate("() => svg(lies('kuhHalb'), [70, 110, 250, 440])"))
         w("kuh", s.evaluate("() => svg(lies('kuh'), [50, 10, 500, 560])"))
-        w("formen", s.evaluate("""() => svg(lies({ b: 600, h: 400, ebenen: [{ o: [
+        w(
+            "formen",
+            s.evaluate("""() => svg(lies({ b: 600, h: 400, ebenen: [{ o: [
             { art: "rechteck", x: 330, y: 150, b: 200, h: 200, fuell: "#1a6fb8" },
             { art: "ellipse", x: 180, y: 190, b: 200, h: 200, fuell: "#ffb81c", rand: "#000000", dicke: 10 },
-            { art: "stern", x: 480, y: 280, n: 6, innen: 0.5, b: 170, h: 190, fuell: "#c8102e" }] }] }))"""))
-        w("flaggen", s.evaluate("""() => {
+            { art: "stern", x: 480, y: 280, n: 6, innen: 0.5, b: 170, h: 190, fuell: "#c8102e" }] }] }))"""),
+        )
+        w(
+            "flaggen",
+            s.evaluate("""() => {
             const teil = (k, x) => `<g transform="translate(${x} 15)">${svg(lies(k), null, 1)}<path d="M0 0H300V200H0Z" fill="none" stroke="#11181b" stroke-width="4"/></g>`;
             return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 230">${teil("japan", 15)}${teil("tschechien", 345)}</svg>\\n`;
-        }"""))
+        }"""),
+        )
         # Verknüpfungen: unten ein blauer Kreis, darüber ein zweiter
         s.evaluate("""() => {
             const k = (x, y, d) => form({ art: "ellipse", x, y, b: d, h: d });
@@ -87,17 +100,35 @@ def vorschau():
             w("op-" + k, s.evaluate("k => op(k)", k))
         w("mond", s.evaluate("() => mond"))
         # Vier Schritte beim Bau des Beispielmotivs: links oben beginnen
-        w("motivbau", s.evaluate("""() => {
+        w(
+            "motivbau",
+            s.evaluate("""() => {
             const D = lies("motivGut"), O = D.ebenen[0].o;
             const bis = [[0, 1], [0, 1, 2, 3], [0, 1, 2, 3, 4, 5], [0, 1, 2, 3, 4, 5, 6]];
             const grau = (o, n) => n ? o : { ...o, fuell: "#9fb0b8" };
             return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1240 1240">${bis.map((I, n) => `<g transform="translate(${n % 2 * 620} ${(n >> 1) * 620})">${svg({ b: 600, h: 600, ebenen: [{ o: I.map(i => grau(O[i], n)) }] }, null, 1)}</g>`).join("")}</svg>\\n`;
-        }"""))
-        w("motivvergleich", s.evaluate("""() => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1230"><g transform="translate(200 0)">${svg(lies("motivGut"), null, 1)}</g><g transform="translate(200 630)">${svg(lies("motivVoll"), null, 1)}</g></svg>\\n`"""))
+        }"""),
+        )
+        w(
+            "motivvergleich",
+            s.evaluate(
+                """() => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1230"><g transform="translate(200 0)">${svg(lies("motivGut"), null, 1)}</g><g transform="translate(200 630)">${svg(lies("motivVoll"), null, 1)}</g></svg>\\n`"""
+            ),
+        )
         with open(f"{SEITE}bilder/werkstatt/beispiel-motiv.svg", "w", encoding="utf-8") as f:
-            f.write(s.evaluate("() => svg(lies('motivGut'), [40, 40, 520, 520]).replace('<svg ', '<svg width=\"520\" height=\"520\" ')"))
+            f.write(
+                s.evaluate(
+                    "() => svg(lies('motivGut'), [40, 40, 520, 520]).replace('<svg ', '<svg width=\"520\" height=\"520\" ')"
+                )
+            )
         for k, g in (("anton", 56), ("crimson", 68), ("comic", 54), ("montserrat", 54)):
-            w("schrift-" + k, s.evaluate("""([k, gr]) => svg(lies({ ebenen: [{ o: [{ art: "text", x: 210, y: 54, text: "Endlich 2027", schrift: k, gr, lauf: 0, bogen: 0, fuell: "#11181b" }] }] }), [0, 0, 420, 108])""", [k, g]))
+            w(
+                "schrift-" + k,
+                s.evaluate(
+                    """([k, gr]) => svg(lies({ ebenen: [{ o: [{ art: "text", x: 210, y: 54, text: "Endlich 2027", schrift: k, gr, lauf: 0, bogen: 0, fuell: "#11181b" }] }] }), [0, 0, 420, 108])""",
+                    [k, g],
+                ),
+            )
         d = s.evaluate("""async () => {
             const c = await PIXEL.zusammen(VORLAGEN.herzPixel), k = document.createElement("canvas");
             k.width = k.height = 320;
@@ -152,7 +183,9 @@ def skizze():
     def ring(x, y, a, b, n=70):
         return np.array([[x + a * math.cos(t), y + b * math.sin(t)] for t in np.linspace(-0.3, 2 * math.pi, n)])
 
-    gerade = lambda a, b, n=40: np.array([[a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t] for t in np.linspace(0, 1, n)])
+    gerade = lambda a, b, n=40: np.array(
+        [[a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t] for t in np.linspace(0, 1, n)]
+    )
     strich(gerade((300, 26), (300, 584), 60), 0.45, 1, 1)  # Spiegelachse
     strich(ring(300, 330, 150, 214), 0.2, 2, 4)
     strich(gerade((110, 262), (490, 262), 50), 0.22, 1, 1.4)

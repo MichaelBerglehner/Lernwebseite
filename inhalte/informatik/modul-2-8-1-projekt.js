@@ -62,8 +62,8 @@ THEMEN.i281.kapitel.push(
           kniffe: ["Nur aus Kreisen und Rechtecken.", "Mit einer versteckten Zahl.", "Wie ein Verkehrsschild.", "Als Tier mit Gesicht.", "Nur mit zwei Farben.", "Von oben gesehen.", "Als eine einzige Linie.", "Genau symmetrisch.", "Ein Buchstabe wird zum Ding.", "Das eine steckt im anderen."],
         },
       },
-      { art: "spiel", titel: "Sechs Ideen in zwölf Minuten", min: 13, wort: "Zeichne", figur: " ", info: "Zwei Minuten je Skizze, auf Papier oder dem Skizzenblatt. Radieren ist verboten.", name: "kuh-skizzen", daten: { minuten: 2 } },
-      { art: "auftrag", titel: "Lass andere raten", min: 5, dateien: [["Skizzenblatt zum Ausdrucken (PDF)", "arbeitsblaetter/IT-2-8-1-skizzenblatt.pdf"]],
+      { art: "spiel", titel: "Sechs Ideen in zwölf Minuten", min: 13, wort: "Zeichne", figur: " ", info: "Zwei Minuten je Skizze, auf Papier oder dem Skizzenblatt. Radieren ist verboten.", name: "kuh-skizzen", daten: { minuten: 2, blatt: "arbeitsblaetter/IT-2-8-1-skizzenblatt.pdf" } },
+      { art: "auftrag", titel: "Lass andere raten", min: 5,
         liste: [
           "Zeig deine sechs Skizzen zwei anderen, <b>ohne etwas zu erklären</b>.",
           "Sie sagen dir zu jeder Skizze, was sie sehen und was ihnen zuerst auffällt.",
