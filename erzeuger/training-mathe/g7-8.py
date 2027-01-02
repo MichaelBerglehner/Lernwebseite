@@ -3,27 +3,6 @@ from grund import *
 
 
 # ---------- Bilder ----------
-def prisma(name, E, t, masse, alt, u=38, extra=None):
-    """Schrägbild eines Körpers, vorne das Vieleck E aus waagrechten und senkrechten Kanten (gegen den Uhrzeigersinn), t: Tiefe.
-    masse: [(x, y, Text)] in cm"""
-    k = t * 0.5 * cos(45)
-    xs = [p[0] for p in E] + [m[0] + d * breite(m[2], 20) / 2 / u for m in masse for d in (-1, 1)]
-    ys = [p[1] for p in E] + [m[1] for m in masse]
-    f = Winkelbild(min(xs) - 0.2, max(max(xs), max(p[0] for p in E) + k) + 0.2, min(ys) - 0.1, max(ys) + k, u=u, rand=18)
-    v = lambda p: (p[0] + k, p[1] + k)  # noqa: E731
-    for p, q in zip(E, E[1:] + E[:1]):
-        if q[0] < p[0]:  # Kante oben
-            f.s(p, q, v(q), v(p), zu=True, fill="#eaf5fa", w=3.4)
-        elif q[1] > p[1]:  # Kante rechts
-            f.s(p, q, v(q), v(p), zu=True, fill="#8fc4dc", w=3.4)
-    f.s(*E, zu=True, fill=HELL, w=3.8)
-    for x, y, s in masse:
-        f.o += text(f.X(x), f.Y(y) + 7, s, 20)
-    if extra:
-        extra(f)
-    return f.bild(name, alt)
-
-
 qa = prisma("g7-8a", [(0, 0), (5, 0), (5, 4), (0, 4)], 3, [(2.5, -0.55, "5 cm"), (-0.95, 2, "4 cm"), (6.5, 0.25, "3 cm")], "Quader, 5 cm breit, 4 cm hoch und 3 cm tief")
 LF = [(0, 0), (6, 0), (6, 2), (2, 2), (2, 5), (0, 5)]
 lk = prisma("g7-8b", LF, 3, [(3, -0.55, "6 cm"), (-0.95, 2.5, "5 cm"), (7.5, 0.25, "3 cm"), (5.15, 1, "2 cm"), (1, 4.4, "2 cm")], "Körper in L-Form: unten ein Quader, 6 cm breit, 2 cm hoch und 3 cm tief. Links darauf steht ein zweiter, 2 cm breit und genauso tief. Zusammen sind sie 5 cm hoch.")

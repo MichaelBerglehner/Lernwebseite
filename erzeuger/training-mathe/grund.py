@@ -157,6 +157,27 @@ def quaderbild(f, x, y, l, h, t, u=1.0, fill=HELL, w=3.4, versteckt=True):
     return f
 
 
+def prisma(name, E, t, masse, alt, u=38, extra=None):
+    """Schrägbild eines Körpers, vorne das Vieleck E aus waagrechten und senkrechten Kanten (gegen den Uhrzeigersinn), t: Tiefe.
+    masse: [(x, y, Text)] in cm"""
+    k = t * 0.5 * cos(45)
+    xs = [p[0] for p in E] + [m[0] + d * breite(m[2], 20) / 2 / u for m in masse for d in (-1, 1)]
+    ys = [p[1] for p in E] + [m[1] for m in masse]
+    f = Winkelbild(min(xs) - 0.2, max(max(xs), max(p[0] for p in E) + k) + 0.2, min(ys) - 0.1, max(ys) + k, u=u, rand=18)
+    v = lambda p: (p[0] + k, p[1] + k)  # noqa: E731
+    for p, q in zip(E, E[1:] + E[:1]):
+        if q[0] < p[0]:  # Kante oben
+            f.s(p, q, v(q), v(p), zu=True, fill="#eaf5fa", w=3.4)
+        elif q[1] > p[1]:  # Kante rechts
+            f.s(p, q, v(q), v(p), zu=True, fill="#8fc4dc", w=3.4)
+    f.s(*E, zu=True, fill=HELL, w=3.8)
+    for x, y, s in masse:
+        f.o += text(f.X(x), f.Y(y) + 7, s, 20)
+    if extra:
+        extra(f)
+    return f.bild(name, alt)
+
+
 def bauten(name, hoehen, alt, u=40, farbe=("#eaf5fa", "#a9d6ea", "#6fb2d0")):
     """Gebäude aus Würfeln. hoehen: Zeilen von hinten nach vorne, jede Zahl ist die Höhe eines Turms. Zu sehen sind vorne, oben und
     rechts."""

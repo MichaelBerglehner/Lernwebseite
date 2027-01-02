@@ -11,7 +11,7 @@ const KLASSEN = {
   "8-i": ["gw8", "vie8", "dre8", "rau8", "ter8", "bru8", ["fun8", "Funktionen"], "dat8"],
   "8-ii": ["gw8b", "dv8", "rau7", "ter8b", "bru8", ["fun8", "Funktionen"], "dat8"],
   "9-i": ["gw9", "ree9", "str9", "rec9", "kre9", "rau9", "lgs9", "qua9", "dat9"],
-  "9-ii": ["gw9", "fun8", "dat9", "lgs9", "ree9", "kre9", "rec9", "str9"],
+  "9-ii": ["gw9b", "fun8", "dat9", "lgs9", "ree9", "kre9", "rec9", "str9"],
   "10-i": ["gw10", "tri10", "abb10", "pot10", "exp10", "dat10", "apa"],
   "10-ii": ["gw10", "tri10", "qua9", "rau9", "dat10", ["exp10", "Exponentialfunktionen, Logarithmen"], "apb"],
 };

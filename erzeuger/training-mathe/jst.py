@@ -247,22 +247,31 @@ def dreieck(alpha, beta, c=6):
 
 # ---------- Koordinatensystem ----------
 class Gitter(Koord):
-    "Koordinatensystem mit größeren Zahlen, auch am Handy lesbar. ohne: Zahlen auf der x-Achse, die wegbleiben"
+    """Koordinatensystem mit größeren Zahlen, auch am Handy lesbar. ohne: Zahlen auf der x-Achse, die wegbleiben.
+    vorn=True: Die Zahlen liegen über den Geraden, wenn eine Gerade genau durch sie hindurchgeht."""
 
-    def __init__(k, x0, x1, y0, y1, u=40, ohne=(), ohne_y=(), namen=("x", "y")):
+    def __init__(k, x0, x1, y0, y1, u=40, ohne=(), ohne_y=(), namen=("x", "y"), vorn=False):
         k.x0, k.x1, k.y0, k.y1, k.u = x0, x1, y0, y1, u
         k.l, unten = 17 if x0 < 0 else 42, 17 if y0 < 0 else 38  # Platz für die Zahlen an den Achsen
         k.b, k.h, k.v = (x1 - x0) * u + 17 + k.l, (y1 - y0) * u + 17 + unten, ""
         X, Y = k.X, k.Y
         o = P("".join(f"M{X(i)} {Y(y0)}V{Y(y1)}" for i in range(x0, x1 + 1)) + "".join(f"M{X(x0)} {Y(j)}H{X(x1)}" for j in range(y0, y1 + 1)), "none", 1.4, "#c7d9ea")
         o += P(f"M{X(x0) - 6} {Y(0)}H{X(x1) + 11}M{X(x1) + 1} {Y(0) - 7}L{X(x1) + 12} {Y(0)} {X(x1) + 1} {Y(0) + 7}M{X(0)} {Y(y0) + 6}V{Y(y1) - 11}M{X(0) - 7} {Y(y1) - 1}L{X(0)} {Y(y1) - 12} {X(0) + 7} {Y(y1) - 1}", "none", 2.8)
+        k.z = ""
         for i in range(x0, x1):
             if i and i not in ohne:
-                o += P(f"M{X(i)} {Y(0) - 5}V{Y(0) + 5}", "none", 2.2) + text(X(i), Y(0) + 24, de(i), 17.5)
+                o += P(f"M{X(i)} {Y(0) - 5}V{Y(0) + 5}", "none", 2.2)
+                t = text(X(i), Y(0) + 24, de(i), 17.5)
+                o, k.z = (o, k.z + t) if vorn else (o + t, "")
         for i in range(y0, y1):
             if i and i not in ohne_y:
-                o += P(f"M{X(0) - 5} {Y(i)}H{X(0) + 5}", "none", 2.2) + text(X(0) - 10, Y(i) + 6, de(i), 17.5, anchor=1)
+                o += P(f"M{X(0) - 5} {Y(i)}H{X(0) + 5}", "none", 2.2)
+                t = text(X(0) - 10, Y(i) + 6, de(i), 17.5, anchor=1)
+                o, k.z = (o, k.z + t) if vorn else (o + t, "")
         k.o = o + text(X(x1) + 10, Y(0) - 13, namen[0], 20, anchor=1) + text(X(0) + 11, Y(y1) + 2, namen[1], 20, anchor=0)
+
+    def bild(k, name, alt=""):
+        return speicher(name, k.b, k.h, k.o + k.v + k.z, alt)
 
     def X(k, x):
         return round(k.l + (x - k.x0) * k.u, 1)

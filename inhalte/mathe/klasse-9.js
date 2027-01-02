@@ -1,24 +1,12 @@
-/* Mathematik, Klasse 9: Grundwissen · Reelle Zahlen · Zentrische Streckung · Rechtwinklige Dreiecke · Kreis · Raumgeometrie · Systeme linearer Gleichungen · Quadratische Funktionen und quadratische Gleichungen · Daten und Zufall
+/* Mathematik, Klasse 9: Grundwissentest · Reelle Zahlen · Zentrische Streckung · Rechtwinklige Dreiecke · Kreis · Raumgeometrie · Systeme linearer Gleichungen · Quadratische Funktionen und quadratische Gleichungen · Daten und Zufall
 
    merke      Hefteintrag, jede Zeile ein Punkt
    beispiel   [Aufgabe, Schritt, Schritt, ...]
    aufgaben   [Frage, Antwort, Lösungsweg]. Mehr dazu in der README.md im Ordner inhalte. */
 Object.assign(THEMEN, {
-gw9: {
-  titel: "Grundwissen", bild: "bilder/mathe/gw9.svg", info: "Das kannst du schon aus Klasse 5 bis 8", zeichen: "(a + b)²",
-  merke: [
-    "Binomische Formeln: (a + b)² = a² + 2ab + b², (a − b)² = a² − 2ab + b², (a + b)(a − b) = a² − b²",
-    "Gerade: y = mx + t mit Steigung m und y-Achsenabschnitt t",
-    "Wahrscheinlichkeit (alle Ergebnisse gleich wahrscheinlich): Anzahl der günstigen durch Anzahl aller Ergebnisse",
-  ],
-  beispiel: ["(x + 3)²", "a = x und b = 3", "x² + 2 · x · 3 + 3²", "x² + 6x + 9"],
-  aufgaben: [
-    ["Welcher Term ist gleich (x + 5)²?", ["x² + 25", "*x² + 10x + 25", "x² + 5x + 25"], "a = x und b = 5: x² + 2 · x · 5 + 25 = x² + 10x + 25."],
-    ["Gegeben ist y = 2x − 3. Welchen y-Wert hat die Gerade bei x = 4?", "5", "y = 2 · 4 − 3 = 5."],
-    ["Löse 6/x = 2. x = ?", "3", "Mit x multiplizieren: 6 = 2x, also x = 3."],
-  ],
-  videos: [],
-},
+// Zweig I und Zweig II/III schreiben verschiedene Tests
+gw9: {titel: "Grundwissentest", bild: "bilder/mathe/gwt-9.svg", info: "Grundwissen aus Klasse 5 bis 8", zu: "grundwissentest-9-i.html"},
+gw9b: {titel: "Grundwissentest", bild: "bilder/mathe/gwt-9.svg", info: "Grundwissen aus Klasse 5 bis 8", zu: "grundwissentest-9-ii.html"},
 ree9: {
   titel: "Reelle Zahlen", bild: "bilder/mathe/ree9.svg", info: "Quadratwurzeln und Wurzelterme", zeichen: "√2",
   merke: [
