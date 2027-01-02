@@ -5,6 +5,7 @@
 | `klassen.js` | welcher Lernbereich in welcher Klasse kommt, Reihenfolge wie im LehrplanPLUS |
 | `klasse-5.js` bis `klasse-10.js` | die Lernbereiche mit Hefteintrag, Beispiel und Aufgaben |
 | `klasse-5-natuerliche-zahlen.js` | Klasse 5, Natürliche Zahlen: 41 Kacheln mit allen Unterrichtsstunden, dazu die Seekarte „Kurs Unendlich“ |
+| `klasse-8-dreiecke-vierecke.js` | Klasse 8 II/III, Dreiecke und Vierecke: 14 Kacheln mit denselben Nummern wie im Unterricht, 1.1 bis 1.14. Wird erst geladen, wenn jemand den Lernbereich öffnet |
 | `jahrgangsstufentest-8/` | Jahrgangsstufentest in Klasse 8 II/III. `tests.js`: Termin, Notenschlüssel und die echten Tests seit 2017 mit einer Erklärung zu jeder Aufgabe. `1-potenzen.js` bis `9-daten.js`: neun Kacheln zum Üben mit je zehn Aufgaben |
 
 Kommt ein Lernbereich in mehreren Klassen vor, steht er in der Datei der niedrigsten Klasse. Darüber steht dann zum Beispiel `// auch in Klasse 9`.
@@ -55,6 +56,8 @@ Ein ausgebauter Lernbereich wie `klasse-5-natuerliche-zahlen.js` besteht aus Kac
 - Alle anderen Arten aus den Informatikmodulen gehen auch, zum Beispiel `paare` oder `ordnen`. Sie stehen oben in [`js/lernen/stunde.js`](../../js/lernen/stunde.js).
 - `["runden", 0]` beim Aufwärmen heißt: Übung „runden“, Stufe ★. `1` ist ★★. Kürzel ohne Zahl kommen aus [`js/spiele/aufgaben.js`](../../js/spiele/aufgaben.js).
 - Im Hefteintrag färben `{b:Wort}`, `{g:Wort}` und `{p:Wort}` einen Fachbegriff blau, grün oder pink.
+- `{ neben: [links, rechts] }` stellt im Hefteintrag zwei Teile nebeneinander, zum Beispiel Zeichnung und Beschreibung.
+- Bei `kontrolle` trennt `~` mehrere gültige Werte: `"6~6,1~6,2"`. Beim Messen ist ein Millimeter daneben in Ordnung.
 - **Reihenfolge nicht ändern:** Die Nummer der Kachel steht in der Adresse und in den gemerkten Sternen.
 - Die Texte über Inseln und Crew stehen ganz unten in der Datei bei `REISE`.
 

@@ -1512,6 +1512,6 @@ with sync_playwright() as p:
         karte(h, h.alle)
         zum_anfassen(h, h.alle)
     if not TEXTE:
-        spiele(h, {**ARTEN, "entdecken": entdecken}, NUR)
+        spiele(h, {**ARTEN, "entdecken": entdecken, "ordnen": ordnen}, NUR)
     b.close()
     sys.exit(bericht(h, f"{B}x{H}"))

@@ -61,7 +61,7 @@ def regler(h, wert, i=0):
 def stelle(h, um, rand, P):
     """Punkt der Zeichnung (in Zentimetern) auf dem Bildschirm, gerechnet wie in geo.js"""
     s = h.g.locator(F + ".mg-szene svg").first
-    s.scroll_into_view_if_needed()  # auf dem Handy steht die Zeichnung vielleicht noch weiter unten
+    s.evaluate("e => e.scrollIntoView({ block: 'center' })")  # auf dem Handy liegt sie sonst unter der Leiste mit den Pfeilen
     _, _, b, ho = map(float, s.get_attribute("viewBox").split())
     (x0, y0), (x1, y1) = um
     u = min((b - 2 * rand) / (x1 - x0), (ho - 2 * rand) / (y1 - y0))

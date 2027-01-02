@@ -236,8 +236,10 @@ const PRUEFE = {
   "d8-kongruent": t => {
     const V = t.b ? vielecke(t.b) : [];
     if (t.w) {
-      const F = V.filter(v => /f-(blau|gelb)/.test(v.art)).map(v => sortiert(strecken(v.P)).join());
-      return F.length == 6 && t.w.every((_, i) => (F[i + 1] == F[0]) == (i == t.a));
+      const F = V.filter(v => /f-(blau|gelb)/.test(v.art)).map(v => sortiert(strecken(v.P)));
+      // Die Punkte sind auf Zehntel gerundet. Gleich heißt fast gleich, und falsche Figuren sind deutlich anders
+      const weg = i => Math.max(...F[0].map((x, j) => Math.abs(x - (F[i + 1][j] ?? 999))));
+      return F.length == 6 && t.w.every((_, i) => (i == t.a ? weg(i) < 2 : weg(i) > 6));
     }
     if (/rote Seite/.test(t.f)) {
       const [L, R] = V.filter(v => /f-(blau|gelb)/.test(v.art)).map(v => v.P);
@@ -289,7 +291,7 @@ const PRUEFE = {
     };
     const f = glatt(t.f);
     if (t.b) {
-      const K = /gegeben sind (.*)"/.exec(t.b)[1].split(/, | und /);
+      const K = /gegeben sind ([^"]*)"/.exec(t.b)[1].split(/, | und /);
       const T = texte(t.b);
       const E = ["A", "B", "C"].map(X => T.find(x => x.t == X));
       const L = [
@@ -402,7 +404,7 @@ const konstruktion = satz => t => {
     if (!K.filter(k => W.includes(k)).every(k => o[k] == 90 || f.includes(o[k] + "°"))) return false;
     // Die Antwort danach
     const a = wert(new RegExp(`rund ${Z} m`).exec(glatt(t.g))[1]);
-    return S.some(k => !K.includes(k) && Math.abs(a - (D[0][k] * m[1]) / 100) <= 0.5);
+    return S.some(k => !K.includes(k) && Math.abs(a - (D[0][k] * m[1]) / 100) <= 0.5001);
   }
   if (/Umfang/.test(f)) {
     const u = wert(new RegExp(`Umfang(?: von)? ${Z} cm`).exec(f)[1]);

@@ -846,6 +846,13 @@ b.ham {
   }
 }
 
+/* Auf dem Handy so hoch wie nötig: Der Hinweis zu YouTube muss ganz zu sehen sein */
+@media (max-width: 600px) {
+  .ma-kino:not(.laeuft) .film-bild {
+    aspect-ratio: auto;
+  }
+}
+
 /* ---------- Hefteintrag ---------- */
 .ma-heft {
   width: 100%;

@@ -447,7 +447,7 @@
         const typ = z(0, 4);
         const B = [
           () => {
-            const α = z(20, 70);
+            const α = aus([z(20, 43), z(47, 70)]); // bei 45° wäre es auch gleichschenklig
             return [α, 90 - α, "rechtwinklig"];
           },
           () => {

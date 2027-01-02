@@ -1245,10 +1245,11 @@
             text: [
               "<b>a)</b> Gegeben sind c = 7 cm, β = 35° und γ = 80°. Berechne α, konstruiere das Dreieck und miss die Seite a.",
               "<b>b)</b> Ida und Levi stehen 60 m voneinander entfernt am Flussufer. Beide peilen denselben Baum am anderen Ufer an: Ida misst 70°, Levi 50°. Zeichne im Maßstab 1 : 1000. Wie weit ist es von Ida bis zum Baum?",
+              "<b>c)</b> Konstruiere das Dreieck mit c = 6 cm, α = 45° und β = 45°. Miss a, b und γ. Was für ein besonderes Dreieck ist das?",
             ],
             kontrolle: { frage: "Wie lang ist a bei a) ungefähr? (in cm)", code: cm(6.3, 6.6) },
             loesung:
-              "<p><b>a)</b> α = 180° − 35° − 80° = 65°, a ≈ 6,4 cm</p><p><b>b)</b> In der Zeichnung ist die Seite zwischen Ida und Levi 6 cm lang, von Ida bis zum Baum misst du ungefähr 5,3 cm. Das sind 53 m.</p>",
+              "<p><b>a)</b> α = 180° − 35° − 80° = 65°, a ≈ 6,4 cm</p><p><b>b)</b> In der Zeichnung ist die Seite zwischen Ida und Levi 6 cm lang, von Ida bis zum Baum misst du ungefähr 5,3 cm. Das sind 53 m.</p><p><b>c)</b> a und b sind beide ungefähr 4,2 cm lang, γ = 90°. Es ist gleichschenklig und rechtwinklig.</p>",
           },
         ],
       },

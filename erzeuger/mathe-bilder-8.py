@@ -5,6 +5,7 @@ Aufruf im Ordner der Webseite: python3 erzeuger/mathe-bilder-8.py               
 
 Ergebnis: bilder/mathe/buehne/*.svg
 Kleine Bilder neben den Sprechblasen: funk, licht, plan, richtig, konfetti. Titelbilder der Kacheln: dv-1 bis dv-14.
+Das Bild des ganzen Lernbereichs heißt dv8 und liegt eine Ebene höher: bilder/mathe/dv8.svg
 Die kurzen Namen (P, L, ci …) kommen aus mathe-figuren.py. Die Überschrift einer Kachel verdeckt den oberen Teil des Bildes,
 Wichtiges steht deshalb unten.
 """
@@ -451,13 +452,22 @@ def _():
     return s
 
 
+@bild("dv8", 780, 526)
+def _():
+    """Der ganze Lernbereich: die fertige Bühne, ganz nah"""
+    s = f'<rect width="780" height="526" fill="{NACHT_H}"/>' + "".join(f'<rect y="{y}" width="780" height="{h}" fill="{f}"/>' for y, h, f in ((180, 130, "#5b6aa3"), (290, 90, "#8a83b8"), (370, 160, "#d69aa8")))
+    alle = lambda *n: "".join(BILDER[f"teil-{i}"][0]() for i in n)
+    return s + Gr("translate(-218 50) scale(1.014)", P("M-10 392H1210V480H-10Z", "#7f8aa0", 4.4) + alle(7, 4, 1, 11, 6, 9, 10, 14))
+
+
 def speichere(namen):
     ORDNER.mkdir(parents=True, exist_ok=True)
     for name in namen:
         f, b, h = BILDER[name]
         inhalt = f'<g stroke-linecap="round" stroke-linejoin="round">{f()}</g>'
-        rand = ' preserveAspectRatio="xMidYMax slice"' if name.startswith("dv-") else ""
-        (ORDNER / f"{name}.svg").write_text(
+        rand = ' preserveAspectRatio="xMidYMax slice"' if name.startswith("dv") else ""
+        ziel = ORDNER.parent if name == "dv8" else ORDNER
+        (ziel / f"{name}.svg").write_text(
             f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {b} {h}"{rand}>{inhalt}</svg>\n', encoding="utf-8"
         )
     print(len(namen), "Bilder in", ORDNER)
