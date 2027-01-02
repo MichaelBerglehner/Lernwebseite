@@ -4,7 +4,7 @@
 {
   const { z, aus, misch, bis } = MZ;
   const { neu } = TRAINING;
-  const { einfach } = TERM;
+  const { einfach, reihe } = TERM;
   const { tabelle, pfeile, de } = WERTE;
   const gross = s => `<p class="mt-gross">${TERM.html(s)}</p>`;
   const weg = (...L) =>
@@ -39,7 +39,7 @@
         const e = antwort(a, m, n);
         return {
           f: "Lies den Extremwert ab.",
-          b: pfeile(S, S.map(f), { breite: 380, hoehe: 270 }),
+          b: pfeile(S, S.map(f), { breite: 310, hoehe: 290 }),
           art: "extrem",
           a: e,
           h: `Welcher Pfeil zeigt zum ${WIE[e[0]]} Wert? Lies dort x ab und die Höhe der Spitze.`,
@@ -62,13 +62,13 @@
         };
       },
       () => {
-        const [a, m, d, n] = [aus([1, -1, 2, -2]), z(-5, 6), z(1, 6), z(-9, 9)];
+        const [m, d, w] = [z(-5, 6), z(1, 6), nn(-12, 20)];
         const halb = aus([0, 0.5]);
         const [p, q] = [m - d, m + d + 2 * halb];
-        const w = a * (d + halb) ** 2 + n;
         return {
           f: `Ein quadratischer Term hat bei x = ${de(p)} und bei x = ${de(q)} denselben Wert ${de(w)}. Bei welchem x liegt sein Extremwert?`,
-          art: "antwort",
+          art: "wert",
+          links: "x =",
           a: m + halb,
           h: "Die Werte sind links und rechts vom Extremwert gleich. Er liegt also genau in der Mitte.",
           l: `Mitte von ${de(p)} und ${de(q)}: (${de(p)} ${vz(q)} ${betrag(q)}) : 2 = ${de(m + halb)}`,
@@ -145,9 +145,13 @@
   const normalform = (a, m, n) =>
     einfach(`${a == 1 ? "" : `(${de(a)}) · `}(x ${vz(-m)} ${betrag(m)})² ${vz(n)} ${betrag(n)}`);
   const ergaenzt = (m, c) =>
-    `x² ${vz(-m)} ${de(Math.abs(2 * m))}x + ${de(m * m)} − ${de(m * m)}${c ? ` ${vz(c)} ${betrag(c)}` : ""}`;
+    `${reihe([
+      [1, "x²"],
+      [-2 * m, "x"],
+    ])} + ${de(m * m)} − ${de(m * m)}${c ? ` ${vz(c)} ${betrag(c)}` : ""}`;
   neu("t8-ergaenz", {
     titel: "Quadratisch ergänzen",
+    ziel: 3,
     stufen: [
       () => {
         const [m, rest] = [nn(-6, 6), nn(-9, 9)];
@@ -160,9 +164,9 @@
           warum: ([p]) =>
             p.trim() == de(Math.abs(2 * m))
               ? "In die Klammer kommt nur die Hälfte der Zahl vor x."
-              : `Für das Quadrat brauchst du ${betrag(m)}² = ${m * m}. Du hast ${de(c)}.`,
+              : `Für das Quadrat brauchst du ${betrag(m)}² = ${m * m}. Du hast aber ${de(c)}.`,
           h: `Die Hälfte von ${Math.abs(2 * m)} kommt in die Klammer. Ihr Quadrat vergleichst du mit der Zahl am Ende.`,
-          l: `${Math.abs(2 * m)} : 2 = ${betrag(m)} und ${betrag(m)}² = ${m * m}. ${de(c)} ist um ${betrag(rest)} ${rest < 0 ? "zu klein" : "mehr"}.`,
+          l: `${Math.abs(2 * m)} : 2 = ${betrag(m)}. Für das Quadrat brauchst du ${betrag(m)}² = ${m * m}, du hast ${de(c)}. ${rest < 0 ? `Es fehlen ${betrag(rest)}.` : `Es bleiben ${betrag(rest)} übrig.`}`,
         };
       },
       () => {
@@ -229,6 +233,7 @@
   };
   neu("t8-ergaenz2", {
     titel: "Zuerst ausklammern",
+    ziel: 3,
     stufen: [
       () => {
         const [a, m, r] = bis(
@@ -264,6 +269,7 @@
   };
   neu("t8-zaun", {
     titel: "Größte Fläche",
+    ziel: 3,
     stufen: [
       () => {
         const h = z(4, 15);
@@ -285,30 +291,44 @@
         };
       },
       () => {
-        const h = z(3, 12) * 2;
+        const h = z(6, 30);
         const s = `x · (${h} − x)`;
-        return {
-          f: `Mit ${2 * h} m Zaun entsteht ein rechteckiges Beet. Seine Fläche ist A(x) = ${s}. Wann ist sie am größten?`,
+        const [T, m] = [(h / 2) ** 2, h / 2];
+        const o = {
           art: "extrem",
-          name: "A",
-          e: ["m²", "m"],
-          a: ["max", (h / 2) ** 2, h / 2],
-          h: `Multipliziere aus und ergänze quadratisch: −x² + ${h}x. Oder nutze die Symmetrie: Für x = 0 und x = ${h} ist die Fläche null.`,
-          l: `${weg(s, `−x² + ${h}x`, `−[x² − ${h}x]`, `−(x − ${h / 2})² + ${(h / 2) ** 2}`)}Das Beet ist dann ein Quadrat.`,
+          a: ["max", T, m],
+          h: `Multipliziere aus und ergänze quadratisch: −x² + ${h}x. Oder nutze die Symmetrie: Für x = 0 und x = ${h} kommt null heraus.`,
         };
+        const rechnung = weg(s, `−x² + ${h}x`, `−[x² − ${h}x]`, `−(x − ${de(m)})² + ${de(T)}`);
+        return aus([
+          () => ({
+            f: `Mit ${2 * h} m Zaun entsteht ${aus(["ein rechteckiges Beet", "ein rechteckiger Auslauf für Hasen", "ein rechteckiges Spielfeld"])}. Eine Seite ist x, die Fläche ist A(x) = ${s}. Wann ist sie am größten?`,
+            name: "A",
+            e: ["m²", "m"],
+            ...o,
+            l: `${rechnung}Es ist dann ein Quadrat.`,
+          }),
+          () => ({
+            f: `Zerlege die Zahl ${h} so in zwei Summanden, dass ihr Produkt möglichst groß wird: P(x) = ${s}. Wann ist es am größten?`,
+            name: "P",
+            ...o,
+            l: `${rechnung}Beide Summanden sind dann gleich groß.`,
+          }),
+        ])();
       },
       () => {
-        const x = z(3, 12);
+        const x = z(5, 30) / 2;
         const U = 4 * x;
         const s = `x · (${U} − 2x)`;
+        const wand = aus(["Schulwand", "Turnhalle", "Mauer"]);
         return {
-          f: `An der Schulwand entsteht ein Gehege mit ${U} m Zaun. x ist die Seite, die von der Wand weggeht: A(x) = ${s}. Wann ist die Fläche am größten?`,
+          f: `Ein Gehege entsteht direkt an der ${wand}, dort braucht man keinen Zaun. Für die anderen drei Seiten gibt es ${U} m Zaun. x ist die Seite, die von der ${wand} weggeht: A(x) = ${s}. Wann ist die Fläche am größten?`,
           art: "extrem",
           name: "A",
           e: ["m²", "m"],
           a: ["max", 2 * x * x, x],
           h: `Multipliziere aus: −2x² + ${U}x. Dann −2 ausklammern und ergänzen.`,
-          l: `${weg(s, `−2x² + ${U}x`, `−2[x² − ${U / 2}x]`, `−2(x − ${x})² + ${2 * x * x}`)}Die Seite an der Wand ist dann ${U} − 2 · ${x} = ${2 * x} m lang, doppelt so lang wie x.`,
+          l: `${weg(s, `−2x² + ${U}x`, `−2[x² − ${U / 2}x]`, `−2(x − ${de(x)})² + ${de(2 * x * x)}`)}Die andere Seite ist dann ${U} − 2 · ${de(x)} = ${2 * x} m lang, doppelt so lang wie x.`,
         };
       },
     ],
@@ -317,6 +337,7 @@
   /* ---------- 3.13 Rechteck verändern, Preise senken ---------- */
   neu("t8-aendern", {
     titel: "Verändern und vergleichen",
+    ziel: 3,
     stufen: [
       () => {
         const [l, b] = bis(
@@ -330,7 +351,6 @@
           ...wahl(`(${l} − x)(${b} + ${X})`, [
             `(${l} + x)(${b} − ${X})`,
             `(${l} − x) + (${b} + ${X})`,
-            `${l * b} − x + ${X}`,
             `${l} − x · ${b} + ${X}`,
           ]),
           h: "Schreib zuerst jede neue Seite für sich auf. Um jede gehört eine Klammer.",
@@ -356,20 +376,19 @@
         };
       },
       () => {
-        // Preis senken: (p − x)(n + kx), x in Schritten zu 10 ct
-        const [m, p, k] = bis(
-          () => [z(2, 6), z(10, 20), z(5, 20)],
-          ([m, p]) => p > 2 * m + 2,
-        );
-        const n = k * (p - 2 * m);
-        const s = `(${p} − x)(${n} + ${k}x)`;
+        // Preis senken: Mit 10 Stück mehr je 10 ct geht die Rechnung in Euro glatt auf
+        const [q, m] = [z(3, 12), z(2, 5)];
+        const p = q + 2 * m;
+        const euro = n => `${(n / 10).toFixed(2).replace(".", ",")} €`;
+        const s = `(${de(p / 10)} − 0,1x)(${10 * q} + 10x)`;
         return {
-          f: `Am Kiosk kostet eine Breze ${de(p / 10)} €, ${n} Stück werden verkauft. Jedes Mal, wenn der Preis um 10 ct sinkt, gehen ${k} Brezen mehr weg. Nach x Senkungen sind die Einnahmen E(x) = ${s}, gerechnet in 10-Cent-Münzen. Wann sind sie am höchsten?`,
+          f: `Am Kiosk kostet eine Breze ${euro(p)}, am Tag werden ${10 * q} verkauft. Jedes Mal, wenn der Preis um 10 ct sinkt, kommen 10 Stück dazu. Nach x Senkungen sind die Einnahmen in Euro E(x) = ${s}. Wann sind sie am höchsten?`,
           art: "extrem",
           name: "E",
-          a: ["max", k * (p - m) ** 2, m],
-          h: `Multipliziere aus und klammere −${k} aus. Oder nutze die Symmetrie: Die Einnahmen sind null für x = ${p} und für x = −${n / k}.`,
-          l: `${weg(s, einfach(s), `−${k}[${einfach(`x² − ${2 * m}x − ${(p * n) / k}`)}]`, `−${k}(x − ${m})² + ${k * (p - m) ** 2}`)}Nach ${m} Senkungen kostet die Breze ${de((p - m) / 10)} €.`,
+          e: ["€", ""],
+          a: ["max", (q + m) ** 2, m],
+          h: "Multipliziere aus: 0,1x · 10x = x². Danach klammerst du das Minus aus und ergänzt.",
+          l: `${weg(s, einfach(s), `−[${einfach(`x² − ${2 * m}x − ${p * q}`)}]`, `−(x − ${m})² + ${(q + m) ** 2}`)}Nach ${m} Senkungen kostet die Breze ${euro(p - m)}, und ${10 * (q + m)} werden verkauft.`,
         };
       },
     ],

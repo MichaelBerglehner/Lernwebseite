@@ -13,6 +13,8 @@
    TERM.tipp(soll, ist)            ein Satz dazu, welches Glied nicht stimmt
    TERM.html(text)                 schreibt alle Hochzahlen in einem Text hoch: x⁴ wird zu x<sup>4</sup>
    TERM.zeig(t)                    Term mit Hochzahlen, feste Leerzeichen in kurzen Gliedern
+   TERM.reihe([[7, "x²"], [-5, "x"]])     7x² − 5x, in genau dieser Reihenfolge
+   TERM.betrag(-5, "x")            5x, also ohne das Vorzeichen
    TERM.gl("2x + 3 = x − 1")       Gleichung: { links, rechts, art: "eine" | "keine" | "alle" | "mehr", x: [2, 1] } */
 const TERM = (() => {
   /* ---------- Brüche: [Zähler, Nenner], gekürzt, Nenner positiv ---------- */
@@ -401,6 +403,14 @@ const TERM = (() => {
       ? String(s)
       : String(s).replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹]+/g, h => `<sup>${[...h].map(c => HOCH.indexOf(c)).join("")}</sup>`);
   const zeig = t => html((typeof t == "string" ? t : einfach(t)).replace(/ ([·:]) /g, "\u00a0$1\u00a0"));
+  const betrag = (n, v = "") => {
+    const b = String(Math.round(Math.abs(n) * 1000) / 1000).replace(".", ",");
+    return v && b == "1" ? v : b + v;
+  };
+  const reihe = L =>
+    L.filter(([n]) => n)
+      .map(([n, v], i) => (n < 0 ? (i ? " − " : "−") : i ? " + " : "") + betrag(n, v))
+      .join("") || "0";
 
   return {
     lies,
@@ -416,6 +426,8 @@ const TERM = (() => {
     html,
     zeig,
     hoch,
+    betrag,
+    reihe,
     zahl,
     br,
     glied,

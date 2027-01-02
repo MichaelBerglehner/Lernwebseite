@@ -4,7 +4,7 @@
 {
   const { z, aus, misch, bis } = MZ;
   const { neu } = TRAINING;
-  const { einfach, glied, br } = TERM;
+  const { einfach, glied, br, betrag, reihe } = TERM;
 
   /* ---------- Terme zusammensetzen ---------- */
   const de = n => String(Math.round(Math.abs(n) * 1000) / 1000).replace(".", ",");
@@ -15,13 +15,6 @@
       n => n,
     );
   const vz = () => aus([1, -1]);
-  // Betrag eines Glieds: 1 und x wird x
-  const betrag = (n, v = "") => (v && Math.abs(n) == 1 ? v : de(n) + v);
-  // Glieder in genau dieser Reihenfolge: [[7, "x²"], [-5, "x"]] wird zu 7x² − 5x
-  const reihe = L =>
-    L.filter(([n]) => n)
-      .map(([n, v], i) => (n < 0 ? (i ? " − " : "−") : i ? " + " : "") + betrag(n, v))
-      .join("") || "0";
   const kl = L => `(${reihe(L)})`;
   // Ein Faktor: Ist er negativ, steht er in einer Klammer
   const faktor = (n, v = "", vorne = false) => (n < 0 && !vorne ? `(${reihe([[n, v]])})` : reihe([[n, v]]));

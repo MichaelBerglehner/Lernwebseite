@@ -69,9 +69,16 @@ const TERMFELD = (() => {
   /* ---------- Tasten ---------- */
   const taste = (z, text = z, name = NAMEN[z] || z, klasse = "") =>
     `<button type="button" data-z="${z}" aria-label="${name}"${klasse && ` class="${klasse}"`}>${text}</button>`;
-  // V: Variablen, gl: mit Gleichheitszeichen
-  function tasten(V, gl) {
+  // V: Variablen, gl: mit Gleichheitszeichen, nur: nur Zahlen, also Ziffern, Komma und Minus
+  function tasten(V, gl, nur) {
     const Z = ["7", "8", "9", "0", "4", "5", "6", ",", "1", "2", "3"].map(z => taste(z));
+    const GEHE = [-1, 1].map(
+      d =>
+        `<button type="button" data-gehe="${d}" aria-label="Cursor nach ${d < 0 ? "links" : "rechts"}">${PFEIL(d)}</button>`,
+    );
+    const zahlen = `<div class="mt-zahlen">${Z.join("")}<button type="button" data-weg aria-label="Letztes Zeichen löschen">${WEG}</button></div>`;
+    if (nur)
+      return `<div class="mt-tasten mt-nur" style="--m:-1" role="group" aria-label="Tasten">${zahlen}<div class="mt-ops">${taste("−")}${GEHE.join("")}</div></div>`;
     const M = [
       ...V.map(v => taste(v, v, v, "mt-v")),
       taste("²", "<span><i></i><sup>2</sup></span>", "hoch 2", "mt-v"),
@@ -81,7 +88,7 @@ const TERMFELD = (() => {
       ...(gl ? [taste("=")] : []),
     ];
     const O = [taste("+"), taste("−"), taste("·"), taste(":")];
-    return `<div class="mt-tasten" style="--m:${Math.ceil(M.length / 3)}" role="group" aria-label="Tasten"><div class="mt-zahlen">${Z.join("")}<button type="button" data-weg aria-label="Letztes Zeichen löschen">${WEG}</button></div><div class="mt-mitte">${M.join("")}</div><div class="mt-ops">${O.join("")}<button type="button" data-gehe="-1" aria-label="Cursor nach links">${PFEIL(-1)}</button><button type="button" data-gehe="1" aria-label="Cursor nach rechts">${PFEIL(1)}</button></div></div>`;
+    return `<div class="mt-tasten" style="--m:${Math.ceil(M.length / 3)}" role="group" aria-label="Tasten">${zahlen}<div class="mt-mitte">${M.join("")}</div><div class="mt-ops">${O.join("")}${GEHE.join("")}</div></div>`;
   }
   const ein = name =>
     `<input type="text" class="mt-ein" inputmode="none" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="${name}">`;

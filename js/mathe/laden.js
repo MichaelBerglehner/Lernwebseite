@@ -35,8 +35,14 @@
       "js/mathe/term.js", // rechnet mit Termen
       "js/mathe/term-felder.js", // Terme eintippen
       "js/mathe/platten.js", // Terme als Platten zeichnen
+      "js/mathe/wertetabelle.js", // Werte als Tabelle und als Pfeile
+      "js/mathe/gleichung-felder.js", // Gleichungen Zeile für Zeile lösen, Extremwerte eintippen
       "js/mathe/uebungen-8-terme.js",
+      "js/mathe/uebungen-8-extrem.js",
+      "js/mathe/uebungen-8-gleichungen.js",
       "js/mathe/entdecken-8-terme.js",
+      "js/mathe/entdecken-8-extrem.js",
+      "js/mathe/entdecken-8-gleichungen.js",
       "inhalte/mathe/klasse-8-terme-gleichungen.js",
     ],
   };

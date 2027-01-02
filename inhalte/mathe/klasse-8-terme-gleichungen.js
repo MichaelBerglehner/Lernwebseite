@@ -3,7 +3,8 @@
    Jede Kachel ist ein Kapitel mit Schritten, wie in den Modulen für Informatik (siehe js/lernen/stunde.js). Die Arten warm,
    training, entdecken, kino, heftseite, test und zirkel sind wie in Klasse 5, siehe klasse-5-natuerliche-zahlen.js.
    Terme stehen überall so da, wie man sie liest: 4x² − 12xy + 9y². Hochzahlen ab 4 tippt man als ⁴, ⁵ … ein.
-   Bilder aus Platten: js/mathe/platten.js. Felder zum Eintippen: js/mathe/term-felder.js.
+   Bilder aus Platten: js/mathe/platten.js, Pfeile und Wertetabellen: js/mathe/wertetabelle.js. Felder zum Eintippen:
+   js/mathe/term-felder.js und js/mathe/gleichung-felder.js.
 
    Rahmen: Der Pausenhof wird neu, und du bist im Planungsteam. Wie groß alles wird, steht noch nicht fest, deshalb heißen die
    Maße x und y. Zu jeder Kachel gehört ein Stück vom neuen Hof, zu sehen in der Übersicht (js/mathe/pausenhof.js).
@@ -24,6 +25,11 @@
     summen: ["Summenterme multiplizieren", "_58pOe_vIv4", "3:56"],
     binom: ["Die binomischen Formeln", "Y60_MhDVxfo", "4:50"],
     rueck: ["Binomische Formeln rückwärts", "n7lS8dzP-0w", "3:46"],
+    extrem: ["Extremwerte", "hOg17k8VrQ8", "6:56"],
+    ergaenz: ["Quadratische Ergänzung", "RYyxvlDLhnY", "6:06"],
+    gleich: ["Gleichungen mit Variablen auf beiden Seiten", "NSa6nzg8HyQ", "5:30"],
+    glklammer: ["Gleichungen mit Klammern", "Kixtlt-j3Vw", "5:14"],
+    figuren: ["Geometrische Probleme mit Gleichungen lösen", "g85W_t_IPfs", "4:10"],
   };
 
   const LOS = "Jede Aufgabe kommt einmal dran. Nach einem Fehler siehst du gleich, wie es geht.";
@@ -39,6 +45,9 @@
   const schnell = { zusatz: "Für Schnelle" };
   const warm = (info, ...aus) => ({ art: "warm", titel: "Fünf schnelle Aufgaben", min: 5, info, aus });
   const platten = (breit, hoch, o = {}) => PLATTEN.bild({ breit, hoch, breite: 300, hoehe: 190, ...o });
+  // Zeile einer Gleichung im Hefteintrag, die Gleichheitszeichen stehen untereinander. l: Breite der linken Seite in em
+  const zl = (links, rechts, was = "", l = 5) =>
+    `<div class="mt-heftzeile" style="--l:${l}em"><span>${links}</span><span>=</span><span>${rechts}</span>${was && `<span class="mt-op">| ${was}</span>`}</div>`;
 
   THEMEN.ter8b = {
     ...THEMEN.ter8b,
@@ -1401,13 +1410,1176 @@
           },
         ],
       },
-      { titel: "3.11 Extremwerte", ohne: true, schritte: [] },
-      { titel: "3.12 Quadratische Ergänzung", ohne: true, schritte: [] },
-      { titel: "3.13 Extremwertaufgaben", ohne: true, schritte: [] },
-      { titel: "3.14 Gleichungen", ohne: true, schritte: [] },
-      { titel: "3.15 Gleichungen mit Klammern", ohne: true, schritte: [] },
-      { titel: "3.16 Textaufgaben", ohne: true, schritte: [] },
-      { titel: "3.17 Vermischte Übungen", ohne: true, schritte: [] },
+      /* ================= Extremwerte ================= */
+      {
+        titel: "3.11 Extremwerte",
+        ohne: true,
+        bild: B + "te-11.svg",
+        start:
+          "Der Springbrunnen ist da! Das Wasser fliegt in einem Bogen, erst hinauf und dann wieder herunter. Mit einem Term kannst du genau sagen, wo der höchste Punkt liegt.",
+        material: ZEUG,
+        lehrer: {
+          buch: "S. 39 bis 41",
+          heft: "S. 17 bis 19",
+          bett: "Scheitelpunktform beschreiben (P8U1)",
+        },
+        schritte: [
+          warm(
+            "Werte ausrechnen und Formeln erkennen: Beides brauchst du heute.",
+            ["t8-wert", 0],
+            ["t8-wert", 1],
+            ["t8-wert", 1],
+            ["t8-binom", 0],
+            ["t8-rueck", 0],
+          ),
+          { art: "entdecken", was: "t8-brunnen", titel: "Der Springbrunnen", min: 12, info: RATE },
+          {
+            art: "kino",
+            titel: "Fußball, Brücke, Parabel",
+            min: 8,
+            info: FILM,
+            film: V.extrem,
+            fragen: [
+              [
+                "Wie heißt der größte oder kleinste Wert eines quadratischen Terms?",
+                ["*Extremwert", "Mittelwert"],
+              ],
+              [
+                "Die Zahl vor der Klammer ist negativ. Was hat der Term dann?",
+                ["*ein Maximum", "ein Minimum"],
+              ],
+              [
+                "In der Klammer steht x + 3. Für welches x kommt der Extremwert heraus?",
+                ["x = 3", "*x = −3"],
+              ],
+            ],
+          },
+          {
+            art: "heftseite",
+            titel: "Für dein Heft",
+            min: 8,
+            info: HEFT,
+            ueber: "Extremwerte quadratischer Terme",
+            zeilen: [
+              {
+                text: "Ein {b:quadratischer Term} hat die höchste Hochzahl [[2|3]]. Sein größter oder kleinster Wert heißt {g:Extremwert}.",
+              },
+              {
+                neben: [
+                  {
+                    bild: WERTE.pfeile([1, 2, 3, 4, 5], [5, 2, 1, 2, 5], {
+                      von: -0.4,
+                      bis: 5.6,
+                      oben: 5.6,
+                      unten: 0,
+                      breite: 290,
+                      hoehe: 210,
+                      mark: 3,
+                      kurve: x => (x - 3) ** 2 + 1,
+                    }),
+                  },
+                  {
+                    kasten: [
+                      "T(x) = a · (x − m)² + n",
+                      "{p:a} positiv: [[Minimum|Maximum]]",
+                      "{p:a} negativ: [[Maximum|Minimum]]",
+                      "{b:m} ist das x zum Extremwert, {g:n} ist der Extremwert.",
+                    ],
+                  },
+                ],
+              },
+              {
+                bsp: [
+                  "T(x) = (x − 3)² + 1 hat T<sub>min</sub> = [[1|3]] für x = [[3|1]]",
+                  "T(x) = −2(x + 5)² + 8 hat T<sub>max</sub> = 8 für x = [[−5|5]], denn −5 + 5 = 0",
+                  "T(x) = 4 − x² hat T<sub>max</sub> = 4 für x = 0",
+                ],
+              },
+            ],
+          },
+          { art: "training", was: "t8-tabelle", titel: "Aus Bild und Tabelle", min: 5, info: STERNE },
+          { art: "training", was: "t8-scheitel", titel: "Aus dem Term", min: 7, info: STERNE },
+          {
+            art: "entdecken",
+            was: "kette",
+            titel: "Gut versteckt",
+            ...schnell,
+            info: "Manchmal muss man den Term erst umschreiben.",
+            wer: "plan",
+            sagt: "Hier steht keine Klammer: <b>T(x) = x² − 10x + 25</b>. Einen Extremwert gibt es trotzdem.",
+            kette: [
+              {
+                f: "Schreib x² − 10x + 25 als Produkt.",
+                art: "term",
+                form: "produkt",
+                a: "(x − 5)²",
+                v: ["x"],
+                h: "Das ist eine binomische Formel: 5 · 5 = 25 und 2 · 5 = 10",
+                l: "x² − 10x + 25 = (x − 5)²",
+              },
+              {
+                f: "Welchen Extremwert hat x² − 10x + 25?",
+                art: "extrem",
+                a: ["min", 0, 5],
+                h: "Hinter der Klammer steht nichts mehr. Was ist dann n?",
+                l: "(x − 5)² + 0 hat das Minimum 0 für x = 5.",
+              },
+              {
+                f: "Und welchen hat x² − 10x + 27?",
+                art: "extrem",
+                a: ["min", 2, 5],
+                h: "27 sind 2 mehr als 25.",
+                l: "x² − 10x + 27 = (x − 5)² + 2",
+              },
+            ],
+            ende: [
+              "licht",
+              "Genau so geht es in der nächsten Stunde weiter: Aus dem Term wird ein Quadrat und ein Rest.",
+            ],
+          },
+          {
+            art: "blatt",
+            wort: "Rechne im Heft",
+            titel: "Oben oder unten?",
+            zusatz: "Hausaufgabe",
+            hilfe: [
+              "Zu a): Zuerst schaust du, ob vor dem Quadrat ein Minus steht. Dann suchst du das x, für das die Klammer null wird.",
+              "Zu c): Nimm die Form a · (x − m)² + n. Für ein Maximum muss a negativ sein.",
+            ],
+            text: [
+              "<b>a)</b> Gib den Extremwert an: &emsp; T(x) = (x − 2)² + 7 &emsp; T(x) = −3(x + 1)² + 4 &emsp; T(x) = 0,5x² − 6",
+              "<b>b)</b> Leg für T(x) = (x − 2)² − 1 eine Wertetabelle von x = −1 bis x = 5 an. Zeichne die Werte als Pfeile wie beim Springbrunnen.",
+              "<b>c)</b> Erfinde einen Term mit T<sub>max</sub> = 6 für x = −2.",
+            ],
+            kontrolle: { frage: "Welcher Wert gehört bei b) zu x = −1?", code: "8" },
+            loesung:
+              "<p><b>a)</b> T<sub>min</sub> = 7 für x = 2, T<sub>max</sub> = 4 für x = −1, T<sub>min</sub> = −6 für x = 0</p><p><b>b)</b> Die Werte sind 8, 3, 0, −1, 0, 3, 8. Am kleinsten ist −1 für x = 2. &ensp; <b>c)</b> zum Beispiel −(x + 2)² + 6</p>",
+          },
+        ],
+      },
+      {
+        titel: "3.12 Quadratische Ergänzung",
+        ohne: true,
+        bild: B + "te-12.svg",
+        stunden: [
+          {
+            titel: "Ein Quadrat und ein Rest",
+            start:
+              "Platten, Streifen und Einer liegen auf dem Hof. Fast wäre es ein volles Quadrat, nur ein paar Einer fehlen. Leih sie dir aus, und du siehst sofort, wo der kleinste Wert liegt.",
+            material: ZEUG,
+            lehrer: {
+              buch: "S. 42",
+              heft: "S. 20, Nr. 1",
+              bett: "Allgemeine Form umwandeln (EXB1)",
+            },
+            schritte: [
+              warm(
+                LOS,
+                ["t8-scheitel", 0],
+                ["t8-scheitel", 1],
+                ["t8-rueck", 0],
+                ["t8-rueck", 0],
+                ["t8-tabelle", 0],
+              ),
+              { art: "entdecken", was: "t8-ergaenzen", titel: "Vier Einer leihen", min: 12, info: RATE },
+              {
+                art: "heftseite",
+                titel: "Für dein Heft",
+                min: 8,
+                info: HEFT,
+                ueber: "Quadratische Ergänzung",
+                zeilen: [
+                  {
+                    neben: [
+                      {
+                        bild: platten(
+                          { x: 1, 1: 4 },
+                          { x: 1, 1: 4 },
+                          { x: 5.2, hoehe: 210, text: "Quadrat aus x², 8 Streifen und 16 Einern" },
+                        ),
+                      },
+                      {
+                        bsp: [
+                          "T(x) = x² + 8x + 10",
+                          "= x² + 8x + [[16|8]] − 16 + 10",
+                          "= (x + [[4|8]])² − 6",
+                          "T<sub>min</sub> = −6 für x = [[−4|4]]",
+                        ],
+                      },
+                    ],
+                  },
+                  {
+                    kasten: [
+                      "1. Die Zahl vor x [[halbieren|verdoppeln]] und {b:quadrieren}.",
+                      "2. Das Ergebnis dazuzählen und gleich wieder {p:abziehen}, damit der Wert [[gleich bleibt|kleiner wird]].",
+                      "3. Aus den ersten drei Gliedern wird ein {g:Quadrat}, den Rest zusammenfassen.",
+                    ],
+                  },
+                ],
+              },
+              { art: "training", was: "t8-ergaenz", titel: "Quadratisch ergänzen", min: 16, info: DREI },
+              {
+                art: "entdecken",
+                was: "kette",
+                titel: "Wer bietet weniger?",
+                ...schnell,
+                info: "Ein Zahlenspiel, bei dem man mit Rechnen immer gewinnt.",
+                wer: "helm",
+                sagt: "Denk dir eine Zahl, quadriere sie und zieh das Achtfache der Zahl ab. Wer das <b>kleinste</b> Ergebnis hat, gewinnt.",
+                kette: [
+                  {
+                    f: "Mila nimmt die 3. Was kommt bei ihr heraus?",
+                    art: "wert",
+                    a: -15,
+                    h: "3 · 3 und davon 8 · 3 abziehen",
+                    l: "9 − 24 = −15",
+                  },
+                  {
+                    f: "Schreib das Spiel als Term, die Zahl heißt x.",
+                    art: "term",
+                    a: "x² − 8x",
+                    v: ["x"],
+                    h: "Das Quadrat der Zahl minus das Achtfache der Zahl",
+                    l: "x² − 8x",
+                  },
+                  {
+                    f: "Mit welcher Zahl gewinnt man, und mit welchem Ergebnis?",
+                    art: "extrem",
+                    a: ["min", -16, 4],
+                    h: "x² − 8x + 16 − 16",
+                    l: "x² − 8x = (x − 4)² − 16",
+                  },
+                ],
+                ende: [
+                  "licht",
+                  "Kleiner als −16 geht es nicht, auch nicht mit Brüchen oder riesigen Zahlen. Das ist jetzt bewiesen.",
+                ],
+              },
+              {
+                art: "blatt",
+                wort: "Rechne im Heft",
+                titel: "Drei Extremwerte",
+                zusatz: "Hausaufgabe",
+                hilfe: [
+                  "Halbiere die Zahl vor x und quadriere das Ergebnis. Diese Zahl kommt einmal mit Plus und einmal mit Minus dazu.",
+                  "Zu c): Die Hälfte von 3 ist 1,5, und 1,5² = 2,25.",
+                ],
+                text: [
+                  "Bestimme den Extremwert mit der quadratischen Ergänzung. Schreib jeden Schritt in eine neue Zeile.",
+                  "<b>a)</b> T(x) = x² + 4x + 9 &emsp; <b>b)</b> T(x) = x² − 12x + 30 &emsp; <b>c)</b> T(x) = x² + 3x",
+                ],
+                kontrolle: { frage: "Welches x gehört zum Extremwert bei b)?", code: "6" },
+                loesung:
+                  "<p><b>a)</b> (x + 2)² + 5, also T<sub>min</sub> = 5 für x = −2</p><p><b>b)</b> (x − 6)² − 6, also T<sub>min</sub> = −6 für x = 6</p><p><b>c)</b> (x + 1,5)² − 2,25, also T<sub>min</sub> = −2,25 für x = −1,5</p>",
+              },
+            ],
+          },
+          {
+            titel: "Zuerst ausklammern",
+            start:
+              "Steht vor dem x² noch eine Zahl oder ein Minus, kommt ein Schritt dazu: erst ausklammern, dann ergänzen. Mit zwei gleichen Haufen Platten siehst du, warum das klappt.",
+            material: ZEUG,
+            lehrer: {
+              buch: "S. 43, Nr. 3 und 4",
+              heft: "S. 20, Nr. 2",
+              bett: "Allgemeine Form umwandeln (YUTV)",
+            },
+            schritte: [
+              warm(
+                LOS,
+                ["t8-ergaenz", 0],
+                ["t8-ergaenz", 0],
+                ["t8-scheitel", 1],
+                ["t8-scheitel", 1],
+                ["t8-faktor", 1],
+              ),
+              {
+                art: "entdecken",
+                was: "kette",
+                titel: "Zwei gleiche Haufen",
+                min: 9,
+                info: RATE,
+                wer: "helm",
+                sagt: "Auf dem Wagen liegt Material für <b>2x² + 12x + 10</b>. Emre verteilt alles auf zwei gleiche Haufen.",
+                kette: [
+                  {
+                    f: "Was liegt auf jedem Haufen?",
+                    b: PLATTEN.haufen(
+                      [
+                        ["x²", 2],
+                        ["x", 12],
+                        ["1", 10],
+                      ],
+                      { u: 12, breite: 560 },
+                    ),
+                    art: "term",
+                    a: "x² + 6x + 5",
+                    v: ["x"],
+                    x: [
+                      ["2x² + 6x + 5", "Auch die großen Platten werden verteilt."],
+                      ["x² + 12x + 10", "Auch die Streifen und die Einer werden halbiert."],
+                    ],
+                    h: "Teile jedes Glied durch 2.",
+                    l: "2x² : 2 = x², 12x : 2 = 6x und 10 : 2 = 5",
+                    dann: [
+                      "plan",
+                      "Als Rechnung: 2x² + 12x + 10 = <b>2[x² + 6x + 5]</b>. Um einen Haufen kommt eine eckige Klammer.",
+                    ],
+                  },
+                  {
+                    f: "Mach aus einem Haufen ein Quadrat und einen Rest.",
+                    art: "luecken",
+                    m: "x² + 6x + 5 = (x + [[3]])² − [[4]]",
+                    v: ["x"],
+                    h: "Die Hälfte von 6 ist 3. Für das Quadrat brauchst du 9 Einer, du hast 5.",
+                    l: "3² = 9, und 5 ist um 4 kleiner.",
+                  },
+                  {
+                    f: "Jetzt beide Haufen zusammen:",
+                    art: "luecken",
+                    m: "2[(x + 3)² − 4] = 2(x + 3)² − [[8]]",
+                    v: ["x"],
+                    warum: ([a]) => (a.trim() == "4" ? "In jedem der beiden Haufen fehlen 4." : undefined),
+                    h: "Die 2 gilt für alles in der eckigen Klammer.",
+                    l: "2 · 4 = 8",
+                  },
+                  {
+                    f: "Gib den Extremwert von 2x² + 12x + 10 an.",
+                    art: "extrem",
+                    a: ["min", -8, -3],
+                    h: "Lies ihn aus 2(x + 3)² − 8 ab.",
+                    l: "Die Klammer wird null für x = −3, dann bleibt −8 übrig.",
+                  },
+                ],
+                ende: [
+                  "licht",
+                  "Steht eine Zahl vor x², klammerst du sie <b>zuerst</b> aus. Am Ende multiplizierst du sie wieder hinein, auch mit dem Rest.",
+                ],
+              },
+              {
+                art: "kino",
+                titel: "Schritt für Schritt",
+                min: 7,
+                info: FILM,
+                film: V.ergaenz,
+                fragen: [
+                  [
+                    "Was ist der erste Schritt, wenn eine Zahl vor x² steht?",
+                    ["*die Zahl ausklammern", "die Zahl vor x halbieren"],
+                  ],
+                  [
+                    "Warum wird die ergänzte Zahl gleich wieder abgezogen?",
+                    ["*damit der Term seinen Wert behält", "damit der Term kleiner wird"],
+                  ],
+                  [
+                    "Was ist, wenn ein Term nur aus x² und einer Zahl besteht?",
+                    ["*Der Extremwert liegt bei x = 0.", "Es gibt keinen Extremwert."],
+                  ],
+                ],
+              },
+              {
+                art: "heftseite",
+                titel: "Für dein Heft",
+                min: 8,
+                info: HEFT,
+                ueber: "Quadratische Ergänzung mit Faktor",
+                zeilen: [
+                  {
+                    text: "Steht eine Zahl vor x², klammerst du sie [[zuerst|zuletzt]] aus. In der {b:eckigen Klammer} ergänzt du wie gewohnt.",
+                  },
+                  {
+                    bsp: [
+                      "T(x) = −3x² + 12x − 9",
+                      "= −3[x² − [[4x|12x]] + 3]",
+                      "= −3[x² − 4x + [[4|16]] − 4 + 3]",
+                      "= −3[(x − 2)² − 1]",
+                      "= −3(x − 2)² [[+ 3|− 1]]",
+                      "T<sub>max</sub> = 3 für x = 2",
+                    ],
+                  },
+                  {
+                    text: "<b>Achtung:</b> Beim Auflösen der eckigen Klammer wird auch der [[Rest|Exponent]] mit {p:−3} multipliziert.",
+                  },
+                ],
+              },
+              { art: "training", was: "t8-ergaenz2", titel: "Mit Faktor", min: 15, info: DREI },
+              {
+                art: "entdecken",
+                was: "kette",
+                titel: "Der weite Wurf",
+                ...schnell,
+                info: "Auch ein Ball fliegt auf einer Parabel.",
+                wer: "plan",
+                sagt: "Mila wirft einen Ball. Nach x Metern ist er <b>h(x) = −0,1x² + 0,8x + 2</b> Meter hoch.",
+                kette: [
+                  {
+                    f: "Wie hoch ist der Ball beim Abwurf?",
+                    art: "wert",
+                    a: 2,
+                    e: "m",
+                    h: "Beim Abwurf ist x = 0.",
+                    l: "h(0) = 2",
+                  },
+                  {
+                    f: "Klammere −0,1 aus.",
+                    art: "luecken",
+                    m: "−0,1x² + 0,8x + 2 = −0,1[x² − [[8]]x − [[20]]]",
+                    v: ["x"],
+                    h: "Teile jedes Glied durch −0,1. Das ist dasselbe wie mal −10.",
+                    l: "0,8 : (−0,1) = −8 und 2 : (−0,1) = −20",
+                  },
+                  {
+                    f: "Wo ist der Ball am höchsten?",
+                    art: "extrem",
+                    name: "h",
+                    e: ["m", "m"],
+                    a: ["max", 3.6, 4],
+                    h: "−0,1[(x − 4)² − 16 − 20]",
+                    l: "−0,1[(x − 4)² − 36] = −0,1(x − 4)² + 3,6",
+                  },
+                  {
+                    f: "Wie hoch ist der Ball nach 10 m?",
+                    art: "wert",
+                    a: 0,
+                    e: "m",
+                    h: "Setz x = 10 ein.",
+                    l: "−0,1 · 100 + 0,8 · 10 + 2 = 0. Dort landet er.",
+                  },
+                ],
+                ende: ["licht", "Genau so rechnen Computerspiele aus, wo ein Ball oder ein Auto landet."],
+              },
+              {
+                art: "blatt",
+                wort: "Rechne im Heft",
+                titel: "Mit Zahl und Minus",
+                zusatz: "Hausaufgabe",
+                hilfe: [
+                  "Klammere zuerst die Zahl vor x² aus. Bei b) ist das die −1, dabei drehen sich alle Zeichen um.",
+                  "Zu c): 3 : 0,5 = 6",
+                ],
+                text: [
+                  "Bestimme den Extremwert.",
+                  "<b>a)</b> T(x) = 2x² − 8x + 3 &emsp; <b>b)</b> T(x) = −x² + 10x − 21 &emsp; <b>c)</b> T(x) = 0,5x² + 3x",
+                ],
+                kontrolle: { frage: "Wie groß ist der Extremwert bei b)?", code: "4" },
+                loesung:
+                  "<p><b>a)</b> 2[x² − 4x + 1,5] = 2(x − 2)² − 5, also T<sub>min</sub> = −5 für x = 2</p><p><b>b)</b> −[x² − 10x + 21] = −(x − 5)² + 4, also T<sub>max</sub> = 4 für x = 5</p><p><b>c)</b> 0,5[x² + 6x] = 0,5(x + 3)² − 4,5, also T<sub>min</sub> = −4,5 für x = −3</p>",
+              },
+            ],
+          },
+        ],
+      },
+      {
+        titel: "3.13 Extremwertaufgaben",
+        ohne: true,
+        bild: B + "te-13.svg",
+        stunden: [
+          {
+            titel: "So viel Platz wie möglich",
+            start:
+              "Für den Schulgarten gibt es 20 m Zaun, mehr nicht. Ob daraus ein kleiner oder ein großer Garten wird, entscheidet nur die Form.",
+            material: "Heft und Stift, für den Zusatz eine Schnur",
+            lehrer: {
+              buch: "S. 39, Nr. 1, S. 43, Nr. 6, und S. 45, Nr. 1 und 2",
+              heft: "S. 21, Nr. 2",
+            },
+            schritte: [
+              warm(
+                LOS,
+                ["t8-tabelle", 2],
+                ["t8-scheitel", 0],
+                ["t8-aus", 0],
+                ["t8-aus", 0],
+                ["t8-ergaenz", 0],
+              ),
+              { art: "entdecken", was: "t8-gehege", titel: "20 Meter Zaun", min: 16, info: RATE },
+              {
+                art: "heftseite",
+                titel: "Für dein Heft",
+                min: 8,
+                info: HEFT,
+                ueber: "Extremwertaufgaben",
+                zeilen: [
+                  {
+                    kasten: [
+                      "1. {b:Skizze} machen und mit x beschriften.",
+                      "2. {g:Term} für das Gesuchte aufstellen.",
+                      "3. Quadratisch [[ergänzen|teilen]] und den Extremwert ablesen.",
+                      "4. {p:Antwort} mit Einheit.",
+                    ],
+                  },
+                  {
+                    bsp: [
+                      "20 m Zaun für ein Rechteck. Die Seiten sind x und [[10 − x|20 − x]].",
+                      "A(x) = x · (10 − x) = −x² + 10x",
+                      "= −[x² − 10x + 25 − 25]",
+                      "= −(x − 5)² [[+ 25|− 25]]",
+                      "A<sub>max</sub> = 25 m² für x = 5 m. Es ist ein [[Quadrat|schmales Rechteck]].",
+                    ],
+                  },
+                ],
+              },
+              { art: "training", was: "t8-zaun", titel: "Größte Fläche", min: 14, info: DREI },
+              {
+                art: "blatt",
+                wort: "Probiert es aus",
+                titel: "Die Schnur",
+                zusatz: "Für Schnelle",
+                text: [
+                  "Ihr braucht zu zweit eine Schnur und Karopapier. Knotet die Schnur so, dass ein Ring von 40 cm Länge entsteht, und spannt ihn mit vier Fingern zu Rechtecken.",
+                  "<b>a)</b> Legt vier verschiedene Rechtecke auf das Karopapier. Messt Breite und Länge und schreibt die Flächen auf.",
+                  '<b>b)</b> Welches ist das größte? Prüft es mit dem Term <span class="ma-fest">A(x) = x · (20 − x)</span>.',
+                  "<b>c)</b> Legt die Schnur als Kreis. Schätzt: Ist er größer oder kleiner als euer bestes Rechteck?",
+                ],
+                loesung:
+                  "<p><b>b)</b> Das Quadrat mit 10 cm Seitenlänge: 100 cm². Der Term bestätigt es: −(x − 10)² + 100</p><p><b>c)</b> Der Kreis ist noch größer, rund 127 cm².</p>",
+              },
+              {
+                art: "blatt",
+                wort: "Rechne im Heft",
+                titel: "Ein Beet für die Fünften",
+                zusatz: "Hausaufgabe",
+                hilfe: [
+                  "Zu a): Länge und Breite sind zusammen halb so lang wie der Zaun.",
+                  "Zu b): Nenn die Seite, die von der Hauswand weggeht, x. Sie kommt zweimal vor.",
+                ],
+                text: [
+                  "Die fünften Klassen bekommen ein eigenes Beet. Dafür sind 12 m Zaun übrig.",
+                  "<b>a)</b> Das Beet ist ein Rechteck mitten auf der Wiese. Stell den Term für die Fläche auf. Wie groß kann sie höchstens werden?",
+                  "<b>b)</b> Das Beet liegt an der Hauswand, dort braucht man keinen Zaun. Wie groß kann es jetzt werden?",
+                  "<b>c)</b> Zerlege die Zahl 30 so in zwei Summanden, dass ihr Produkt möglichst groß ist.",
+                ],
+                kontrolle: { frage: "Wie groß wird das Beet bei b) höchstens, in m²?", code: "18" },
+                loesung:
+                  "<p><b>a)</b> A(x) = x · (6 − x) = −(x − 3)² + 9, also höchstens 9 m²</p><p><b>b)</b> A(x) = x · (12 − 2x) = −2(x − 3)² + 18, also höchstens 18 m² &ensp; <b>c)</b> 15 und 15, das Produkt ist 225</p>",
+              },
+            ],
+          },
+          {
+            titel: "Verändern und vergleichen",
+            start:
+              "Billiger verkaufen und trotzdem mehr einnehmen? Am neuen Kiosk probiert ihr es aus. Irgendwo zwischen zu teuer und zu billig liegt der beste Preis.",
+            material: ZEUG,
+            lehrer: {
+              buch: "S. 45, Nr. 3, und S. 48",
+              heft: "S. 21, Nr. 1 und 3, und S. 22",
+            },
+            schritte: [
+              warm(
+                LOS,
+                ["t8-summen", 0],
+                ["t8-scheitel", 1],
+                ["t8-ergaenz", 0],
+                ["t8-zaun", 0],
+                ["t8-zaun", 0],
+              ),
+              { art: "entdecken", was: "t8-kiosk", titel: "Brezen am Kiosk", min: 13, info: RATE },
+              { art: "training", was: "t8-aendern", titel: "Verändern und vergleichen", min: 15, info: DREI },
+              {
+                art: "blatt",
+                wort: "Rechne im Heft",
+                titel: "Das neue Spielfeld",
+                min: 10,
+                info: "Diesmal ohne Hilfe, von der Skizze bis zur Antwort.",
+                text: [
+                  "Das alte Spielfeld war 14 m lang und 6 m breit. Jetzt wird die Länge um x Meter kürzer und die Breite um x Meter länger.",
+                  "<b>a)</b> Mach eine Skizze und schreib an jede neue Seite, wie lang sie ist.",
+                  "<b>b)</b> Stell den Term A(x) für die neue Fläche auf und multipliziere ihn aus.",
+                  "<b>c)</b> Für welches x ist das Feld am größten? Wie lang und wie breit ist es dann?",
+                ],
+                kontrolle: { frage: "Wie groß ist das Feld höchstens, in m²?", code: "100" },
+                loesung:
+                  "<p><b>b)</b> A(x) = (14 − x)(6 + x) = −x² + 8x + 84</p><p><b>c)</b> −(x − 4)² + 100: am größten für x = 4. Dann ist das Feld 10 m lang und 10 m breit.</p>",
+              },
+              {
+                art: "entdecken",
+                was: "kette",
+                titel: "Das größte Dreieck",
+                ...schnell,
+                info: "Dieselbe Idee, aber eine andere Figur.",
+                wer: "plan",
+                sagt: "Das Sonnensegel ist ein Dreieck. Grundseite und Höhe sind zusammen <b>12 m</b> lang, die Grundseite heißt x.",
+                kette: [
+                  {
+                    f: "Wie lang ist die Höhe?",
+                    art: "term",
+                    a: "12 − x",
+                    v: ["x"],
+                    h: "Zusammen sind es 12 m.",
+                    l: "12 − x",
+                  },
+                  {
+                    f: "A(x) = 0,5 · x · (12 − x). Multipliziere aus.",
+                    art: "term",
+                    a: "−0,5x² + 6x",
+                    v: ["x"],
+                    h: "Zuerst 0,5x · 12, dann 0,5x · x",
+                    l: "6x − 0,5x²",
+                  },
+                  {
+                    f: "Wann ist das Dreieck am größten?",
+                    art: "extrem",
+                    name: "A",
+                    e: ["m²", "m"],
+                    a: ["max", 18, 6],
+                    h: "−0,5[x² − 12x]",
+                    l: "−0,5(x − 6)² + 18",
+                  },
+                ],
+                ende: [
+                  "licht",
+                  "Wieder sind beide Strecken gleich lang. Ist eine Summe fest, wird das Produkt genau dann am größten.",
+                ],
+              },
+              {
+                art: "blatt",
+                wort: "Rechne im Heft",
+                titel: "Eis am Kiosk",
+                zusatz: "Hausaufgabe",
+                hilfe: [
+                  "Nach x Senkungen kostet eine Kugel 1,8 − 0,1x Euro.",
+                  "Zu c): Vergleiche mit x = 0. Der Bogen ist links und rechts vom Extremwert gleich.",
+                ],
+                text: [
+                  "Eine Kugel Eis kostet 1,80 €, am Tag werden 100 Kugeln verkauft. Jedes Mal, wenn der Preis um 10 ct sinkt, werden 10 Kugeln mehr verkauft.",
+                  "<b>a)</b> Stell den Term E(x) für die Einnahmen nach x Senkungen auf und multipliziere ihn aus.",
+                  "<b>b)</b> Bei welchem Preis nimmt der Kiosk am meisten ein? Wie viel ist das?",
+                  "<b>c)</b> Bei wie vielen Senkungen nimmt er genauso viel ein wie ganz am Anfang?",
+                ],
+                kontrolle: { frage: "Nach wie vielen Senkungen ist es am besten?", code: "4" },
+                loesung:
+                  "<p><b>a)</b> E(x) = (1,8 − 0,1x)(100 + 10x) = −x² + 8x + 180</p><p><b>b)</b> −(x − 4)² + 196: nach 4 Senkungen, also bei 1,40 €, sind es 196 € &ensp; <b>c)</b> bei 8 Senkungen, wieder 180 €</p>",
+              },
+            ],
+          },
+        ],
+      },
+
+      /* ================= Gleichungen ================= */
+      {
+        titel: "3.14 Gleichungen",
+        ohne: true,
+        bild: B + "te-14.svg",
+        start:
+          "Die Wippe steht! Links Kisten und Bälle, rechts auch, und alles ist im Gleichgewicht. Solange du auf beiden Seiten dasselbe tust, bleibt es so. Mehr brauchst du nicht, um Gleichungen zu lösen.",
+        material: ZEUG,
+        lehrer: {
+          buch: "S. 81 und 82",
+          heft: "S. 39 bis 41",
+          bett: "Waagemodell (LE93), Variable auf beiden Seiten (VMR1), Lösungsmenge (5G4T)",
+        },
+        schritte: [
+          warm(
+            "Gleichungen kennst du schon aus Klasse 7. Hier zum Aufwärmen:",
+            ["t8-einfach", 0],
+            ["t8-einfach", 0],
+            ["t8-einfach", 1],
+            ["t8-einfach", 1],
+            ["t8-plus", 0],
+          ),
+          { art: "entdecken", was: "t8-wippe", titel: "Kisten auf der Wippe", min: 12, info: RATE },
+          {
+            art: "kino",
+            titel: "Die Waage",
+            min: 6,
+            info: FILM,
+            film: V.gleich,
+            fragen: [
+              [
+                "Wohin kommen alle Glieder mit der Variablen?",
+                ["*auf dieselbe Seite", "gleich viele auf jede Seite"],
+              ],
+              ["Am Ende steht 0 = 0. Welche Zahlen sind Lösung?", ["*alle", "nur die 0"]],
+              ["Und wenn am Ende 0 = −1 steht?", ["*keine Zahl", "nur die −1"]],
+            ],
+          },
+          {
+            art: "heftseite",
+            titel: "Für dein Heft",
+            min: 8,
+            info: HEFT,
+            ueber: "Variable auf beiden Seiten",
+            zeilen: [
+              {
+                kasten: [
+                  "Rechne auf beiden Seiten [[dasselbe|das Gegenteil]], dann bleibt die Lösung gleich.",
+                  "{b:x} auf die eine Seite, {g:Zahlen} auf die andere, zuletzt teilen.",
+                ],
+              },
+              {
+                neben: [
+                  {
+                    bsp: [
+                      zl("5x + 3", "2x + 15", "− 2x"),
+                      zl("3x + 3", "15", "[[− 3|+ 3]]"),
+                      zl("3x", "12", "[[: 3|− 3]]"),
+                      zl("x", "4"),
+                      "L = {4}",
+                    ],
+                  },
+                  [
+                    {
+                      text: '<b>Probe:</b> 5 · 4 + 3 = 23 und <span class="ma-fest">2 · 4 + 15 = [[23|15]]</span>',
+                    },
+                    {
+                      kasten: [
+                        "Fällt x ganz weg, sagt dir der Rest Bescheid:",
+                        '5 = 5 stimmt immer: <span class="ma-fest">L = [[ℚ|∅]]</span>',
+                        '3 = 5 stimmt nie: <span class="ma-fest">L = [[∅|ℚ]]</span>',
+                      ],
+                    },
+                  ],
+                ],
+              },
+            ],
+          },
+          {
+            art: "training",
+            was: "t8-gleichung",
+            titel: "Variable auf beiden Seiten",
+            min: 12,
+            info: ZEILE,
+          },
+          {
+            art: "training",
+            was: "t8-menge",
+            titel: "Eine, keine oder jede Zahl?",
+            ...schnell,
+            info: STERNE,
+          },
+          {
+            art: "blatt",
+            wort: "Rechne im Heft",
+            titel: "Im Gleichgewicht",
+            zusatz: "Hausaufgabe",
+            hilfe: [
+              "Schreib rechts neben jede Zeile, was du auf beiden Seiten rechnest.",
+              "Zu d): Fang mit der Lösung an. Such zwei Terme, die für x = 3 denselben Wert haben.",
+            ],
+            text: [
+              "Löse die Gleichungen und mach bei a) und b) die Probe.",
+              "<b>a)</b> 7x − 4 = 3x + 20 &emsp; <b>b)</b> 12 − 2x = 3x − 8 &emsp; <b>c)</b> 6x + 1 = 6x − 1",
+              "<b>d)</b> Erfinde eine Gleichung, in der auf beiden Seiten x vorkommt und deren Lösung 3 ist.",
+            ],
+            kontrolle: { frage: "Welche Lösung hat a)?", code: "6" },
+            loesung:
+              "<p><b>a)</b> 4x = 24, L = {6} &ensp; <b>b)</b> 20 = 5x, L = {4} &ensp; <b>c)</b> 1 = −1 ist falsch, L = ∅</p><p><b>d)</b> zum Beispiel 4x + 1 = 2x + 7</p>",
+          },
+        ],
+      },
+      {
+        titel: "3.15 Gleichungen mit Klammern",
+        ohne: true,
+        bild: B + "te-15.svg",
+        start:
+          "Zwei Beete sollen gleich groß werden, und in der Gleichung steht plötzlich x². Keine Angst: Es fällt von selbst wieder weg.",
+        material: ZEUG,
+        lehrer: {
+          buch: "S. 82, Nr. 5 bis 8",
+          heft: "S. 42, Nr. 3",
+          bett: "Mit Ausmultiplizieren (R7R9)",
+        },
+        schritte: [
+          warm(LOS, ["t8-menge", 0], ["t8-menge", 1], ["t8-aus", 0], ["t8-summen", 0], ["t8-binom", 0]),
+          { art: "entdecken", was: "t8-flaechen", titel: "Zwei gleich große Beete", min: 11, info: RATE },
+          {
+            art: "kino",
+            titel: "Erst die Klammern",
+            min: 6,
+            info: FILM,
+            film: V.glklammer,
+            fragen: [
+              [
+                "Was kommt immer zuerst?",
+                ["*Klammern auflösen und zusammenfassen", "durch die Zahl vor x teilen"],
+              ],
+              [
+                "x² steht auf beiden Seiten gleich oft. Was passiert damit?",
+                ["*Es fällt weg.", "Man muss die Wurzel ziehen."],
+              ],
+              [
+                "Vor einem Produkt steht ein Minus. Was machst du mit dem Ergebnis?",
+                ["*zuerst in einer Klammer stehen lassen", "sofort ohne Klammer hinschreiben"],
+              ],
+            ],
+          },
+          {
+            art: "heftseite",
+            titel: "Für dein Heft",
+            min: 8,
+            info: HEFT,
+            ueber: "Gleichungen mit Klammern",
+            zeilen: [
+              {
+                kasten: [
+                  "1. {b:Klammern auflösen}, dann [[zusammenfassen|teilen]]",
+                  "2. {p:x²} auf beiden Seiten [[wegnehmen|quadrieren]]",
+                  "3. Weiter wie immer: {g:x} auf die eine Seite, Zahlen auf die andere, teilen",
+                ],
+              },
+              {
+                bsp: [
+                  zl("(x + 4)²", "(x + 2)(x + 5) + 12", "", 8),
+                  zl("x² + 8x + 16", "x² + [[7x|10x]] + 22", "− x²", 8),
+                  zl("8x + 16", "7x + 22", "[[− 7x|+ 7x]]", 8),
+                  zl("x + 16", "22", "− 16", 8),
+                  zl("x", "6", "", 8),
+                  "L = {6}",
+                ],
+              },
+            ],
+          },
+          {
+            art: "training",
+            was: "t8-glklammer",
+            titel: "Mit Klammern",
+            min: 15,
+            info: ZEILE,
+          },
+          {
+            art: "blatt",
+            wort: "Such die Fehler",
+            titel: "Drei falsche Lösungen",
+            ...schnell,
+            text: [
+              "Jonas hat drei Gleichungen gelöst, und jedes Mal ist ihm gleich in der ersten Zeile etwas passiert. Finde den Fehler und rechne richtig.",
+              "<b>a)</b> 4(x − 2) = 3x + 1 &ensp;⇒&ensp; 4x − 2 = 3x + 1",
+              "<b>b)</b> 6x − (2x − 5) = 17 &ensp;⇒&ensp; 6x − 2x − 5 = 17",
+              "<b>c)</b> (x + 3)² = x² + 21 &ensp;⇒&ensp; x² + 9 = x² + 21",
+            ],
+            loesung:
+              "<p><b>a)</b> Auch die 2 wird mit 4 multipliziert: 4x − 8 = 3x + 1, L = {9}</p><p><b>b)</b> Das Minus dreht beide Zeichen um: 6x − 2x + 5 = 17, L = {3}</p><p><b>c)</b> Das Glied in der Mitte fehlt: x² + 6x + 9 = x² + 21, L = {2}</p>",
+          },
+          {
+            art: "blatt",
+            wort: "Rechne im Heft",
+            titel: "Klammern weg",
+            zusatz: "Hausaufgabe",
+            hilfe: [
+              "Löse in der ersten Zeile nur die Klammern auf. Zusammengefasst wird erst danach.",
+              "Zu d): Nimm die binomische Formel. Dann fällt x² weg.",
+            ],
+            text: [
+              "<b>a)</b> 3(x + 4) = 5x − 2 &emsp; <b>b)</b> 8x − (3x − 6) = 2x + 18",
+              "<b>c)</b> (x − 3)(x + 5) = x² + 1 &emsp; <b>d)</b> (x + 2)² − x² = 20",
+            ],
+            kontrolle: { frage: "Welche Lösung hat c)?", code: "8" },
+            loesung:
+              "<p><b>a)</b> 3x + 12 = 5x − 2, L = {7} &ensp; <b>b)</b> 5x + 6 = 2x + 18, L = {4}</p><p><b>c)</b> x² + 2x − 15 = x² + 1, L = {8} &ensp; <b>d)</b> 4x + 4 = 20, L = {4}</p>",
+          },
+        ],
+      },
+      {
+        titel: "3.16 Textaufgaben",
+        ohne: true,
+        bild: B + "te-16.svg",
+        stunden: [
+          {
+            titel: "Zahlenrätsel",
+            start:
+              "Am Kiosk hängt jeden Tag ein Zahlenrätsel. Wer es zuerst löst, bekommt eine Breze. Mit Raten dauert es ewig, mit einer Gleichung nur eine Minute.",
+            material: ZEUG,
+            lehrer: {
+              buch: "S. 84 und 85",
+              heft: "S. 42, Nr. 4",
+              bett: "Sachkontext (L55V)",
+            },
+            schritte: [
+              warm(
+                LOS,
+                ["t8-einfach", 1],
+                ["t8-einfach", 2],
+                ["t8-menge", 1],
+                ["t8-aus", 0],
+                ["t8-einfach", 1],
+              ),
+              {
+                art: "entdecken",
+                was: "kette",
+                titel: "Das Rätsel am Kiosk",
+                min: 9,
+                info: "Übersetze den Satz Stück für Stück.",
+                wer: "helm",
+                sagt: "Auf dem Zettel steht: <b>„Das Dreifache meiner Zahl, vermehrt um 4, ist genauso groß wie das Fünffache meiner Zahl, vermindert um 10.“</b> Die gesuchte Zahl heißt x.",
+                kette: [
+                  {
+                    f: "Schreib als Term: das Dreifache der Zahl, vermehrt um 4",
+                    art: "term",
+                    form: "egal",
+                    a: "3x + 4",
+                    v: ["x"],
+                    x: [["3(x + 4)", "Nur die Zahl wird mal 3 genommen. Die 4 kommt erst danach dazu."]],
+                    h: "Zuerst mal 3, dann plus 4",
+                    l: "3x + 4",
+                  },
+                  {
+                    f: "Und das Fünffache der Zahl, vermindert um 10?",
+                    art: "term",
+                    form: "egal",
+                    a: "5x − 10",
+                    v: ["x"],
+                    x: [["5(x − 10)", "Nur die Zahl wird mal 5 genommen. Die 10 geht erst danach weg."]],
+                    h: "Zuerst mal 5, dann minus 10",
+                    l: "5x − 10",
+                    dann: ["plan", "„Ist genauso groß wie“ wird zum Gleichheitszeichen."],
+                  },
+                  {
+                    f: "Löse die Gleichung.",
+                    art: "gleichung",
+                    s: "3x + 4 = 5x − 10",
+                    leicht: true,
+                    h: "Rechts steht mehr x. Tausch die Seiten oder nimm auf beiden Seiten 3x weg.",
+                    dann: [
+                      "helm",
+                      "Die Zahl ist 7. Probe am Text: 3 · 7 + 4 = 25 und 5 · 7 − 10 = 25. Breze gewonnen!",
+                    ],
+                  },
+                  {
+                    sagt: [
+                      "plan",
+                      "Am nächsten Tag beginnt das Rätsel mit <b>„Das Doppelte der um 6 größeren Zahl …“</b>",
+                    ],
+                    f: "Welcher Term ist das?",
+                    w: ["2x + 6", "2(x + 6)", "x + 12"],
+                    a: 1,
+                    h: "Wovon wird das Doppelte genommen, von x oder von der größeren Zahl?",
+                    l: "Die um 6 größere Zahl ist x + 6. Davon das Doppelte ist 2(x + 6).",
+                  },
+                ],
+                ende: [
+                  "licht",
+                  "Übersetze Stück für Stück. Die Probe machst du am <b>Text</b>, nicht an deiner Gleichung. Dann merkst du auch, wenn die Gleichung falsch war.",
+                ],
+              },
+              {
+                art: "heftseite",
+                titel: "Für dein Heft",
+                min: 8,
+                info: HEFT,
+                ueber: "Vom Text zur Gleichung",
+                zeilen: [
+                  {
+                    kasten: [
+                      "{b:+} &ensp; vermehrt um, addieren, größer, [[Summe|Produkt]]",
+                      "{p:−} &ensp; vermindert um, subtrahieren, kleiner, Differenz",
+                      "{g:·} &ensp; das Dreifache, multiplizieren, [[Produkt|Summe]]",
+                      "{b::} &ensp; die Hälfte, der vierte Teil, dividieren, Quotient",
+                    ],
+                  },
+                  {
+                    bsp: [
+                      "das Doppelte der um 5 größeren Zahl: [[2(x + 5)|2x + 5]]",
+                      "das Quadrat der um 1 kleineren Zahl: [[(x − 1)²|x² − 1]]",
+                    ],
+                  },
+                  {
+                    text: "<b>So gehst du vor:</b> Was ist x? Terme aufschreiben, Gleichung aufstellen und lösen. Die Probe machst du am [[Text|Ergebnis]].",
+                  },
+                ],
+              },
+              { art: "training", was: "t8-satz", titel: "Vom Satz zum Term", min: 8, info: STERNE },
+              { art: "training", was: "t8-raetsel", titel: "Zahlenrätsel", min: 12, info: DREI },
+              {
+                art: "blatt",
+                wort: "Erfinde selbst",
+                titel: "Dein eigenes Rätsel",
+                ...schnell,
+                text: [
+                  "Erfinde ein Zahlenrätsel und gib es jemandem zum Lösen. So klappt es immer:",
+                  "<b>1.</b> Such dir eine Zahl aus, zum Beispiel 6.",
+                  "<b>2.</b> Rechne damit etwas aus: 4 · 6 − 3 = 21",
+                  "<b>3.</b> Such einen zweiten Weg zum selben Ergebnis: 2 · 6 + 9 = 21",
+                  "<b>4.</b> Mach aus beiden Rechnungen einen Satz: „Das Vierfache meiner Zahl, vermindert um 3, ist genauso groß wie …“",
+                ],
+                loesung:
+                  "<p>Hier gibt es viele Lösungen. Mach die Probe: Deine Zahl muss in beiden Hälften dasselbe ergeben.</p>",
+              },
+              {
+                art: "blatt",
+                wort: "Rechne im Heft",
+                titel: "Drei Rätsel",
+                zusatz: "Hausaufgabe",
+                hilfe: [
+                  "Schreib zuerst auf, was x ist. Übersetze dann jede Hälfte des Satzes für sich.",
+                  "Zu c): Links steht das größere Quadrat. Rechts kommen zum kleineren 32 dazu, dann ist es gleich.",
+                ],
+                text: [
+                  "Stell eine Gleichung auf und löse sie. Mach die Probe am Text.",
+                  "<b>a)</b> Das Vierfache einer Zahl, vermindert um 9, ist genauso groß wie die Zahl, vermehrt um 18.",
+                  "<b>b)</b> Das Dreifache der um 5 kleineren Zahl ist genauso groß wie die Zahl, vermehrt um 1.",
+                  "<b>c)</b> Das Quadrat der um 2 größeren Zahl ist um 32 größer als das Quadrat der Zahl.",
+                ],
+                kontrolle: { frage: "Welche Zahl ist es bei c)?", code: "7" },
+                loesung:
+                  "<p><b>a)</b> 4x − 9 = x + 18, die Zahl ist 9 &ensp; <b>b)</b> 3(x − 5) = x + 1, die Zahl ist 8</p><p><b>c)</b> (x + 2)² = x² + 32, die Zahl ist 7</p>",
+              },
+            ],
+          },
+          {
+            titel: "Figuren und Alltag",
+            start:
+              "Der Platz vor der Schaukel wird umgebaut: kürzer, dafür breiter, und die Fläche soll gleich bleiben. Aus dem Satz wird eine Skizze, aus der Skizze eine Gleichung.",
+            material: ZEUG,
+            lehrer: {
+              buch: "S. 86 bis 90",
+              heft: "S. 43 und 44",
+              bett: "Sachkontext (WA3F)",
+            },
+            schritte: [
+              warm(LOS, ["t8-satz", 0], ["t8-satz", 0], ["t8-einfach", 2], ["t8-menge", 1], ["t8-summen", 0]),
+              { art: "entdecken", was: "t8-umbau", titel: "Kürzer und breiter", min: 10, info: RATE },
+              {
+                art: "kino",
+                titel: "Zwei Figuren, eine Fläche",
+                min: 5,
+                info: FILM,
+                film: V.figuren,
+                fragen: [
+                  [
+                    "Was wird im Video zuerst gemacht?",
+                    [
+                      "*Für x wird eine Zahl eingesetzt, dann werden beide Flächen berechnet.",
+                      "Es wird gleich eine Gleichung gelöst.",
+                    ],
+                  ],
+                  [
+                    "Wie entsteht danach die Gleichung?",
+                    [
+                      "*Die Terme für beide Flächen werden gleichgesetzt.",
+                      "Die beiden Flächen werden zusammengezählt.",
+                    ],
+                  ],
+                  ["Für welches x sind beide Figuren gleich groß?", ["x = 2", "*x = 5"]],
+                ],
+              },
+              { art: "training", was: "t8-figur", titel: "Umfang und Fläche", min: 10, info: DREI },
+              { art: "training", was: "t8-alltag", titel: "Aus dem Alltag", min: 11, info: DREI },
+              {
+                art: "entdecken",
+                was: "kette",
+                titel: "Wie alt ist Toni?",
+                ...schnell,
+                info: "Ein Rätsel über das Alter, bei dem man leicht etwas vergisst.",
+                wer: "helm",
+                sagt: "Toni sagt: <b>„Meine Oma ist heute fünfmal so alt wie ich. In 15 Jahren ist sie nur noch dreimal so alt.“</b>",
+                kette: [
+                  {
+                    f: "Toni ist heute x Jahre alt. Wie alt ist die Oma heute?",
+                    art: "term",
+                    a: "5x",
+                    v: ["x"],
+                    h: "Fünfmal so alt",
+                    l: "5 · x",
+                  },
+                  {
+                    f: "In 15 Jahren ist Toni x + 15 Jahre alt. Und die Oma?",
+                    art: "term",
+                    a: "5x + 15",
+                    v: ["x"],
+                    x: [["3x", "Das ist noch zu früh. Wie alt wird jemand, der heute 5x ist, in 15 Jahren?"]],
+                    h: "Auch sie wird 15 Jahre älter.",
+                    l: "5x + 15",
+                  },
+                  {
+                    f: "Dann ist sie dreimal so alt wie Toni. Löse die Gleichung.",
+                    art: "gleichung",
+                    s: "5x + 15 = 3(x + 15)",
+                    leicht: true,
+                    h: "Löse zuerst die Klammer auf: 3 · x und 3 · 15",
+                  },
+                ],
+                ende: [
+                  "licht",
+                  "Toni ist 15, seine Oma 75. Bei solchen Rätseln werden <b>alle</b> gleich viel älter, also kommt die + 15 auf beiden Seiten vor.",
+                ],
+              },
+              {
+                art: "blatt",
+                wort: "Rechne im Heft",
+                titel: "Drei Geschichten",
+                zusatz: "Hausaufgabe",
+                hilfe: [
+                  "Zu a): Mach eine Skizze vom alten und vom neuen Rechteck. Schreib an jede Seite einen Term.",
+                  "Zu c): In x Jahren sind beide x Jahre älter.",
+                ],
+                text: [
+                  "<b>a)</b> Ein Rechteck ist 6 cm länger als breit. Wird es 4 cm kürzer und dafür 3 cm breiter, bleibt die Fläche gleich. Wie breit ist es am Anfang?",
+                  "<b>b)</b> In der Kletterhalle gibt es zwei Tarife: 24 € im Jahr und 3 € je Besuch, oder nur 5 € je Besuch. Nach wie vielen Besuchen kosten beide gleich viel?",
+                  "<b>c)</b> Emre ist 13, sein Vater 43. In wie vielen Jahren ist der Vater doppelt so alt wie Emre?",
+                ],
+                kontrolle: { frage: "Wie viele Besuche sind es bei b)?", code: "12" },
+                loesung:
+                  "<p><b>a)</b> x(x + 6) = (x + 3)(x + 2), er ist 6 cm breit &ensp; <b>b)</b> 3x + 24 = 5x, nach 12 Besuchen</p><p><b>c)</b> 43 + x = 2(13 + x), in 17 Jahren: 30 und 60</p>",
+              },
+            ],
+          },
+        ],
+      },
+      {
+        titel: "3.17 Vermischte Übungen",
+        ohne: true,
+        bild: B + "te-17.svg",
+        start:
+          "Der neue Pausenhof ist fertig, morgen ist die Einweihung! Vorher prüfst du, was bei Extremwerten und Gleichungen schon sitzt, und übst, was noch wackelt.",
+        material: ZEUG,
+        lehrer: {
+          buch: "S. 45 bis 49 und S. 89 bis 91",
+          heft: "S. 17 bis 22 und S. 39 bis 44",
+          bett: "Tests: Gleichungen umformen (QRB1J), allgemeingültig oder nicht lösbar (1L4V)",
+        },
+        schritte: [
+          {
+            art: "test",
+            titel: "Sitzt alles?",
+            min: 18,
+            info: "Zehn Aufgaben, jede nur einmal. Danach weißt du, was schon sitzt und was du noch üben kannst.",
+            themen: [
+              ["Extremwert in der Tabelle", "t8-tabelle", 1],
+              ["Extremwert im Term", "t8-scheitel", 1],
+              ["Quadratisch ergänzen", "t8-ergaenz", 1],
+              ["Zuerst ausklammern", "t8-ergaenz2", 0],
+              ["Größte Fläche", "t8-zaun", 0],
+              ["Variable auf beiden Seiten", "t8-gleichung", 0],
+              ["Eine, keine oder jede Zahl", "t8-menge", 1],
+              ["Gleichungen mit Klammern", "t8-glklammer", 0],
+              ["Vom Satz zum Term", "t8-satz", 1],
+              ["Zahlenrätsel", "t8-raetsel", 0],
+            ],
+          },
+          {
+            art: "zirkel",
+            titel: "Übungszirkel",
+            min: 25,
+            info: "Fang mit dem an, was im Test noch nicht geklappt hat. Jede geschaffte Stufe bringt einen Stern.",
+            gruppen: [
+              [
+                "Extremwerte",
+                ["t8-tabelle", "t8-scheitel", "t8-ergaenz", "t8-ergaenz2", "t8-zaun", "t8-aendern"],
+              ],
+              ["Gleichungen", ["t8-einfach", "t8-gleichung", "t8-menge", "t8-glklammer"]],
+              ["Textaufgaben", ["t8-satz", "t8-raetsel", "t8-figur", "t8-alltag"]],
+            ],
+          },
+          {
+            art: "blatt",
+            wort: "Rechne im Heft",
+            titel: "Die Einweihung",
+            zusatz: "Hausaufgabe",
+            hilfe: [
+              "Zu c): Rechne links mit der binomischen Formel, dann fällt x² weg.",
+              "Zu d): Nenn die Zahl der Stühle an einer Tafel x. Schreib für beide Möglichkeiten einen Term auf.",
+            ],
+            text: [
+              "<b>a)</b> Bestimme den Extremwert: T(x) = x² − 14x + 50",
+              "<b>b)</b> Löse: 5(x − 2) = 3x + 8 &emsp; <b>c)</b> Löse: (x + 1)² = x² − 9",
+              "<b>d)</b> Für die Feier stehen 3 Tafeln mit gleich vielen Stühlen und 10 einzelne Stühle bereit. Mit 2 solchen Tafeln und 28 einzelnen Stühlen wären es genauso viele. Wie viele Stühle stehen an einer Tafel?",
+            ],
+            kontrolle: { frage: "Wie viele Stühle stehen an einer Tafel?", code: "18" },
+            loesung:
+              "<p><b>a)</b> (x − 7)² + 1, also T<sub>min</sub> = 1 für x = 7 &ensp; <b>b)</b> 5x − 10 = 3x + 8, L = {9}</p><p><b>c)</b> 2x + 1 = −9, L = {−5} &ensp; <b>d)</b> 3x + 10 = 2x + 28, es sind 18 Stühle</p>",
+          },
+        ],
+      },
     ],
   };
 

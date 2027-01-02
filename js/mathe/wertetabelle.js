@@ -30,10 +30,10 @@ const WERTE = (() => {
     const oben = o.oben ?? Math.max(0, ...W) + 1;
     const { breite = 360, hoehe = 280 } = o;
     const ux = Math.min(44, (breite - 30) / (bis - von + 0.8));
-    const uy = Math.min(ux, (hoehe - 28) / (oben - unten + 0.5));
-    const [B, H] = [Math.round((bis - von + 0.8) * ux + 30), Math.round((oben - unten + 0.5) * uy + 28)];
-    const px = x => r1(18 + (x - von) * ux);
-    const py = y => r1(12 + (oben + 0.5 - y) * uy);
+    const uy = Math.min(ux, (hoehe - 46) / (oben - unten + 0.5));
+    const [B, H] = [Math.round((bis - von + 0.8) * ux + 32), Math.round((oben - unten + 0.5) * uy + 46)];
+    const px = x => r1(20 + (x - von) * ux);
+    const py = y => r1(28 + (oben + 0.5 - y) * uy);
     const yk = o.yk || (uy > 16 ? 1 : uy > 9 ? 2 : 5);
     let h = "";
     for (let x = Math.ceil(von); x <= bis; x++)
@@ -45,10 +45,14 @@ const WERTE = (() => {
     h += `<path d="M${px(von)} ${py(0)}H${px(bis) + ux * 0.6}" class="mw-achse"/>${spitze(r1(px(bis) + ux * 0.6), py(0), [7, 0])}`;
     h += `<path d="M${px(0)} ${py(unten)}V${py(oben) - 9}" class="mw-achse"/>${spitze(px(0), py(oben) - 9, [0, -7])}`;
     const t = (x, y, s, k = "") =>
-      `<text x="${r1(x)}" y="${r1(y)}" font-size="13.5" class="mg-t ${k}">${s}</text>`;
-    for (let x = Math.ceil(von); x <= bis; x++) if (x) h += t(px(x), py(0) + 16, de(x));
-    for (let y = Math.ceil(unten / yk) * yk; y <= oben; y += yk) if (y) h += t(px(0) - 12, py(y) + 5, de(y));
-    h += t(px(bis) + ux * 0.6, py(0) + 17, "x") + t(px(0) + 14, py(oben) - 2, o.name || "T(x)", "mw-links");
+      `<text x="${r1(x)}" y="${r1(y)}" font-size="15" class="mg-t ${k}">${s}</text>`;
+    // Zeigt ein Pfeil nach unten, steht die Zahl über der Achse
+    for (let x = Math.ceil(von); x <= bis; x++)
+      if (x) h += t(px(x), py(0) + (W[X.indexOf(x)] < 0 && !o.offen?.(x) ? -7 : 18), de(x));
+    for (let y = Math.ceil(unten / yk) * yk; y <= oben; y += yk) if (y) h += t(px(0) - 13, py(y) + 5, de(y));
+    h +=
+      t(px(bis) + ux * 0.6, py(0) + 18, "x") +
+      t(Math.max(4, px(0) - 14), py(oben) - 15, o.name || "T(x)", "mw-links");
     if (o.kurve) {
       const P = [];
       for (let i = 0; i <= 120; i++) {
