@@ -16,6 +16,7 @@
 | `mathe-hoch.css` | Hochzahlen, das Antwortfeld mit Basis und Exponent und die Werkstätten zu den Potenzen |
 | `mathe-kombi.css` | Baumdiagramme, Flaggen am Mast, das Zahlenschloss und die übrigen Bilder zum Zählen von Möglichkeiten |
 | `mathe-teiler.css` | Mangos in Kisten, die Hundertertafel, Ziffernkarten, Leuchttürme, Seile und Steine mit Primzahlen |
+| `mathe-jahrgangsstufentest.css` | Seite „Jahrgangsstufentest“: Notenschlüssel, echte Tests, Erklärungen, Determinanten und große Rechnungen in den Übungen |
 | `mathe-zaehlwerk.css` | Seite „Zählwerk drucken“ für Lehrkräfte |
 | `tippen.css` | Tippberg in Modul 1.1 und Tipptest |
 | `bloecke.css` | Modul 1.2: Blockwerkstatt, Ardubot-Führerschein, Seite „Ardubots vorbereiten“ |

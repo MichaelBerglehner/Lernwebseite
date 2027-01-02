@@ -9,6 +9,7 @@ Diese Programme bedienen die Webseite automatisch und melden, wenn etwas nicht s
 | `text-im-kasten.py` | Ragt irgendwo ein Wort über den Rand seines Kastens? Sechs Größen, mit `NUR=i18` davor nur dieses Modul |
 | `mathe-uebungen.js` | rechnet die Übungen mit drei Stufen in Mathematik nach, jede Stufe 3000 Mal mit eigenem Rechenweg. Dauert Sekunden: `node tests/mathe-uebungen.js` |
 | `mathe-5-nat.py` | Mathematik, Klasse 5, „Natürliche Zahlen“: spielt alle fertigen Kacheln durch, zuerst mit Fehlern, dann richtig. Dazu Seekarte, Sterne und Merken. Mit Zahlen dahinter nur diese Kacheln, mit `1024x690` in dieser Bildschirmgröße, mit `bilder` gibt es Bilder. |
+| `mathe-jahrgangsstufentest.py` | Seite „Jahrgangsstufentest“: alle echten Tests mit Punkten, Noten, Erklärungen, Videofenster und Merken, dazu jede Übungsaufgabe mit falscher und richtiger Antwort. Mit `tests`, `ueben` oder Zahlen dahinter nur dieser Teil, mit `1024x690` in dieser Bildschirmgröße. |
 | `pruefungstraining.py` | Üben für die Abschlussprüfungen: jede Auswahl und jede Aufgabe mit falscher und richtiger Antwort, dazu Hilfen und Fahnen |
 | `pruefung-it-bedienen.py` | Python, Netzwerk, Datenbank und Excel-Formeln im IT-Training |
 | `loesungsvideos.py` | alle Fenster mit Lösungsvideos, alle Knöpfe und Links |

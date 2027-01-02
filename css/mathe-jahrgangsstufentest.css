@@ -1,0 +1,373 @@
+/* Jahrgangsstufentest (jahrgangsstufentest.html). Aufbau und Fenster kommen von den Abschlussprüfungen
+   (pruefungen.css, auswahl.css), hier stehen nur die Farben und was es dort nicht gibt. */
+
+.jst {
+  --hell: #d3e9f1;
+}
+
+.jst .termin,
+.jst .p-weg li::before,
+.jst .a-links {
+  background: var(--hell);
+}
+
+.jst .p-jahre a:hover,
+.jst .k-wahl button:hover {
+  background: #e9f4f8;
+}
+
+.jst .p-jahre a[aria-current]:hover {
+  background: var(--fach);
+}
+
+.jst .k-wahl button[aria-pressed="true"] {
+  background: var(--hell);
+}
+
+/* Solange nur der Monat feststeht, steht „Ende“ im Kalender */
+.jst .kalender .monatsende {
+  font-size: 42px;
+  padding-top: 20px;
+  padding-bottom: 8px;
+}
+
+/* Notenschlüssel: so breit wie die Zahl der Punkte */
+.jst .zeitband div {
+  min-width: 0;
+  padding: 9px 6px;
+  text-align: center;
+  background: #a3271c;
+}
+
+.jst .zeitband div:nth-child(2) {
+  background: #a8480f;
+}
+
+.jst .zeitband div:nth-child(3) {
+  background: #84650a;
+}
+
+.jst .zeitband div:nth-child(4) {
+  background: #5b7410;
+}
+
+.jst .zeitband div:nth-child(5) {
+  background: #2f7a33;
+}
+
+.jst .zeitband div:nth-child(6) {
+  background: #1b6b3a;
+}
+
+.j-band {
+  margin-top: 6px;
+  font-size: 15px;
+}
+
+/* Jahre: unter der Zahl steht, wie viele Punkte es waren */
+.jst .p-jahre a {
+  flex-direction: column;
+  line-height: 1.15;
+}
+
+.jst .p-jahre small {
+  font-size: 13px;
+}
+
+.jst .p-jahre div:first-child {
+  flex: 0 1 430px;
+}
+
+.jst .p-jahre div:last-child {
+  flex: 0 1 186px;
+}
+
+/* Echter Test: links rechnen und vergleichen, rechts erklären lassen */
+.j-weg small {
+  font-size: 15px;
+}
+
+.j-sag {
+  margin-bottom: 12px;
+  max-width: 62ch;
+}
+
+.j-seiten {
+  display: grid;
+  gap: 10px;
+}
+
+.j-seite {
+  display: grid;
+  grid-template-columns: 124px minmax(0, 1fr);
+  gap: 6px 14px;
+  align-items: start;
+}
+
+.p-weg .j-seite > b {
+  margin: 0;
+  line-height: 46px;
+}
+
+.j-seite p {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.j-seite p button {
+  position: relative;
+  min-width: 48px;
+  min-height: 46px;
+  padding: 4px 8px;
+  border: 2px solid var(--ink);
+  border-radius: 10px;
+  background: #fff;
+  color: var(--ink);
+  font-weight: 700;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.j-seite p button:hover {
+  background: #e9f4f8;
+}
+
+.j-seite p .grau {
+  border: 2px dashed #7b868b;
+  background: #eef0f1;
+  color: #566066;
+  font-weight: 500;
+}
+
+/* Hat nicht gestimmt: rotes Kreuz an der Ecke */
+.j-seite p [aria-pressed="true"] {
+  background: #ffdcd6;
+}
+
+.j-seite p [aria-pressed="true"]::after {
+  content: "";
+  position: absolute;
+  top: -8px;
+  right: -8px;
+  width: 20px;
+  height: 20px;
+  border: 2px solid var(--ink);
+  border-radius: 50%;
+  background:
+    linear-gradient(45deg, transparent 42%, #fff 42% 58%, transparent 58%),
+    linear-gradient(-45deg, transparent 42%, #fff 42% 58%, transparent 58%),
+    #c5281c;
+}
+
+.j-seite p .dran {
+  box-shadow: 0 0 0 3px var(--fach);
+}
+
+.j-film {
+  justify-self: start;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 46px;
+  padding: 6px 14px 6px 10px;
+  border: 2.5px solid var(--ink);
+  border-radius: 10px;
+  background: #ffd21f;
+  color: var(--ink);
+  font-weight: 700;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.j-film:hover {
+  background: #ffe77a;
+}
+
+.j-film .play {
+  width: 16px;
+  height: 16px;
+  flex: none;
+  fill: currentColor;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linejoin: round;
+}
+
+.j-karte {
+  margin-bottom: 8px;
+  padding: 16px 20px 18px;
+  border-radius: 14px;
+  background: var(--hell);
+}
+
+.j-karte h4 {
+  margin: 0 0 6px;
+  font-size: 20px;
+}
+
+.j-karte h4 span {
+  font-weight: 500;
+  font-size: 17px;
+  margin-left: 8px;
+}
+
+.j-karte p {
+  max-width: 68ch;
+  line-height: 1.6;
+}
+
+.j-tun {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.j-doch {
+  min-height: 44px;
+  padding: 4px 10px;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  font-weight: 500;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.j-bilanz {
+  margin-top: 16px;
+}
+
+.p-weg .j-bilanz b {
+  display: inline;
+}
+
+.p-weg .j-bilanz a small {
+  display: inline;
+  margin: 0;
+  font-weight: 500;
+}
+
+.j-bilanz label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  margin-top: 8px;
+  cursor: pointer;
+}
+
+.j-bilanz input {
+  width: 20px;
+  height: 20px;
+  accent-color: var(--fach);
+}
+
+@media (min-width: 900px) {
+  .j-weg {
+    grid-template: auto 1fr / 270px minmax(0, 1fr);
+    gap: 18px 34px;
+  }
+  .j-weg li:nth-child(3) {
+    grid-area: 1/2/3/3;
+  }
+  .j-weg li:nth-child(2)::after {
+    display: none;
+  }
+}
+
+@media (max-width: 760px) {
+  .jst .kalender .monatsende {
+    font-size: 28px;
+    padding-top: 14px;
+    padding-bottom: 6px;
+  }
+  .jst .zeitband {
+    flex-wrap: nowrap;
+  }
+  .jst .zeitband div {
+    flex: 1 1 0 !important;
+    padding: 7px 2px;
+    font-size: 13px;
+    white-space: nowrap;
+  }
+}
+
+@media (max-width: 560px) {
+  .j-seite {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .p-weg .j-seite > b {
+    line-height: 1.3;
+  }
+  .j-karte {
+    padding: 14px;
+  }
+}
+
+/* Zwei kleine Knöpfe unter „Los geht’s“ */
+.a-knoepfe > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6em;
+}
+
+.a-film::before {
+  -webkit-mask-image: url(../bilder/pruefung/film.svg);
+  mask-image: url(../bilder/pruefung/film.svg);
+}
+
+/* Determinante: vier Zahlen zwischen zwei Strichen */
+.det {
+  display: inline-grid;
+  grid-template-columns: auto auto;
+  gap: 0 0.7em;
+  vertical-align: middle;
+  text-align: center;
+  line-height: 1.18;
+  font-size: 0.9em;
+  margin: 0 0.12em;
+  padding: 0.05em 0.35em;
+  border: solid currentColor;
+  border-width: 0 0.1em;
+}
+
+.det i {
+  font-style: normal;
+}
+
+/* Rechnung in der Frage: groß in einer eigenen Zeile */
+.j-rechnung {
+  display: block;
+  margin: 0.45em 0 0.2em;
+  font-size: 1.5em;
+  line-height: 1.5;
+}
+
+@media (max-width: 560px) {
+  .j-rechnung {
+    font-size: 1.2em;
+  }
+}
+
+.antwort .j-rechnung,
+details .j-rechnung {
+  font-size: 1.15em;
+}
+
+/* Große Klammer um einen Bruch */
+.j-kl {
+  font-weight: 400;
+  font-size: 1.75em;
+  line-height: 0;
+  vertical-align: -0.16em;
+}
+
+/* Das Bild neben einer Frage darf etwas breiter sein als die Frage */
+@media (min-width: 1000px) {
+  .jst .q.zwei:not(.kurz) {
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  }
+}

@@ -19,6 +19,8 @@ gw8: {
   ],
   videos: [],
 },
+// Zweig II und III: Diese Kachel führt zur Seite jahrgangsstufentest.html, die Inhalte stehen im Ordner jahrgangsstufentest-8
+gw8b: {titel: "Jahrgangsstufentest", bild: "bilder/mathe/jst-8.svg", info: "Grundwissen aus Klasse 5 bis 7", zu: "jahrgangsstufentest.html"},
 vie8: {
   titel: "Vierecke", bild: "bilder/mathe/vie8.svg", info: "Eigenschaften von Trapez, Raute, Drachenviereck", zeichen: "α + β = 180°",
   merke: [
