@@ -1443,6 +1443,7 @@ def rechnungen(h, K):
     n = 0
     for t in texte(K):
         t = re.sub(r"<sub>2</sub>", "₂", t)
+        h.soll(not re.search(r"\d \d{3}(?!\d)", t), f"große Zahl kann umbrechen: {t[:90]}")
         t = re.sub(r"<br>", " ", re.sub(r"\[\[([^|\]]*)\|.*?\]\]", r"\1", t))
         t = re.sub(r"<[^>]*>|\{[bgp]:|\}", "", t).replace("&lt;", "<")
         t = re.sub(r"(?<=\d)\u00a0(?=\d{3})", "\u202f", t)

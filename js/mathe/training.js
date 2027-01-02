@@ -555,7 +555,7 @@ const TRAINING = (() => {
         const x = MZ.bis(U.stufen[stufe], x => x.l && kennung(x) != letzte);
         const bild =
           x.b || feld(x).bild?.(x) || (x.s ? STRAHL.bild({ ...x.s, marken: [[x.a, "hier"]] }) : "");
-        return `<b>Beispiel:</b> ${frageKurz(x)}${bild ? `<div class="ma-bild">${bild}</div>` : "<br>"}${Array.isArray(x.d) ? x.a.map(de).join(" &lt; ") + "<br>" : ""}${fest(x.l)}`;
+        return `<b>Beispiel:</b> ${fest(frageKurz(x), 20)}${bild ? `<div class="ma-bild">${bild}</div>` : "<br>"}${Array.isArray(x.d) ? x.a.map(de).join(" &lt; ") + "<br>" : ""}${fest(x.l)}`;
       });
     // Erst beim Öffnen eine Aufgabe ziehen, dann passt die Größe
     kopf();

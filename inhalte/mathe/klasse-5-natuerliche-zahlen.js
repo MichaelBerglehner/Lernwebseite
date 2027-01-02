@@ -3285,16 +3285,16 @@
             ],
             text: [
               "<b>a)</b> 0 · 385, 385 : 385, 0 : 385 und 385 · 1",
-              "<b>b)</b> 700 · 60, 45 · 1000, 4200 : 70 und 96 000 : 800",
+              "<b>b)</b> 700 · 60, 45 · 1000, 4200 : 70 und 96 000 : 800",
               "<b>c)</b> Erkläre in einem Satz, warum man 5 : 0 nicht ausrechnen kann.",
               "<b>d)</b> Wie viele Sekunden hat eine Stunde?",
             ],
             kontrolle: {
-              frage: "Zähle die Ergebnisse von 4200 : 70 und 96 000 : 800 zusammen:",
+              frage: "Zähle die Ergebnisse von 4200 : 70 und 96 000 : 800 zusammen:",
               code: "180",
             },
             loesung:
-              "<p><b>a)</b> 0, 1, 0 und 385</p><p><b>b)</b> 42 000, 45 000, 60 und 120</p><p><b>c)</b> Zum Beispiel: Keine Zahl mal 0 ergibt 5.</p><p><b>d)</b> 60 · 60 = 3600 Sekunden</p>",
+              "<p><b>a)</b> 0, 1, 0 und 385</p><p><b>b)</b> 42 000, 45 000, 60 und 120</p><p><b>c)</b> Zum Beispiel: Keine Zahl mal 0 ergibt 5.</p><p><b>d)</b> 60 · 60 = 3600 Sekunden</p>",
           },
         ],
       },
@@ -3342,7 +3342,7 @@
                   {
                     bild: `<div class="ma-zweigitter">${PUNKT.malbild(326, 47)}${PUNKT.malbild(143, 205)}</div>`,
                   },
-                  { bsp: ["Überschlag: 326 · 47 ≈ 300 · 50 = [[15 000|1500]]"] },
+                  { bsp: ["Überschlag: 326 · 47 ≈ 300 · 50 = [[15 000|1500]]"] },
                 ],
               },
               {
@@ -3413,7 +3413,7 @@
                   code: "1428",
                 },
                 loesung:
-                  "<p><b>a)</b> 888 <b>b)</b> 22 848 <b>c)</b> 142 645</p><p><b>d)</b> Er hat 45 + 90 gerechnet. Die 45 sind aber Zehner, also 450 + 90 = 540.</p>",
+                  "<p><b>a)</b> 888 <b>b)</b> 22 848 <b>c)</b> 142 645</p><p><b>d)</b> Er hat 45 + 90 gerechnet. Die 45 sind aber Zehner, also 450 + 90 = 540.</p>",
               },
             ],
           },
@@ -3655,14 +3655,14 @@
                     f: "Und wie viele Sekunden hat ein ganzer Tag?",
                     a: 86400,
                     h: "Ein Tag hat 24 Stunden. Rechne 3600 · 24 schriftlich.",
-                    l: "3600 · 24 = 86 400",
+                    l: "3600 · 24 = 86 400",
                   },
                   {
-                    f: "Wie viele ganze Tage stecken in 1 000 000 Sekunden?",
+                    f: "Wie viele ganze Tage stecken in 1 000 000 Sekunden?",
                     a: 11,
-                    h: "Probier es mit der Probe: Wie viel ist 10 · 86 400, wie viel 11 · 86 400, wie viel 12 · 86 400?",
-                    x: [[12, "12 · 86 400 = 1 036 800. Das ist schon ein bisschen zu viel."]],
-                    l: "11 · 86 400 = 950 400 passt noch, 12 · 86 400 = 1 036 800 ist zu viel.",
+                    h: "Probier es mit der Probe: Wie viel ist 10 · 86 400, wie viel 11 · 86 400, wie viel 12 · 86 400?",
+                    x: [[12, "12 · 86 400 = 1 036 800. Das ist schon ein bisschen zu viel."]],
+                    l: "11 · 86 400 = 950 400 passt noch, 12 · 86 400 = 1 036 800 ist zu viel.",
                   },
                 ],
                 ende: [
@@ -3788,23 +3788,23 @@
                 zusatz: "Für Schnelle",
                 info: "Ein Trick, mit dem du zu Hause alle verblüffst.",
                 wer: "alba",
-                sagt: "Denk dir eine dreistellige Zahl und schreib sie zweimal hintereinander, zum Beispiel <b>350 350</b>. Die teile ich dreimal, und nie bleibt ein Rest!",
+                sagt: "Denk dir eine dreistellige Zahl und schreib sie zweimal hintereinander, zum Beispiel <b>350 350</b>. Die teile ich dreimal, und nie bleibt ein Rest!",
                 kette: [
                   {
-                    f: "350 350 : 7",
+                    f: "350 350 : 7",
                     art: "geteilt",
                     z: [350350, 7],
                     a: 50050,
                     h: "Fang mit der 35 an. Und vergiss die Nullen im Ergebnis nicht.",
-                    l: "350 350 : 7 = 50 050",
+                    l: "350 350 : 7 = 50 050",
                   },
                   {
-                    f: "50 050 : 11",
+                    f: "50 050 : 11",
                     art: "geteilt",
                     z: [50050, 11],
                     a: 4550,
                     h: "Die 11 passt 4-mal in die 50.",
-                    l: "50 050 : 11 = 4550",
+                    l: "50 050 : 11 = 4550",
                   },
                   {
                     f: "4550 : 13",
@@ -3817,7 +3817,7 @@
                 ],
                 ende: [
                   "alba-jubelt",
-                  "Die 350 ist wieder da! Das Geheimnis: 7 · 11 · 13 = <b>1001</b>, und 350 · 1001 = 350 350. Probier es mit deiner eigenen Zahl.",
+                  "Die 350 ist wieder da! Das Geheimnis: 7 · 11 · 13 = <b>1001</b>, und 350 · 1001 = 350 350. Probier es mit deiner eigenen Zahl.",
                 ],
               },
               {
@@ -3982,7 +3982,7 @@
                 a: 2,
                 h: "Jede Null braucht ein Paar 2 · 5. In welchen Zahlen von 1 bis 10 steckt eine 5?",
                 x: [[1, "Denk auch an die 10 selbst."]],
-                l: "Eine 5 steckt in der 5 und in der 10, das gibt zwei Nullen. Ausgerechnet sind es 3 628 800.",
+                l: "Eine 5 steckt in der 5 und in der 10, das gibt zwei Nullen. Ausgerechnet sind es 3 628 800.",
               },
               {
                 f: "Und 1 · 2 · 3 · … · 20?",
@@ -4376,14 +4376,14 @@
                 f: "Und an einem ganzen Tag?",
                 a: 115200,
                 h: "Ein Tag hat 24 Stunden. Rechne 4800 · 24 schriftlich.",
-                l: "4800 · 24 = 115 200",
+                l: "4800 · 24 = 115 200",
               },
               {
                 f: "An welchem Tag schlägt es zum millionsten Mal?",
                 w: ["am 5. Tag", "am 9. Tag", "am 20. Tag", "am 100. Tag"],
                 a: 1,
-                h: "Überschlage: Wie oft passen 115 200 in 1 000 000?",
-                l: "Nach 8 Tagen sind es 921 600 Schläge, nach 9 Tagen schon 1 036 800.",
+                h: "Überschlage: Wie oft passen 115 200 in 1 000 000?",
+                l: "Nach 8 Tagen sind es 921 600 Schläge, nach 9 Tagen schon 1 036 800.",
               },
             ],
             ende: [
@@ -4525,7 +4525,7 @@
             ],
             kontrolle: { frage: "Zähle deine Ergebnisse aus b), c) und e) zusammen:", code: "384" },
             loesung:
-              "<p><b>a)</b> 128 326 <b>b)</b> 306</p><p><b>c)</b> 90 − 4 · 18 : 3 = 90 − 24 = 66</p><p><b>d)</b> 100 · 19 = 1900 und 7 · 100 = 700 <b>e)</b> (200 − 56) : 12 = 12</p><p><b>f)</b> 28 · 35 = 980, und 980 − 967 = 13 Stühle</p>",
+              "<p><b>a)</b> 128 326 <b>b)</b> 306</p><p><b>c)</b> 90 − 4 · 18 : 3 = 90 − 24 = 66</p><p><b>d)</b> 100 · 19 = 1900 und 7 · 100 = 700 <b>e)</b> (200 − 56) : 12 = 12</p><p><b>f)</b> 28 · 35 = 980, und 980 − 967 = 13 Stühle</p>",
           },
         ],
       },

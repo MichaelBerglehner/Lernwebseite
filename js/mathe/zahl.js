@@ -87,14 +87,19 @@ const MZ = (() => {
     ["Bio", "Billionen"],
   ];
 
-  // Kurze Rechnungen wie 4 · 17 · 25 bleiben in einer Zeile, längere dürfen umbrechen. In der Frage ist mehr Platz:
-  // bis = 20. Auch eine Einheit wie in 100 € bleibt bei ihrer Zahl
+  // Was beim Umbrechen zusammenbleibt: große Zahlen wie 15 000, Zahl und Einheit wie 100 € und kurze Rechnungen wie
+  // 4 · 17 · 25. Längere Rechnungen dürfen umbrechen. In der Frage ist mehr Platz: bis = 20
   const fest = (t, bis = 12) =>
-    String(t)
-      .replace(/[([]*\d[\d\u00a0]*[)\]]*(?: [+−·:] [([]*\d[\d\u00a0]*[)\]]*)+/g, r =>
-        r.length <= bis ? r.replace(/ /g, "\u00a0") : r,
-      )
-      .replace(/(\d) (?=(?:€|km|cm|m|kg|g|l|Uhr)(?![\wäöü]))/g, "$1\u00a0");
+    String(t).replace(/<[^>]*>|[^<]+/g, x =>
+      x[0] == "<"
+        ? x
+        : x
+            .replace(/(\d) (?=\d{3}(?!\d))/g, "$1\u00a0")
+            .replace(/[([]*\d[\d\u00a0]*[)\]]*(?: [+−·:] [([]*\d[\d\u00a0]*[)\]]*)+/g, r =>
+              r.length <= bis ? r.replace(/ /g, "\u00a0") : r,
+            )
+            .replace(/(\d) (?=(?:€|km|cm|m|kg|g|l|Uhr)(?![\wäöü]))/g, "$1\u00a0"),
+    );
 
   const ziffer = (n, s) => Math.floor(n / 10 ** s) % 10; // s = 0 sind die Einer
   const quer = n => [...String(n)].reduce((s, c) => s + +c, 0);
