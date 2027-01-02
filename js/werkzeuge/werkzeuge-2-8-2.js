@@ -373,9 +373,11 @@ const PALASTSPIELE = (() => {
         zeig();
         P.neu();
       };
+      // Ein Bild schiebt die anderen vor sich her, damit man sich nie festfährt
       const setz = (i, x) => {
-        const [l, rr] = [i ? X[i - 1] : A, i < N - 1 ? X[i + 1] : E];
-        X[i] = Math.round(Math.max(l + 8, Math.min(rr - 8, x)));
+        const L = 14;
+        X[i] = Math.round(Math.max(A + L * (i + 1), Math.min(E - L * (N - i), x)));
+        X = X.map((v, j) => (j < i ? Math.min(v, X[i] - L * (i - j)) : Math.max(v, X[i] + L * (j - i))));
         zeig();
       };
       let zug = null;
@@ -515,14 +517,19 @@ const PALASTSPIELE = (() => {
         });
       };
       neu();
+      // Die beste Lage, für die Lösung und für die Tests
+      el.lage = () => {
+        let [bestes, lage] = [1e9];
+        for (let x = 0; x < R().bilder - 2; x++)
+          for (let y = x + (R().mind || 8) - 1; y < R().bilder; y++) {
+            const f = sprung(x, y) + (y - x) / 1e4 + x / 1e5; // bei Gleichstand früh und kurz
+            if (f < bestes) [bestes, lage] = [f, [x, y]];
+          }
+        return lage;
+      };
       el.loese = () => {
         for (let s = 0; s < d.runden.length; s++) {
-          let bestes = 1e9;
-          for (let x = 0; x < R().bilder - 2; x++)
-            for (let y = x + (R().mind || 8) - 1; y < R().bilder; y++) {
-              const f = sprung(x, y) + (y - x) / 1e4 + x / 1e5; // bei Gleichstand früh und kurz
-              if (f < bestes) [bestes, a, b] = [f, x, y];
-            }
+          [a, b] = el.lage();
           zeig();
           q(".fw-los").click();
           q(".sp-fuss .weiter")?.click();
@@ -652,7 +659,7 @@ const PALASTSPIELE = (() => {
     bau(el, d, gut, k) {
       const S = d.stellen;
       const da = new Set();
-      el.innerHTML = `<div class="fw-set"><div class="fw-bild"><img src="${d.bild}" alt="${d.alt}">${S.map(([x, y, r], i) => `<button type="button" data-i="${i}" style="--x:${x / 8}%;--y:${y / 4.5}%;--r:${r / 4}%" aria-label="Stelle ${i + 1}"></button>`).join("")}</div><ol class="fw-funde">${S.map(() => "<li>…</li>").join("")}</ol></div>${k.fuss(S.length, "Tippe im Bild auf alles, was den Film verdirbt.")}`;
+      el.innerHTML = `<div class="fw-set"><div class="fw-bild"><img src="${d.bild}" alt="${d.alt}">${S.map(([x, y, r], i) => `<button type="button" data-i="${i}" style="--x:${x / 8}%;--y:${y / 4.5}%;--r:${r / 4}%;z-index:${Math.round(200 - r)}" aria-label="Stelle ${i + 1}"></button>`).join("")}</div><ol class="fw-funde">${S.map(() => "<li>…</li>").join("")}</ol></div>${k.fuss(S.length, "Tippe im Bild auf alles, was den Film verdirbt.")}`;
       el.querySelector(".fw-bild").onclick = e => {
         const b = e.target.closest("[data-i]");
         if (!b) return da.size < S.length && k.melde("Dort ist alles in Ordnung.", "nein");

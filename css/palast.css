@@ -224,7 +224,11 @@
   line-height: 1.15;
 }
 .as-tafel:not(:has(img)) {
+  grid-template-rows: auto;
   align-content: center;
+}
+.as-premiere .as-tafel:not(:has(img)) p {
+  grid-row: 1;
 }
 .as-links,
 .as-rechts {
@@ -769,6 +773,12 @@
   grid-template-columns: minmax(0, 2.6fr) minmax(0, 1fr);
   gap: 16px;
   align-items: start;
+}
+/* Die Meldung ist mal kurz, mal lang. Mit festem Platz rutscht das Bild nicht */
+.fw-set ~ .sp-fuss .satz {
+  box-sizing: border-box;
+  min-height: 5.2em;
+  padding: 5px 13px;
 }
 .fw-bild {
   position: relative;

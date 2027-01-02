@@ -781,8 +781,13 @@
         const E = gewaehlt();
         const k = TWEEN.wert(E, w.t);
         if (a == "mund" || a == "zu") hierher(E, { pose: { ...k.pose, [a]: x } });
-        else if (w.fest && (a == "b" || a == "h"))
-          hierher(E, a == "b" ? { b: x, h: grenze((k.b * k.h) / x) } : { h: x, b: grenze((k.b * k.h) / x) }); // prettier-ignore
+        else if (w.fest && a == "b") hierher(E, { b: x, h: grenze((k.b * k.h) / x) });
+        else if (w.fest && a == "h") {
+          // Wie am Griff: Die Unterkante bleibt stehen, damit ein platter Ball auf dem Boden liegt
+          const s = (k.h - x) * kasten(E, k)[3];
+          const r = (k.w * Math.PI) / 180;
+          hierher(E, { h: x, b: grenze((k.b * k.h) / x), x: +(k.x - Math.sin(r) * s).toFixed(2), y: +(k.y + Math.cos(r) * s).toFixed(2) }); // prettier-ignore
+        }
         else hierher(E, { [a]: x });
       }, a + w.wahl);
     });
