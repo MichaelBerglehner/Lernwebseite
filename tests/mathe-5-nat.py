@@ -39,6 +39,11 @@ PASST = """was => {
     if (e.scrollHeight > e.clientHeight + 1) m.push(`${name} ragt ${e.scrollHeight - e.clientHeight} px hinaus`);
     else if (z < (was == "Lösung" ? 0.74 : 0.79)) m.push(`${name} ist klein: ${z.toFixed(2)}`);
   }
+  // Rechnungen in Kästchen: keine Ziffer steht neben dem Gitter
+  for (const r of document.querySelectorAll(".folie:not([hidden]) .ma-punktrechnung")) {
+    const R = r.getBoundingClientRect();
+    if ([...r.children].some(k => { const K = k.getBoundingClientRect(); return K.right > R.right + 2 || K.left < R.left - 2; })) m.push("Ziffer neben den Kästchen");
+  }
   // Im Hefteintrag zum Dualsystem steht, wie man eine Dualzahl vorliest: eins, null, null, eins
   const t = document.querySelector(".folie:not([hidden])").innerText.replace(/Lies: [a-z, ]+/, "");
   const x = t.match(/undefined|NaN|\\[object|null/);
@@ -131,7 +136,7 @@ ANTWORTE = """([falsch]) => {
   if (art == "mal" || art == "geteilt") (SCHRITTE)(e, t.z, art, falsch);
   if (art == "mauer" || art == "kreuz") { I.forEach((i, j) => (i.value = +i.dataset.a + (j ? 0 : d))); pruefe(); }
   if (art == "klammer") {
-    (falsch ? [0, 1] : t.k).forEach(k => e.querySelector(`[data-k="${k}"]`).click());
+    (!falsch ? t.k : t.k == "0,1" ? [1, 2] : [0, 1]).forEach(k => e.querySelector(`[data-k="${k}"]`).click());
     pruefe();
   }
   if (art == "strahl") { e.griff.setze(falsch ? (t.a == t.s.bis ? t.s.von : t.s.bis) : t.a); pruefe(); }
@@ -1143,6 +1148,9 @@ def vierer(h, s):
         for k in klammer or ():
             h.klick(f"[data-k='{k}']")
         n = h.text(".ma-vierer > b:last-child")
+        # Auch unterwegs wird mitgezählt. Ab fünf Zahlen darf man aufhören
+        da = h.g.locator(F + ".ma-funde .da").count()
+        h.soll((h.g.locator(F + ".ma-weiter").count() == 1) == (da >= 5), f"{da} Zahlen gefunden: falscher Knopf")
         if klammer:
             h.klick("[data-k='0']")  # Klammer wieder weg
         return n
@@ -1152,7 +1160,6 @@ def vierer(h, s):
     h.schau("geht nicht auf")
     for o, k, n in (("−+−", None, "0"), (":·:", None, "1"), (":+:", None, "2"), ("++:", (0, 2), "3")):
         h.soll(setze(o, k) == n, f"{o} {k}: nicht {n}")
-    h.soll(h.g.locator(F + ".ma-weiter").count() == 0, "zu früh fertig")
     h.schau("vier Zahlen")
     h.klick("[data-k='3']")
     h.soll("zweite Vier" in h.text(".ma-echo"), "halbe Klammer: kein Hinweis")

@@ -43,7 +43,7 @@
 }
 
 /* Unbekannte Ziffer */
-.ma-punktrechnung > .loch {
+.ma-punktrechnung > .ma-fragefeld {
   margin: 3px;
   border: 2px solid var(--ink);
   border-radius: 7px;
@@ -458,9 +458,15 @@
 }
 
 .ma-nebenan > .ma-schilder {
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
+  align-content: start;
+  justify-content: start;
   gap: 10px;
+}
+
+.ma-schilder .ma-schild {
+  justify-self: stretch;
+  justify-content: space-between;
 }
 
 /* Ein Schein und drei Münzen */
@@ -541,7 +547,7 @@
   background: #fffdf5;
 }
 
-.ma-kacheln .rot {
+.ma-kacheln .ma-rot {
   background: #ee7468;
 }
 
@@ -551,7 +557,7 @@
   line-height: 1.6;
 }
 
-.ma-kachelrechnung .rot {
+.ma-kachelrechnung .ma-rot {
   color: #b3261a;
 }
 

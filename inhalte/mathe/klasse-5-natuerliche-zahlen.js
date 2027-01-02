@@ -3451,8 +3451,8 @@
                     f: "Überschlage mit 20 · 10. Kann 96 stimmen?",
                     b: PUNKT.malbild(24, 13, {
                       falsch: [
-                        [24, 5],
-                        [72, 5],
+                        [24, 4],
+                        [72, 4],
                       ],
                       erg: 96,
                     }),
@@ -3470,8 +3470,8 @@
                     f: "Was ist passiert?",
                     b: PUNKT.malbild(24, 13, {
                       falsch: [
-                        [24, 5],
-                        [72, 5],
+                        [24, 4],
+                        [72, 4],
                       ],
                       erg: 96,
                     }),

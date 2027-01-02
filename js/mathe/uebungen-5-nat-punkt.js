@@ -888,7 +888,7 @@
       [
         [
           `Deka packt ${a} Muscheln in Beutel zu je ${d}. Wie viele Beutel werden ganz voll?`,
-          `Ein Ausflug kostet ${d} €. In der Kasse sind ${a} €. Für wie viele Kinder reicht das?`,
+          `Ein Ausflug kostet ${d} € je Kind. In der Kasse sind ${a} €. Für wie viele Kinder reicht das?`,
           `Aus einem ${a} cm langen Seil schneidet Alba Stücke von ${d} cm. Wie viele Stücke bekommt sie?`,
         ],
         q,
@@ -933,7 +933,7 @@
           ...waehle([TAGE[w], ...andere]),
           kurz: true,
           h: `Nach 7 Tagen ist wieder ${TAGE[i]}. Wie viele ganze Wochen stecken in ${t} Tagen, und was bleibt übrig?`,
-          l: `${t} : 7 = ${Math.floor(t / 7)} Rest ${t % 7}. Von ${TAGE[i]} sind es noch ${t % 7} ${t % 7 == 1 ? "Tag" : "Tage"} bis ${TAGE[w]}.`,
+          l: `${t} : 7 = ${Math.floor(t / 7)} Rest ${t % 7}. Von ${TAGE[i]} ${t % 7 == 1 ? "ist es noch ein Tag" : `sind es noch ${t % 7} Tage`} bis ${TAGE[w]}.`,
         };
       },
     ],

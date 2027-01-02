@@ -87,10 +87,10 @@ const MZ = (() => {
     ["Bio", "Billionen"],
   ];
 
-  // Kurze Rechnungen wie 12 + 9 bleiben in einer Zeile, längere dürfen umbrechen. In der Frage ist mehr Platz: bis = 20
+  // Kurze Rechnungen wie 4 · 17 · 25 bleiben in einer Zeile, längere dürfen umbrechen. In der Frage ist mehr Platz: bis = 20
   const fest = (t, bis = 12) =>
     String(t).replace(/[([]*\d[\d\u00a0]*[)\]]*(?: [+−·:] [([]*\d[\d\u00a0]*[)\]]*)+/g, r =>
-      r.length <= bis && (bis > 12 || r.split(" ").length == 3) ? r.replace(/ /g, "\u00a0") : r,
+      r.length <= bis ? r.replace(/ /g, "\u00a0") : r,
     );
 
   const ziffer = (n, s) => Math.floor(n / 10 ** s) % 10; // s = 0 sind die Einer

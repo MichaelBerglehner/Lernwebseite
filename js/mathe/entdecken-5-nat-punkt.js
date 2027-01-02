@@ -115,7 +115,7 @@
         (ort, B) => {
           B.sag(
             "deka-denkt",
-            "Ich weiß noch von vorhin: <b>17 · 8 = 136</b>. Dann muss ich hier gar nicht rechnen!",
+            "Vorhin habe ich <b>17 · 8 = 136</b> ausgerechnet. Dann bin ich hier ganz schnell fertig!",
           );
           B.frage(
             {
@@ -399,7 +399,7 @@
             "Mit 10 und 20 rechnet es sich am leichtesten. Wo musst du schneiden, damit links 20 Palmen stehen?",
           );
           const S = { x: 12, y: 6 };
-          ort.innerHTML = `<p class="ma-ef">Tippe ins Feld. Dort wird geschnitten.</p><div class="ma-nebenan"><div class="ma-feldplatz"></div><div><div class="ma-schnitte"><label>Schnitt von oben <input type="range" min="1" max="${A - 1}" data-s="x"></label><label>Schnitt von links <input type="range" min="1" max="${H - 1}" data-s="y"></label></div><p class="ma-funde breit"></p><div class="ma-echo" role="status"></div></div></div>`;
+          ort.innerHTML = `<p class="ma-ef">Tippe ins Feld. Dort wird geschnitten.</p><div class="ma-nebenan"><div class="ma-feldplatz"></div><div><div class="ma-schnitte"><label>Von oben nach unten <input type="range" min="1" max="${A - 1}" data-s="x"></label><label>Von links nach rechts <input type="range" min="1" max="${H - 1}" data-s="y"></label></div><p class="ma-funde breit"></p><div class="ma-echo" role="status"></div></div></div>`;
           const P = ort.querySelector(".ma-feldplatz");
           const R = ganz(ort, "[data-s]");
           let fertig = false;
@@ -601,7 +601,7 @@
               a: 0,
               h: "Denk an das Entbündeln. Und schau, welche Ziffer neben die 1 geholt wird.",
               x: [
-                [1, "Dann hätten die Boote nicht gleich am Ende alles bekommen. Es geht ja ohne Rest auf."],
+                [1, "Am Ende ist alles verteilt, es bleibt kein Rest. Also muss er auch noch in die Boote."],
               ],
               l: "1 Hunderter und 2 Zehner sind 12 Zehner. Die reichen genau für 1 Zehner je Boot.",
             },
@@ -952,7 +952,7 @@
   /* ---------- 4.7 Rote und weiße Kacheln ---------- */
   ENTDECKEN.neu("kacheln", (el, s, gut) => {
     const kacheln = (x, n = 10, r = 6) =>
-      `<div class="ma-kacheln" style="--n:${n}" role="img" aria-label="${r} Reihen mit je ${x} roten und ${n - x} weißen Kacheln">${Array.from({ length: r * n }, (_, i) => `<i class="${i % n < x ? "rot" : ""}"></i>`).join("")}</div>`;
+      `<div class="ma-kacheln" style="--n:${n}" role="img" aria-label="${r} Reihen mit je ${x} roten und ${n - x} weißen Kacheln">${Array.from({ length: r * n }, (_, i) => `<i class="${i % n < x ? "ma-rot" : ""}"></i>`).join("")}</div>`;
     ENTDECKEN.buehne(
       el,
       [
@@ -969,7 +969,7 @@
             da.add(x);
             ort.querySelector(".ma-kachelplatz").innerHTML = kacheln(x);
             ort.querySelector(".ma-kachelrechnung").innerHTML =
-              `<b class="rot">6 · ${x}</b> + <b>6 · ${10 - x}</b><br>= ${6 * x} + ${60 - 6 * x}<br>= <b>60</b>`;
+              `<b class="ma-rot">6 · ${x}</b> + <b>6 · ${10 - x}</b><br>= ${6 * x} + ${60 - 6 * x}<br>= <b>60</b>`;
             ganz(ort, "[data-d]").forEach(k => (k.disabled = x + +k.dataset.d < 1 || x + +k.dataset.d > 9));
             if (da.size == 4) {
               B.sag("ham-denkt", "Immer <b>60</b>, egal, wo ich die Grenze hinschiebe. Ist das Zauberei?");

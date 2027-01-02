@@ -154,7 +154,7 @@ const PUNKT = (() => {
     kasten(1, V + lang(a), "·", "op") +
     (luecke
       ? ziffern(b)
-          .map((_, i) => kasten(1, V + lang(a) + 1 + i, "?", "loch"))
+          .map((_, i) => kasten(1, V + lang(a) + 1 + i, "?", "ma-fragefeld"))
           .join("")
       : zahl(1, V + lang(a) + lang(b), b)) +
     strich(1, V, V + lang(a) + lang(b));
