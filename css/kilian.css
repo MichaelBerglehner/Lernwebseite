@@ -1,0 +1,273 @@
+/* Sitz, Platz, KI!: Übersicht von Modul 2.7.3. Das gemeinsame Gerüst (Code, letzte Seite, Urkunde) steht in geschichten.css,
+   die Spiele und die Karten in den Texten stehen in kilian-werkzeuge.css, das KI-Labor in ki.css.
+   Klassen der Übersicht beginnen mit hs-. */
+
+.kilian {
+  --hell: #e2f3d3;
+  --rand: #3b7a1e;
+}
+
+/* ---------- Der Übungsplatz ----------
+   Breit 1000 x 590, am Handy 500 x 760. Jeder Platz und Kilian bringen zwei Stellen mit: --x und --y für das breite Bild,
+   --a und --b für das hohe. */
+.hs-rahmen {
+  container: wiese / inline-size;
+}
+
+.hs-szene {
+  position: relative;
+  aspect-ratio: 1000/590;
+  overflow: hidden;
+  background: #9bd06f url(../bilder/hunde/platz.svg) 50% / 100% 100% no-repeat;
+}
+
+.inhalt .hs-platz,
+.kilian .hs-platz {
+  position: absolute;
+  top: var(--y);
+  left: var(--x);
+  display: grid;
+  place-items: center;
+  width: 8.8cqw;
+  aspect-ratio: 1;
+  border: max(3px, 0.42cqw) dashed #5b4a2c;
+  border-radius: 50%;
+  background: rgb(255 250 230 / 72%);
+  color: #11181b;
+  text-decoration: none;
+  translate: -50% -50%;
+  transition: scale 0.2s;
+}
+
+.hs-platz:hover {
+  scale: 1.09;
+}
+
+.hs-platz:focus-visible {
+  outline: 4px solid #e08a00;
+  outline-offset: 2px;
+}
+
+.hs-platz img {
+  width: 112%;
+  height: 112%;
+  object-fit: contain;
+}
+
+.hs-platz b {
+  font:
+    700 max(17px, 3cqw) / 1 Poppins,
+    sans-serif;
+}
+
+.inhalt .hs-platz.da,
+.kilian .hs-platz.da {
+  border: 0;
+  background: none;
+}
+
+.hs-platz.da b {
+  position: absolute;
+  right: -8%;
+  bottom: -8%;
+  display: grid;
+  place-items: center;
+  width: max(23px, 3cqw);
+  aspect-ratio: 1;
+  border: 2.5px solid #11181b;
+  border-radius: 50%;
+  background: #7ed957;
+  font-size: max(13px, 1.5cqw);
+}
+
+.kilian .hs-platz.hier {
+  border: max(3px, 0.45cqw) solid #11181b;
+  background: #ffd21f;
+  animation: hs-puls 1.8s ease-in-out infinite;
+}
+
+.hs-platz.dran {
+  z-index: 2;
+  scale: 1.25;
+}
+
+@keyframes hs-puls {
+  50% {
+    box-shadow: 0 0 0 1.1cqw rgb(255 210 31 / 50%);
+  }
+}
+
+/* ---------- Kilian ---------- */
+.hs-kilian {
+  position: absolute;
+  z-index: 3;
+  top: var(--y);
+  left: var(--x);
+  width: 10.4cqw;
+  translate: -50% -62%;
+  pointer-events: none;
+  transition:
+    top 0.7s ease-in-out,
+    left 0.7s ease-in-out;
+}
+
+.hs-kilian img {
+  display: block;
+  width: 100%;
+}
+
+.hs-kilian.links img {
+  scale: -1 1;
+}
+
+.hs-kilian.wedel img {
+  animation: hs-wedel 0.34s ease-in-out 5;
+}
+
+.hs-kilian.huepf img {
+  animation: hs-huepf 0.5s ease-out 3;
+}
+
+.hs-kilian.dreh img {
+  animation: hs-dreh 0.8s ease-in-out 2;
+}
+
+.hs-kilian.duck img {
+  transform-origin: 50% 100%;
+  animation: hs-duck 0.7s ease-in-out 2;
+}
+
+.hs-kilian.gross img {
+  transform-origin: 50% 100%;
+  animation: hs-gross 0.9s ease-in-out 2;
+}
+
+@keyframes hs-wedel {
+  50% {
+    transform: rotate(7deg);
+  }
+}
+
+@keyframes hs-huepf {
+  50% {
+    transform: translateY(-45%);
+  }
+}
+
+@keyframes hs-dreh {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes hs-duck {
+  50% {
+    transform: scale(1.12, 0.6);
+  }
+}
+
+@keyframes hs-gross {
+  50% {
+    transform: scale(1.35);
+  }
+}
+
+.inhalt .hs-los,
+.kilian .hs-los {
+  position: absolute;
+  top: 2.5%;
+  left: 1.6%;
+}
+
+/* ---------- Was dabei gesagt wird ---------- */
+.hs-rede {
+  display: grid;
+  grid-template-columns: 76px minmax(0, 1fr);
+  gap: 16px;
+  align-items: center;
+  min-height: 86px;
+  padding: 6px 20px;
+  border-top: 4px solid var(--ink);
+  background: #eef8e4;
+}
+
+.hs-rede img {
+  display: block;
+  width: 76px;
+  height: 74px;
+  object-fit: contain;
+}
+
+.kilian .hs-rede p {
+  max-width: none;
+  margin: 0;
+  font-size: 18.5px;
+  line-height: 1.42;
+}
+
+.hs-dazu h4 {
+  margin: 0 0 8px;
+}
+
+.kilian .hs-dazu ul {
+  margin: 0 0 14px;
+  padding-left: 22px;
+}
+
+.kilian .hs-dazu li {
+  margin: 0 0 4px;
+}
+
+/* ---------- Handy: hoch statt breit ---------- */
+@container wiese (max-width: 640px) {
+  .hs-szene {
+    aspect-ratio: 500/760;
+    background-image: url(../bilder/hunde/platz-hoch.svg);
+  }
+
+  .inhalt .hs-platz,
+  .kilian .hs-platz {
+    top: var(--b);
+    left: var(--a);
+    width: 16.5cqw;
+  }
+
+  .hs-platz b {
+    font-size: 23px;
+  }
+
+  .hs-platz.da b {
+    width: 26px;
+    font-size: 15px;
+  }
+
+  .hs-kilian {
+    top: var(--b);
+    left: var(--a);
+    width: 17cqw;
+  }
+
+  .inhalt .hs-los,
+  .kilian .hs-los {
+    top: 1.5%;
+    left: 3%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kilian .hs-platz.hier,
+  .hs-kilian img {
+    animation: none !important;
+  }
+
+  .hs-kilian {
+    transition: none;
+  }
+}
+
+/* Die lange Überschrift der Urkunde soll in eine Zeile passen, sonst fehlt unten Platz für die Unterschrift */
+@media print {
+  .kilian .ge-urkunde h2 {
+    font-size: 47px;
+  }
+}

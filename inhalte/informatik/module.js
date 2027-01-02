@@ -169,7 +169,7 @@ i272: {
   videos: [],
 },
 i273: {
-  nr: "2.7.3", titel: "Künstliche Intelligenz", bild: "bilder/informatik/i273.svg", info: "Maschinelles Lernen, Daten, Grenzen", zeichen: "KI",
+  nr: "2.7.3", titel: "Künstliche Intelligenz", bild: "bilder/informatik/i273.svg", rahmen: "Sitz, Platz, KI!", info: "Lernen, erkennen, reden, abwägen", zeichen: "KI",
   merke: [
     "Beim maschinellen Lernen findet ein System Muster in Trainingsdaten.",
     "Schlechte oder einseitige Daten führen zu schlechten Ergebnissen.",

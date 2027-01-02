@@ -11,12 +11,13 @@ Diese Dateien machen aus den Inhalten die fertigen Seiten. Oben in jeder Datei s
 | `python/` | Modul 2.6.1: die Python-Werkstatt mit eigenem Python, Schildkröte, Futterroboter und Terrarium, dazu Struktogramme |
 | `daten/` | Modul 2.3.1: die Datenwerkstatt, ein Datenbankprogramm mit Tabellen, Formularen, Abfragen, SQL, Berichten und Serienbriefen |
 | `netz/` | Modul 2.5.1: das Netzlabor, eine Simulation von Netzwerken mit Kabeln, WLAN, Switch, Router, DHCP, DNS, Web und E-Mail |
+| `ki/` | Modul 2.7.3: das KI-Labor mit acht Programmen, von Bauernschach bis Bilderkenner. Alles rechnet im Browser, ohne fremde Dienste |
 | `praesentation/` | Modul 1.7: Aufträge in PowerPoint mit Folien-Check, Straßenbahnlinie über den Kacheln |
 | `textverarbeitung/` | Module 1.3, 2.1.1 und 2.3.1: Aufträge in Word mit Word-Check, PDF-Check. Dazu Schaukasten und Tempokurve über den Kacheln von Modul 1.3 |
 | `tabelle/` | Module 2.2.1 und 2.2.2: rechnet wie Excel, liest Excel-Dateien, prüft sie mit dem Excel-Check und zeichnet Datenflussdiagramme und Struktogramme |
 | `bilder/` | Modul 1.5: die Pixakothek mit Museumssaal und Ermittlungsakte über den Kacheln |
 | `rechner/` | Modul 1.8: das Café Kabelsalat mit dem eigenen PC über den Kacheln, Modellrechner, Dateimanager |
-| `geschichten/` | Module 1.4, 1.6, 1.9, 2.1.1, 2.2.1, 2.2.2, 2.3.1, 2.4.1, 2.4.2, 2.4.6, 2.5.1, 2.6.1, 2.8.4 und 2.8.5: die Vogelpost, die Bienen-AG, der digitale Dschungel, die Eisdiele Kalte Flosse, der Gerichtssaal unterm Apfelbaum, das Leuchtfest an der Isar, die Ermittlungswand der Detektei, die Murmelbahn, das Murmelrennen, das Erfinderwerk, das Netz in der Nordsee, die Reptilienstation, die Weltraum-AG der Mäuse und der Bau der Erdmännchen über den Kacheln |
+| `geschichten/` | Module 1.4, 1.6, 1.9, 2.1.1, 2.2.1, 2.2.2, 2.3.1, 2.4.1, 2.4.2, 2.4.6, 2.5.1, 2.6.1, 2.7.3, 2.8.4 und 2.8.5: die Vogelpost, die Bienen-AG, der digitale Dschungel, die Eisdiele Kalte Flosse, der Gerichtssaal unterm Apfelbaum, das Leuchtfest an der Isar, die Ermittlungswand der Detektei, die Murmelbahn, das Murmelrennen, das Erfinderwerk, das Netz in der Nordsee, die Reptilienstation, der Übungsplatz der Hundeschule, die Weltraum-AG der Mäuse und der Bau der Erdmännchen über den Kacheln |
 | `zeichnen/` | Modul 2.4.1: rechnet eckige Körper aus und zeichnet Raumbilder, Ansichten und Dreitafelbilder |
 | `projekt/` | Modul 2.8.5: die Projektmappe mit allen Blättern und das Prägewerk für den 3D-Drucker |
 | `produkt/` | Modul 2.4.6: die Produktakte mit allen Blättern und das Plakat |
@@ -183,6 +184,28 @@ Pythia versteht echtes Python, aber ohne Installation und ohne Internet: Alles h
 
 **Neuer Befehl:** In `befehle.js` eintragen. **Neue Störung:** In `stoerung.js` bei `stellen` eine Zeile mit dem Satz für die Auflösung und der Änderung ergänzen. `node tests/netz.js` rechnet danach alles nach.
 
+## ki
+
+| Datei | Aufgabe |
+| --- | --- |
+| `aufgabe.js` | kommt mit der Seite und lädt den Rest erst, wenn jemand eine Kachel mit dem KI-Labor öffnet. Oben stehen alle Angaben für eine Aufgabe |
+| `kern.js` | Helfer für alle Programme: Zufall mit Startzahl, Kurven, und der Vertrag, was ein Programm können muss |
+| `labor.js` | der Rahmen: links die Ziele, rechts das Programm, Meldungen, „Von vorn“, Lösung |
+| `schach.js` | Bauernschach: rechnet voraus wie der Professor (Minimax) oder lernt mit Leckerli in Näpfen |
+| `garten.js` | Stöckchen-Garten: lernt Wege durch Belohnungen (Q-Lernen) |
+| `regeln.js` | Sprechstunde: Fakten, WENN-DANN-Regeln, Schlüsse, „Warum?“ |
+| `baum.js` | Baumschule: Entscheidungsbäume von Hand und automatisch, Güte, vier Felder, Überanpassung, eigene Tabellen |
+| `auge.js` | Bilderkenner: 64 mal 64 Bildpunkte, Kanten und Farben als Merkmale, ein lernender Klassifikator, Wärmebild |
+| `hunde.js` | zeichnet die Hunde für Baumschule und Bilderkenner, jeder ein bisschen anders |
+| `rudel.js` | Rudelfinder: k-Means Schritt für Schritt, von Hand, und für die Farben eines Bildes |
+| `neuron.js` | ein Neuron mit Gewichten und Schwelle, dazu ein kleines Netz, das selbst lernt (Backpropagation) |
+| `sprache.js` | Gepetta rät das nächste Wort aus Häufigkeiten, Madame Chat antwortet nach Stichwörtern |
+| `frei.js` | Seite `ki-labor.html`: Reiter, Ideen, Dateien |
+
+**Kamera:** Der Bilderkenner schaltet die Kamera erst nach einem Klick ein und wieder aus, sobald man weiterblättert. Kein Bild verlässt das Gerät, und der Browser merkt sich keines.
+
+**Zufall:** Wo etwas ausgelost wird, steht bei `daten` eine `saat`. Mit derselben Zahl kommt immer dasselbe heraus. So passen die Lösungen zu den Aufgaben.
+
 ## praesentation
 
 | Datei | Aufgabe |
@@ -259,12 +282,13 @@ Pythia versteht echtes Python, aber ohne Installation und ohne Internet: Alles h
 | `edi.js` | Modul 2.4.6: das Erfinderwerk mit 14 Stationen am Fließband, „Band läuft!“ mit dem Einfall, der zum Produkt wird, der Stand des eigenen Produkts und das Erfinderpatent |
 | `annette.js` | Modul 2.5.1: das wachsende Netz mit 14 Plätzen vom Riff bis München, „Ping!“, das alle angeschlossenen Plätze antworten lässt, und das Praktikumszeugnis |
 | `pythia.js` | Modul 2.6.1: die Reptilienstation mit 14 Terrarien, das Programm `station.py`, „Nachtschicht!“, Eckis Käfersammlung und das Diplom in Schlangensprache |
+| `kilian.js` | Modul 2.7.3: der Übungsplatz der Hundeschule mit 14 Geräten, „Kilian, zeig’s!“, bei dem der Roboterdackel alle gelernten Kunststücke vorführt, und der KI-Hundeführerschein. Merkt sich auf Wunsch auch, welche Aufgaben im KI-Labor gelöst sind |
 | `justina.js` | Modul 2.8.4: die Webseite der Mäuse, die mit jeder Stunde ein Stück HTML oder CSS dazubekommt (Knopf `</>` zeigt den Code), die fünf Mäuse mit ihren Wünschen, „Testflug!“ vom Schulhof bis zum Mond und das Diplom |
 | `bau.js` | Modul 2.8.5: der Bau mit 14 Kammern, „Wachwechsel!“ mit vier Erdmännchen, die Tafel mit dem eigenen Projekt und die Urkunde |
 
-**Zeichen leichter oder schwerer verdienen:** In `geschichte.js` steht `GENUG = 0.7`. So viel muss man in einer Stunde lösen, damit sie zählt. Ab wann es die Urkunde gibt, steht in `vogelpost.js`, `bienen.js`, `dschungel.js`, `pola.js`, `wiebke.js`, `hulda.js`, `abe.js`, `annette.js` und `justina.js` bei `urkunde` hinter `ab`, in `murmelbahn.js`, `filomena.js`, `edi.js`, `pythia.js` und `bau.js` bei `AB`.
+**Zeichen leichter oder schwerer verdienen:** In `geschichte.js` steht `GENUG = 0.7`. So viel muss man in einer Stunde lösen, damit sie zählt. Ab wann es die Urkunde gibt, steht in `vogelpost.js`, `bienen.js`, `dschungel.js`, `pola.js`, `wiebke.js`, `hulda.js`, `abe.js`, `annette.js`, `kilian.js` und `justina.js` bei `urkunde` hinter `ab`, in `murmelbahn.js`, `filomena.js`, `edi.js`, `pythia.js` und `bau.js` bei `AB`.
 
-**Was ein Tier am Ende sagt:** In `vogelpost.js` bei `VOEGEL`, in `bienen.js` bei `KACHELN`, in `dschungel.js` bei `TIERE`, in `pola.js` bei `SORTEN` und `GAESTE`, in `wiebke.js` bei `BEWEISE` und `REDEN`, in `hulda.js` bei `RATEN` und `REDEN`, in `abe.js` bei `FUNDE` und `SAETZE`, in `murmelbahn.js` und `filomena.js` bei `TEILE`, in `edi.js` bei `STATIONEN`, in `annette.js` bei `PLAETZE`, in `pythia.js` bei `TERRARIEN`, in `justina.js` bei `NEU`, in `bau.js` bei `KAMMERN`. Dort stehen auch die Zettel am Schwarzen Brett, die Nachrichten an Flo, das Bautagebuch und das Spinnbuch.
+**Was ein Tier am Ende sagt:** In `vogelpost.js` bei `VOEGEL`, in `bienen.js` bei `KACHELN`, in `dschungel.js` bei `TIERE`, in `pola.js` bei `SORTEN` und `GAESTE`, in `wiebke.js` bei `BEWEISE` und `REDEN`, in `hulda.js` bei `RATEN` und `REDEN`, in `abe.js` bei `FUNDE` und `SAETZE`, in `murmelbahn.js` und `filomena.js` bei `TEILE`, in `edi.js` bei `STATIONEN`, in `annette.js` bei `PLAETZE`, in `kilian.js` bei `PLAETZE` und `SAETZE`, in `pythia.js` bei `TERRARIEN`, in `justina.js` bei `NEU`, in `bau.js` bei `KAMMERN`. Dort stehen auch die Zettel am Schwarzen Brett, die Nachrichten an Flo, das Bautagebuch und das Spinnbuch.
 
 ## zeichnen
 
@@ -358,5 +382,5 @@ Die Produktakte funktioniert wie die Projektmappe aus Modul 2.8.5, nur gehört s
 ## Gut zu wissen
 
 - Die Seiten laden die Dateien in einer festen Reihenfolge, sie steht unten in jeder HTML-Datei.
-- Hinter jedem Namen steht dort eine Versionsnummer, zum Beispiel `?v=89`. Zählt man sie überall hoch, holen sich alle Browser sofort die neue Fassung. Ohne das dauert es bis zu zehn Minuten.
+- Hinter jedem Namen steht dort eine Versionsnummer, zum Beispiel `?v=90`. Zählt man sie überall hoch, holen sich alle Browser sofort die neue Fassung. Ohne das dauert es bis zu zehn Minuten.
 - Nichts wird verschickt. Auf dem Gerät speichern nur der Tippberg (Spielstand), die Linie 1.7 (Stempel), der Ardubot-Führerschein (Felder, Sterne, Programme), das Studio GBR (Aufträge, Tempo, Sterne), die Pixakothek (Bilder, Spuren), das Café Kabelsalat (Teile, Farben), die Vogelpost, die Bienen-AG, der Dschungel, die Murmelbahn, das Murmelrennen, das Erfinderwerk, die Weltraum-AG und der Bau (Stunden), die Eisdiele (Stunden, bestes Tempo), die Reptilienstation und die Python-Werkstatt (Sterne, Käfer, Programme, Projekt) die Seekarte in Mathematik (Sterne) und das Üben für die Mathematikprüfung (Fahnen) etwas, und auch das nur, wenn man das Häkchen dafür setzt. Mit dem Häkchen merkt sich `lernen/lernstand.js` auch angefangene Stunden. Steckt ein Modul in einem Lernpaket, geht der Stand an den ByCS-Kurs, und auf dem Gerät bleibt nichts. Videos von YouTube laden erst nach einem Klick.
