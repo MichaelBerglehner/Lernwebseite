@@ -228,16 +228,18 @@ main {
   height: clamp(20px, 8vh, 100px);
 }
 
-/* ---------- Fußzeile ---------- */
-/* Schullogo und Schriftzug auf dem Schulhaus sind Links */
+/* ---------- Schullogo ---------- */
+/* Das Logo am Schulhaus ist ein Link */
 .zurschule {
   cursor: pointer;
 }
 
-.zurschule:hover rect:first-of-type {
+.zurschule:hover rect,
+.zurschule:focus-visible rect {
   fill: #ffe14d;
 }
 
+/* ---------- Fußzeile ---------- */
 footer {
   flex: none;
   padding: 0 16px;

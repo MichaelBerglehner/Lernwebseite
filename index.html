@@ -59,7 +59,7 @@
   </header>
 
   <!-- ========== Zeichnung der Schule ========== -->
-  <svg class="schule" viewBox="0 0 1440 446" preserveAspectRatio="xMidYMax meet" role="img" aria-label="Comiczeichnung der Georg-Büchner-Realschule mit Turnhalle, Fahrradständern, Vorplatz, Skulptur und rotem Ahorn, an dem ein Eichhörnchen hochklettert">
+  <svg class="schule" viewBox="0 0 1440 446" preserveAspectRatio="xMidYMax meet" role="group" aria-label="Comiczeichnung der Georg-Büchner-Realschule mit Turnhalle, Fahrradständern, Vorplatz, Skulptur und rotem Ahorn, an dem ein Eichhörnchen hochklettert">
     <defs><pattern id="pkt" width="14" height="14" patternUnits="userSpaceOnUse"><circle cx="4" cy="4" r="2.1" fill="#bfe0ec"/><circle cx="11" cy="11" r="2.1" fill="#bfe0ec"/></pattern><pattern id="sch" width="8" height="8" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.6" fill="#8d897d"/><circle cx="6" cy="6" r="1.6" fill="#8d897d"/></pattern><linearGradient id="aus" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/></linearGradient>
 <!-- Bausteine für die Fahrradplätze. So steht ein Rad im Bild: <use href="#rad" transform="translate(x y) scale(Größe)" color="Farbe des Rahmens" fill="Farbe des Sattels"/> -->
 <g id="staender" fill="none"><path d="M0 0V-33Q0 -41 8 -41H15Q21 -41 21 -35V-33M0 -19Q12 -18 12 -9" stroke-width="6.4"/><path d="M0 0V-33Q0 -41 8 -41H15Q21 -41 21 -35V-33M0 -19Q12 -18 12 -9" stroke="#8a969d" stroke-width="2.6"/></g>
@@ -424,8 +424,8 @@
 <path d="M914 334 942 270H956L928 334Z" fill="#46606c" stroke="none"/>
 <path d="M945 270V334" fill="none" stroke-width="2.5"/>
 <rect x="180" y="98" width="900" height="12" fill="url(#sch)" stroke="none"/>
-<!-- Schullogo und Schriftzug führen zur Webseite der Schule. Mit der Tastatur geht es über „Unsere Schule“ in der Fußzeile. -->
-<a class="zurschule" href="https://gbr.m-bildung.de/" target="_blank" rel="noopener" tabindex="-1"><title>Zur Webseite der Georg-Büchner-Realschule München</title>
+<!-- Das Schullogo ist der einzige Link zur Webseite der Schule. -->
+<a class="zurschule" href="https://gbr.m-bildung.de/" target="_blank" rel="noopener"><title>Zur Webseite der Georg-Büchner-Realschule München</title>
 <rect x="807" y="83" width="96" height="88" fill="#fff" stroke-width="3"/>
 <image x="811" y="86" width="88" height="82" preserveAspectRatio="xMidYMid meet" href="bilder/schullogo.png"/>
 </a>
@@ -446,13 +446,11 @@
 <path d="M784 322l12 -30" fill="none" stroke-width="2" stroke="#fff"/>
 <rect x="809.8" y="282" width="23" height="52" fill="#8fc0d6" stroke-width="2"/>
 <path d="M814 322l12 -30" fill="none" stroke-width="2" stroke="#fff"/>
-<a class="zurschule" href="https://gbr.m-bildung.de/" target="_blank" rel="noopener" tabindex="-1"><title>Zur Webseite der Georg-Büchner-Realschule München</title>
 <rect x="578" y="254" width="282" height="24" fill="#fff" stroke-width="3.5"/>
 <rect x="582" y="258" width="7" height="16" fill="#3fa420" stroke="none"/>
 <rect x="591" y="258" width="7" height="16" fill="#2081a4" stroke="none"/>
 <rect x="600" y="258" width="7" height="16" fill="#890f06" stroke="none"/>
 <text x="732" y="272" text-anchor="middle" font-family="Poppins,'Trebuchet MS',sans-serif" font-weight="700" font-size="16" fill="#111" stroke="none">Georg-Büchner-Realschule</text>
-</a>
 <path d="M-1520 334H2960V540H-1520Z" fill="#ded7c8" stroke-width="3"/>
 <path d="M-642 335L-1660 530M2082 335L3100 530M-699 335L-1760 530M2139 335L3200 530M-756 335L-1859 530M2196 335L3299 530M-813 335L-1957 530M2253 335L3397 530M-869 335L-2058 530M2309 335L3498 530M-926 335L-2157 530M2366 335L3597 530M-983 335L-2255 530M2423 335L3695 530M-1040 335L-2355 530M2480 335L3795 530M-1096 335L-2454 530M2536 335L3894 530M-1153 335L-2553 530M2593 335L3993 530M-1210 335L-2652 530M2650 335L4092 530M-1267 335L-2752 530M2707 335L4192 530M-1323 335L-2851 530M2763 335L4291 530M-1380 335L-2949 530M2820 335L4389 530M-1437 335L-3049 530M2877 335L4489 530M-1494 335L-3148 530M2934 335L4588 530M-1550 335L-3247 530M2990 335L4687 530M-1607 335L-3347 530M3047 335L4787 530" fill="none" stroke-width="1.4" stroke="#b7b0a0"/>
 <path d="M-1520 352H2960" fill="none" stroke-width="1.6" stroke="#a9a292"/>
@@ -1001,7 +999,7 @@
   </main>
 
   <!-- ========== Fußzeile ========== -->
-  <footer><a href="https://gbr.m-bildung.de/" target="_blank" rel="noopener">Unsere Schule</a><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a></footer>
+  <footer><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a></footer>
 </div>
 </body>
 </html>
