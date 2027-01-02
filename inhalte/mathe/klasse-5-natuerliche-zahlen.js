@@ -5226,21 +5226,364 @@
       },
 
       /* ================= 6 Kombinesien: Kombinatorik ================= */
-      baustelle("6.1 Baumdiagramm", "3 · 2 · 1", 1, [V.baum]),
-      baustelle(
-        "6.2 Zählprinzip",
-        "10 · 10 · 10",
-        1,
-        [V.zaehlen],
-        [
-          [
-            "Wie viele zweistellige Zahlen kannst du aus den Ziffern 1, 2 und 3 bilden, wenn keine Ziffer doppelt vorkommt?",
-            "6",
-            "3 Möglichkeiten für den Zehner, dann noch 2 für den Einer: 3 · 2 = 6.",
-          ],
+      {
+        titel: "6.1 Baumdiagramm",
+        ohne: true,
+        bild: B + "nat-32.svg",
+        start:
+          "Kombinesien besteht aus lauter kleinen Inseln, und auf jeder weht eine andere Flagge. Wer hier anlegen will, meldet sich mit drei Flaggen am Mast an. Ham Ster wühlt schon in der Flaggenkiste. Wie viele verschiedene Signale kann er hissen?",
+        material: "Papier und Stift",
+        lehrer: { heft: "S. 24, Nr. 1 und 3" },
+        schritte: [
+          {
+            art: "warm",
+            titel: "Fünf schnelle Aufgaben",
+            min: 5,
+            info: LOS,
+            aus: [
+              ["mal"],
+              ["geteilt"],
+              ["potenz", 1],
+              ["quadrat", 1],
+              ["punkt-strich", 0],
+              ["zehnerpotenz", 0],
+            ],
+          },
+          {
+            art: "entdecken",
+            was: "flaggen",
+            titel: "Drei Flaggen am Mast",
+            min: 12,
+            info: "Finde alle Signale. Und dann kommt die schwierigere Frage: Sind das wirklich alle?",
+          },
+          {
+            art: "heftseite",
+            titel: "Für deinen Hefter",
+            min: 9,
+            info: HEFTER,
+            ueber: "Baumdiagramm",
+            zeilen: [
+              {
+                kasten: [
+                  "Ein {b:Baumdiagramm} zeigt dir [[alle Möglichkeiten|nur die beste Möglichkeit]].",
+                  "Für jede {g:Entscheidung} kommt eine neue [[Reihe|Farbe]] dazu.",
+                  "Jeder Weg bis zum Ende ist [[eine Möglichkeit|eine Entscheidung]].",
+                ],
+              },
+              {
+                bild: BAUM.svg(
+                  BAUM.aus([
+                    ["Jeans", "Shorts"],
+                    ["rot", "gelb", "grün"],
+                  ]),
+                ),
+              },
+              { bsp: ["2 Hosen und 3 T-Shirts: Das sind [[6|5]] Möglichkeiten."] },
+            ],
+          },
+          { art: "training", was: "baum-lesen", titel: "Bäume lesen", min: 9, info: STERNE },
+          {
+            art: "training",
+            was: "alle-finden",
+            titel: "Fehlt da was?",
+            min: 9,
+            info: "Wer der Reihe nach vorgeht, findet die Lücke sofort.",
+          },
+          {
+            art: "kino",
+            titel: "Baumdiagramm",
+            min: 5,
+            zusatz: NOCHMAL,
+            info: "Wo beginnt der Baum, und wo liest du ab, wie viele Möglichkeiten es gibt?",
+            film: V.baum,
+          },
+          {
+            art: "entdecken",
+            was: "kette",
+            titel: "Zwillingsflaggen",
+            min: 6,
+            zusatz: "Für Schnelle",
+            info: "Was ändert sich, wenn zwei Flaggen genau gleich aussehen?",
+            wer: "deka-denkt",
+            sagt: "Der Wind hat uns eine Flagge geklaut! Jetzt haben wir nur noch <b>zwei rote und eine blaue</b>.",
+            kette: [
+              {
+                f: "Wie viele verschiedene Signale gibt es mit diesen drei Flaggen?",
+                a: 3,
+                h: "Die beiden roten sehen gleich aus. Überlege, wo die blaue hängen kann.",
+                x: [
+                  [
+                    6,
+                    "So viele waren es mit drei verschiedenen Flaggen. Tauschst du die roten, sieht es aber gleich aus.",
+                  ],
+                ],
+                l: "Die blaue hängt oben, in der Mitte oder unten.",
+              },
+              {
+                f: "Und mit drei roten und einer blauen Flagge, alle vier untereinander?",
+                a: 4,
+                h: "Jetzt hat der Mast vier Plätze. Wo kann die blaue hängen?",
+                l: "Für die blaue gibt es vier Plätze, also vier Signale.",
+              },
+              {
+                sagt: ["ham", "Dann sind es mit <b>zwei roten und zwei blauen</b> bestimmt auch vier!"],
+                f: "Wie viele Signale sind es wirklich?",
+                a: 6,
+                h: "Fang mit Rot oben an: Wo kann die zweite rote hängen? Dann machst du dasselbe mit Blau oben.",
+                x: [[24, "So viele wären es mit vier verschiedenen Flaggen."]],
+                l: "Mit Rot oben gibt es drei Plätze für die zweite rote, mit Blau oben noch einmal drei.",
+              },
+            ],
+            ende: [
+              "alba",
+              "Sobald etwas <b>gleich aussieht</b>, werden es weniger Möglichkeiten. Dann hilft nur eins: ordentlich der Reihe nach aufschreiben.",
+            ],
+          },
+          {
+            art: "blatt",
+            wort: "Zeichne und schreibe",
+            titel: "Alles der Reihe nach",
+            zusatz: "Hausaufgabe",
+            hilfe: [
+              "Zu b): Fang mit der kleinsten Ziffer vorn an.",
+              "Zu d): Bei jedem Wurf teilt sich jeder Ast in Kopf und Zahl.",
+            ],
+            text: [
+              "<b>a)</b> Zum Frühstück gibt es Semmeln oder Brot, dazu Käse, Wurst oder Honig. Zeichne ein Baumdiagramm. Wie viele Möglichkeiten sind es?",
+              "<b>b)</b> Schreibe alle dreistelligen Zahlen auf, die du aus den Ziffern 4, 6 und 9 legen kannst. Jede Ziffer kommt genau einmal vor.",
+              "<b>c)</b> Wie viele Zahlen aus b) sind gerade?",
+              "<b>d)</b> Du wirfst eine Münze dreimal. Zeichne ein Baumdiagramm mit Kopf und Zahl. Wie viele Enden hat es?",
+            ],
+            kontrolle: { frage: "Zähle die kleinste und die größte Zahl aus b) zusammen:", code: "1433" },
+            loesung:
+              "<p><b>a)</b> 6 Möglichkeiten: Semmel mit Käse, Wurst oder Honig und Brot mit Käse, Wurst oder Honig</p><p><b>b)</b> 469, 496, 649, 694, 946 und 964 <b>c)</b> 4, nämlich 496, 694, 946 und 964</p><p><b>d)</b> 8 Enden, denn mit jedem Wurf werden es doppelt so viele.</p>",
+          },
         ],
-      ),
-      baustelle("6.3 Ankerplatz", ANKER, 1),
+      },
+
+      {
+        titel: "6.2 Zählprinzip",
+        ohne: true,
+        bild: B + "nat-33.svg",
+        start:
+          "Ham Ster hat seine Kekse vor Deka versteckt, in einer Dose mit Zahlenschloss. Jetzt sind sie leider auch vor ihm sicher: Die richtige Zahl ist ihm entfallen. „Dann probiere ich eben alle durch“, sagt er. Wie viele das wohl sind?",
+        material: "Papier und Stift",
+        lehrer: { heft: "S. 24, Nr. 1 und 2" },
+        schritte: [
+          {
+            art: "warm",
+            titel: "Fünf schnelle Aufgaben",
+            min: 5,
+            info: LOS,
+            aus: [["baum-lesen", 0], ["baum-lesen", 1], ["mal"], ["potenz", 1], ["stufen", 0], ["geteilt"]],
+          },
+          { art: "entdecken", was: "schloss", titel: "Das Keksschloss", min: 12, info: RATE },
+          {
+            art: "heftseite",
+            titel: "Für deinen Hefter",
+            min: 8,
+            info: HEFTER,
+            ueber: "Zählprinzip",
+            zeilen: [
+              {
+                kasten: [
+                  "Schreibe für jede {b:Entscheidung} auf, wie viele {g:Möglichkeiten} es gibt.",
+                  "Dann [[multiplizierst|addierst]] du diese Zahlen.",
+                ],
+              },
+              {
+                bsp: [
+                  "Schloss mit 3 Ringen, auf jedem 5 Ziffern: 5 · 5 · 5 = [[125|15]]",
+                  "4 Kinder in einer Reihe: 4 · 3 · 2 · 1 = [[24|10]]",
+                  "Wer schon in der Reihe steht, ist [[nicht mehr frei|wieder frei]].",
+                ],
+              },
+            ],
+          },
+          { art: "training", was: "zaehlprinzip", titel: "Zählprinzip", min: 11, info: STERNE },
+          {
+            art: "training",
+            was: "rechnung-finden",
+            titel: "Welche Rechnung passt?",
+            min: 8,
+            info: "Hier musst du nichts ausrechnen, nur genau lesen.",
+          },
+          {
+            art: "kino",
+            titel: "Möglichkeiten berechnen",
+            min: 4,
+            zusatz: NOCHMAL,
+            info: "Rechne jedes Mal selbst mit, bevor du weiterschaust.",
+            film: V.zaehlen,
+          },
+          {
+            art: "entdecken",
+            was: "kette",
+            titel: "Wie sicher ist ein Passwort?",
+            min: 7,
+            zusatz: "Für Schnelle",
+            info: "Ein Passwort ist auch nur ein Zahlenschloss, aber mit Buchstaben.",
+            wer: "alba",
+            sagt: "Stell dir ein Schloss vor, auf dessen Ringen die <b>26 Buchstaben</b> von a bis z stehen. Genau das ist ein Passwort.",
+            kette: [
+              {
+                f: "Wie viele Passwörter aus zwei kleinen Buchstaben gibt es?",
+                a: 676,
+                h: "Für den ersten Buchstaben gibt es 26 Möglichkeiten, für den zweiten wieder 26.",
+                x: [
+                  [52, "Nicht zusammenzählen! Zu jedem ersten Buchstaben passen alle 26 zweiten."],
+                  [650, "Beide Buchstaben dürfen auch gleich sein, zum Beispiel aa."],
+                ],
+                l: "26 · 26 = 676",
+              },
+              {
+                f: "Und aus drei kleinen Buchstaben?",
+                a: 17576,
+                h: "Jeder neue Buchstabe nimmt die Zahl mal 26.",
+                l: "676 · 26 = 17 576",
+              },
+              {
+                sagt: [
+                  "deka-denkt",
+                  "Bei sechs Buchstaben sind es schon rund <b>309 Millionen</b>. Ein Computer kann aber in jeder Sekunde eine Million davon ausprobieren.",
+                ],
+                f: "Wie lange braucht er höchstens?",
+                w: ["etwa 5 Minuten", "etwa 5 Stunden", "etwa 5 Jahre"],
+                kurz: true,
+                a: 0,
+                h: "309 Sekunden: Wie viele Minuten sind das ungefähr?",
+                l: "309 Sekunden sind gut 5 Minuten.",
+              },
+            ],
+            ende: [
+              "alba",
+              "Nimm lieber <b>zehn Zeichen</b> und misch große Buchstaben und Ziffern dazu. Dann ist derselbe Computer mehr als 26 000 Jahre beschäftigt.",
+            ],
+          },
+          {
+            art: "blatt",
+            wort: "Rechne auf Papier",
+            titel: "Wie viele gibt es?",
+            zusatz: "Hausaufgabe",
+            hilfe: [
+              "Frag dich bei jeder Aufgabe: Darf dasselbe noch einmal drankommen?",
+              "Zu d): Wer schon Erster ist, kann nicht auch noch Zweiter werden.",
+            ],
+            text: [
+              "<b>a)</b> Es gibt 4 Pizzen, 3 Säfte und 2 Kuchen. Wie viele Menüs aus Pizza, Saft und Kuchen sind möglich?",
+              "<b>b)</b> Ein Fahrradschloss hat 4 Ringe, auf jedem stehen die Ziffern 1 bis 6. Wie viele Einstellungen gibt es?",
+              "<b>c)</b> Fünf Bücher stehen nebeneinander im Regal. In wie vielen Reihenfolgen geht das?",
+              "<b>d)</b> 8 Kinder laufen um die Wette. Wie viele Möglichkeiten gibt es für die Plätze 1, 2 und 3?",
+              "<b>e)</b> Erfinde eine Geschichte, zu der die Rechnung 3 · 2 · 4 passt.",
+            ],
+            kontrolle: { frage: "Zähle deine Ergebnisse aus a), c) und d) zusammen:", code: "480" },
+            loesung:
+              "<p><b>a)</b> 4 · 3 · 2 = 24 <b>b)</b> 6 · 6 · 6 · 6 = 1296</p><p><b>c)</b> 5 · 4 · 3 · 2 · 1 = 120 <b>d)</b> 8 · 7 · 6 = 336</p><p><b>e)</b> Zum Beispiel: Anna hat 3 Mützen, 2 Jacken und 4 Hosen.</p>",
+          },
+        ],
+      },
+
+      {
+        titel: "6.3 Ankerplatz",
+        ohne: true,
+        bild: B + "nat-34.svg",
+        start:
+          "Auf Kombinesien steigt heute das große Hafenfest. Am Steg drängeln sich die Gäste, und jeder will jeden begrüßen. „Das gibt Muskelkater in der Schere“, stöhnt Deka. Wie viele Hände werden da eigentlich geschüttelt?",
+        material: "Papier und Stift",
+        lehrer: { buch: "S. 69 bis 72", heft: "S. 24" },
+        schritte: [
+          { art: "entdecken", was: "haende", titel: "Jeder mit jedem", min: 10, info: RATE },
+          {
+            art: "test",
+            titel: "Bist du startklar?",
+            min: 12,
+            info: "Sechs Aufgaben, jede nur einmal. Nimm Papier und Stift dazu.",
+            themen: [
+              ["Bäume lesen", "baum-lesen", 0],
+              ["Wege im Baum", "baum-lesen", 1],
+              ["Alle finden", "alle-finden", 1],
+              ["Zählprinzip", "zaehlprinzip", 0],
+              ["Schlösser und Reihen", "zaehlprinzip", 1],
+              ["Passende Rechnung", "rechnung-finden", 1],
+            ],
+          },
+          {
+            art: "zirkel",
+            titel: "Übungszirkel",
+            min: 20,
+            info: "Fang mit dem an, was im Test noch nicht geklappt hat. Die zweite Gruppe hilft dir später auf Teilland.",
+            gruppen: [
+              ["Möglichkeiten zählen", ["baum-lesen", "alle-finden", "zaehlprinzip", "rechnung-finden"]],
+              ["Das brauchst du für Teilland", ["umkehr-mal", "schrift-geteilt", "rest", "quadrat-suche"]],
+            ],
+          },
+          {
+            art: "entdecken",
+            was: "kette",
+            titel: "Wege durch die Stadt",
+            min: 7,
+            zusatz: "Für Schnelle",
+            info: "Zeichne den Plan auf Kästchenpapier ab und fahr die Wege mit dem Stift nach.",
+            wer: "ham",
+            sagt: "Vom Schiff zum Fest gehe ich nur <b>nach rechts</b> und <b>nach oben</b>. Alles andere wäre ein Umweg, und ich habe Hunger!",
+            kette: [
+              {
+                f: "Wie viele solche Wege gibt es?",
+                b: MOEGLICH.wegenetz(2, 1),
+                a: 3,
+                h: "Ham Ster muss genau einmal nach oben. An welchen Stellen geht das?",
+                x: [[2, "Er kann auch gleich am Anfang nach oben gehen oder erst ganz am Ende."]],
+                l: "Nach oben geht es am Anfang, in der Mitte oder am Ende.",
+              },
+              {
+                f: "Und in dieser Stadt?",
+                b: MOEGLICH.wegenetz(2, 2),
+                a: 6,
+                h: "Schreib an jede Kreuzung, auf wie vielen Wegen Ham Ster dort ankommt. Er kommt immer von links oder von unten.",
+                x: [
+                  [
+                    4,
+                    "Da fehlen noch welche. Ordne sie: erst alle, die nach rechts losgehen, dann alle, die nach oben losgehen.",
+                  ],
+                ],
+                l: "Drei Wege gehen zuerst nach rechts, drei zuerst nach oben.",
+              },
+              {
+                sagt: [
+                  "deka",
+                  "Mein Trick: Ich zähle an jeder Kreuzung die Zahl von <b>links</b> und die Zahl von <b>unten</b> zusammen.",
+                ],
+                f: "Wie viele Wege sind es hier?",
+                b: MOEGLICH.wegenetz(3, 2),
+                a: 10,
+                h: "An den Rändern steht überall 1. Dann geht es nach innen: 1 + 1 = 2, 2 + 1 = 3 und so weiter.",
+                l: "Oben rechts treffen sich 4 und 6, das macht 10.",
+              },
+            ],
+            ende: [
+              "alba-jubelt",
+              "Mit Dekas Trick klappt das sogar in einer <b>riesigen Stadt</b>. So, genug gefeiert: Leinen los, auf nach Teilland!",
+            ],
+          },
+          {
+            art: "blatt",
+            wort: "Rechne auf Papier",
+            titel: "Die Probe ohne Tablet",
+            zusatz: "Hausaufgabe",
+            hilfe: ["Zu b): Vorn darf keine 0 stehen.", "Zu e): Jedes Spiel gehört zu zwei Mannschaften."],
+            text: [
+              "<b>a)</b> Deka hat drei Hüte, zwei Schals und vier Brillen. Wie viele Verkleidungen aus Hut, Schal und Brille sind möglich?",
+              "<b>b)</b> Schreibe alle zweistelligen Zahlen auf, die du aus den Ziffern 0, 3 und 5 bilden kannst. Eine Ziffer darf auch doppelt vorkommen.",
+              "<b>c)</b> Eine Handy-PIN hat vier Ziffern. Wie viele PINs gibt es?",
+              "<b>d)</b> Sechs Kinder stehen an der Rutsche an. Wie viele Reihenfolgen gibt es?",
+              "<b>e)</b> Bei einem Turnier spielt jede der 8 Mannschaften einmal gegen jede andere. Wie viele Spiele sind das?",
+            ],
+            kontrolle: { frage: "Zähle deine Ergebnisse aus a), d) und e) zusammen:", code: "772" },
+            loesung:
+              "<p><b>a)</b> 3 · 2 · 4 = 24 <b>b)</b> 30, 33, 35, 50, 53 und 55</p><p><b>c)</b> 10 · 10 · 10 · 10 = 10 000</p><p><b>d)</b> 6 · 5 · 4 · 3 · 2 · 1 = 720</p><p><b>e)</b> 8 · 7 : 2 = 28</p>",
+          },
+        ],
+      },
 
       /* ================= 7 Teilland: Teilbarkeit ================= */
       baustelle("7.1 Teiler und Vielfache", "24 : 6", 1, [V.teiler]),

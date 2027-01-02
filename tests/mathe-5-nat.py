@@ -667,7 +667,9 @@ def zirkel(h, s):
     n = int(h.wo.split("/")[0])  # Kachel, in der der Zirkel steht, und die erste Kachel ihrer Insel
     ab = max(a for a in INSELN if a <= n)
     im_abschnitt = {x["was"] for k in ALLE[ab - 1 : n] for st in stunden(k) for x in st["schritte"] if x["art"] == "training"}
-    h.soll(sorted(U) == sorted(im_abschnitt), f"Zirkel und Kacheln passen nicht zusammen: {im_abschnitt ^ set(U)}")
+    # Alle Übungen dieser Insel müssen vorkommen. Dazu dürfen Übungen von früheren Inseln kommen.
+    frueher = {x["was"] for k in ALLE[: ab - 1] for st in stunden(k) for x in st["schritte"] if x["art"] == "training"}
+    h.soll(len(U) == len(set(U)) and im_abschnitt <= set(U) <= im_abschnitt | frueher, f"Zirkel und Kacheln passen nicht zusammen: {im_abschnitt ^ set(U)}")
     h.schau("Auswahl")
     h.soll(not h.bereit(), "schon gelöst")
     g.locator(F + ".hilfe").click()
@@ -1336,6 +1338,99 @@ def rangfolge(h, s):
         h.schau(f"{was} richtig")
         h.weiter()
     wahl(h, "zuerst", 1, 2)
+
+
+# ---------- Kombinesien ----------
+def flaggen(h, s):
+    f = lambda *F: [h.klick(f"[data-f='{x}']") for x in F]
+    fertig = lambda: h.klick(".ma-alleda button")
+    fertig()
+    h.soll("noch leer" in h.text(".ma-echo"), "leeres Logbuch nicht gemeldet")
+    f("r")
+    h.soll(h.g.locator(F + "[data-f='r']").is_disabled(), "rote Flagge zweimal am Mast")
+    f("g", "b")
+    f("r", "b", "g")
+    f("r", "g", "b")
+    h.soll("steht schon im Logbuch" in h.text(".ma-echo"), "doppeltes Signal nicht gemeldet")
+    h.schau("doppelt")
+    fertig()
+    h.soll("Doch!" in h.text(".ma-echo"), "zu wenige Signale nicht gemeldet")
+    for w in ("grb", "gbr", "brg", "bgr"):
+        f(*w)
+    h.soll(h.g.locator(F + ".ma-signale li").count() == 6, "falsche Zahl der Signale")
+    h.schau("sechs Signale")
+    fertig()
+    h.schau("fertig")
+    h.weiter()
+    wahl(h, "sicher", 0, 1)
+    h.weiter()
+    f("g")
+    h.soll("auf diesem Weg schon" in h.text(".ma-echo"), "Flagge doppelt im Weg")
+    f("r", "r")
+    h.soll("auf diesem Weg schon" in h.text(".ma-echo"), "Flagge doppelt im Weg")
+    h.schau("Baum falsch")
+    f("b", "r")
+    h.soll("daneben schon" in h.text(".ma-echo"), "zweimal derselbe Ast")
+    f("b", "r", "g", "r", "r", "g")
+    h.soll(h.g.locator(F + ".ma-baumfeld .ma-fehlt").count() == 0, "Baum nicht voll")
+    h.schau("Baum fertig")
+    h.weiter()
+    h.zahl(15)
+    h.schau("Enden falsch")
+    h.zahl(6)
+
+
+def schloss(h, s):
+    dreh = lambda r, d=1: h.klick(f"[data-r='{r}'][data-d='{d}']")
+    da = lambda: h.g.locator(F + ".ma-codetafel .da").count()
+    for n, r in enumerate((1, 1, 0, 1, 1, 0, 1, 1), 2):
+        h.soll(h.g.locator(F + ".ma-weiter").count() == 0, "zu früh fertig")
+        dreh(r)
+        h.soll(da() == n, f"{da()} statt {n} Einstellungen")
+        if n == 4:
+            h.schau("vier Einstellungen")
+            dreh(r, 2)  # zurück und noch einmal: zählt nicht doppelt
+            dreh(r)
+            h.soll(da() == n, "Einstellung doppelt gezählt")
+    h.schau("neun Einstellungen")
+    h.weiter()
+    wahl(h, "zwei Ringe", 0, 1)
+    h.weiter()
+    for was, falsch, richtig in (("drei Ringe", 12, 27), ("zehn Ziffern", 999, 1000)):
+        h.zahl(falsch)
+        h.soll(h.g.locator(F + ".ma-hinweis.falsch").count() == 1, f"{falsch} zählt als richtig")
+        h.schau(f"{was} falsch")
+        h.zahl(richtig)
+        h.schau(f"{was} richtig")
+        h.weiter()
+    wahl(h, "Dauer", 0, 1)
+
+
+def haende(h, s):
+    gib = lambda a, b: (h.klick(f"[data-i='{a}']"), h.klick(f"[data-i='{b}']"))
+    h.klick("[data-i='1']")
+    h.soll("Wem gibt Deka" in h.text(".ma-echo"), "Auswahl nicht angesagt")
+    h.klick("[data-i='1']")  # noch einmal tippen: doch nicht
+    for n, (a, b) in enumerate(((0, 1), (2, 0), (0, 3), (1, 2), (1, 3), (3, 2)), 1):
+        h.soll(h.g.locator(F + ".ma-weiter").count() == 0, "zu früh fertig")
+        gib(a, b)
+        h.soll(h.text(".ma-echo").startswith(str(n)), f"Händedruck {n}: {h.text('.ma-echo')}")
+        if n == 3:
+            gib(1, 0)
+            h.soll("schon begrüßt" in h.text(".ma-echo"), "doppelter Händedruck zählt")
+            h.schau("drei Händedrücke")
+    h.schau("sechs Händedrücke")
+    h.weiter()
+    wahl(h, "warum", 1)
+    h.weiter()
+    h.zahl(30)
+    h.schau("sechs Leute falsch")
+    h.zahl(15)
+    h.schau("sechs Leute richtig")
+    h.weiter()
+    h.zahl(90)
+    h.schau("zehn Gäste falsch")
+    h.zahl(45)
 
 
 def ordnen(h, s):

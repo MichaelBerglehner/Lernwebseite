@@ -15,22 +15,13 @@ const SYSTEME = require("../js/mathe/systeme.js");
 const RECHNEN = require("../js/mathe/rechnen.js");
 const PUNKT = require("../js/mathe/punkt.js");
 const POTENZ = require("../js/mathe/potenz.js");
+global.innerWidth = 1366;
+global.innerHeight = 768;
+const BAUM = require("../js/mathe/baum.js");
+const WERKZEUG = { MZ, TRAINING, STRAHL, RASTER, SAEULEN, SYSTEME, RECHNEN, PUNKT, POTENZ, BAUM };
 fs.readdirSync(ORT)
   .filter(d => /^uebungen-/.test(d))
-  .forEach(d =>
-    new Function(
-      "MZ",
-      "TRAINING",
-      "STRAHL",
-      "RASTER",
-      "SAEULEN",
-      "SYSTEME",
-      "RECHNEN",
-      "PUNKT",
-      "POTENZ",
-      lies(d),
-    )(MZ, TRAINING, STRAHL, RASTER, SAEULEN, SYSTEME, RECHNEN, PUNKT, POTENZ),
-  );
+  .forEach(d => new Function(...Object.keys(WERKZEUG), lies(d))(...Object.values(WERKZEUG)));
 
 /* ---------- Eigene Helfer, absichtlich anders gerechnet als in den Übungen ---------- */
 const glatt = h =>
@@ -432,7 +423,154 @@ const artDerReihe = W => {
   const mal = W.every((w, i) => w == W[0] * hoch(k, i));
   return plus == mal ? null : plus ? ["+", d] : ["·", k];
 };
+/* ---------- Möglichkeiten zählen, immer durch Aufschreiben aller Fälle ---------- */
+// Ein Baumdiagramm aus seinem Bild lesen: Kinder hängen dort, wo eine Linie unter dem Elternfeld beginnt
+const baumAus = b => {
+  const K = [...b.matchAll(/<g( class="[^"]*")?><rect[^>]*\/><text x="([\d.]+)" y="([\d.]+)">([^<]*)</g)].map(
+    m => ({
+      rot: /rot/.test(m[1] || ""),
+      x: +m[2],
+      y: +m[3] - 7,
+      t: m[4],
+      k: [],
+    }),
+  );
+  const bei = (x, y) => K.find(k => Math.abs(k.x - x) < 0.3 && Math.abs(k.y - y) < 0.3);
+  const oben = [];
+  for (const m of b.matchAll(/<path d="M([\d.]+) ([\d.]+)L([\d.]+) ([\d.]+)"/g)) {
+    const [x1, y1, x2, y2] = m.slice(1).map(Number);
+    (bei(x1, y1 - 16)?.k || oben).push(bei(x2, y2 + 16));
+  }
+  if (oben.length + K.reduce((s, k) => s + k.k.length, 0) != K.length) throw new Error("Baum nicht lesbar");
+  const wege = L => L.flatMap(k => (k.k.length ? wege(k.k).map(w => [k, ...w]) : [[k]]));
+  return { oben, K, wege: wege(oben) };
+};
+const kreuzen = L => L.reduce((W, S) => W.flatMap(w => S.map(x => [...w, x])), [[]]);
+const folge = (D, n, oft) => kreuzen(Array(n).fill(D)).filter(w => oft || new Set(w).size == n);
+const von = n => Array.from({ length: n }, (_, i) => i + 1);
+// So viele Möglichkeiten hat eine Geschichte, und so sieht die Rechnung dazu aus
+const ERZAEHLT = {};
+const erzaehlt = f => (ERZAEHLT[f] ||= erzaehle(f));
+const erzaehle = f => {
+  let m;
+  if ((m = /(\d+) Ringen?[,.] [Aa]uf jedem(?: Ring stehen)? die Ziffern 1 bis (\d+)/.exec(f)))
+    return [folge(von(+m[2]), +m[1], true).length, Array(+m[1]).fill(m[2]).join(" · ")];
+  if ((m = /besteht aus (\d+) Buchstaben\. Erlaubt sind nur (.*?), jeder Buchstabe auch mehrmals/.exec(f))) {
+    const L = m[2].split(/, | und /);
+    return [folge(L, +m[1], true).length, Array(+m[1]).fill(L.length).join(" · ")];
+  }
+  if ((m = /^(\d+) Kinder stellen sich in einer Reihe auf/.exec(f)))
+    return [folge(von(+m[1]), +m[1]).length, von(+m[1]).reverse().join(" · ")];
+  if ((m = /(\d+) (?:Boote\.|Läufer, gefragt sind).*Plätze 1, 2 und 3/.exec(f)))
+    return [folge(von(+m[1]), 3).length, [0, 1, 2].map(i => m[1] - i).join(" · ")];
+  if ((m = /(\d+) rote, (\d+) blaue und (\d+) grüne Stifte, du nimmst dir einen/.exec(f)))
+    return [+m[1] + +m[2] + +m[3], m.slice(1).join(" + ")];
+  const N = f.match(/\d+/g).map(Number);
+  if (!/Menüs mit drei Gängen|Hosen und \d+ T-Shirts|über Röm nach|verschiedenen Klingeln/.test(f))
+    throw new Error("unbekannt: " + f);
+  return [kreuzen(N.map(von)).length, N.join(" · ")];
+};
 const PRUEFE = {
+  "baum-lesen": t => {
+    const f = glatt(t.f);
+    let m;
+    if (
+      (m =
+        /beginnt mit (\d+) Ästen\. An jedem hängen (\d+) weitere, und an jedem davon noch einmal (\d+)/.exec(
+          f,
+        ))
+    )
+      return t.a == kreuzen(m.slice(1).map(n => von(+n))).length;
+    if ((m = /hat (\d+) Enden\. Es beginnt mit (\d+) Ästen/.exec(f))) return t.a * m[2] == m[1];
+    const { oben, K, wege } = baumAus(t.b);
+    if (/noch nicht fertig/.test(f)) {
+      const voll = Math.max(...oben.map(k => k.k.length));
+      return t.a == oben.reduce((s, k) => s + voll - k.k.length, 0) && t.a > 0;
+    }
+    if (new Set(wege.map(w => w.length)).size != 1) return false;
+    if (/Fragezeichen/.test(f)) {
+      // Jeder Buchstabe genau einmal in jedem Weg, und kein Weg doppelt: Das geht nur mit einem Buchstaben
+      const W = wege.map(w => w.map(k => k.t));
+      const passt = x => {
+        const V = W.map(w => w.map(y => (y == "?" ? x : y)));
+        return V.every(w => new Set(w).size == w.length) && new Set(V.map(String)).size == V.length;
+      };
+      return K.filter(k => k.t == "?").length == 1 && einzige(t, passt);
+    }
+    if (/roten Weg/.test(f)) {
+      const R = wege.filter(w => w.every(k => k.rot));
+      if (R.length != 1 || K.filter(k => k.rot).length != R[0].length) return false;
+      const L = R[0].map(k => k.t);
+      return t.w ? einzige(t, w => w == L.join(" und ")) : t.a == +L.join("");
+    }
+    if ((m = /gibt es mit (\S+)\?/.exec(f))) return t.a == wege.filter(w => w[0].t == m[1]).length;
+    return t.a == wege.length;
+  },
+  "alle-finden": t => {
+    const f = glatt(t.f);
+    const da = t.b ? [...t.b.matchAll(/<li>(.*?)<\/li>/g)].map(m => glatt(m[1])) : [];
+    if (t.w) {
+      const P = da.map(x => x.split(" und "));
+      const alle = kreuzen([0, 1].map(i => [...new Set(P.map(p => p[i]))])).map(w => w.join(" und "));
+      const fehlt = alle.filter(x => !da.includes(x));
+      return fehlt.length == 1 && new Set(da).size == da.length && einzige(t, w => w == fehlt[0]);
+    }
+    const D = /aus den Ziffern ([\d, und]+?)(?: auf| bilden)/.exec(f)[1].split(/, | und /);
+    const n = /zweistellig/.test(f) ? 2 : 3;
+    const oft = /auch doppelt|mehrmals/.test(f);
+    const alle = [];
+    for (let x = 10 ** (n - 1); x < 10 ** n; x++) {
+      const Q = [...String(x)];
+      if (Q.every(q => D.includes(q)) && (oft || new Set(Q).size == n)) alle.push(x);
+    }
+    if (t.b) {
+      const fehlt = alle.filter(x => !da.includes(String(x)));
+      return fehlt.length == 1 && t.a == fehlt[0] && da.length == alle.length - 1;
+    }
+    const g = /größer als (\d+)/.exec(f);
+    return t.a == alle.filter(x => (!/gerade/.test(f) || x % 2 == 0) && (!g || x > g[1])).length;
+  },
+  zaehlprinzip: t => {
+    const f = glatt(t.f);
+    let m;
+    if (
+      (m = /Ein Schloss hat (\d) Ringe mit den Ziffern 0 bis 9\. Ham Ster weiß nur noch: (.*?)\. Wie/.exec(f))
+    ) {
+      const vorn = /Vorn steht eine (\d)/.exec(m[2])?.[1];
+      const hinten = /hinten eine (\d)/.exec(m[2])?.[1];
+      const gerade = /Hinten steht eine gerade Ziffer/.test(m[2]);
+      if (!vorn && !gerade) return false;
+      let n = 0;
+      for (let x = 0; x < 10 ** m[1]; x++) {
+        const c = String(x).padStart(m[1], "0");
+        n += (!vorn || c[0] == vorn) && (!hinten || c.at(-1) == hinten) && (!gerade || x % 2 == 0);
+      }
+      return t.a == n;
+    }
+    if ((m = /Wie viele (drei|vier)stellige Zahlen (.*)\?/.exec(f))) {
+      const gut = {
+        "bestehen nur aus ungeraden Ziffern": s => [...s].every(c => c % 2),
+        "bestehen nur aus geraden Ziffern": s => [...s].every(c => c % 2 == 0),
+        "haben lauter verschiedene Ziffern": s => new Set(s).size == s.length,
+      }[m[2]];
+      const u = m[1] == "drei" ? 100 : 1000;
+      let n = 0;
+      for (let x = u; x < 10 * u; x++) n += gut(String(x));
+      return t.a == n;
+    }
+    if ((m = new RegExp(`Auf jedem Ring stehen (\\d+) Ziffern.*mehr als ${Z} Einstellungen`).exec(f)))
+      return hoch(+m[1], t.a) > zahl(m[2]) && hoch(+m[1], t.a - 1) <= zahl(m[2]);
+    if ((m = /^(\d) Kinder setzen sich.*Mia sitzt immer ganz links/.exec(f)))
+      return t.a == folge(von(+m[1]), +m[1]).filter(w => w[0] == 1).length;
+    return t.a == erzaehlt(f)[0];
+  },
+  "rechnung-finden": t => {
+    const f = glatt(t.f);
+    const m = /passt die Rechnung (.*)\?$/.exec(f);
+    if (m) return einzige(t, w => erzaehlt(w)[1] == m[1]);
+    const [n, r] = erzaehlt(f);
+    return einzige(t, w => rechne(w) == n) && t.w[t.a] == r;
+  },
   potenz: t => {
     const f = glatt(t.f);
     let m;

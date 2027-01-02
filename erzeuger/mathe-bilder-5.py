@@ -795,6 +795,62 @@ def _():
     return s + r(214, 372, 18, 48, HOLZ_D, 4, 2) + r(104, 286, 238, 92, "#21483a", 7, 12) + Gr("translate(223 351)", t)
 
 
+def kombinesien(boden=440, himmel_="#d8f1fb", meer=MEER, see=236):
+    """Drei kleine Inseln, auf jeder eine andere Flagge. Vorn Strand"""
+    s = f'<rect width="780" height="526" fill="{himmel_}"/><rect y="{see}" width="780" height="300" fill="{meer}"/>' + L(f"M0 {see}H780", 4)
+    for x, b, f in ((420, 62, ROT), (566, 50, GOLD), (694, 62, "#2b6ca3")):
+        s += f'<ellipse cx="{x}" cy="{see + 26}" rx="{b + 12}" ry="17" fill="{MEER_H}"/>' + ell(x, see + 22, b, 14, SAND, 4)
+        s += L(f"M{x} {see + 20}V{see - 58}", 6) + P(f"M{x} {see - 58}L{x + 46} {see - 42}L{x} {see - 26}Z", f, 4.4)
+    s += palme(394, see + 20, 0.5) + palme(724, see + 20, 0.56, False)
+    return s + P(f"M-10 {boden}Q200 {boden - 26} 420 {boden - 8}Q620 {boden + 8} 790 {boden - 18}V540H-10Z", SAND, 5)
+
+
+def signalflagge(x, y, f, k=1.0):
+    """Die drei Flaggen aus der Werkstatt, der Punkt ist die linke obere Ecke"""
+    s = r(0, 0, 86, 56, {"r": ROT, "g": GOLD, "b": "#2b6ca3"}[f], 5, 4)
+    s += {"r": ci(43, 28, 13, "#fff", 0), "g": f'<path d="M3 28H83" stroke="{INK}" stroke-width="11"/>', "b": r(30, 17, 26, 22, "#fff", 0, 1)}[f]
+    return an(x, y, k, s)
+
+
+@bild("nat-32", 780, 526)
+def _():
+    # Mast mit drei Flaggen, daneben der Anfang des Baumdiagramms
+    s = r(112, 236, 15, 270, HOLZ_D, 4, 3) + ci(119, 232, 12, GOLD, 5)
+    s += "".join(signalflagge(128, 250 + i * 64, f) for i, f in enumerate("gbr"))
+    s += r(252, 300, 246, 190, "#fffdf5", 6, 10)
+    s += L("M375 318L300 352M375 318V352M375 318L450 352M300 384L280 428M300 384L320 428M375 384L355 428M375 384L395 428M450 384L430 428M450 384L470 428", 4, FELS_D) + ci(375, 318, 7, INK, 0)
+    s += "".join(signalflagge(x - 24, 352, f, 0.56) for x, f in ((300, "r"), (375, "g"), (450, "b")))
+    s += "".join(signalflagge(x - 15, 428, f, 0.35) for x, f in ((280, "g"), (320, "b"), (355, "r"), (395, "b"), (430, "r"), (470, "g")))
+    return kombinesien() + mitte(s + an(600, 502, 1.06, ham("zeigt")), 100, 700)
+
+
+@bild("nat-33", 780, 526)
+def _():
+    # Keksdose mit Zahlenschloss
+    s = P("M108 322H392V486Q392 502 376 502H124Q108 502 108 486Z", "#8ed6f8", 6) + r(96, 286, 308, 44, "#63b9de", 6, 12)
+    s += txt(250, 320, "KEKSE", 30, "#fff", extra=f' stroke="{INK}" stroke-width="6" paint-order="stroke"')
+    s += L("M206 384V366Q206 346 250 346Q294 346 294 366V384", 20) + L("M206 384V366Q206 346 250 346Q294 346 294 366V384", 11, STEIN)
+    s += r(160, 380, 180, 92, GOLD, 6, 14)
+    for i, t in enumerate("7?3"):
+        s += r(176 + i * 51, 394, 46, 64, "#fffdf5", 4.6, 8) + txt(199 + i * 51, 442, t, 42, "#a5140d" if t == "?" else INK)
+    keks = lambda x, y, k: an(x, y, k, ci(0, 0, 30, "#d79a55", 5) + "".join(ci(a, b, 4.6, "#6b3f1d", 0) for a, b in ((-10, -9), (9, -12), (3, 6), (-13, 10), (14, 9))))
+    return kombinesien() + mitte(s + keks(440, 482, 1) + keks(480, 496, 0.9) + an(590, 502, 1.06, ham("ups")), 96, 690)
+
+
+@bild("nat-34", 780, 526)
+def _():
+    random.seed(34)
+    s = kombinesien(boden=452, himmel_="#3b3f78", meer="#2a3160", see=232)
+    s += "".join(f'<circle cx="{random.randint(8, 772)}" cy="{random.randint(8, 168)}" r="{random.choice((1.6, 2, 2.6))}" fill="#fff6c9"/>' for _i in range(40))
+    # Lichterkette
+    s += L("M-10 262Q130 330 270 268Q400 330 530 268Q660 330 790 262", 4, "#fff6c9")
+    for x, y, f in ((60, 292, ROT), (130, 299, GOLD), (200, 290, "#8ccf6a"), (335, 292, "#8ed6f8"), (400, 299, ROT), (465, 290, GOLD), (595, 292, "#8ccf6a"), (660, 299, "#8ed6f8"), (725, 290, ROT)):
+        s += P(f"M{x - 13} {y}H{x + 13}L{x} {y + 25}Z", f, 4)
+    t = an(168, 502, 0.86, alba("jubelt")) + an(392, 500, 0.9, deka("jubelt")) + an(612, 504, 0.94, ham("jubelt"))
+    return s + mitte(t, 84, 696)
+
+
+
 def svg_datei(inhalt, b, h):
     return f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {b} {h}"><g stroke-linecap="round" stroke-linejoin="round">{inhalt}</g></svg>\n'
 
