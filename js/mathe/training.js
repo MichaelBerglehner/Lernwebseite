@@ -557,7 +557,8 @@ const TRAINING = (() => {
     (t.b || "") +
     [...(t.w || [])].sort().join() +
     [t.z, t.m, t.d, t.kx, t.ky].join() +
-    (t.brett ? JSON.stringify(t.brett.stuecke) : "");
+    (t.brett ? JSON.stringify(t.brett.stuecke) : "") +
+    (t.E ? JSON.stringify(t.E) : "");
 
   /* ---------- Übung mit drei Stufen ---------- */
   const KASTEN = `<div class="ma-training"><div class="ma-kopf"><div class="ma-stufen" role="group" aria-label="Stufe">${STUFEN.map((n, i) => `<button type="button" aria-pressed="false"><i>${"★".repeat(i + 1)}</i>${n}</button>`).join("")}</div><p class="ma-bojen" role="img"></p></div><div class="ma-aufgabe"></div></div>`;

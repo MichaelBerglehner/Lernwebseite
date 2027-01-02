@@ -572,7 +572,8 @@
   display: none;
 }
 .mg-szene .mg {
-  width: min(100%, var(--mb));
+  width: auto;
+  max-width: min(100%, var(--mb));
   border: 3px solid var(--ink);
   border-radius: 14px;
   background: #fff;
@@ -580,7 +581,8 @@
   user-select: none;
   -webkit-user-select: none;
 }
-/* Auf einem niedrigen Bildschirm wird die Zeichnung flacher, links und rechts bleibt dann ein Rand. szene.js rechnet das mit ein */
+/* Auf einem niedrigen Bildschirm wird die Zeichnung kleiner. Bleibt in einem Browser links und rechts ein Rand, rechnet
+   szene.js ihn mit ein */
 @media (min-width: 900px) {
   .mg-szene .mg {
     max-height: 44vh;
@@ -590,6 +592,107 @@
       max-height: 62vh;
     }
   }
+}
+.f-holz {
+  fill: #ecd0a4;
+}
+/* Werte zum Ablesen, sie ändern sich beim Ziehen */
+.mg-werte {
+  display: grid;
+  gap: 6px;
+}
+.mg-werte p {
+  max-width: none;
+  margin: 0;
+}
+.mg-werte p > b {
+  display: block;
+  line-height: 1.2;
+}
+.mg-werte p > span {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(6em, 1fr));
+  gap: 0 10px;
+}
+.mg-wert {
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.mg-wert i {
+  font-style: normal;
+  font-weight: 700;
+}
+.mg-wert i::after {
+  content: " =";
+  font-weight: 400;
+}
+.mg-wert.gut {
+  color: #256428;
+}
+/* Eine von mehreren Einstellungen wählen */
+.mg-wahl {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+.mg-wahl > span {
+  flex-basis: 100%;
+  font-weight: 700;
+  line-height: 1.2;
+}
+.inhalt .mg-wahl button {
+  min-height: 42px;
+  padding: 4px 12px;
+  border: 3px solid var(--ink);
+  border-radius: 10px;
+  background: #fff;
+  color: var(--ink);
+  font-size: 0.94em;
+  font-weight: 600;
+}
+.inhalt .mg-wahl [aria-pressed="true"] {
+  background: #ffe14d;
+}
+.mg-person path:first-child {
+  fill: none;
+  stroke: #2b4a75;
+  stroke-width: 8;
+  stroke-linecap: round;
+}
+.mg-person path + path {
+  fill: #ff9a2e;
+  stroke: #111;
+  stroke-width: 2.5;
+}
+.mg-person circle {
+  fill: #f0c29b;
+  stroke: #111;
+  stroke-width: 2.5;
+}
+/* Haus der Vierecke im Hefteintrag */
+.mg-raum {
+  fill: #fff;
+  stroke: #111;
+  stroke-width: 2.5;
+}
+/* Gitter zum Ziehen und Tippen: Zeichnung und Knopf, auf breiten Seiten nebeneinander */
+.mg-gitter {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 12px;
+}
+.mg-gitter > div {
+  flex: 0 1 auto;
+  min-width: 0;
+}
+.mg-gitter > p {
+  margin: 0;
+}
+.mg-gitter .mg-szene .mg {
+  cursor: pointer;
+  max-height: none; /* gitter.js achtet selbst auf die Höhe */
 }
 .mg-griff {
   cursor: grab;
@@ -841,8 +944,15 @@
   background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect x='2' y='2' width='20' height='20' rx='5' fill='%23fff' stroke='%2311181b' stroke-width='3'/%3E%3C/svg%3E")
     0 7px / 24px no-repeat;
 }
-.mg-auftrag .ja {
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect x='2' y='2' width='20' height='20' rx='5' fill='%23d9f2c4' stroke='%231f6b0f' stroke-width='3'/%3E%3Cpath d='M7 12l4 4 7-8' fill='none' stroke='%231f6b0f' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+.mg-auftrag li.ja {
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect x='2' y='2' width='20' height='20' rx='5' fill='%23d9f2c4' stroke='%231f6b0f' stroke-width='3'/%3E%3Cpath d='M7 12l4 4 7-8' fill='none' stroke='%231f6b0f' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")
+    0 7px / 24px no-repeat;
+}
+.mg-auftrag.quer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 20px;
+  margin-top: 6px;
 }
 .mg-tab {
   display: flex;

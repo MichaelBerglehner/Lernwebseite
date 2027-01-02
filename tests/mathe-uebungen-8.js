@@ -9,8 +9,14 @@ const ORT = __dirname + "/../js/mathe/";
 const N = 2000;
 const U = {};
 const TRAINING = { neu: (id, o) => (U[id] = o), FELDER: {} };
+const ANTWORT = { passt: (w, a) => ({ ok: w == a }) };
 for (const d of fs.readdirSync(ORT).filter(d => /^uebungen-8/.test(d)))
-  new Function("MZ", "GEO", "TRAINING", fs.readFileSync(ORT + d, "utf8"))(MZ, GEO, TRAINING);
+  new Function("MZ", "GEO", "TRAINING", "ANTWORT", fs.readFileSync(ORT + d, "utf8"))(
+    MZ,
+    GEO,
+    TRAINING,
+    ANTWORT,
+  );
 
 /* ---------- Helfer, absichtlich anders gerechnet als in geo.js ---------- */
 const glatt = h =>
@@ -433,6 +439,381 @@ for (const [id, satz] of [
   ["d8-sswg", "SSWg"],
 ])
   PRUEFE[id] = konstruktion(satz);
+
+/* ---------- Vierecke ---------- */
+const V = ["A", "B", "C", "D"];
+const W4 = ["α", "β", "γ", "δ"];
+const ORT4 = { a: "AB", b: "BC", c: "CD", d: "DA", e: "AC", f: "BD", α: "DAB", β: "ABC", γ: "BCD", δ: "CDA" };
+const punkt = s => s.split("|").map(wert);
+// Winkel bei Q zwischen P und R, mit dem Skalarprodukt
+const winkelBei = (P, Q, R) => {
+  const [u, v] = [
+    [P[0] - Q[0], P[1] - Q[1]],
+    [R[0] - Q[0], R[1] - Q[1]],
+  ];
+  return grad(Math.acos((u[0] * v[0] + u[1] * v[1]) / (Math.hypot(...u) * Math.hypot(...v))));
+};
+const stueck = (E, k) => {
+  const P = [...ORT4[k]].map(X => E[X]);
+  return P.length == 2 ? weit(...P) : winkelBei(...P);
+};
+// Ecken in einer Zeichnung: der Punkt des Vielecks, der dem Buchstaben am nächsten liegt
+const ecken4 = svg => {
+  const P = vielecke(svg).find(v => v.P.length == 4).P;
+  const T = texte(svg);
+  const E = Object.fromEntries(
+    V.map(X => {
+      const t = T.find(x => x.t == X);
+      return [
+        X,
+        naechste(
+          P.map(([x, y]) => ({ x, y, P: [x, y] })),
+          [t.x, t.y],
+        ).P,
+      ];
+    }),
+  );
+  return new Set(Object.values(E).map(String)).size == 4 ? E : null;
+};
+const par = (E, k, l) => {
+  const [P, Q, R, T] = [...(ORT4[k] + ORT4[l])].map(X => E[X]);
+  const [u, v] = [
+    [Q[0] - P[0], Q[1] - P[1]],
+    [T[0] - R[0], T[1] - R[1]],
+  ];
+  return Math.abs(u[0] * v[1] - u[1] * v[0]) / (Math.hypot(...u) * Math.hypot(...v)) < 0.012;
+};
+const konvex4 = E => {
+  const L = V.map(X => E[X]);
+  return L.every((p, i) => {
+    const [q, r] = [L[(i + 1) % 4], L[(i + 2) % 4]];
+    return (q[0] - p[0]) * (r[1] - q[1]) > (q[1] - p[1]) * (r[0] - q[0]);
+  });
+};
+// Alle Angaben „a = 5 cm“, „α = 70°“ in einem Text
+const angaben = s => Object.fromEntries(alle(s, `([a-fα-δ]) = ${Z}(?: cm|°)`).map(([k, x]) => [k, wert(x)]));
+const gleichLang = (E, ...K) => K.every(k => nah(stueck(E, k), stueck(E, K[0]), 1e-6));
+const spiegelbild = (P, A, B) => {
+  const [dx, dy] = [B[0] - A[0], B[1] - A[1]];
+  const k = (2 * ((P[0] - A[0]) * dx + (P[1] - A[1]) * dy)) / (dx * dx + dy * dy);
+  return [2 * A[0] + k * dx - P[0], 2 * A[1] + k * dy - P[1]];
+};
+const TEILE = { ABC: "abeβ", BCD: "bcfγ", ACD: "cdeδ", ABD: "adfα" };
+const reicht = (K, n) => [...TEILE[n]].filter(k => K.includes(k)).length >= 3;
+
+// Zeichenbrett: Die Lösung E passt zu allen Maßen, Werkzeugen und zum Namen in der Aufgabe
+const brett4 = t => {
+  const o = t.brett;
+  const E = o.E;
+  const f = glatt(t.f);
+  if (!konvex4(E) || W4.some(w => stueck(E, w) < 40 || stueck(E, w) > 140)) return false;
+  if (!Object.entries(o.stuecke).every(([k, x]) => nah(stueck(E, k), x, 1e-6))) return false;
+  const gut = {
+    parallel: d => par(E, d.zu == "AB" ? "a" : "b", d.zu == "AB" ? "c" : "d"),
+    spiegel(d) {
+      const [P, Q] = [...(d.achse || d.mitte)].map(X => E[X]);
+      const M = [(P[0] + Q[0]) / 2, (P[1] + Q[1]) / 2];
+      const A = d.achse ? [P, Q] : [M, [M[0] - (Q[1] - P[1]), M[1] + (Q[0] - P[0])]];
+      return weit(spiegelbild(E[d.neu[0]], ...A), E[d.neu[1]]) < 1e-6;
+    },
+    lot: d =>
+      nah(weit(E[d.von], E[d.neu]) * Math.cos(rad(winkelBei(E[d.zu], E[d.von], E[d.neu]))), d.wert, 1e-6),
+    halb: d => nah(winkelBei(E[d.zu], E[d.von], E[d.neu]), d.wert, 1e-6),
+    strecke: d => nah(weit(E[d.von], E[d.neu]), d.wert, 1e-6),
+    punkt: d =>
+      [0, 1].every(i => nah(E.A[i] + E.C[i], 2 * E[d.an][i]) && nah(E.B[i] + E.D[i], 2 * E[d.an][i])),
+  };
+  if (!(o.dazu || []).every(d => gut[d.art](d))) return false;
+  // Jede Frage gehört zu einem Knopf
+  const K = [...Object.keys(o.stuecke), ...(o.dazu || []).map(d => d.k)];
+  if (!Object.entries(o.frage || {}).every(([k, q]) => [k, ...(q.alle || [])].every(x => K.includes(x))))
+    return false;
+  // Alle Zahlen im Text passen, im Maßstab umgerechnet
+  const m = /1 : (\d+)/.exec(f);
+  if (!Object.entries(angaben(f)).every(([k, x]) => nah(stueck(E, k), x, 1e-6))) return false;
+  if (m) {
+    const L = alle(f, `\\|([A-D]{2})\\| = ${Z} m`);
+    if (L.length != 5) return false;
+    if (!L.every(([s, x]) => nah((weit(E[s[0]], E[s[1]]) * m[1]) / 100, wert(x), 1e-6))) return false;
+    const [von, nach, x] = new RegExp(`Von ([A-D]) nach ([A-D]) sind es rund ${Z} m`)
+      .exec(glatt(t.g))
+      .slice(1);
+    if (Math.abs((weit(E[von], E[nach]) * m[1]) / 100 - wert(x)) > 0.5001) return false;
+  }
+  if (/AB ∥ CD/.test(f) && !par(E, "a", "c")) return false;
+  if (/AD ∥ BC/.test(f) && !par(E, "b", "d")) return false;
+  if (/gleichschenklig/.test(f) && !(/AD ∥ BC/.test(f) ? gleichLang(E, "a", "c") : gleichLang(E, "b", "d")))
+    return false;
+  if (/Achse AC/.test(f) && !(gleichLang(E, "a", "d") && gleichLang(E, "b", "c"))) return false;
+  if (/Achse BD/.test(f) && !(gleichLang(E, "a", "b") && gleichLang(E, "c", "d"))) return false;
+  if (/Parallelogramm|Raute|Rechteck/.test(f) && !(par(E, "a", "c") && par(E, "b", "d"))) return false;
+  if (/Raute/.test(f) && !gleichLang(E, "a", "b", "c", "d")) return false;
+  if (/Rechteck/.test(f) && !W4.every(w => nah(stueck(E, w), 90))) return false;
+  // Ohne Werkzeug legen die Maße genau ein Viereck fest
+  if (!o.dazu && GEO.vierecke(o.stuecke).V.length != 1) return false;
+  // In der Planfigur ist nur farbig, was wirklich gegeben ist
+  const offen = Object.entries(o.frage || {}).flatMap(([k, q]) => [k, ...(q.alle || [])]);
+  const farbig = o.gegeben || Object.keys(o.stuecke).filter(k => !offen.includes(k));
+  const imText = { ...angaben(f), ...(o.gegeben && !Object.keys(angaben(f)).length ? o.stuecke : {}) };
+  return (
+    m ||
+    !o.gegeben ||
+    o.gegeben.every(k => imText[k] != null || (o.stuecke[k] != null && !offen.includes(k)) || farbig == 0)
+  );
+};
+for (const id of ["v8-bau", "v8-trapezbau", "v8-gleichbau", "v8-drachenbau", "v8-parallelbau"])
+  PRUEFE[id] = brett4;
+
+const frageNach = t =>
+  /(?:groß|lang) ist (?:die Seite |der Winkel )?([a-fα-δ])\b|ist ([α-δ])\?/.exec(glatt(t.f));
+const gefragt = t => {
+  const m = [...glatt(t.f).matchAll(/ist (?:die Seite |der ganze Winkel )?([a-fα-δ])(?:\?| bei)/g)].pop();
+  return m && m[1];
+};
+
+Object.assign(PRUEFE, {
+  "v8-winkel": t => {
+    const f = glatt(t.f);
+    if (t.b) {
+      // Die Zeichnung ist maßstäblich: gemessener Winkel an der gefragten Ecke
+      const E = ecken4(t.b);
+      return !!E && Math.abs(stueck(E, gefragt(t)) - t.a) < 1.5;
+    }
+    if (t.w) {
+      const r = glatt(t.w[t.a]);
+      if (/vier spitze/.test(f)) return /weniger als 360/.test(r);
+      if (/höchstens/.test(f)) return r == "drei";
+      const n = wert(/je (\d+)°/.exec(f)[1]);
+      return 360 - 3 * n < 90 && r == "ein spitzer Winkel";
+    }
+    const [u, v] = Object.values(angaben(f));
+    const teile = /gleich groß/.test(f) ? 2 : /doppelt/.test(f) ? 3 : 4;
+    const groesster = ((360 - u - v) / teile) * Math.max(1, teile - 1);
+    return nah(t.a, (360 - u - v) / teile) && (teile == 2 ? t.a : groesster) < 180;
+  },
+  "v8-teildreieck": t => {
+    const f = glatt(t.f);
+    if (t.b) {
+      const K = /gegeben sind ([^"]*)"/.exec(t.b)[1].split(/, | und /);
+      const T = texte(t.b).map(x => x.t);
+      return K.length == 5 && K.every(k => T.includes(k)) && t.w.every((n, i) => reicht(K, n) == (i == t.a));
+    }
+    const o = angaben(f);
+    const K = Object.keys(o);
+    if (/Womit/.test(f)) {
+      return (
+        K.length == 5 &&
+        GEO.vierecke(o).V.length == 1 &&
+        t.w.every((x, i) => {
+          const [, n, satz] = /Dreieck ([A-D]{3}) mit (S.S)/.exec(x);
+          const L = [...TEILE[n]].filter(k => K.includes(k));
+          const ja = L.length == 3 && (L.some(k => W4.includes(k)) ? "SWS" : "SSS") == satz;
+          return ja == (i == t.a);
+        })
+      );
+    }
+    const r = GEO.vierecke(o);
+    const summe = W4.reduce((n, w) => n + (o[w] || 0), 0);
+    const soll =
+      summe > 360 || (summe == 360 && W4.some(w => o[w] == null)) ? 2 : r.offen ? 1 : r.V.length ? 0 : 2;
+    // „offen“ heißt auch: Das Teildreieck gibt es nicht
+    const unmoeglich = Object.values(TEILE).some(T => {
+      const [p, q, s] = T;
+      const L = [o[p], o[q], o[s]];
+      return L.every(x => x != null) && !ok3(...L);
+    });
+    return t.a == (unmoeglich ? 2 : soll) && (soll != 0 || r.V.length == 1);
+  },
+  "v8-trapez": t => {
+    const f = glatt(t.f);
+    if (t.b) {
+      const E = ecken4(t.b);
+      const quer = /AD ∥ BC/.test(f);
+      if (!E || !par(E, quer ? "b" : "a", quer ? "d" : "c") || par(E, quer ? "a" : "b", quer ? "c" : "d"))
+        return false;
+      if (!Object.entries(angaben(f)).every(([k, x]) => Math.abs(stueck(E, k) - x) < 1.5)) return false;
+      if (t.felder) return t.felder.every(([n, x]) => Math.abs(stueck(E, n[0]) - x) < 1.5);
+      return Math.abs(stueck(E, gefragt(t)) - t.a) < 1.5;
+    }
+    if (t.w) {
+      const o = angaben(f);
+      if (o.α + o.β + o.γ + o.δ != 360) return false;
+      return t.a == (o.α + o.δ == 180 ? 0 : o.α + o.β == 180 ? 1 : 2);
+    }
+    const quer = /AD ∥ BC/.test(f);
+    const m = /([α-δ]) ist (?:(\d)-mal so groß|um (\d+)° größer als) ?(?:wie )?([α-δ])/.exec(f);
+    const q = t.a;
+    const p = m[2] ? q * m[2] : q + wert(m[3]);
+    const schenkel = quer ? ["αβ", "βα", "γδ", "δγ"] : ["αδ", "δα", "βγ", "γβ"];
+    return p + q == 180 && schenkel.includes(m[1] + m[4]) && gefragt(t) == m[4];
+  },
+  "v8-gleich": t => {
+    const f = glatt(t.f);
+    if (t.E) {
+      const P = Object.fromEntries(
+        alle(f, `([A-D])[(]${Z}[|]${Z}[)]`).map(([X, x, y]) => [X, [wert(x), wert(y)]]),
+      );
+      const X = V.find(X => !P[X]);
+      P[X] = punkt(t.a.slice(1, -1));
+      return (
+        Object.keys(P).length == 4 &&
+        konvex4(P) &&
+        gleichLang(P, "b", "d") &&
+        par(P, "a", "c") &&
+        !par(P, "b", "d") &&
+        V.every(X => P[X][0] >= -5 && P[X][0] <= 6 && P[X][1] >= -4 && P[X][1] <= 5)
+      );
+    }
+    if (/ABCD ist/.test(f)) {
+      const E = ecken4(t.b);
+      const T = texte(t.b);
+      const zu = k => {
+        const [P, Q] = [...ORT4[k]].map(X => E[X]);
+        return wert(
+          naechste(
+            T.filter(x => / cm$/.test(x.t)),
+            [(P[0] + Q[0]) / 2, (P[1] + Q[1]) / 2],
+          ).t.replace(" cm", ""),
+        );
+      };
+      const mass = stueck(E, "a") / zu("a");
+      const k = gefragt(t);
+      return (
+        par(E, "a", "c") &&
+        Math.abs(stueck(E, "b") - stueck(E, "d")) < 0.5 &&
+        nah(stueck(E, "b") / mass, zu("b"), 0.05) &&
+        (W4.includes(k) ? Math.abs(stueck(E, k) - t.a) < 1.5 : nah(stueck(E, k) / mass, t.a, 0.05))
+      );
+    }
+    if (/Umfang/.test(f)) {
+      const [u, a, c] = alle(f, `${Z} cm`).map(([x]) => wert(x));
+      return nah(a + c + 2 * t.a, u) && t.a > (a - c) / 2;
+    }
+    const o = angaben(f);
+    if (o.c != null) return nah(o.c + 2 * t.a, o.a);
+    const [a, u] = alle(f, `${Z} cm`).map(([x]) => wert(x));
+    return nah(t.a + 2 * u, a) && t.a > 0;
+  },
+  "v8-drachen": t => {
+    const f = glatt(t.f);
+    const o = angaben(f);
+    if (t.b) {
+      const E = ecken4(t.b);
+      const [a, b] = alle(/aria-label="([^"]*)"/.exec(t.b)[1], `[ab] = ${Z} cm`).map(([x]) => wert(x));
+      const m = stueck(E, "a") / a;
+      if (!nah(stueck(E, "b") / m, b, 0.05)) return false;
+      const k = gefragt(t);
+      return k
+        ? nah(stueck(E, k) / m, t.a, 0.05)
+        : nah(["a", "b", "c", "d"].reduce((n, k) => n + stueck(E, k), 0) / m, t.a, 0.12);
+    }
+    if (/Diagonale f/.test(f)) return nah(wert(/BD ist ([\d,]+) cm/.exec(f)[1]), 2 * t.a);
+    if (/Welche Diagonale/.test(f))
+      return o.a == o.b && o.c == o.d
+        ? /^BD/.test(t.w[t.a])
+        : o.a == o.d && o.b == o.c && /^AC/.test(t.w[t.a]);
+    if (/Was stimmt immer/.test(f))
+      return glatt(t.w[t.a]) == (/BD die/.test(f) ? "α = γ und a = b" : "β = δ und a = d");
+    if (/zwischen AC und b/.test(f)) return nah(o.α / 2 + o.β + t.a, 180) && 360 - o.α - 2 * o.β > 20;
+    return /ist β/.test(f.slice(-9))
+      ? nah(o.α + o.γ + 2 * t.a, 360)
+      : nah(o.α + 2 * o.β + t.a, 360) && t.a > 0 && t.a < 180;
+  },
+  "v8-parallel": t => {
+    const f = glatt(t.f);
+    if (t.b) {
+      const E = ecken4(t.b);
+      const k = gefragt(t);
+      const [a, b] = alle(/aria-label="([^"]*)"/.exec(t.b)[1], `[ab] = ${Z} cm`).map(([x]) => wert(x));
+      const m = stueck(E, "a") / a;
+      return (
+        par(E, "a", "c") &&
+        par(E, "b", "d") &&
+        nah(stueck(E, "b") / m, b, 0.06) &&
+        (W4.includes(k) ? Math.abs(stueck(E, k) - t.a) < 1.5 : nah(stueck(E, k) / m, t.a, 0.06))
+      );
+    }
+    const L = alle(f, `${Z} cm`).map(([x]) => wert(x));
+    if (/schneiden sich/.test(f))
+      return /Wie lang ist die Diagonale/.test(f) ? nah(t.a, 2 * L[0]) : nah(2 * t.a, L[0]);
+    if (/Raute.*Umfang\?$|Umfang\?$/.test(f)) return t.a == 4 * L[0];
+    if (/Raute hat den Umfang/.test(f)) return 4 * t.a == L[0];
+    if (/Parallelogramm hat den Umfang/.test(f)) return 2 * (t.a + L[1]) == L[0];
+    if (/größer als/.test(f)) {
+      const [, p, d, q] = /ist ([α-δ]) um (\d+)° größer als ([α-δ])/.exec(f);
+      const g = gefragt(t);
+      const x = g == p ? t.a : t.a + wert(d);
+      return x + (x - d) == 180 && [p, q].includes(g) && Math.abs(W4.indexOf(p) - W4.indexOf(q)) % 2 == 1;
+    }
+    if (/-mal so groß/.test(f)) return t.a * (1 + wert(/(\d)-mal/.exec(f)[1])) == 180;
+    if (/teilt ihn/.test(f)) return 2 * t.a == wert(/α = (\d+)°/.exec(f)[1]);
+    // Raute mit 60°: Diagonale aus Koordinaten
+    const D = [L[0] * Math.cos(rad(60)), L[0] * Math.sin(rad(60))];
+    return /60°/.test(f) && nah(weit(D, [L[0], 0]), t.a);
+  },
+  "v8-punkte": t => {
+    const f = glatt(t.f);
+    if (t.art == "gitter") {
+      const E = { ...t.E, ...t.a };
+      const X = t.zieh;
+      const [[x0, y0], [x1, y1]] = t.um;
+      return (
+        [0, 1].every(i => E.A[i] + E.C[i] == E.B[i] + E.D[i]) &&
+        konvex4(E) &&
+        t.E[X].join() != t.a[X].join() &&
+        V.every(Y => E[Y][0] > x0 && E[Y][0] < x1 && E[Y][1] > y0 && E[Y][1] < y1) &&
+        /Parallelogramm muss/.test(t.tipp({ ...E, [X]: [E[X][0] + 1, E[X][1]] }))
+      );
+    }
+    const P = Object.fromEntries(
+      alle(f, `([A-DM])[(]${Z}[|]${Z}[)]`).map(([X, x, y]) => [X, [wert(x), wert(y)]]),
+    );
+    if (t.w) {
+      const ja = [0, 1].every(i => P.A[i] + P.C[i] == P.B[i] + P.D[i]);
+      return Object.keys(P).length == 4 && t.w[t.a] == (ja ? "Ja" : "Nein");
+    }
+    const Q = punkt(t.a.slice(1, -1));
+    if (/welchem Punkt M/.test(f))
+      return [0, 1].every(i => 2 * Q[i] == P.A[i] + P.C[i] && 2 * Q[i] == P.B[i] + P.D[i]);
+    const X = /Berechne ([A-D])/.exec(f)[1];
+    if (P.M) {
+      const Y = Object.keys(P).find(k => k != "M");
+      return ["AC", "CA", "BD", "DB"].includes(X + Y) && [0, 1].every(i => Q[i] + P[Y][i] == 2 * P.M[i]);
+    }
+    P[X] = Q;
+    return Object.keys(P).length == 4 && konvex4(P) && [0, 1].every(i => P.A[i] + P.C[i] == P.B[i] + P.D[i]);
+  },
+  "v8-haus": t => {
+    // Der genaueste Name, aus Steigungen und Längenquadraten
+    const genau = E => {
+      const L = V.map(X => E[X]);
+      if (!konvex4(E)) return "";
+      const s = L.map((P, i) => [L[(i + 1) % 4][0] - P[0], L[(i + 1) % 4][1] - P[1]]);
+      const q = s.map(([x, y]) => x * x + y * y);
+      const kreuz = (u, v) => u[0] * v[1] - u[1] * v[0];
+      const ac = kreuz(s[0], s[2]) == 0;
+      const bd = kreuz(s[1], s[3]) == 0;
+      const recht = s.every((u, i) => u[0] * s[(i + 1) % 4][0] + u[1] * s[(i + 1) % 4][1] == 0);
+      const gleich = q.every(x => x == q[0]);
+      if (recht) return gleich ? "Quadrat" : "Rechteck";
+      if (gleich) return "Raute";
+      if (ac && bd) return "Parallelogramm";
+      if ((ac && q[1] == q[3]) || (bd && q[0] == q[2])) return "gleichschenkliges Trapez";
+      if (ac || bd) return "Trapez";
+      if ((q[0] == q[1] && q[2] == q[3]) || (q[1] == q[2] && q[3] == q[0])) return "Drachenviereck";
+      return "allgemeines Viereck";
+    };
+    if (t.b) {
+      const E = Object.fromEntries(
+        [...t.b.matchAll(/([A-D])\((\d+)\|(\d+)\)/g)].map(m => [m[1], [+m[2], +m[3]]]),
+      );
+      return genau(E) == t.w[t.a] && !t.w.some((n, i) => i != t.a && n == genau(E));
+    }
+    if (t.art == "gitter")
+      return t.ok(t.a) && !t.ok(t.E) && V.every(X => t.a[X][0] <= 10 && t.a[X][1] <= 6) && genau(t.a) != "";
+    return t.w.length >= 3;
+  },
+});
 
 // Stimmen Rechnungen, die in einem Text stehen? 3 + 4 = 7, 180° − 40° − 60° = 80°, (180° − 40°) : 2 = 70°
 function stimmen(text) {

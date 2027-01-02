@@ -1,4 +1,4 @@
-/* Prüft js/mathe/geo.js: Schnittpunkte und Dreiecke aus Bestimmungsstücken. Start: node tests/mathe-geo.js */
+/* Prüft js/mathe/geo.js: Schnittpunkte, Dreiecke und Vierecke aus Bestimmungsstücken. Start: node tests/mathe-geo.js */
 const GEO = require("../js/mathe/geo.js");
 let n = 0;
 let fehler = 0;
@@ -75,6 +75,174 @@ for (let i = 0; i < 4000; i++) {
   const X = GEO.geraden(A, GEO.ab(A, d.α, 1), B, GEO.ab(B, 180 - d.β, 1));
   pruef("Geraden", GEO.weit(X, C) < 1e-6);
 }
+/* ---------- Vierecke ---------- */
+const ALLE4 = ["a", "b", "c", "d", "e", "f", "α", "β", "γ", "δ"];
+const nur = (m, K) => Object.fromEntries([...K].map(k => [k, m[k]]));
+const gleich = (E, F) => {
+  const [x, y] = [GEO.stuecke(E), GEO.stuecke(F)];
+  return ALLE4.every(k => nah(x[k], y[k], 1e-4));
+};
+const arten = L => GEO.arten(Object.fromEntries(["A", "B", "C", "D"].map((X, i) => [X, L[i]]))).join();
+pruef(
+  "Quadrat auf der Ecke",
+  arten([
+    [0, -2],
+    [2, 0],
+    [0, 2],
+    [-2, 0],
+  ]).endsWith("Raute,Rechteck,Quadrat"),
+);
+pruef(
+  "Rechteck",
+  arten([
+    [0, 0],
+    [5, 0],
+    [5, 2],
+    [0, 2],
+  ]) == "Viereck,Trapez,gleichschenkliges Trapez,Parallelogramm,Rechteck",
+);
+pruef(
+  "Raute",
+  arten([
+    [0, -3],
+    [2, 0],
+    [0, 3],
+    [-2, 0],
+  ]) == "Viereck,Trapez,Drachenviereck,Parallelogramm,Raute",
+);
+pruef(
+  "Drachen",
+  arten([
+    [0, -4],
+    [2, 0],
+    [0, 2],
+    [-2, 0],
+  ]) == "Viereck,Drachenviereck",
+);
+pruef(
+  "Parallelogramm",
+  arten([
+    [0, 0],
+    [5, 0],
+    [7, 3],
+    [2, 3],
+  ]) == "Viereck,Trapez,Parallelogramm",
+);
+pruef(
+  "Trapez",
+  arten([
+    [0, 0],
+    [7, 0],
+    [5, 3],
+    [1, 3],
+  ]) == "Viereck,Trapez",
+);
+pruef(
+  "Trapez, AD parallel BC",
+  arten([
+    [0, 0],
+    [3, 1],
+    [3, 6],
+    [0, 4],
+  ]) == "Viereck,Trapez",
+);
+pruef(
+  "gleichschenklig",
+  arten([
+    [0, 0],
+    [7, 0],
+    [5, 3],
+    [2, 3],
+  ]) == "Viereck,Trapez,gleichschenkliges Trapez",
+);
+pruef(
+  "gleichschenklig, gedreht",
+  arten([
+    [0, 0],
+    [3, 2],
+    [3, 5],
+    [0, 7],
+  ]) == "Viereck,Trapez,gleichschenkliges Trapez",
+);
+pruef(
+  "allgemein",
+  arten([
+    [0, 0],
+    [6, 1],
+    [5, 5],
+    [1, 3],
+  ]) == "Viereck",
+);
+pruef(
+  "konkav",
+  arten([
+    [0, 0],
+    [6, 0],
+    [1, 1],
+    [0, 6],
+  ]) == "",
+);
+pruef(
+  "im Uhrzeigersinn",
+  arten([
+    [0, 0],
+    [0, 2],
+    [2, 2],
+    [2, 0],
+  ]) == "",
+);
+
+// Vier Seiten reichen nicht, vier Winkel mit einer Seite auch nicht
+pruef("vier Seiten", GEO.vierecke({ a: 5, b: 4, c: 6, d: 3 }).offen);
+pruef("Winkel", GEO.vierecke({ a: 5, α: 80, β: 90, γ: 100, δ: 90 }).offen);
+pruef(
+  "geht nicht zu",
+  GEO.vierecke({ a: 3, b: 3, e: 9, c: 4, d: 4 }).V.length == 0 &&
+    !GEO.vierecke({ a: 4, b: 4, e: 7, c: 2, d: 3 }).offen,
+);
+
+// Zufällige konvexe Vierecke: aus fünf passenden Stücken kommt dasselbe wieder heraus
+const PAKETE4 = [
+  "abecd",
+  "abβcd",
+  "abβαγ",
+  "abβcγ",
+  "abβdα",
+  "adfbc",
+  "daαcβ",
+  "bcγaβ",
+  "cdδab",
+  "abeαd",
+  "abfβd",
+  "abcβγ",
+  "aαβbd",
+];
+let ein = 0;
+let zwei = 0;
+for (let i = 0; i < 3000; i++) {
+  const P = () => [Math.random() * 9, Math.random() * 7];
+  let L;
+  do L = [P(), P(), P(), P()];
+  while (!GEO.konvex(L) || L.some((p, j) => L.some((q, k) => k > j && GEO.weit(p, q) < 1.5)));
+  const E = { A: L[0], B: L[1], C: L[2], D: L[3] };
+  const m = GEO.stuecke(E);
+  pruef("Winkelsumme 360", nah(m.α + m.β + m.γ + m.δ, 360, 1e-5));
+  const K = PAKETE4[i % PAKETE4.length];
+  const r = GEO.vierecke(nur(m, K));
+  pruef("wieder da " + K, !r.offen && r.V.some(F => gleich(E, F)));
+  pruef("höchstens zwei " + K, r.V.length <= 2);
+  r.V.forEach(F =>
+    pruef(
+      "Stücke stimmen " + K,
+      GEO.konvex(["A", "B", "C", "D"].map(X => F[X])) &&
+        [...K].every(k => nah(GEO.stuecke(F)[k], m[k], 1e-4)),
+    ),
+  );
+  if (r.V.length == 1) ein++;
+  else zwei++;
+}
+console.log("Vierecke aus fünf Stücken: eindeutig", ein, "zwei Lösungen", zwei);
+
 console.log(SAETZE);
 console.log(`${n} Prüfungen, Fehler: ${fehler}`);
 process.exit(fehler ? 1 : 0);

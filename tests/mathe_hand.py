@@ -86,7 +86,8 @@ BRETT = """(e, o, falsch) => {
     tippe(`[data-k="${k}"]`);
     const f = e.querySelector(".mg-rechne");
     if (!f) return;
-    f.querySelector("input").value = String(o.stuecke[k]).replace(".", ",");
+    const w = o.stuecke[k] ?? o.dazu.find(d => d.k == k).wert;
+    f.querySelector("input").value = String(w).replace(".", ",");
     f.querySelector("button").click();
     tippe(`[data-k="${k}"]`);
   };
@@ -197,6 +198,11 @@ ANTWORTE = """([falsch]) => {
     else t.s.slice(da).forEach((_, i) => knopf(i + da).click());
   }
   if (art == "brett") (BRETTSCHRITTE)(e, t.brett, falsch);
+  // Ecken auf dem Gitter: Mit einem Fehler bleibt alles, wie es am Anfang war
+  if (art == "gitter") {
+    if (!falsch) e.gitter.lege(t.a);
+    e.querySelector("[data-pruef]").click();
+  }
   if (art == "strahl") { e.griff.setze(falsch ? (t.a == t.s.bis ? t.s.von : t.s.bis) : t.a); pruefe(); }
   return (t.w || (t.links && t.z) || []).length;
 }""".replace("BRETTSCHRITTE", BRETT).replace("SCHRITTE", SCHRITTE)
