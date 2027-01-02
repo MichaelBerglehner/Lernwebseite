@@ -212,7 +212,7 @@ const TAFEL = (() => {
       const T = TEILE[x.teil];
       const q = s => el.querySelector(s);
       const baue = () => {
-        el.innerHTML = `<div class="kw-form">${T.html()}</div>${k.fuss(0, "")}`;
+        el.innerHTML = `<div class="kw-bogen">${T.html()}</div>${k.fuss(0, "")}`;
         if (x.teil == "tafel" && !q(".kw-laden")) {
           const l = document.createElement("label");
           l.className = "kw-laden";

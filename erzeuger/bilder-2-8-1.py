@@ -1011,6 +1011,46 @@ def _():
     return Gr(f"translate({KX} {KY})", kuhlinien("steht", kuhkopf(vorn=baskenmuetze(), schopf="", hoerner=False, mund="offen"), band=""))
 
 
+@teil("bea-fliegt", 92, 76)
+def _():
+    """Bea Zier fliegt nach rechts, die Mitte liegt auf der Flugbahn"""
+    return Gr("translate(46 38) scale(.44)", Gr("scale(-1 1) translate(-30 84)", bea281(0, 0, bahn=False)))
+
+
+@teil("fina-geht", 200, 170)
+def _():
+    return Gr("translate(96 162) scale(.7)", kuh(0, 0, 1, "geht", fell(14, 0.9), kuhkopf(schopf="", hoerner=False, augen_="genervt", lid="#e9eef0", mund="gerade", vorn=schlafmuetze()), True))
+
+
+@teil("fladen", 100, 100)
+def _():
+    o = P("M14 66C8 52 22 44 32 46C32 34 46 30 54 36C66 32 76 42 72 50C86 50 92 62 84 72C76 84 28 86 14 66Z", "#6b4a2b", 5)
+    return o + L("M34 60C44 54 56 54 64 60M28 68C40 76 62 76 74 68", 4, "#8a6238") + L("M44 26C40 20 48 18 44 10M60 26C56 20 64 18 60 10", 4, "#8fa08a")
+
+
+@teil("melkmaschine", 360, 300)
+def _():
+    """Genia L. an der Ideenmelkmaschine: oben Glühbirnen, unten der Eimer"""
+    b = P("M10 282H350", "none", 6)
+    b += r(190, 60, 120, 150, "#1d7ca1", 16, 5.4) + r(204, 78, 92, 60, "#dff3fd", 8, 4.6) + L("M214 120L232 96L250 112L268 90L286 104", 5, "#a5140d")
+    b += ci(222, 166, 11, "#e8483b", 4) + ci(250, 166, 11, GOLD, 4) + ci(278, 166, 11, "#7ed957", 4) + txt(250, 200, "IDEEN", 17, "#fff")
+    b += P("M214 60L222 34H278L286 60Z", "#8fa3b0", 5) + Gr("translate(250 14) scale(.62)", birne281(0, 0))
+    b += L("M310 190C340 196 336 230 326 246", 15, TINTE) + L("M310 190C340 196 336 230 326 246", 7, "#f59ab5")
+    b += L("M190 130C160 120 170 180 140 190", 13, TINTE) + L("M190 130C160 120 170 180 140 190", 6, "#f59ab5")
+    b += P("M296 246H352L344 286H304Z", "#dfe6e9", 5) + P("M296 246C308 238 340 238 352 246C340 254 308 254 296 246Z", "#fff6c8", 4.4) + Gr("translate(324 240) scale(.34)", birne281(0, 0))
+    return b + kuhnr(11, 96, 284, 0.86, fell=fell(11, 1))
+
+
+@teil("knoten", 520, 280)
+def _():
+    """Kurve mit drei Knoten und ihren Griffen, zum Lesen in Stunde 8"""
+    g = L("M60 230L90 90M190 60L330 180M460 70L420 200", 3, "#1766b0")
+    o = '<path d="M60 230C90 90 190 60 260 120C330 180 420 190 460 70" fill="none" stroke="#1766b0" stroke-width="7"/>' + g
+    o += "".join(ci(x, y, 8, "#8ed6f8", 3.4) for x, y in ((90, 90), (190, 60), (330, 180), (420, 200)))
+    o += "".join(Gr(f"rotate(45 {x} {y})", r(x - 9, y - 9, 18, 18, GOLD, 1, 3.6)) for x, y in ((60, 230), (460, 70))) + r(251, 111, 18, 18, GOLD, 1, 3.6)
+    return o + txt(60, 268, "Ecke", 17) + txt(338, 118, "runder Knoten", 17) + txt(76, 72, "Griff", 17) + txt(356, 212, "Griff", 17) + txt(190, 40, "Griff", 17) + txt(420, 230, "Griff", 17) + txt(460, 48, "Ecke", 17)
+
+
 # Ebenen 300 x 200
 E3 = lambda n: teil(f"eb-{n}", 300, 200)
 

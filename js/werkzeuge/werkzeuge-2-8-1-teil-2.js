@@ -131,7 +131,7 @@
         const dauer = 900 + 800 * (d.runden[r].k.length - 1);
         const tu = t => {
           if (!el.isConnected) return;
-          const a = Math.min(1, (t - t0) / dauer);
+          const a = Math.max(0, Math.min(1, (t - t0) / dauer));
           const i = Math.min(P.length - 2, Math.floor(a * (P.length - 1)));
           const [p, z] = [P[i], P[i + 1]];
           const w = (Math.atan2(z[1] - p[1], z[0] - p[0]) * 180) / Math.PI;
@@ -326,7 +326,7 @@
       let [r, fehler] = [0, 0];
       let A = [];
       let schonMal = new Set();
-      el.innerHTML = `<div class="kw-rechnen"><figure><canvas width="600" height="400" data-c="ziel" role="img" aria-label="Ziel"></canvas><figcaption>Das soll herauskommen</figcaption></figure><figure><canvas width="600" height="400" data-c="ist" role="img" aria-label="Dein Ergebnis"></canvas><figcaption>Dein Ergebnis</figcaption></figure></div><div class="kw-term"></div>${k.fuss(d.runden.length, "")}`;
+      el.innerHTML = `<div class="kw-rechnen"><figure><canvas width="600" height="400" data-c="ziel" role="img" aria-label="Ziel"></canvas><figcaption>Das soll herauskommen</figcaption></figure><figure><canvas width="600" height="400" data-c="ist" role="img" aria-label="Dein Ergebnis"></canvas><figcaption>Dein Ergebnis</figcaption></figure></div><div class="kw-term"></div><p class="kw-legende"><b>+</b> Vereinigung <b>−</b> Differenz <b>∩</b> Überschneidung <b>⇄</b> tauschen</p>${k.fuss(d.runden.length, "")}`;
       const q = s => el.querySelector(s);
       const fuelle = (g, f, c, op) => {
         g.globalCompositeOperation = op;
@@ -376,7 +376,7 @@
         }
         q(".kw-term").innerHTML = A.map((x, i) =>
           i % 2
-            ? `<span class="kw-op" role="group" aria-label="Verknüpfung ${(i + 1) / 2}">${Object.entries(OP).map(([o, [n]]) => `<button type="button" data-o="${i}${o}" aria-pressed="${x == o}"><b>${ZEICHEN[o]}</b>${n}</button>`).join("")}</span>`
+            ? `<span class="kw-op" role="group" aria-label="Verknüpfung ${(i + 1) / 2}">${Object.entries(OP).map(([o, [n]]) => `<button type="button" data-o="${i}${o}" aria-pressed="${x == o}" aria-label="${n}">${ZEICHEN[o]}</button>`).join("")}</span>`
             : `<span class="kw-form"><svg viewBox="0 0 300 200" aria-label="Form ${x}"><path d="${R.formen[x]}" fill="${FARBE[x]}" fill-rule="evenodd" stroke="#11181b" stroke-width="6"/></svg>${i == 0 ? '<button type="button" class="kw-tausch" aria-label="Die beiden ersten tauschen">⇄</button>' : ""}</span>`,
         ).join("");
         if (!voll) return;
@@ -445,7 +445,7 @@
       const esc = t => String(t).replace(/[&<>"]/g, z => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[z]);
       const zahl = () => I.worte.flat().length;
       const sammeln = () => {
-        el.innerHTML = `<div class="kw-sammeln">${d.spalten.map(([t, V], i) => `<form data-i="${i}"><label>${t}<input type="text" maxlength="24" autocomplete="off" placeholder="Wort eintippen, Enter"></label><p class="kw-chips" data-w></p><p class="kw-chips vor">${V.map(v => `<button type="button" data-v="${esc(v)}">+ ${v}</button>`).join("")}</p></form>`).join("")}</div>${k.fuss(0, "")}`;
+        el.innerHTML = `<div class="kw-sammeln">${d.spalten.map(([t, V], i) => `<form data-i="${i}"><label>${t}<input type="text" maxlength="24" autocomplete="off" placeholder="Wort eintippen, Enter"></label><p class="kw-chips" data-w></p><p class="kw-chips idee">${V.map(v => `<button type="button" data-v="${esc(v)}">+ ${v}</button>`).join("")}</p></form>`).join("")}</div>${k.fuss(0, "")}`;
         const zeig = () => {
           el.querySelectorAll("[data-w]").forEach((p, i) => (p.innerHTML = I.worte[i].map((w, j) => `<button type="button" data-weg="${i}.${j}" aria-label="${esc(w)} entfernen">${esc(w)} ×</button>`).join("")));
           el.querySelectorAll("[data-v]").forEach(b => (b.hidden = I.worte.flat().includes(b.dataset.v)));

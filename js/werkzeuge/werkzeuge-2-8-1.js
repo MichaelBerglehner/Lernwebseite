@@ -767,7 +767,7 @@
       let [i, fehler] = [0, 0];
       let wert = {};
       const gitter = `${Array.from({ length: 9 }, (_, x) => `<path d="M${x * 50} 0V${HO}"/>`).join("")}${Array.from({ length: 6 }, (_, y) => `<path d="M0 ${y * 50}H${BR}"/>`).join("")}`;
-      const zahlen = `${Array.from({ length: 7 }, (_, x) => `<text x="${(x + 1) * 50}" y="-7">${(x + 1) * 50}</text>`).join("")}${Array.from({ length: 5 }, (_, y) => `<text x="-8" y="${(y + 1) * 50 + 5}" text-anchor="end">${(y + 1) * 50}</text>`).join("")}<text x="-8" y="-7" text-anchor="end">0</text><text class="achse" x="${BR - 4}" y="-7" text-anchor="end">x</text><text class="achse" x="-8" y="${HO}" text-anchor="end">y</text>`;
+      const zahlen = `${Array.from({ length: 7 }, (_, x) => `<text x="${(x + 1) * 50}" y="-7">${(x + 1) * 50}</text>`).join("")}${Array.from({ length: 4 }, (_, y) => `<text x="-8" y="${(y + 1) * 50 + 5}" text-anchor="end">${(y + 1) * 50}</text>`).join("")}<text x="-8" y="-7" text-anchor="end">0</text><text class="achse" x="${BR - 4}" y="-7" text-anchor="end">x</text><text class="achse" x="-8" y="${HO}" text-anchor="end">y</text>`;
       el.innerHTML = `<div class="kw-ordinaten"><svg viewBox="-40 -26 446 292" role="img" aria-label="Wiese mit Koordinaten"><rect width="${BR}" height="${HO}" rx="4" class="wiese"/><g class="gitter">${gitter}</g><g class="zahlen">${zahlen}</g><g class="ziel"></g><g class="ist"></g></svg><div><p class="kw-auftrag"></p><pre class="kw-quell"></pre></div></div>${k.fuss(d.runden.length, "")}`;
       const q = s => el.querySelector(s);
       const svg = q("svg");
@@ -942,6 +942,7 @@
       el.loese = () => {
         for (let s = 0; s < d.runden.length; s++) {
           M = S1.map(z => [...z]);
+          zeig();
           pruefe();
           el.querySelector(".sp-fuss .weiter:not(.kw-pruef)")?.click();
         }

@@ -1137,36 +1137,25 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 10px;
-  margin-top: 14px;
+  gap: 12px;
+  margin-top: 12px;
 }
 
 .kw-form {
-  position: relative;
-  flex: 0 1 122px;
+  display: grid;
+  flex: 0 1 128px;
+  grid-template-columns: 1fr auto;
+  gap: 8px;
+  align-items: center;
 }
 
 .kw-form svg {
   display: block;
   width: 100%;
+  min-width: 78px;
   border: 3px solid var(--ink);
   border-radius: 9px;
   background: #fff;
-}
-
-.inhalt .kw-tausch {
-  position: absolute;
-  right: -25px;
-  bottom: -17px;
-  z-index: 1;
-  width: 42px;
-  min-height: 34px;
-  padding: 0;
-  border: 3px solid var(--ink);
-  border-radius: 17px;
-  background: #ffe98a;
-  color: var(--ink);
-  font: 700 20px/1 sans-serif;
 }
 
 .kw-op {
@@ -1174,29 +1163,37 @@
   gap: 4px;
 }
 
-.inhalt .kw-op button {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  min-height: 32px;
-  padding: 1px 12px 1px 8px;
+.inhalt :is(.kw-op button, .kw-tausch) {
+  width: 46px;
+  min-height: 34px;
+  padding: 0;
   border: 2.5px solid var(--ink);
   border-radius: 9px;
   background: #fff;
   color: var(--ink);
   font:
-    600 15px/1.2 Poppins,
+    700 23px/1 Poppins,
     sans-serif;
 }
 
-.kw-op b {
-  width: 18px;
-  font-size: 21px;
-  line-height: 1;
+.inhalt .kw-tausch {
+  background: #ffe98a;
 }
 
 .inhalt .kw-op [aria-pressed="true"] {
   background: #ffd21f;
+}
+
+.k28 .kw-legende {
+  margin: 8px 0 0;
+  font-size: 15px;
+  text-align: center;
+}
+
+.kw-legende b {
+  display: inline-block;
+  margin-left: 14px;
+  font-size: 18px;
 }
 
 @container spiel (max-width: 560px) {
@@ -1213,15 +1210,17 @@
     gap: 5px;
   }
 
-  .inhalt .kw-op button {
-    gap: 3px;
-    padding: 1px 5px;
-    font-size: 12px;
+  .inhalt :is(.kw-op button, .kw-tausch) {
+    width: 32px;
+    font-size: 19px;
   }
 
-  .kw-op b {
-    width: 13px;
-    font-size: 17px;
+  .kw-form {
+    gap: 4px;
+  }
+
+  .kw-form svg {
+    min-width: 46px;
   }
 }
 
@@ -1274,7 +1273,7 @@
     sans-serif;
 }
 
-.inhalt .kw-chips.vor button {
+.inhalt .kw-chips.idee button {
   border-color: #69757b;
   border-style: dashed;
   background: #fff;
@@ -1641,7 +1640,7 @@
 }
 
 /* ---------- Ausstellungstafel ---------- */
-.kw-form {
+.kw-bogen {
   display: grid;
   gap: 10px;
 }
@@ -1715,8 +1714,20 @@
   gap: 10px;
 }
 
-.kw-woher label {
+.k28 .kw-woher label {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin: 0;
   font-size: 16px;
+  font-weight: 500;
+}
+
+.k28 .kw-woher input[type="radio"] {
+  width: 20px;
+  min-height: 0;
+  height: 20px;
+  margin: 0;
 }
 
 /* Vorschau: dieselbe Seite wie in der Datei, nur kleiner. 1cqw ist ein Hundertstel der Breite */
