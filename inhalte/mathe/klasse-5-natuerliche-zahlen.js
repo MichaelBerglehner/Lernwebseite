@@ -3399,10 +3399,10 @@
               {
                 art: "entdecken",
                 was: "kette",
-                titel: "Die Bauernregel",
+                titel: "Halbieren und verdoppeln",
                 min: 7,
                 zusatz: "Für Schnelle",
-                info: "So haben die Leute früher malgenommen: nur mit Halbieren und Verdoppeln.",
+                info: "So haben die Leute früher malgenommen, ganz ohne großes Einmaleins.",
                 wer: "deka",
                 sagt: "Links <b>halbieren</b> und Reste vergessen, rechts <b>verdoppeln</b>. So habe ich 13 · 24 angefangen, bis links eine 1 steht.",
                 kette: [
@@ -3728,7 +3728,7 @@
                 titel: "Gerecht verteilt",
                 zusatz: "Hausaufgabe",
                 hilfe: [
-                  "Überlege vorn, in wie viele Ziffern der Divisor das erste Mal hineinpasst.",
+                  "Fang vorn an: Wie viele Ziffern brauchst du, damit der Divisor hineinpasst?",
                   "Zu c): Überschlage mit 40 statt 36.",
                 ],
                 text: [
@@ -3975,7 +3975,7 @@
             ],
             kontrolle: { frage: "Zähle deine Ergebnisse aus a), b) und c) zusammen:", code: "199" },
             loesung:
-              "<p><b>a)</b> 72 − 48 = 24</p><p><b>b)</b> 64 : 4 + 9 = 16 + 9 = 25</p><p><b>c)</b> 5 · [60 − 30] = 5 · 30 = 150</p><p><b>d)</b> (6 + 4) · 10 − 3 = 97</p><p><b>e)</b> Zum Beispiel: Vier Äpfel zu je 3 € und eine Tüte für 2 €.</p>",
+              "<p><b>a)</b> 72 − 48 = 24</p><p><b>b)</b> 64 : 4 + 9 = 16 + 9 = 25</p><p><b>c)</b> 5 · [60 − 30] = 5 · 30 = 150</p><p><b>d)</b> (6 + 4) · 10 − 3 = 97</p><p><b>e)</b> Zum Beispiel: Vier Hefte zu je 3 € und ein Stift für 2 €.</p>",
           },
         ],
       },
@@ -4041,7 +4041,7 @@
             was: "freunde-mal",
             titel: "Passende Partner",
             min: 15,
-            info: "Ab ★★★ versteckt sich der Partner. Dann musst du eine Zahl zerlegen.",
+            info: "Bei ★★★ versteckt sich der Partner. Dann musst du eine Zahl zerlegen.",
           },
           {
             art: "entdecken",
