@@ -1,5 +1,6 @@
-/* Rechnet die Übungen aus js/mathe/uebungen-8-….js nach: jede Stufe zweitausend Mal, mit eigenen Rechenwegen. Zeichnungen werden
-   über ihre Punkte geprüft, nicht über die Zahlen aus der Übung.
+/* Rechnet die Übungen zu Dreiecken und Vierecken nach (js/mathe/uebungen-8-dreiecke.js, -vierecke.js): jede Stufe zweitausend Mal,
+   mit eigenen Rechenwegen. Zeichnungen werden über ihre Punkte geprüft, nicht über die Zahlen aus der Übung.
+   Terme, Extremwerte und Gleichungen prüft tests/mathe-terme.js.
    Aufruf im Ordner der Webseite: node tests/mathe-uebungen-8.js            alle Übungen
                                   node tests/mathe-uebungen-8.js d8-gibts   nur diese */
 const fs = require("fs");
@@ -10,7 +11,7 @@ const N = 2000;
 const U = {};
 const TRAINING = { neu: (id, o) => (U[id] = o), FELDER: {} };
 const ANTWORT = { passt: (w, a) => ({ ok: w == a }) };
-for (const d of fs.readdirSync(ORT).filter(d => /^uebungen-8/.test(d)))
+for (const d of fs.readdirSync(ORT).filter(d => /^uebungen-8-(dreiecke|vierecke)/.test(d)))
   new Function("MZ", "GEO", "TRAINING", "ANTWORT", fs.readFileSync(ORT + d, "utf8"))(
     MZ,
     GEO,
