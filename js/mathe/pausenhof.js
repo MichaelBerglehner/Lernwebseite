@@ -1,0 +1,48 @@
+/* Rahmen für „Terme und Gleichungen“ in Klasse 8 II/III: Der Pausenhof wird neu. Das Programm dazu ist bauplan.js, die Bilder
+   zeichnet erzeuger/mathe-bilder-8-terme.py. PAUSENHOF() wird am Ende der Inhalte gerufen. */
+const PAUSENHOF = () =>
+  BAUPLAN({
+    thema: "ter8b",
+    adresse: "8-ii-ter8b",
+    ort: "mathe8te",
+    nr: "Lernbereich 3",
+    ordner: "bilder/mathe/pausenhof/",
+    figuren: ["helm", "licht", "richtig", "plan", "konfetti"],
+    teile: [
+      ["Beet mit Steinen", "das"],
+      ["Terrasse", "die"],
+      ["Fahrradständer", "die*"],
+      ["Sitzbänke", "die*"],
+      ["Hochbeete", "die*"],
+      ["Hecke", "die"],
+      ["Basketballkorb", "der"],
+      ["Spielfeld", "das"],
+      ["Mosaik", "das"],
+      ["Sonnensegel", "das"],
+      ["Springbrunnen", "der"],
+      ["Kletterwand", "die"],
+      ["Schulgarten", "der"],
+      ["Wippe", "die"],
+      ["Schaukel", "die"],
+      ["Kiosk", "der"],
+      ["Einweihung", "die"],
+    ],
+    stapel: [6, 12, 3, 7, 8, 10, 2, 11, 5, 1, 9, 4, 13, 16, 14, 15, 17],
+    masse: "1200 / 560",
+    abschnitte: [
+      ["Terme", "Zusammenfassen, Klammern auflösen, ausmultiplizieren und ausklammern", 1],
+      [
+        "Summenterme und binomische Formeln",
+        "Klammer mal Klammer und drei Formeln, die viel Rechnerei sparen",
+        7,
+      ],
+      ["Extremwerte", "Wann ist ein Term am größten, wann am kleinsten?", 11],
+      ["Gleichungen", "Variablen auf beiden Seiten, Klammern und Textaufgaben", 14],
+    ],
+    zirkel: { 10: 1, 17: 11 },
+    name: "Der neue Pausenhof",
+    text: "Der Pausenhof wird umgebaut, und du planst mit. Zu jeder Kachel gehört ein Stück. Es steht, sobald jede Übung der Kachel mindestens einen Stern hat.",
+    bild: "Der neue Pausenhof",
+    voll: "<b>Geschafft!</b> Alle Teile stehen, die erste Pause kann kommen.",
+    schau: "Schau dir auf der Übersicht deinen Pausenhof an.",
+  });

@@ -1,0 +1,750 @@
+/* Terme, Gleichungen und Extremwerte eintippen: Feld, Tasten, Zeile für Zeile und Lücken (js/mathe/term-felder.js und
+   js/mathe/gleichung-felder.js), dazu Platten und Wertetabellen */
+
+.mt-form {
+  display: grid;
+  justify-items: start;
+  gap: 12px;
+  width: 100%;
+}
+.mt-zeile {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 10px;
+  width: 100%;
+  font-size: 1.15em;
+}
+.mt-links {
+  font-weight: 700;
+  white-space: nowrap;
+}
+.inhalt .ma-form input.mt-ein {
+  flex: 1 1 250px;
+  width: auto;
+  min-width: 0;
+  max-width: 560px;
+  padding: 2px 12px;
+  font-size: 23px;
+  font-weight: 600;
+}
+
+/* ---------- Tasten ---------- */
+/* So breit, wie Platz ist, höchstens 50 Punkte je Taste. --m: Spalten in der Mitte, bei vielen Variablen mehr als zwei */
+.mt-tasten {
+  display: flex;
+  gap: 12px;
+  width: 100%;
+  max-width: calc((6 + var(--m)) * 55px + 9px);
+}
+.mt-tasten[hidden] {
+  display: none;
+}
+.mt-zahlen,
+.mt-mitte,
+.mt-ops {
+  display: grid;
+  gap: 5px;
+}
+.mt-zahlen {
+  flex: 4 1 0;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+.mt-mitte {
+  flex: var(--m) 1 0;
+  grid-template-rows: repeat(3, 46px);
+  grid-auto-columns: minmax(0, 1fr);
+  grid-auto-flow: column;
+}
+.mt-ops {
+  flex: 2 1 0;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.inhalt .mt-tasten button {
+  display: grid;
+  place-items: center;
+  min-width: 0;
+  min-height: 46px;
+  padding: 0;
+  border: 2.5px solid var(--ink);
+  border-radius: 10px;
+  background: #fff;
+  color: var(--ink);
+  font-size: 21px;
+  font-weight: 700;
+  line-height: 1;
+  touch-action: manipulation;
+}
+.inhalt .mt-tasten .mt-v {
+  background: #e9f5fa;
+}
+.inhalt .mt-ops button[data-z] {
+  background: #fff6c9;
+}
+.inhalt .mt-tasten button:hover:not(:disabled) {
+  background: #ffe98a;
+}
+.inhalt .mt-tasten [aria-pressed="true"] {
+  background: #ffe14d;
+  box-shadow: inset 0 0 0 2px var(--ink);
+}
+.mt-tasten button > span {
+  display: flex;
+  align-items: flex-start;
+}
+.mt-tasten i {
+  width: 13px;
+  height: 15px;
+  margin-top: 5px;
+  border: 2px dashed currentcolor;
+  border-radius: 3px;
+}
+.inhalt .mt-tasten sup {
+  position: static;
+  margin-left: 2px;
+  font-size: 15px;
+  line-height: 1;
+}
+.mt-tasten svg {
+  width: 27px;
+  height: 22px;
+  fill: none;
+  stroke: currentcolor;
+  stroke-width: 2.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* ---------- Zeile für Zeile wie im Heft ---------- */
+.ma-antwort .mt-blatt {
+  display: grid;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  font-size: 1.2em;
+  font-weight: 600;
+  list-style: none;
+}
+.mt-blatt li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 8px;
+  margin: 0;
+}
+.mt-blatt li.ja::after {
+  content: "✓";
+  color: var(--ok);
+  font-weight: 700;
+}
+.mt-blatt li.loes span:last-child {
+  padding: 0 8px;
+  border-radius: 8px;
+  background: #fff0b3;
+}
+
+/* ---------- Lücken ---------- */
+.mt-zeile.mt-text {
+  display: block;
+  font-size: 1.35em;
+  font-weight: 600;
+  line-height: 2.2;
+}
+/* Formel groß in einer eigenen Zeile unter der Frage */
+.mt-gross {
+  max-width: none;
+  margin: 0;
+  font-size: 1.45em;
+  font-weight: 600;
+  line-height: 1.5;
+}
+/* Lösungsweg, jede Umformung in einer neuen Zeile */
+.mt-weg {
+  display: block;
+  margin-top: 2px;
+  line-height: 1.6;
+}
+.inhalt .ma-form input.mt-luecke {
+  flex: none;
+  width: calc(var(--n) * 0.72em + 30px);
+  min-height: 48px;
+  padding: 0 6px;
+  text-align: center;
+}
+.inhalt .ma-form input.mt-luecke.da:not(.ja, .nein) {
+  background: #fffbe6;
+  box-shadow: 0 0 0 3px #ffe14d;
+}
+
+/* ---------- Gleichungen: Die Gleichheitszeichen stehen genau übereinander ---------- */
+.mt-gl {
+  display: grid;
+  grid-template-columns: repeat(5, auto);
+  justify-content: start;
+  gap: 4px 8px;
+  margin-top: 2px;
+  font-weight: 600;
+  line-height: 1.45;
+}
+.mt-form .mt-gl {
+  font-size: 1.2em;
+}
+.mt-glz {
+  display: contents;
+}
+.mt-glz > :first-child {
+  grid-column: 1;
+  text-align: right;
+}
+.mt-op {
+  padding-left: 16px;
+  color: #185f7c;
+  white-space: nowrap;
+}
+.mt-glz.ja::after {
+  content: "✓";
+  color: var(--ok);
+  font-weight: 700;
+}
+.mt-glz.loes > :nth-child(-n + 3) {
+  background: #fff0b3;
+  box-shadow: 0 0 0 4px #fff0b3;
+}
+.mt-menge {
+  display: block;
+  margin: 6px 0 0;
+  font-weight: 700;
+}
+.mt-form .mt-menge {
+  margin: 0;
+  font-size: 1.2em;
+}
+/* im Hefteintrag, jede Zeile für sich */
+.mt-heftzeile {
+  display: grid;
+  grid-template-columns: var(--l) auto auto 1fr;
+  gap: 0 0.4em;
+}
+.mt-heftzeile > :first-child {
+  text-align: right;
+}
+/* „für x = …“ bleibt in einer Zeile */
+.mt-teil {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 1.1em;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.mt-sonder {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 10px;
+}
+.inhalt .mt-sonder button,
+.inhalt .mt-art button {
+  min-height: 46px;
+  padding: 4px 16px;
+  border: 2.5px solid var(--ink);
+  border-radius: 10px;
+  background: #fff;
+  color: var(--ink);
+  font-weight: 700;
+}
+.inhalt .mt-sonder button:hover:not(:disabled),
+.inhalt .mt-art button:hover:not(:disabled) {
+  background: #ffe98a;
+}
+
+/* Beispiel hinter dem Hilfe-Knopf, in der schmalen Spalte links */
+.tippfeld .mt-lang {
+  display: none;
+}
+.tippfeld .mt-gl {
+  gap: 1px 4px;
+  font-size: 0.82em;
+  line-height: 1.35;
+}
+.tippfeld .mt-menge {
+  margin-top: 2px;
+}
+.tippfeld .mt-op {
+  padding-left: 4px;
+}
+.tippfeld .mt-gross {
+  font-size: 1.1em;
+}
+.tippfeld .mt-schritte {
+  gap: 2px;
+  font-size: 1em;
+}
+.mt-da {
+  padding: 0 4px;
+  border-radius: 5px;
+  background: #d8f5cf;
+}
+
+/* ---------- Extremwert: Minimum oder Maximum ---------- */
+.mt-art {
+  display: flex;
+}
+.inhalt .mt-art button:first-child {
+  border-radius: 10px 0 0 10px;
+}
+.inhalt .mt-art button:last-child {
+  margin-left: -2.5px;
+  border-radius: 0 10px 10px 0;
+}
+.inhalt .mt-art [aria-pressed="true"],
+.inhalt .mt-form .mt-art [aria-pressed="true"]:disabled {
+  background: #ffe14d;
+  box-shadow: inset 0 0 0 2px var(--ink);
+  opacity: 1;
+}
+.mt-form sub,
+.ma-aufgabe sub,
+.ma-ent sub,
+.ma-heft sub {
+  position: relative;
+  top: 0.22em;
+  font-size: 0.68em;
+  line-height: 0;
+  vertical-align: baseline;
+}
+/* Nur Ziffern, Komma und Minus */
+.mt-nur .mt-ops {
+  flex: 1 1 0;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+/* ---------- Wertetabelle und Pfeile (js/mathe/wertetabelle.js) ---------- */
+.inhalt .mt-wt {
+  width: auto;
+  margin: 0;
+  border-collapse: collapse;
+  background: none;
+  font-weight: 600;
+  line-height: 1.3;
+  font-variant-numeric: tabular-nums;
+}
+.inhalt .mt-wt th,
+.inhalt .mt-wt td {
+  min-width: 46px;
+  padding: 7px 9px;
+  border: 1.5px solid #9fb0b8;
+  background: #fff;
+  color: inherit;
+  text-align: center;
+  white-space: nowrap;
+}
+.inhalt .mt-wt th {
+  background: #e9f5fa;
+}
+.inhalt .mt-wt .mark {
+  background: #ffe98a;
+}
+/* neben einer Zeichnung ist weniger Platz */
+.inhalt .mg-werk .mt-wt {
+  width: 100%;
+  max-width: 420px;
+  font-size: 0.86em;
+}
+.inhalt .mg-werk .mt-wt th,
+.inhalt .mg-werk .mt-wt td {
+  min-width: 0;
+  padding: 5px 2px;
+}
+.mw-gitter {
+  fill: none;
+  stroke: #dbe5e9;
+  stroke-width: 1.2;
+}
+.mw-achse {
+  fill: none;
+  stroke: #1d2a30;
+  stroke-width: 2;
+  stroke-linejoin: round;
+}
+.mw-kurve {
+  fill: none;
+  stroke: #1d86ad;
+  stroke-width: 3;
+  stroke-linecap: round;
+  opacity: 0.55;
+}
+.mw-pfeil {
+  fill: none;
+  stroke: #1d86ad;
+  stroke-width: 3.4;
+  stroke-linejoin: round;
+}
+.mw-pfeil.punkt {
+  fill: #1d86ad;
+}
+.mw-pfeil.rot {
+  stroke: #c62a1e;
+}
+.mw-pfeil.punkt.rot {
+  fill: #c62a1e;
+}
+.mw .mw-links {
+  text-anchor: start;
+}
+
+/* ---------- Termmauer: Jeder Stein ist die Summe der beiden darunter ---------- */
+.mt-mauer {
+  display: grid;
+  justify-items: center;
+  gap: 5px;
+  width: 100%;
+  font-size: 0.8em;
+  line-height: 1.2;
+}
+.mt-mauer > span {
+  display: flex;
+  justify-content: center;
+  gap: 5px;
+  width: 100%;
+}
+.mt-stein {
+  display: grid;
+  place-items: center;
+  width: 168px;
+  min-height: 54px;
+  padding: 3px;
+  border: 2.5px solid var(--ink);
+  border-radius: 8px;
+  background: #ffe3c2;
+  white-space: nowrap;
+}
+.inhalt .ma-form .mt-stein input.mt-luecke {
+  width: 100%;
+  min-height: 46px;
+  font-size: 19px;
+}
+
+/* ---------- Malkreuz ---------- */
+.inhalt .mt-kreuz {
+  width: auto;
+  margin: 0;
+  border-collapse: collapse;
+  background: none;
+  font-weight: 600;
+  line-height: 1.3;
+}
+.inhalt .mt-kreuz th,
+.inhalt .mt-kreuz td {
+  min-width: 62px;
+  padding: 6px 12px;
+  border: 0;
+  background: none;
+  color: inherit;
+  text-align: center;
+  white-space: nowrap;
+}
+.inhalt .mt-kreuz tr:first-child th {
+  border-bottom: 3px solid currentcolor;
+  color: #185f7c;
+}
+.inhalt .mt-kreuz tr > :first-child {
+  border-right: 3px solid currentcolor;
+  color: #a5400c;
+}
+.inhalt .mt-kreuz tr:first-child > :first-child {
+  color: inherit;
+}
+.inhalt .mt-kreuz td {
+  border-right: 1.5px solid #c5d0d5;
+  border-bottom: 1.5px solid #c5d0d5;
+}
+
+/* ---------- Werkstätten ---------- */
+.mg-werk.mt-zwei > div + div {
+  display: grid;
+  gap: 11px;
+}
+.inhalt .mt-zwei .mt-werte th,
+.inhalt .mt-zwei .mt-werte td {
+  padding: 4px 8px;
+}
+@container (min-width: 520px) {
+  .mg-werk.mt-zwei {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+  }
+}
+/* Tasten und lange Rechnungen brauchen mehr Platz als Regler, das Bild daneben etwas weniger */
+@container (min-width: 640px) {
+  .mg-werk:has(.mt-tasten, .mt-breit) {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+  }
+  .mg-werk:has(.mt-tasten, .mt-breit) > div + div {
+    display: grid;
+    gap: 11px;
+  }
+  .mg-werk .mt-tasten {
+    gap: 9px;
+  }
+}
+/* Werte zum Vergleichen: grün stimmt überein, rot weicht ab */
+.inhalt .mt-werte {
+  width: auto;
+  margin: 0;
+  border-collapse: separate;
+  border-spacing: 0 4px;
+  font-size: 0.95em;
+}
+.inhalt .mt-werte th,
+.inhalt .mt-werte td {
+  padding: 4px 12px;
+  border: 0;
+  background: #f1f5f7;
+  text-align: left;
+  white-space: nowrap;
+}
+.inhalt .mt-werte th {
+  border-radius: 9px 0 0 9px;
+  color: var(--ink);
+  font-weight: 700;
+}
+.inhalt .mt-werte td {
+  border-radius: 0 9px 9px 0;
+  font-variant-numeric: tabular-nums;
+}
+.inhalt .mt-werte .ja > * {
+  background: #dff3d3;
+}
+.inhalt .mt-werte .nein > * {
+  background: #ffdcd6;
+}
+.mt-platz:not(:empty) {
+  margin-top: 10px;
+}
+.mg-werk > div > .mt-platz:not(:empty) {
+  margin-top: 0;
+}
+/* Beschriftung und Knöpfe in einer Zeile */
+.mt-reihe > span {
+  flex-basis: auto;
+  margin-right: 6px;
+}
+/* kleiner und großer Würfel nebeneinander */
+.mt-paar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 12px 28px;
+}
+.mt-wagen {
+  display: grid;
+  gap: 6px;
+}
+.mt-wagen p {
+  margin: 0;
+}
+.mt-fund {
+  margin: 0 0 2px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+/* Rechnung mit Lücken über mehrere Zeilen */
+.mt-schritte {
+  display: grid;
+  gap: 8px;
+  font-size: 0.86em;
+  line-height: 1.5;
+}
+.mt-rechnung {
+  min-height: 1.5em;
+  margin: 0;
+  font-weight: 600;
+}
+.mt-knoepfe {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+/* Garten mit Zaun, Mauer und Wippe */
+.mt-zaun {
+  fill: none;
+  stroke: #a9713c;
+  stroke-width: 5;
+  stroke-linejoin: round;
+}
+.mt-pfosten {
+  fill: #7a4d22;
+  stroke: #1d2a30;
+  stroke-width: 1.5;
+}
+.mt-wand {
+  fill: #d98a6a;
+  stroke: #1d2a30;
+  stroke-width: 2;
+}
+.mt-wippe {
+  overflow: visible;
+}
+/* unter der Wippe: links die Gleichungen, rechts was gerade los ist */
+.mt-unter {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  align-items: start;
+  gap: 10px 20px;
+  margin-top: 8px;
+}
+.mt-unter > div {
+  display: grid;
+  gap: 10px;
+}
+.mt-unter .mg-sagt {
+  min-height: 3em;
+}
+.mt-brett {
+  transform-origin: 235px 146px;
+  transition: transform 0.35s;
+}
+.mt-balken {
+  fill: #f2b84b;
+  stroke: #1d2a30;
+  stroke-width: 2;
+}
+.mt-bock {
+  fill: #8fa3ad;
+  stroke: #1d2a30;
+  stroke-width: 2;
+  stroke-linejoin: round;
+}
+.mt-boden {
+  stroke: #1d2a30;
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+.mt-kiste {
+  fill: #a9d8f0;
+  stroke: #1d2a30;
+  stroke-width: 2;
+}
+.mt-ball {
+  fill: #ffcf4a;
+  stroke: #1d2a30;
+  stroke-width: 2;
+}
+.mt-ding {
+  cursor: pointer;
+  outline: none;
+}
+.mt-ding:hover .mt-kiste,
+.mt-ding:focus-visible .mt-kiste {
+  fill: #d4ecf8;
+}
+.mt-ding:hover .mt-ball,
+.mt-ding:focus-visible .mt-ball {
+  fill: #ffe98a;
+}
+.mt-ding:focus-visible > rect:first-child {
+  stroke: #1d86ad;
+  stroke-width: 2.5;
+}
+@media (prefers-reduced-motion: reduce) {
+  .mt-brett {
+    transition: none;
+  }
+}
+
+/* ---------- Hochzahlen ---------- */
+.ma-aufgabe sup,
+.ma-ent sup,
+.ma-heft sup,
+.mt-blatt sup {
+  font-size: 0.66em;
+  line-height: 0;
+  vertical-align: baseline;
+  position: relative;
+  top: -0.5em;
+}
+
+/* ---------- Handy ---------- */
+@media (max-width: 599px) {
+  .mt-tasten {
+    gap: 7px;
+  }
+  .mt-zahlen,
+  .mt-mitte,
+  .mt-ops {
+    gap: 4px;
+  }
+  .inhalt .mt-tasten button {
+    font-size: 19px;
+  }
+  .inhalt .ma-form input.mt-ein {
+    flex-basis: 200px;
+    font-size: 21px;
+  }
+  .mt-form .mt-gl {
+    gap: 4px 6px;
+    font-size: 1.05em;
+  }
+  .mt-op {
+    padding-left: 8px;
+  }
+  .mt-stein {
+    width: 33%;
+    min-height: 46px;
+    font-size: 0.86em;
+  }
+  .inhalt .ma-form .mt-stein input.mt-luecke {
+    min-height: 40px;
+    font-size: 16px;
+  }
+}
+
+/* ---------- Platten (js/mathe/platten.js): jede Sorte hat ihre Farbe ---------- */
+.mp {
+  stroke: #1d2a30;
+  stroke-width: 2;
+  stroke-linejoin: round;
+}
+.f-pxx {
+  fill: #a9d8f0;
+}
+.f-pyy {
+  fill: #f9c3d2;
+}
+.f-pxy {
+  fill: #ffd29b;
+}
+.f-px {
+  fill: #bfe8ad;
+}
+.f-py {
+  fill: #dcc8f0;
+}
+.f-p1 {
+  fill: #ffe98a;
+}
+.mp-leer {
+  fill: #f6f8f9;
+  stroke: #9fb0b8;
+  stroke-dasharray: 5 4;
+}
+.mp-rot {
+  fill: #ffc9c0;
+  stroke: #c62a1e;
+  stroke-dasharray: 5 4;
+}
+/* die Ecke, die zweimal abgezogen wurde */
+.mp-ecke {
+  fill: #ff9d8f;
+  stroke: #c62a1e;
+}
+.mp-mass {
+  fill: none;
+  stroke: #11181b;
+  stroke-width: 2;
+}
+.t-platte {
+  stroke-width: 0;
+  font-weight: 600;
+}

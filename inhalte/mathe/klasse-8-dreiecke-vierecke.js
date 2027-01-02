@@ -1606,7 +1606,7 @@
               ],
               [
                 "Wie heißen die Diagonalen?",
-                ["*e von A nach C, f von B nach D", "a von A nach C, b von B nach D"],
+                ["*e von A nach C, f von B nach D", "a von A nach C, b von B nach D"],
               ],
               [
                 "Im letzten Beispiel gibt es zwei Punkte für A. Was heißt das?",

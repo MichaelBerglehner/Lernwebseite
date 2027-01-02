@@ -120,7 +120,7 @@ const SZENE = (() => {
     const zeig = () => {
       const v = +i.value;
       el.querySelector("output").innerHTML = text(v);
-      i.setAttribute("aria-valuetext", text(v).replace(/<[^>]*>/g, ""));
+      i.setAttribute("aria-valuetext", String(text(v)).replace(/<[^>]*>/g, ""));
       el.querySelector('[data-d="-1"]').disabled = i.disabled || v <= von;
       el.querySelector('[data-d="1"]').disabled = i.disabled || v >= bis;
     };

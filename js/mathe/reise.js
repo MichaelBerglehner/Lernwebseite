@@ -14,9 +14,10 @@
                ab: Nummer der ersten Kachel. x, y: Namensschild, sx, sy: Platz des Schiffs, beides in Prozent der Karte
      crew      [[Bild, Name, Satz], ...]
    })
-   Ohne Seekarte (Klasse 8, siehe buehne.js): statt karte, inseln und crew
+   Ohne Seekarte (Klasse 8, siehe bauplan.js): statt karte, inseln und crew
      oben      (zeile, hilfe) => HTML über den Kacheln. zeile ist die Zeile mit den Sternen und dem Häkchen zum Merken, in
-               hilfe stehen sterne(n) für die Kachel n: [gesammelt, möglich], und offen(n): die erste Übung ohne Stern
+               hilfe stehen sterne(n) für die Kachel n: [gesammelt, möglich], offen(n): die erste Übung ohne Stern, und
+               da(n): Gibt es die Kachel schon?
      teile     [[Überschrift, Satz, Nummer der ersten Kachel], ...]: Alle Kacheln sind zu sehen, in Gruppen
      ende      (n, hilfe) => HTML unter den Sternen auf der letzten Seite einer Stunde
 
@@ -126,6 +127,7 @@ const REISE = o => {
       return null;
     },
     zur,
+    da: n => !fehlt(n),
   };
 
   const oben = () =>
