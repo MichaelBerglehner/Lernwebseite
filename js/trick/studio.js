@@ -6,6 +6,7 @@
      film: "ball"      eine Übung: „Von vorn“ leert sie. Der Name sagt nur, wie sie in der Premiere heißt (js/geschichten/palast.js)
      start: F => …     füllt den Film einer Übung am Anfang, zum Beispiel mit fertigen Blättern
      reiter: [...]     nur diese Reiter zeigen, der erste ist am Anfang offen
+     auf: "ton"        ein anderer Reiter ist am Anfang offen
      fps: 12           Bilder in der Sekunde am Anfang
      leer: 1           so viele leere Blätter am Anfang (Daumenkino)
      vorlage: "…"      Zeichnung hinter jedem Blatt (Daumenkino), siehe zeichnen.js
@@ -54,7 +55,7 @@ const STUDIO = (() => {
         true,
       );
     const R = (d.reiter || arten).filter(r => reiter[r]);
-    w.reiter = R[0];
+    w.reiter = R.includes(d.auf) ? d.auf : R[0];
     w.zahl = () => w.F.bilder.length;
     w.dauer = () => TRICK.dauer(w.F);
     w.takte = () => TRICK.takte(w.F);

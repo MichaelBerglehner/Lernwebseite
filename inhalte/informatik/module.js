@@ -188,19 +188,8 @@ i281: {
   // Die Kacheln stehen in modul-2-8-1.js.
 },
 i282: {
-  nr: "2.8.2", titel: "Computeranimation", bild: "bilder/informatik/i282.svg", info: "Einzelbilder, Schlüsselbilder, Tweening", zeichen: "24 fps",
-  merke: [
-    "Eine Animation besteht aus vielen Einzelbildern (Frames).",
-    "Schlüsselbilder legen Anfang und Ende einer Bewegung fest.",
-    "Die Bilder dazwischen berechnet der Computer (Tweening).",
-  ],
-  beispiel: ["3 Sekunden bei 24 Bildern pro Sekunde", "3 · 24", "72 Einzelbilder"],
-  aufgaben: [
-    ["5 Sekunden bei 25 Bildern pro Sekunde: Wie viele Einzelbilder?", "125", "5 · 25 = 125."],
-    ["Was legt Start und Ende einer Bewegung fest?", ["*Schlüsselbild", "Hintergrund", "Tonspur"], "Schlüsselbilder (Keyframes) markieren wichtige Zustände."],
-    ["Wer berechnet beim Tweening die Zwischenbilder?", ["die Kamera", "*der Computer", "niemand"], "Der Computer füllt die Lücken."],
-  ],
-  videos: [],
+  nr: "2.8.2", titel: "Computeranimation", bild: "bilder/informatik/i282.svg", rahmen: "Filmpalast", info: "Daumenkino, Stop Motion, Schlüsselbilder", zeichen: "24 fps",
+  // Die Kacheln stehen in modul-2-8-2.js (1 bis 8) und modul-2-8-2-vektor.js (9 bis 14).
 },
 i283: {
   nr: "2.8.3", titel: "Audio und Video", bild: "bilder/informatik/i283.svg", rahmen: "Sei kein Frosch!", info: "Aufnehmen, schneiden, exportieren", zeichen: "MP3",

@@ -69,6 +69,7 @@
       }
       L.push(await TRICK.nimm(c));
     }
+    TRICKSTAND.handfoto = L[5]; // Das soll in Stunde 4 jemand finden und löschen
     return L;
   };
 }

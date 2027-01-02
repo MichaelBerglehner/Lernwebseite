@@ -7,7 +7,10 @@
    PLAETZE   Mitte jedes Faultiers im breiten Bild (1600 × 900) und im hohen Bild (900 × 1860). erzeuger/bilder-2-8-2.js liest die
              Zahlen von hier und zeichnet die Äste dazu. Nach einer Änderung: node erzeuger/bilder-2-8-2.js palast
    LEUTE     je Stunde { k (Name der Datei), n (Name), lohn (Satz auf der letzten Seite der Stunde), auf (Ansage in der Premiere) }
-   SAETZE    je nach Zahl der geschafften Stunden [Figur, Name, was sie sagt] */
+   SAETZE    je nach Zahl der geschafften Stunden [Figur, Name, was sie sagt]
+
+   Hier steht auch, was sich der Browser aus dem Trickstudio merkt (TRICKSTAND aus js/trick/aufgabe.js): nur mit Häkchen und nur,
+   welche Aufgaben gelöst sind. Filme und Animationen merkt sich das Studio selbst, siehe „Auf diesem Gerät merken“ dort. */
 const PALAST = (() => {
   const B = "bilder/palast/";
   const F = "bilder/figuren/";
@@ -68,6 +71,29 @@ const PALAST = (() => {
     ["intro", "Intro Vert", "Gleich läuft mein Vorspann. Könnten sich bitte alle umdrehen?"],
     ["anni-ruft", "Anni Mation", "Vierzehn Faultiere in Bewegung, das gab es noch nie! Der Goldene Ast geht an … DICH!"],
   ]; // prettier-ignore
+  /* ---------- Was im Trickstudio gelöst ist ---------- */
+  const ORT = "trick282";
+  const darf = () => !!LERNSTAND.paket || THEMEN.i282.extras?.merkt();
+  let uhr = 0;
+  const sichere = () => {
+    if (!darf()) return;
+    try {
+      localStorage.setItem(ORT, JSON.stringify({ sterne: TRICKSTAND.sterne }));
+    } catch (e) {
+      // Dann bleibt es nur bis zum Schließen der Seite da
+    }
+  };
+  TRICKSTAND.merken = () => {
+    clearTimeout(uhr);
+    uhr = setTimeout(sichere, 400);
+  };
+  addEventListener("pagehide", sichere);
+  try {
+    Object.assign(TRICKSTAND.sterne, JSON.parse(localStorage.getItem(ORT) || "null")?.sterne);
+  } catch (e) {
+    // nichts gespeichert
+  }
+
   // Welcher Film läuft auf der Leinwand?
   const film = n => (n == N ? 6 : n > 11 ? 5 : n > 8 ? 4 : n > 5 ? 3 : n > 2 ? 2 : n ? 1 : 0);
   const ruhig = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -77,7 +103,6 @@ const PALAST = (() => {
   /* ---------- Eigene Filme, solange die Seite offen ist: Name, und wie man sie auf eine Leinwand zeichnet ---------- */
   const NAMEN = { film: "Euer Stop-Motion-Film", winken: "Dein Winken", ball: "Dein Ball", kino: "Dein Daumenkino", test: "Euer Testdreh", intro: "Dein Intro" }; // prettier-ignore
   function eigene() {
-    if (typeof TRICKSTAND == "undefined") return [];
     const filme = Object.entries(TRICKSTAND.filme).filter(([, f]) => f.bilder.length > 2 && f.bilder.some(x => x.f || x.s?.length)); // prettier-ignore
     const werke = Object.entries(TRICKSTAND.werke).filter(([k, W]) => NAMEN[k] && W.ebenen.length);
     return [
@@ -191,7 +216,17 @@ const PALAST = (() => {
       }</p>${G.eingabe()}</div><div class="as-dazu"><h4>Was du am Ende kannst</h4><ul><li>Einzelbild- und Vektoranimation unterscheiden und passend einsetzen</li><li>Bewegungen mit Storyboard und Schlüsselbildern planen</li><li>Einen Stop-Motion-Film drehen, schneiden und vertonen</li><li>Animationen im richtigen Format ausgeben</li></ul><p class="ziele"><a class="hell" href="arbeitsblaetter/IT-2-8-2-spickzettel.pdf" target="_blank" rel="noopener">Spickzettel (PDF)</a>${G.urkundenknopf()}</p></div></div>`;
     },
 
-    an: (el, G) => el.querySelector(".as-ab")?.addEventListener("click", () => premiere(G)),
+    an(el, G) {
+      el.querySelector(".as-ab")?.addEventListener("click", () => premiere(G));
+      el.querySelector(".ge-merk input")?.addEventListener("change", e => {
+        if (e.target.checked) return setTimeout(sichere);
+        try {
+          localStorage.removeItem(ORT);
+        } catch (x) {
+          // dann war auch nichts gespeichert
+        }
+      });
+    },
 
     ziel: n => `Damit sich ${LEUTE[n - 1].n} bewegt`,
 

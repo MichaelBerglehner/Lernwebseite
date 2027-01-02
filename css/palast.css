@@ -357,6 +357,32 @@
   }
 }
 
+/* Bilder in den Texten */
+.inhalt .fw-board {
+  grid-template-columns: repeat(6, minmax(0, 1fr)) !important;
+}
+.inhalt .fw-board > div {
+  padding: 7px 8px;
+  font-size: 0.8em;
+}
+.inhalt .fw-plan {
+  margin: 0 0 10px;
+}
+.fw-plan img {
+  display: block;
+  width: 100%;
+  max-height: 46vh;
+  object-fit: contain;
+  border: 3px solid var(--ink);
+  border-radius: 12px;
+  background: #fdf6ec;
+}
+@media (max-width: 760px) {
+  .inhalt .fw-board {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+}
+
 /* Filme nebeneinander */
 .fw-schau {
   display: grid;
