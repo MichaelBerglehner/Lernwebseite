@@ -5,7 +5,7 @@
 | `klassen.js` | welcher Lernbereich in welcher Klasse kommt, Reihenfolge wie im LehrplanPLUS |
 | `klasse-5.js` bis `klasse-10.js` | die Lernbereiche mit Hefteintrag, Beispiel und Aufgaben |
 | `klasse-5-natuerliche-zahlen.js` | Klasse 5, Natürliche Zahlen: 41 Kacheln mit allen Unterrichtsstunden, dazu die Seekarte „Kurs Unendlich“ |
-| `jahrgangsstufentest-8/` | Jahrgangsstufentest in Klasse 8 II/III. `tests.js`: Termin, Notenschlüssel und die echten Tests seit 2017 mit einer Erklärung zu jeder Aufgabe |
+| `jahrgangsstufentest-8/` | Jahrgangsstufentest in Klasse 8 II/III. `tests.js`: Termin, Notenschlüssel und die echten Tests seit 2017 mit einer Erklärung zu jeder Aufgabe. `1-potenzen.js` bis `9-daten.js`: neun Kacheln zum Üben mit je zehn Aufgaben |
 
 Kommt ein Lernbereich in mehreren Klassen vor, steht er in der Datei der niedrigsten Klasse. Darüber steht dann zum Beispiel `// auch in Klasse 9`.
 
@@ -64,7 +64,9 @@ Alles steht in `jahrgangsstufentest-8/tests.js`, die Erklärung dazu ganz oben i
 
 - **Termin:** Bei `termin` steht zuerst nur der Monat, zum Beispiel `"2027-09"`. Steht der Tag fest, schreibst du ihn dazu: `"2027-09-28"`. Dann zählt die Seite die Tage herunter.
 - **Neuer Test im Herbst:** Das ISB stellt ihn nach dem Termin ins Netz. Den Block vom letzten Jahr kopieren, darüber einfügen und Jahr, Dateinamen und Aufgaben anpassen. Am einfachsten macht das Claude.
-- Die Aufgaben des ISB werden nur verlinkt, nicht kopiert. Die Erklärungen sind selbst geschrieben.
+- Die Aufgaben des ISB werden nur verlinkt, nicht kopiert. Die Erklärungen und die Übungsaufgaben sind selbst geschrieben, mit eigenen Zahlen.
+- **Übungsaufgabe ändern:** Die neun Kacheln sind aufgebaut wie die Übungen für die Abschlussprüfungen. Die Schreibweisen stehen in der [Anleitung dort](../pruefungen/README.md).
+- **Anderes Lernvideo:** Jede Kachel hat eine Liste `videos` mit Name, Kennung bei YouTube und Länge.
 
 ## Eigenes Bild für eine Kachel
 

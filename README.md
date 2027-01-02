@@ -117,6 +117,7 @@ Die Seiten selbst liegen hier oben:
 | Übungen mit drei Stufen in Mathematik | [`js/mathe/`](js/mathe): `uebungen-5-nat.js`, eine Datei je Lernbereich |
 | Welcher Lernbereich kommt in welcher Klasse? | [`inhalte/mathe/klassen.js`](inhalte/mathe/klassen.js) |
 | Jahrgangsstufentest in Klasse 8: Termin, neuer Test, Erklärungen | [`inhalte/mathe/jahrgangsstufentest-8/tests.js`](inhalte/mathe/jahrgangsstufentest-8/tests.js) |
+| Übungsaufgaben zum Jahrgangsstufentest | [`inhalte/mathe/jahrgangsstufentest-8/`](inhalte/mathe/jahrgangsstufentest-8): eine Datei je Kachel, `1-potenzen.js` bis `9-daten.js` |
 | Übungsaufgaben für die Abschlussprüfungen | [`inhalte/pruefungen/`](inhalte/pruefungen): Ordner `mathe-1` und `mathe-2-3`, für IT `training-it.js` |
 | Aufgaben im 10-Minuten-Training | [`js/spiele/aufgaben.js`](js/spiele/aufgaben.js) |
 | Ein Spiel ausblenden | [`spiele.html`](spiele.html): die Zeile mit seinem Namen löschen |

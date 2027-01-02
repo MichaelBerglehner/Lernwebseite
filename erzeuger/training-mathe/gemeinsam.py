@@ -1,7 +1,8 @@
 """Helfer für das Prüfungstraining in Mathematik: Rechnen, Zeichnen, Schreiben.
 
 Jede Kachel hat ein eigenes Programm (m1-1.py bis m1-7.py und m2-1.py bis m2-7.py). Es zeichnet die Bilder und
-schreibt eine Datei in inhalte/pruefungen/mathe-1 oder mathe-2-3.
+schreibt eine Datei in inhalte/pruefungen/mathe-1 oder mathe-2-3. Die Übungen zum Jahrgangsstufentest (j8-1.py bis
+j8-9.py) nutzen denselben Baukasten, ihre eigenen Helfer stehen in jst.py.
 """
 import json
 import math
@@ -111,17 +112,26 @@ def _block(s, e):
     return f"{e}{{\n{_felder(s, e + '  ')}{e}}},\n"
 
 
+# Ordner: Name der Liste in JavaScript, Überschrift, Ort, wo die Anleitung steht
+ORTE = {
+    "mathe-1": ("PRUEFUNG_M1", "Prüfungstraining Mathematik I", "inhalte/pruefungen/mathe-1/", "im Ordner darüber"),
+    "mathe-2-3": ("PRUEFUNG_M2", "Prüfungstraining Mathematik II/III", "inhalte/pruefungen/mathe-2-3/", "im Ordner darüber"),
+    "jst-8": ("JST_UEBEN", "Jahrgangsstufentest Mathematik 8 II/III", "inhalte/mathe/jahrgangsstufentest-8/", "im Ordner inhalte/pruefungen"),
+}
+
+
 def kachel(datei, **k):
     """Schreibt eine Kachel. datei: zum Beispiel "mathe-2-3/1-geraden-und-parabeln" """
     ordner, name = datei.split("/")
     nr = name[0]
-    liste, fach = ("PRUEFUNG_M1", "Mathematik I") if ordner == "mathe-1" else ("PRUEFUNG_M2", "Mathematik II/III")
+    liste, fach, ziel, wo = ORTE[ordner]
     reihen = k["reihen"]
     assert len(reihen) == 10, (datei, len(reihen))
-    o = f"""/* Prüfungstraining {fach}, Kachel {nr}: {k["titel"]}
+    videos = f"  videos: [\n" + "".join(f"    {j(v)},\n" for v in k["videos"]) + "  ],\n" if "videos" in k else ""
+    o = f"""/* {fach}, Kachel {nr}: {k["titel"]}
 
    Zehn Aufgaben: 1 bis 3 leicht, 4 bis 7 mittel, 8 bis 10 schwer. Wie du etwas änderst oder eine neue Aufgabe
-   schreibst, steht in der Datei README.md im Ordner darüber. */
+   schreibst, steht in der Datei README.md {wo}. */
 
 {liste}.push({{
   titel: {j(k["titel"])},
@@ -129,7 +139,7 @@ def kachel(datei, **k):
   info: {j(k["info"])},
   material: {j(k["material"])},
   start: {j(k["start"])},
-
+{videos}
   wissen: {{
 {_felder(k["wissen"], "    ")}  }},
 
@@ -138,7 +148,7 @@ def kachel(datei, **k):
     for i, r in enumerate(reihen):
         o += ("\n" if i else "") + f"    // ---------- {i + 1}: {r['titel']} ({STUFE[i]}) ----------\n" + _block(r, "    ")
     o += "  ],\n});\n"
-    with open(f"{SEITE}inhalte/pruefungen/{datei}.js", "w", encoding="utf-8") as f:
+    with open(f"{SEITE}{ziel}{name}.js", "w", encoding="utf-8") as f:
         f.write(o)
     n = sum(len(s.get("aufgaben", [0])) for r in reihen for s in r.get("schritte", [r]))
     print(f"{datei}: {n} Schritte, {sum(r['min'] for r in reihen)} min")

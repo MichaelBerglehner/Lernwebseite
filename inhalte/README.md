@@ -43,6 +43,8 @@ Klick dich bis zur Aufgabe und kopiere die Adresse.
 | `pruefungen.html#m1-3-7` | Kachel 3, Aufgabe 7 |
 | `pruefungen.html#m1/2024` | Mathematik I, Prüfungen von 2024 |
 | `pruefungen.html#m2/2025-h-b3` | Video zu Mathematik II/III, Haupttermin 2025, Aufgabe B 3. Mit `n` statt `h` ist es der Nachtermin. |
+| `jahrgangsstufentest.html#m8-3` | Üben für den Jahrgangsstufentest, Kachel 3: Auswahl „Aufgabe 1 bis 10“ |
+| `jahrgangsstufentest.html#m8-3-7` | Kachel 3, Aufgabe 7 |
 | `jahrgangsstufentest.html#m8/2025` | Jahrgangsstufentest von 2025 |
 | `jahrgangsstufentest.html#m8/2025-6` | dieser Test, Erklärung zu Aufgabe 6 |
 | `spiele.html#training` | 10-Minuten-Training |

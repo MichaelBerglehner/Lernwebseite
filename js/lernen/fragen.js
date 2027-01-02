@@ -6,7 +6,7 @@
 
    Lösung als Liste = Auswahl, zum Beispiel ["Zeile", "*Spalte", "Zelle"]. Vor der richtigen Antwort steht *.
    Sind es nur Buchstaben von A bis F, werden die Knöpfe klein und das Bild groß.
-   Potenzen schreibt man in der Auswahl als 2^x oder 2^(x − 1).
+   Potenzen schreibt man in der Auswahl als 2^x, 2^(x − 1) oder (x − 5)^2.
    Lösung als Text = Eingabefeld, zum Beispiel "1/2~0,5". Mehrere erlaubte Schreibweisen trennt man mit ~.
    Beginnt der Text mit §, prüft antworten.js:
    "§12,5|cm"        Zahl mit Einheit
@@ -21,9 +21,9 @@
 const FRAGEN = (() => {
   const esc = s => String(s).replace(/[&<>"']/g, c => "&#" + c.charCodeAt(0) + ";");
 
-  // In den Auswahlantworten: 2^x und 2^(x − 1) mit hochgestelltem Exponenten
+  // In den Auswahlantworten: 2^x, 2^(x − 1) und (x − 5)^2 mit hochgestelltem Exponenten
   const hoch = s =>
-    s.replace(/(?<=[\da-z])\^(?:\(([^()]*)\)|([\da-z]+))/g, (_, a, b) => `<sup>${a ?? b}</sup>`);
+    s.replace(/(?<=[\da-z)])\^(?:\(([^()]*)\)|([\da-z]+))/g, (_, a, b) => `<sup>${a ?? b}</sup>`);
 
   const norm = s =>
     s

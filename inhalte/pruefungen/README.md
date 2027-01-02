@@ -45,7 +45,7 @@ Jede Zeile bei `aufgaben` ist ein Schritt: **Frage, Lösung, Lösungsweg, Tipps*
 | `"§(2\|-3)"` | Punkt oder Vektor |
 | `"§term:-0,5x²+x+14"` | Term, fertig zusammengefasst, Reihenfolge egal |
 | `"§y=2^x+1"` | Funktionsgleichung |
-| `["falsch", "*richtig", "falsch"]` | Auswahl, der Stern steht vor der richtigen Antwort |
+| `["falsch", "*richtig", "falsch"]` | Auswahl, der Stern steht vor der richtigen Antwort. Hochzahlen schreibst du mit `^`, zum Beispiel `2^x` oder `(x − 5)^2` |
 
 - `min` ist die Zeit in Minuten, die auf der Karte steht.
 - `bild` ist eine Datei aus `bilder/pruefung/`. Ohne Bild lässt du `bild` und `alt` weg.

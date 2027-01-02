@@ -122,6 +122,38 @@ def merken(g):
     ok(g.evaluate(alles) == "[]", "Merken: nach dem Abwählen nicht gelöscht")
 
 
+def kacheln(g, gr):
+    "Übersicht, Videofenster jeder Kachel und die Empfehlung nach einem Test"
+    g.goto("about:blank")
+    g.goto(BASIS)
+    K = g.evaluate("JST_UEBEN.map(t=>({titel:t.titel,videos:t.videos,bild:t.bild}))")
+    ok(len(K) == 9 and g.locator(".themen a").count() == 9, gr, "nicht neun Kacheln")
+    ok(g.evaluate("document.documentElement.scrollWidth<=innerWidth"), gr, "Übersicht zu breit")
+    ok(len({v[1] for k in K for v in k["videos"]}) == sum(len(k["videos"]) for k in K), gr, "Video doppelt")
+    for i, k in enumerate(K):
+        ok(all(re.fullmatch(r"[\w-]{11}", v[1]) and re.fullmatch(r"\d+:\d\d", v[2]) for v in k["videos"]), gr, k["titel"], "Videoangaben")
+        g.goto("about:blank")
+        g.goto(f"{BASIS}#m8-{i + 1}")
+        g.click(".a-film")
+        d = g.evaluate("""()=>{const k=document.querySelector('.kino');return{n:k.querySelectorAll('[data-n]').length,h:k.querySelector('h2').textContent,eng:[...k.querySelectorAll('[data-n]')].filter(b=>b.scrollWidth>b.clientWidth+1).length,breit:k.scrollWidth-k.clientWidth,frame:!!k.querySelector('iframe')}}""")
+        ok(d["n"] == len(k["videos"]) and d["h"] == k["videos"][0][0] and not d["eng"] and d["breit"] <= 0 and not d["frame"], gr, k["titel"], "Videofenster", d)
+        g.locator(".kino [data-n]").last.click()
+        ok(k["videos"][-1][1] in g.get_attribute(".kino .k-direkt", "href"), gr, k["titel"], "falsches Video")
+        g.go_back()
+        g.wait_for_timeout(60)
+        ok(not g.evaluate("document.querySelector('.kino').open") and g.evaluate("location.hash") == f"#m8-{i + 1}", gr, k["titel"], "Zurück schließt nicht nur das Fenster")
+    g.goto("about:blank")
+    g.goto(f"{BASIS}#m8/2025")
+    for nr in ("1b", "4", "6"):
+        g.click(f'.j-seite p button[data-nr="{nr}"]')
+    ok(g.eval_on_selector_all("#bilanz a", "L=>L.map(a=>a.getAttribute('href')).join()") == "#m8-6,#m8-4", gr, "Empfehlung", g.inner_text("#bilanz"))
+    g.click("#bilanz a")
+    g.wait_for_selector(".a-karte")
+    g.go_back()
+    g.wait_for_selector(".j-weg")
+    ok(g.locator('.j-seite [aria-pressed="true"]').count() == 3 and g.evaluate("location.hash").startswith("#m8/2025"), gr, "Zurück vom Üben: Test nicht mehr da", g.evaluate("location.hash"))
+
+
 with sync_playwright() as p:
     b = p.chromium.launch(executable_path="/usr/bin/google-chrome", args=["--no-sandbox", "--allow-file-access-from-files"])
     LAUF = re.search(r"LAUF = r'''(.*?)'''", open(SEITE + "tests/pruefungstraining.py", encoding="utf-8").read(), re.S)[1]
@@ -142,6 +174,8 @@ with sync_playwright() as p:
             merken(g)
             print(f"{w}x{h}", "echte Tests fertig, Fehler bis jetzt:", len(fehler))
         if "ueben" in TEIL:
+            if not NUR:
+                kacheln(g, f"{w}x{h}")
             g.goto("about:blank")
             g.goto(BASIS)
             r = g.evaluate(LAUF.replace("async nur => {", f"async nur => {{ const NUR = {NUR};", 1), ["m8"])

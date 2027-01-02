@@ -337,3 +337,37 @@
 .det i {
   font-style: normal;
 }
+
+/* Rechnung in der Frage: groß in einer eigenen Zeile */
+.j-rechnung {
+  display: block;
+  margin: 0.45em 0 0.2em;
+  font-size: 1.5em;
+  line-height: 1.5;
+}
+
+@media (max-width: 560px) {
+  .j-rechnung {
+    font-size: 1.2em;
+  }
+}
+
+.antwort .j-rechnung,
+details .j-rechnung {
+  font-size: 1.15em;
+}
+
+/* Große Klammer um einen Bruch */
+.j-kl {
+  font-weight: 400;
+  font-size: 1.75em;
+  line-height: 0;
+  vertical-align: -0.16em;
+}
+
+/* Das Bild neben einer Frage darf etwas breiter sein als die Frage */
+@media (min-width: 1000px) {
+  .jst .q.zwei:not(.kurz) {
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  }
+}
