@@ -461,21 +461,21 @@
 }
 
 /* Rechnungen aus Zahnstochern */
-.ma-hoelzer {
+.ma-roemholz {
   display: block;
   width: auto;
   max-width: 100%;
   height: 92px;
 }
 
-.ma-hoelzer path {
+.ma-roemholz path {
   fill: none;
   stroke: #e9b872;
   stroke-width: 6;
   stroke-linecap: round;
 }
 
-.ma-hoelzer .rand path {
+.ma-roemholz .rand path {
   stroke: var(--ink);
   stroke-width: 11;
 }

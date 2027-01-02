@@ -11,6 +11,12 @@
 | `mathe-stunde.css` | Unterrichtsstunden in Mathematik: Übungen mit drei Stufen, Zahlenstrahl, Video mit Fragen, Hefteintrag, Werkstätten |
 | `mathe-reise.css` | Seekarte über den Kacheln in Mathematik, Sprungknöpfe und Sterne |
 | `mathe-systeme.css` | Lampen, Dosen, Hafentor, Uhr und Eingabetasten zum Dualsystem und zu den römischen Zahlen |
+| `mathe-rechnen.css` | schriftliches Addieren und Subtrahieren in Kästchen, Zahlenmauern, Klammern, Rechenbäume und die Werkstätten dazu |
+| `mathe-punkt.css` | schriftliches Multiplizieren und Dividieren in Kästchen, Malkreuz und die Werkstätten dazu |
+| `mathe-hoch.css` | Hochzahlen, das Antwortfeld mit Basis und Exponent und die Werkstätten zu den Potenzen |
+| `mathe-kombi.css` | Baumdiagramme, Flaggen am Mast, das Zahlenschloss und die übrigen Bilder zum Zählen von Möglichkeiten |
+| `mathe-teiler.css` | Mangos in Kisten, die Hundertertafel, Ziffernkarten, Leuchttürme, Seile und Steine mit Primzahlen |
+| `mathe-zaehlwerk.css` | Seite „Zählwerk drucken“ für Lehrkräfte |
 | `tippen.css` | Tippberg in Modul 1.1 und Tipptest |
 | `bloecke.css` | Modul 1.2: Blockwerkstatt, Ardubot-Führerschein, Seite „Ardubots vorbereiten“ |
 | `blockpruefung.css` | Leistungsnachweise: Startseite, Aufgabenleiste und Fragen |

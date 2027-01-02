@@ -1,0 +1,456 @@
+/* Mathematik: Möglichkeiten zählen. Baumdiagramme, Flaggen am Mast, Zahlenschloss, Händeschütteln und der Straßenplan.
+   Gehört zu js/mathe/baum.js und entdecken-5-nat-kombi.js */
+
+/* ---------- Baumdiagramm ---------- */
+.ma-baumdia {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+.ma-baumdia circle {
+  fill: var(--ink);
+}
+
+.ma-baumdia path {
+  fill: none;
+  stroke: #7f8d94;
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+
+.ma-baumdia path.rot {
+  stroke: #e8483b;
+  stroke-width: 6;
+}
+
+.ma-baumdia rect {
+  stroke: var(--ink);
+  stroke-width: 2.6;
+}
+
+.ma-baumdia .rot rect {
+  stroke: #e8483b;
+  stroke-width: 5;
+}
+
+.ma-baumdia .ma-fehlt rect {
+  fill: #ffe14d !important;
+  stroke-dasharray: 6 4;
+}
+
+.ma-baumdia text {
+  fill: var(--ink);
+  font-size: 19px;
+  font-weight: 600;
+  text-anchor: middle;
+}
+
+/* ---------- Zettel mit Möglichkeiten ---------- */
+.ma-moeglich {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  max-width: 660px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ma-moeglich li {
+  padding: 5px 13px;
+  border: 2.5px solid var(--ink);
+  border-radius: 9px;
+  background: #fff6c9;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+/* Im Beispiel der Hilfe, in der Spalte links */
+.tippfeld .ma-moeglich {
+  gap: 4px;
+}
+
+.tippfeld .ma-moeglich li {
+  padding: 1px 6px;
+  border-width: 2px;
+  border-radius: 6px;
+  font-size: 0.94em;
+}
+
+/* ---------- Flaggen ---------- */
+.ma-flagge {
+  display: block;
+  width: 62px;
+  height: auto;
+}
+
+.ma-flagge .rand {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 3.6;
+}
+
+.ma-palette {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+}
+
+.inhalt .ma-palette button {
+  min-height: 0;
+  padding: 7px 9px;
+  border: 3px solid var(--ink);
+  background: #fff;
+}
+
+.inhalt .ma-palette button:hover:not(:disabled) {
+  background: #e3f3fa;
+}
+
+.inhalt .ma-palette button:disabled {
+  opacity: 0.3;
+}
+
+.ma-mast {
+  display: grid;
+  align-content: start;
+  gap: 7px;
+  width: 104px;
+  height: 212px;
+  padding: 20px 0 0 12px;
+  border-left: 9px solid #9a6330;
+}
+
+.ma-mast > * {
+  width: 76px;
+}
+
+.ma-mast > i {
+  height: 51px;
+  border: 2.5px dashed #9db4bf;
+  border-radius: 6px;
+}
+
+.ma-signale {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  min-height: 88px;
+  margin: 12px 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ma-signale li {
+  display: grid;
+  gap: 2px;
+  padding: 5px 6px;
+  border: 2.5px solid var(--ink);
+  border-radius: 8px;
+  background: #fff6c9;
+}
+
+.ma-signale .ma-flagge {
+  width: 36px;
+}
+
+.ma-baumfeld {
+  position: relative;
+  width: min(600px, 100%);
+  aspect-ratio: 660 / 250;
+}
+
+.ma-baumfeld > svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.ma-baumfeld > svg path {
+  stroke: #7f8d94;
+  stroke-width: 4;
+}
+
+.ma-baumfeld > span {
+  position: absolute;
+  width: 11%;
+  transform: translate(-50%, -50%);
+}
+
+.ma-baumfeld .ma-flagge {
+  width: 100%;
+}
+
+.ma-baumfeld > .ma-fehlt {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 3 / 2;
+  border: 2.5px dashed #7f8d94;
+  border-radius: 6px;
+  background: #fff;
+  color: #7f8d94;
+  font-size: 19px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.ma-baumfeld > .dran {
+  border: 3px solid var(--ink);
+  background: #ffe14d;
+  color: var(--ink);
+}
+
+/* ---------- Zahlenschloss ---------- */
+.ma-aufschliessen {
+  isolation: isolate;
+  padding-top: 52px;
+}
+
+.ma-schloss {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  width: 200px;
+  padding: 16px 12px;
+  border: 4px solid var(--ink);
+  border-radius: 20px;
+  background: #ffd21f;
+}
+
+.ma-schloss::before {
+  position: absolute;
+  z-index: -1;
+  bottom: calc(100% - 6px);
+  left: 50%;
+  width: 104px;
+  height: 52px;
+  border: 13px solid #7f8d94;
+  border-bottom: 0;
+  border-radius: 60px 60px 0 0;
+  content: "";
+  transform: translateX(-50%);
+}
+
+.ma-schlossring {
+  display: grid;
+  gap: 6px;
+}
+
+.ma-schlossring b {
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  border: 3px solid var(--ink);
+  border-radius: 11px;
+  background: #fffdf5;
+  font-size: 38px;
+  line-height: 1;
+}
+
+.inhalt .ma-schlossring button {
+  min-height: 38px;
+  padding: 0;
+  border: 3px solid var(--ink);
+  background: #fff;
+  color: var(--ink);
+  font-size: 16px;
+}
+
+.ma-codetafel {
+  border-collapse: separate;
+  border-spacing: 5px;
+}
+
+.ma-codetafel td {
+  width: 72px;
+  height: 48px;
+  border: 2.5px dashed #9db4bf;
+  border-radius: 8px;
+  font-size: 21px;
+  font-weight: 700;
+  text-align: center;
+}
+
+.ma-codetafel .da {
+  border: 2.5px solid var(--ink);
+  background: #d9f2c4;
+}
+
+.ma-codetafel .jetzt {
+  background: #ffe14d;
+}
+
+/* ---------- Jeder mit jedem ---------- */
+.ma-kreis {
+  position: relative;
+  width: min(360px, 100%);
+  height: 260px;
+}
+
+.ma-kreis svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.ma-kreis path {
+  stroke: #e8483b;
+  stroke-width: 6;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+}
+
+.inhalt .ma-kreis button {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  width: 78px;
+  height: 78px;
+  min-height: 0;
+  padding: 0;
+  border: 3px solid var(--ink);
+  border-radius: 50%;
+  background: #fff;
+  color: var(--ink);
+  font-size: 21px;
+  transform: translate(-50%, -50%);
+}
+
+.inhalt .ma-kreis button:hover:not(:disabled) {
+  background: #e3f3fa;
+}
+
+.inhalt .ma-kreis [aria-pressed="true"] {
+  background: #ffe14d;
+}
+
+.ma-kreis.voll button {
+  pointer-events: none;
+}
+
+.ma-kreis img {
+  width: 54px;
+  height: 58px;
+  object-fit: contain;
+}
+
+/* ---------- Straßenplan ---------- */
+.ma-wegenetz {
+  display: block;
+  height: auto;
+}
+
+.ma-wegenetz .strasse {
+  fill: #cfd8dc;
+}
+
+.ma-wegenetz rect:not(.strasse) {
+  fill: #8ccf6a;
+  stroke: #4f9a3a;
+  stroke-width: 2.5;
+}
+
+.ma-wegenetz path {
+  stroke: var(--ink);
+  stroke-width: 3.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.ma-wegenetz .schiff path:first-child {
+  fill: #e8483b;
+}
+
+.ma-wegenetz .schiff path:last-child {
+  fill: #fff;
+}
+
+.ma-wegenetz .fest path {
+  fill: #ffd21f;
+}
+
+/* ---------- Niedrige oder sehr breite Fenster ---------- */
+@media (min-width: 900px) and (max-height: 720px),
+  (min-width: 900px) and (min-aspect-ratio: 19/10) {
+  .ma-mast {
+    height: 184px;
+    padding-top: 12px;
+  }
+
+  .ma-mast > * {
+    width: 68px;
+  }
+
+  .ma-mast > i {
+    height: 45px;
+  }
+
+  .ma-baumfeld {
+    width: min(460px, 100%);
+  }
+
+  .ma-kreis {
+    height: 224px;
+  }
+
+  .inhalt .ma-kreis button {
+    width: 68px;
+    height: 68px;
+  }
+
+  .ma-kreis img {
+    width: 46px;
+    height: 50px;
+  }
+}
+
+/* Dasselbe, aber breit genug: Ein hoher Baum steht neben der Antwort und bekommt so viel Platz, wie er braucht
+   (die übrigen Regeln dazu stehen bei .ma-baumhoch in mathe-stunde.css) */
+@media (min-width: 1250px) and (max-height: 720px),
+  (min-width: 1250px) and (min-aspect-ratio: 19/10) {
+  .ma-aufgabe:has(.ma-baumhoch) {
+    grid-template-columns: fit-content(62%) minmax(0, 1fr);
+    gap: 10px 24px;
+  }
+}
+
+/* Sehr niedrige Fenster: Ein Baum im Tipp links bleibt flach, damit der Text daneben lesbar groß ist */
+@media (min-width: 900px) and (max-height: 620px) {
+  .tippfeld .ma-baumdia {
+    max-height: 148px;
+  }
+}
+
+/* ---------- Handy ---------- */
+@media (max-width: 640px) {
+  .ma-moeglich {
+    gap: 6px;
+  }
+
+  .ma-moeglich li {
+    padding: 4px 9px;
+    font-size: 15px;
+  }
+
+  .ma-baumfeld > span {
+    width: 13%;
+  }
+
+  .ma-baumfeld > .ma-fehlt {
+    font-size: 14px;
+  }
+
+  .ma-codetafel td {
+    width: 54px;
+    height: 40px;
+  }
+
+  .ma-signale {
+    min-height: 0;
+  }
+}

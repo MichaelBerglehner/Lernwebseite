@@ -18,7 +18,7 @@
       /\[\[(.*?)\]\]/g,
       (_, w) =>
         `<span class="ma-luecke" data-a="${w.split("|")[0]}">${misch(w.split("|"))
-          .map(x => `<button type="button">${x}</button>`)
+          .map(x => `<button type="button" data-w="${x}">${x}</button>`)
           .join("<i>/</i>")}</span>`,
     );
 
@@ -59,11 +59,11 @@
       l.querySelectorAll("button").forEach(
         b =>
           (b.onclick = () => {
-            if (b.textContent != l.dataset.a) {
+            if (b.dataset.w != l.dataset.a) {
               b.classList.add("nein");
               b.disabled = true;
               echo.className = "antwort falsch";
-              echo.textContent = `„${b.textContent}“ passt hier nicht.`;
+              echo.innerHTML = `„${b.dataset.w}“ passt hier nicht.`;
               return;
             }
             l.outerHTML = `<b class="ma-gefuellt">${l.dataset.a}</b>`;

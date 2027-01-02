@@ -11,7 +11,14 @@
   const waehle = (L, rest = {}) => {
     const w = misch(L);
     const { x, ...t } = rest;
-    return { w, a: w.indexOf(L[0]), ...t, ...(x ? { x: x.map(([k, h]) => [w.indexOf(L[k]), h]) } : {}) };
+    const kurz = L.every(x => /^[\d\s()+−]+$/.test(x)); // Rechenausdrücke stehen nebeneinander
+    return {
+      w,
+      a: w.indexOf(L[0]),
+      kurz,
+      ...t,
+      ...(x ? { x: x.map(([k, h]) => [w.indexOf(L[k]), h]) } : {}),
+    };
   };
   const verschieden = L => new Set(L).size == L.length;
   // Typischer Fehler beim schriftlichen Rechnen
@@ -632,10 +639,10 @@
       L => L.every(teile) && verschieden(L.map(wert)),
     );
     return {
-      f: "Welcher Rechenausdruck passt zu diesem Rechenbaum?",
+      f: "Welcher Rechenausdruck passt zum Rechenbaum?",
       b: baum(L[0], { leer: true }),
       ...waehle(L),
-      h: "Schau, welche zwei Zahlen zuerst zusammenkommen. Genau sie gehören in die Klammer, wenn sie nicht sowieso zuerst dran sind.",
+      h: "Welche zwei Zahlen kommen zuerst zusammen? Brauchen sie dafür eine Klammer?",
       l: `${L[0]}, denn ${/\(/.test(L[0]) ? "zuerst wird rechts gerechnet, also braucht es die Klammer" : "es geht von links nach rechts, ganz ohne Klammer"}.`,
     };
   };
@@ -744,7 +751,7 @@
     );
     const w = ["Kommutativgesetz", "Assoziativgesetz", "Das stimmt gar nicht."];
     return {
-      f: `<span class="ma-term">${L[1]}</span> Welches Gesetz steckt dahinter?`,
+      f: `<span class="ma-term">${L[1]}</span><br>Welches Gesetz steckt dahinter?`,
       w,
       a: L[0],
       h: "Kommutativ heißt vertauschen, assoziativ heißt verbinden. Und achte auf das Rechenzeichen!",
@@ -753,7 +760,7 @@
   };
 
   TRAINING.neu("freunde", {
-    titel: "Zahlen, die zusammenpassen",
+    titel: "Passende Paare",
     stufen: [
       ersteZwei,
       () => {

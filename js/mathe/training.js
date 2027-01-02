@@ -8,6 +8,7 @@
      a    Lösung
      e    Einheit hinter dem Feld
      w    Antworten zur Auswahl, a ist dann die Nummer der richtigen
+     kurz true stellt auch längere Antworten nebeneinander
      h    Tipp nach dem ersten Fehler
      x    typische Fehler: [[falsche Antwort, Tipp], ...]. Beides darf auch eine Funktion der Antwort sein.
      l    Lösungsweg
@@ -25,7 +26,7 @@
    TRAINING.stand ist { runden: [5, 2, 0] }: richtige Antworten je Stufe, höchstens 5. Nach jeder Änderung gibt es das
    Ereignis "uebung". Das nutzt die Seekarte (reise.js). */
 const TRAINING = (() => {
-  const { de, lies, misch, aus } = MZ;
+  const { de, lies, misch, aus, fest } = MZ;
   const ZIEL = 5;
   const UEBUNGEN = {};
   const stand = {};
@@ -42,6 +43,7 @@ const TRAINING = (() => {
      html(t)               Aussehen
      an(el, t, pruef)      Knöpfe verbinden. pruef(richtig?, Wert). Mit null statt richtig? kommt nur ein Hinweis.
      zeig(el, t, wert)     nach einem Fehler markieren, was falsch ist
+     tipp(el, wert)        eigener Tipp statt h und x, falls das Feld mehr weiß
      loese(el, t)          Lösung eintragen */
   const ZAHLFEHLER = "Schreib nur Ziffern, zum Beispiel 4700 oder 47 000.";
   const KNOPF = '<button type="submit">Prüfen</button>';
@@ -51,6 +53,8 @@ const TRAINING = (() => {
     ">": "größer als",
     "∈": "ist Element von",
     "∉": "ist kein Element von",
+    "|": "ist Teiler von",
+    "∤": "ist kein Teiler von",
   };
   const sperre = (el, an = true) =>
     el.querySelectorAll("input, button:not(.ma-weiter)").forEach(b => (b.disabled = an));
@@ -155,7 +159,7 @@ const TRAINING = (() => {
     // Auswahl: w ist die Liste, a die Nummer der richtigen Antwort
     wahl: {
       html: t =>
-        `<div class="ma-wahl${t.w.every(w => String(w).replace(/<[^>]*>/g, "").length < 14) ? " kurz" : ""}">${t.w.map((w, i) => `<button type="button" data-i="${i}">${w}</button>`).join("")}</div>`,
+        `<div class="ma-wahl${t.kurz || t.w.every(w => String(w).replace(/<[^>]*>/g, "").length < 14) ? " kurz" : ""}">${t.w.map((w, i) => `<button type="button" data-i="${i}">${w}</button>`).join("")}</div>`,
       an(el, t, pruef) {
         el.querySelectorAll(".ma-wahl button").forEach(
           b => (b.onclick = () => pruef(b.dataset.i == t.a, +b.dataset.i)),
@@ -393,7 +397,7 @@ const TRAINING = (() => {
     const f = feld(t);
     let v = 0;
     let zu = false;
-    ort.innerHTML = `<div class="ma-frage"><p>${t.f}</p>${t.b ? `<div class="ma-bild">${t.b}</div>` : ""}</div><div class="ma-antwort">${f.html(t)}</div><div class="ma-echo" role="status"></div>`;
+    ort.innerHTML = `<div class="ma-frage"><p>${fest(t.f, 20)}</p>${t.b ? `<div class="ma-bild">${t.b}</div>` : ""}</div><div class="ma-antwort">${f.html(t)}</div><div class="ma-echo" role="status"></div>`;
     const el = ort.querySelector(".ma-antwort");
     const echo = ort.querySelector(".ma-echo");
     const sag = h => {
@@ -412,11 +416,12 @@ const TRAINING = (() => {
         k.focus({ preventScroll: true });
       }
       fertig(gut, v);
+      dispatchEvent(new Event("resize")); // vielleicht ist noch ein zweiter Knopf dazugekommen
     };
     const knopf = `<button type="button" class="ma-weiter">${weiterText}</button>`;
     f.an(el, t, (gut, w) => {
       if (zu) return;
-      if (gut == null) return sag(`<p class="ma-hinweis">${w}</p>`);
+      if (gut == null) return sag(w ? `<p class="ma-hinweis">${fest(w)}</p>` : "");
       if (gut) {
         return schluss(true, sprich("alba", `<b>${aus(LOB)}</b> ${t.g || ""}`, knopf, "gut"));
       }
@@ -425,13 +430,25 @@ const TRAINING = (() => {
       if (v >= versuche) {
         return schluss(
           false,
-          sprich("deka-schreibt", `<b>${t.w || t.z ? "Darum:" : "So geht es:"}</b> ${t.l}`, knopf, "loes"),
+          sprich(
+            "deka-schreibt",
+            `<b>${antworten(t) ? "Darum:" : "So geht es:"}</b> ${fest(t.l)}`,
+            knopf,
+            "loes",
+          ),
         );
       }
-      sag(sprich(aus(["deka", "ham-denkt"]), `<b>Noch nicht.</b> ${tippZu(t, w)}`, "", "tipp"));
+      sag(
+        sprich(
+          aus(["deka", "ham-denkt"]),
+          `<b>Noch nicht.</b> ${fest(f.tipp?.(el, w) ?? tippZu(t, w))}`,
+          "",
+          "tipp",
+        ),
+      );
     });
     dispatchEvent(new Event("resize"));
-    const erstes = el.querySelector("input");
+    const erstes = el.kaestchen?.[0] || el.querySelector("input"); // schriftlich geht es rechts los
     // Auf dem Tablet ginge sonst gleich die Tastatur auf
     if (erstes && matchMedia("(hover:hover)").matches && ort.closest(".folie:not([hidden])")) {
       erstes.focus({ preventScroll: true });
@@ -439,9 +456,11 @@ const TRAINING = (() => {
   }
 
   const frageKurz = t => t.f + (t.links ? ` ${t.links} ? ${t.rechts}` : "");
-  const einmal = t => (t.w || t.z)?.length == 2;
+  const antworten = t => t.w || (t.links ? t.z : null); // bei schrift und neben sind z die Zahlen
+  const einmal = t => antworten(t)?.length == 2;
   // Zwei Aufgaben mit denselben Antworten in anderer Reihenfolge sind auch dieselbe
-  const kennung = t => frageKurz(t) + (t.b || "") + [...(t.w || [])].sort().join() + [t.z, t.m, t.d].join();
+  const kennung = t =>
+    frageKurz(t) + (t.b || "") + [...(t.w || [])].sort().join() + [t.z, t.m, t.d, t.kx, t.ky].join();
 
   /* ---------- Übung mit drei Stufen ---------- */
   const KASTEN = `<div class="ma-training"><div class="ma-kopf"><div class="ma-stufen" role="group" aria-label="Stufe">${STUFEN.map((n, i) => `<button type="button" aria-pressed="false"><i>${"★".repeat(i + 1)}</i>${n}</button>`).join("")}</div><p class="ma-bojen" role="img"></p></div><div class="ma-aufgabe"></div></div>`;
@@ -538,7 +557,7 @@ const TRAINING = (() => {
         const x = MZ.bis(U.stufen[stufe], x => x.l && kennung(x) != letzte);
         const bild =
           x.b || feld(x).bild?.(x) || (x.s ? STRAHL.bild({ ...x.s, marken: [[x.a, "hier"]] }) : "");
-        return `<b>Beispiel:</b> ${frageKurz(x)}${bild ? `<div class="ma-bild">${bild}</div>` : "<br>"}${x.d ? x.a.map(de).join(" &lt; ") + "<br>" : ""}${x.l}`;
+        return `<b>Beispiel:</b> ${fest(frageKurz(x), 20)}${bild ? `<div class="ma-bild">${bild}</div>` : "<br>"}${Array.isArray(x.d) ? x.a.map(de).join(" &lt; ") + "<br>" : ""}${fest(x.l)}`;
       });
     // Erst beim Öffnen eine Aufgabe ziehen, dann passt die Größe
     kopf();
@@ -590,7 +609,7 @@ const TRAINING = (() => {
   }
 
   const TIPPS = [
-    e => e.querySelector(".ma-training").tipp(),
+    e => fest(e.querySelector(".ma-training").tipp()),
     e => e.querySelector(".ma-training").beispiel(),
   ];
 

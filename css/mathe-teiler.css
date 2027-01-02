@@ -1,0 +1,866 @@
+/* Mathematik: Teilbarkeit und Primzahlen. Mangos in Kisten, Hundertertafel, Ziffernkarten, Leuchttürme, Seile, bunte Bausteine
+   und die Schatzkarte. Gehört zu js/mathe/teiler.js und entdecken-5-nat-teiler.js */
+
+.ma-teilmenge {
+  font-weight: 700;
+}
+
+/* Eine Zahl oder Menge, um die es in der Aufgabe geht */
+.ma-bild .ma-gross {
+  font-size: 27px;
+  font-weight: 700;
+}
+
+/* ---------- Mangos ---------- */
+.ma-mangozahl {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 46px));
+  gap: 6px;
+}
+
+.inhalt .ma-mangozahl button {
+  min-height: 40px;
+  padding: 0;
+  border: 3px solid var(--ink);
+  background: #fff;
+  color: var(--ink);
+  font-size: 18px;
+}
+
+.inhalt .ma-mangozahl button:hover:not(:disabled) {
+  background: #e3f3fa;
+}
+
+.inhalt .ma-mangozahl .ja {
+  background: #c9ecb0;
+}
+
+.inhalt .ma-mangozahl .nein {
+  border-color: #b32017;
+  background: #fde6e3;
+  color: #8c130b;
+}
+
+.inhalt .ma-mangozahl .weg {
+  border-color: #9db4bf;
+  color: #5d6c73;
+}
+
+.inhalt .ma-ent .ma-mangozahl button:disabled {
+  opacity: 1;
+}
+
+.inhalt .ma-mangozahl [aria-pressed="true"] {
+  box-shadow: 0 0 0 3px #ffd21f;
+}
+
+.ma-mangoplatz {
+  display: grid;
+  align-content: center;
+  min-height: 138px;
+}
+
+.ma-mangos {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.ma-mangokiste {
+  display: grid;
+  grid-template-columns: repeat(var(--b), 20px);
+  gap: 4px;
+  padding: 7px;
+  border: 3px solid #8a5a2b;
+  border-radius: 8px;
+  background: #e8c692;
+}
+
+.ma-mango {
+  display: block;
+  width: 20px;
+  height: 17px;
+  border: 2px solid var(--ink);
+  border-radius: 55% 45% 50% 50% / 60% 55% 45% 40%;
+  background: #ffab2e;
+}
+
+.ma-mangorest {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  max-width: 220px;
+  padding: 7px;
+  border: 3px dashed #b32017;
+  border-radius: 8px;
+}
+
+.ma-rechteck {
+  display: grid;
+  grid-template-columns: repeat(var(--b), 28px);
+  gap: 7px;
+}
+
+.ma-rechteck .ma-mango {
+  width: 28px;
+  height: 24px;
+}
+
+.ma-partner {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  margin-bottom: 14px;
+}
+
+.ma-partner span {
+  padding: 5px 14px;
+  border: 2.5px solid var(--ink);
+  border-radius: 10px;
+  background: #fff6c9;
+  font-size: 21px;
+}
+
+/* ---------- Lampen im Hafen ---------- */
+.ma-bullaugen {
+  display: grid;
+  grid-template-columns: repeat(10, minmax(0, 54px));
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.ma-bullaugen i {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  border: 4px solid #7f8d94;
+  border-radius: 50%;
+  background: #25315c;
+  color: #fff;
+  font-style: normal;
+  font-weight: 700;
+  transition: background 0.3s;
+}
+
+.ma-bullaugen .an {
+  border-color: var(--ink);
+  background: #ffe14d;
+  color: var(--ink);
+}
+
+.ma-wache {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+/* ---------- Hundertertafel ---------- */
+.ma-hunderter {
+  display: grid;
+  flex: none;
+  grid-template-columns: repeat(10, 42px);
+  gap: 3px;
+}
+
+.ma-hunderter > * {
+  display: grid;
+  place-items: center;
+  height: 37px;
+  border: 2px solid #c6d3d9;
+  border-radius: 7px;
+  background: #fff;
+  color: var(--ink);
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1;
+}
+
+.inhalt .ma-hunderter button {
+  min-height: 0;
+  padding: 0;
+  border: 2px solid #c6d3d9;
+  background: #fff;
+  color: var(--ink);
+  transition:
+    background 0.25s,
+    color 0.25s;
+}
+
+.inhalt .ma-hunderter button:hover:not(:disabled) {
+  border-color: var(--ink);
+  background: #e3f3fa;
+}
+
+.inhalt .ma-ent .ma-hunderter button:disabled {
+  opacity: 1;
+}
+
+.ma-hunderter > .ja,
+.inhalt .ma-hunderter > .ja {
+  border-color: #3f8a22;
+  background: #c9ecb0;
+}
+
+.ma-hunderter > .nein,
+.inhalt .ma-hunderter > .nein {
+  border-color: #b32017;
+  background: #fde6e3;
+  color: #8c130b;
+}
+
+.ma-hunderter > .weg,
+.inhalt .ma-hunderter > .weg {
+  border-color: #e3eaed;
+  background: #eef2f4;
+  color: #8c9aa1;
+  text-decoration: line-through;
+}
+
+.ma-hunderter > .prim,
+.inhalt .ma-hunderter > .prim {
+  border-color: var(--ink);
+  background: #ffd21f;
+}
+
+.ma-hunderternebenan {
+  align-items: flex-start;
+}
+
+.ma-hunderternebenan > :last-child {
+  flex: 1 1 200px;
+}
+
+.ma-zolltor {
+  display: grid;
+  place-items: center;
+  width: 132px;
+  height: 128px;
+  margin-bottom: 14px;
+  border: 5px solid var(--ink);
+  border-radius: 66px 66px 0 0;
+  background: #d9b27c;
+  box-shadow:
+    inset 0 0 0 9px #fff,
+    inset 0 0 0 13px #7f8d94;
+  font-size: 54px;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.ma-zolltor.quer {
+  width: 92px;
+  height: 76px;
+  border-width: 4px;
+  border-radius: 46px 46px 0 0;
+  box-shadow:
+    inset 0 0 0 6px #fff,
+    inset 0 0 0 9px #7f8d94;
+  font-size: 32px;
+}
+
+.ma-imnetz {
+  margin-bottom: 12px;
+  font-weight: 600;
+}
+
+/* ---------- Ziffernkarten und Muscheln ---------- */
+.ma-legekarten,
+.ma-gelegt {
+  display: flex;
+  gap: 10px;
+}
+
+.inhalt .ma-legekarten button,
+.ma-gelegt b {
+  display: grid;
+  place-items: center;
+  width: 68px;
+  height: 84px;
+  padding: 0;
+  border: 3px solid var(--ink);
+  border-radius: 12px;
+  background: #fff;
+  color: var(--ink);
+  font-size: 42px;
+  font-weight: 700;
+}
+
+.inhalt .ma-legekarten button:hover:not(:disabled) {
+  background: #e3f3fa;
+}
+
+.inhalt .ma-legekarten button:disabled {
+  opacity: 0.3;
+}
+
+.ma-gelegt {
+  margin-top: 12px;
+}
+
+.ma-gelegt b {
+  border-style: dashed;
+  border-color: #7f8d94;
+  background: #f7fafb;
+}
+
+.ma-torliste {
+  display: grid;
+  align-content: start;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ma-torliste li {
+  width: fit-content;
+  padding: 6px 14px;
+  border-radius: 9px;
+  font-size: 21px;
+  font-weight: 700;
+}
+
+.ma-torliste .ja {
+  background: #d9f2c4;
+}
+
+.ma-torliste .nein {
+  background: #fde6e3;
+}
+
+.ma-auspacken {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px 30px;
+  margin-bottom: 14px;
+}
+
+.ma-packung {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 10px;
+}
+
+.inhalt .ma-packung button {
+  padding: 0;
+  border: 4px solid var(--ink);
+  color: var(--ink);
+  font-size: 24px;
+  font-weight: 800;
+}
+
+.inhalt .ma-qkiste {
+  width: 92px;
+  height: 78px;
+  border-radius: 8px;
+  background: #d9a25f;
+}
+
+.inhalt .ma-qbeutel {
+  width: 62px;
+  height: 66px;
+  border-radius: 24px 24px 30px 30px;
+  background: #f0dcb4;
+}
+
+.inhalt .ma-ent .ma-packung button:disabled {
+  opacity: 1;
+  box-shadow: inset 0 -7px 0 #8ccf6a;
+}
+
+.ma-perlenhaufen {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  max-width: 200px;
+}
+
+.ma-perle {
+  display: block;
+  width: 26px;
+  height: 23px;
+  border: 2.5px solid var(--ink);
+  border-radius: 50% 50% 42% 42%;
+  background: #ffe9cf;
+}
+
+.ma-perle.neu {
+  background: #f58a7e;
+}
+
+.ma-anleitung,
+.ma-hinweise {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding-left: 26px;
+  font-weight: 600;
+}
+
+/* ---------- Bausteine aus Primzahlen ---------- */
+.ma-primsteine {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  vertical-align: middle;
+}
+
+.ma-primstein,
+.inhalt button.ma-primstein {
+  display: grid;
+  place-items: center;
+  min-width: 46px;
+  height: 42px;
+  min-height: 0;
+  padding: 0 9px;
+  border: 3px solid var(--ink);
+  border-radius: 8px;
+  background: #e6ebee;
+  color: var(--ink);
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.ma-primstein.p2,
+.inhalt button.ma-primstein.p2 {
+  background: #8ed6f8;
+}
+
+.ma-primstein.p3,
+.inhalt button.ma-primstein.p3 {
+  background: #ffd21f;
+}
+
+.ma-primstein.p5,
+.inhalt button.ma-primstein.p5 {
+  background: #f7a08f;
+}
+
+.ma-primstein.p7,
+.inhalt button.ma-primstein.p7 {
+  background: #b7e39b;
+}
+
+.ma-primstein.p11,
+.inhalt button.ma-primstein.p11 {
+  background: #d3b5f5;
+}
+
+.ma-primstein.p13,
+.inhalt button.ma-primstein.p13 {
+  background: #f9c27a;
+}
+
+.inhalt .ma-ent button.ma-primstein:disabled {
+  opacity: 1;
+}
+
+.ma-primstein.paar,
+.inhalt .ma-ent button.ma-primstein.paar:disabled {
+  opacity: 0.35;
+}
+
+.ma-form.ma-primform {
+  display: grid;
+  justify-items: start;
+  gap: 12px;
+}
+
+.ma-primbau {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  width: fit-content;
+  min-width: 230px;
+  min-height: 62px;
+  padding: 7px 12px;
+  border: 3px dashed #7f8d94;
+  border-radius: 12px;
+  background: #fff;
+  font-size: 21px;
+  font-weight: 700;
+}
+
+.ma-primbau i,
+.ma-primbau em {
+  font-style: normal;
+}
+
+.ma-primbau em {
+  color: #5d6c73;
+  font-size: 18px;
+  font-weight: 500;
+}
+
+.ma-primbau.ja {
+  border: 3px solid #3f8a22;
+  background: #ecf8e2;
+}
+
+.ma-primbau.nein {
+  border: 3px solid #b32017;
+  background: #fdf0ee;
+}
+
+.ma-primwahl {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 7px;
+}
+
+.inhalt .ma-primwahl .hell {
+  min-height: 42px;
+  padding: 0 12px;
+}
+
+.ma-primwahl svg {
+  display: block;
+  width: 30px;
+  fill: none;
+  stroke: currentcolor;
+  stroke-width: 2.6;
+  stroke-linejoin: round;
+}
+
+.ma-steinzeile {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 14px;
+  margin-bottom: 10px;
+  font-size: 21px;
+}
+
+.ma-steinzeile > b:first-child {
+  min-width: 44px;
+}
+
+.ma-steinzeile.drin::after {
+  padding: 3px 11px;
+  border-radius: 8px;
+  background: #d9f2c4;
+  content: "✓ steckt drin";
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.ma-beide {
+  width: fit-content;
+  min-height: 62px;
+  padding: 7px 14px;
+  border: 3px dashed #7f8d94;
+  border-radius: 12px;
+}
+
+/* ---------- Leuchttürme und Seile ---------- */
+.ma-tuerme {
+  display: block;
+  width: min(640px, 100%);
+  height: auto;
+  border-radius: 16px;
+  background: #25315c;
+}
+
+.ma-tuerme .licht {
+  fill: #ffe14d;
+  opacity: 0;
+}
+
+.ma-tuerme .an .licht {
+  opacity: 0.9;
+}
+
+.ma-tuerme :is(.turm, .lampe, .dach) {
+  stroke: var(--ink);
+  stroke-width: 3.5;
+  stroke-linejoin: round;
+}
+
+.ma-tuerme .turm {
+  fill: #fff;
+}
+
+.ma-tuerme .lampe {
+  fill: #5d6c73;
+}
+
+.ma-tuerme .an .lampe {
+  fill: #ffe14d;
+}
+
+.ma-tuerme .t0 :is(.streif, .dach),
+.ma-tuerme .m0 circle {
+  fill: #f0604f;
+}
+
+.ma-tuerme .t1 :is(.streif, .dach),
+.ma-tuerme .m1 circle {
+  fill: #63bdf0;
+}
+
+.ma-tuerme :is(.m0, .m1) circle {
+  stroke: #fff;
+  stroke-width: 2;
+}
+
+.ma-tuerme .zeit {
+  fill: none;
+  stroke: #fff;
+  stroke-width: 2;
+}
+
+.ma-tuerme .jetzt {
+  stroke: #ffe14d;
+  stroke-width: 3;
+}
+
+.ma-tuerme text {
+  fill: #fff;
+  font-size: 17px;
+  font-weight: 600;
+  text-anchor: middle;
+}
+
+.ma-sekunden {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  width: min(640px, 100%);
+  margin: 10px 0;
+  font-size: 19px;
+}
+
+.ma-sekunden span {
+  flex: none;
+  min-width: 118px;
+}
+
+.ma-sekunden b {
+  font-size: 26px;
+}
+
+.ma-sekunden input {
+  flex: 1;
+  min-width: 0;
+  height: 40px;
+  accent-color: #1b6f92;
+}
+
+.ma-seile {
+  display: block;
+  width: min(640px, 100%);
+  height: auto;
+  margin-bottom: 10px;
+}
+
+.ma-seile .seil {
+  stroke: #c98f4a;
+  stroke-width: 17;
+}
+
+.ma-seile .seil.rest {
+  stroke: #e8483b;
+  stroke-dasharray: 7 4;
+}
+
+.ma-seile .schnitt {
+  stroke: var(--ink);
+  stroke-width: 4;
+}
+
+.ma-seile text {
+  fill: var(--ink);
+  font-size: 23px;
+  font-weight: 700;
+  text-anchor: end;
+}
+
+/* Ein Blatt, in Quadrate zerschnitten */
+.ma-quadrate {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+.ma-quadrate rect {
+  stroke: var(--ink);
+  stroke-width: 4;
+}
+
+.ma-quadrate path {
+  fill: none;
+  stroke: rgb(17 24 27 / 22%);
+  stroke-width: 1.2;
+}
+
+/* Zwei Mengen oder zwei Zerlegungen untereinander */
+.ma-mengenpaar {
+  display: grid;
+  gap: 8px;
+  font-size: 21px;
+}
+
+/* ---------- Schatzkarte und Zettel in der Truhe ---------- */
+.ma-schatzkarte .ma-hunderter {
+  padding: 7px;
+  border: 3px solid #8a5a2b;
+  border-radius: 10px;
+  background: #f0d49a;
+}
+
+.inhalt .ma-schatzkarte .ma-hunderter > :not(.weg, .prim) {
+  border-color: #d9b877;
+  background: #fdf3da;
+}
+
+.inhalt .ma-schatzkarte .ma-hunderter > .weg {
+  border-color: #e6cb94;
+  background: #ecd3a0;
+  color: #a98d57;
+}
+
+.ma-truhenzettel {
+  display: grid;
+  place-items: center;
+  width: min(420px, 100%);
+  min-height: 150px;
+  margin-bottom: 16px;
+  padding: 18px 26px;
+  border: 3px solid #8a5a2b;
+  border-radius: 6px;
+  background: #fbeac4;
+  font-size: 24px;
+  font-weight: 700;
+  text-align: center;
+  transition: transform 0.6s;
+}
+
+.ma-truhenzettel.hinten {
+  background: #f6dfae;
+  transform: rotateY(360deg);
+}
+
+/* ---------- Niedrige oder sehr breite Fenster ---------- */
+@media (min-width: 900px) and (max-height: 720px),
+  (min-width: 900px) and (min-aspect-ratio: 19/10) {
+  .ma-hunderter {
+    grid-template-columns: repeat(10, 37px);
+    gap: 2px;
+  }
+
+  .ma-hunderter > * {
+    height: 30px;
+    border-radius: 6px;
+    font-size: 15px;
+  }
+
+  .ma-zolltor {
+    width: 96px;
+    height: 88px;
+    font-size: 38px;
+  }
+
+  .ma-mangoplatz {
+    min-height: 124px;
+  }
+
+  .inhalt .ma-mangozahl button {
+    min-height: 34px;
+  }
+
+  .inhalt .ma-legekarten button,
+  .ma-gelegt b {
+    width: 56px;
+    height: 64px;
+    font-size: 32px;
+  }
+
+  .ma-tuerme {
+    width: min(520px, 100%);
+  }
+}
+
+/* Tablet quer: Karte und Hinweise passen nur mit kleineren Feldern nebeneinander */
+@media (min-width: 900px) and (max-width: 1249px) and (max-height: 720px) {
+  .ma-schatzkarte {
+    gap: 12px 18px;
+  }
+
+  .ma-schatzkarte .ma-hunderter {
+    grid-template-columns: repeat(10, 29px);
+    padding: 5px;
+  }
+
+  .ma-schatzkarte .ma-hunderter > * {
+    font-size: 13.5px;
+  }
+
+  .ma-schatzkarte > :last-child {
+    flex: 1 1 180px;
+  }
+}
+
+/* ---------- Handy ---------- */
+@media (max-width: 640px) {
+  .ma-mangozahl {
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+  }
+
+  .ma-mangozahl.breit {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+
+  .ma-rechteck {
+    grid-template-columns: repeat(var(--b), minmax(0, 28px));
+    gap: 3px;
+  }
+
+  .ma-rechteck .ma-mango {
+    width: auto;
+    height: 20px;
+  }
+
+  .ma-bullaugen {
+    grid-template-columns: repeat(5, minmax(0, 52px));
+  }
+
+  .ma-hunderter {
+    grid-template-columns: repeat(10, minmax(0, 1fr));
+    width: 100%;
+    gap: 2px;
+  }
+
+  .ma-hunderter > * {
+    height: 32px;
+    border-radius: 6px;
+    font-size: 14px;
+  }
+
+  /* Die 100 ist die einzige Zahl mit drei Ziffern */
+  .ma-hunderter > :last-child {
+    font-size: 11px;
+    letter-spacing: -0.03em;
+  }
+
+  .ma-zolltor {
+    width: 84px;
+    height: 76px;
+    font-size: 34px;
+  }
+
+  .ma-tuerme text,
+  .ma-seile text {
+    font-size: 30px;
+  }
+
+  .ma-truhenzettel {
+    font-size: 20px;
+  }
+}

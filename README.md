@@ -19,7 +19,7 @@ Jeder Ordner hat eine eigene kurze Anleitung. Sie erscheint, wenn du ihn anklick
 | [`word/`](word) | Word-Dateien zum Herunterladen (Module 1.1, 1.3, 2.1.1, 2.3.1 und 2.8.5) |
 | [`powerpoint/`](powerpoint) | PowerPoint-Dateien zum Herunterladen (Module 1.7 und 2.8.5) |
 | [`uebung/`](uebung) | Probeprüfung zu Modul 2.8.4 und Dateien für das Training zur IT-Prüfung |
-| [`druckteile/`](druckteile) | Teile aus den Modulen 2.4.1, 2.4.2 und 2.4.6 für den 3D-Drucker |
+| [`druckteile/`](druckteile) | Teile für den 3D-Drucker: Informatik-Module 2.4.1, 2.4.2 und 2.4.6, Zählwerk für Mathematik 5 |
 | [`lernpakete/`](lernpakete) | Module für die ByCS-Lernplattform. Dort speichert ByCS bei jedem Kind, wie weit es ist. |
 | `medien/` | Ton und Film für Modul 2.8.4, beide selbst erzeugt |
 | [`arduino/`](arduino) | Grundprogramm für den Ardubot (Modul 1.2) |
@@ -49,6 +49,7 @@ Die Seiten selbst liegen hier oben:
 | [`murmelrennen.html`](murmelrennen.html) | Murmelrennen vorbereiten: Konten bei Onshape, Planungsblätter, Druckdateien und Aufbau der Klassenbahn. Für Lehrkräfte, der Link steht in Modul 2.4.2 über den Kacheln. |
 | [`produktentwicklung.html`](produktentwicklung.html) | Produktentwicklung vorbereiten: Ablauf der 14 Stunden, zwei Drucktermine, Dateien für den 3D-Drucker, Bewertung, Erfindermesse. Für Lehrkräfte, der Link steht in Modul 2.4.6 über den Kacheln. |
 | [`projektbau.html`](projektbau.html) | IT-Projekt vorbereiten: Ablauf der 14 Stunden, Aufträge und Vorlagen, Druckfristen für den 3D-Drucker, Bewertung. Für Lehrkräfte, der Link steht in Modul 2.8.5 über den Kacheln. |
+| [`zaehlwerk.html`](zaehlwerk.html) | Zählwerk drucken: sechs Ziffernräder für den 3D-Drucker, Zusammenbau, Prüfung vor dem Einsatz und Ideen für den Unterricht. Für Lehrkräfte, der Link steht in Mathematik 5 bei den Stunden 1.1 und 1.5 unter „Für Lehrkräfte“. |
 | [`tipptest.html`](tipptest.html) | Tipptest erstellen, im Browser oder in Word schreiben und auswerten. Für Lehrkräfte, der Link steht in den Modulen 1.1 und 1.3 unter den Kacheln. |
 | [`test.html`](test.html) | Öffnet am Tablet einen Leistungsnachweis, den du verteilt hast: www.herrberglehner.de/test. Hier steht kein Test, die Schüler wählen ihre heruntergeladene Datei aus. Die Seite ist nirgends verlinkt. |
 | [`impressum.html`](impressum.html), [`datenschutz.html`](datenschutz.html) | Impressum und Datenschutzerklärung |

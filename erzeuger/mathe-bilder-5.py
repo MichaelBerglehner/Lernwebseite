@@ -448,6 +448,511 @@ def _():
     return s
 
 
+# ================= Summatra =================
+def summatra(himmel_="#d8f1fb", boden=430):
+    """Insel mit Vulkan und Urwald, vorn Sand"""
+    s = f'<rect width="780" height="526" fill="{himmel_}"/>'
+    s += "".join(f'<ellipse cx="{x}" cy="{y}" rx="{a}" ry="{b}" fill="#fff" opacity=".85"/>' for x, y, a, b in ((560, 84, 46, 20), (604, 66, 40, 20), (640, 88, 40, 17)))
+    s += P("M400 330L540 138Q562 124 586 138L760 330Z", "#a98a72", 5) + P("M517 170L540 138Q562 124 586 138L612 168Q592 186 578 168Q564 190 548 168Q534 184 517 170Z", ROT, 4)
+    s += P("M-10 330Q90 236 220 282Q330 232 440 290Q580 246 680 292Q740 272 790 290V540H-10Z", GRUEN, 5)
+    s += palme(70, 322, 0.8) + palme(716, 318, 0.9, False)
+    return s + P(f"M-10 {boden}Q200 {boden - 26} 420 {boden - 8}Q620 {boden + 8} 790 {boden - 18}V540H-10Z", SAND, 5)
+
+
+def zahlkiste(x, y, t, farbe="#dca466", b=116, h=92):
+    """Kiste mit einer Zahl, der Punkt ist unten in der Mitte"""
+    s = r(x - b / 2, y - h, b, h, farbe, 6, 8) + L(f"M{x - b / 2} {y - h + 20}H{x + b / 2}M{x - b / 2} {y - 20}H{x + b / 2}", 4)
+    return s + r(x - b / 2 + 15, y - h + 14, b - 30, h - 28, "#fffdf5", 4, 7) + txt(x, y - h / 2 + 17, t, 48)
+
+
+def mitte(inhalt, links, rechts, boden=512):
+    """Kacheln mit nur einer Stunde zeigen vom Bild nur die Mitte (x von 100 bis 680): passend verkleinern"""
+    k = min(1, 572 / (rechts - links))
+    return Gr(f"translate({390 - k * (links + rechts) / 2:.1f} {boden * (1 - k):.1f}) scale({k:.3f})", inhalt)
+
+
+@bild("nat-12", 780, 526)
+def _():
+    s = ""
+    for reihe, (y, x0, zahlen) in enumerate(((430, 96, ("8", "14", "9")), (346, 166, ("22", "23")), (262, 236, ("45",)))):
+        for i, t in enumerate(zahlen):
+            s += r(x0 + i * 140, y, 134, 78, "#f3c98b" if reihe % 2 == 0 else "#eebd79", 7, 12) + txt(x0 + i * 140 + 67, y + 58, t, 52)
+    return summatra() + mitte(s + an(618, 500, 1.06, ham("denkt")), 96, 702)
+
+
+@bild("nat-13", 780, 526)
+def _():
+    s = summatra()
+    # Tafel mit Kästchen: 62 − 48 mit Entbündeln
+    s += r(112, 470, 18, 60, HOLZ_D, 4, 2) + r(374, 470, 18, 60, HOLZ_D, 4, 2)
+    s += r(62, 178, 380, 318, "#fff", 8, 12)
+    s += L("M157 182V492M252 182V492M347 182V492M66 242H438M66 326H438M66 410H438", 3, "#bcd6e0")
+    s += txt(300, 228, "5", 40, BLAU) + txt(394, 228, "12", 40, BLAU)
+    for x, y, t in ((300, 308, "6"), (394, 308, "2"), (110, 392, "−"), (300, 392, "4"), (394, 392, "8")):
+        s += txt(x, y, t, 68)
+    s += L("M284 306L318 262M376 306L412 262", 8, ROT) + L("M66 410H438", 8)
+    s += txt(300, 480, "1", 68, "#2f7d1c") + txt(394, 480, "4", 68, "#2f7d1c")
+    return s + an(612, 486, 1.08, deka("zeigt"))
+
+
+@bild("nat-14", 780, 526)
+def _():
+    # Zwei gebogene Palmen sind die Klammern
+    def klammerpalme(x, k):
+        t = rohr("M0 0Q-58 -112 0 -214", HOLZ, 22)
+        for d in ("M0 -214Q-34 -240 -66 -208Q-38 -214 -4 -206Z", "M0 -214Q34 -244 68 -212Q38 -216 2 -206Z", "M0 -214Q-34 -204 -46 -168Q-22 -192 2 -204Z", "M0 -214Q34 -204 46 -168Q22 -192 0 -204Z", "M0 -216Q-8 -254 18 -268Q14 -240 6 -210Z"):
+            t += P(d, GRUEN_D, 4.5)
+        return Gr(f"translate({x} 502) scale({k} 1)", t)
+
+    s = klammerpalme(252, 1) + klammerpalme(600, -1)
+    s += zahlkiste(84, 500, "50") + zahlkiste(326, 500, "20") + zahlkiste(520, 500, "8")
+    s += L("M162 452H196M408 452H440", 13)
+    return summatra(boden=440) + mitte(s + an(708, 502, 0.98, ham("ups")), 24, 786)
+
+
+@bild("nat-15", 780, 526)
+def _():
+    s = ""
+    # Je zwei Kisten, die zusammen 100 ergeben, hängen an einem Seil
+    for x0, x1, hoch, farbe in ((84, 356, 216, BLAU), (220, 492, 276, "#2f7d1c")):
+        s += L(f"M{x0} 408Q{(x0 + x1) / 2} {hoch} {x1} 408", 15) + L(f"M{x0} 408Q{(x0 + x1) / 2} {hoch} {x1} 408", 8, farbe)
+    for x, t, farbe in ((84, "47", "#8ed6f8"), (220, "86", "#b7e39b"), (356, "53", "#8ed6f8"), (492, "14", "#b7e39b")):
+        s += zahlkiste(x, 500, t, farbe)
+    for x, y, farbe in ((220, 312, BLAU), (356, 342, "#2f7d1c")):
+        s += r(x - 47, y - 30, 94, 52, farbe, 5, 26) + txt(x, y + 11, "100", 36, "#fff")
+    return summatra(boden=440) + mitte(s + an(654, 500, 1.04, Gr("scale(-1 1)", alba("zeigt"))), 24, 726)
+
+
+@bild("nat-16", 780, 526)
+def _():
+    s = summatra()
+    # Einkaufszettel, Schild mit dem Überschlag, Kasse
+    zettel = r(-108, -262, 216, 268, "#fff6c9", 6, 4) + "".join(L(f"M-92 {y}H92", 3, "#d6c684") for y in (-196, -134, -72))
+    for y, t in ((-212, "38 €"), (-150, "127 €"), (-88, "89 €"), (-26, "72 €")):
+        zettel += txt(88, y, t, 43, anker="end")
+    s += an(158, 498, 1, zettel, -4)
+    s += r(390, 350, 16, 150, HOLZ_D, 4, 2) + r(296, 250, 210, 118, "#21483a", 7, 12) + txt(401, 331, "≈ 330 €", 47, GOLD)
+    s += r(330, 430, 150, 74, "#8ba3b0", 6, 8) + r(322, 414, 166, 26, "#a9bdc8", 6, 7) + r(385, 424, 40, 32, GOLD, 5, 5)
+    return s + an(630, 490, 1.06, ham("denkt"))
+
+
+@bild("nat-17", 780, 526)
+def _():
+    s = f'<rect width="780" height="526" fill="#ffd3b0"/><circle cx="196" cy="222" r="52" fill="#ff9d5c"/><rect y="236" width="780" height="300" fill="{MEER}"/>' + L("M0 236H780", 4)
+    s += P("M450 238L554 104Q570 94 588 104L714 238Z", "#a98a72", 5) + P("M533 130L554 104Q570 94 588 104L610 128Q592 142 580 128Q570 146 558 130Q546 142 533 130Z", ROT, 4)
+    s += P("M400 240Q470 188 560 210Q660 180 790 222V240Z", GRUEN, 5) + palme(458, 220, 0.55) + palme(676, 214, 0.6, False)
+    s += wellen(20, 400, 268, "#ffe9c4") + wellen(470, 760, 290) + wellen(330, 760, 490, MEER_D)
+    s += an(544, 428, 1.12, schiff()) + wellen(386, 700, 444, MEER_H, 34, 6)
+    # Steintafel mit dem magischen Quadrat am Strand
+    s += P("M-10 420Q150 388 300 416Q390 436 410 540H-10Z", SAND, 5)
+    s += r(112, 276, 226, 226, STEIN, 7, 16) + r(130, 294, 190, 190, "#fffdf5", 5, 6)
+    s += L("M193.3 294V484M256.6 294V484M130 357.3H320M130 420.6H320", 4)
+    for i, t in enumerate("49235 8 6"):  # Zwei Zahlen fehlen, sie sind in der Kachel gesucht
+        s += txt(round(130 + 31.7 + (i % 3) * 63.3), round(294 + 48 + (i // 3) * 63.3), t, 44)
+    return s
+
+
+LAGUNE, LAGUNE_H, LAGUNE_D = "#8fe3dc", "#c8f4ee", "#3fb7b5"
+
+
+def huette(x, y, k=1.0):
+    """Hütte auf Stelzen im Wasser, der Punkt ist die Wasserlinie in der Mitte"""
+    s = "".join(L(f"M{i} 4V-24", 5) for i in (-38, -14, 14, 38)) + P("M-50 -30H62V-22H-50Z", HOLZ, 3.6)
+    s += r(-36, -64, 72, 36, "#f3c98b", 4, 3) + r(-10, -56, 20, 27, HOLZ_D, 3.4, 2)
+    return an(x, y, k, s + P("M-50 -60Q-22 -74 0 -108Q22 -74 50 -60Q0 -50 -50 -60Z", "#d9a75c", 4.4))
+
+
+def malediven(boden=430, himmel_="#d8f1fb", oben=238):
+    """Flache Lagune mit Sandbänken und Hütten auf Stelzen, vorn Strand"""
+    s = f'<rect width="780" height="526" fill="{himmel_}"/><rect y="{oben}" width="780" height="300" fill="{LAGUNE}"/>'
+    s += f'<rect y="{oben}" width="780" height="22" fill="{LAGUNE_D}"/>' + L(f"M0 {oben}H780", 4)
+    s += P(f"M20 {oben + 14}Q110 {oben - 14} 214 {oben + 14}Q110 {oben + 24} 20 {oben + 14}Z", SAND, 4)
+    s += P(f"M560 {oben + 8}Q652 {oben - 16} 760 {oben + 8}Q652 {oben + 20} 560 {oben + 8}Z", SAND, 4)
+    s += palme(92, oben + 6, 0.8) + palme(140, oben + 6, 0.6, False) + palme(664, oben + 2, 0.72)
+    s += "".join(huette(x, oben + 30, 0.62) for x in (316, 392, 468))
+    s += wellen(36, 250, oben + 66, LAGUNE_H) + wellen(430, 740, oben + 54, LAGUNE_H) + wellen(210, 480, oben + 100, LAGUNE_D)
+    return s + P(f"M-10 {boden}Q200 {boden - 26} 420 {boden - 8}Q620 {boden + 8} 790 {boden - 18}V540H-10Z", SAND, 5)
+
+
+def kokosnuss(x, y, k=1.0):
+    return an(x, y, k, ci(0, 0, 20, "#8a5a33", 4.4) + "".join(f'<circle cx="{a}" cy="{b}" r="2.7" fill="{INK}"/>' for a, b in ((-5, -6), (5, -6), (0, 2))))
+
+
+@bild("nat-18", 780, 526)
+def _():
+    # 24 Kokosnüsse in vier Reihen
+    s = P("M88 268H412L424 502H76Z", "#fff2cf", 5)
+    s += "".join(kokosnuss(128 + j * 49, 306 + i * 52, 1.1) for i in range(4) for j in range(6))
+    return malediven() + mitte(s + an(570, 500, 1.12, ham("zeigt")), 76, 680)
+
+
+@bild("nat-19", 780, 526)
+def _():
+    # Der Taschenrechner kann 12 : 0 nicht ausrechnen
+    s = r(0, 0, 262, 336, "#46606c", 6, 22) + r(22, 24, 218, 96, "#d9ecd0", 5, 10)
+    s += txt(226, 58, "12 : 0", 27, "#55704b", "end") + txt(226, 108, "E", 54, INK, "end")
+    for i, t in enumerate("789:456·123−0,=+"):
+        x, y = 22 + (i % 4) * 56, 140 + (i // 4) * 46
+        s += r(x, y, 50, 38, {"=": GOLD}.get(t, "#fff" if t.isdigit() or t == "," else "#8ed6f8"), 4, 8) + txt(x + 25, y + 28, t, 27)
+    return malediven() + mitte(an(150, 166, 1, s, -4) + an(566, 500, 1.12, ham("ups")), 138, 680)
+
+
+@bild("nat-20", 780, 526)
+def _():
+    s = malediven(boden=446)
+    # Palmenfeld 24 · 13, in vier Teile geschnitten
+    for x, y, a, b, t, farbe in ((84, 236, 20, 10, "200", "#b7e39b"), (416, 236, 4, 10, "40", "#8ed6f8"), (84, 410, 20, 3, "60", "#ffd98a"), (416, 410, 4, 3, "12", "#ffb5ab")):
+        w, h = a * 16 + 4, b * 16 + 4
+        s += r(x, y, w, h, farbe, 5, 6)
+        s += "".join(f'<circle cx="{x + 10 + i * 16}" cy="{y + 10 + j * 16}" r="4" fill="{GRUEN_D}"/>' for i in range(a) for j in range(b))
+        g = 34 if b == 3 else 54 if a == 20 else 40
+        c = len(t) * g * 0.62 + 16
+        s += r(x + w / 2 - c / 2, y + h / 2 - g * 0.56, c, g * 1.12, "#fff", 4, 8) + txt(x + w / 2, y + h / 2 + g * 0.36, t, g)
+    return s + an(632, 496, 1.06, Gr("scale(-1 1)", alba("zeigt")))
+
+
+def boot(x, y, k=1.0, nuesse=0, farbe=ROT):
+    """Kleines Holzboot, der Punkt ist die Wasserlinie in der Mitte"""
+    s = f'<ellipse cx="0" cy="3" rx="74" ry="9" fill="{LAGUNE_H}"/>'
+    for i in range(nuesse):
+        u = i % 4 if i < 4 else (i - 4) % 3 + 0.5
+        s += kokosnuss(-32 + u * 21, -36 - (16 if i >= 4 else 0), 0.58)
+    s += P("M-72 -44Q-58 -28 -40 -30H42Q60 -30 74 -50Q70 -4 46 2H-44Q-66 -4 -72 -44Z", farbe, 5) + L("M-62 -16H64", 4, "#fff")
+    return an(x, y, k, s)
+
+
+@bild("nat-21", 780, 526)
+def _():
+    s = malediven(boden=440)
+    # Boote warten in der Lagune, am Strand liegt der Rest
+    for x, y, n, farbe in ((612, 306, 7, ROT), (488, 320, 7, BLAU), (718, 346, 0, GOLD), (548, 388, 4, "#2f9d4a")):
+        s += boot(x, y, 0.86, n, farbe)
+    s += r(104, 470, 18, 60, HOLZ_D, 4, 2) + r(348, 470, 18, 60, HOLZ_D, 4, 2) + r(40, 208, 372, 286, "#fff", 8, 12)
+    s += "".join(L(f"M{40 + i * 41.3:.1f} 212V490", 2.6, "#cfe2e9") for i in range(1, 9)) + "".join(L(f"M44 {208 + j * 47.6:.1f}H408", 2.6, "#cfe2e9") for j in range(1, 6))
+    zelle = lambda i, j, t, farbe=INK: txt(round(60.6 + i * 41.3, 1), round(245 + j * 47.6, 1), t, 38, farbe)
+    for i, t in enumerate("3720:12="):
+        s += zelle(i + 1, 0, t)
+    for j, i, t, farbe in ((1, 0, "−36", INK), (2, 2, "1", INK), (2, 3, "2", "#a8540f"), (3, 1, "−12", INK), (4, 3, "0", INK), (4, 4, "0", "#a8540f")):
+        s += "".join(zelle(i + k, j, c, farbe) for k, c in enumerate(t))
+    s += L("M44 303.2H164M81 398.4H205", 5)
+    s += r(258, 330, 134, 116, "#21483a", 6, 10) + txt(325, 369, "je Boot", 25, "#fff") + txt(325, 427, "310", 54, GOLD)
+    for x, y in ((458, 498), (504, 502), (480, 468), (544, 496)):
+        s += kokosnuss(x, y, 1.05)
+    return s + an(664, 514, 0.86, ham("jubelt"))
+
+
+def muenze(x, y, k=1.0):
+    return an(x, y, k, ci(0, 0, 42, "#d5dce0", 5) + ci(0, 0, 28, GOLD, 4) + txt(0, 11, "2 €", 28))
+
+
+@bild("nat-22", 780, 526)
+def _():
+    # Ein Schein und drei Münzen, davor die Rechnung auf einer Tafel
+    s = an(214, 340, 1, r(-104, -50, 208, 100, "#dfe6ea", 6, 8) + r(-92, -38, 184, 76, "#c3d0d7", 3.4, 5) + txt(0, 17, "5 €", 50), -5)
+    s += muenze(138, 444, 1.06) + muenze(236, 458, 1.06) + muenze(334, 444, 1.06)
+    s += r(366, 262, 18, 120, HOLZ_D, 4, 2) + r(302, 190, 244, 104, "#21483a", 7, 12) + txt(424, 260, "5 + 3 · 2", 52, GOLD)
+    return malediven() + mitte(s + an(566, 502, 1.1, ham("jubelt")), 92, 676)
+
+
+@bild("nat-23", 780, 526)
+def _():
+    s = malediven(boden=520)
+    # Zwei Bojen hängen zusammen: 4 · 25 = 100
+    t = L("M168 356Q330 210 492 356", 15) + L("M168 356Q330 210 492 356", 8, "#2f7d1c") + r(268, 246, 124, 66, "#2f7d1c", 6, 32) + txt(330, 295, "100", 46, "#fff")
+    t += boje(168, 458, 1.34, "4") + boje(330, 490, 1.34, "17") + boje(492, 458, 1.34, "25")
+    t += P("M572 520Q668 470 778 520Z", SAND, 5) + an(668, 502, 0.98, Gr("scale(-1 1)", alba("zeigt")))
+    return s + mitte(t, 104, 756)
+
+
+@bild("nat-24", 780, 526)
+def _():
+    s = malediven()
+    # Sechs Reihen Kacheln, sieben rot und drei weiß
+    x0, y0, a = 104, 268, 38
+    for i in range(6):
+        for j in range(10):
+            s += r(x0 + j * a, y0 + i * a, a, a, "#ee7468" if j < 7 else "#fffdf5", 3.4, 2)
+    s += r(x0, y0, 10 * a, 6 * a, "none", 7, 4) + L(f"M{x0 + 7 * a} {y0}V{y0 + 6 * a}", 7)
+    for x, t, w in ((x0 + 3.5 * a, "7", 1), (x0 + 8.5 * a, "3", 1)):
+        s += ci(x, y0 - 30, 25, "#fff", 5) + txt(x, y0 - 15, t, 40)
+    s += ci(x0 - 42, y0 + 3 * a, 25, "#fff", 5) + txt(x0 - 42, y0 + 3 * a + 15, "6", 40)
+    return s + an(638, 494, 1.1, deka("jubelt"))
+
+
+@bild("nat-25", 780, 526)
+def _():
+    # Die Geschichte ist in vier Streifen zerrissen
+    def streifen(x, y, grad, zeilen, t):
+        q = P("M-122 -38L122 -38L116 -24L124 -10L115 4L123 18L116 38L-122 38L-114 24L-123 10L-115 -4L-124 -18L-116 -28Z", "#fffdf5", 5)
+        q += "".join(L(f"M-94 {-16 + i * 21}H{b}", 5, "#9db4bf") for i, b in enumerate(zeilen))
+        return Gr(f"translate({x} {y}) rotate({grad})", q + txt(78, 18, t, 48, "#a5140d" if t == "?" else BLAU_D))
+
+    s = L("M64 266Q160 226 250 256", 6, "#fff") + L("M330 404Q430 372 500 398", 6, "#fff")
+    s += streifen(212, 306, -8, (30, 8), "6") + streifen(462, 274, 7, (36, 20), "4") + streifen(204, 412, 5, (14, 24), "20") + streifen(448, 458, -5, (30, 12), "?")
+    return malediven() + mitte(s + an(636, 500, 1.06, ham("ups")), 78, 734)
+
+
+@bild("nat-26", 780, 526)
+def _():
+    s = f'<rect width="780" height="526" fill="#ffc9b8"/><circle cx="600" cy="236" r="56" fill="#ff8f6b"/><rect y="236" width="780" height="300" fill="{LAGUNE}"/><rect y="236" width="780" height="20" fill="{LAGUNE_D}"/>' + L("M0 236H780", 4)
+    s += P("M330 250Q420 220 520 250Q420 262 330 250Z", SAND, 4) + palme(398, 242, 0.72) + palme(440, 244, 0.56, False)
+    s += "".join(huette(x, 268, 0.66) for x in (610, 688)) + wellen(440, 760, 306, "#ffe3d3") + wellen(330, 420, 330, LAGUNE_H) + wellen(430, 760, 496, LAGUNE_D)
+    s += an(540, 432, 1.04, schiff()) + wellen(394, 690, 448, LAGUNE_H, 34, 6)
+    # Ankerstein mit dem Mal-Quadrat am Strand
+    s += P("M-10 420Q150 388 300 416Q390 436 410 540H-10Z", SAND, 5)
+    s += r(112, 276, 226, 226, STEIN, 7, 16) + r(130, 294, 190, 190, "#fffdf5", 5, 6)
+    s += L("M193.3 294V484M256.6 294V484M130 357.3H320M130 420.6H320", 4)
+    for i, t in enumerate(("2", "9", "", "", "6", "1", "3", "", "")):  # Diese Zahlen stehen in der Kachel da
+        s += txt(round(130 + 31.7 + (i % 3) * 63.3), round(294 + 48 + (i // 3) * 63.3), t, 44) if t else ""
+    return s
+
+
+FELS, FELS_D, FELS_H = "#aeb9bf", "#7f8d94", "#cdd6da"
+
+
+def kaphoch(boden=430, himmel_="#d8f1fb", meer=MEER, see=238, fels=FELS, sonst=""):
+    """Steile Klippen am Meer, oben weht eine Fahne. Vorn ein Felsboden mit etwas Gras"""
+    s = f'<rect width="780" height="526" fill="{himmel_}"/>{sonst}<rect y="{see}" width="780" height="300" fill="{meer}"/>' + L(f"M0 {see}H780", 4)
+    s += P(f"M430 {see + 26}L462 {see - 46}L492 {see - 34}L524 {see - 108}L552 {see - 92}L584 {see - 166}L622 {see - 138}L648 {see - 60}L690 {see - 76}L734 {see + 26}Q580 {see + 50} 430 {see + 26}Z", fels, 5)
+    s += L(f"M524 {see - 108}L514 {see - 40}L540 {see + 4}M584 {see - 166}L572 {see - 84}L602 {see - 28}M648 {see - 60}L640 {see - 4}M690 {see - 76}L682 {see - 20}", 4, FELS_D)
+    s += L(f"M586 {see - 164}V{see - 216}", 6) + P(f"M586 {see - 216}L634 {see - 200}L586 {see - 184}Z", ROT, 4.4)
+    return s + P(f"M-10 {boden}L70 {boden - 20}L210 {boden - 6}L330 {boden - 24}L470 {boden - 8}L610 {boden - 22}L700 {boden - 8}L790 {boden - 20}V540H-10Z", FELS_H if fels == FELS else fels, 5)
+
+
+def grasbueschel(x, y, k=1.0):
+    return an(x, y, k, P("M-20 0Q-20 -16 -28 -24Q-12 -18 -8 -4Q-8 -24 0 -34Q8 -22 8 -4Q14 -18 28 -22Q20 -14 20 0Z", GRUEN_D, 4))
+
+
+def hochzahl(x, y, a, n, g=52, farbe=INK):
+    """a hoch n, in der Mitte bei x"""
+    return txt(x, y, f'{a}<tspan dy="{-0.4 * g:.0f}" font-size="{0.62 * g:.0f}">{n}</tspan>', g, farbe)
+
+
+def tafel(x, y, b, h, inhalt):
+    """Schiefertafel an einem Pfosten, x und y sind die linke obere Ecke"""
+    return r(x + b / 2 - 9, y + h - 8, 18, 120, HOLZ_D, 4, 2) + r(x, y, b, h, "#21483a", 7, 12) + inhalt
+
+
+@bild("nat-27", 780, 526)
+def _():
+    # Ein Blatt mit Faltlinien, daneben dasselbe Blatt zusammengefaltet, und der Turm aus 16 Lagen
+    blatt = r(-112, -80, 224, 160, "#fffdf5", 6, 3)
+    blatt += L("M-56 -76V76M0 -76V76M56 -76V76M-108 -40H108M-108 0H108M-108 40H108", 3.4, "#9db4bf", ' stroke-dasharray="9 8"')
+    s = an(208, 384, 1.06, blatt, -5) + P("M316 300Q352 262 392 292", "none", 7) + L("M371 292L393 293L388 271", 7)
+    s += "".join(r(376, 468 - i * 9, 84, 9, "#fffdf5" if i % 2 else "#f3e2b0", 2.6, 2) for i in range(16))
+    s += an(572, 500, 1.1, ham("zeigt"))
+    return kaphoch() + grasbueschel(60, 432) + grasbueschel(730, 430, 0.9) + mitte(s, 86, 676)
+
+
+@bild("nat-28", 780, 526)
+def _():
+    # Quadrat aus 5 mal 5 Steinen, der letzte Winkel ist rot
+    s = "".join(r(108 + j * 47, 262 + i * 47, 42, 42, "#ee7468" if 4 in (i, j) else FELS_H, 5, 9) for i in range(5) for j in range(5))
+    s += tafel(366, 262, 118, 92, hochzahl(425, 330, "5", "2", 60, GOLD)) + an(614, 496, 1.06, deka("zeigt"))
+    return kaphoch(boden=440) + grasbueschel(52, 440, 0.9) + mitte(s, 102, 716)
+
+
+@bild("nat-29", 780, 526)
+def _():
+    random.seed(29)
+    nacht = "".join(f'<circle cx="{random.randint(8, 772)}" cy="{random.randint(70, 228)}" r="{random.choice((1.6, 2, 2.6, 3.4))}" fill="#fff6c9"/>' for _i in range(95))
+    nacht = '<path d="M-10 214Q180 176 330 120T790 20V96Q560 128 420 176T-10 258Z" fill="#4a5f9a" opacity=".55"/>' + nacht + f'<circle cx="116" cy="184" r="34" fill="#fff6c9" stroke="{INK}" stroke-width="5"/>'
+    s = kaphoch(himmel_="#22315c", meer="#1b2748", fels="#5b6a86", sonst=nacht)
+    # Fernrohr auf einem Dreibein
+    t = L("M226 400L180 504M226 400L272 504M226 400V508", 13) + L("M226 400L180 504M226 400L272 504M226 400V508", 6, HOLZ)
+    t += an(226, 384, 1, r(-84, -24, 150, 48, BLAU, 6, 6) + r(56, -32, 30, 64, GOLD, 6, 5) + r(-112, -16, 32, 32, "#8ed6f8", 6, 5), -28)
+    t += r(330, 296, 156, 104, "#fffdf5", 6, 8) + hochzahl(408, 370, "10", "11", 58, BLAU_D) + L("M352 404V500M464 404V500", 9) + L("M352 404V500M464 404V500", 4, HOLZ)
+    return s + mitte(t + an(594, 500, 1.06, ham("denkt")), 98, 680)
+
+
+@bild("nat-30", 780, 526)
+def _():
+    # Jede Säule ist dreimal so hoch wie die davor
+    s = ""
+    for i, (h, t) in enumerate(((8, "3"), (24, "9"), (72, "27"), (216, "81"))):
+        x = 104 + i * 88
+        s += r(x, 500 - h, 74, h, ROT, 5, 5) + txt(x + 37, 486 - h, t, 42, "#fff", extra=f' stroke="{INK}" stroke-width="8" paint-order="stroke"')
+    # Ham Sters Handy mit einem Brief
+    s += an(494, 326, 1, r(-36, -60, 72, 120, "#2f3c43", 6, 12) + r(-27, -46, 54, 84, "#8ed6f8", 3.4, 4) + r(-20, -22, 40, 30, "#fff", 4, 3) + L("M-19 -20L0 -4L19 -20", 4), 12)
+    s += L("M452 272L440 256M476 256L472 236M500 252L506 232", 6, ROT)
+    return kaphoch(boden=446) + grasbueschel(44, 446, 0.9) + mitte(s + an(596, 502, 1.08, ham("ups")), 96, 690)
+
+
+@bild("nat-31", 780, 526)
+def _():
+    sonne = '<circle cx="330" cy="238" r="58" fill="#ffb35c"/>'
+    s = f'<rect width="780" height="526" fill="#ffd3c4"/>{sonne}<rect y="238" width="780" height="300" fill="{MEER}"/>' + L("M0 238H780", 4)
+    s += P("M470 268L502 176L530 190L562 92L596 116L628 62L664 104L688 190L730 172L800 268Q640 292 470 268Z", FELS, 5)
+    s += L("M562 92L552 176L580 236M628 62L618 150L646 216M688 190L682 244M730 172L724 232", 4, FELS_D)
+    s += wellen(420, 470, 300, MEER_H) + wellen(660, 770, 318) + wellen(430, 760, 498, MEER_D)
+    s += an(556, 434, 1.04, schiff()) + wellen(408, 706, 450, MEER_H, 34, 6)
+    # Am Strand liegen 4 einzelne Steine und zwei Quadrate, davor steht die Rechnung
+    s += P("M-10 400Q150 372 300 398Q400 420 420 540H-10Z", SAND, 5)
+    st = lambda x, y: r(x, y, 24, 24, FELS_H, 4, 6)
+    s += "".join(st(x, y) for x, y in ((106, 426), (106, 452), (106, 478), (132, 478)))
+    s += "".join(st(x0 + j * 26, 426 + i * 26) for x0 in (174, 264) for i in range(3) for j in range(3))
+    t = txt(0, 0, f'4 + 3<tspan dy="-20" font-size="32">2</tspan><tspan dy="20" font-size="52"> · 2</tspan>', 52, GOLD)
+    return s + r(214, 372, 18, 48, HOLZ_D, 4, 2) + r(104, 286, 238, 92, "#21483a", 7, 12) + Gr("translate(223 351)", t)
+
+
+def kombinesien(boden=440, himmel_="#d8f1fb", meer=MEER, see=236):
+    """Drei kleine Inseln, auf jeder eine andere Flagge. Vorn Strand"""
+    s = f'<rect width="780" height="526" fill="{himmel_}"/><rect y="{see}" width="780" height="300" fill="{meer}"/>' + L(f"M0 {see}H780", 4)
+    for x, b, f in ((420, 62, ROT), (566, 50, GOLD), (694, 62, "#2b6ca3")):
+        s += f'<ellipse cx="{x}" cy="{see + 26}" rx="{b + 12}" ry="17" fill="{MEER_H}"/>' + ell(x, see + 22, b, 14, SAND, 4)
+        s += L(f"M{x} {see + 20}V{see - 58}", 6) + P(f"M{x} {see - 58}L{x + 46} {see - 42}L{x} {see - 26}Z", f, 4.4)
+    s += palme(394, see + 20, 0.5) + palme(724, see + 20, 0.56, False)
+    return s + P(f"M-10 {boden}Q200 {boden - 26} 420 {boden - 8}Q620 {boden + 8} 790 {boden - 18}V540H-10Z", SAND, 5)
+
+
+def signalflagge(x, y, f, k=1.0):
+    """Die drei Flaggen aus der Werkstatt, der Punkt ist die linke obere Ecke"""
+    s = r(0, 0, 86, 56, {"r": ROT, "g": GOLD, "b": "#2b6ca3"}[f], 5, 4)
+    s += {"r": ci(43, 28, 13, "#fff", 0), "g": f'<path d="M3 28H83" stroke="{INK}" stroke-width="11"/>', "b": r(30, 17, 26, 22, "#fff", 0, 1)}[f]
+    return an(x, y, k, s)
+
+
+@bild("nat-32", 780, 526)
+def _():
+    # Mast mit drei Flaggen, daneben der Anfang des Baumdiagramms
+    s = r(112, 236, 15, 270, HOLZ_D, 4, 3) + ci(119, 232, 12, GOLD, 5)
+    s += "".join(signalflagge(128, 250 + i * 64, f) for i, f in enumerate("gbr"))
+    s += r(252, 300, 246, 190, "#fffdf5", 6, 10)
+    s += L("M375 318L300 352M375 318V352M375 318L450 352M300 384L280 428M300 384L320 428M375 384L355 428M375 384L395 428M450 384L430 428M450 384L470 428", 4, FELS_D) + ci(375, 318, 7, INK, 0)
+    s += "".join(signalflagge(x - 24, 352, f, 0.56) for x, f in ((300, "r"), (375, "g"), (450, "b")))
+    s += "".join(signalflagge(x - 15, 428, f, 0.35) for x, f in ((280, "g"), (320, "b"), (355, "r"), (395, "b"), (430, "r"), (470, "g")))
+    return kombinesien() + mitte(s + an(600, 502, 1.06, ham("zeigt")), 100, 700)
+
+
+@bild("nat-33", 780, 526)
+def _():
+    # Keksdose mit Zahlenschloss
+    s = P("M108 322H392V486Q392 502 376 502H124Q108 502 108 486Z", "#8ed6f8", 6) + r(96, 286, 308, 44, "#63b9de", 6, 12)
+    s += txt(250, 320, "KEKSE", 30, "#fff", extra=f' stroke="{INK}" stroke-width="6" paint-order="stroke"')
+    s += L("M206 384V366Q206 346 250 346Q294 346 294 366V384", 20) + L("M206 384V366Q206 346 250 346Q294 346 294 366V384", 11, STEIN)
+    s += r(160, 380, 180, 92, GOLD, 6, 14)
+    for i, t in enumerate("7?3"):
+        s += r(176 + i * 51, 394, 46, 64, "#fffdf5", 4.6, 8) + txt(199 + i * 51, 442, t, 42, "#a5140d" if t == "?" else INK)
+    keks = lambda x, y, k: an(x, y, k, ci(0, 0, 30, "#d79a55", 5) + "".join(ci(a, b, 4.6, "#6b3f1d", 0) for a, b in ((-10, -9), (9, -12), (3, 6), (-13, 10), (14, 9))))
+    return kombinesien() + mitte(s + keks(440, 482, 1) + keks(480, 496, 0.9) + an(590, 502, 1.06, ham("ups")), 96, 690)
+
+
+@bild("nat-34", 780, 526)
+def _():
+    random.seed(34)
+    s = kombinesien(boden=452, himmel_="#3b3f78", meer="#2a3160", see=232)
+    s += "".join(f'<circle cx="{random.randint(8, 772)}" cy="{random.randint(8, 168)}" r="{random.choice((1.6, 2, 2.6))}" fill="#fff6c9"/>' for _i in range(40))
+    # Lichterkette
+    s += L("M-10 262Q130 330 270 268Q400 330 530 268Q660 330 790 262", 4, "#fff6c9")
+    for x, y, f in ((60, 292, ROT), (130, 299, GOLD), (200, 290, "#8ccf6a"), (335, 292, "#8ed6f8"), (400, 299, ROT), (465, 290, GOLD), (595, 292, "#8ccf6a"), (660, 299, "#8ed6f8"), (725, 290, ROT)):
+        s += P(f"M{x - 13} {y}H{x + 13}L{x} {y + 25}Z", f, 4)
+    # Rechts unten steht auf der Kachel „Selbsttest“
+    return s + an(164, 500, 0.72, alba("jubelt")) + an(312, 498, 0.72, deka("jubelt")) + an(446, 502, 0.8, ham("jubelt"))
+
+
+
+def teilland(boden=440, himmel_="#d8f1fb", meer=MEER, see=236, sonst=""):
+    """Hinten die Insel aus drei Stücken, die genau zusammenpassen, vorn Strand"""
+    s = f'<rect width="780" height="526" fill="{himmel_}"/>{sonst}<rect y="{see}" width="780" height="300" fill="{meer}"/>' + L(f"M0 {see}H780", 4)
+    x, y, a, b = 586, see + 26, 138, 38
+    s += f'<ellipse cx="{x}" cy="{y + 4}" rx="{a + 18}" ry="{b + 10}" fill="{MEER_H}"/>'
+    ort = lambda w: (x + a * math.cos(math.radians(w)), y + b * math.sin(math.radians(w)))
+    for von, bis_, farbe, dx, dy in ((125, 235, SAND, -9, 0), (238, 355, "#f9c2a0", 6, -5), (358, 482, GRUEN, 5, 5)):
+        (x1, y1), (x2, y2) = ort(von), ort(bis_)
+        s += Gr(f"translate({dx} {dy})", P(f"M{x} {y}L{x1:.1f} {y1:.1f}A{a} {b} 0 0 1 {x2:.1f} {y2:.1f}Z", farbe, 4))
+    s += palme(x - 78, y + 4, 0.56) + palme(x + 74, y - 16, 0.5, False)
+    return s + P(f"M-10 {boden}Q200 {boden - 26} 420 {boden - 8}Q620 {boden + 8} 790 {boden - 18}V540H-10Z", SAND, 5)
+
+
+def mango(x, y, k=1.0):
+    s = P("M-17 3C-19 -12 -4 -17 8 -13C20 -9 21 7 10 13C-2 19 -15 15 -17 3Z", "#ffab2e", 3.6)
+    return an(x, y, k, s + P("M7 -13Q12 -24 23 -22Q20 -12 8 -12Z", GRUEN, 3))
+
+
+@bild("nat-35", 780, 526)
+def _():
+    # 24 Mangos in vier Kisten
+    s = ""
+    for i, (x, y) in enumerate(((112, 300), (262, 300), (112, 400), (262, 400))):
+        s += r(x, y, 138, 90, "#e8c692", 6, 10)
+        s += "".join(mango(x + 27 + 42 * j, y + 27 + 38 * n, 0.86) for n in range(2) for j in range(3))
+    return teilland() + mitte(s + an(540, 502, 1.1, ham("denkt")), 100, 650)
+
+
+def hafentor(x, y, n, k=1.0):
+    s = P("M0 0V-118Q0 -196 84 -196Q168 -196 168 -118V0Z", STEIN, 6)
+    s += P("M26 0V-112Q26 -168 84 -168Q142 -168 142 -112V0Z", "#a8763f", 5) + L("M84 -166V0M55 -158V0M113 -158V0", 4, "#7c5226")
+    return an(x, y, k, s + ci(84, -98, 35, "#fffdf5", 5) + txt(84, -80, n, 50))
+
+
+@bild("nat-36", 780, 526)
+def _():
+    # Vor dem Tor mit der 5 stehen Zahlen an, die 12 muss draußen bleiben
+    karte = lambda x, t, f, d=0: Gr(f"translate({x} 0) rotate({d} 0 490)", L("M-16 480V500M16 480V500", 6) + r(-42, 404, 84, 78, f, 5, 12) + txt(0, 460, t, 42))
+    s = hafentor(104, 500, "5") + an(346, 502, 0.98, alba("zeigt")) + karte(474, "35", "#c9ecb0") + karte(570, "40", "#c9ecb0")
+    s += karte(666, "12", "#fde6e3", 4) + L("M632 410L702 478M702 410L632 478", 8, ROT)
+    return teilland() + mitte(s, 100, 714)
+
+
+@bild("nat-37", 780, 526)
+def _():
+    # Drei Ziffernkarten vor dem Tor mit der 3
+    karte = lambda x, y, d, t: Gr(f"translate({x} {y}) rotate({d})", r(-42, -58, 84, 116, "#fff", 6, 12) + txt(0, 24, t, 68))
+    s = hafentor(104, 500, "3") + karte(334, 424, -12, "4") + karte(424, 410, 0, "7") + karte(514, 424, 12, "1")
+    return teilland() + mitte(s + an(630, 502, 0.98, ham("jubelt")), 100, 700)
+
+
+@bild("nat-38", 780, 526)
+def _():
+    # Im Kescher bleiben die Primzahlen, die anderen fallen durch
+    kugel = lambda x, y, t, f=GOLD, k=1.0: an(x, y, k, ci(0, 0, 26, f, 5) + txt(0, 12, t, 32))
+    s = L("M262 316L408 398", 16) + L("M262 316L408 398", 8, HOLZ)
+    netz = "M110 312Q116 438 190 444Q264 438 270 312Z"
+    s += f'<path d="{netz}" fill="#fffdf5" fill-opacity=".82"/>'
+    s += L("M128 372L176 312M140 414L232 312M172 440L266 334M252 372L204 312M240 414L148 312M208 440L114 334", 3, STEIN_D) + L(netz, 4.5)
+    s += kugel(152, 348, "2") + kugel(206, 340, "3") + kugel(176, 398, "5") + kugel(228, 388, "7")
+    s += ell(190, 312, 82, 15, "none", 8)
+    s += kugel(290, 432, "4", STEIN, 0.8) + kugel(344, 476, "6", STEIN, 0.8) + kugel(262, 488, "9", STEIN, 0.8)
+    return teilland() + mitte(s + an(506, 500, 1.1, Gr("scale(-1 1)", deka("zeigt"))), 100, 660)
+
+
+@bild("nat-39", 780, 526)
+def _():
+    random.seed(39)
+    sterne = "".join(f'<circle cx="{random.randint(8, 772)}" cy="{random.randint(8, 210)}" r="{random.choice((1.6, 2, 2.6))}" fill="#fff6c9"/>' for _i in range(46))
+    s = teilland(himmel_="#25315c", meer="#1d2748", sonst=sterne)
+
+    def turm(x, f, k=1.0):
+        t = flaeche("M0 -180L-124 -212V-146ZM0 -180L124 -212V-146Z", "#ffe98a")
+        t += P("M-32 -152H32L44 0H-44Z", "#fff", 5.5) + P("M-36.300 -102H36.300L40.700 -46H-40.700Z", f, 5)
+        return an(x, 490, k, t + r(-25, -206, 50, 54, GOLD, 5, 4) + P("M-36 -204L0 -242L36 -204Z", f, 5))
+
+    return s + mitte(turm(214, ROT) + turm(470, "#3f8fd0", 0.94) + an(618, 502, 0.86, alba("denkt")), 100, 680)
+
+
+@bild("nat-40", 780, 526)
+def _():
+    # Zwei Türme aus Primzahlen: 36 und 60
+    FARBE = {2: "#8ed6f8", 3: GOLD, 5: "#f7a08f"}
+
+    def steinturm(x, zahlen, t):
+        s = "".join(r(x, 448 - i * 50, 116, 50, FARBE[z], 5.5, 9) + txt(x + 58, 486 - i * 50, z, 38) for i, z in enumerate(zahlen))
+        return s + r(x + 14, 238, 88, 50, "#fffdf5", 5, 10) + txt(x + 58, 276, t, 36)
+
+    s = steinturm(116, (2, 2, 3, 3), "36") + steinturm(262, (2, 2, 3, 5), "60")
+    return teilland() + mitte(s + an(518, 500, 1.12, deka("schreibt")), 104, 660)
+
+
+@bild("nat-41", 780, 526)
+def _():
+    # Schatztruhe und Karte. Rechts unten steht auf der Kachel „Selbsttest“
+    s = Gr("rotate(-7 210 420)", r(112, 318, 188, 166, "#f0d49a", 6, 6) + L("M143 318V484M174 318V484M206 318V484M237 318V484M268 318V484M112 351H300M112 384H300M112 418H300M112 451H300", 2.6, "#c9a25c") + L("M210 372L250 412M250 372L210 412", 11, ROT))
+    s += L("M330 372Q332 312 420 312Q508 312 510 372", 6) + P("M330 374Q332 314 420 314Q508 314 510 374Z", HOLZ, 6) + P("M344 374Q350 332 420 332Q490 332 496 374Z", "#5b3a1c", 4)
+    s += "".join(ci(x, y, 17, GOLD, 4.4) for x, y in ((362, 380), (394, 370), (428, 366), (462, 372), (486, 384), (378, 392), (412, 388), (448, 390)))
+    s += r(326, 392, 188, 104, HOLZ, 6, 8) + r(326, 420, 188, 16, HOLZ_D, 4, 0) + r(398, 404, 44, 50, GOLD, 5, 7) + ci(420, 424, 6, INK, 0) + L("M420 424V440", 6)
+    return teilland(himmel_="#ffd9c4") + s
+
+
 def svg_datei(inhalt, b, h):
     return f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {b} {h}"><g stroke-linecap="round" stroke-linejoin="round">{inhalt}</g></svg>\n'
 

@@ -1,0 +1,89 @@
+/* Seite zaehlwerk.html für Lehrkräfte: Zählwerk drucken. Die Karten kommen aus bloecke.css, die Tabelle mit den Ideen aus
+   murmelbahn.css. Alle Klassen hier beginnen mit zw-. */
+
+/* Bild links, Text rechts */
+.zw-zwei {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+  gap: 14px 30px;
+  align-items: center;
+}
+
+.zw-zwei img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 14px;
+}
+
+.zw-zwei :is(p, ol) + :is(p, ol) {
+  margin-top: 10px;
+}
+
+.zw-zwei + h3 {
+  margin-top: 24px;
+}
+
+/* Das muss man wissen, bevor man druckt */
+.zw-hinweis {
+  padding: 10px 16px;
+  border: 2.5px solid var(--ink);
+  border-radius: 12px;
+  background: #ffe9a8;
+}
+
+.zw-teile thead th {
+  background: #e8f1f4;
+}
+
+.zw-teile .laden {
+  margin-right: 6px;
+}
+
+.zw-teile td span {
+  display: inline-block;
+}
+
+@media (max-width: 860px) {
+  .zw-zwei {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* Auf dem Handy steht jede Datei für sich: Spaltenname vorne, Wert dahinter */
+@media (max-width: 640px) {
+  .zw-teile thead {
+    display: none;
+  }
+
+  .zw-teile,
+  .zw-teile :is(tbody, tr, td) {
+    display: block;
+  }
+
+  .zw-teile tr {
+    border: 2px solid #9aa4a8;
+  }
+
+  .zw-teile tr + tr {
+    margin-top: 10px;
+  }
+
+  .zw-teile td {
+    padding: 4px 12px;
+    border: 0;
+  }
+
+  .zw-teile td:first-child {
+    padding-top: 10px;
+  }
+
+  .zw-teile td:last-child {
+    padding-bottom: 10px;
+  }
+
+  .zw-teile [data-was]::before {
+    content: attr(data-was) ": ";
+    font-weight: 700;
+  }
+}

@@ -102,6 +102,16 @@
   text-align: center;
 }
 
+/* Kästchen ganz links, das leer bleiben darf */
+.inhalt .ma-schriftform .ma-schrift input.leer {
+  border: 1px solid #cfe0e7;
+  background: #fff;
+}
+
+.inhalt .ma-nebenform input.leer {
+  display: none;
+}
+
 .inhalt .ma-antwort .ma-schrift button:disabled {
   opacity: 1;
 }
@@ -210,6 +220,7 @@
 }
 
 .inhalt .ma-nebenform input {
+  flex: none;
   width: 36px;
   margin-left: -2px;
 }
@@ -247,6 +258,7 @@
 }
 
 .inhalt .ma-mauerform input {
+  flex: none;
   width: 96px;
   min-height: 0;
   height: 52px;
@@ -287,14 +299,15 @@
   margin-right: 22px;
 }
 
-.ma-klammern :is(.auf::before, .zu::after) {
+.ma-klammern .auf::before,
+.ma-klammern .zu::after {
   position: absolute;
   top: 50%;
   color: #e8483b;
   font-size: 62px;
   font-weight: 500;
   line-height: 1;
-  transform: translateY(-56%);
+  transform: translateY(-48%);
 }
 
 .ma-klammern .auf::before {
@@ -305,6 +318,10 @@
 .ma-klammern .zu::after {
   content: ")";
   left: calc(100% + 2px);
+}
+
+.inhalt .ma-antwort .ma-klammern button:disabled {
+  opacity: 1;
 }
 
 .inhalt .ma-klammern .drin {
@@ -363,6 +380,382 @@
   font-size: 22px;
 }
 
+/* ---------- Kleine Bausteine in den Aufgaben ---------- */
+.ma-term {
+  white-space: nowrap;
+}
+
+.ma-kaestchen {
+  display: inline-grid;
+  place-items: center;
+  width: 1.5em;
+  height: 1.5em;
+  border: 3px solid var(--ink);
+  border-radius: 8px;
+  background: #fff6c9;
+  line-height: 1;
+}
+
+/* ---------- Werkstätten ---------- */
+/* Die Mauer: Steine vertauschen, den mittleren hervorheben */
+.inhalt .ma-mauer button {
+  min-height: 0;
+  padding: 0;
+  border: 3px solid var(--ink);
+  border-radius: 9px;
+  background: #fff;
+  color: var(--ink);
+  font-size: 22px;
+}
+
+.inhalt .ma-mauer button[aria-pressed="true"] {
+  background: #ffe14d;
+  transform: translateY(-5px);
+}
+
+.ma-mauer > div > span.ma-mitte {
+  background: #ffe14d;
+}
+
+.ma-mauer > div > span:empty {
+  border-style: dashed;
+  background: #fff;
+}
+
+/* Ham Sters falsche Rechnungen nebeneinander */
+.ma-zettelreihe {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 14px 26px;
+}
+
+.ma-zettelreihe .ma-schrift {
+  --k: 38px;
+  font-size: 24px;
+}
+
+.ma-zettelreihe .ma-schrift:nth-child(odd) {
+  transform: rotate(-1.5deg);
+}
+
+.ma-zettelreihe .erg {
+  color: #c2372b;
+}
+
+/* Muschellager mit Beuteln und einzelnen Muscheln in Zehnerreihen */
+.ma-lager.ma-nurzwei {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  max-width: 660px;
+}
+
+.ma-nurzwei > div {
+  min-height: 128px;
+}
+
+.haufen.ma-geordnet {
+  display: grid;
+  grid-template-columns: repeat(10, auto);
+  justify-content: start;
+  gap: 5px 4px;
+  padding: 6px 0;
+}
+
+.ma-lagerknoepfe {
+  flex-wrap: wrap;
+}
+
+/* Der schmale Zettel */
+.ma-streifen {
+  width: fit-content;
+  max-width: 100%;
+  padding: 2px 26px;
+  border: 3px solid var(--ink);
+  border-radius: 6px;
+  background: #fffdf3;
+}
+
+.ma-streifen .ma-nebenrechnung {
+  padding-block: 8px 12px;
+}
+
+.inhalt .ma-ent .ma-streifen button:disabled {
+  opacity: 1;
+}
+
+.inhalt .ma-streifen .fertig {
+  background: #d9f2c4;
+}
+
+/* Alle Ergebnisse untereinander */
+.ma-vierzeilen {
+  display: grid;
+  grid-template-columns: repeat(2, auto);
+  justify-content: start;
+  gap: 6px 34px;
+  font-size: 1.12em;
+  font-weight: 700;
+}
+
+/* Zahlen, die zusammenpassen */
+.ma-blitz {
+  max-width: none;
+  font-size: 1.9em;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.ma-paare {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 10px;
+  font-size: 1.4em;
+}
+
+.inhalt .ma-paare button {
+  min-width: 88px;
+  min-height: 74px;
+  border: 4px solid var(--ink);
+  border-radius: 14px;
+  background: #fff;
+  color: var(--ink);
+  font-size: 32px;
+  font-weight: 700;
+}
+
+.inhalt .ma-paare button[aria-pressed="true"] {
+  background: #ffe14d;
+}
+
+.inhalt .ma-ent .ma-paare button:disabled {
+  opacity: 1;
+}
+
+.inhalt .ma-paare .ma-p1 {
+  background: #8ed6f8;
+}
+
+.inhalt .ma-paare .ma-p2 {
+  background: #b7e39b;
+}
+
+.ma-baender {
+  display: grid;
+  gap: 10px;
+  max-width: 660px;
+}
+
+.ma-band {
+  display: flex;
+}
+
+.ma-band span {
+  display: grid;
+  flex: var(--w) 1 0;
+  place-items: center;
+  min-width: 0;
+  height: 46px;
+  margin-right: -3px;
+  border: 3px solid var(--ink);
+  background: #8ed6f8;
+  font-size: 22px;
+  font-weight: 700;
+}
+
+.ma-band .b53 {
+  background: #cdebfa;
+}
+
+.ma-band .b86 {
+  background: #b7e39b;
+}
+
+.ma-band .b14 {
+  background: #e0f4d3;
+}
+
+/* Einkaufszettel */
+.ma-einkauf {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 30px;
+}
+
+.inhalt .ma-einkaufszettel {
+  min-width: 250px;
+  margin: 0;
+  padding: 10px 20px 12px;
+  border: 3px solid var(--ink);
+  background: #fff6c9;
+  font-weight: 700;
+  list-style: none;
+  transform: rotate(-1deg);
+}
+
+.ma-einkaufszettel li {
+  display: flex;
+  justify-content: space-between;
+  gap: 30px;
+  margin: 0;
+  padding: 2px 0;
+}
+
+.ma-einkaufszettel li + li {
+  border-top: 2px dashed #c9b976;
+}
+
+/* Der Auftrag, Wort für Wort zum Antippen */
+.ma-satz {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  max-width: 680px;
+}
+
+.inhalt .ma-satz button {
+  min-height: 46px;
+  padding: 3px 11px;
+  border: 2px solid #b9c4ca;
+  border-radius: 9px;
+  background: #fff;
+  color: var(--ink);
+  font-size: 1.05em;
+  font-weight: 600;
+}
+
+.inhalt .ma-satz .ja {
+  border-color: var(--ink);
+  background: #ffe14d;
+}
+
+.inhalt .ma-ent .ma-satz button:disabled {
+  opacity: 1;
+}
+
+.ma-kern {
+  width: fit-content;
+  max-width: 680px;
+  padding: 9px 18px;
+  border: 3px solid var(--ink);
+  border-radius: 10px;
+  background: #fffdf3;
+  font-size: 1.1em;
+}
+
+@media (hover: hover) {
+  .inhalt
+    :is(.ma-mauer, .ma-paare, .ma-satz)
+    button:hover:not(:disabled, .ja, [aria-pressed="true"]) {
+    background: #fff6c9;
+  }
+}
+
+/* Magisches Quadrat: gleich lange Reihen */
+.ma-quadrat,
+.ma-quadrat > div {
+  gap: 0;
+}
+
+.ma-quadrat > div + div {
+  margin-top: -3px;
+}
+
+.ma-quadrat :is(span, input),
+.inhalt .ma-mauerform .ma-quadrat input {
+  width: 72px;
+  height: 62px;
+  border-radius: 0;
+  font-size: 26px;
+}
+
+.ma-quadrat > div:nth-child(n) > span {
+  background: #e3f3fa;
+}
+
+.ma-quadrat > div > :is(span, input) + :is(span, input) {
+  margin-left: -3px;
+}
+
+/* Für den Hefteintrag: Umkehrung mit Pfeilen, zwei Rechnungen nebeneinander */
+.ma-pfeile {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  height: 124px;
+}
+
+.ma-pfeile path {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.ma-pfeile text {
+  fill: var(--ink);
+  font-size: 31px;
+  font-weight: 700;
+  text-anchor: middle;
+}
+
+.ma-pfeile g text {
+  fill: currentColor;
+  font-size: 24px;
+}
+
+.ma-pfeile .hin {
+  color: #2f7d1c;
+}
+
+.ma-pfeile .her {
+  color: #c2372b;
+}
+
+.ma-zweigitter {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 10px 44px;
+}
+
+.ma-zweigitter .ma-schrift {
+  --k: 30px;
+  font-size: 21px;
+}
+
+.ma-zweigitter .ma-schrift > :is(.klein, .kopf) {
+  height: 22px;
+  font-size: 14px;
+}
+
+.ma-dreieck {
+  display: grid;
+  gap: 6px;
+  justify-self: start;
+}
+
+.ma-dreieck p {
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+}
+
+.ma-dreieck span {
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 44px;
+  border: 3px solid var(--ink);
+  border-radius: 10px;
+  background: #fff6c9;
+  font-size: 22px;
+  font-weight: 700;
+}
+
 /* ---------- Kleiner, wenn wenig Platz ist ---------- */
 .tippfeld .ma-schrift,
 .ma-rueck .ma-schrift {
@@ -389,6 +782,35 @@
   width: 62px;
   height: 36px;
   font-size: 17px;
+}
+
+/* ---------- Niedrige oder sehr breite Fenster: alles etwas enger ---------- */
+@media (min-width: 900px) and (max-height: 720px),
+  (min-width: 900px) and (min-aspect-ratio: 19/10) {
+  .ma-mauer :is(span, input, button),
+  .inhalt .ma-mauerform input {
+    height: 44px;
+  }
+
+  .ma-quadrat :is(span, input),
+  .inhalt .ma-mauerform .ma-quadrat input {
+    height: 54px;
+  }
+
+  /* Mauer, Quadrat und Einkaufszettel stehen links neben der Frage */
+  .ma-ort:has(> .ma-einkauf, > .ma-bild .ma-mauer) {
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: start;
+    gap: 26px;
+  }
+
+  .ma-ort > .ma-einkauf {
+    display: grid;
+  }
+
+  .tippfeld .ma-baum {
+    width: calc(var(--b) * 0.6);
+  }
 }
 
 @media (max-width: 640px) {
@@ -442,7 +864,60 @@
     margin-right: 15px;
   }
 
-  .ma-klammern :is(.auf::before, .zu::after) {
+  .ma-klammern .auf::before,
+  .ma-klammern .zu::after {
     font-size: 52px;
+  }
+
+  .ma-term {
+    white-space: normal;
+  }
+
+  .ma-lager.ma-nurzwei {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .ma-nurzwei > div {
+    min-height: 96px;
+  }
+
+  .ma-streifen {
+    padding-inline: 12px;
+  }
+
+  .ma-vierzeilen {
+    grid-template-columns: auto;
+  }
+
+  .ma-zettelreihe .ma-schrift {
+    --k: 32px;
+  }
+
+  .ma-blitz {
+    font-size: 1.35em;
+  }
+
+  .inhalt .ma-paare button {
+    min-width: 62px;
+    min-height: 60px;
+    padding: 0 8px;
+    font-size: 26px;
+  }
+
+  .ma-band span {
+    font-size: 17px;
+  }
+
+  /* Gegebene und gesuchte Zahlen sind gleich groß und stehen Rand an Rand */
+  .ma-quadrat,
+  .ma-quadrat > div {
+    gap: 0;
+  }
+
+  .ma-quadrat :is(span, input),
+  .inhalt .ma-mauerform .ma-quadrat input {
+    width: 68px;
+    height: 58px;
+    font-size: 24px;
   }
 }

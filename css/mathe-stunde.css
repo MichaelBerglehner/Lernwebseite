@@ -379,6 +379,11 @@
   margin: 9px 8px 0 0;
 }
 
+/* 3-mal bricht nicht nach dem Bindestrich um */
+.ma-fest {
+  white-space: nowrap;
+}
+
 .ma-hinweis {
   width: fit-content;
   padding: 7px 14px;
@@ -756,6 +761,20 @@ b.ham {
 .ma-kinofrage .antwort {
   margin-top: 6px;
   font-size: 0.95em;
+}
+
+.ma-kinotipps {
+  padding: 12px 18px 14px;
+  border: 3px solid var(--ink);
+  border-radius: 14px;
+  background: #fff6c9;
+}
+
+.ma-kinotipps ol {
+  display: grid;
+  gap: 7px;
+  margin: 8px 0 0;
+  padding-left: 22px;
 }
 
 /* Das Video läuft: Es bekommt den ganzen Platz, die Fragen kommen danach */
@@ -2057,22 +2076,24 @@ b.ham {
 /* Dasselbe, aber breit genug: Große Bilder stehen links, Antwort und Rückmeldung rechts daneben */
 @media (min-width: 1250px) and (max-height: 720px),
   (min-width: 1250px) and (min-aspect-ratio: 19/10) {
-  .ma-aufgabe:has(.ma-gitter, .ma-saeulen),
+  .ma-aufgabe:has(.ma-gitter, .ma-saeulen, .ma-baum, .ma-baumhoch),
   .ma-ort:has(> .ma-himmel) {
     grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
     grid-template-rows: repeat(3, auto) 1fr;
     gap: 10px 20px;
   }
 
-  .ma-aufgabe:has(.ma-gitter, .ma-saeulen) .ma-frage {
+  .ma-aufgabe:has(.ma-gitter, .ma-saeulen, .ma-baum, .ma-baumhoch) .ma-frage {
     display: contents;
   }
 
-  .ma-aufgabe:has(.ma-gitter, .ma-saeulen) .ma-frage > p {
+  .ma-aufgabe:has(.ma-gitter, .ma-saeulen, .ma-baum, .ma-baumhoch)
+    .ma-frage
+    > p {
     grid-column: 1/-1;
   }
 
-  .ma-aufgabe:has(.ma-gitter, .ma-saeulen) .ma-bild,
+  .ma-aufgabe:has(.ma-gitter, .ma-saeulen, .ma-baum, .ma-baumhoch) .ma-bild,
   .ma-ort > .ma-himmel {
     grid-row: 2 / span 3;
     margin: 0;
@@ -2082,16 +2103,19 @@ b.ham {
     grid-row: 1 / span 4;
   }
 
-  .ma-aufgabe:has(.ma-gitter, .ma-saeulen) > :is(.ma-antwort, .ma-echo),
+  .ma-aufgabe:has(.ma-gitter, .ma-saeulen, .ma-baum, .ma-baumhoch)
+    > :is(.ma-antwort, .ma-echo),
   .ma-ort:has(> .ma-himmel) > :not(.ma-himmel) {
     grid-column: 2;
   }
 
-  .ma-aufgabe:has(.ma-gitter, .ma-saeulen) .ma-rueck {
+  .ma-aufgabe:has(.ma-gitter, .ma-saeulen, .ma-baum, .ma-baumhoch) .ma-rueck {
     gap: 14px;
   }
 
-  .ma-aufgabe:has(.ma-gitter, .ma-saeulen) .ma-rueck > img {
+  .ma-aufgabe:has(.ma-gitter, .ma-saeulen, .ma-baum, .ma-baumhoch)
+    .ma-rueck
+    > img {
     width: 62px;
     height: 62px;
   }
@@ -2195,13 +2219,18 @@ b.ham {
 
 /* ---------- Schmale Bildschirme ---------- */
 @media (max-width: 640px) {
+  /* Sterne über dem Wort, sonst bricht es mitten im Wort um */
   .inhalt .ma-stufen button {
-    padding: 2px 9px;
+    min-width: 88px;
+    padding: 3px 8px 4px;
     font-size: 14px;
+    line-height: 1.35;
   }
 
   .ma-stufen i {
-    margin-right: 4px;
+    display: block;
+    width: fit-content;
+    margin: 0 auto 1px;
   }
 
   .ma-bojen {
@@ -2342,6 +2371,13 @@ b.ham {
 
 /* ---------- Drucken: nur der Hefteintrag ---------- */
 @media print {
+  /* Kästchen und Rechenstriche sind Hintergründe, die ein Browser sonst nicht mitdruckt */
+  .ma-druck :is(.ma-schrift, .ma-punktrechnung, .ma-kreuz),
+  .ma-druck :is(.ma-schrift, .ma-punktrechnung, .ma-kreuz) * {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
   .ma-druck .seite,
   .ma-druck .ma-heftknopf {
     display: none;
