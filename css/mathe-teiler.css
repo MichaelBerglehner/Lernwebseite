@@ -843,6 +843,12 @@
     font-size: 14px;
   }
 
+  /* Die 100 ist die einzige Zahl mit drei Ziffern */
+  .ma-hunderter > :last-child {
+    font-size: 11px;
+    letter-spacing: -0.03em;
+  }
+
   .ma-zolltor {
     width: 84px;
     height: 76px;
