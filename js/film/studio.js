@@ -13,6 +13,7 @@ const FILM = (() => {
     mikro:
       '<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M6 11a6 6 0 0 0 12 0M12 17v4M8 21h8" fill="none" stroke="currentColor" stroke-width="2"/>',
     laden: '<path d="M12 4v11M7 10l5 5 5-5M5 20h14" fill="none" stroke="currentColor" stroke-width="2.2"/>',
+    film: '<path d="M3 5h18v14H3zM7 5v14M17 5v14M3 9.700h4M3 14.300h4M17 9.700h4M17 14.300h4" fill="none" stroke="currentColor" stroke-width="2"/>',
     ordner: '<path d="M3 6h7l2 2h9v11H3z" fill="none" stroke="currentColor" stroke-width="2.2"/>',
     links: '<path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.6"/>',
     rechts: '<path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.6"/>',

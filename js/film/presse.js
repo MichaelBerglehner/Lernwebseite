@@ -18,7 +18,7 @@
   const BITS = [2, 4, 8, 16];
   const BREITEN = [160, 320, 640, 1280, 1920];
   const ABSTAENDE = [1, 4, 12, 24];
-  const komma = (x, n = 1) => x.toLocaleString("de-DE", { maximumFractionDigits: n });
+  const komma = (x, n = 1) => x.toLocaleString("de-DE", { maximumFractionDigits: n }).replace(/\./g, "\u202f");
 
   /* ---------- Der Exportschalter ---------- */
   const FORMATE = {
@@ -247,12 +247,12 @@
       w.groesse = blob.size;
       const roh = c.width * c.height * 3;
       q(".fp-stand").innerHTML = `<mark>${FILM.megabyte(blob.size)}</mark>`;
-      q(".fp-rechnung").innerHTML = `Ungepresst: ${komma(c.width, 0)} × ${komma(c.height, 0)} Pixel × 3 Byte = ${FILM.megabyte(roh)}. Gepresst ist es nur noch <b>${komma((blob.size / roh) * 100)} %</b> davon.`;
+      q(".fp-rechnung").innerHTML = `Ungepresst: ${c.width} × ${c.height} Pixel × 3 Byte = ${FILM.megabyte(roh)}. Gepresst ist es nur noch <b>${komma((blob.size / roh) * 100)} %</b> davon.`;
       male();
       W.pruefe();
     }
     const zeige = () => {
-      q(".fp-teil").innerHTML = knoepfe("breite", BREITEN.map(b => [b, `${komma(b, 0)} × ${komma((b * 9) / 16, 0)}`]), w.breite, "Auflösung");
+      q(".fp-teil").innerHTML = knoepfe("breite", BREITEN.map(b => [b, `${b} × ${(b * 9) / 16}`]), w.breite, "Auflösung");
       q(".fp-regler input").value = w.guete;
       q(".fp-regler b").textContent = `${w.guete} von 95`;
     };

@@ -9,7 +9,7 @@
      film: "fertig"     oder ein fertiger Film aus KLIPP.FILME, auch selbst zusammengestellt wie bei start
      karten: { a: { t: "Text", dauer: 1.2, bild: "…svg" } }   Tafeln, die man in start und film wie einen Klipp benutzt
      text, ueber, musik    was schon über und unter dem Film liegt
-     werkzeuge: ["ordnen", "kuerzen", "teilen", "loeschen", "blende", "text", "musik", "ton", "filter", "overlay", "datei", "export"]
+     werkzeuge: ["ordnen", "kuerzen", "teilen", "loeschen", "blende", "text", "musik", "ton", "filter", "overlay", "datei", "export", "projekt"]
      protokoll: [["brunnen", "Totale"], …]   nur bei analyse: die Zeilen mit der richtigen Einstellungsgröße
    }
    Zustand: w.film              { bild, text, ueber, musik }, Aufbau siehe unten
@@ -241,8 +241,8 @@
     raum.innerHTML = `${W.kopf(`<b>${d.titel || (kino ? "Kino" : analyse ? "Filmanalyse" : "Schneidetisch")}</b><span class="sn-zeit"></span>${kann("export") ? `<span class="ki-luft"></span><span class="sn-datei-info"></span><progress max="1" value="0" hidden></progress>${FILM.knopf("bauen", "laden", "Exportieren", "ki-haupt")}` : ""}`)}
       <div class="sn${d.material ? " mit-regal" : ""}${analyse ? " sn-analyse" : ""}">
         <div class="sn-oben">
-          <div class="sn-schau"><canvas role="img" aria-label="Vorschau"></canvas>${analyse ? "" : '<p class="sn-leer" hidden>Hol dir einen Klipp aus dem Regal.</p>'}</div>
-          ${d.material ? `<div class="sn-regal" role="group" aria-label="Drehmaterial"><div></div>${kann("datei") ? `<label class="ft-datei sn-datei">${FILM.symbol("ordner")}<span>Eigene Videos und Bilder</span><input type="file" accept="video/*,image/*" multiple></label>` : ""}</div>` : ""}
+          <div class="sn-schau"><canvas role="img" aria-label="Vorschau"></canvas>${analyse ? "" : '<p class="sn-leer" hidden>Hol dir einen Klipp aus dem Regal.</p>'}${kino ? `<button type="button" class="sn-los" data-tat="spiel">${FILM.symbol("spiel")}<span>Film ab!</span></button>` : ""}</div>
+          ${d.material ? `<div class="sn-regal" role="group" aria-label="Drehmaterial">${kann("datei") ? `<div class="sn-wahl"><label class="ft-datei sn-datei">${FILM.symbol("film")}<span>Eigene Videos und Bilder</span><input type="file" accept="video/*,image/*" multiple></label>${kann("projekt") ? `<label class="ft-datei sn-datei sn-auf">${FILM.symbol("ordner")}<span>Projekt öffnen</span><input type="file" accept=".json,application/json"></label>${FILM.knopf("sichern", "laden", "Projekt sichern")}` : ""}</div>` : ""}<div class="sn-karten"></div></div>` : ""}
           ${analyse && d.protokoll ? `<div class="sn-protokoll" hidden></div>` : ""}
         </div>
         <div class="sn-leiste">${FILM.knopf("spiel", "spiel", "Abspielen", "ki-haupt")}${
@@ -330,11 +330,15 @@
     const pufferVon = k => (puffer[k] = puffer[k] || (w.klang[k] ? KLANG.puffer(w.klang[k]) : null));
     function toene(T0, t0, ziel) {
       const A = KLANG.buehne();
-      const knoten = [];
+      // Alles etwas leiser: Stimme und Musik zusammen sollen nicht übersteuern
+      const summe = A.createGain();
+      summe.gain.value = 0.78;
+      summe.connect(ziel);
+      const knoten = [{ stop() {}, disconnect: () => summe.disconnect() }];
       const B = plan(w.film.bild);
       const spiel = (e, endeT, vorn, hinten, laut) => {
         const g = A.createGain();
-        g.connect(ziel);
+        g.connect(summe);
         rampe(g, [[e.ab, vorn ? 0 : laut], [e.ab + (vorn || 0.01), laut], [endeT - (hinten || 0.01), laut], [endeT, 0]], t0, T0);
         const K = alle[e.klip];
         if (K.url && !K.img) {
@@ -364,7 +368,7 @@
       const p = m && pufferVon("musik-" + m.name);
       if (p) {
         const g = A.createGain();
-        g.connect(ziel);
+        g.connect(summe);
         const v = KLANG.ausDb(m.db);
         rampe(g, [[0, v], [Math.max(0.1, ende() - 1.6), v], [Math.max(0.2, ende()), 0]], t0, T0);
         const s = A.createBufferSource();
@@ -388,7 +392,7 @@
       });
       P = null;
       stelleVideos(w.T, false);
-      q('[data-tat="spiel"]').innerHTML = `${FILM.symbol("spiel")}<span>Abspielen</span>`;
+      q('.sn-leiste [data-tat="spiel"]').innerHTML = `${FILM.symbol("spiel")}<span>Abspielen</span>`;
     };
     async function spiele() {
       if (P) return halt();
@@ -400,7 +404,8 @@
       if (w.T > ende() - 0.15) w.T = 0;
       const t0 = A.currentTime + 0.08;
       P = { t0, T0: w.T, knoten: toene(w.T, t0, A.destination), uhr: () => A.currentTime };
-      q('[data-tat="spiel"]').innerHTML = `${FILM.symbol("pause")}<span>Pause</span>`;
+      q('.sn-leiste [data-tat="spiel"]').innerHTML = `${FILM.symbol("pause")}<span>Pause</span>`;
+      if (q(".sn-los")) q(".sn-los").hidden = true;
     }
     addEventListener("folie", () => raum.closest(".folie")?.hidden && halt());
 
@@ -607,6 +612,7 @@
         if (!finde(w.wahl)) w.wahl = null;
       },
       marke: () => marke(),
+      sichern: () => sichere(),
       bauen: () => (q(".sn-export").hidden = !q(".sn-export").hidden),
       export() {
         q(".sn-export").hidden = true;
@@ -695,7 +701,8 @@
       if (e.target.matches(".sn-datei input")) {
         const F = [...e.target.files];
         e.target.value = "";
-        eigene(F);
+        if (e.target.closest(".sn-auf")) F[0] && oeffne(F[0]);
+        else eigene(F);
       }
       if (e.target.matches(".sn-filter select")) {
         merkeAlt();
@@ -801,7 +808,7 @@
 
     /* ---------- Regal ---------- */
     function regal() {
-      const r = q(".sn-regal > div");
+      const r = q(".sn-karten");
       if (!r) return;
       r.replaceChildren(
         ...[...d.material, ...Object.keys(alle).filter(k => alle[k].url)].map(k => {
@@ -818,19 +825,87 @@
       for (const f of F.slice(0, 12)) {
         const url = URL.createObjectURL(f);
         const k = "eigen" + nr++;
+        const datei = { name: f.name, groesse: f.size };
         try {
           if (f.type.startsWith("image/")) {
             const b = new Image();
             b.src = url;
             await b.decode();
-            alle[k] = { kuerzel: k, name: f.name.replace(/\.[^.]*$/, ""), dauer: 4, url, img: b, stills: [b] };
-          } else alle[k] = { kuerzel: k, name: f.name.replace(/\.[^.]*$/, ""), url, ...(await videodaten(url)) };
+            alle[k] = { kuerzel: k, name: f.name.replace(/\.[^.]*$/, ""), dauer: 4, url, datei, img: b, stills: [b] };
+          } else alle[k] = { kuerzel: k, name: f.name.replace(/\.[^.]*$/, ""), url, datei, ...(await videodaten(url)) };
           regal();
         } catch (e) {
           URL.revokeObjectURL(url);
           W.melde(`„${esc(f.name)}“ kann der Browser nicht öffnen. Gut klappt MP4.`, "nein");
         }
       }
+      baueAuf();
+    }
+
+    /* ---------- Projekt sichern ----------
+       In der Datei steht nur, was wo auf der Zeitleiste liegt. Eigene Videos öffnet man beim nächsten Mal noch einmal dazu, der
+       Schneidetisch erkennt sie an Name, Größe und Länge. */
+    const filmname = () => (w.film.text[0]?.t || "Mein Film").replace(/[^\p{L}\p{N} _.-]+/gu, " ").trim().slice(0, 50) || "Mein Film";
+    function sichere() {
+      if (!w.film.bild.length) return W.melde("Noch liegt nichts auf der Zeitleiste.");
+      const dateien = {};
+      for (const e of [...w.film.bild, ...w.film.ueber]) if (alle[e.klip]?.datei) dateien[e.klip] = { ...alle[e.klip].datei, dauer: alle[e.klip].dauer };
+      FILM.lade(new Blob([JSON.stringify({ art: "schneidetisch", v: 1, film: w.film, dateien })], { type: "application/json" }), `${filmname()} Projekt.json`);
+      W.melde(`<b>Gesichert.</b> In der Datei steht dein Schnitt${Object.keys(dateien).length ? ", aber nicht deine Videos. Heb sie gut auf und öffne sie beim nächsten Mal dazu." : "."}`, "ja");
+    }
+    let wartet = null; // geöffnetes Projekt, dem vielleicht noch Videos fehlen
+    async function oeffne(f) {
+      try {
+        const o = JSON.parse(await f.text());
+        if (o.art != "schneidetisch" || !Array.isArray(o.film?.bild)) throw new Error("kein Projekt");
+        wartet = o;
+      } catch (e) {
+        return W.melde("Das ist kein Projekt vom Schneidetisch. Gesucht ist eine Datei, die mit „Projekt.json“ endet.", "nein");
+      }
+      baueAuf();
+    }
+    const dieselbe = (K, f) =>
+      K.datei && (K.datei.groesse == f.groesse || (K.datei.name == f.name && Math.abs(K.dauer - f.dauer) < 0.3) || (!K.img && Math.abs(K.dauer - f.dauer) < 0.02));
+    function baueAuf() {
+      if (!wartet) return;
+      const wo = {};
+      const fehlt = [];
+      for (const [k, f] of Object.entries(wartet.dateien || {})) {
+        const da = Object.keys(alle).find(x => dieselbe(alle[x], f) && !Object.values(wo).includes(x));
+        if (da) wo[k] = da;
+        else fehlt.push(String(f.name));
+      }
+      if (fehlt.length)
+        return W.melde(`Fast fertig. Öffne noch ${fehlt.length > 1 ? "diese Dateien" : "diese Datei"} über „Eigene Videos und Bilder“: <b>${fehlt.slice(0, 8).map(esc).join(", ")}${fehlt.length > 8 ? " …" : ""}</b>`);
+      // Nur übernehmen, was der Schneidetisch kennt
+      const gibt = (L, k) => Object.hasOwn(L, String(k));
+      const klip = k => (gibt(wo, k) ? wo[k] : gibt(KLIPPS, k) ? k : "");
+      const zahl = (v, a, b, sonst) => (Number.isFinite(v) ? KI.klemme(v, a, b) : sonst);
+      const teil = e => {
+        const k = klip(e.klip);
+        const von = zahl(e.von, 0, alle[k].dauer - KURZ, 0);
+        return { id: nr++, klip: k, von, bis: zahl(e.bis, von + KURZ, alle[k].dauer, alle[k].dauer) };
+      };
+      const F = wartet.film;
+      wartet = null;
+      halt();
+      merkeAlt();
+      w.film.bild = F.bild.filter(e => klip(e.klip)).map(e => ({ ...teil(e), blende: gibt(BLENDEN, e.blende) ? e.blende : "", filter: gibt(FILTER, e.filter) ? e.filter : "", stumm: !!e.stumm }));
+      const ende_ = ende();
+      const spanne = e => {
+        const ab = zahl(e.ab, 0, Math.max(0, ende_ - 0.3), 0);
+        return { ab, bis: zahl(e.bis, ab + 0.3, Math.max(ab + 0.3, ende_), ab + 3) };
+      };
+      w.film.text = (F.text || []).map(e => ({ id: nr++, t: String(e.t).slice(0, 300), art: ["titel", "unten", "abspann"].includes(e.art) ? e.art : "unten", ...spanne(e) }));
+      w.film.ueber = (F.ueber || []).filter(e => klip(e.klip)).map(e => ({ id: nr++, klip: klip(e.klip), von: zahl(e.von, 0, alle[klip(e.klip)].dauer, 0), ecke: /^[ou][lr]$/.test(e.ecke) ? e.ecke : "or", stumm: !!e.stumm, ...spanne(e) }));
+      w.film.musik = gibt(MUSIK, F.musik?.name) ? { name: F.musik.name, db: zahl(F.musik.db, -30, 0, -12) } : null;
+      w.wahl = null;
+      w.T = 0;
+      for (const e of w.film.bild) holKlang(e.klip);
+      if (w.film.musik) holKlang("musik-" + w.film.musik.name);
+      regal();
+      nach();
+      W.melde("<b>Alles wieder da.</b> Es geht genau dort weiter, wo du aufgehört hast.", "ja");
     }
     // Länge und acht kleine Bilder aus einer Videodatei
     const videodaten = url =>
@@ -908,6 +983,7 @@
       knoten.forEach(k => {
         try {
           k.stop();
+          k.disconnect?.();
         } catch (z) {
           // schon zu Ende
         }
@@ -920,8 +996,7 @@
       balken.hidden = true;
       q('[data-tat="bauen"]').disabled = false;
       q(".sn-datei-info").textContent = `Fertig: ${FILM.megabyte(blob.size)}, ${endung.toUpperCase()}`;
-      const name = (w.film.text[0]?.t || "Mein Film").replace(/[^\p{L}\p{N} _.-]+/gu, " ").trim().slice(0, 50) || "Mein Film";
-      if (!d.still) FILM.lade(blob, `${name}.${endung}`);
+      if (!d.still) FILM.lade(blob, `${filmname()}.${endung}`);
       w.blob = blob;
       neu = true;
       W.pruefe();
@@ -1033,6 +1108,8 @@
         W.pruefe();
       },
       eigene,
+      sichere,
+      oeffne,
       exportiere,
       spiele,
       stand: () => ({ film: JSON.parse(JSON.stringify(w.film)), gesehen: w.gesehen, marken: w.marken, treffer: w.treffer, daneben: w.daneben, protokoll: w.protokoll, exportiert: w.exportiert }),

@@ -380,12 +380,12 @@ THEMEN.i283.kapitel = [
       { art: "dreh", titel: "Adebar muss raus", min: 5, programm: "schnitt", text: "<p>Am Anfang mancher Klipps hält Adebar die Klappe ins Bild. Im fertigen Film will ihn niemand sehen. Er weiß das.</p>",
         daten: { start: [["brunnen", 0, 8], ["weint", 0, 5], ["quak", 0, 6]], werkzeuge: ["kuerzen"] },
         ziele: [
-          { t: "Kürze die Klipps, bis <b>keine Klappe</b> mehr zu sehen ist.", wenn: w => w.muell("Klappe") < 0.1, woran: w => `Noch ${w.muell("Klappe").toLocaleString("de-DE", { maximumFractionDigits: 1 })} Sekunden Klappe.`, tipp: "Tippe einen Klipp an. An seinen Enden erscheinen weiße Griffe. Zieh den linken nach rechts." },
-          { t: "Von der <b>Handlung</b> soll nichts fehlen.", wenn: w => w.muell("Klappe") < 0.1 && ["brunnen", "weint", "quak"].every(k => w.nutz(k) > 0.8), woran: () => "Ein Klipp ist zu kurz geworden. Zieh den Griff wieder ein Stück zurück, es ist nichts verloren." },
+          { t: "Kürze die Klipps, bis <b>keine Klappe</b> mehr zu sehen ist.", wenn: w => w.muell("Klappe") < 0.1, woran: w => `Noch ${w.muell("Klappe").toLocaleString("de-DE", { maximumFractionDigits: 1 })} Sekunden Klappe.`, tipp: "Tippe einen Klipp an. An seinen Enden erscheinen gelbe Ränder. Zieh den linken nach rechts." },
+          { t: "Von der <b>Handlung</b> soll nichts fehlen.", wenn: w => w.muell("Klappe") < 0.1 && ["brunnen", "weint", "quak"].every(k => w.nutz(k) > 0.8), woran: () => "Ein Klipp ist zu kurz geworden. Zieh den Rand wieder ein Stück zurück, es ist nichts verloren." },
         ],
         loesung: w => w.setzeFilm({ bild: [["brunnen", 1.7, 7.9], ["weint", 1.4, 4.9], ["quak", 1.6, 5.9]] }),
       },
-      { art: "dreh", titel: "Gerd läuft durchs Bild", min: 6, programm: "schnitt", text: "<p>Mitten im wichtigsten Gespräch sucht Gerd das Klo. Griffe helfen da nicht, er ist ja in der Mitte.</p>",
+      { art: "dreh", titel: "Gerd läuft durchs Bild", min: 6, programm: "schnitt", text: "<p>Mitten im wichtigsten Gespräch sucht Gerd das Klo. Am Rand ziehen hilft da nicht, er ist ja in der Mitte.</p>",
         daten: { start: [["deal", 0, 10]], werkzeuge: ["kuerzen", "teilen", "loeschen"] },
         ziele: [
           { t: "<b>Teile</b> den Klipp vor Gerd und nach Gerd. Dann lösch das mittlere Stück.", wenn: w => w.muell("Gerd") < 0.1, woran: w => `Noch ${w.muell("Gerd").toLocaleString("de-DE", { maximumFractionDigits: 1 })} Sekunden Gerd.`, tipp: "Stell den weißen Strich genau dorthin, wo Gerd auftaucht. Dann „Teilen“. Dasselbe, wenn er weg ist." },
@@ -422,7 +422,7 @@ THEMEN.i283.kapitel = [
           { t: "Gib ihm einen <b>Titel</b> und <b>Musik</b>.", wenn: w => w.film.text.length > 0 && !!w.film.musik, tipp: "„+ Text“ und die Auswahl mit der Musik stehen über der Zeitleiste." },
           { t: "Sieh ihn dir <b>ganz</b> an.", wenn: w => w.gesehen && w.gesamt() >= 10 },
         ],
-        loesung: w => { w.setzeFilm({ bild: [["brunnen", 2, 6], ["weint", 1.5, 4], ["quak", 2, 5], ["deal", 0.5, 3.5], ["tuer", 1, 4, "schwarz"], ["wurf", 2, 5]], text: [{ t: "Der Froschkönig", von: 0.3, bis: 3.3 }], musik: { name: "swing", db: -14, ducken: false } }); w.gesehen = true; },
+        loesung: w => { w.setzeFilm({ bild: [["brunnen", 2, 6], ["weint", 1.5, 4], ["quak", 2, 5], ["deal", 0.5, 3.5], ["tuer", 1, 4, "schwarz"], ["wurf", 2, 5]], text: [{ t: "Der Froschkönig", ab: 0.3, bis: 3.3, art: "titel" }], musik: { name: "swing", db: -14, ducken: false } }); w.gesehen = true; },
         stopp: "Zeigt euch die Trailer. Wie verschieden sind sie geworden?",
       },
       { art: "check", titel: "Das kann ich jetzt schon", min: 3, liste: ["Ich kann Klipps ordnen, kürzen und teilen.", "Ich weiß, wann ein harter Schnitt passt und wann eine Blende.", "Ich kann Musik und einen Titel einbauen.", "Ich erkenne, wenn in einem Film Zeit übersprungen wird."] },
@@ -574,7 +574,7 @@ THEMEN.i283.kapitel = [
           ["Die Abgabe nimmt nur 100 MB an. Was hilft am wenigsten?", ["eine niedrigere Bitrate", "720p statt 1080p", "*ein kürzerer Dateiname"], "Mit 720p reichen etwa 2,5 Megabit je Sekunde. Dann sind es nur noch rund 40 MB."],
           ["Ein Film hat 45 MB und dauert 90 Sekunden. Wie hoch ist die Bitrate?", "§4|Mbit/s", "45 · 8 : 90 = 4 Megabit je Sekunde"],
         ] },
-      { art: "lies", titel: "Die Brotzeitdose", min: 3, bild: B + "brotzeitdose.svg", neben: true, alt: "Eine offene Brotzeitdose mit dem Schild .MP4. Darin liegen ein Filmstreifen, gepackt mit H.264, eine Tonspur, gepackt mit AAC, und ein Zettel mit Länge und Datum.",
+      { art: "lies", titel: "Die Brotzeitdose", min: 3, bild: B + "brotzeitdose.svg", alt: "Eine offene Brotzeitdose mit dem Schild .MP4. Darin liegen ein Filmstreifen, gepackt mit H.264, eine Tonspur, gepackt mit AAC, und ein Zettel mit Länge und Datum.",
         text: [
           "<b>MP4</b> ist nur die Dose, der <b>Container</b>. Was darin liegt, sieht man von außen nicht.",
           "Bild und Ton hat ein <b>Codec</b> gepackt, zum Beispiel H.264 für das Bild und AAC für den Ton.",
@@ -628,7 +628,7 @@ THEMEN.i283.kapitel = [
           ["seerose", "Das Stück „Seerose“ aus dem Drehmaterial", 0, "Blenda hat es für dieses Modul gemacht und für alle Schulfilme freigegeben."],
         ],
       } },
-      { art: "lies", titel: "Bedienungsanleitung für Werke", min: 4, figur: " ",
+      { art: "lies", titel: "Fünf Zeichen", min: 4, figur: " ",
         text: [
           "Viele Leute wollen, dass andere ihre Werke benutzen. Mit einer <b>Creative-Commons-Lizenz</b> sagen sie, was dabei gilt:",
           `<div class="pq-cc"><div><b>BY</b><span>Nenne meinen Namen.</span></div><div><b>SA</b><span>Gib dein neues Werk unter derselben Lizenz weiter.</span></div><div><b>NC</b><span>Verdiene damit kein Geld.</span></div><div><b>ND</b><span>Verändere nichts.</span></div><div><b>CC0</b><span>Mach damit, was du willst.</span></div></div>`,
@@ -651,7 +651,7 @@ THEMEN.i283.kapitel = [
           ["Jemand nimmt heimlich auf, wie eine Lehrkraft schimpft. Nur für den Klassenchat.", ["erlaubt, es ist ja privat", "*schon das Aufnehmen ist verboten", "erlaubt, wenn es wirklich so war"], "Heimlich aufzunehmen, was jemand nicht öffentlich sagt, ist strafbar. Das Weiterschicken auch."],
           ["Die Umkleide der Turnhalle ist leer. Ein toller Drehort?", ["ja, es ist ja niemand da", "*nein, auf keinen Fall"], "Umkleiden und Toiletten sind tabu, immer. Es kann jederzeit jemand hereinkommen."],
         ] },
-      { art: "lies", titel: "Täuschend echt", min: 4, bild: F + "anke.svg", neben: true, alt: "Anke Unke, eine Gelbbauchunke, schaut skeptisch.",
+      { art: "lies", titel: "Täuschend echt", min: 4, figur: F + "anke.svg",
         text: [
           "Eine KI kann Gesichter, Stimmen und ganze Videos erfinden, die echt wirken. Das heißt <b>Deepfake</b>.",
           "Ein EU-Gesetz verlangt seit August 2026: Wer beruflich mit Deepfakes arbeitet, muss <b>dazuschreiben</b>, dass sie künstlich erzeugt sind. Anke Unke findet: „Endlich.“",

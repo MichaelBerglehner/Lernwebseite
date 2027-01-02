@@ -87,10 +87,10 @@ THEMEN.i283.kapitel.push(
       { art: "lies", titel: "Ein Comic vom Film", min: 4, figur: " ",
         text: [
           karten("bilder weiss", [
-            [B + "skizze-totale.svg", "1: Totale, 4 s", "Grazia am Brunnen. Vögel."],
-            [B + "skizze-kugel.svg", "2: Detail, 2 s", "Die Kugel sinkt. Blubbern."],
-            [B + "skizze-nah.svg", "3: Nah, 3 s", "Grazia starrt ins Wasser."],
-            [B + "skizze-frosch.svg", "4: Groß, von unten, 2 s", "Der Frosch taucht auf. Platsch."],
+            [B + "skizze-totale.svg", "1: Totale, 4&nbsp;s", "Grazia am Brunnen. Vögel."],
+            [B + "skizze-kugel.svg", "2: Detail, 2&nbsp;s", "Die Kugel sinkt. Blubbern."],
+            [B + "skizze-nah.svg", "3: Nah, 3&nbsp;s", "Grazia starrt ins Wasser."],
+            [B + "skizze-frosch.svg", "4: Groß, 2&nbsp;s", "Von unten: Der Frosch taucht auf."],
           ]),
           "Ein <b>Storyboard</b> zeigt jede Einstellung als Skizze. Strichmännchen reichen völlig. Wichtig sind <b>Größe, Perspektive, Dauer</b> und <b>Ton</b>.",
           "Was auf Papier nicht funktioniert, funktioniert auch beim Drehen nicht. Nur ist es auf Papier in zehn Sekunden geändert.",
@@ -296,7 +296,7 @@ THEMEN.i283.kapitel.push(
         "Der Film ist zu groß für den Upload? Exportiert ihn in 720p oder legt ihn in die ByCS-Drive und gebt den Link ab. Fragt eure Lehrkraft, was ihr lieber ist.",
       ] },
       { art: "dreh", titel: "Paulas Premiere", min: 2, programm: "schnitt", text: "<p>Licht aus! „Der Froschkönig. Jetzt rede ich.“</p><p>Die letzte Szene hat Paula selbst gespielt.</p>",
-        daten: { modus: "kino", titel: "Der Froschkönig. Jetzt rede ich.", film: "premiere", text: [{ t: "Der Froschkönig\nJetzt rede ich.", von: 0.4, bis: 3.4 }], musik: { name: "seerose", db: -20, ducken: true } },
+        daten: { modus: "kino", titel: "Der Froschkönig. Jetzt rede ich.", film: "premiere", text: [{ t: "Der Froschkönig", ab: 0.6, bis: 2.6, art: "titel" }, { t: "Jetzt rede ich.", ab: 2.8, bis: 4.8, art: "titel" }], musik: { name: "seerose", db: -20, ducken: true } },
         ziele: [{ t: "Sei kein Frosch? <b>Schau bis zum Schluss.</b>", wenn: w => w.gesehen }],
         loesung: w => { w.gesehen = true; },
         ende: "Anke Unke steht auf. Sie klatscht. Sie sagt: „Das … wurde was.“",

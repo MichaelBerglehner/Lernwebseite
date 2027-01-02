@@ -40,7 +40,7 @@
       text: "Hol dir Klipps aus dem Regal oder öffne eigene Videos. Der fertige Film kommt als Datei heraus.",
       ideen: ["Mach aus dem Froschkönig einen Gruselfilm.", "Erzähl das Märchen in zehn Sekunden.", "Öffne eigene Videos vom Handy. Sie bleiben auf deinem Gerät."],
       arten: [
-        ["Alle Werkzeuge", { material: ALLES, werkzeuge: ["ordnen", "kuerzen", "teilen", "loeschen", "blende", "text", "musik", "ton", "filter", "overlay", "datei", "export"] }],
+        ["Alle Werkzeuge", { material: ALLES, werkzeuge: ["ordnen", "kuerzen", "teilen", "loeschen", "blende", "text", "musik", "ton", "filter", "overlay", "datei", "export", "projekt"] }],
         ["Schnitte zählen", { modus: "analyse", film: "premiere" }],
       ],
     },

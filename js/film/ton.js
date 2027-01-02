@@ -785,8 +785,16 @@
       x.fillText("zu leise: geht im Rauschen unter", b * 0.02, (G[0] + h) / 2);
       x.textAlign = "right";
       for (const db of [0, -6, -18, -30, -42]) {
+        const s = `${db}`.replace("-", "−") + " dB";
+        if (db > -20) {
+          // heller Rand, damit die Linien die Zahl nicht durchstreichen
+          x.lineWidth = h * 0.022;
+          x.lineJoin = "round";
+          x.strokeStyle = db ? "#a9dbae" : "#cfeafa";
+          x.strokeText(s, b * 0.985, Y(db));
+        }
         x.fillStyle = db < -20 ? "#dff3fb" : "#11181b";
-        x.fillText(`${db}`.replace("-", "−") + " dB", b * 0.985, Y(db));
+        x.fillText(s, b * 0.985, Y(db));
       }
       x.textAlign = "left";
       // Spur der letzten Sekunden

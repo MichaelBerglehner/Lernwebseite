@@ -269,9 +269,9 @@
 /* Die Karte klein im Bild, sobald die Bewegung erkannt ist */
 .filmstudio .fk-klein {
   position: absolute;
-  right: 14px;
-  bottom: 14px;
-  width: 42%;
+  right: 12px;
+  bottom: 12px;
+  width: 33%;
   border-width: 2.5px;
   cursor: default;
 }
@@ -611,7 +611,7 @@
   min-width: 170px;
   overflow: auto;
 }
-.sn-regal > div {
+.sn-karten {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(104px, 1fr));
   gap: 7px;
@@ -660,8 +660,54 @@
   border-width: 1.5px;
   font-size: 12px;
 }
-.sn-datei {
-  margin-top: 9px;
+/* Eigene Dateien stehen oben im Regal, damit man sie sofort findet */
+.sn-wahl {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 8px;
+}
+.inhalt .filmstudio .sn-wahl > * {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  gap: 2px;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  min-height: 62px;
+  padding: 4px 5px;
+  font-weight: 700;
+  font-size: 13px;
+  line-height: 1.2;
+  text-align: center;
+}
+.inhalt .filmstudio .sn-wahl > :first-child {
+  flex-grow: 1.35;
+  background: #ffd21f;
+}
+.inhalt .filmstudio .sn-los {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  display: inline-flex;
+  gap: 10px;
+  align-items: center;
+  min-height: 64px;
+  padding: 6px 28px;
+  transform: translate(-50%, -50%);
+  border: 4px solid #fff;
+  border-radius: 40px;
+  background: #a5140d;
+  color: #fff;
+  font-weight: 700;
+  font-size: 22px;
+}
+.inhalt .filmstudio .sn-los:hover {
+  background: #c52d18;
+}
+.sn-los svg {
+  width: 28px;
+  height: 28px;
 }
 .sn-leiste,
 .sn-zeile,
@@ -1037,7 +1083,7 @@
     flex: none;
     max-height: 250px;
   }
-  .sn-regal > div {
+  .sn-karten {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
@@ -1391,6 +1437,9 @@
 }
 .fb-text {
   font-size: 17px;
+}
+.fb-platz .pm-wahl {
+  margin: 20px auto 0;
 }
 .inhalt .fb-text p {
   max-width: none;

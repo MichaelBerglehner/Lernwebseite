@@ -126,7 +126,7 @@
         const [bild, text, , , ruf] = d.dinge[offen[0]];
         q(".pq-fang").innerHTML = `<img src="bilder/paula/beute-${bild}.svg" alt=""><b>${text}</b>`;
         q("figcaption").textContent = `„${ruf || "Hab ich im Netz gefunden!"}“`;
-        q(".pq-fang").classList.remove("weg");
+        q(".pq-fang").classList.remove("fort");
         el.querySelectorAll(".pq-kisten button").forEach(b => ((b.disabled = false), (b.className = "")));
         schon = false;
       };
@@ -145,7 +145,7 @@
         b.className = "ja";
         offen.shift();
         k.stand(++da);
-        q(".pq-fang").classList.add("weg");
+        q(".pq-fang").classList.add("fort");
         el.querySelectorAll(".pq-kisten button").forEach(x => (x.disabled = true));
         if (offen.length) {
           k.melde(`<b>Stimmt.</b> ${warum}`, "ja");
@@ -182,6 +182,7 @@
         q(".pq-fische").innerHTML = L.splice(0, 3)
           .map(i => `<article><h4>${NAME[d.ideen[i][0]]}</h4><p>${d.ideen[i][1]}</p><p class="erst"><b>Erstes Bild:</b> ${d.ideen[i][2]}</p><button type="button" data-i="${i}">In den Eimer</button></article>`)
           .join("");
+        q(".pq-see").classList.add("da");
         q(".weiter").textContent = "Noch einmal auswerfen";
         k.passt();
       };
