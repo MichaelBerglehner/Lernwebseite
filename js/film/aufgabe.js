@@ -8,8 +8,12 @@
                "schnitt"   Schneidetisch         schnitt.js   Klipps ordnen, kürzen, teilen, Übergänge, Text, Musik
                "presse"    Filmpresse            presse.js    Abtastung, Auflösung, Kompression, Dateigröße
                "check"     Film-Check            check.js     prüft eine Videodatei
+               "klappe"    digitale Filmklappe   klappe.js    führt durch die Kommandos am Set und zählt die Takes
      daten: { … }          Einstellungen für das Programm, stehen oben in der jeweiligen Datei
-     ziele, loesung, ende  genauso wie im KI-Labor, siehe js/ki/aufgabe.js */
+     ziele, loesung, ende  genauso wie im KI-Labor, siehe js/ki/aufgabe.js }
+
+   Schritte vom Typ "filmmappe": ein Blatt der Filmmappe auf der ganzen Breite (mappe.js, blaetter.js)
+   { art: "filmmappe", titel, min, hilfe, text: "<p>ein Satz dazu</p>", blatt: "board", daten: { bilder: 6 } } */
 const FILMSTAND = {
   sterne: {}, // "Titel der Stunde" + Nummer des Schritts: schon gelöst
   arbeit: {}, // Zustand je Schritt, solange die Seite offen ist
@@ -23,8 +27,10 @@ const FILMSTAND = {
     ton: ["film/klang", "film/klangdaten", "film/ton"],
     schnitt: [...SET, "film/klang", "film/schnitt"],
     presse: [...SET, "film/klang", "film/presse"],
-    check: ["film/check"],
+    check: [...SET, "film/klang", "film/check"],
+    klappe: ["film/stift", "film/mappe", "film/ausdruck", "film/blaetter", "film/klappe"],
   };
+  const MAPPENTEILE = ["film/studio", "film/stift", "film/mappe", "film/ausdruck", "film/blaetter"];
   const geladen = {};
   const hole = f =>
     (geladen[f] =
@@ -41,6 +47,7 @@ const FILMSTAND = {
         document.head.append(s);
       }));
   FILMSTAND.hole = dateien => Promise.all(dateien.map(hole));
+  FILMSTAND.mappe = () => FILMSTAND.hole([...(typeof MAPPE == "undefined" ? ["projekt/mappe"] : []), ...MAPPENTEILE]);
   FILMSTAND.lade = p => {
     if (!Object.hasOwn(PROGRAMME, p))
       return Promise.reject(new Error(`Das Programm „${p}“ gibt es im Filmstudio nicht.`));
@@ -60,6 +67,19 @@ const FILMSTAND = {
           p.querySelector("button").onclick = () => bau(el, s, ort, gut);
           console.error(e);
         });
+    // Erst aufbauen, wenn die Seite dran ist
+    const wennDran = (el, f) => {
+      const folie = el.closest(".folie");
+      let fertig = false;
+      const los = () => {
+        if (fertig || folie.hidden || !el.isConnected) return;
+        fertig = true;
+        removeEventListener("folie", los);
+        f();
+      };
+      addEventListener("folie", los);
+      setTimeout(los);
+    };
     STUNDE.neu("dreh", {
       name: () => "Im Filmstudio",
       folie: "ki", // dieselbe Aufteilung wie im KI-Labor
@@ -72,17 +92,26 @@ const FILMSTAND = {
           : [],
       aktiv(el, s, h, gut, ort) {
         if (FILMSTAND.sterne[ort]) setTimeout(gut);
-        // Erst aufbauen, wenn die Seite dran ist
-        const folie = el.closest(".folie");
-        let fertig = false;
-        const los = () => {
-          if (fertig || folie.hidden || !el.isConnected) return;
-          fertig = true;
-          removeEventListener("folie", los);
-          bau(el, s, ort, gut);
-        };
-        addEventListener("folie", los);
-        setTimeout(los);
+        wennDran(el, () => bau(el, s, ort, gut));
+      },
+    });
+    STUNDE.neu("filmmappe", {
+      name: () => "Filmmappe",
+      folie: "breit",
+      zeichen: "filmmappe",
+      pruefbar: true,
+      html: s => `${s.text ? `<div class="fb-text">${s.text}</div>` : ""}<div class="fb-platz"><p>Die Filmmappe wird geladen …</p></div>`,
+      aktiv(el, s, h, gut) {
+        const platz = el.querySelector(".fb-platz");
+        const los = () =>
+          FILMSTAND.mappe()
+            .then(() => el.isConnected && FILMMAPPE.zeig(platz, s.blatt, { ...s.daten, gut }))
+            .catch(e => {
+              console.error(e);
+              platz.innerHTML = '<p>Die Filmmappe konnte nicht geladen werden. <button type="button">Noch einmal versuchen</button></p>';
+              platz.querySelector("button").onclick = los;
+            });
+        wennDran(el, los);
       },
     });
     document.addEventListener("click", e => {

@@ -413,6 +413,46 @@ const KLIPP = (() => {
     const { K, dinge, o } = k.bild(Math.max(0, Math.min(k.dauer, t)));
     RAUM.male(ctx, b, h, K, dinge, o);
   }
+  /* ---------- Randlochung ----------
+     Die Videodateien fürs Handy haben oben einen Filmstreifen mit 32 Löchern. Weiße und schwarze Löcher sind ein Code: welcher
+     Klipp, welche Zeit. So erkennt der Film-Check (check.js) nach dem Schneiden, was wo gelandet ist. Der Code steht zweimal da,
+     falls jemand einen Titel darüberlegt. */
+  const LOECHER = 32;
+  const STREIFEN = 0.038; // Höhe im Verhältnis zum Bild
+  const NUMMERN = ["brunnen", "kugel", "weint", "quak", "deal", "flucht", "tuer", "teller", "wurf", "doch"];
+  const TAKT = 0.2; // Sekunden
+  const pruefziffer = x => (x ^ (x >> 3) ^ (x >> 6) ^ (x >> 9) ^ 5) & 7;
+  const lochbild = (name, t) => {
+    const x = ((NUMMERN.indexOf(name) + 1) << 6) | Math.min(63, Math.floor(t / TAKT + 1e-6));
+    const bits = ((x << 3) | pruefziffer(x)).toString(2).padStart(13, "0");
+    return "10" + bits + "01" + bits + "01";
+  };
+  function lochung(ctx, b, h, name, t) {
+    const H = h * STREIFEN;
+    const B = b / LOECHER;
+    ctx.fillStyle = "#000";
+    ctx.fillRect(0, 0, b, H);
+    ctx.fillStyle = "#fff";
+    [...lochbild(name, t)].forEach((z, i) => z == "1" && ctx.fillRect((i + 0.16) * B, H * 0.16, B * 0.68, H * 0.68));
+  }
+  // Liest die Lochung aus einem Bild. hell(i): Helligkeit in der Mitte von Loch i, 0 bis 255. Ergebnis: [Name, Zeit] oder null
+  function lies(hell) {
+    const H = Array.from({ length: LOECHER }, (_, i) => hell(i));
+    const [weiss, schwarz] = [(H[0] + H[31]) / 2, (H[1] + H[30]) / 2];
+    if (weiss - schwarz < 60) return null;
+    const grenze = (weiss + schwarz) / 2;
+    for (const ab of [2, 17]) {
+      const T = H.slice(ab, ab + 13);
+      // Mitten in einer Überblendung sind die Löcher grau
+      if (T.some(v => Math.abs(v - grenze) < (weiss - schwarz) * 0.2)) continue;
+      const z = parseInt(T.map(v => +(v > grenze)).join(""), 2);
+      const x = z >> 3;
+      const name = NUMMERN[(x >> 6) - 1];
+      if (name && pruefziffer(x) == (z & 7)) return [name, (x & 63) * TAKT];
+    }
+    return null;
+  }
+
   /* Fertige Filme: [Klipp, von, bis, Übergang davor]. Übergang: "" hart, "weich" Überblendung, "schwarz" Schwarzblende */
   const FILME = {
     // So kann der Film am Ende von Stunde 5 aussehen
@@ -442,6 +482,6 @@ const KLIPP = (() => {
       ["doch", 0.6, 5.6, "weich"],
     ],
   };
-  return { male, zw, weich, ueb, puls, auf, KAM, klappe, WIESE, SAAL, FILME };
+  return { male, zw, weich, ueb, puls, auf, KAM, klappe, WIESE, SAAL, FILME, lochung, lochbild, lies, LOECHER, STREIFEN, TAKT };
 })();
 if (typeof module != "undefined") module.exports = { KLIPPS, KLIPP };

@@ -69,7 +69,9 @@
     if (K.video || K.img) {
       const q = K.video || K.img;
       const [qb, qh] = [q.videoWidth || q.naturalWidth || 16, q.videoHeight || q.naturalHeight || 9];
-      const s = Math.min(b / qb, h / qh);
+      const [s1, s2] = [b / qb, h / qh];
+      // Kleine Unterschiede im Seitenverhältnis abschneiden, große mit schwarzen Balken zeigen
+      const s = Math.abs(s1 / s2 - 1) < 0.05 ? Math.max(s1, s2) : Math.min(s1, s2);
       x.fillStyle = "#000";
       x.fillRect(0, 0, b, h);
       try {
@@ -224,7 +226,7 @@
 
     /* ---------- Klipps und ihr Ton ---------- */
     const holKlang = k => {
-      if (w.klang[k] !== undefined) return w.klang[k];
+      if (w.klang[k] !== undefined || alle[k]?.url) return w.klang[k];
       w.klang[k] = null;
       KLANG.hole(k)
         .then(t => (w.klang[k] = t.y))
