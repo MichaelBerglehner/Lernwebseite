@@ -87,8 +87,8 @@ const MZ = (() => {
     ["Bio", "Billionen"],
   ];
 
-  // Was beim Umbrechen zusammenbleibt: große Zahlen wie 15 000, Zahl und Einheit wie 100 € und kurze Rechnungen wie
-  // 4 · 17 · 25. Längere Rechnungen dürfen umbrechen. In der Frage ist mehr Platz: bis = 20
+  // Was beim Umbrechen zusammenbleibt: große Zahlen wie 15 000, Zahl und Einheit wie 100 €, 3-mal und kurze
+  // Rechnungen wie 4 · 17 · 25. Längere Rechnungen dürfen umbrechen. In der Frage ist mehr Platz: bis = 20
   const fest = (t, bis = 12) =>
     String(t).replace(/<[^>]*>|[^<]+/g, x =>
       x[0] == "<"
@@ -98,7 +98,8 @@ const MZ = (() => {
             .replace(/[([]*\d[\d\u00a0]*[)\]]*(?: [+−·:] [([]*\d[\d\u00a0]*[)\]]*)+/g, r =>
               r.length <= bis ? r.replace(/ /g, "\u00a0") : r,
             )
-            .replace(/(\d) (?=(?:€|km|cm|m|kg|g|l|Uhr)(?![\wäöü]))/g, "$1\u00a0"),
+            .replace(/(\d) (?=(?:€|km|cm|m|kg|g|l|Uhr)(?![\wäöü]))/g, "$1\u00a0")
+            .replace(/\d+-mal/g, '<span class="ma-fest">$&</span>'),
     );
 
   const ziffer = (n, s) => Math.floor(n / 10 ** s) % 10; // s = 0 sind die Einer

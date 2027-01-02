@@ -379,6 +379,11 @@
   margin: 9px 8px 0 0;
 }
 
+/* 3-mal bricht nicht nach dem Bindestrich um */
+.ma-fest {
+  white-space: nowrap;
+}
+
 .ma-hinweis {
   width: fit-content;
   padding: 7px 14px;

@@ -3873,8 +3873,8 @@
               {
                 kasten: [
                   "Zuerst kommt, was in der {b:Klammer} steht, die innere vor der äußeren.",
-                  "Dann kommt {p:Punkt}, also [[· und :|+ und −]].",
-                  "Zuletzt kommt {g:Strich}, also [[+ und −|· und :]].",
+                  "Dann kommt {p:Punkt}, also [[· und :|+ und −]].",
+                  "Zuletzt kommt {g:Strich}, also [[+ und −|· und :]].",
                   "Sonst rechnest du [[von links nach rechts|von rechts nach links]].",
                 ],
               },

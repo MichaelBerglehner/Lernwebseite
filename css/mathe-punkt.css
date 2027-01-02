@@ -875,15 +875,44 @@
     height: 27px;
   }
 
+  .ma-geld {
+    gap: 8px;
+  }
+
   .ma-geld .schein {
-    width: 130px;
-    height: 66px;
-    font-size: 25px;
+    width: 116px;
+    height: 60px;
+    font-size: 24px;
   }
 
   .ma-geld i {
-    width: 56px;
-    height: 56px;
-    font-size: 16px;
+    width: 52px;
+    height: 52px;
+    font-size: 15px;
+  }
+
+  /* Vier Vieren mit Zeichen und Klammer in einer Zeile, das Ergebnis darunter */
+  .ma-vierer {
+    gap: 8px 4px;
+  }
+
+  .inhalt .ma-vierer button {
+    min-width: 38px;
+    min-height: 48px;
+    padding: 0 3px;
+    font-size: 24px;
+  }
+
+  .inhalt .ma-vierer .ma-opwahl {
+    min-width: 32px;
+    min-height: 38px;
+  }
+
+  .inhalt .ma-vierer .auf {
+    margin-left: 16px;
+  }
+
+  .inhalt .ma-vierer .zu {
+    margin-right: 16px;
   }
 }
