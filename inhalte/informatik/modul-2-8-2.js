@@ -392,8 +392,8 @@ THEMEN.i282.kapitel = [
           "Ein <b>Storyboard</b> zeigt jede Szene als Skizze, mit Dauer und Ton. Strichmännchen genügen. Aus den Sekunden rechnet die Trickmappe aus, wie viele <b>Fotos</b> ihr für jede Szene braucht.",
         ],
       },
-      { art: "trickmappe", titel: "Euer Storyboard", min: 17, mappe: "board", text: "<p>Zeichnet, schreibt dazu, was passiert, und gebt jeder Szene eine <b>Dauer</b>.</p>",
-        hilfe: ["Lieber auf Papier? Fotografiert eure Skizzen und ladet sie mit „Foto“ in die Bilder.", "Teilt euch auf: Eine Person zeichnet, eine schreibt, eine behält die Zeit im Blick.", "Bewegung braucht viele Fotos, Stillstand fast keine. Eine Pause von zwei Sekunden ist ein einziges Foto, das lange steht."],
+      { art: "trickmappe", titel: "Euer Storyboard", min: 17, mappe: "board", text: "<p>Teilt euch die <b>Regie</b>: Wer sie bei einem Bild hat, zeichnet es, bewegt beim Dreh die Figuren und macht den Ton.</p>",
+        hilfe: ["Lieber auf Papier? Fotografiert eure Skizzen und ladet sie mit „Foto“ in die Bilder.", "Zu dritt führt jede Person bei zwei Bildern Regie, zu zweit bei drei. Zeichnet gleichzeitig auf Papier, das spart Zeit.", "Bewegung braucht viele Fotos, Stillstand fast keine. Eine Pause von zwei Sekunden ist ein einziges Foto, das lange steht."],
       },
       { art: "auftrag", titel: "Zeigt es jemandem", min: 5, wort: "Zwei Teams zusammen", zeichen: "team", liste: [
         "Zeigt dem anderen Team eure sechs Bilder. <b>Erklärt nichts.</b>",
@@ -440,7 +440,7 @@ THEMEN.i282.kapitel = [
       { art: "trickmappe", titel: "Schaffen wir das?", min: 7, mappe: "plan", text: "<p>Tragt ein, wie viele Fotos ihr beim <b>Testdreh</b> in der Minute geschafft habt. Hakt ab, was am Set stimmt.</p>",
         hilfe: ["Zu viele Fotos? Kürzt eine Szene im Storyboard oder nehmt weniger Bilder in der Sekunde. Das geht auf dem Blatt „Idee“.", "Dreht ihr in zwei Stunden, rechnet mit etwa 25 Minuten reiner Drehzeit je Stunde."],
       },
-      { art: "trick", titel: "Erster Dreh", min: 24, programm: "stopmotion", text: `<p>Dreht Szene für Szene, in der Reihenfolge, die am wenigsten Umbau macht. <b>Hand weg, „frei!“, Foto.</b></p>${QR}`,
+      { art: "trick", titel: "Erster Dreh", min: 24, programm: "stopmotion", text: `<p>Dreht Szene für Szene, in der Reihenfolge, die am wenigsten Umbau macht. <b>Hand weg, „frei!“, Foto.</b></p><p>Wer Regie hat, bewegt die Figuren. Die anderen lösen aus und achten auf Licht und Hände.</p>${QR}`,
         daten: { projekt: "film", fps: 8 },
         ziele: [
           { t: "Mindestens <b>40 Fotos</b> sind im Kasten.", wenn: w => H.fotos(w.F) >= 40, woran: w => `${H.fotos(w.F)} von 40`, tipp: "Schaut zwischendurch den Film an, nicht erst am Ende. Nach jeder Szene einmal abspielen." },
@@ -505,7 +505,7 @@ THEMEN.i282.kapitel = [
         ziele: [
           { t: "Alle Fotos mit Händen, Wacklern oder falschem Licht sind <b>gelöscht</b>.", frage: ["*Sauber", "Noch nicht"] },
           { t: "Vor oder nach der wichtigsten Stelle steht ein Bild mindestens <b>vier Takte</b>.", wenn: w => H.pause(w.F), tipp: "Bild im Filmstreifen antippen, dann mehrmals „länger +“." },
-          { t: "Der Film dauert mindestens <b>10 Sekunden</b>. Schaut ihn ganz an.", wenn: w => w.dauer() >= 10 && w.gespielt > 0, woran: w => `Gerade sind es ${FILM.sekunden(w.dauer())}.`, tipp: "Zu kurz? Pausen setzen. Oder bei „Bilder/s“ einen kleineren Wert wählen, dann läuft alles etwas langsamer." },
+          { t: "Der Film dauert mindestens <b>10 Sekunden</b>. Schaut ihn ganz an.", wenn: w => w.dauer() >= 10 && w.gespielt > 0, woran: w => `Gerade sind es ${FILM.sekunden(w.dauer())}.`, tipp: "Zu kurz? Pausen setzen. Oder bei „fps“ einen kleineren Wert wählen, dann läuft alles etwas langsamer." },
           { t: "<b>Projekt sichern</b>, wie immer.", wenn: w => !!w.fertig.projekt },
         ],
         loesung: w => { if (!w.zahl()) w.nimm({ fps: 8, bilder: Array.from({ length: 64 }, () => ({ f: "x", h: 1 })) }); w.aendere(F => { F.bilder[3].h = 6; F.bilder[F.bilder.length - 1].h = 24; }); w.gespielt = 1; w.fertig.projekt = { groesse: 1 }; },
@@ -540,7 +540,7 @@ THEMEN.i282.kapitel = [
         ],
         loesung: w => { w.aendere(F_ => (F_.ton = [8, 16].map((b, i) => ({ id: i + 1, art: "regal", q: "t-boing", n: "Boing", ab: b / 12, von: 0, bis: 0.9, laut: 0.8, spur: 1 })))); w.gespielt = 1; },
       },
-      { art: "trick", titel: "Euer Ton", min: 14, programm: "stopmotion", text: "<p>Erst <b>Geräusche</b>, dann <b>Stimmen</b>, ganz zum Schluss <b>Musik</b>. Und die so leise, dass man alles andere hört.</p>",
+      { art: "trick", titel: "Euer Ton", min: 14, programm: "stopmotion", text: "<p>Erst <b>Geräusche</b>, dann <b>Stimmen</b>, ganz zum Schluss <b>Musik</b>. Und die so leise, dass man alles andere hört. Jede Person vertont ihre eigenen Szenen.</p>",
         daten: { projekt: "film", fps: 8, auf: "ton" },
         ziele: [
           { t: "Mindestens <b>zwei Geräusche</b> sitzen auf dem richtigen Bild.", wenn: w => w.F.ton.filter(K => K.spur == 1).length > 1, tipp: "Im Regal ist nichts Passendes? Nehmt es mit „Stimme aufnehmen“ selbst auf oder ladet eine Tondatei." },

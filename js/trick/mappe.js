@@ -51,7 +51,7 @@ const TRICKMAPPE = (() => {
     schluss: "",
     sek: 20,
     fps: 8,
-    bilder: AKTE.map(() => ({ bild: "", was: "", ton: "", s: 0 })),
+    bilder: AKTE.map(() => ({ bild: "", was: "", ton: "", s: 0, wer: -1 })), // wer: Regie, Nummer im Team
     tempo: 0, // Fotos je Minute aus dem Testdreh
     minuten: 50, // so lange kann das Team drehen
     set: {},
@@ -89,7 +89,7 @@ const TRICKMAPPE = (() => {
     d.fps = zahl(q?.fps, 4, 24, 8);
     d.tempo = zahl(q?.tempo, 0, 60, 0);
     d.minuten = zahl(q?.minuten, 5, 600, 50);
-    const B = (Array.isArray(q?.bilder) ? q.bilder : []).slice(0, 20).map(b => ({ bild: bildOk(b?.bild), was: text(b?.was, 160), ton: text(b?.ton, 100), s: zahl(b?.s, 0, 60, 0) })); // prettier-ignore
+    const B = (Array.isArray(q?.bilder) ? q.bilder : []).slice(0, 20).map(b => ({ bild: bildOk(b?.bild), was: text(b?.was, 160), ton: text(b?.ton, 100), s: zahl(b?.s, 0, 60, 0), wer: zahl(b?.wer, -1, 2, -1) })); // prettier-ignore
     if (B.length) d.bilder = B;
     for (const k in SET) if (q?.set?.[k] === true) d.set[k] = true;
     for (const k in PRUEF) if (q?.pruef?.[k]) d.pruef[k] = zahl(q.pruef[k], 1, 4, 1);
@@ -253,6 +253,13 @@ const TRICKMAPPE = (() => {
   };
 
   const gutesBild = b => (b.bild || voll(b.was, 12)) && voll(b.was, 4) && b.s > 0;
+  // Regie: Wer sie bei einer Szene hat, zeichnet sie, bewegt die Figuren und macht den Ton. Allein braucht man das nicht
+  const regie = (d, b) => (M.leute(d).length > 1 ? (d.team[b.wer] || "").trim() : " ");
+  // Der erste Buchstabe vom Namen, in der Ecke des kleinen Bilds
+  const schildchen = (d, b) => {
+    const r = regie(d, b).trim();
+    return r ? `<em title="Regie: ${esc(r)}">${esc([...r][0].toUpperCase())}</em>` : "";
+  };
   const summe = d => {
     const s = d.bilder.reduce((a, b) => a + b.s, 0);
     const w = Math.min(100, (s / d.sek) * 80);
@@ -262,7 +269,10 @@ const TRICKMAPPE = (() => {
     nr: 0,
     fertig(d, o) {
       const s = sekunden(d);
-      return d.bilder.filter(gutesBild).length >= (o?.bilder || 6) && s >= d.sek * 0.6 && s <= d.sek * 1.4;
+      const B = d.bilder.filter(gutesBild);
+      return (
+        B.length >= (o?.bilder || 6) && B.every(b => regie(d, b)) && s >= d.sek * 0.6 && s <= d.sek * 1.4
+      );
     },
     fehlt(d, o) {
       const soll = o?.bilder || 6;
@@ -270,19 +280,23 @@ const TRICKMAPPE = (() => {
       const b = d.bilder[S.board.nr];
       return b && (b.bild || b.was || b.s) && !gutesBild(b)
         ? `Bild ${S.board.nr + 1}: ${!voll(b.was, 4) ? "Was passiert hier?" : !b.s ? "Wie viele Sekunden dauert das?" : "Zeichne eine Skizze. Strichmännchen genügen."}`
-        : n < soll
-          ? `${n} von ${soll} Bildern sind fertig.`
-          : sekunden(d) < d.sek
-            ? "Der Film wird viel kürzer als geplant. Gebt den Bildern mehr Zeit."
-            : "Der Film wird viel länger als geplant. Kürzt ein paar Bilder.";
+        : b && gutesBild(b) && !regie(d, b)
+          ? `Bild ${S.board.nr + 1}: Wer führt hier Regie?`
+          : n < soll
+            ? `${n} von ${soll} Bildern sind fertig.`
+            : d.bilder.some(b => gutesBild(b) && !regie(d, b))
+              ? "Bei jedem Bild soll stehen, wer Regie führt."
+              : sekunden(d) < d.sek
+                ? "Der Film wird viel kürzer als geplant. Gebt den Bildern mehr Zeit."
+                : "Der Film wird viel länger als geplant. Kürzt ein paar Bilder.";
     },
     html(d) {
       const i = (S.board.nr = Math.min(S.board.nr, d.bilder.length - 1));
       const name = j => (d.bilder.length == 6 ? AKTE[j] : "");
       const B = d.bilder[i];
       return `<div class="fb-board"><div class="fb-stift"></div><div class="fb-felder"><h4>Bild ${i + 1}${name(i) ? `: ${name(i)}` : ""}</h4>${feld(`bilder.${i}.was`, { n: "Das passiert", p: ["Der Radiergummi lugt hinter dem Mäppchen hervor.", "Er sieht am anderen Ende den Papierkorb.", "Der Spitzer rollt ihm in den Weg.", "Der Radiergummi sitzt in der Ecke.", "Der Spitzer stupst ihn an und rollt davon.", "Beide spielen Fangen."][i] || "", z: 2, m: 160 })}${feld(`bilder.${i}.ton`, { n: "Das hört man", p: ["Rascheln", "", "Rollen, dann Stille", "", "Boing", "Musik"][i] || "", m: 100 })}
-        <div class="fb-zwei"><p class="tm-summe"></p><label class="pm-l">Dauer<span class="fb-dauer"><button type="button" class="hell" data-dauer="-1" aria-label="kürzer">−</button><b>${B.s} s</b><button type="button" class="hell" data-dauer="1" aria-label="länger">+</button></span></label></div></div></div>
-      <div class="fb-streifen"><ol>${d.bilder.map((b, j) => `<li><button type="button" data-bild="${j}"${j == i ? ' aria-current="true"' : ""} aria-label="Bild ${j + 1}">${b.bild ? `<img src="${b.bild}" alt="">` : "<i></i>"}<span>${j + 1} ${name(j)}</span></button></li>`).join("")}${d.bilder.length < 16 ? '<li><button type="button" class="neu" data-bild="neu"><i>+</i><span>Bild dazu</span></button></li>' : ""}</ol></div>
+        <div class="fb-zwei">${M.leute(d).length > 1 ? wahl(`bilder.${i}.wer`, [[-1, "wer?"], ...d.team.map((n, j) => [j, esc(n.trim())]).filter(([, n]) => n)], "Regie") : ""}<p class="tm-summe"></p><label class="pm-l">Dauer<span class="fb-dauer"><button type="button" class="hell" data-dauer="-1" aria-label="kürzer">−</button><b>${B.s} s</b><button type="button" class="hell" data-dauer="1" aria-label="länger">+</button></span></label></div></div></div>
+      <div class="fb-streifen"><ol>${d.bilder.map((b, j) => `<li><button type="button" data-bild="${j}"${j == i ? ' aria-current="true"' : ""} aria-label="Bild ${j + 1}">${b.bild ? `<img src="${b.bild}" alt="">` : "<i></i>"}<span>${j + 1} ${name(j)}</span>${schildchen(d, b)}</button></li>`).join("")}${d.bilder.length < 16 ? '<li><button type="button" class="neu" data-bild="neu"><i>+</i><span>Bild dazu</span></button></li>' : ""}</ol></div>
       <div class="fb-unten"><button type="button" class="hell" data-schieb="-1"${i ? "" : " disabled"}>← nach vorn</button><button type="button" class="hell" data-schieb="1"${i < d.bilder.length - 1 ? "" : " disabled"}>nach hinten →</button><button type="button" class="hell" data-raus${d.bilder.length > 4 ? "" : " disabled"}>Löschen</button>${summe(d)}</div>`; // prettier-ignore
     },
     an(el, neu) {
@@ -303,7 +317,7 @@ const TRICKMAPPE = (() => {
       };
       el.querySelectorAll("[data-bild]").forEach(b => (b.onclick = () => {
         if (b.dataset.bild != "neu") return hin(+b.dataset.bild);
-        M.aendere(d => d.bilder.push({ bild: "", was: "", ton: "", s: 0 }), "text");
+        M.aendere(d => d.bilder.push({ bild: "", was: "", ton: "", s: 0, wer: -1 }), "text");
         hin(D().bilder.length - 1);
       })); // prettier-ignore
       el.querySelectorAll("[data-schieb]").forEach(b => (b.onclick = () => {
@@ -324,6 +338,9 @@ const TRICKMAPPE = (() => {
     },
     tipp(el, d) {
       el.querySelector(".fb-zeit").outerHTML = summe(d);
+      const k = el.querySelector(`[data-bild="${S.board.nr}"]`);
+      k.querySelector("em")?.remove();
+      k.insertAdjacentHTML("beforeend", schildchen(d, d.bilder[S.board.nr]));
       const s = d.bilder[S.board.nr].s;
       el.querySelector(".tm-summe").innerHTML = s ? `${s} s × ${d.fps} = <b>${s * d.fps} Fotos</b>` : "";
     },
@@ -475,7 +492,7 @@ const TRICKMAPPE = (() => {
     const B = d.bilder.map((b, i) => [b, i]).filter(([b]) => b.bild || b.was);
     return `<!DOCTYPE html><html lang="de"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Trickmappe ${esc(d.titel)}</title><style>${STIL}</style><main><header><h1>${e(d.titel || "Unser Trickfilm")}</h1><p>${[d.technik && TECHNIK[d.technik][0], M.leute(d).join(", "), d.klasse && `Klasse ${d.klasse}`].filter(Boolean).map(e).join(" | ")}</p></header>
 <h2>Idee</h2>${zeile("Hauptfigur", d.wer)}${zeile("Sie will", d.will)}${zeile("Aber dann", d.aber)}${zeile("Überraschung am Schluss", d.schluss)}<p><b>Geplant:</b> ${d.sek} Sekunden mit ${d.fps} Bildern in der Sekunde, also ${d.sek * d.fps} Fotos</p>
-<h2>Storyboard</h2>${B.length ? `<div class="board">${B.map(([b, i]) => `<figure>${b.bild ? `<img src="${b.bild}" alt="Bild ${i + 1}">` : "<i></i>"}<figcaption><b>${i + 1}${d.bilder.length == 6 ? ` ${AKTE[i]}` : ""}</b>, ${b.s} s, ${b.s * d.fps} Fotos<br>${e(b.was)}${b.ton ? `<br>Ton: ${e(b.ton)}` : ""}</figcaption></figure>`).join("")}</div>` : "<p>nichts eingetragen</p>"}
+<h2>Storyboard</h2>${B.length ? `<div class="board">${B.map(([b, i]) => `<figure>${b.bild ? `<img src="${b.bild}" alt="Bild ${i + 1}">` : "<i></i>"}<figcaption><b>${i + 1}${d.bilder.length == 6 ? ` ${AKTE[i]}` : ""}</b>, ${b.s} s, ${b.s * d.fps} Fotos${regie(d, b).trim() ? `, Regie: ${e(regie(d, b))}` : ""}<br>${e(b.was)}${b.ton ? `<br>Ton: ${e(b.ton)}` : ""}</figcaption></figure>`).join("")}</div>` : "<p>nichts eingetragen</p>"}
 <h2>Drehplan</h2><p>${M.fotos(d)} Fotos, ungefähr ${minuten(M.drehzeit(d))} Drehzeit</p>${tab(d.dinge.filter(z => z.t).map(z => [e(z.t), e(z.wer)]))}${tab(Object.entries(SET).map(([k, t]) => [d.set[k] ? "✓" : "offen", t]))}
 <h2>Rückblick</h2>${d.film ? `<p><b>Film im Studio:</b> ${d.film.zahl} Bilder, ${FILM.sekunden(d.film.dauer)}, ${d.film.ton} Klänge</p>` : ""}${tab(Object.entries(PRUEF).map(([k, t]) => [URTEIL[d.pruef[k] || 0] || "offen", t]))}${tab(d.team.map((n, i) => [e(n), e(d.arbeit[i])]).filter(z => z[0]))}${zeile("Gelungen", d.gut)}${zeile("Schwer", d.schwer)}${zeile("Beim nächsten Film", d.naechstes)}
 <footer>Trickmappe von herrberglehner.de, gespeichert am ${new Date().toLocaleString("de-DE", { dateStyle: "long", timeStyle: "short" })} Uhr. Auf der Lernwebseite lässt sich diese Datei wieder öffnen.</footer></main><script type="application/json" id="trickmappe">${JSON.stringify(d).replace(/</g, "\\u003c")}<\/script></html>`; // prettier-ignore

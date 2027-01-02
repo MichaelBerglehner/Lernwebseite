@@ -1093,6 +1093,9 @@ def mappe(s, u):
         feld(f"bilder.{i}.was", f"Bild {i + 1}: Der Radiergummi flieht.")
         for _ in range(4):
             g.locator('[data-dauer="1"]').click()
+        pr(f"{wo} Storyboard: fragt bei Bild {i + 1} nach der Regie", "Regie" in g.locator(".pm-satz").inner_text())
+        g.locator(f'[data-f="bilder.{i}.wer"]').select_option(str(i % 2))
+        pr(f"{wo} Storyboard: Schild für die Regie", g.locator(f'[data-bild="{i}"] em').inner_text() == "MC"[i % 2])
         r = g.locator(".fb-stift canvas").first.bounding_box()
         s.mouse.move(r["x"] + 20, r["y"] + 20)
         s.mouse.down()
@@ -1121,6 +1124,7 @@ def mappe(s, u):
         g.locator("[data-l=speichern]").click()
     d.value.save_as(f"{ORT}/mappe.html")
     t = open(f"{ORT}/mappe.html", encoding="utf-8").read()
+    pr(wo + ": Datei nennt die Regie", t.count("Regie: Mia") == 3 and t.count("Regie: Can") == 3)
     pr(wo + ": Datei zeigt den Titel entschärft", "Rad &amp; &lt;i&gt;los" in t or "&#60;i&#62;los" in t, t[:200])
     s.goto("about:blank")
     s.goto(u + "#10-iiib-i282-8/4")
@@ -1131,6 +1135,14 @@ def mappe(s, u):
     s.wait_for_timeout(600)
     pr(wo + ": alles wieder da", s.evaluate("JSON.stringify(TRICKMAPPE.d)") == alt)
     fertig("geöffnet")
+    # Ausgefüllt sind die Blätter höher als leer. Trotzdem soll nichts rollen
+    for b, h in ((1366, 620), (1280, 585), (1024, 690), (1180, 740)):
+        s.set_viewport_size({"width": b, "height": h})
+        for a in ("5/3", "5/5", "6/3", "8/4"):
+            hin(a)
+            z = s.evaluate("(a => a.scrollHeight - a.clientHeight)(document.querySelector('.folie:not([hidden]) .feld'))")
+            pr(f"{wo} {a}: passt ausgefüllt auf {b} × {h}", z <= 0, z)
+    s.set_viewport_size({"width": B, "height": H})
 
 
 # ---------- Dateien ----------
