@@ -4,21 +4,8 @@
    beispiel   [Aufgabe, Schritt, Schritt, ...]
    aufgaben   [Frage, Antwort, Lösungsweg]. Mehr dazu in der README.md im Ordner inhalte. */
 Object.assign(THEMEN, {
-gw6: {
-  titel: "Grundwissen", bild: "bilder/mathe/gw6.svg", info: "Das kannst du schon aus Klasse 5", zeichen: "−1 0 1",
-  merke: [
-    "Natürliche Zahlen: 1, 2, 3, … Mit der 0 und den negativen Zahlen −1, −2, −3, … erhältst du die ganzen Zahlen.",
-    "Klammer zuerst, dann Punkt vor Strich, sonst von links nach rechts.",
-    "Rechteck: Umfang u = 2 · (l + b), Flächeninhalt A = l · b",
-  ],
-  beispiel: ["20 − 2 · (3 + 4)", "Klammer: 3 + 4 = 7", "Punkt vor Strich: 2 · 7 = 14", "20 − 14 = 6"],
-  aufgaben: [
-    ["Berechne −8 + 5", "-3", "Von −8 aus gehst du 5 Schritte nach rechts und landest bei −3."],
-    ["Berechne 6 + 4 · (9 − 2)", "34", "Klammer: 9 − 2 = 7. Dann 4 · 7 = 28 und 6 + 28 = 34."],
-    ["Ein Rechteck ist 7 cm lang und 4 cm breit. Flächeninhalt in cm²?", "28", "A = 7 cm · 4 cm = 28 cm²."],
-  ],
-  videos: [],
-},
+// Diese Kachel führt zur Seite jahrgangsstufentest-6.html, die Inhalte stehen im Ordner jahrgangsstufentest-6
+gw6: {titel: "Jahrgangsstufentest", bild: "bilder/mathe/jst-6.svg", info: "Grundwissen aus Klasse 5", zu: "jahrgangsstufentest-6.html"},
 rat: {
   titel: "Rationale Zahlen (Brüche)", bild: "bilder/mathe/rat.svg", info: "Brüche, Dezimalzahlen, Prozent", zeichen: "½ + ¼",
   merke: [

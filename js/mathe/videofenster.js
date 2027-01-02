@@ -1,4 +1,4 @@
-/* Fenster mit Videos von YouTube, genutzt von jahrgangsstufentest.html. Es sieht aus wie das Fenster mit den Lösungsvideos
+/* Fenster mit Videos von YouTube, genutzt von den Seiten zu „0: Grundwissen“ (Jahrgangsstufentest, Grundwissentest). Es sieht aus wie das Fenster mit den Lösungsvideos
    bei den Abschlussprüfungen (css/pruefungen.css). YouTube wird erst geladen, wenn jemand auf „Video abspielen“ tippt. Die
    Erlaubnis gilt, solange die Seite offen ist.
 
@@ -10,7 +10,8 @@
      wahl           Nummer des ersten Films, gezählt ab 0
      kurz           true: kleine Knöpfe nebeneinander, sonst eine Liste untereinander
      dazu           HTML unter dem Video, zum Beispiel Links
-   VIDEOFENSTER.thema(t)   Videos einer Kachel: t.videos ist [[Name, Nummer bei YouTube, Länge], ...] */
+   VIDEOFENSTER.thema(t)   Videos einer Kachel: t.videos ist [[Name, Nummer bei YouTube, Länge, Kanal], ...]. Ohne Kanal ist es
+                           „Lernen - Leicht gemacht“. */
 const VIDEOFENSTER = (() => {
   let d = null;
   let erlaubt = false;
@@ -89,7 +90,7 @@ const VIDEOFENSTER = (() => {
       titel: f => f.name,
       unter: "Videos zum Thema " + t.titel,
       frage: "Was möchtest du sehen?",
-      filme: t.videos.map(([name, id, dauer]) => ({ name, id, dauer, von: "Lernen - Leicht gemacht" })),
+      filme: t.videos.map(([name, id, dauer, von = "Lernen - Leicht gemacht"]) => ({ name, id, dauer, von })),
     });
 
   return { zeig, thema };

@@ -28,6 +28,8 @@ const JST = {
   titel: "Jahrgangsstufentest",
   wer: "Für alle, die in die 8. Klasse kommen: Zweig II, IIIa und IIIb",
   termin: "2027-09",
+  gesamt: 21,
+  bis: 7,
   punkte: [
     "Du hast 45 Minuten für etwa 20 kurze Aufgaben. Zusammen gibt es 21 Punkte.",
     "Taschenrechner und Formelsammlung bleiben in der Tasche. Du brauchst Zirkel, Geodreieck und einen spitzen Bleistift.",
@@ -35,7 +37,8 @@ const JST = {
     "Hängst du fest, mach mit der nächsten Aufgabe weiter und komm am Schluss zurück.",
     "Ob der Test für deine Note zählt, sagt dir deine Lehrkraft.",
   ],
-  // Notenschlüssel aus dem Lösungsmuster des ISB (2024): [ab so vielen Punkten, Note]
+  // Notenschlüssel aus dem Lösungsmuster: [ab so vielen Punkten, Note]
+  schluessel: "Notenschlüssel des ISB von 2024",
   noten: [
     [17, 1],
     [14, 2],
@@ -44,6 +47,8 @@ const JST = {
     [5, 5],
     [0, 6],
   ],
+  // Themen ohne eigene Kachel
+  sonst: { z: ["Rationale Zahlen", "mathe.html#6-rat"] },
   mehr: [
     [
       "Alle Jahrgänge seit 2001",

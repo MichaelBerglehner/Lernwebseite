@@ -1,4 +1,6 @@
-"""Helfer für die Übungen zum Jahrgangsstufentest (j8-1.py bis j8-9.py), dazu gemeinsam.py.
+"""Helfer für die Übungen zu „0: Grundwissen“, dazu gemeinsam.py: Jahrgangsstufentest in Klasse 6 und 8 (j6-1.py bis
+j6-9.py, j8-1.py bis j8-9.py), Grundwissentest in Klasse 7 und 9 (g7-1.py bis g7-9.py, g9-1.py bis g9-9.py).
+Mehr Zeichnungen für Klasse 6 und 7 stehen in grund.py.
 
 Kurzschreibweisen in allen Texten:
 3^4, x^{12}, 10^{−3}   Potenzen
@@ -123,6 +125,8 @@ def A(titel, minuten, info="", fragen=(), bild="", schritte=None):
 
 def S(art, titel, info, hilfe, **k):
     "Ein Schritt zum Zuordnen oder Ausfüllen: ordnen, paare, tabelle, luecke"
+    for _, rechts in k.get("paare", ()):
+        assert not re.search(r"[\^{]", rechts), ("Zur Auswahl steht nur einfacher Text", rechts)
     k = {n: _tief(v) for n, v in k.items()}
     return dict(art=art, titel=titel, info=kurz(info), **k, hilfe=[kurz(h) for h in hilfe])
 
@@ -132,8 +136,9 @@ def _tief(v):
 
 
 def kachel(nummer_name, **k):
+    "nummer_name: zum Beispiel jst-6/1-rechnen. Ohne Ordner ist es Klasse 8."
     k["wissen"]["text"] = [kurz(t) for t in k["wissen"]["text"]]
-    gemeinsam.kachel("jst-8/" + nummer_name, **k)
+    gemeinsam.kachel(nummer_name if "/" in nummer_name else "jst-8/" + nummer_name, **k)
     n = sum(len(s.get("aufgaben", ())) for r in k["reihen"] for s in r.get("schritte", [r]))
     print(f"   {n} Fragen, davon {len(ohne_probe)} ohne Probe:")
     for f in ohne_probe:
