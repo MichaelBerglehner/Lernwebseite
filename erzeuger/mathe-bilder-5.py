@@ -851,6 +851,108 @@ def _():
 
 
 
+def teilland(boden=440, himmel_="#d8f1fb", meer=MEER, see=236, sonst=""):
+    """Hinten die Insel aus drei Stücken, die genau zusammenpassen, vorn Strand"""
+    s = f'<rect width="780" height="526" fill="{himmel_}"/>{sonst}<rect y="{see}" width="780" height="300" fill="{meer}"/>' + L(f"M0 {see}H780", 4)
+    x, y, a, b = 586, see + 26, 138, 38
+    s += f'<ellipse cx="{x}" cy="{y + 4}" rx="{a + 18}" ry="{b + 10}" fill="{MEER_H}"/>'
+    ort = lambda w: (x + a * math.cos(math.radians(w)), y + b * math.sin(math.radians(w)))
+    for von, bis_, farbe, dx, dy in ((125, 235, SAND, -9, 0), (238, 355, "#f9c2a0", 6, -5), (358, 482, GRUEN, 5, 5)):
+        (x1, y1), (x2, y2) = ort(von), ort(bis_)
+        s += Gr(f"translate({dx} {dy})", P(f"M{x} {y}L{x1:.1f} {y1:.1f}A{a} {b} 0 0 1 {x2:.1f} {y2:.1f}Z", farbe, 4))
+    s += palme(x - 78, y + 4, 0.56) + palme(x + 74, y - 16, 0.5, False)
+    return s + P(f"M-10 {boden}Q200 {boden - 26} 420 {boden - 8}Q620 {boden + 8} 790 {boden - 18}V540H-10Z", SAND, 5)
+
+
+def mango(x, y, k=1.0):
+    s = P("M-17 3C-19 -12 -4 -17 8 -13C20 -9 21 7 10 13C-2 19 -15 15 -17 3Z", "#ffab2e", 3.6)
+    return an(x, y, k, s + P("M7 -13Q12 -24 23 -22Q20 -12 8 -12Z", GRUEN, 3))
+
+
+@bild("nat-35", 780, 526)
+def _():
+    # 24 Mangos in vier Kisten
+    s = ""
+    for i, (x, y) in enumerate(((112, 300), (262, 300), (112, 400), (262, 400))):
+        s += r(x, y, 138, 90, "#e8c692", 6, 10)
+        s += "".join(mango(x + 27 + 42 * j, y + 27 + 38 * n, 0.86) for n in range(2) for j in range(3))
+    return teilland() + mitte(s + an(540, 502, 1.1, ham("denkt")), 100, 650)
+
+
+def hafentor(x, y, n, k=1.0):
+    s = P("M0 0V-118Q0 -196 84 -196Q168 -196 168 -118V0Z", STEIN, 6)
+    s += P("M26 0V-112Q26 -168 84 -168Q142 -168 142 -112V0Z", "#a8763f", 5) + L("M84 -166V0M55 -158V0M113 -158V0", 4, "#7c5226")
+    return an(x, y, k, s + ci(84, -98, 35, "#fffdf5", 5) + txt(84, -80, n, 50))
+
+
+@bild("nat-36", 780, 526)
+def _():
+    # Vor dem Tor mit der 5 stehen Zahlen an, die 12 muss draußen bleiben
+    karte = lambda x, t, f, d=0: Gr(f"translate({x} 0) rotate({d} 0 490)", L("M-16 480V500M16 480V500", 6) + r(-42, 404, 84, 78, f, 5, 12) + txt(0, 460, t, 42))
+    s = hafentor(104, 500, "5") + an(346, 502, 0.98, alba("zeigt")) + karte(474, "35", "#c9ecb0") + karte(570, "40", "#c9ecb0")
+    s += karte(666, "12", "#fde6e3", 4) + L("M632 410L702 478M702 410L632 478", 8, ROT)
+    return teilland() + mitte(s, 100, 714)
+
+
+@bild("nat-37", 780, 526)
+def _():
+    # Drei Ziffernkarten vor dem Tor mit der 3
+    karte = lambda x, y, d, t: Gr(f"translate({x} {y}) rotate({d})", r(-42, -58, 84, 116, "#fff", 6, 12) + txt(0, 24, t, 68))
+    s = hafentor(104, 500, "3") + karte(334, 424, -12, "4") + karte(424, 410, 0, "7") + karte(514, 424, 12, "1")
+    return teilland() + mitte(s + an(630, 502, 0.98, ham("jubelt")), 100, 700)
+
+
+@bild("nat-38", 780, 526)
+def _():
+    # Im Kescher bleiben die Primzahlen, die anderen fallen durch
+    kugel = lambda x, y, t, f=GOLD, k=1.0: an(x, y, k, ci(0, 0, 26, f, 5) + txt(0, 12, t, 32))
+    s = L("M262 316L408 398", 16) + L("M262 316L408 398", 8, HOLZ)
+    netz = "M110 312Q116 438 190 444Q264 438 270 312Z"
+    s += f'<path d="{netz}" fill="#fffdf5" fill-opacity=".82"/>'
+    s += L("M128 372L176 312M140 414L232 312M172 440L266 334M252 372L204 312M240 414L148 312M208 440L114 334", 3, STEIN_D) + L(netz, 4.5)
+    s += kugel(152, 348, "2") + kugel(206, 340, "3") + kugel(176, 398, "5") + kugel(228, 388, "7")
+    s += ell(190, 312, 82, 15, "none", 8)
+    s += kugel(290, 432, "4", STEIN, 0.8) + kugel(344, 476, "6", STEIN, 0.8) + kugel(262, 488, "9", STEIN, 0.8)
+    return teilland() + mitte(s + an(506, 500, 1.1, Gr("scale(-1 1)", deka("zeigt"))), 100, 660)
+
+
+@bild("nat-39", 780, 526)
+def _():
+    random.seed(39)
+    sterne = "".join(f'<circle cx="{random.randint(8, 772)}" cy="{random.randint(8, 210)}" r="{random.choice((1.6, 2, 2.6))}" fill="#fff6c9"/>' for _i in range(46))
+    s = teilland(himmel_="#25315c", meer="#1d2748", sonst=sterne)
+
+    def turm(x, f, k=1.0):
+        t = flaeche("M0 -180L-124 -212V-146ZM0 -180L124 -212V-146Z", "#ffe98a")
+        t += P("M-32 -152H32L44 0H-44Z", "#fff", 5.5) + P("M-36.300 -102H36.300L40.700 -46H-40.700Z", f, 5)
+        return an(x, 490, k, t + r(-25, -206, 50, 54, GOLD, 5, 4) + P("M-36 -204L0 -242L36 -204Z", f, 5))
+
+    return s + mitte(turm(214, ROT) + turm(470, "#3f8fd0", 0.94) + an(618, 502, 0.86, alba("denkt")), 100, 680)
+
+
+@bild("nat-40", 780, 526)
+def _():
+    # Zwei Türme aus Primzahlen: 36 und 60
+    FARBE = {2: "#8ed6f8", 3: GOLD, 5: "#f7a08f"}
+
+    def steinturm(x, zahlen, t):
+        s = "".join(r(x, 448 - i * 50, 116, 50, FARBE[z], 5.5, 9) + txt(x + 58, 486 - i * 50, z, 38) for i, z in enumerate(zahlen))
+        return s + r(x + 14, 238, 88, 50, "#fffdf5", 5, 10) + txt(x + 58, 276, t, 36)
+
+    s = steinturm(116, (2, 2, 3, 3), "36") + steinturm(262, (2, 2, 3, 5), "60")
+    return teilland() + mitte(s + an(518, 500, 1.12, deka("schreibt")), 104, 660)
+
+
+@bild("nat-41", 780, 526)
+def _():
+    # Schatztruhe und Karte. Rechts unten steht auf der Kachel „Selbsttest“
+    s = Gr("rotate(-7 210 420)", r(112, 318, 188, 166, "#f0d49a", 6, 6) + L("M143 318V484M174 318V484M206 318V484M237 318V484M268 318V484M112 351H300M112 384H300M112 418H300M112 451H300", 2.6, "#c9a25c") + L("M210 372L250 412M250 372L210 412", 11, ROT))
+    s += L("M330 372Q332 312 420 312Q508 312 510 372", 6) + P("M330 374Q332 314 420 314Q508 314 510 374Z", HOLZ, 6) + P("M344 374Q350 332 420 332Q490 332 496 374Z", "#5b3a1c", 4)
+    s += "".join(ci(x, y, 17, GOLD, 4.4) for x, y in ((362, 380), (394, 370), (428, 366), (462, 372), (486, 384), (378, 392), (412, 388), (448, 390)))
+    s += r(326, 392, 188, 104, HOLZ, 6, 8) + r(326, 420, 188, 16, HOLZ_D, 4, 0) + r(398, 404, 44, 50, GOLD, 5, 7) + ci(420, 424, 6, INK, 0) + L("M420 424V440", 6)
+    return teilland(himmel_="#ffd9c4") + s
+
+
 def svg_datei(inhalt, b, h):
     return f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {b} {h}"><g stroke-linecap="round" stroke-linejoin="round">{inhalt}</g></svg>\n'
 

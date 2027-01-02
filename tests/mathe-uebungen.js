@@ -18,7 +18,8 @@ const POTENZ = require("../js/mathe/potenz.js");
 global.innerWidth = 1366;
 global.innerHeight = 768;
 const BAUM = require("../js/mathe/baum.js");
-const WERKZEUG = { MZ, TRAINING, STRAHL, RASTER, SAEULEN, SYSTEME, RECHNEN, PUNKT, POTENZ, BAUM };
+const TEILER = require("../js/mathe/teiler.js");
+const WERKZEUG = { MZ, TRAINING, STRAHL, RASTER, SAEULEN, SYSTEME, RECHNEN, PUNKT, POTENZ, BAUM, TEILER };
 fs.readdirSync(ORT)
   .filter(d => /^uebungen-/.test(d))
   .forEach(d => new Function(...Object.keys(WERKZEUG), lies(d))(...Object.values(WERKZEUG)));
@@ -178,12 +179,15 @@ const rechnungen = text =>
   [];
 // „29 : 6 = 4 Rest 5“ wird für sich geprüft
 const MITREST = new RegExp(`${Z} : ${Z} = ${Z} Rest ${Z}`, "g");
+// „ggT(8; 12) = 4“ auch
+const MITNAMEN = /((?:ggT|kgV)\([\d; ]+\))(?: = (\d+))?/g;
 const stimmen = text =>
   [...glatt(text).matchAll(MITREST)].every(m => {
     const [a, d, q, r] = m.slice(1).map(zahl);
     return q * d + r == a && r < d;
   }) &&
-  rechnungen(glatt(text).replace(MITREST, "")).every(r =>
+  [...glatt(text).matchAll(MITNAMEN)].every(m => !m[2] || ggtKgv(m[1]) == m[2]) &&
+  rechnungen(glatt(text).replace(MITREST, "").replace(MITNAMEN, "")).every(r =>
     r.split(" = ").every((x, _, L) => rechne(x) == rechne(L[0])),
   );
 const ausrechnen = (L, op) =>
@@ -470,7 +474,245 @@ const erzaehle = f => {
     throw new Error("unbekannt: " + f);
   return [kreuzen(N.map(von)).length, N.join(" · ")];
 };
+
+/* ---------- Teilbarkeit, schriftlich geteilt und durch Ausprobieren ---------- */
+const restVon = (n, d) => [...String(n)].reduce((r, c) => (r * 10 + +c) % d, 0);
+const geht = (n, d) => restVon(zahl(n), zahl(d)) == 0;
+const teilerVon = n => von(zahl(n)).filter(d => geht(n, d));
+const SIEB = Array(1000).fill(true).fill(false, 0, 2);
+for (let i = 2; i < 1000; i++) if (SIEB[i]) for (let k = 2 * i; k < 1000; k += i) SIEB[k] = false;
+const groesster = (...N) => Math.max(...von(Math.min(...N)).filter(d => N.every(n => geht(n, d))));
+const kleinstes = (...N) => {
+  let k = Math.max(...N);
+  while (!N.every(n => geht(k, n))) k++;
+  return k;
+};
+const querVon = n => String(n).split("").map(Number).reduce((a, b) => a + b); // prettier-ignore
+const jaNein = (t, ok) => t.w.join() == "ja,nein" && t.w[t.a] == (ok ? "ja" : "nein");
+const genau = (t, ok) =>
+  t.w.every((w, i) => ok(zahl(glatt(w))) == t.a.includes(i)) && t.a.length > 0 && t.a.length < t.w.length;
+// Aufgaben zu den Teilbarkeitsregeln sehen in mehreren Übungen gleich aus
+const teilbarkeit = t => {
+  const f = glatt(t.f);
+  let m;
+  if ((m = new RegExp(`^Ist ${Z} durch (\\d+) teilbar\\?$`).exec(f))) return jaNein(t, geht(m[1], m[2]));
+  if ((m = /^Welche Zahl ist durch (\d+) teilbar\?$/.exec(f))) return einzige(t, w => geht(w, m[1]));
+  if ((m = /^Welche Zahl ist durch (\d+) und durch (\d+) teilbar\?$/.exec(f)))
+    return einzige(t, w => geht(w, m[1]) && geht(w, m[2]));
+  if ((m = new RegExp(`^Durch welche dieser Zahlen ist ${Z} teilbar\\?$`).exec(f)))
+    return genau(t, d => geht(m[1], d));
+  if ((m = /durch (\d+) teilbar sein\. Welche (?:ist die (kleinste|größte) )?Ziffer/.exec(f))) {
+    const passt = [..."0123456789"].filter(c => geht(glatt(t.b).replace("?", c), m[1])).map(Number);
+    return m[2]
+      ? passt.length > 1 && t.a == (m[2] == "kleinste" ? Math.min(...passt) : Math.max(...passt))
+      : passt.length == 1 && t.a == passt[0];
+  }
+  if ((m = new RegExp(`^Welcher Rest bleibt bei ${Z} : (\\d+)\\?`).exec(f)))
+    return t.a == restVon(zahl(m[1]), +m[2]) && t.a > 0;
+  if ((m = new RegExp(`^Wie groß ist die Quersumme von ${Z}\\?$`).exec(f))) return t.a == querVon(zahl(m[1]));
+  if ((m = /nächste Zahl nach (\d+), die durch (\d+) teilbar ist/.exec(f))) {
+    let n = +m[1] + 1;
+    while (!geht(n, m[2])) n++;
+    return t.a == n;
+  }
+  throw new Error("unbekannt: " + f);
+};
+const immer = f => von(60).every(f);
+const AUSSAGE = {
+  "Jede Zahl ist ein Teiler von sich selbst.": () => immer(n => geht(n, n)),
+  "Die 1 ist ein Teiler von jeder Zahl.": () => immer(n => geht(n, 1)),
+  "Jede Zahl hat unendlich viele Vielfache.": () => immer(n => geht(n * 1e9, n)),
+  "Jede Zahl hat unendlich viele Teiler.": () => immer(n => von(5 * n).slice(n).some(d => geht(n, d))), // prettier-ignore
+  "Jede Zahl hat genau zwei Teiler.": () => immer(n => teilerVon(n).length == 2),
+  "Die 2 ist ein Teiler von jeder Zahl.": () => immer(n => geht(n, 2)),
+  "Ein Vielfaches ist immer kleiner als die Zahl.": () => immer(n => 3 * n < n),
+  "Große Zahlen haben immer mehr Teiler als kleine.": () => immer(n => teilerVon(n + 1).length > teilerVon(n).length), // prettier-ignore
+};
+const BEIDE = f => /^(ggT|kgV)\(([\d; ]+)\)$/.exec(f);
+const ggtKgv = s => {
+  const m = BEIDE(s);
+  return (m[1] == "ggT" ? groesster : kleinstes)(...m[2].split("; ").map(Number));
+};
+// Geschichten zu ggT und kgV durch Ausprobieren lösen
+const treffen = f => {
+  const N = f.match(/\d+/g).map(Number);
+  if (/Bretter/.test(f) || /Sträuße/.test(f) || /Tüten kann er/.test(f)) {
+    let n = 0;
+    for (let k = 1; k <= N[0]; k++) if (geht(N[0], k) && geht(N[1], k)) n = k;
+    return ["ggT", n, N];
+  }
+  if (!/Fähren|Würstchen gibt|Frosch/.test(f)) throw new Error("unbekannt: " + f);
+  let [x, y] = N;
+  while (x != y) x < y ? (x += N[0]) : (y += N[1]);
+  return ["kgV", x, N];
+};
 const PRUEFE = {
+  teiler: t => {
+    const f = glatt(t.f);
+    let m;
+    if (t.links) return t.a == (geht(t.rechts, t.links) ? "|" : "∤");
+    if ((m = /^Ist (\d+) ein Teiler von (\d+)\?$/.exec(f))) return jaNein(t, geht(m[2], m[1]));
+    if ((m = /^Ist (\d+) ein Vielfaches von (\d+)\?$/.exec(f))) return jaNein(t, geht(m[1], m[2]));
+    if ((m = /^Welche Zahl ist ein Teiler von (\d+)\?$/.exec(f))) return einzige(t, w => geht(m[1], w));
+    if ((m = /^Welche Zahl ist ein Vielfaches von (\d+)\?$/.exec(f))) return einzige(t, w => geht(w, m[1]));
+    if ((m = /^Wie heißt das (\S+) Vielfache von (\d+)\?$/.exec(f))) {
+      const n = ["erste", "zweite", "dritte", "vierte", "fünfte", "sechste", "siebte", "achte", "neunte"].indexOf(m[1]); // prettier-ignore
+      return n > 1 && t.a == von(3000).filter(x => geht(x, m[2]))[n];
+    }
+    if ((m = /^(\d+) ist ein Teiler von (\d+)\. Welcher Teiler/.exec(f))) return t.a * m[1] == m[2];
+    if (/^Welche Aussage stimmt/.test(f)) return einzige(t, w => AUSSAGE[w]());
+    if ((m = /größte Vielfache von (\d+), das kleiner als (\d+) ist/.exec(f)))
+      return t.a == von(m[2] - 1).filter(x => geht(x, m[1])).pop(); // prettier-ignore
+    m = /Vielfache von (\d+) liegen zwischen (\d+) und (\d+)/.exec(f);
+    return t.a == von(+m[3]).filter(x => x >= m[2] && geht(x, m[1])).length && !geht(m[2], m[1]) && !geht(m[3], m[1]); // prettier-ignore
+  },
+  teilermenge: t => {
+    const f = glatt(t.f);
+    let m;
+    if (t.b) {
+      const [, n, L] = /^T(\d+) = \{(.*)\}$/.exec(glatt(t.b));
+      return L.replace("?", t.a) == teilerVon(n).join("; ") && L.split("?").length == 2;
+    }
+    if ((m = /^Tippe alle Teiler von (\d+) an/.exec(f)))
+      return genau(t, d => geht(m[1], d)) && t.a.length == teilerVon(m[1]).length;
+    if ((m = /^Wie viele Teiler hat (\d+)\?$/.exec(f))) return t.a == teilerVon(m[1]).length;
+    if (/ungerade Anzahl/.test(f)) return einzige(t, w => teilerVon(w).length % 2 == 1);
+    m = /^Ich habe die Teiler (.*) und dazu nur noch mich selbst/.exec(f);
+    const passt = von(300).filter(n => teilerVon(n).slice(0, -1).join() == m[1].split(/, | und /).join());
+    return passt.length == 1 && t.a == passt[0];
+  },
+  endziffer: teilbarkeit,
+  quersumme: teilbarkeit,
+  tor: t => {
+    const f = glatt(t.f);
+    let m;
+    if ((m = /Tor mit der (\d+)\? Tippe alle an, die durch \1 teilbar sind/.exec(f)))
+      return t.w.length == 6 && genau(t, n => geht(n, m[1]));
+    m = /die durch (\d+) (teilbar sind, aber nicht|und) durch (\d+)( teilbar sind)?\.$/.exec(f);
+    return t.w.length == 6 && genau(t, n => geht(n, m[1]) && geht(n, m[3]) == (m[2] == "und"));
+  },
+  detektiv: t => {
+    const f = glatt(t.f);
+    if (!/behauptet/.test(f)) return teilbarkeit(t);
+    const s = /„(.*)“ Welche Zahl zeigt/.exec(f)[1];
+    const m = /^Ist eine Zahl durch (\d+)(?: und durch (\d+))? teilbar, dann auch durch (\d+)\.$/.exec(s);
+    const [wenn, dann] = m
+      ? [n => geht(n, m[1]) && (!m[2] || geht(n, m[2])), n => geht(n, m[3])]
+      : {
+          "Ist die Quersumme gerade, dann ist auch die Zahl gerade.": [n => geht(querVon(n), 2), n => geht(n, 2)],
+          "Endet eine Zahl auf 3, dann ist sie durch 3 teilbar.": [n => /3$/.test(n), n => geht(n, 3)],
+        }[s]; // prettier-ignore
+    return einzige(t, w => wenn(w) && !dann(w));
+  },
+  prim: t => {
+    const f = glatt(t.f);
+    let m;
+    if (/^Welche Zahl ist eine Primzahl/.test(f)) return einzige(t, w => SIEB[w]);
+    if (/Welche ist keine/.test(f)) return einzige(t, w => !SIEB[w]);
+    if ((m = /^(\d+) ist keine Primzahl.*kleinste Teiler/.exec(f)))
+      return !SIEB[m[1]] && t.a == teilerVon(m[1])[1];
+    if ((m = /^Ist (\d+) eine Primzahl/.exec(f))) return jaNein(t, SIEB[m[1]]);
+    if ((m = /nächste Primzahl nach (\d+)/.exec(f))) return t.a == SIEB.indexOf(true, +m[1] + 1);
+    if ((m = /Primzahlen liegen zwischen (\d+) und (\d+)/.exec(f)))
+      return t.a == SIEB.slice(+m[1] + 1, +m[2]).filter(Boolean).length;
+    m = /ergeben zusammen (\d+)/.exec(f);
+    for (let p = 2; ; p++) if (SIEB[p] && SIEB[m[1] - p]) return t.a == m[1] - p && p <= t.a;
+  },
+  primfaktoren: t => {
+    const f = glatt(t.f);
+    let m;
+    const faktoren = s => s.split(" · ").map(x => potenz(x.includes("^") ? x : x + "^1"));
+    const produkt = s => faktoren(s).reduce((a, b) => a * b);
+    if (t.art == "primsteine") {
+      let [n, k] = [t.a, 0];
+      for (const p of t.kette) for (; geht(n, p); n /= p) k++;
+      return n == 1 && k < 9 && k > 1 && t.kette.every(p => SIEB[p]) && f == `Zerleg ${t.a} in Primzahlen.`;
+    }
+    if (t.art == "zahlen") {
+      m = /: (\d+) = (.*)$/.exec(f);
+      const s = t.felder.reduce((s, [, n]) => s.replace("?", n), m[2]);
+      return produkt(s) == m[1] && m[2].match(/\d+(?=\^)/g).every((p, i) => SIEB[p] && t.felder[i][0] == `Exponent bei der ${p}`); // prettier-ignore
+    }
+    if ((m = /^Alle Rechnungen ergeben (\d+)/.exec(f)))
+      return t.w.every(w => produkt(w) == m[1]) && einzige(t, w => faktoren(w).every(p => SIEB[p]));
+    return t.a == produkt(/^Welche Zahl ist (.*)\?$/.exec(f)[1]);
+  },
+  gemeinsam: t => {
+    const f = glatt(t.f);
+    let m;
+    if ((m = /^Welche Zahl ist ein (Teiler|Vielfaches) von (\d+) und von (\d+)\?$/.exec(f)))
+      return einzige(t, w => [m[2], m[3]].every(n => (m[1] == "Teiler" ? geht(n, w) : geht(w, n))));
+    if ((m = /gemeinsamen Teiler von (\d+) und (\d+) an/.exec(f)))
+      return genau(t, d => geht(m[1], d) && geht(m[2], d)) && t.a.length == teilerVon(m[1]).filter(d => geht(m[2], d)).length; // prettier-ignore
+    if (
+      (m = /^(\d+) und (\d+) haben als gemeinsames Vielfaches zuerst die (\d+)\. Wie heißt das (\S+) /.exec(
+        f,
+      ))
+    ) {
+      const V = von(2000).filter(n => geht(n, m[1]) && geht(n, m[2]));
+      return V[0] == m[3] && t.a == V[["erste", "zweite", "dritte", "vierte"].indexOf(m[4])];
+    }
+    let P;
+    if ((m = /durch (\d+) und durch (\d+) teilbar und liege zwischen (\d+) und (\d+)/.exec(f)))
+      P = von(+m[4] - 1).filter(n => n > m[3] && geht(n, m[1]) && geht(n, m[2]));
+    else {
+      m = /^Ich teile (\d+) und (\d+) ohne Rest und bin größer als (\d+)/.exec(f);
+      P = von(+m[1]).filter(d => d > m[3] && geht(m[1], d) && geht(m[2], d));
+    }
+    return P.length == 1 && t.a == P[0];
+  },
+  "ggt-kgv": t => {
+    const s = /((?:ggT|kgV)\(.*?\))\?$/.exec(glatt(t.f))[1];
+    if (t.b) {
+      // Steht die Lösung auch wirklich in beiden Mengen?
+      const M = [...glatt(t.b).matchAll(/([TV])(\d+) = \{(.*?)\}/g)];
+      const N = BEIDE(s)[2].split("; ");
+      if (M.length != 2 || M.some((m, i) => m[2] != N[i] || m[1] != (/^g/.test(s) ? "T" : "V"))) return false;
+      if (!M.every(m => m[3].split("; ").includes(String(t.a)))) return false;
+      if (M.some(m => m[3].split("; ").some(x => x != "…" && (m[1] == "T" ? !geht(m[2], x) : !geht(x, m[2]))))) return false; // prettier-ignore
+    }
+    return t.a == ggtKgv(s);
+  },
+  "ggt-prim": t => {
+    const s = /((?:ggT|kgV)\(.*?\))\?$/.exec(glatt(t.f))[1];
+    const N = BEIDE(s)[2].split("; ").map(Number);
+    if (t.b) {
+      const Z = [...t.b.matchAll(/<p[^>]*>(.*?)<\/p>/g)].map(m => m[1]);
+      const gut = Z.every((z, i) => {
+        const P = /primstein/.test(z) ? [...z.matchAll(/class="ma-primstein p\d+">(\d+)</g)].map(m => +m[1]) : glatt(z).split(" = ")[1].split(" · ").map(x => potenz(x.includes("^") ? x : x + "^1")); // prettier-ignore
+        return P.reduce((a, b) => a * b) == N[i] && glatt(z).startsWith(String(N[i]));
+      });
+      if (!gut || Z.length != 2) return false;
+    }
+    return t.a == ggtKgv(s);
+  },
+  "ggt-sach": t => {
+    const f = glatt(t.f);
+    const N = (f.match(/\d+/g) || []).map(Number);
+    if (/dafür aus/.test(f)) {
+      const [was, , [a, b]] = treffen(f.replace(/ Was rechnest du dafür aus\?/, ""));
+      return t.w.map(glatt)[t.a] == `${was}(${a}; ${b})`;
+    }
+    if (/Fliesen/.test(f)) {
+      // Immer kleinere Fliesen probieren, bis eine in beide Richtungen aufgeht
+      let s = Math.min(...N);
+      while (!geht(N[0], s) || !geht(N[1], s)) s--;
+      return t.a == (N[0] / s) * (N[1] / s);
+    }
+    if (/Zahnrad/.test(f)) {
+      let n = 1;
+      while (!geht(n * N[0], N[1])) n++;
+      return t.a == n && N[0] < N[1];
+    }
+    if (/Bus/.test(f)) {
+      const [st, mi, a, b] = N;
+      let m = 1;
+      while (!geht(m, a) || !geht(m, b)) m++;
+      const uhr = x => `${Math.floor(x / 60)}:${String(x % 60).padStart(2, "0")} Uhr`;
+      return t.w[t.a] == uhr(st * 60 + mi + m);
+    }
+    return t.a == treffen(f)[1];
+  },
   "baum-lesen": t => {
     const f = glatt(t.f);
     let m;
@@ -1440,7 +1682,7 @@ for (const id of Object.keys(U)) {
         t.h,
         t.l,
         t.g,
-        t.b,
+        t.b && t.b.replace(/<\/p>/g, " | "),
         ...(t.w || []),
         ...(t.x || []).map(x => (typeof x[1] == "function" ? x[1](falsch) : x[1])),
       ];

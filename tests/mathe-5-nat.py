@@ -10,6 +10,7 @@ python3 tests/mathe-5-nat.py texte            keine Kachel, nur die Rechnungen i
 """
 
 import json
+import math
 import os
 import re
 import sys
@@ -145,6 +146,13 @@ ANTWORTE = """([falsch]) => {
   if (art == "hoch") {
     const [p, n] = t.a.split("^").map(Number);
     (t.basis ? [n + d] : t.exponent ? [p + d] : [p, n + d]).forEach((w, i) => (I[i].value = w));
+    pruefe();
+  }
+  // Steine antippen: Mit einem Fehler fehlt der letzte
+  if (art == "primsteine") {
+    while (!e.querySelector("[data-weg]").disabled) e.querySelector("[data-weg]").click();
+    const S = TEILER.zerlegt(t.a);
+    (falsch ? S.slice(0, -1) : S).forEach(p => e.querySelector(`[data-p="${p}"]`).click());
     pruefe();
   }
   if (art == "strahl") { e.griff.setze(falsch ? (t.a == t.s.bis ? t.s.von : t.s.bis) : t.a); pruefe(); }
@@ -1435,6 +1443,252 @@ def haende(h, s):
     h.zahl(45)
 
 
+# ---------- Teilland ----------
+def mehrfach(h, was, falsch, richtig):
+    """Mehrere antippen: erst mit einem Fehler, dann richtig"""
+    tippe = lambda L: [h.klick("[data-i]", i) for i in L]
+    tippe(falsch)
+    h.klick(".ma-ort button[type=submit]")
+    h.soll(h.g.locator(F + ".ma-hinweis.falsch").count() == 1, f"{was}: Fehler nicht gemeldet")
+    h.schau(f"{was} falsch")
+    tippe(set(falsch) ^ set(richtig))
+    h.klick(".ma-ort button[type=submit]")
+    h.schau(f"{was} richtig")
+
+
+def mangos(h, s):
+    for n in (1, 5, 2, 12, 7, 24, 23, 3, 8, 4):
+        h.klick(f"[data-n='{n}']")
+        t = h.text(".ma-echo")
+        h.soll(("geht auf" in t) == (24 % n == 0), f"{n} Mangos: {t}")
+        h.soll(h.g.locator(F + ".ma-mangokiste").count() == 24 // n, f"{n} Mangos: falsche Zahl der Kisten")
+        h.soll(h.g.locator(F + ".ma-mango").count() == 24, f"{n} Mangos: es sind nicht mehr 24")
+        h.soll(h.g.locator(F + ".ma-weiter").count() == 0, "zu früh fertig")
+        if n in (1, 5, 24, 23):
+            h.schau(f"{n} je Kiste")
+    h.klick("[data-n='6']")
+    h.schau("alle acht")
+    h.weiter()
+    wahl(h, "Partner", 2)
+    h.weiter()
+    mehrfach(h, "16", (0, 1, 3, 4, 5, 6), (0, 1, 3, 5, 6))
+    h.weiter()
+    mehrfach(h, "Vielfache", (0, 1, 2), (0, 1, 3, 4, 6))
+
+
+def nachtwache(h, s):
+    an = lambda: [i + 1 for i, k in enumerate(h.g.evaluate("s => [...document.querySelectorAll(s)].map(i => i.className)", F + ".ma-bullaugen i")) if k == "an"]
+    for m, soll in ((1, list(range(1, 21))), (2, list(range(1, 21, 2))), (3, [n for n in range(1, 21) if (n % 2 > 0) != (n % 3 == 0)])):
+        h.klick(".ma-einer")
+        h.soll(an() == soll, f"nach Matrose {m} brennen {an()}")
+    h.schau("drei Matrosen")
+    h.klick(".ma-rest")
+    h.soll(an() == [1, 4, 9, 16], f"am Ende brennen {an()}")
+    h.schau("alle Matrosen")
+    h.weiter()
+    wahl(h, "Quadratzahlen", 1)
+    h.weiter()
+    h.zahl(6)
+    h.schau("Schalter falsch")
+    h.zahl(5)
+
+
+def tore(h, s):
+    for n in (5, 12, 10, 25, 40, 100):
+        h.klick(f"[data-n='{n}']")
+        h.soll(("Kein Einlass" in h.text(".ma-echo")) == (n % 5 > 0), f"{n}: {h.text('.ma-echo')}")
+    h.schau("fünf gefunden")
+    h.klick("[data-n='75']")
+    h.soll(h.g.locator(F + ".ma-hunderter .ja").count() == 20, "Muster nicht ausgemalt")
+    h.schau("Muster")
+    h.weiter()
+    wahl(h, "Endziffer", 1)
+    h.weiter()
+    mehrfach(h, "Tor 2", (0, 1, 2), (0, 2, 4))
+    h.weiter()
+    wahl(h, "Gegenbeispiel", 0, 1)
+    h.weiter()
+    h.zahl(6)
+    h.schau("Hunderter falsch")
+    h.zahl(16)
+    h.schau("Hunderter richtig")
+    h.weiter()
+    mehrfach(h, "Tor 25", (0, 1, 2, 4), (0, 2, 4, 5))
+
+
+def vertauschen(h, s):
+    def lege(n):
+        for c in str(n):
+            h.klick(f"[data-d='{c}']")
+
+    for Z, geht in (((471, 714, 147), True), ((472, 724, 247), False)):
+        lege(Z[0])
+        h.soll(("Tor geht auf" in h.text(".ma-echo")) == geht, f"{Z[0]}: {h.text('.ma-echo')}")
+        lege(Z[0])
+        h.soll("schon gelegt" in h.text(".ma-echo"), "doppelte Zahl nicht gemeldet")
+        h.schau(f"{Z[0]} doppelt")
+        for n in Z[1:]:
+            h.soll(h.g.locator(F + ".ma-weiter").count() == 0, "zu früh fertig")
+            lege(n)
+        h.soll(h.g.locator(F + (".ma-torliste .ja" if geht else ".ma-torliste .nein")).count() == 3, "Liste am Tor stimmt nicht")
+        h.schau(f"{Z[0]} fertig")
+        h.weiter()
+    wahl(h, "Quersumme", 1)
+    h.weiter()
+    h.schau("Kisten und Beutel")
+    for i in (0, 1, 2, 4, 3):
+        h.klick("[data-w]", i)
+    h.soll(h.g.locator(F + ".ma-perle").count() == 9, "falscher Haufen")
+    h.soll("99" in h.text(".ma-packung") and "9" in h.text(".ma-packung"), "Kisten nicht neu beschriftet")
+    h.zahl(5)
+    h.schau("Haufen falsch")
+    h.zahl(9)
+    h.schau("Haufen richtig")
+    h.weiter()
+    mehrfach(h, "Tor 6", (0, 2, 3), (0, 3, 5))
+
+
+def gedanken(h, s):
+    h.schau("Anleitung")
+    h.weiter()
+    h.klick(".ma-ort button[type=submit]")
+    h.soll("Vermutung" in h.text(".ma-echo"), "leeres Feld nicht gemeldet")
+    h.zahl(7)  # 582 - 258 = 324, die 2 ist gestrichen
+    h.soll("die 2 durchgestrichen" in h.text(".ma-sprech"), f"falsch geraten: {h.text('.ma-sprech')}")
+    h.schau("geraten")
+    h.weiter()
+    h.zahl(2)
+    h.schau("Ziffer falsch")
+    h.zahl(7)
+
+
+def sieb(h, s):
+    for n in (4, 2, 3, 12, 5, 7, 9, 11):
+        h.klick(f"[data-n='{n}']")
+        h.soll(("nur eine einzige Reihe" in h.text(".ma-echo")) == (n in (2, 3, 5, 7, 11)), f"{n}: {h.text('.ma-echo')}")
+        h.soll(h.g.locator(F + ".ma-mango").count() == n, f"{n}: falsche Zahl der Mangos")
+        if n in (12, 11):
+            h.schau(f"{n} Mangos")
+    h.klick("[data-n='13']")
+    h.schau("13 Mangos")
+    h.weiter()
+    h.klick("[data-n='9']")
+    h.soll("kleinere Zahl frei" in h.text(".ma-echo"), "9 vor 2 nicht gemeldet")
+    h.klick("[data-n='2']")
+    h.klick("[data-n='5']")
+    h.soll("kleinere Zahl frei" in h.text(".ma-echo"), "5 vor 3 nicht gemeldet")
+    h.schau("5 vor 3")
+    for n in (3, 5, 7):
+        h.klick(f"[data-n='{n}']")
+    netz = [int(x) for x in h.g.evaluate("s => [...document.querySelectorAll(s)].map(k => k.dataset.n)", F + ".ma-hunderter .prim")]
+    soll = [n for n in range(2, 101) if all(n % d for d in range(2, n))]
+    h.soll(netz == soll, f"im Netz sind {netz}")
+    h.schau("Netz voll")
+    h.weiter()
+    wahl(h, "Eins", 1)
+    h.weiter()
+    stein = lambda p: h.klick(f"[data-p='{p}']")
+    h.klick(".ma-ort button[type=submit]")
+    h.soll("Tippe unten" in h.text(".ma-echo"), "leerer Bau nicht gemeldet")
+    for p, text in ((2, "Wie oft passt das"), (3, "kein Teiler")):
+        stein(p)
+        h.klick(".ma-ort button[type=submit]")
+        h.soll(text in h.text(".ma-echo"), f"Bau mit {p}: {h.text('.ma-echo')}")
+        h.schau(f"Bau mit {p}")
+    h.klick("[data-weg]")
+    stein(5)
+    stein(2)
+    h.klick(".ma-ort button[type=submit]")
+
+
+def tuerme(h, s):
+    def zeit(t):
+        h.g.evaluate("([s, t]) => { const r = document.querySelector(s); r.value = t; r.dispatchEvent(new Event('input', { bubbles: true })); }", [F + "input[type=range]", t])
+
+    h.schau("Sekunde 0")
+    zeit(18)
+    h.soll(h.g.locator(F + ".ma-tuerme .m0 circle").count() == 4 and h.g.locator(F + ".ma-tuerme .m1 circle").count() == 3, "Punkte unter den Türmen falsch")
+    h.soll(h.g.locator(F + ".ma-tuerme .an").count() == 1, "bei 18 blinkt nur der rote Turm")
+    h.schau("Sekunde 18")
+    zeit(48)
+    h.soll("das erste Mal" in h.text(".ma-echo") and h.g.locator(F + ".ma-weiter").count() == 0, "48 zählt als erstes Mal")
+    h.schau("Sekunde 48")
+    zeit(24)
+    h.schau("Sekunde 24")
+    h.weiter()
+    h.zahl(32)
+    h.schau("nächstes Mal falsch")
+    h.zahl(48)
+    h.weiter()
+    for n, text in ((5, "von beiden Seilen"), (9, "Vom 24-m-Seil bleiben 6 m"), (3, "auch länger")):
+        h.klick(f"[data-n='{n}']")
+        h.soll(text in h.text(".ma-echo"), f"{n} m: {h.text('.ma-echo')}")
+        h.schau(f"{n} m")
+    h.soll(h.g.locator(F + ".ma-weiter").count() == 0, "zu früh fertig")
+    h.klick("[data-n='6']")
+    h.schau("6 m")
+    h.weiter()
+    wahl(h, "Behauptung", 2)
+
+
+def bausteine(h, s):
+    oben = lambda i: h.klick("button[data-p]", i)
+    h.schau("Anfang")
+    oben(2)
+    oben(3)
+    h.soll("keine 3 mehr frei" in h.text(".ma-echo"), "zweite 3 nicht gemeldet")
+    h.schau("zweite 3")
+    oben(0)
+    h.soll(h.g.locator(F + ".ma-beide .ma-primstein").count() == 2, "gemeinsame Steine fehlen")
+    oben(1)
+    h.zahl(7)
+    h.schau("ggT falsch")
+    h.zahl(12)
+    h.schau("ggT richtig")
+    h.weiter()
+    p = lambda *L: [h.klick(f".ma-primwahl [data-p='{x}']") for x in L]
+    p(2, 2, 3, 3)
+    h.soll(h.g.locator(F + ".drin").count() == 1, "36 steckt nicht drin")
+    p(3, 5)
+    h.soll("zu viel" in h.text(".ma-echo") and h.g.locator(F + ".ma-weiter").count() == 0, "überflüssiger Stein nicht gemeldet")
+    h.schau("zu viele Steine")
+    h.klick("[data-weg]")
+    h.klick("[data-weg]")
+    p(5)
+    h.soll("180" in h.text(".ma-primbau"), "180 nicht gebaut")
+    h.schau("180 gebaut")
+    h.weiter()
+    h.zahl(96)
+    h.schau("kgV falsch")
+    h.zahl(24)
+
+
+def schatz(h, s):
+    for n in (1, 2, 45):
+        h.klick(f"[data-n='{n}']")
+    h.klick("[data-n='2']")
+    h.soll(h.g.locator(F + ".ma-hunderter .weg").count() == 2, "Streichen geht nicht")
+    h.zahl(15)
+    h.schau("Feld falsch")
+    h.zahl(75)
+    h.soll(h.g.locator(F + ".ma-hunderter .prim").count() == 1, "Feld 75 nicht markiert")
+    h.schau("Feld gefunden")
+    h.weiter()
+    h.zahl(6, 6, 9, 3)
+    h.schau("Schloss falsch")
+    h.zahl(6, 8, 9, 3)
+    h.schau("Schloss richtig")
+    h.weiter()
+    for _ in range(2):
+        h.klick(".ma-wenden")
+    h.schau("Zettel")
+    for _ in range(2):
+        h.klick(".ma-wenden")
+    h.schau("unendlich")
+    h.weiter()
+    mehrfach(h, "Taler", (0, 1, 5), (0, 1, 2, 3, 4, 8, 9))
+
+
 def ordnen(h, s):
     """Diese Art gehört zu js/lernen/stunde.js: jede Zeile antippen, dann prüfen"""
     h.schau("Anfang")
@@ -1653,6 +1907,12 @@ def rechnungen(h, K):
         for a, d, q, r in re.findall(r"(\d+) : (\d+) = (\d+) Rest (\d+)", t):
             h.soll(divmod(int(a), int(d)) == (int(q), int(r)), f"{a} : {d} = {q} Rest {r} stimmt nicht")
         t = re.sub(r"\d+ : \d+ = \d+ Rest \d+", "", t)
+        # ggT(45; 75) = 3 · 5 = 15: am Ende steht das Ergebnis, der Rest wird unten nachgerechnet
+        for was, N, w in re.findall(r"(ggT|kgV)\(([\d;\s]+)\) = (?:[\d ·]+ = )?(\d+)(?![\d ]*[·:+−])", t):
+            soll = (math.gcd if was == "ggT" else math.lcm)(*map(int, N.split(";")))
+            n += 1
+            h.soll(soll == int(w), f"{was}({N}) = {w} stimmt nicht")
+        t = re.sub(r"(ggT|kgV)\([\d;\s]+\)(?: = (?=\d))?", "", t)
         for m in kette_.findall(t):
             klar = m.replace("\u202f", "").replace("−", "-").replace("·", "*").replace(":", "/").replace("[", "(").replace("]", ")").replace("^", "**")
             W = {eval(x) for x in klar.split(" = ")}

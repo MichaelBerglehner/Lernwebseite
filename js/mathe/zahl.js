@@ -90,7 +90,7 @@ const MZ = (() => {
     ["Bio", "Billionen"],
   ];
 
-  // Was beim Umbrechen zusammenbleibt: große Zahlen wie 15 000, Zahl und Einheit wie 100 €, 3-mal, das Gleichheitszeichen
+  // Was beim Umbrechen zusammenbleibt: große Zahlen wie 15 000, Zahl und Einheit wie 100 €, 3-mal, ggT(12; 18), das Gleichheitszeichen
   // mit der Zahl dahinter und kurze Rechnungen wie 4 · 17 · 25, auch mit Hochzahlen. Längere Rechnungen dürfen umbrechen.
   // In der Frage ist mehr Platz: bis = 20. Solange gesucht wird, stehen \ue000 und \ue001 für <sup> und </sup>.
   const ZAHL = "[([]*\\d[\\d\u00a0]*(?:\ue000\\d+\ue001|[)\\]])*";
@@ -108,6 +108,7 @@ const MZ = (() => {
               )
               .replace(/([\d\ue001]) (?=(?:€|km|cm|m|kg|g|l|Uhr)(?![\wäöü]))/g, "$1\u00a0")
               .replace(/= (?=[\d([?])/g, "=\u00a0")
+              .replace(/(?:ggT|kgV)\([\d; ]+\)/g, t => t.replace(/ /g, "\u00a0"))
               .replace(/\d+-mal/g, '<span class="ma-fest">$&</span>'),
       )
       .replace(/\ue000(\d+)\ue001/g, "<sup>$1</sup>");

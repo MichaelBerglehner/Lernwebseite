@@ -24,7 +24,6 @@
 {
   const B = "bilder/mathe/";
   const { zwei, R, hoelzer } = SYSTEME;
-  const KANAL = "Lernen - Leicht gemacht";
 
   // Die Videos der Playlist „Mathematik 5. Klasse (Lehrplan Plus)“: [Name, Nummer bei YouTube, Länge]
   const V = {
@@ -55,27 +54,6 @@
     ggt2: ["9.6 ggT und kgV mit Primfaktorzerlegung", "ml9QEiz0NaI", "3:54"],
   };
 
-  // Kachel, an der noch gebaut wird. Ein Video gibt es oft schon, manchmal auch eine erste Aufgabe.
-  const baustelle = (titel, zeichen, std, filme = [], aufgaben) => ({
-    titel,
-    zeichen,
-    ohne: true,
-    lehrer: { std },
-    start: "An dieser Kachel wird noch gebaut. Das Video dazu kannst du schon ansehen.",
-    schritte: filme.length
-      ? [
-          {
-            art: "film",
-            titel: filme.length > 1 ? "Die Videos" : "Das Video",
-            min: 5 * filme.length,
-            filme,
-            von: KANAL,
-          },
-          ...(aufgaben ? [{ art: "aufgaben", titel: "Probier es gleich aus", aufgaben }] : []),
-        ]
-      : [],
-  });
-
   // Stellenwerttafel mit Dreierpäckchen für den Hefteintrag. z hat zwölf Zeichen, _ bleibt leer.
   const dreier = z =>
     `<table class="ma-tafel dreier"><thead><tr>${["Milliarden", "Millionen", "Tausender", "Einer"].map(n => `<th colspan="3" scope="colgroup">${n}</th>`).join("")}</tr><tr>${[..."HZEHZEHZEHZE"].map(n => `<th scope="col">${n}</th>`).join("")}</tr></thead><tbody><tr>${[...z].map(c => `<td>${c == "_" ? "" : c}</td>`).join("")}</tr></tbody></table>`;
@@ -86,9 +64,6 @@
       .map(n => `<th scope="col">${n}</th>`)
       .join("")}</tr></thead><tbody><tr>${[...z].map(c => `<td>${c}</td>`).join("")}</tr></tbody></table>`;
   const ZEICHEN = `<table class="ma-tafel ma-zeichen"><thead><tr>${[..."IVXLCDM"].map((c, i) => `<th scope="col"><b class="${i % 2 ? "fg" : "fb"}">${c}</b></th>`).join("")}</tr></thead><tbody><tr>${[..."IVXLCDM"].map(c => `<td>${SYSTEME.WERT[c]}</td>`).join("")}</tr></tbody></table>`;
-
-  const ANKER =
-    '<svg viewBox="0 0 64 66" aria-hidden="true"><g fill="none" stroke="#11181b" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"><circle cx="32" cy="10" r="6"/><path d="M32 17V60M21 27H43M7 38Q9 60 32 60T57 38M3 45L7 37L16 42M61 45L57 37L48 42"/></g></svg>';
 
   const LOS = "Jede Aufgabe kommt einmal dran. Nach einem Fehler siehst du gleich, wie es geht.";
   const STERNE =
@@ -5586,13 +5561,755 @@
       },
 
       /* ================= 7 Teilland: Teilbarkeit ================= */
-      baustelle("7.1 Teiler und Vielfache", "24 : 6", 1, [V.teiler]),
-      baustelle("7.2 Teilbar durch 2, 5, 10, 4 und 25", "… 0", 1, [V.teilbar]),
-      baustelle("7.3 Teilbar durch 3, 9 und 6", "1 + 2 + 3", 1, [V.teilbar3]),
-      baustelle("7.4 Primzahlen", "2, 3, 5, 7", 1, [V.prim]),
-      baustelle("7.5 ggT und kgV", "ggT, kgV", 1, [V.ggt]),
-      baustelle("7.6 ggT und kgV mit Primfaktoren", "2 · 2 · 3", 1, [V.ggt2]),
-      baustelle("7.7 Ankerplatz: die Schatzkarte", ANKER, 1),
+      {
+        titel: "7.1 Teiler und Vielfache",
+        ohne: true,
+        bild: B + "nat-35.svg",
+        start:
+          "Teilland besteht aus drei Stücken, die genau zusammenpassen. Hier wird alles geteilt, aber bitte gerecht! Am Strand liegt schon der Proviant: 24 reife Mangos. Ham Ster will sie in Kisten packen, und in jeder Kiste sollen gleich viele sein.",
+        material: "Papier und Stift",
+        lehrer: { heft: "S. 60 und 61, Nr. 1, 3 und 4" },
+        schritte: [
+          {
+            art: "warm",
+            titel: "Fünf schnelle Aufgaben",
+            min: 5,
+            info: LOS,
+            aus: [["geteilt"], ["geteilt"], ["mal"], ["rest", 0], ["umkehr-mal", 0], ["quadrat-suche", 0]],
+          },
+          { art: "entdecken", was: "mangos", titel: "Mangos für die Reise", min: 13, info: RATE },
+          {
+            art: "heftseite",
+            titel: "Für deinen Hefter",
+            min: 7,
+            info: HEFTER,
+            ueber: "Teiler und Vielfache",
+            zeilen: [
+              {
+                kasten: [
+                  "24 : 6 = 4 geht [[ohne Rest|mit Rest]] auf. Deshalb gilt:",
+                  "6 ist ein {b:Teiler} von 24. Kurz: 6 | 24",
+                  "24 ist ein {g:Vielfaches} von [[6|48]].",
+                ],
+              },
+              {
+                bsp: [
+                  "Teiler von 12: T<sub>12</sub> = {1; 2; 3; 4; [[6|8]]; 12}",
+                  "Vielfache von 12: V<sub>12</sub> = {12; 24; [[36|32]]; 48; …}",
+                  "5 ist kein Teiler von 12: 5 ∤ 12",
+                ],
+              },
+            ],
+          },
+          { art: "training", was: "teiler", titel: "Teiler oder Vielfaches?", min: 9, info: STERNE },
+          {
+            art: "training",
+            was: "teilermenge",
+            titel: "Alle Teiler finden",
+            min: 10,
+            info: "Denk an Dekas Trick: Jeder Teiler bringt einen Partner mit.",
+          },
+          {
+            art: "kino",
+            titel: "Teiler und Vielfache",
+            min: 5,
+            zusatz: NOCHMAL,
+            info: "Was ist der Unterschied zwischen einem Teiler und einem Vielfachen?",
+            film: V.teiler,
+          },
+          {
+            art: "entdecken",
+            was: "nachtwache",
+            titel: "Die Nachtwache",
+            min: 7,
+            zusatz: "Für Schnelle",
+            info: "Rate zuerst: Welche Lampen brennen am Ende noch?",
+          },
+          {
+            art: "blatt",
+            wort: "Rechne auf Papier",
+            titel: "Gerecht geteilt",
+            zusatz: "Hausaufgabe",
+            hilfe: [
+              "Zu a): Fang mit 1 und 30 an und schreib immer beide Partner auf.",
+              "Zu e): Beide Zahlen sind durch 6 teilbar.",
+            ],
+            text: [
+              "<b>a)</b> Schreibe alle Teiler von 30 auf.",
+              "<b>b)</b> Schreibe alle Teiler von 25 auf. Warum sind es ungerade viele?",
+              "<b>c)</b> Schreibe die ersten fünf Vielfachen von 12 auf.",
+              "<b>d)</b> In der 5b sind 28 Kinder. Wie viele Kinder können in einer Gruppe sein, damit alle Gruppen gleich groß sind?",
+              "<b>e)</b> Welche beiden Zahlen unter 20 haben die meisten Teiler?",
+            ],
+            kontrolle: { frage: "Zähle alle Teiler aus a) zusammen:", code: "72" },
+            loesung:
+              "<p><b>a)</b> 1, 2, 3, 5, 6, 10, 15 und 30</p><p><b>b)</b> 1, 5 und 25. Die 5 ist ihr eigener Partner.</p><p><b>c)</b> 12, 24, 36, 48 und 60 <b>d)</b> 2, 4, 7 oder 14 Kinder</p><p><b>e)</b> 12 und 18, beide haben sechs Teiler.</p>",
+          },
+        ],
+      },
+
+      {
+        titel: "7.2 Teilbar durch 2, 5, 10, 4 und 25",
+        ohne: true,
+        eintrag: 37, // Alle Teilbarkeitsregeln stehen in einem Hefteintrag bei 7.3
+        bild: B + "nat-36.svg",
+        start:
+          "Jedes Hafentor auf Teilland hat eine Nummer, und die Regel ist streng: Durch darf nur, wer sich durch diese Nummer teilen lässt. Vor dem ersten Tor steht schon eine lange Schlange aus Zahlen. Alba soll die Wache übernehmen.",
+        material: "Papier und Stift",
+        lehrer: { heft: "S. 62, Nr. 7" },
+        schritte: [
+          {
+            art: "warm",
+            titel: "Fünf schnelle Aufgaben",
+            min: 5,
+            info: LOS,
+            aus: [["teiler", 0], ["teiler", 1], ["teilermenge", 0], ["geteilt"], ["mal"], ["rest", 0]],
+          },
+          {
+            art: "entdecken",
+            was: "tore",
+            titel: "Wache am Hafentor",
+            min: 14,
+            info: "Finde zu jedem Tor einen Trick, mit dem du nicht mehr rechnen musst.",
+          },
+          { art: "training", was: "endziffer", titel: "Die letzten Ziffern", min: 10, info: STERNE },
+          {
+            art: "training",
+            was: "tor",
+            titel: "Wer darf durchs Tor?",
+            min: 11,
+            info: "Hier können mehrere Zahlen passen. Tippe alle an, bevor du prüfst.",
+          },
+          {
+            art: "kino",
+            titel: "Teilbar durch 2, 5, 10, 4 und 25",
+            min: 6,
+            zusatz: NOCHMAL,
+            info: "Bei welchen Zahlen reicht die letzte Ziffer, bei welchen brauchst du die letzten beiden?",
+            film: V.teilbar,
+          },
+          {
+            art: "entdecken",
+            was: "kette",
+            titel: "Ist das ein Schaltjahr?",
+            min: 7,
+            zusatz: "Für Schnelle",
+            info: "Ob es einen 29. Februar gibt, verraten dir die letzten beiden Ziffern der Jahreszahl.",
+            wer: "alba",
+            sagt: "Ist die Jahreszahl <b>durch 4 teilbar</b>, dann hat das Jahr 366 Tage statt 365. Der Extratag ist der 29. Februar.",
+            kette: [
+              {
+                f: "Welches Jahr ist ein Schaltjahr?",
+                w: [2030, 2032, 2034, 2038],
+                kurz: true,
+                a: 1,
+                h: "Teile nur die letzten beiden Ziffern durch 4.",
+                l: "32 : 4 = 8, also ist auch 2032 durch 4 teilbar.",
+              },
+              {
+                sagt: [
+                  "deka",
+                  "Es gibt aber eine Ausnahme: Endet das Jahr auf <b>00</b>, dann muss es sogar <b>durch 400</b> teilbar sein.",
+                ],
+                f: "In welchem dieser Jahre gab es trotzdem einen 29. Februar?",
+                w: [1700, 1800, 1900, 2000],
+                kurz: true,
+                a: 3,
+                h: "Zähl in 400er-Schritten: 400, 800, 1200 …",
+                l: "2000 : 400 = 5, das geht auf. Bei den anderen bleibt ein Rest.",
+              },
+              {
+                f: "Wie viele Schaltjahre gibt es von 2001 bis 2100?",
+                a: 24,
+                h: "Das erste ist 2004. Wie oft passt die 4 in die 100? Und was ist mit dem Jahr 2100?",
+                x: [[25, "Fast! Schau dir das Jahr 2100 noch einmal an. Ist es durch 400 teilbar?"]],
+                l: "Durch 4 teilbar sind 25 Jahre. 2100 zählt aber nicht mit, also sind es 24.",
+              },
+            ],
+            ende: [
+              "alba",
+              "Die Erde braucht für ihre Runde um die Sonne ungefähr <b>365 Tage und 6 Stunden</b>. In vier Jahren kommt so fast genau ein ganzer Tag zusammen.",
+            ],
+          },
+          {
+            art: "blatt",
+            wort: "Rechne auf Papier",
+            titel: "Auf die letzten Ziffern kommt es an",
+            zusatz: "Hausaufgabe",
+            hilfe: [
+              "Zu a) und b): Decke alles bis auf die letzten beiden Ziffern zu.",
+              "Zu c): Was haben 4 und 25 mit der 100 zu tun?",
+            ],
+            text: [
+              "<b>a)</b> Schreib die Zahlen ab und kreise alle ein, die durch 4 teilbar sind: 316, 522, 1740, 2086, 7154, 9000",
+              "<b>b)</b> Setze die kleinste passende Ziffer ein, sodass die Zahl durch 25 teilbar ist: 4▢5 und 83▢0",
+              "<b>c)</b> Finde eine fünfstellige Zahl, die durch 4 und durch 25 teilbar ist.",
+              "<b>d)</b> Bist du in einem Schaltjahr geboren? Und wer aus deiner Familie? Schreib die Jahreszahlen auf und prüfe sie.",
+            ],
+            kontrolle: { frage: "Zähle die eingekreisten Zahlen aus a) zusammen:", code: "11056" },
+            loesung:
+              "<p><b>a)</b> 316, 1740 und 9000, denn 16, 40 und 00 sind durch 4 teilbar.</p><p><b>b)</b> 425 und 8300</p><p><b>c)</b> Jede Zahl, die auf 00 endet, zum Beispiel 12 300.</p><p><b>d)</b> Teile die letzten beiden Ziffern der Jahreszahl durch 4.</p>",
+          },
+        ],
+      },
+
+      {
+        titel: "7.3 Teilbar durch 3, 9 und 6",
+        ohne: true,
+        bild: B + "nat-37.svg",
+        start:
+          "Am nächsten Tor steht eine 3. „Ganz leicht“, sagt Ham Ster, „ich schaue einfach auf die letzte Ziffer.“ Aber 13 passt nicht, 23 auch nicht, und 12 kommt durch. Jetzt ist er verwirrt. Zum Glück hat er noch ein paar Ziffernkarten in der Schürze.",
+        material: "Papier und Stift",
+        lehrer: { heft: "S. 60 und 62, Nr. 7, 8 und 10" },
+        schritte: [
+          {
+            art: "warm",
+            titel: "Fünf schnelle Aufgaben",
+            min: 5,
+            info: LOS,
+            aus: [["endziffer", 0], ["endziffer", 1], ["teiler", 0], ["teiler", 1], ["mal"], ["geteilt"]],
+          },
+          { art: "entdecken", was: "vertauschen", titel: "Ziffern vertauschen", min: 13, info: RATE },
+          {
+            art: "heftseite",
+            titel: "Für deinen Hefter",
+            min: 8,
+            info: HEFTER,
+            ueber: "Teilbarkeitsregeln",
+            zeilen: [
+              {
+                kasten: [
+                  "durch {b:2}: Die letzte Ziffer ist 0, 2, 4, 6 oder 8.",
+                  "durch {b:5}: Die letzte Ziffer ist [[0 oder 5|nur 5]]. Durch {b:10}: Sie ist 0.",
+                  "durch {g:4} oder {g:25}: Prüfe nur die [[letzten beiden|ersten beiden]] Ziffern.",
+                  "durch {p:3} oder {p:9}: Prüfe nur die [[Quersumme|letzte Ziffer]].",
+                  "durch {p:6}: Die Zahl ist durch 2 [[und|oder]] durch 3 teilbar.",
+                ],
+              },
+              {
+                bsp: [
+                  "5436 ist durch 4 teilbar, denn 36 : 4 = 9.",
+                  "5436 ist durch 9 teilbar, denn 5 + 4 + 3 + 6 = [[18|19]].",
+                ],
+              },
+            ],
+          },
+          { art: "training", was: "quersumme", titel: "Die Quersumme entscheidet", min: 9, info: STERNE },
+          {
+            art: "training",
+            was: "detektiv",
+            titel: "Teilerdetektive",
+            min: 9,
+            info: "Jetzt brauchst du alle Regeln auf einmal.",
+          },
+          {
+            art: "kino",
+            titel: "Teilbar durch 3, 6 und 9",
+            min: 4,
+            zusatz: NOCHMAL,
+            info: "Warum reicht es bei der 6 nicht, nur die Quersumme anzuschauen?",
+            film: V.teilbar3,
+          },
+          {
+            art: "entdecken",
+            was: "gedanken",
+            titel: "Alba liest Gedanken",
+            min: 7,
+            zusatz: "Für Schnelle",
+            info: "Ein Zaubertrick, den du heute Abend selbst vorführen kannst.",
+          },
+          {
+            art: "blatt",
+            wort: "Rechne auf Papier",
+            titel: "Quersummen überall",
+            zusatz: "Hausaufgabe",
+            hilfe: [
+              "Zu b): Wie viel fehlt bis zur nächsten Zahl aus der Neunerreihe?",
+              "Zu c): Ändert sich die Quersumme, wenn du die Karten vertauschst? Worauf musst du also noch achten?",
+            ],
+            text: [
+              "<b>a)</b> Welche Zahlen sind durch 3 teilbar, welche sogar durch 9? 417, 738, 1005, 2232, 5081",
+              "<b>b)</b> Setze eine Ziffer ein, sodass die Zahl durch 9 teilbar ist: 62▢, 4▢7 und ▢35",
+              "<b>c)</b> Lege aus den Ziffern 1, 2, 4 und 5 die größte vierstellige Zahl, die durch 6 teilbar ist.",
+              "<b>d)</b> Such zu Hause drei große Zahlen, zum Beispiel auf Verpackungen. Sind sie durch 3 teilbar?",
+            ],
+            kontrolle: {
+              frage: "Zähle die drei Ziffern aus b) und deine Zahl aus c) zusammen:",
+              code: "5421",
+            },
+            loesung:
+              "<p><b>a)</b> durch 3: 417, 738, 1005 und 2232, davon durch 9: 738 und 2232</p><p><b>b)</b> 621, 477 und 135</p><p><b>c)</b> 5412. Die Quersumme 12 passt immer, und am Ende muss eine gerade Ziffer stehen.</p><p><b>d)</b> Rechne jedes Mal die Quersumme aus.</p>",
+          },
+        ],
+      },
+
+      {
+        titel: "7.4 Primzahlen",
+        ohne: true,
+        bild: B + "nat-38.svg",
+        start:
+          "Ham Ster legt die Mangos zum Trocknen aus, immer schön ordentlich in gleich langen Reihen. Bei 12 Mangos hat er viele Möglichkeiten. Bei 13 klappt es einfach nicht, da bleibt nur eine einzige lange Schlange. Was ist denn mit der 13 los?",
+        material: "Papier und Stift",
+        lehrer: { heft: "S. 60 und 63, Nr. 1" },
+        schritte: [
+          {
+            art: "warm",
+            titel: "Fünf schnelle Aufgaben",
+            min: 4,
+            info: LOS,
+            aus: [["quersumme", 0], ["endziffer", 0], ["endziffer", 1], ["teilermenge", 0], ["mal"]],
+          },
+          { art: "entdecken", was: "sieb", titel: "Primzahlen fischen", min: 14, info: RATE },
+          {
+            art: "heftseite",
+            titel: "Für deinen Hefter",
+            min: 8,
+            info: HEFTER,
+            ueber: "Primzahlen",
+            zeilen: [
+              {
+                kasten: [
+                  "Eine {b:Primzahl} hat genau [[zwei|drei]] Teiler: die 1 und sich selbst.",
+                  "Die 1 ist [[keine|eine]] Primzahl. Die 2 ist die einzige gerade Primzahl.",
+                  "Jede andere Zahl kannst du in {g:Primfaktoren} zerlegen.",
+                ],
+              },
+              {
+                bsp: [
+                  "Primzahlen bis 30: 2, 3, 5, 7, 11, 13, 17, [[19|21]], 23, 29",
+                  "60 = 6 · 10 = 2 · 3 · [[2 · 5|10]] = 2² · 3 · 5",
+                ],
+              },
+            ],
+          },
+          { art: "training", was: "prim", titel: "Primzahl oder nicht?", min: 9, info: STERNE },
+          {
+            art: "training",
+            was: "primfaktoren",
+            titel: "In Primzahlen zerlegen",
+            min: 10,
+            info: "Fang mit zwei Faktoren an, die du gleich siehst. Dann zerlegst du weiter.",
+          },
+          {
+            art: "kino",
+            titel: "Primzahlen",
+            min: 7,
+            zusatz: NOCHMAL,
+            info: "Welche Zahlen bis 20 sind Primzahlen? Schreib sie beim Ansehen mit.",
+            film: V.prim,
+          },
+          {
+            art: "entdecken",
+            was: "kette",
+            titel: "Gibt es eine größte Primzahl?",
+            min: 8,
+            zusatz: "Für Schnelle",
+            info: "Diese Frage hat schon vor mehr als 2000 Jahren jemand beantwortet.",
+            wer: "ham",
+            sagt: "Ich kenne nur zwei Primzahlen, die <b>2 und die 3</b>. Mehr gibt es bestimmt nicht!",
+            kette: [
+              {
+                f: "Nimm Ham Sters Primzahlen mal und zähl 1 dazu: Was ist 2 · 3 + 1?",
+                a: 7,
+                h: "Punkt vor Strich!",
+                l: "2 · 3 + 1 = 7",
+                dann: ["deka", "Die 7 ist auch eine Primzahl, und sie stand nicht auf seiner Liste!"],
+              },
+              {
+                sagt: [
+                  "ham",
+                  "Na gut, dann kenne ich jetzt <b>2, 3, 5 und 7</b>. Aber das sind nun wirklich alle!",
+                ],
+                f: "Mach es noch einmal: Was ist 2 · 3 · 5 · 7 + 1?",
+                a: 211,
+                h: "2 · 3 · 5 = 30, und das mal 7.",
+                l: "210 + 1 = 211",
+              },
+              {
+                f: "Welcher Rest bleibt, wenn du 211 durch 2, durch 3, durch 5 oder durch 7 teilst?",
+                w: ["immer 1", "immer 0", "jedes Mal ein anderer"],
+                kurz: true,
+                a: 0,
+                h: "210 ist durch alle vier teilbar. 211 ist um 1 größer.",
+                l: "210 geht jedes Mal auf, also bleibt von 211 immer 1 übrig.",
+                dann: [
+                  "deka-denkt",
+                  "Dann steckt in 211 keine von Ham Sters Primzahlen. Es muss also noch <b>eine andere</b> geben!",
+                ],
+              },
+            ],
+            ende: [
+              "alba",
+              "Das klappt bei <b>jeder</b> Liste, egal wie lang sie ist. Es gibt also unendlich viele Primzahlen. Die größte, die man bis 2026 gefunden hat, hat mehr als <b>41 Millionen Ziffern</b>!",
+            ],
+          },
+          {
+            art: "blatt",
+            wort: "Rechne auf Papier",
+            titel: "Zwillinge gesucht",
+            zusatz: "Hausaufgabe",
+            hilfe: [
+              "Zu a): Streich die 1 und alle Vielfachen von 2, 3, 5 und 7. Nur diese vier Zahlen selbst bleiben stehen.",
+              "Zu c): Es sind sechs Paare.",
+            ],
+            text: [
+              "<b>a)</b> Schreibe alle Primzahlen bis 50 auf.",
+              "<b>b)</b> Zerlege in Primfaktoren: 42, 80 und 99",
+              "<b>c)</b> 11 und 13 sind Primzahlzwillinge: Sie unterscheiden sich nur um 2. Finde alle Zwillinge bis 50.",
+              "<b>d)</b> Warum gibt es außer der 2 keine gerade Primzahl?",
+            ],
+            kontrolle: { frage: "Zähle alle Primzahlen zwischen 30 und 50 zusammen:", code: "199" },
+            loesung:
+              "<p><b>a)</b> 2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43 und 47</p><p><b>b)</b> 42 = 2 · 3 · 7, 80 = 2 · 2 · 2 · 2 · 5 und 99 = 3 · 3 · 11</p><p><b>c)</b> 3 und 5, 5 und 7, 11 und 13, 17 und 19, 29 und 31, 41 und 43</p><p><b>d)</b> Jede andere gerade Zahl ist auch durch 2 teilbar und hat also mehr als zwei Teiler.</p>",
+          },
+        ],
+      },
+
+      {
+        titel: "7.5 ggT und kgV",
+        ohne: true,
+        eintrag: 40, // Beide Wege zu ggT und kgV stehen zusammen in einem Hefteintrag bei 7.6
+        bild: B + "nat-39.svg",
+        start:
+          "Es ist Nacht geworden. An der Küste von Teilland stehen zwei Leuchttürme, ein roter und ein blauer. Jeder blinkt in seinem eigenen Takt. Nur ganz selten leuchten beide im selben Augenblick auf. Alba zählt mit: Gerade war es so weit!",
+        material: "Papier und Stift",
+        lehrer: { heft: "S. 61, Nr. 2, und S. 62, Nr. 6" },
+        schritte: [
+          {
+            art: "warm",
+            titel: "Fünf schnelle Aufgaben",
+            min: 5,
+            info: LOS,
+            aus: [
+              ["teilermenge", 0],
+              ["teiler", 1],
+              ["prim", 0],
+              ["primfaktoren", 0],
+              ["quersumme", 1],
+              ["geteilt"],
+            ],
+          },
+          { art: "entdecken", was: "tuerme", titel: "Zwei Türme, zwei Seile", min: 14, info: RATE },
+          {
+            art: "training",
+            was: "gemeinsam",
+            titel: "Was passt zu beiden?",
+            min: 10,
+            info: STERNE,
+          },
+          {
+            art: "training",
+            was: "ggt-kgv",
+            titel: "ggT und kgV",
+            min: 12,
+            info: "Lies genau: Ist ein Teiler gesucht oder ein Vielfaches?",
+          },
+          {
+            art: "kino",
+            titel: "ggT und kgV",
+            min: 6,
+            zusatz: NOCHMAL,
+            info: "Schreib dir beim Ansehen auf, was die drei Buchstaben jeweils bedeuten.",
+            film: V.ggt,
+          },
+          {
+            art: "entdecken",
+            was: "kette",
+            titel: "Immer das größte Quadrat",
+            min: 8,
+            zusatz: "Für Schnelle",
+            info: "Ein uralter Trick, mit dem du den ggT sogar mit der Schere findest.",
+            wer: "ham",
+            sagt: "Von einem Blatt mit 15 mal 6 Kästchen schneide ich immer das <b>größte Quadrat</b> ab, bis nichts mehr übrig ist.",
+            kette: [
+              {
+                f: "Wie viele Kästchen ist das kleinste Quadrat lang?",
+                b: TEILER.quadrate(15, 6),
+                a: 3,
+                h: "Zähle die Kästchen an einer Seite der kleinsten Quadrate.",
+                l: "Zuerst kommen zwei Quadrate mit 6 Kästchen, dann zwei mit 3.",
+              },
+              {
+                f: "Probier es auf Kästchenpapier mit 20 mal 12 Kästchen. Wie lang ist hier das kleinste Quadrat?",
+                a: 4,
+                h: "Das erste Quadrat ist 12 lang. Übrig bleibt ein Stück mit 8 mal 12 Kästchen.",
+                l: "Die Quadrate sind 12, 8, 4 und 4 Kästchen lang.",
+              },
+              {
+                f: "Aus 15 und 6 wird 3, aus 20 und 12 wird 4. Was ist das für eine Zahl?",
+                w: [
+                  "der ggT der beiden Seiten",
+                  "das kgV der beiden Seiten",
+                  "die Hälfte der kürzeren Seite",
+                ],
+                a: 0,
+                h: "Ist 3 ein Teiler von 15 und 6 oder ein Vielfaches? Und die 4?",
+                x: [[2, "Bei 15 und 6 passt das. Aber die Hälfte von 12 ist 6, nicht 4."]],
+                l: "ggT(15; 6) = 3 und ggT(20; 12) = 4",
+              },
+              {
+                f: "Jetzt ohne Zeichnen: Wie lang ist das kleinste Quadrat bei 84 mal 36 Kästchen?",
+                a: 12,
+                h: "Zweimal passt ein Quadrat mit 36 hinein. Dann bleibt ein Stück mit 12 mal 36.",
+                l: "84 − 36 − 36 = 12, und 12 passt genau dreimal in die 36.",
+              },
+            ],
+            ende: [
+              "alba",
+              "Diesen Trick kannte schon <b>Euklid</b>, ein Mathematiker aus dem alten Griechenland. Computer rechnen den ggT bis heute ganz ähnlich aus.",
+            ],
+          },
+          {
+            art: "blatt",
+            wort: "Rechne auf Papier",
+            titel: "Groß und klein",
+            zusatz: "Hausaufgabe",
+            hilfe: [
+              "Zu c): Schreib auf, nach wie vielen Sekunden jede Ampel grün wird.",
+              "Zu d): Die Anzahl der Gruppen muss ein Teiler von 42 und von 30 sein.",
+            ],
+            text: [
+              "<b>a)</b> Schreibe alle Teiler von 24 und alle Teiler von 40 auf. Wie groß ist der ggT?",
+              "<b>b)</b> Schreibe die ersten Vielfachen von 9 und von 12 auf. Wie groß ist das kgV?",
+              "<b>c)</b> Zwei Ampeln werden gleichzeitig grün, die eine alle 40 Sekunden, die andere alle 60 Sekunden. Nach wie vielen Sekunden ist es wieder so weit?",
+              "<b>d)</b> 42 Mädchen und 30 Jungen bilden Gruppen. In jeder sind gleich viele Mädchen und gleich viele Jungen. Wie viele Gruppen sind es höchstens?",
+            ],
+            kontrolle: { frage: "Zähle deine vier Ergebnisse zusammen:", code: "170" },
+            loesung:
+              "<p><b>a)</b> T<sub>24</sub> = {1; 2; 3; 4; 6; 8; 12; 24}, T<sub>40</sub> = {1; 2; 4; 5; 8; 10; 20; 40}, ggT(24; 40) = 8</p><p><b>b)</b> 9, 18, 27, 36 und 12, 24, 36, also kgV(9; 12) = 36</p><p><b>c)</b> kgV(40; 60) = 120, also nach 120 Sekunden</p><p><b>d)</b> ggT(42; 30) = 6, also 6 Gruppen mit je 7 Mädchen und 5 Jungen</p>",
+          },
+        ],
+      },
+
+      {
+        titel: "7.6 ggT und kgV mit Primfaktoren",
+        ohne: true,
+        bild: B + "nat-40.svg",
+        start:
+          "In der Werft von Teilland liegen bunte Steine, auf jedem steht eine Primzahl. Deka hat daraus die Zahlen 36 und 60 gebaut. „Lauter kleine Teile“, brummt Ham Ster, „wozu soll das gut sein?“ Deka grinst: Aus den Steinen kann sie den ggT und das kgV einfach ablesen.",
+        material: "Papier und Stift",
+        lehrer: { heft: "S. 60 und 63, Nr. 2 bis 4" },
+        schritte: [
+          {
+            art: "warm",
+            titel: "Fünf schnelle Aufgaben",
+            min: 5,
+            info: LOS,
+            aus: [
+              ["primfaktoren", 0],
+              ["primfaktoren", 1],
+              ["ggt-kgv", 0],
+              ["gemeinsam", 0],
+              ["prim", 1],
+              ["endziffer", 1],
+            ],
+          },
+          { art: "entdecken", was: "bausteine", titel: "Steine vergleichen", min: 11, info: RATE },
+          {
+            art: "heftseite",
+            titel: "Für deinen Hefter",
+            min: 9,
+            info: HEFTER,
+            ueber: "ggT und kgV",
+            zeilen: [
+              {
+                kasten: [
+                  "{b:ggT}: der größte gemeinsame [[Teiler|Vielfache]]",
+                  "{g:kgV}: das kleinste gemeinsame [[Vielfache|Teiler]]",
+                ],
+              },
+              {
+                bsp: [
+                  "<b>Kleine Zahlen:</b> T<sub>18</sub> = {1; 2; 3; 6; 9; 18} und T<sub>24</sub> = {1; 2; 3; 4; 6; 8; 12; 24}, also ggT(18; 24) = [[6|3]]",
+                  "<b>Große Zahlen zerlegen:</b> 36 = 2 · 2 · 3 · 3 und 60 = 2 · 2 · 3 · 5",
+                  "ggT(36; 60): nur was [[in beiden|in einer]] steckt, 2 · 2 · 3 = 12",
+                  "kgV(36; 60): alles, was eine davon braucht, 2 · 2 · 3 · 3 · 5 = [[180|360]]",
+                ],
+              },
+            ],
+          },
+          { art: "training", was: "ggt-prim", titel: "Mit Primfaktoren", min: 9, info: STERNE },
+          {
+            art: "training",
+            was: "ggt-sach",
+            titel: "Fliesen, Fähren, Frösche",
+            min: 11,
+            info: "Überlege zuerst: Wird etwas aufgeteilt, oder treffen sich zwei wieder?",
+          },
+          {
+            art: "kino",
+            titel: "ggT und kgV mit Primfaktoren",
+            min: 4,
+            zusatz: NOCHMAL,
+            info: "Halte das Video an, bevor das Ergebnis kommt, und rechne selbst.",
+            film: V.ggt2,
+          },
+          {
+            art: "entdecken",
+            was: "kette",
+            titel: "Das Geheimnis der Zikaden",
+            min: 7,
+            zusatz: "Für Schnelle",
+            info: "In Nordamerika gibt es Zikaden, die offenbar Primzahlen mögen.",
+            wer: "deka",
+            sagt: "Manche Zikaden leben <b>13 Jahre</b> unter der Erde, andere <b>17 Jahre</b>. Dann kommen sie alle auf einmal heraus. Warum nicht nach 12 Jahren?",
+            kette: [
+              {
+                f: "Stell dir einen Feind vor, der alle 4 Jahre kommt. Nach wie vielen Jahren trifft er Zikaden, die alle 12 Jahre schlüpfen, wieder?",
+                a: 12,
+                h: "Gesucht ist das kgV(4; 12).",
+                l: "12 ist durch 4 teilbar. Der Feind ist also jedes Mal da.",
+              },
+              {
+                f: "Und wenn die Zikaden nur alle 13 Jahre schlüpfen?",
+                a: 52,
+                h: "4 und 13 haben nur die 1 gemeinsam. Was heißt das für das kgV?",
+                l: "kgV(4; 13) = 52",
+                dann: [
+                  "deka-denkt",
+                  "Erst nach 52 Jahren! Da haben die Zikaden dreimal hintereinander ihre Ruhe.",
+                ],
+              },
+              {
+                f: "Im Jahr 2024 kamen Zikaden mit 13 und mit 17 Jahren gleichzeitig heraus. In welchem Jahr passiert das wieder?",
+                a: 2245,
+                h: "13 und 17 sind Primzahlen. Nimm sie mal und zähl das Ergebnis zu 2024 dazu.",
+                x: [[221, "So viele Jahre dauert es. Gefragt ist die Jahreszahl."]],
+                l: "13 · 17 = 221 und 2024 + 221 = 2245",
+              },
+            ],
+            ende: [
+              "alba",
+              "Viele Forscher vermuten: Mit einer <b>Primzahl</b> gehen die Zikaden ihren Feinden besonders gut aus dem Weg. Ganz sicher ist das aber noch nicht.",
+            ],
+          },
+          {
+            art: "blatt",
+            wort: "Rechne auf Papier",
+            titel: "Steine auf Papier",
+            zusatz: "Hausaufgabe",
+            hilfe: [
+              "Schreib die Primfaktoren genau untereinander. Dann siehst du gleich, was beide gemeinsam haben.",
+            ],
+            text: [
+              "<b>a)</b> Zerlege 45 und 75 in Primfaktoren. Wie groß ist der ggT?",
+              "<b>b)</b> Wie groß ist das kgV von 45 und 75?",
+              "<b>c)</b> Ein Zimmer ist 420 cm lang und 300 cm breit. Der Boden bekommt quadratische Fliesen, so groß wie möglich, und keine wird zerschnitten. Wie viele Fliesen sind es?",
+              "<b>d)</b> Denk dir selbst eine Aufgabe aus, bei der man das kgV braucht.",
+            ],
+            kontrolle: { frage: "Zähle deine Ergebnisse aus a), b) und c) zusammen:", code: "275" },
+            loesung:
+              "<p><b>a)</b> 45 = 3 · 3 · 5 und 75 = 3 · 5 · 5, also ggT(45; 75) = 3 · 5 = 15</p><p><b>b)</b> kgV(45; 75) = 3 · 3 · 5 · 5 = 225</p><p><b>c)</b> ggT(420; 300) = 60, eine Fliese ist also 60 cm lang. Es sind 7 · 5 = 35 Fliesen.</p><p><b>d)</b> Zum Beispiel: Zwei Läufer brauchen 6 und 8 Minuten für eine Runde. Wann sind beide wieder am Start?</p>",
+          },
+        ],
+      },
+
+      {
+        titel: "7.7 Ankerplatz: die Schatzkarte",
+        ohne: true,
+        bild: B + "nat-41.svg",
+        start:
+          "Die letzte Insel, die letzte Bucht! In einer Flaschenpost steckt eine alte Karte. Darauf sind hundert Felder, vier Hinweise und ein Satz: „Wer hier gräbt, findet die größte Zahl der Welt.“ Genau danach sucht die Plusminus seit Strahlsund. Ob sie wirklich in der Truhe liegt?",
+        material: "Papier und Stift",
+        lehrer: { buch: "S. 168 bis 177", heft: "S. 60 bis 63" },
+        schritte: [
+          {
+            art: "entdecken",
+            was: "schatz",
+            titel: "Die Schatzkarte",
+            min: 12,
+            info: "Alles, was du auf sieben Inseln gelernt hast, hilft dir jetzt weiter.",
+          },
+          {
+            art: "test",
+            titel: "Bist du startklar?",
+            min: 15,
+            info: "Acht Aufgaben, von jeder Insel mindestens eine. Nimm Papier und Stift dazu.",
+            themen: [
+              ["Runden", "runden", 1],
+              ["Römische Zahlen", "roem-lesen", 1],
+              ["Klammern", "klammern", 1],
+              ["Punkt vor Strich", "punkt-strich", 1],
+              ["Potenzen", "potenz", 1],
+              ["Zählprinzip", "zaehlprinzip", 1],
+              ["Teilbarkeit", "detektiv", 0],
+              ["ggT und kgV", "ggt-kgv", 1],
+            ],
+          },
+          {
+            art: "zirkel",
+            titel: "Übungszirkel",
+            min: 18,
+            info: "Fang mit dem an, was im Test noch nicht geklappt hat.",
+            gruppen: [
+              ["Teiler und Regeln", ["teiler", "teilermenge", "endziffer", "tor", "quersumme", "detektiv"]],
+              [
+                "Primzahlen, ggT und kgV",
+                ["prim", "primfaktoren", "gemeinsam", "ggt-kgv", "ggt-prim", "ggt-sach"],
+              ],
+              ["Von den anderen Inseln", ["runden", "klammern", "punkt-strich", "potenz"]],
+            ],
+          },
+          {
+            art: "entdecken",
+            was: "kette",
+            titel: "Einer bleibt immer übrig",
+            min: 7,
+            zusatz: "Für Schnelle",
+            info: "Ein altes Rätsel, das mit dem kgV plötzlich ganz leicht wird.",
+            wer: "ham-denkt",
+            sagt: "Ich lege meine Kekse in Reihen. In <b>Zweierreihen</b> bleibt einer übrig. In Dreier-, Vierer- und Fünferreihen auch, <b>immer genau einer</b>!",
+            kette: [
+              {
+                f: "Zuerst ohne Rest: Wie heißt die kleinste Zahl, die durch 2, 3, 4 und 5 teilbar ist?",
+                a: 60,
+                h: "Such das kgV von 3, 4 und 5. Ist es auch durch 2 teilbar?",
+                x: [[120, "Die passt auch, aber es gibt eine kleinere."]],
+                l: "3 · 4 · 5 = 60, und 60 ist auch durch 2 teilbar.",
+              },
+              {
+                f: "Ham Ster hat weniger als 100 Kekse. Wie viele sind es?",
+                a: 61,
+                h: "Bei 60 Keksen bliebe keiner übrig. Es soll aber immer einer übrig bleiben.",
+                x: [[60, "Bei 60 geht alles auf. Es soll aber immer einer übrig bleiben."]],
+                l: "60 + 1 = 61",
+              },
+              {
+                sagt: [
+                  "deka",
+                  "Bei mir bleibt auch immer einer übrig. Nur in <b>Siebenerreihen</b> geht es genau auf. Ich habe weniger als 400 Kekse.",
+                ],
+                f: "Wie viele Kekse hat Deka?",
+                a: 301,
+                h: "Infrage kommen 61, 121, 181, 241 … Welche davon ist durch 7 teilbar?",
+                l: "301 : 7 = 43, und 301 ist um 1 größer als 300.",
+              },
+            ],
+            ende: ["ham-jubelt", "301 Kekse! Die teilst du doch <b>gerecht</b> mit mir, oder? Oder, Deka?"],
+          },
+          {
+            art: "blatt",
+            wort: "Rechne auf Papier",
+            titel: "Die Probe ohne Tablet",
+            zusatz: "Hausaufgabe",
+            hilfe: [
+              "Blättere in deinem Hefter: Zu jeder Aufgabe gibt es einen Eintrag.",
+              "Zu b) und c): Zuerst kommen die Potenzen, dann Punkt vor Strich.",
+            ],
+            text: [
+              "<b>a)</b> Runde 47 863 auf Tausender und schreibe 2026 mit römischen Zahlen.",
+              "<b>b)</b> Berechne 6 · 17 − 24 : 8.",
+              "<b>c)</b> Berechne 5³ − 5².",
+              "<b>d)</b> In wie vielen Reihenfolgen können vier Bücher im Regal stehen?",
+              "<b>e)</b> Zerlege 126 in Primfaktoren.",
+              "<b>f)</b> Wie groß ist ggT(36; 54)?",
+            ],
+            kontrolle: { frage: "Zähle deine Ergebnisse aus b), c), d) und f) zusammen:", code: "241" },
+            loesung:
+              "<p><b>a)</b> 48 000 und MMXXVI <b>b)</b> 102 − 3 = 99</p><p><b>c)</b> 125 − 25 = 100 <b>d)</b> 4 · 3 · 2 · 1 = 24</p><p><b>e)</b> 126 = 2 · 3 · 3 · 7 <b>f)</b> ggT(36; 54) = 18</p>",
+          },
+        ],
+      },
     ],
   };
 
