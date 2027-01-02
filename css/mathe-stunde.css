@@ -2367,6 +2367,13 @@ b.ham {
 
 /* ---------- Drucken: nur der Hefteintrag ---------- */
 @media print {
+  /* Kästchen und Rechenstriche sind Hintergründe, die ein Browser sonst nicht mitdruckt */
+  .ma-druck :is(.ma-schrift, .ma-punktrechnung, .ma-kreuz),
+  .ma-druck :is(.ma-schrift, .ma-punktrechnung, .ma-kreuz) * {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
   .ma-druck .seite,
   .ma-druck .ma-heftknopf {
     display: none;

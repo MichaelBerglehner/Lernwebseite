@@ -907,4 +907,17 @@
   .ma-band span {
     font-size: 17px;
   }
+
+  /* Gegebene und gesuchte Zahlen sind gleich groß und stehen Rand an Rand */
+  .ma-quadrat,
+  .ma-quadrat > div {
+    gap: 0;
+  }
+
+  .ma-quadrat :is(span, input),
+  .inhalt .ma-mauerform .ma-quadrat input {
+    width: 68px;
+    height: 58px;
+    font-size: 24px;
+  }
 }

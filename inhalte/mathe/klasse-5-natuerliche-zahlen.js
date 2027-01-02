@@ -4502,7 +4502,7 @@
         ohne: true,
         bild: B + "nat-26.svg",
         start:
-          "Der Anker rauscht ins türkisblaue Wasser. Drei Schritte nach vorn, zwei zurück, und die „Plusminus“ liegt ruhig in der Lagune. Zeit für den großen Bordcheck: Sitzen Mal und Geteilt? Am Horizont wartet schon Kap Hoch.",
+          "Der Anker rauscht ins türkisblaue Wasser. Ein Stück vor, ein Stück zurück, und die „Plusminus“ liegt ruhig in der Lagune. Zeit für den großen Bordcheck: Sitzen Mal und Geteilt? Am Horizont wartet schon Kap Hoch.",
         material: "Papier und Stift",
         lehrer: { buch: "S. 49 bis 62", heft: "S. 18 bis 22" },
         schritte: [
