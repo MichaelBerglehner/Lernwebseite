@@ -19,7 +19,7 @@
                       w.eigene         es gibt eine eigene Aufnahme
    Zustand in "pegel" und "aussteuern": w.anteil (0 bis 1 im grünen Bereich), w.fertig */
 {
-  const R = KLANG.RATE;
+  const R = TONWERK.RATE;
   const MUSIK = {
     swing: ["Tümpel-Swing", "fröhlich"],
     nebel: ["Nebel im Schilf", "spannend"],
@@ -49,14 +49,14 @@
     });
   }
   function rendern(y, st) {
-    const q = st.filter ? KLANG.filter(y, st.filter) : y;
+    const q = st.filter ? TONWERK.filter(y, st.filter) : y;
     const z = new Float32Array(Math.round(laenge(st.stuecke) * R));
     const weich = Math.round(0.004 * R); // gegen Knackser an den Schnitten
     let o = 0;
     for (const s of st.stuecke) {
       const a = Math.round(s.von * R);
       const n = Math.min(Math.round((s.bis - s.von) * R), z.length - o, y.length - a);
-      const g = s.stumm ? 0 : KLANG.ausDb(s.db || 0);
+      const g = s.stumm ? 0 : TONWERK.ausDb(s.db || 0);
       for (let i = 0; i < n; i++) z[o + i] = q[a + i] * g * Math.min(1, i / weich, (n - i) / weich);
       o += n;
     }
@@ -67,7 +67,7 @@
   }
   // Musik unter die Stimme legen. Mit ducken wird sie leiser, solange jemand spricht
   function mische(stimme, musik, m) {
-    const g = KLANG.ausDb(m.db);
+    const g = TONWERK.ausDb(m.db);
     const n = stimme.length + Math.round((m.nach || 0) * R);
     const ende = (m.aus || 0) * R;
     const K = musik.map(() => new Float32Array(n));
@@ -176,9 +176,9 @@
     const holMusik = () => {
       const n = w.st.musik?.name;
       if (!n || musik?.name == n) return;
-      KLANG.hole("musik-" + n)
+      TONWERK.hole("musik-" + n)
         .then(t => {
-          musik = { name: n, y: t.y, pegel: KLANG.pegel(t.y[0]).mittel };
+          musik = { name: n, y: t.y, pegel: TONWERK.pegel(t.y[0]).mittel };
           rechne();
           anzeige();
           W.pruefe();
@@ -213,7 +213,7 @@
       if (!E) return;
       // Der grüne Bereich und das Ende der Skala
       for (const v of [-1, 1]) {
-        const [u, o] = GRUEN.map(g => H / 2 - v * KLANG.ausDb(g) * (H / 2));
+        const [u, o] = GRUEN.map(g => H / 2 - v * TONWERK.ausDb(g) * (H / 2));
         x.fillStyle = "rgba(58,160,30,.17)";
         x.fillRect(0, Math.min(u, o), b, Math.abs(u - o));
       }
@@ -221,9 +221,9 @@
         x.fillStyle = "rgba(255,210,31,.3)";
         x.fillRect(ort(w.aus[0]), 0, ort(w.aus[1]) - ort(w.aus[0]), H);
       }
-      const zeig = fertig.length > 1 || fertig[0] != E ? KLANG.mono(fertig) : null;
+      const zeig = fertig.length > 1 || fertig[0] != E ? TONWERK.mono(fertig) : null;
       const male = (y, f) => {
-        const Z = KLANG.zacken(y, b, fenster * R, Math.min(y.length, (fenster + sicht()) * R));
+        const Z = TONWERK.zacken(y, b, fenster * R, Math.min(y.length, (fenster + sicht()) * R));
         const teil = Math.min(1, (y.length / R - fenster) / sicht());
         x.fillStyle = f;
         for (let i = 0; i < b; i++) {
@@ -333,7 +333,7 @@
       const g = FC.getContext("2d");
       const [b, h] = [FC.width, FC.height];
       const s = h / Math.max(1, FC.clientHeight);
-      spek = spek || KLANG.spektrum(w.y, BAND);
+      spek = spek || TONWERK.spektrum(w.y, BAND);
       const F = w.st.filter || {};
       g.fillStyle = "#102a36";
       g.fillRect(0, 0, b, h);
@@ -341,7 +341,7 @@
       spek.forEach((p, i) => {
         const f = Math.sqrt(BAND[i][0] * BAND[i][1]);
         const H = v => Math.max(0, Math.min(1, (v - max + 58) / 60)) * (h - 20 * s);
-        const nach = p + KLANG.zuDb(KLANG.durchlass(f, F));
+        const nach = p + TONWERK.zuDb(TONWERK.durchlass(f, F));
         g.fillStyle = "#35525f";
         g.fillRect((i * b) / 60 + 1, h - 18 * s - H(p), b / 60 - 2, H(p));
         g.fillStyle = "#8fe0ff";
@@ -442,7 +442,7 @@
       if (!fertig) return;
       w.gehoert = true;
       const teil = b ? fertig.map(k => k.slice(Math.round(a * R), Math.round(b * R))) : fertig;
-      const P0 = KLANG.spiele(teil, {
+      const P0 = TONWERK.spiele(teil, {
         ab: b ? 0 : a,
         ende: () => {
           P = null;
@@ -487,7 +487,7 @@
       leiser: () => lauter(-3),
       speichern() {
         const name = w.eigene ? "Meine Aufnahme" : d.datei || "Tonspur";
-        FILM.lade(new Blob([KLANG.wav(fertig)], { type: "audio/wav" }), `${name}.wav`);
+        FILM.lade(new Blob([TONWERK.wav(fertig)], { type: "audio/wav" }), `${name}.wav`);
         w.gespeichert = true;
       },
       auf: () => aufnehmen(),
@@ -501,7 +501,7 @@
       }));
       rechne();
       const [a, b] = w.aus.map(t => Math.round(t * R));
-      if (KLANG.pegel(E, a, b).spitze > -0.1)
+      if (TONWERK.pegel(E, a, b).spitze > -0.1)
         W.melde("Achtung, rot bedeutet <b>übersteuert</b>: Lauter geht es nicht, es kratzt.", "nein");
     };
     raum.addEventListener("click", e => {
@@ -623,7 +623,7 @@
         k.disabled = true;
         try {
           const t = await b.stopp();
-          nimm(KLANG.mono(t.y), [], true);
+          nimm(TONWERK.mono(t.y), [], true);
           W.melde(
             `Im Kasten: ${FILM.sekunden(w.original)}. Hör sie dir an. Nichts davon verlässt dein Gerät.`,
             "ja",
@@ -637,9 +637,9 @@
         q(".ft-messer").hidden = true;
         return;
       }
-      KLANG.stille();
+      TONWERK.stille();
       try {
-        mik = await KLANG.mikrofon();
+        mik = await TONWERK.mikrofon();
       } catch (e) {
         return W.melde(
           "Ich bekomme kein Mikrofon. Erlaube es im Browser, oder nimm mit der App für Sprachmemos auf und öffne die Datei hier.",
@@ -662,13 +662,13 @@
     // Wer weiterblättert, nimmt nicht heimlich weiter auf
     FILM.wennWeg(raum, () => {
       if (band) aufnehmen();
-      KLANG.stille();
+      TONWERK.stille();
     });
     async function oeffne(f) {
       try {
         if (f.size > 6e7) throw new Error("zu groß");
-        const t = await KLANG.entpacke(await f.arrayBuffer());
-        nimm(KLANG.mono(t.y).slice(0, 180 * R), [], true);
+        const t = await TONWERK.entpacke(await f.arrayBuffer());
+        nimm(TONWERK.mono(t.y).slice(0, 180 * R), [], true);
       } catch (e) {
         W.melde("Diese Datei kann der Browser nicht öffnen. Gut klappen MP3, M4A und WAV.", "nein");
       }
@@ -684,19 +684,19 @@
         const M = { true: [], false: [] };
         for (const [o, a, b, , stumm] of lage())
           if (!stumm && E)
-            M[o.art == "leise"].push(KLANG.pegel(E, Math.round(a * R), Math.round(b * R)).mittel);
+            M[o.art == "leise"].push(TONWERK.pegel(E, Math.round(a * R), Math.round(b * R)).mittel);
         const mittel = L => 10 * Math.log10(L.reduce((s, p) => s + 10 ** (p / 10), 0) / L.length);
         return M.true.length && M.false.length ? mittel(M.false) - mittel(M.true) : 99;
       },
-      uebersteuert: () => !!E && KLANG.pegel(E).spitze > -0.05,
-      gedaempft: f => -KLANG.zuDb(KLANG.durchlass(f, w.st.filter || {})),
+      uebersteuert: () => !!E && TONWERK.pegel(E).spitze > -0.05,
+      gedaempft: f => -TONWERK.zuDb(TONWERK.durchlass(f, w.st.filter || {})),
       abstand() {
         if (!w.st.musik || musik?.name != w.st.musik.name || !E) return 99;
         // Nur dort messen, wo gesprochen wird
         const L = lage().filter(z => !z[4]);
         const stimme = L.length
-          ? Math.max(...L.map(z => KLANG.pegel(E, Math.round(z[1] * R), Math.round(z[2] * R)).mittel))
-          : KLANG.pegel(E).mittel + 3;
+          ? Math.max(...L.map(z => TONWERK.pegel(E, Math.round(z[1] * R), Math.round(z[2] * R)).mittel))
+          : TONWERK.pegel(E).mittel + 3;
         return stimme - (musik.pegel + w.st.musik.db - (w.st.musik.ducken ? 12 : 0));
       },
       markiere(a, b) {
@@ -752,10 +752,10 @@
       },
     });
     w.bereit = d.datei
-      ? KLANG.hole(d.datei)
+      ? TONWERK.hole(d.datei)
           .then(t =>
             nimm(
-              KLANG.mono(t.y),
+              TONWERK.mono(t.y),
               (KLANGDATEN.worte[d.datei] || []).map(o => ({ ...o })),
               false,
             ),
@@ -986,22 +986,22 @@
     // Ein Band mit Absicht ungleich laut: Abschnitte mit verschiedenem Pegel
     const STUFEN = d.stufen || [-4, -20, -32, -12, 2, -26, -8];
     async function bandAb() {
-      const t = await KLANG.hole("ansage");
-      const roh = KLANG.mono(t.y);
+      const t = await TONWERK.hole("ansage");
+      const roh = TONWERK.mono(t.y);
       const y = new Float32Array(DAUER * R);
       const ruhig = Math.round(0.35 * R);
       const kern = roh.slice(Math.round(0.3 * R), roh.length - Math.round(0.35 * R));
-      let g = KLANG.ausDb(STUFEN[0]);
+      let g = TONWERK.ausDb(STUFEN[0]);
       for (let i = 0; i < y.length; i++) {
         const s = STUFEN[Math.floor((i / y.length) * STUFEN.length)];
-        g += (KLANG.ausDb(s) - g) * 0.00008;
+        g += (TONWERK.ausDb(s) - g) * 0.00008;
         y[i] = (kern[i % (kern.length + ruhig)] || 0) * g;
       }
       const huelle = Array.from({ length: DAUER * 30 }, (_, i) => {
         const a = Math.round((i * R) / 30);
-        return KLANG.pegel(y, Math.max(0, a - 1500), Math.min(y.length, a + 2200)).spitze;
+        return TONWERK.pegel(y, Math.max(0, a - 1500), Math.min(y.length, a + 2200)).spitze;
       });
-      const P = KLANG.spiele([y], { laut: KLANG.ausDb(w.regler - 4) });
+      const P = TONWERK.spiele([y], { laut: TONWERK.ausDb(w.regler - 4) });
       band = { P, huelle };
     }
     raum.addEventListener("click", async e => {
@@ -1010,7 +1010,7 @@
       try {
         if (mikro) {
           if (!mik) {
-            mik = await KLANG.mikrofon();
+            mik = await TONWERK.mikrofon();
             art = "probe";
             knopf("Los, ich spreche", "mikro");
             punkte();
@@ -1039,14 +1039,14 @@
       (q(".ft-regel b").textContent = `${w.regler > 0 ? "+" : ""}${w.regler} dB`.replace("-", "−"));
     reg.addEventListener("input", () => {
       w.regler = +reg.value;
-      band?.P.laut(KLANG.ausDb(Math.min(12, w.regler - 4)));
+      band?.P.laut(TONWERK.ausDb(Math.min(12, w.regler - 4)));
       zeig();
     });
     FILM.wennWeg(raum, () => {
       if (w.laeuft) schluss();
       mik?.aus();
       mik = null;
-      KLANG.stille();
+      TONWERK.stille();
     });
     zeig();
     Object.assign(w, {

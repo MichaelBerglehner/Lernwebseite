@@ -186,7 +186,7 @@
     leiste.querySelectorAll("button").forEach(k => k.setAttribute("aria-pressed", k.dataset.was == P.was));
     document.title = `${P.name} – Filmstudio, Lernwebseite Herr Berglehner`;
     document.body.dataset.was = P.was;
-    if (typeof KLANG != "undefined") KLANG.stille();
+    if (typeof TONWERK != "undefined") TONWERK.stille();
     if (P.was == "mappe") return mappe(nr);
     nr = Math.min(Math.max(0, +nr || 0), P.arten.length - 1);
     art[P.was] = nr;

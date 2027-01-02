@@ -1,16 +1,16 @@
 /* Filmstudio: alles, was mit Ton rechnet. Ein Ton ist hier eine Liste von Zahlen zwischen -1 und 1, 44 100 in der Sekunde.
    Der obere Teil kommt ohne Browser aus (tests/film.js rechnet ihn nach), der untere spielt ab und nimmt auf.
 
-   KLANG.filter(y, { hoch: 200, tief: 6000 })   lässt nur die Töne dazwischen durch, sehr steil
-   KLANG.durchlass(f, { hoch, tief })           so viel von der Frequenz f kommt durch, 0 bis 1
-   KLANG.pegel(y, von, bis)                     { mittel, spitze } in dB, 0 dB ist das Lauteste, was geht
-   KLANG.spektrum(y, baender)                   wie laut ist welcher Bereich, in dB
-   KLANG.zacken(y, n)                           Umriss der Wellenform für n Spalten: [tief, hoch, …]
-   KLANG.grob(y, rate, bit)                     so klingt es mit weniger Messwerten und weniger Stufen
-   KLANG.wav(kanaele, rate, bit)                fertige WAV-Datei als ArrayBuffer
-   KLANG.hole("ansage")                         lädt medien/film/ansage.mp3: { y: [links, rechts?], dauer }
-   KLANG.spiele(kanaele, { ab, ende })          spielt ab, gibt { stopp, ort() } zurück */
-const KLANG = (() => {
+   TONWERK.filter(y, { hoch: 200, tief: 6000 })   lässt nur die Töne dazwischen durch, sehr steil
+   TONWERK.durchlass(f, { hoch, tief })           so viel von der Frequenz f kommt durch, 0 bis 1
+   TONWERK.pegel(y, von, bis)                     { mittel, spitze } in dB, 0 dB ist das Lauteste, was geht
+   TONWERK.spektrum(y, baender)                   wie laut ist welcher Bereich, in dB
+   TONWERK.zacken(y, n)                           Umriss der Wellenform für n Spalten: [tief, hoch, …]
+   TONWERK.grob(y, rate, bit)                     so klingt es mit weniger Messwerten und weniger Stufen
+   TONWERK.wav(kanaele, rate, bit)                fertige WAV-Datei als ArrayBuffer
+   TONWERK.hole("ansage")                         lädt medien/film/ansage.mp3: { y: [links, rechts?], dauer }
+   TONWERK.spiele(kanaele, { ab, ende })          spielt ab, gibt { stopp, ort() } zurück */
+const TONWERK = (() => {
   const RATE = 44100;
   const zuDb = x => 20 * Math.log10(Math.max(1e-7, x));
   const ausDb = d => 10 ** (d / 20);
@@ -298,4 +298,4 @@ const KLANG = (() => {
     RATE, zuDb, ausDb, filter, durchlass, pegel, zacken, fft, spektrum, grob, wav, buehne, entpacke, hole, mono, puffer, spiele, stille, mikrofon,
   }; // prettier-ignore
 })();
-if (typeof module != "undefined") module.exports = KLANG;
+if (typeof module != "undefined") module.exports = TONWERK;

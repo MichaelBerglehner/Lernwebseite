@@ -14,9 +14,9 @@ vm.runInContext("const KI = { PROGRAMME: {}, klemme: (x, a, b) => Math.max(a, Ma
 );
 vm.runInContext("const THEMEN = { i283: {} };", K);
 ["modul-2-8-3.js", "modul-2-8-3-projekt.js"].forEach(f => lade("inhalte/informatik/" + f));
-const [KI, KLANG, DATEN, KLIPPS, KLIPP, M] = [
+const [KI, TONWERK, DATEN, KLIPPS, KLIPP, M] = [
   "KI",
-  "KLANG",
+  "TONWERK",
   "KLANGDATEN",
   "KLIPPS",
   "KLIPP",
@@ -166,11 +166,11 @@ const sinus = (f, laut = 0.5, sek = 1) =>
 {
   nah(
     "Pegel eines Sinus mit halber Höhe",
-    KLANG.pegel(sinus(1000)).mittel,
+    TONWERK.pegel(sinus(1000)).mittel,
     20 * Math.log10(0.5 / Math.SQRT2),
     0.05,
   );
-  nah("Spitze", KLANG.pegel(sinus(1000)).spitze, -6.02, 0.02);
+  nah("Spitze", TONWERK.pegel(sinus(1000)).spitze, -6.02, 0.02);
   for (const [f, o, db] of [
     [100, { hoch: 200 }, 48],
     [400, { hoch: 200 }, 0],
@@ -178,24 +178,24 @@ const sinus = (f, laut = 0.5, sek = 1) =>
     [1000, { tief: 3800 }, 0],
     [200, { hoch: 200 }, 3],
   ]) {
-    const nach = KLANG.pegel(KLANG.filter(sinus(f), o), R / 2).mittel;
+    const nach = TONWERK.pegel(TONWERK.filter(sinus(f), o), R / 2).mittel;
     // Weit oben nimmt der echte Filter etwas mehr weg als die gezeichnete Kurve
     nah(
       `Filter ${JSON.stringify(o)} bei ${f} Hz: so viel leiser`,
-      KLANG.pegel(sinus(f), R / 2).mittel - nach,
+      TONWERK.pegel(sinus(f), R / 2).mittel - nach,
       db,
       f > 5000 ? 6 : 0.6,
     );
-    nah(`Kurve ${JSON.stringify(o)} bei ${f} Hz`, -KLANG.zuDb(KLANG.durchlass(f, o)), db, 0.6);
+    nah(`Kurve ${JSON.stringify(o)} bei ${f} Hz`, -TONWERK.zuDb(TONWERK.durchlass(f, o)), db, 0.6);
   }
-  const s = KLANG.spektrum(sinus(1000), [
+  const s = TONWERK.spektrum(sinus(1000), [
     [900, 1100],
     [2000, 2500],
   ]);
   ok("Spektrum findet den Ton", s[0] - s[1] > 40, s);
-  const stufen = new Set(KLANG.grob(sinus(440, 1), R, 2));
+  const stufen = new Set(TONWERK.grob(sinus(440, 1), R, 2));
   ok("2 Bit sind höchstens vier Stufen", stufen.size <= 4, stufen.size);
-  const w = new DataView(KLANG.wav([sinus(440), sinus(440)], R, 16));
+  const w = new DataView(TONWERK.wav([sinus(440), sinus(440)], R, 16));
   const t = (o, n) => String.fromCharCode(...Array.from({ length: n }, (_, i) => w.getUint8(o + i)));
   ist(
     "WAV-Kopf",

@@ -143,7 +143,7 @@
     const c = q("canvas");
     const x = c.getContext("2d");
     let neu = true;
-    const ab = Math.round((d.ab ?? 0.62) * KLANG.RATE); // von hier ist ein Stück Welle zu sehen
+    const ab = Math.round((d.ab ?? 0.62) * TONWERK.RATE); // von hier ist ein Stück Welle zu sehen
     const MS = d.ms || 5;
     function male() {
       FILM.passe(c, 1400);
@@ -151,7 +151,7 @@
       const s = h / Math.max(1, c.clientHeight);
       x.fillStyle = "#fff";
       x.fillRect(0, 0, b, h);
-      const n = Math.round((MS / 1000) * KLANG.RATE);
+      const n = Math.round((MS / 1000) * TONWERK.RATE);
       const stufen = 2 ** w.bit;
       const Y = v => h / 2 - v * h * 0.46;
       // Stufen als Linien, solange man sie sehen kann
@@ -230,9 +230,9 @@
         `${komma(w.rate, 0)} × ${w.bit} Bit × ${w.kanaele} × 60 s = ${komma(byte * 8, 0)} Bit = <mark>${komma(byte / 1e6, 2)} MB</mark> je Minute`;
       neu = true;
     }
-    KLANG.hole(d.datei || "ansage")
+    TONWERK.hole(d.datei || "ansage")
       .then(t => {
-        w.y = KLANG.mono(t.y);
+        w.y = TONWERK.mono(t.y);
         neu = true;
         W.pruefe();
       })
@@ -242,13 +242,13 @@
       if (!k) return;
       if (k.dataset.k) {
         w[k.dataset.k] = +k.dataset.v;
-        KLANG.stille();
+        TONWERK.stille();
         zeige();
       } else if (k.dataset.tat == "hoer" && w.y) {
-        const s = Math.round((d.hoer || 3.2) * KLANG.RATE);
-        const y = KLANG.grob(w.y.slice(0, s), w.rate, w.bit);
-        KLANG.spiele([y]);
-        FILM.wennWeg(raum, KLANG.stille);
+        const s = Math.round((d.hoer || 3.2) * TONWERK.RATE);
+        const y = TONWERK.grob(w.y.slice(0, s), w.rate, w.bit);
+        TONWERK.spiele([y]);
+        FILM.wennWeg(raum, TONWERK.stille);
         const was = `${w.rate}/${w.bit}`;
         if (!w.gehoert.includes(was)) w.gehoert.push(was);
       }

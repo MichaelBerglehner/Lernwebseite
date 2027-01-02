@@ -260,7 +260,7 @@ const PAULA = (() => {
     if (!d) {
       d = document.createElement("dialog");
       d.addEventListener("close", () => {
-        KLANG?.stille?.();
+        TONWERK?.stille?.();
         d.remove();
       });
       document.body.append(d);

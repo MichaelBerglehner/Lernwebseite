@@ -94,9 +94,9 @@
           .forEach(k => k.setAttribute("aria-pressed", k.dataset.art == w.art));
         raum.querySelectorAll("[data-r]").forEach(r => (r.value = w[r.dataset.r]));
         if (knoten) {
-          const t = KLANG.buehne().currentTime;
-          knoten.s.gain.setTargetAtTime(KLANG.ausDb(Math.min(4, stimme - 4)), t, 0.03);
-          knoten.c.gain.setTargetAtTime(KLANG.ausDb(Math.min(4, chips + 1)), t, 0.03);
+          const t = TONWERK.buehne().currentTime;
+          knoten.s.gain.setTargetAtTime(TONWERK.ausDb(Math.min(4, stimme - 4)), t, 0.03);
+          knoten.c.gain.setTargetAtTime(TONWERK.ausDb(Math.min(4, chips + 1)), t, 0.03);
         }
       }
       const halt = () => {
@@ -113,18 +113,18 @@
       };
       async function hoer() {
         if (knoten) return halt();
-        const A = KLANG.buehne();
+        const A = TONWERK.buehne();
         let T;
         try {
-          T = await Promise.all(["wetter", "g-knusper"].map(KLANG.hole));
+          T = await Promise.all(["wetter", "g-knusper"].map(TONWERK.hole));
         } catch (e) {
           return W.melde("Der Ton konnte nicht geladen werden.", "nein");
         }
         if (knoten || !raum.isConnected) return;
-        KLANG.stille();
+        TONWERK.stille();
         const Q = T.map(t => {
           const s = A.createBufferSource();
-          s.buffer = KLANG.puffer(t.y);
+          s.buffer = TONWERK.puffer(t.y);
           s.loop = true;
           return s;
         });

@@ -321,7 +321,7 @@
     const holKlang = k => {
       if (w.klang[k] !== undefined || alle[k]?.url) return w.klang[k];
       w.klang[k] = null;
-      KLANG.hole(k)
+      TONWERK.hole(k)
         .then(t => (w.klang[k] = t.y))
         .catch(e => console.warn("Ton fehlt", k, e));
       return null;
@@ -332,13 +332,13 @@
         ...[...S]
           .filter(k => KLIPPS[k])
           .map(k =>
-            KLANG.hole(k)
+            TONWERK.hole(k)
               .then(t => (w.klang[k] = t.y))
               .catch(() => {}),
           ),
         ...(w.film.musik
           ? [
-              KLANG.hole("musik-" + w.film.musik.name)
+              TONWERK.hole("musik-" + w.film.musik.name)
                 .then(t => (w.klang["musik-" + w.film.musik.name] = t.y))
                 .catch(() => {}),
             ]
@@ -393,9 +393,9 @@
       for (const [T, v] of punkte) if (T > T0) g.gain.linearRampToValueAtTime(v, t0 + T - T0);
     }
     const puffer = {};
-    const pufferVon = k => (puffer[k] = puffer[k] || (w.klang[k] ? KLANG.puffer(w.klang[k]) : null));
+    const pufferVon = k => (puffer[k] = puffer[k] || (w.klang[k] ? TONWERK.puffer(w.klang[k]) : null));
     function toene(T0, t0, ziel) {
-      const A = KLANG.buehne();
+      const A = TONWERK.buehne();
       // Alles etwas leiser: Stimme und Musik zusammen sollen nicht übersteuern
       const summe = A.createGain();
       summe.gain.value = 0.78;
@@ -451,7 +451,7 @@
       if (p) {
         const g = A.createGain();
         g.connect(summe);
-        const v = KLANG.ausDb(m.db);
+        const v = TONWERK.ausDb(m.db);
         rampe(
           g,
           [
@@ -488,8 +488,8 @@
     async function spiele() {
       if (P) return halt();
       if (!ende()) return;
-      KLANG.stille();
-      const A = KLANG.buehne();
+      TONWERK.stille();
+      const A = TONWERK.buehne();
       await klangAlle();
       if (!raum.isConnected || P) return;
       if (w.T > ende() - 0.15) w.T = 0;
@@ -1177,7 +1177,7 @@
       halt();
       await klangAlle();
       w.rendert = true;
-      const A = KLANG.buehne();
+      const A = TONWERK.buehne();
       const ziel = A.createMediaStreamDestination();
       const y = e.getContext("2d");
       const strom = new MediaStream([

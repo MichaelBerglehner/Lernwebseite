@@ -90,15 +90,15 @@
   async function hoere(datei) {
     if (datei.size > 2.5e8) return null;
     try {
-      const t = await KLANG.entpacke(await datei.arrayBuffer());
-      const y = KLANG.mono(t.y);
-      const p = KLANG.pegel(y);
-      const stueck = Math.round(KLANG.RATE / 2);
+      const t = await TONWERK.entpacke(await datei.arrayBuffer());
+      const y = TONWERK.mono(t.y);
+      const p = TONWERK.pegel(y);
+      const stueck = Math.round(TONWERK.RATE / 2);
       let still = 0;
       let am_stueck = 0;
       let hart = 0;
       for (let i = 0; i < y.length; i += stueck) {
-        am_stueck = KLANG.pegel(y, i, Math.min(y.length, i + stueck)).spitze < -50 ? am_stueck + 0.5 : 0;
+        am_stueck = TONWERK.pegel(y, i, Math.min(y.length, i + stueck)).spitze < -50 ? am_stueck + 0.5 : 0;
         still = Math.max(still, am_stueck);
       }
       for (let i = 0; i < y.length; i++) if (Math.abs(y[i]) > 0.995) hart++;
