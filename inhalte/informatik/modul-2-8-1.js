@@ -23,9 +23,9 @@ const PC = "Computer (Maus ist am besten)";
 const karten = (art, K) => `<div class="pq-karten ${art}">${K.map(([b, n, t]) => `<div>${b ? `<img src="${b}" alt="">` : ""}<b>${n}</b>${t}</div>`).join("")}</div>`;
 
 THEMEN.i281.kapitel = [
-  // ---------- 1: Kästchen gegen Kurven ----------
+  // ---------- 1: Eckig gegen glatt ----------
   {
-    titel: "Kästchen gegen Kurven", bild: "bilder/informatik/i281-1.svg", figur: F + "karola.svg", info: "Pixelgrafik und Vektorgrafik",
+    titel: "Eckig gegen glatt", bild: "bilder/informatik/i281-1.svg", figur: F + "karola.svg", info: "Pixelgrafik und Vektorgrafik",
     material: PC,
     start: "Die neue Kuhwaschanlage auf der Pixelalm stand auf „Weißwäsche“. Jetzt sind alle vierzehn Kühe weiß, und niemand kann sie mehr auseinanderhalten. Bald ist Almabtrieb. Jemand muss malen.",
     schritte: [
@@ -383,7 +383,7 @@ THEMEN.i281.kapitel = [
               ebenen: [{ n: "Innen", b: "eb-innen" }, { n: "Kuh", b: "eb-stallkuh" }, { n: "Wand", b: "eb-wand", masken: ["eb-m-weiss", "eb-m-schwarz", "eb-m-verkehrt", "eb-m-fenster"] }, { n: "Blumen", b: "eb-blumenkasten" }],
               maske: { Wand: 3 },
               tipp: "Die Wand soll überall zu sehen sein, nur nicht im Fenster. Gesucht ist also die weiße Maske mit dem schwarzen Viereck.",
-              gut: "Das Glas ist nicht gelöscht, sondern nur versteckt. Genau dafür sind Masken da." },
+              gut: "Im Fenster ist die Wand nicht gelöscht, sondern nur versteckt. Genau dafür sind Masken da." },
           ],
         },
       },
@@ -440,9 +440,9 @@ THEMEN.i281.kapitel = [
     ],
   },
 
-  // ---------- 5: Milchstraße in der Tasse ----------
+  // ---------- 5: Milchstraße to go ----------
   {
-    titel: "Milchstraße in der Tasse", bild: "bilder/informatik/i281-5.svg", figur: F + "mona.svg", info: "Ausschnitt, Retusche, Montage, Recht",
+    titel: "Milchstraße to go", bild: "bilder/informatik/i281-5.svg", figur: F + "mona.svg", info: "Ausschnitt, Retusche, Montage, Recht",
     material: PC,
     start: "Mona Tage wünscht sich die Milchstraße aufs Fell. „Die echte“, sagt sie und lächelt so, dass niemand weiß, ob das ein Witz war. Dafür muss man nicht ins All fliegen. Zwei Fotos und eine Maske genügen.",
     schritte: [
@@ -512,7 +512,7 @@ THEMEN.i281.kapitel = [
           figur: "geier",
           faelle: [
             { t: "Fotini hellt ihr eigenes Foto vom Sonnenaufgang auf und stellt es online.", urteil: 0, gruende: ["Landschaften gehören niemandem, also darf man jedes Foto davon nehmen", "*Es ist ihr eigenes Foto, und niemand ist darauf zu sehen", "Bearbeitete Fotos sind immer erlaubt"], mehr: "Eigenes Foto, keine Person, keine Täuschung." },
-            { t: "Ein Schüler montiert den Kopf eines Mitschülers auf einen Affen und schickst das Bild in die Gruppe. „War doch nur Spaß!“", urteil: 1, gruende: ["Affenbilder sind geschützt", "*Es verletzt das Recht am eigenen Bild und macht jemanden lächerlich", "Gruppenchats sind privat, deshalb ist es egal"], mehr: "Solche Bilder können sogar strafbar sein, auch im Gruppenchat." },
+            { t: "Ein Schüler montiert den Kopf eines Mitschülers auf einen Affen und schickt das Bild in die Gruppe. „War doch nur Spaß!“", urteil: 1, gruende: ["Affenbilder sind geschützt", "*Es verletzt das Recht am eigenen Bild und macht jemanden lächerlich", "Gruppenchats sind privat, deshalb ist es egal"], mehr: "Solche Bilder können sogar strafbar sein, auch im Gruppenchat." },
             { t: "P. Ixel nimmt ein Foto aus dem Internet, ändert die Farben und zeigt es auf ihrer Webseite. „Jetzt ist es ja meins.“", urteil: 1, gruende: ["*Auch verändert bleibt es das Werk der Fotografin", "Sie hat zu wenig verändert, ab 50 % wäre es erlaubt", "Farben darf man nicht ändern"], mehr: "Eine Prozentgrenze gibt es nicht. Ohne Erlaubnis oder passende Lizenz geht nichts." },
             { t: "V. Ektor bastelt eine Montage aus zwei Bildern mit der Lizenz CC BY und nennt beide Urheber samt Lizenz.", urteil: 0, gruende: ["Alles im Internet ist frei", "*CC BY erlaubt das Bearbeiten, wenn die Namen dabeistehen", "Weil es nur für die Schule ist"], mehr: "Genau so ist CC BY gemeint. Die Änderung sollte auch dabeistehen." },
             { t: "Auf dem Klassenfoto sind 24 Leute. 23 haben Ja gesagt, es kommt auf den Hoodie.", urteil: 1, gruende: ["Ab zwanzig Personen zählt die Mehrheit", "Auf Kleidung sind Fotos verboten", "*Auch die eine Person muss einverstanden sein"], mehr: "Bei Minderjährigen müssen außerdem die Eltern zustimmen." },

@@ -10,9 +10,9 @@ const PC = "Computer (Maus ist am besten)";
 const karten = (art, K) => `<div class="pq-karten ${art}">${K.map(([b, n, t]) => `<div>${b ? `<img src="${b}" alt="">` : ""}<b>${n}</b>${t}</div>`).join("")}</div>`;
 
 THEMEN.i281.kapitel.push(
-  // ---------- 11: Die Ideenmelkmaschine ----------
+  // ---------- 11: Ideenmelkmaschine ----------
   {
-    titel: "Die Ideenmelk\u00ADmaschine", bild: "bilder/informatik/i281-11.svg", figur: F + "genia.svg", info: "Projekt, Teil 1: Ideen und Skizzen",
+    titel: "Ideenmelk\u00ADmaschine", bild: "bilder/informatik/i281-11.svg", figur: F + "genia.svg", info: "Projekt, Teil 1: Ideen und Skizzen",
     material: "Computer oder Tablet, Papier und Stift",
     start: "Bald habt ihr euren Abschluss. Und was kommt auf den Hoodie? „Bitte kein Faultier mit Doktorhut“, sagt Graf Ik. „Davon habe ich schon neun.“ Genia L. krempelt die Ärmel hoch und holt ihre Maschine.",
     schritte: [

@@ -14,6 +14,7 @@
 
    Die eigenen Bilder bleiben im Arbeitsspeicher. Nur mit Häkchen merkt sie sich der Browser auf diesem Gerät, verschickt werden
    sie nie.
+   KUHNST.eigene[3].tasse                 Adresse eines eigenen Bilds
    KUHNST.haenge(3, "tasse", leinwand)   ein Bild aus einer Werkstatt oder einem Spiel auf die Kuh der Stunde 3 legen
    KUHNST.kuh(3, { da: true })           die Kuh als SVG, auch für andere Seiten (Ausstellungstafel, Spiele) */
 const KUHNST = (() => {
@@ -185,12 +186,12 @@ const KUHNST = (() => {
   ];
 
   /* ---------- Die eigenen Bilder ---------- */
-  const S = {}; // S[3] = { tasse: "data:image/…" }
+  const eigene = {}; // eigene[3] = { tasse: "data:image/…" }
   const merkt = () => THEMEN.i281.extras?.merkt();
   const sichere = () => {
     if (!merkt()) return;
     try {
-      localStorage.setItem(BILDER, JSON.stringify(S));
+      localStorage.setItem(BILDER, JSON.stringify(eigene));
     } catch (e) {
       // Kein Platz oder im ByCS-Kurs: Dann bleiben die Bilder nur bis zum Schließen der Seite da
     }
@@ -200,7 +201,7 @@ const KUHNST = (() => {
     for (const [n, K] of Object.entries(d))
       for (const [k, u] of Object.entries(K || {}))
         if (KUEHE[n - 1]?.muster.teile.includes(k) && /^data:image\/(png|jpeg);base64,[\w+/=]+$/.test(u))
-          (S[n] ||= {})[k] = u;
+          (eigene[n] ||= {})[k] = u;
   } catch (e) {
     // nichts gespeichert
   }
@@ -261,7 +262,7 @@ const KUHNST = (() => {
     else if (!klar && M.art != "foto" && teil != "boden" && teil != "streifen" && teil != "weltall")
       ohneWeiss(k);
     const foto = ["tasse", "auge", "weltall"].includes(teil);
-    (S[n] ||= {})[teil] = foto ? k.toDataURL("image/jpeg", 0.86) : k.toDataURL("image/png");
+    (eigene[n] ||= {})[teil] = foto ? k.toDataURL("image/jpeg", 0.86) : k.toDataURL("image/png");
     sichere();
   }
   // Steht bei einem Schritt kuhnst: "herz", kommt das fertige Bild aus der Werkstatt auf die Kuh
@@ -305,7 +306,7 @@ const KUHNST = (() => {
     const i = `kn${++nr}`;
     const q = (M.q || 20) * 2.86;
     const [x, y] = [k.r ? 124 : 162, k.f == "liegt" ? 194 : 160]; // Mitte des Bauchs
-    const eigen = M.teile.map(t => S[n]?.[t]).filter(Boolean);
+    const eigen = M.teile.map(t => eigene[n]?.[t]).filter(Boolean);
     const muster = (q, innen, h = q) =>
       `<pattern id="${i}p" width="${q}" height="${h}" patternUnits="userSpaceOnUse" x="${x - q / 2}" y="${y - h / 2}">${innen}</pattern>`;
     const beispiel = (u = `${B}muster-${n}.svg`, w = 56) => muster(w, bild(u, 0, 0, w + 0.4, w + 0.4));
@@ -332,7 +333,7 @@ const KUHNST = (() => {
       defs = muster(
         q,
         M.versetzt
-          ? bild(eigen[0], q * 0.02, q * 0.02, w, w, n == 1 && !!S[1].pixel) +
+          ? bild(eigen[0], q * 0.02, q * 0.02, w, w, n == 1 && !!eigene[1].pixel) +
               bild(eigen[1] || eigen[0], q * 0.52, q * 0.52, w, w)
           : bild(eigen[0], 0, 0, q + 0.3, h + 0.3, M.px),
         h,
@@ -371,7 +372,7 @@ const KUHNST = (() => {
   }
 
   /* ---------- Übersicht ---------- */
-  GESCHICHTE({
+  const G = GESCHICHTE({
     thema: "i281",
     ort: "kuhnst281",
     klasse: "kuhnst",
@@ -452,5 +453,5 @@ const KUHNST = (() => {
     },
   });
 
-  return { KUEHE, N, SAETZE, B, F, S, haenge, kuh, leinwand };
+  return Object.assign(G, { KUEHE, N, SAETZE, B, F, eigene, haenge, kuh, leinwand });
 })();

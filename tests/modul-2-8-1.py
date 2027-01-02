@@ -143,7 +143,7 @@ class Spiel(Spielhand):
         for z, f in ((0, "B"), (2, "R"), (4, "G"), (6, "B")):
             farbe(f)
             self.klick(f'.kw-code [data-z="{z}"]')
-        pr(f"{self.wo}: eigenes Bild liegt auf Gitti", self.js("!!KUHNST.S[2]?.streifen"))
+        pr(f"{self.wo}: eigenes Bild liegt auf Gitti", self.js("!!KUHNST.eigene[2]?.streifen"))
 
     def kuh_licht(self):
         Z = [("rgb", *z) for z in self.d.get("rgb", [])] + [("cmyk", *z) for z in self.d.get("cmyk", [])]
@@ -437,7 +437,7 @@ class Spiel(Spielhand):
         pr(f"{self.wo}: neues Motiv wird neu beurteilt", not self.g.locator(".sp-stand .ja").count())
         pr(
             f"{self.wo}: Motiv liegt auf Polly Tur und Fina Le",
-            self.js("!!KUHNST.S[13]?.fertig && !!KUHNST.S[14]?.fertig"),
+            self.js("!!KUHNST.eigene[13]?.fertig && !!KUHNST.eigene[14]?.fertig"),
         )
 
     def kuh_fladen(self):
@@ -538,13 +538,13 @@ def kuehe(s, u):
         for t in teile:
             t, _, nr = t.partition(":")
             nr = int(nr or k)
-            da = s.evaluate("([n, t]) => KUHNST.S[n]?.[t]?.slice(0, 22) || ''", [nr, t])
+            da = s.evaluate("([n, t]) => KUHNST.eigene[n]?.[t]?.slice(0, 22) || ''", [nr, t])
             pr(f"{wo}: {k}/{n} legt „{t}“ auf Kuh {nr}", da.startswith("data:image/"), da)
         if art == "vektor":
             # Weißes bleibt weiß, der Hintergrund ist durchsichtig
             farben = s.evaluate(
                 """([n, t]) => new Promise(ja => { const b = new Image(); b.onload = () => { const c = KUHNST.leinwand(b.width, b.height), g = c.getContext('2d'); g.drawImage(b, 0, 0);
-                  ja([[...g.getImageData(1, 1, 1, 1).data], [...g.getImageData(b.width / 2, b.height / 2, 1, 1).data]]); }; b.src = KUHNST.S[n][t]; })""",
+                  ja([[...g.getImageData(1, 1, 1, 1).data], [...g.getImageData(b.width / 2, b.height / 2, 1, 1).data]]); }; b.src = KUHNST.eigene[n][t]; })""",
                 [int(teile[0].partition(":")[2] or k), teile[0].partition(":")[0]],
             )
             pr(f"{wo}: {k}/{n} Mitte ist weiß", farben[1][3] > 240 and min(farben[1][:3]) > 240, farben)
@@ -573,7 +573,7 @@ def kuehe(s, u):
     s.wait_for_timeout(300)
     pr(
         f"{wo}: nach dem Neuladen wieder da",
-        s.evaluate("Object.keys(KUHNST.S).length") >= 10 and s.evaluate("TAFEL.motiv().length") > 300,
+        s.evaluate("Object.keys(KUHNST.eigene).length") >= 10 and s.evaluate("TAFEL.motiv().length") > 300,
     )
     s.locator(".ge-merk input").uncheck()
     s.wait_for_timeout(200)

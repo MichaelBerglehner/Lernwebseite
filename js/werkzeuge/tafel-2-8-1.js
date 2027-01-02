@@ -123,7 +123,7 @@ const TAFEL = (() => {
     }
     await aufKuh(d.motiv);
   }
-  const motiv = () => d.motiv || KUHNST.S[13]?.fertig || KUHNST.S[12]?.motiv || "";
+  const motiv = () => d.motiv || KUHNST.eigene[13]?.fertig || KUHNST.eigene[12]?.motiv || "";
 
   /* ---------- Die fertige Seite ---------- */
   const worte = () => [d.was, d.warum, d.farben].join(" ").split(/\s+/).filter(Boolean).length;
