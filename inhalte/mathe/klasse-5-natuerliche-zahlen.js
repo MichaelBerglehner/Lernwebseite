@@ -4615,11 +4615,615 @@
       },
 
       /* ================= 5 Kap Hoch: Potenzen ================= */
-      baustelle("5.1 Potenzen", "2⁴", 1, [V.potenzen]),
-      baustelle("5.2 Quadratzahlen", "7²", 1),
-      baustelle("5.3 Zehnerpotenzen", "10⁶", 1),
-      baustelle("5.4 Wachstum", "3, 9, 27", 1, [V.potenzen]),
-      baustelle("5.5 Ankerplatz: Rechnen mit Potenzen", ANKER, 1, [V.poklaps]),
+      {
+        titel: "5.1 Potenzen",
+        ohne: true,
+        bild: B + "nat-27.svg",
+        start:
+          "Steil ragt Kap Hoch aus dem Meer. Ham Ster faltet seine Speisekarte in der Mitte, dann noch einmal und noch einmal. „Das mache ich zwanzigmal“, verkündet er. Deka hält dagegen. Wie oft schaffst du es mit einem echten Blatt?",
+        material: "Stift, Papier und ein Blatt zum Falten",
+        lehrer: { heft: "S. 18 und S. 23, Nr. 1 und 2" },
+        schritte: [
+          {
+            art: "warm",
+            titel: "Fünf schnelle Aufgaben",
+            min: 5,
+            info: LOS,
+            aus: [["mal"], ["mal"], ["geteilt"], ["doppelt"], ["stufen", 0], ["punkt-strich", 0]],
+          },
+          {
+            art: "entdecken",
+            was: "falten",
+            titel: "Papier falten",
+            min: 11,
+            info: "Falte mit deinem Blatt wirklich mit. Dann siehst du, was bei jedem Mal passiert.",
+          },
+          {
+            art: "heftseite",
+            titel: "Für deinen Hefter",
+            min: 8,
+            info: HEFTER,
+            ueber: "Potenzen",
+            zeilen: [
+              {
+                kasten: [
+                  "Ein Produkt aus lauter [[gleichen|verschiedenen]] Faktoren schreibst du kurz als Potenz.",
+                  "Die {b:Basis} steht unten. Sie wird [[malgenommen|dazugezählt]].",
+                  "Der {p:Exponent} (Hochzahl) steht oben. Er sagt, [[wie oft|mit welcher Zahl]].",
+                  "Das Ergebnis heißt {g:Potenzwert}.",
+                ],
+              },
+              { bild: POTENZ.namen(3, 4) },
+              {
+                bsp: [
+                  "2<sup>5</sup> = 2 · 2 · 2 · 2 · 2 = [[32|10]]",
+                  "7<sup>1</sup> = [[7|1]], denn die 7 steht nur einmal da.",
+                ],
+              },
+            ],
+          },
+          { art: "training", was: "potenz", titel: "Potenzen", min: 12, info: STERNE },
+          {
+            art: "training",
+            was: "potenz-suche",
+            titel: "Was fehlt?",
+            min: 7,
+            info: "Mal fehlt die Zahl oben, mal die Zahl unten. Probier aus und rechne nach.",
+          },
+          {
+            art: "kino",
+            titel: "Potenzen",
+            min: 6,
+            zusatz: NOCHMAL,
+            info: "Was steht unten, was steht oben? Vergleiche beim Ansehen mit deinem Hefteintrag.",
+            film: V.potenzen,
+          },
+          {
+            art: "entdecken",
+            was: "kette",
+            titel: "Bis zum Mond",
+            min: 6,
+            zusatz: "Für Schnelle",
+            info: "Stell dir vor, du könntest ein Blatt so oft falten, wie du willst.",
+            wer: "ham",
+            sagt: "Und wenn ich <b>zehnmal</b> falte? Oder zwanzigmal? So dick kann Papier doch gar nicht werden!",
+            kette: [
+              {
+                f: "Wie viele Lagen sind es nach zehnmal Falten?",
+                a: 1024,
+                h: "Nach fünfmal sind es 32 Lagen. Verdopple noch fünfmal.",
+                x: [
+                  [20, "Das ist 10 · 2. Aber bei jedem Falten verdoppelt sich der ganze Stapel."],
+                  [512, "Das sind erst neun Mal. Einmal musst du noch falten."],
+                ],
+                l: "2<sup>10</sup> = 1024",
+              },
+              {
+                sagt: [
+                  "deka",
+                  "Zehn Blätter aufeinander sind ungefähr <b>1 mm</b> dick. Ich habe nachgemessen.",
+                ],
+                f: "Wie dick sind dann 1000 Lagen?",
+                w: ["1 cm", "10 cm", "1 m", "10 m"],
+                kurz: true,
+                a: 1,
+                h: "In 1000 Lagen stecken 100 Zehnerpäckchen, und jedes ist 1 mm dick.",
+                l: "100 mm = 10 cm",
+              },
+              {
+                sagt: [
+                  "ham",
+                  "Jetzt noch zehnmal! Dann wird der Stapel wieder rund <b>1000-mal</b> so dick.",
+                ],
+                f: "Wie hoch ist der Stapel nach zwanzigmal Falten?",
+                w: ["20 cm", "1 m", "100 m", "10 km"],
+                kurz: true,
+                a: 2,
+                h: "Rechne 10 cm · 1000. Wie viele Meter sind das?",
+                l: "10 000 cm = 100 m. So hoch sind ungefähr die Türme der Frauenkirche in München.",
+              },
+            ],
+            ende: [
+              "alba-jubelt",
+              "Nach 42-mal wäre der Stapel höher als der Weg <b>bis zum Mond</b>! In echt ist meist nach sieben Mal Schluss. Eine Schülerin aus Kalifornien hat es zwölfmal geschafft, mit einer über einen Kilometer langen Papierrolle.",
+            ],
+          },
+          {
+            art: "blatt",
+            wort: "Rechne auf Papier",
+            titel: "Kurz und lang",
+            zusatz: "Hausaufgabe",
+            hilfe: [
+              "Schreib zu jeder Potenz zuerst die lange Malaufgabe auf.",
+              "Zu e): Jede Lage wird beim Aufklappen zu einem Feld.",
+            ],
+            text: [
+              "<b>a)</b> Schreibe als Potenz: 4 · 4 · 4 · 4 · 4 und 9 · 9 · 9",
+              "<b>b)</b> Berechne 2<sup>7</sup> und 6<sup>3</sup>.",
+              "<b>c)</b> Was ist größer, 3<sup>5</sup> oder 5<sup>3</sup>?",
+              `<b>d)</b> Welcher Exponent fehlt? ${POTENZ.html("3^? = 81")} und ${POTENZ.html("10^? = 100 000")}`,
+              "<b>e)</b> Falte ein Blatt viermal und klappe es wieder auf. Wie viele Felder siehst du? Schreibe die Zahl auch als Potenz.",
+            ],
+            kontrolle: { frage: "Zähle deine beiden Ergebnisse aus b) zusammen:", code: "344" },
+            loesung:
+              "<p><b>a)</b> 4<sup>5</sup> und 9<sup>3</sup></p><p><b>b)</b> 2<sup>7</sup> = 128 und 6<sup>3</sup> = 216</p><p><b>c)</b> 3<sup>5</sup> = 243 ist größer als 5<sup>3</sup> = 125.</p><p><b>d)</b> 4 und 5</p><p><b>e)</b> 16 Felder, das sind 2<sup>4</sup>.</p>",
+          },
+        ],
+      },
+
+      {
+        titel: "5.2 Quadratzahlen",
+        ohne: true,
+        bild: B + "nat-28.svg",
+        eintrag: 27, // Potenzen
+        start:
+          "Oben auf Kap Hoch soll ein Aussichtsplatz entstehen. Deka hat die Steine schon heraufgeschleppt und legt den ersten hin. „Immer schön quadratisch“, murmelt sie und legt außen herum die nächsten dazu. Wie viele braucht sie jedes Mal?",
+        material: "Papier und Stift",
+        lehrer: { heft: "S. 23, Nr. 2 und 4" },
+        schritte: [
+          {
+            art: "warm",
+            titel: "Fünf schnelle Aufgaben",
+            min: 5,
+            info: LOS,
+            aus: [["mal"], ["mal"], ["potenz", 0], ["potenz", 1], ["potenz-suche", 0], ["folgen", 0]],
+          },
+          { art: "entdecken", was: "quadrate", titel: "Der Aussichtsplatz", min: 11, info: RATE },
+          {
+            art: "training",
+            was: "quadrat",
+            titel: "Quadratzahlen",
+            min: 13,
+            info: "Merk dir, was herauskommt. Die Quadratzahlen bis 400 brauchst du noch oft. Bei ★★★ geht es rückwärts.",
+          },
+          { art: "training", was: "quadrat-suche", titel: "Auf Quadratfang", min: 12, info: STERNE },
+          {
+            art: "entdecken",
+            was: "kette",
+            titel: "Der Nachbartrick",
+            min: 6,
+            zusatz: "Für Schnelle",
+            info: "Denk an die roten Steine, die außen dazukommen.",
+            wer: "alba",
+            sagt: "<b>21 · 21</b> rechne ich im Kopf aus. Ich stelle mir einfach den Platz mit 20 · 20 Steinen vor und lege außen noch einen Winkel dazu.",
+            kette: [
+              {
+                f: "Wie viele Steine kommen von 20 · 20 zu 21 · 21 dazu?",
+                a: 41,
+                h: "An zwei Seiten kommen je 20 Steine dazu, und dann fehlt noch der Stein in der Ecke.",
+                x: [
+                  [40, "Fast! In der Ecke fehlt noch ein Stein."],
+                  [42, "Zweimal 21? Dann zählst du den Eckstein doppelt."],
+                ],
+                l: "20 + 20 + 1 = 41. Also ist 21<sup>2</sup> = 400 + 41 = 441.",
+              },
+              {
+                f: "Rechne genauso: 31<sup>2</sup> = ?",
+                a: 961,
+                h: "Fang mit 30 · 30 = 900 an. Wie viele Steine kommen dazu?",
+                x: [[960, "Der Stein in der Ecke fehlt noch."]],
+                l: "900 + 30 + 30 + 1 = 961",
+              },
+              {
+                sagt: [
+                  "deka-denkt",
+                  "Klappt das auch rückwärts? Von <b>100 · 100</b> nehme ich außen einen Winkel weg.",
+                ],
+                f: "99<sup>2</sup> = ?",
+                a: 9801,
+                h: "Im äußersten Winkel liegen an beiden Seiten 100 Steine, aber der Eckstein gehört zu beiden.",
+                x: [
+                  [9800, "Zweimal 100 weg? Dann hast du den Eckstein doppelt weggenommen."],
+                  [9799, "Rechne noch einmal: 10 000 − 199"],
+                ],
+                l: "100 + 99 = 199 Steine weniger, also 10 000 − 199 = 9801.",
+              },
+            ],
+            ende: [
+              "alba-jubelt",
+              "Von einer Quadratzahl zur nächsten, ganz ohne schriftliches Malnehmen! Jetzt weißt du bestimmt auch, was <b>51<sup>2</sup></b> ist.",
+            ],
+          },
+          {
+            art: "blatt",
+            wort: "Schreib in deinen Hefter",
+            titel: "Deine Quadratzahlen",
+            zusatz: "Hausaufgabe",
+            hilfe: [
+              "Zu c): Geh deine Liste durch. Wie viel fehlt jeweils bis 100?",
+              "Zu d): Welche Zahl mal sich selbst endet auf 6?",
+            ],
+            text: [
+              "<b>a)</b> Schreibe die Quadratzahlen von 1<sup>2</sup> bis 20<sup>2</sup> untereinander auf und rahme sie ein. Lerne sie in den nächsten Tagen auswendig.",
+              "<b>b)</b> Berechne 13<sup>2</sup> + 4<sup>2</sup> und 17<sup>2</sup> − 8<sup>2</sup>.",
+              "<b>c)</b> Welche zwei Zahlen aus deiner Liste ergeben zusammen 100?",
+              "<b>d)</b> Ein quadratischer Platz ist mit 196 Platten belegt. Wie viele liegen in einer Reihe?",
+              "<b>e)</b> Baue eine Mauer, auf der malgenommen wird. Unten stehen 4, 9 und 4. Was fällt dir auf?",
+            ],
+            kontrolle: { frage: "Zähle deine beiden Ergebnisse aus b) zusammen:", code: "410" },
+            loesung:
+              "<p><b>a)</b> 1, 4, 9, 16, 25, 36, 49, 64, 81, 100, 121, 144, 169, 196, 225, 256, 289, 324, 361, 400</p><p><b>b)</b> 169 + 16 = 185 und 289 − 64 = 225</p><p><b>c)</b> 36 + 64 = 100</p><p><b>d)</b> 14, denn 14 · 14 = 196</p><p><b>e)</b> In der Mitte stehen 36 und 36, ganz oben 1296 = 36<sup>2</sup>. Auf jedem Stein steht eine Quadratzahl.</p>",
+          },
+        ],
+      },
+
+      {
+        titel: "5.3 Zehnerpotenzen",
+        ohne: true,
+        bild: B + "nat-29.svg",
+        start:
+          "Nacht über Kap Hoch. Kein Licht weit und breit, dafür ein Himmel voller Sterne. „Ungefähr 300 Milliarden hat allein unsere Milchstraße“, sagt Alba. Ham Ster will die Zahl ins Logbuch schreiben und verzählt sich schon zum dritten Mal bei den Nullen.",
+        material: "Papier und Stift",
+        lehrer: { heft: "S. 18 und S. 23, Nr. 1" },
+        schritte: [
+          {
+            art: "warm",
+            titel: "Fünf schnelle Aufgaben",
+            min: 5,
+            info: LOS,
+            aus: [["stufen", 0], ["potenz", 0], ["quadrat", 0], ["quadrat", 1], ["stellen", 0], ["mal"]],
+          },
+          {
+            art: "entdecken",
+            was: "kurzschrift",
+            titel: "So viele Nullen!",
+            min: 10,
+            info: "Schreib die Zahl einmal selbst ab. Merkst du, wie leicht man sich verzählt?",
+          },
+          {
+            art: "heftseite",
+            titel: "Für deinen Hefter",
+            min: 7,
+            info: HEFTER,
+            ueber: "Besondere Potenzen",
+            zeilen: [
+              {
+                kasten: [
+                  "{b:Quadratzahlen} haben den Exponenten [[2|10]].",
+                  "{g:Zehnerpotenzen} haben die Basis [[10|2]].",
+                  "Bei Zehnerpotenzen sagt der Exponent, wie viele [[Nullen|Ziffern]] hinter der 1 stehen.",
+                ],
+              },
+              {
+                bsp: [
+                  "5<sup>2</sup> = 5 · 5 = [[25|10]]",
+                  "10<sup>4</sup> = 10 · 10 · 10 · 10 = [[10 000|1000]]",
+                  "7 000 000 = 7 · [[10<sup>6</sup>|10<sup>7</sup>]]",
+                ],
+              },
+            ],
+          },
+          { art: "training", was: "zehnerpotenz", titel: "Zehnerpotenzen", min: 11, info: STERNE },
+          {
+            art: "training",
+            was: "kurz-zehn",
+            titel: "Kurz und lang",
+            min: 10,
+            info: "Im Zweifel hilft immer: alle Nullen aufschreiben und in Dreiergruppen einteilen.",
+          },
+          {
+            art: "entdecken",
+            was: "kette",
+            titel: "Ein Googol",
+            min: 6,
+            zusatz: "Für Schnelle",
+            info: "Diese Zahl hat einen lustigen Namen und sehr viele Nullen.",
+            wer: "alba",
+            sagt: "Die Zahl <b>10<sup>100</sup></b> heißt <b>Googol</b>. Den Namen hat sich ein neunjähriger Junge ausgedacht. Kommt er dir bekannt vor?",
+            kette: [
+              {
+                f: "Wie viele Ziffern hat ein Googol?",
+                a: 101,
+                h: "Wie viele Nullen sind es? Und was steht davor?",
+                x: [[100, "So viele Nullen sind es. Vorn steht aber noch die 1."]],
+                l: "Eine 1 und dahinter 100 Nullen, das sind 101 Ziffern.",
+              },
+              {
+                f: "Ein Googol mal ein Googol ist wieder eine Zehnerpotenz. Welcher Exponent steht oben?",
+                a: 200,
+                h: "Denk an 100 · 100 = 10 000. Was passiert mit den Nullen?",
+                x: [[10000, "Die Nullen werden nicht malgenommen. Häng sie aneinander."]],
+                l: "100 Nullen und noch einmal 100 Nullen: 10<sup>200</sup>",
+              },
+              {
+                sagt: ["ham-jubelt", "Dann habe ich sie gefunden, die <b>größte Zahl der Welt</b>!"],
+                f: "Was sagst du dazu?",
+                w: [
+                  "Ja, mehr als 200 Nullen gibt es nicht.",
+                  "Nein, du kannst immer noch 1 addieren.",
+                  "Ja, aber nur, wenn man sie ausschreibt.",
+                ],
+                a: 1,
+                h: "Erinnere dich an die allererste Kachel: Wer hat am Ende gewonnen?",
+                l: "Zu jeder Zahl gibt es eine größere. Auch zu 10<sup>200</sup>.",
+              },
+            ],
+            ende: [
+              "alba",
+              "Eine bekannte Suchmaschine wollte sich nach dem Googol nennen und hat sich dabei <b>verschrieben</b>. Du weißt bestimmt, welche.",
+            ],
+          },
+          {
+            art: "blatt",
+            wort: "Rechne auf Papier",
+            titel: "Weit, weiter, am weitesten",
+            zusatz: "Hausaufgabe",
+            hilfe: [
+              "Schreib die Zahlen mit allen Nullen auf, immer in Dreiergruppen.",
+              "Zu c): Eine Minute hat 60 Sekunden.",
+            ],
+            text: [
+              "<b>a)</b> Schreibe ohne Exponent: 10<sup>5</sup>, 6 · 10<sup>4</sup> und 25 · 10<sup>6</sup>",
+              "<b>b)</b> Schreibe als Zehnerpotenz: 10 000, 100 000 000 und eine Milliarde",
+              "<b>c)</b> Licht schafft in einer Sekunde 3 · 10<sup>5</sup> km. Wie weit kommt es in einer Minute?",
+              "<b>d)</b> Ordne der Größe nach: 8 · 10<sup>4</sup>, 2 · 10<sup>6</sup>, 95 · 10<sup>3</sup> und 10<sup>5</sup>",
+              "<b>e)</b> Suche in einem Buch oder in der Zeitung eine sehr große Zahl und schreibe sie mit einer Zehnerpotenz auf.",
+            ],
+            kontrolle: { frage: "Zähle die drei Exponenten aus b) zusammen:", code: "21" },
+            loesung:
+              "<p><b>a)</b> 100 000, 60 000 und 25 000 000</p><p><b>b)</b> 10<sup>4</sup>, 10<sup>8</sup> und 10<sup>9</sup></p><p><b>c)</b> 300 000 · 60 = 18 000 000, also 18 Millionen Kilometer</p><p><b>d)</b> 8 · 10<sup>4</sup> &lt; 95 · 10<sup>3</sup> &lt; 10<sup>5</sup> &lt; 2 · 10<sup>6</sup></p><p><b>e)</b> Zum Beispiel: 84 Millionen Menschen sind 84 · 10<sup>6</sup>.</p>",
+          },
+        ],
+      },
+
+      {
+        titel: "5.4 Wachstum",
+        ohne: true,
+        bild: B + "nat-30.svg",
+        eintrag: 27, // Potenzen
+        start:
+          "Pling! Auf Ham Sters Handy landet eine Nachricht: „Schick das an drei Freunde weiter, sonst brennt dir die Suppe an!“ Drei sind ja nicht viel, denkt er und tippt schon los. Wie lange dauert es wohl, bis ganz Bayern die Nachricht hat?",
+        material: "Papier und Stift",
+        lehrer: { heft: "S. 23, Nr. 3" },
+        schritte: [
+          {
+            art: "warm",
+            titel: "Fünf schnelle Aufgaben",
+            min: 5,
+            info: LOS,
+            aus: [
+              ["potenz", 1],
+              ["potenz-suche", 0],
+              ["zehnerpotenz", 0],
+              ["quadrat", 0],
+              ["folgen", 0],
+              ["doppelt"],
+            ],
+          },
+          { art: "entdecken", was: "kettenbrief", titel: "Der Kettenbrief", min: 12, info: RATE },
+          {
+            art: "training",
+            was: "wachstum",
+            titel: "Immer mal so viel",
+            min: 13,
+            info: "Eine kleine Tabelle hilft: Schreib auf, wie viele es nach 1, 2, 3 Schritten sind.",
+          },
+          {
+            art: "training",
+            was: "wachsen-art",
+            titel: "Plus oder mal?",
+            min: 11,
+            info: "Am Anfang sehen beide gleich harmlos aus. Schau dir deshalb immer mehrere Schritte an.",
+          },
+          {
+            art: "entdecken",
+            was: "kette",
+            titel: "Der Seerosenteich",
+            min: 6,
+            zusatz: "Für Schnelle",
+            info: "Ein berühmtes Rätsel. Fast alle tippen zuerst falsch.",
+            wer: "ham-denkt",
+            sagt: "Auf meinem Teich wachsen Seerosen. Jeden Tag bedecken sie <b>doppelt so viel</b> Wasser wie am Tag davor. Am 30. Tag ist der ganze Teich zu!",
+            kette: [
+              {
+                f: "Am wievielten Tag war der Teich halb voll?",
+                a: 29,
+                h: "Geh vom 30. Tag einen Tag zurück. Was ist das Gegenteil von Verdoppeln?",
+                x: [
+                  [
+                    15,
+                    "Das wäre richtig, wenn jeden Tag gleich viel dazukäme. Hier verdoppelt es sich aber!",
+                  ],
+                ],
+                l: "Am 29. Tag ist er halb voll. Einmal verdoppeln, und er ist ganz voll.",
+              },
+              {
+                f: "Und am wievielten Tag war erst ein Viertel bedeckt?",
+                a: 28,
+                h: "Die Hälfte von der Hälfte ist ein Viertel.",
+                l: "Noch ein Tag davor: am 28. Tag",
+              },
+              {
+                sagt: [
+                  "ham-jubelt",
+                  "Nächstes Jahr fange ich mit <b>zwei</b> Seerosen an statt mit einer. Dann ist der Teich doch in der halben Zeit voll!",
+                ],
+                f: "Am wievielten Tag ist er dann wirklich voll?",
+                a: 29,
+                h: "Dieses Jahr war es am 1. Tag eine Seerose. Wann waren es zwei?",
+                x: [[15, "Das denkt Ham Ster auch. Wann waren es denn dieses Jahr zwei Seerosen?"]],
+                l: "Zwei waren es dieses Jahr am 2. Tag. Er spart sich also nur einen einzigen Tag.",
+              },
+            ],
+            ende: [
+              "alba",
+              "Das ist das Tückische am exponentiellen Wachstum: Lange sieht man fast nichts. Und am <b>letzten Tag</b> kommt noch einmal genauso viel dazu wie in allen Tagen davor.",
+            ],
+          },
+          {
+            art: "blatt",
+            wort: "Rechne auf Papier",
+            titel: "Ein Cent am ersten Tag",
+            zusatz: "Hausaufgabe",
+            hilfe: [
+              "Zu a): Zeichne eine Tabelle mit zwölf Spalten. Verdopple von Spalte zu Spalte.",
+              "Zu c): 50 € sind 5000 Cent. Setz deine Tabelle einfach fort.",
+            ],
+            text: [
+              "<b>a)</b> Am 1. Tag bekommst du 1 Cent, am 2. Tag 2 Cent, am 3. Tag 4 Cent, jeden Tag doppelt so viel. Schreibe die Beträge für die ersten zwölf Tage auf.",
+              "<b>b)</b> Wie viel Cent sind es am 12. Tag? Schreibe die Zahl auch als Potenz.",
+              "<b>c)</b> An welchem Tag bekommst du zum ersten Mal mehr als 50 €?",
+              "<b>d)</b> In einem Glas sind 5 Algen. Jeden Tag sind es dreimal so viele wie am Tag davor. Wie viele sind es nach 4 Tagen?",
+              "<b>e)</b> Frag jemanden zu Hause: lieber einen Monat lang jeden Tag 10 € oder das Angebot mit dem Cent?",
+            ],
+            kontrolle: { frage: "Zähle deine Ergebnisse aus b) und d) zusammen:", code: "2453" },
+            loesung:
+              "<p><b>a)</b> 1, 2, 4, 8, 16, 32, 64, 128, 256, 512, 1024, 2048</p><p><b>b)</b> 2048 Cent = 2<sup>11</sup> Cent</p><p><b>c)</b> Am 14. Tag, da sind es 8192 Cent. Am 13. Tag sind es erst 4096 Cent.</p><p><b>d)</b> 5 · 3<sup>4</sup> = 5 · 81 = 405</p><p><b>e)</b> Jeden Tag 10 € sind nach 30 Tagen 300 €. Beim Angebot mit dem Cent sind es zusammen mehr als 10 Millionen Euro!</p>",
+          },
+        ],
+      },
+
+      {
+        titel: "5.5 Ankerplatz: Rechnen mit Potenzen",
+        ohne: true,
+        bild: B + "nat-31.svg",
+        start:
+          "Unter den Klippen von Kap Hoch ist das Wasser ruhig, ein guter Platz für den Anker. Nur Ham Ster rechnet noch laut vor sich hin: „4 + 3² · 2, das sind 98 Steine!“ Deka schaut auf das Häufchen am Strand. 98? So viele liegen da doch nie im Leben.",
+        material: "Papier und Stift",
+        lehrer: { buch: "S. 63 bis 65", heft: "S. 22, Nr. 5, und S. 23" },
+        schritte: [
+          { art: "entdecken", was: "rangfolge", titel: "Was ist zuerst dran?", min: 8, info: RATE },
+          {
+            art: "heftseite",
+            titel: "Für deinen Hefter",
+            min: 7,
+            info: HEFTER,
+            ueber: "Die ganze Reihenfolge",
+            zeilen: [
+              {
+                kasten: [
+                  "1. {b:Klammer}, und zwar die [[innere|äußere]] zuerst",
+                  "2. {p:Potenz}",
+                  "3. {g:Punkt}, also [[· und :|+ und −]]",
+                  "4. Strich, also + und −",
+                  "Sonst rechnest du [[von links nach rechts|von rechts nach links]].",
+                ],
+              },
+              {
+                bsp: [
+                  "60 − 2 · (1 + 4)<sup>2</sup>",
+                  "= 60 − 2 · 5<sup>2</sup>",
+                  "= 60 − 2 · [[25|10]]",
+                  "= 60 − 50 = [[10|1450]]",
+                ],
+              },
+            ],
+          },
+          {
+            art: "training",
+            was: "potenz-strich",
+            titel: "Potenz, Punkt, Strich",
+            min: 10,
+            info: "Schreib Zeile für Zeile auf Papier mit, so wie in deinem Hefteintrag.",
+          },
+          {
+            art: "test",
+            titel: "Bist du startklar?",
+            min: 10,
+            info: "Sieben Aufgaben, jede nur einmal. Nimm Papier und Stift dazu.",
+            themen: [
+              ["Potenzen berechnen", "potenz", 1],
+              ["Exponent finden", "potenz-suche", 0],
+              ["Quadratzahlen", "quadrat", 1],
+              ["Zehner\u00adpotenzen", "zehnerpotenz", 1],
+              ["Kurz und lang", "kurz-zehn", 0],
+              ["Wachstum", "wachstum", 1],
+              ["Reihenfolge", "potenz-strich", 1],
+            ],
+          },
+          {
+            art: "zirkel",
+            titel: "Übungszirkel",
+            min: 10,
+            info: "Fang mit dem an, was im Test noch nicht geklappt hat. Jede geschaffte Stufe bringt einen Stern.",
+            gruppen: [
+              ["Potenzen", ["potenz", "potenz-suche", "potenz-strich"]],
+              ["Quadratzahlen", ["quadrat", "quadrat-suche"]],
+              ["Zehnerpotenzen", ["zehnerpotenz", "kurz-zehn"]],
+              ["Wachstum", ["wachstum", "wachsen-art"]],
+            ],
+          },
+          {
+            art: "kino",
+            titel: "PoKlaPS",
+            min: 5,
+            zusatz: NOCHMAL,
+            info: "Im Video heißt das Merkwort PoKlaPS. Steht die Hochzahl an einer Klammer, rechnest du trotzdem zuerst aus, was in der Klammer steht.",
+            film: V.poklaps,
+          },
+          {
+            art: "entdecken",
+            was: "kette",
+            titel: "Reis auf dem Schachbrett",
+            min: 7,
+            zusatz: "Für Schnelle",
+            info: "Eine uralte Geschichte über einen König, der sich gründlich verschätzt hat.",
+            wer: "alba",
+            sagt: "Der Erfinder des Schachspiels hatte einen Wunsch frei: <b>1 Reiskorn</b> auf dem ersten Feld, 2 auf dem zweiten, 4 auf dem dritten, immer doppelt so viele. „Wie bescheiden!“, lachte der König.",
+            kette: [
+              {
+                f: "Wie viele Körner liegen auf dem 11. Feld?",
+                a: 1024,
+                h: "Auf dem 2. Feld sind es 2<sup>1</sup>, auf dem 3. Feld 2<sup>2</sup>. Und auf dem 11. Feld?",
+                x: [
+                  [2048, "Das liegt erst auf dem 12. Feld. Auf dem 1. Feld wurde noch nicht verdoppelt."],
+                  [22, "Das ist 11 · 2. Hier wird aber immer wieder verdoppelt."],
+                ],
+                l: "Zehnmal verdoppelt: 2<sup>10</sup> = 1024",
+              },
+              {
+                f: "Wie viele Körner liegen auf den ersten fünf Feldern zusammen?",
+                a: 31,
+                h: "Addiere 1, 2, 4, 8 und 16.",
+                x: [
+                  [16, "So viele liegen auf dem 5. Feld allein. Gefragt sind alle fünf zusammen."],
+                  [32, "So viele liegen auf dem 6. Feld."],
+                ],
+                l: "1 + 2 + 4 + 8 + 16 = 31",
+              },
+              {
+                sagt: [
+                  "deka-denkt",
+                  "Auf den ersten fünf Feldern liegen 31 Körner, auf dem 6. Feld allein <b>32</b>. Ist das Zufall?",
+                ],
+                f: "Wie viele Körner liegen auf den ersten zehn Feldern zusammen?",
+                a: 1023,
+                h: "Prüf erst nach: Die ersten drei Felder haben zusammen 7 Körner, das 4. Feld hat 8.",
+                x: [
+                  [1024, "Fast! So viele liegen auf dem 11. Feld allein."],
+                  [512, "So viele liegen auf dem 10. Feld allein."],
+                ],
+                l: "Immer ein Korn weniger als auf dem nächsten Feld: 1024 − 1 = 1023",
+              },
+            ],
+            ende: [
+              "ham-ups",
+              "Auf allen <b>64 Feldern</b> wären es mehr als 18 Trillionen Körner. Dafür müsste die ganze Welt Hunderte von Jahren Reis ernten! Schnell weiter nach Kombinesien, bevor der König das merkt.",
+            ],
+          },
+          {
+            art: "blatt",
+            wort: "Rechne auf Papier",
+            titel: "Die Probe ohne Tablet",
+            zusatz: "Hausaufgabe",
+            hilfe: [
+              "Zu d) und e): Die Reihenfolge ist Klammer, Potenz, Punkt, Strich.",
+              "Zu f): In der 1. Runde kommen 4 Nachrichten an, in der 2. Runde schon 4 · 4.",
+            ],
+            text: [
+              "<b>a)</b> Schreibe als Potenz und berechne: 5 · 5 · 5 · 5",
+              "<b>b)</b> Berechne im Kopf 18<sup>2</sup> und 40<sup>2</sup>.",
+              "<b>c)</b> Schreibe ohne Exponent: 9 · 10<sup>6</sup>",
+              "<b>d)</b> 100 − 3 · (2 + 3)<sup>2</sup>",
+              "<b>e)</b> [2<sup>5</sup> − 4 · 6] · 10<sup>2</sup>",
+              "<b>f)</b> Vier Freunde bekommen eine Nachricht. Jeder schickt sie an vier andere, und die machen es genauso. Wie viele Nachrichten kommen in der 5. Runde an?",
+            ],
+            kontrolle: { frage: "Zähle deine Ergebnisse aus a), d) und e) zusammen:", code: "1450" },
+            loesung:
+              "<p><b>a)</b> 5<sup>4</sup> = 625 <b>b)</b> 324 und 1600 <b>c)</b> 9 000 000</p><p><b>d)</b> 100 − 3 · 25 = 100 − 75 = 25</p><p><b>e)</b> [32 − 24] · 100 = 8 · 100 = 800</p><p><b>f)</b> 4<sup>5</sup> = 1024</p>",
+          },
+        ],
+      },
 
       /* ================= 6 Kombinesien: Kombinatorik ================= */
       baustelle("6.1 Baumdiagramm", "3 · 2 · 1", 1, [V.baum]),

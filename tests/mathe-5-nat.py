@@ -139,6 +139,12 @@ ANTWORTE = """([falsch]) => {
     (!falsch ? t.k : t.k == "0,1" ? [1, 2] : [0, 1]).forEach(k => e.querySelector(`[data-k="${k}"]`).click());
     pruefe();
   }
+  // Eine Potenz: unten die Basis, oben der Exponent. Mit fester Basis gibt es nur das Feld oben
+  if (art == "hoch") {
+    const [p, n] = t.a.split("^").map(Number);
+    (t.basis ? [n + d] : t.exponent ? [p + d] : [p, n + d]).forEach((w, i) => (I[i].value = w));
+    pruefe();
+  }
   if (art == "strahl") { e.griff.setze(falsch ? (t.a == t.s.bis ? t.s.von : t.s.bis) : t.a); pruefe(); }
   return (t.w || (t.links && t.z) || []).length;
 }""".replace("SCHRITTE", SCHRITTE)
@@ -289,9 +295,9 @@ def heftseite(h, s):
         falsch = h.g.evaluate("""() => {
           const l = document.querySelector(".folie:not([hidden]) .ma-luecke");
           const K = [...l.querySelectorAll("button")];
-          K.find(b => b.textContent != l.dataset.a).click();
+          K.find(b => b.dataset.w != l.dataset.a).click();
           const ok = document.querySelector(".folie:not([hidden]) .antwort").textContent.includes("passt hier nicht");
-          K.find(b => b.textContent == l.dataset.a).click();
+          K.find(b => b.dataset.w == l.dataset.a).click();
           return ok;
         }""")
         h.soll(falsch, "falsches Wort nicht gemeldet")
@@ -1235,6 +1241,103 @@ def geschichte(h, s):
     wahl(h, "Ausdruck", 0, 2)
 
 
+# ---------- Kap Hoch ----------
+def falten(h, s):
+    mal_ = lambda d: h.klick(f"[data-d='{d}']")
+    h.soll(h.g.locator(F + "[data-d='-1']").is_disabled(), "weiter als ganz aufgeklappt")
+    for n in range(1, 6):
+        mal_(1)
+        h.soll(h.g.locator(F + ".ma-papier .lagen path").count() == 2**n, f"{n}-mal gefaltet: falsche Zahl der Lagen")
+        h.soll(f"{2**n} Lagen" in h.text(".ma-echo"), f"{n}-mal gefaltet: {h.text('.ma-echo')}")
+        if n == 3:
+            h.schau("dreimal")
+            mal_(-1)
+            h.soll("4 Lagen" in h.text(".ma-echo"), "aufklappen geht nicht")
+            mal_(1)
+        h.soll(h.g.locator(F + ".ma-weiter").count() == (n == 5), "zu früh fertig")
+    h.soll(h.g.locator(F + "[data-d='1']").is_disabled(), "mehr als fünfmal gefaltet")
+    h.soll(h.g.locator(F + ".ma-funde span").all_inner_texts() == ["1", "2", "4", "8", "16", "32"], "Lagen falsch notiert")
+    h.schau("fünfmal")
+    h.weiter()
+    h.zahl(12)
+    h.soll("Ham Ster" in h.text(".ma-echo"), "6 · 2 nicht erklärt")
+    h.schau("sechsmal falsch")
+    h.zahl(64)
+    h.schau("sechsmal richtig")
+    h.weiter()
+    wahl(h, "Rechnung", 0, 1)
+    h.weiter()
+    h.klick(".ma-ort button[type=submit]")
+    h.soll("beide Felder" in h.text(".ma-echo"), "leere Felder nicht gemeldet")
+    h.zahl(4, 5)
+    h.soll("Umgekehrt" in h.text(".ma-echo"), "vertauscht nicht erkannt")
+    h.schau("Potenz falsch")
+    h.zahl(5, 4)
+
+
+def quadrate(h, s):
+    for n in range(2, 7):
+        h.klick("[data-d='1']")
+        h.soll(h.g.locator(F + ".ma-steinquadrat i").count() == n * n, f"{n} · {n}: falsche Zahl der Steine")
+        h.soll(h.g.locator(F + ".ma-steinquadrat .neu").count() == 2 * n - 1, f"{n} · {n}: falsch gefärbt")
+        h.soll(f"{n * n} Steine, davon sind {2 * n - 1} neu" in h.text(".ma-echo"), f"{n} · {n}: {h.text('.ma-echo')}")
+        h.schau(f"{n} mal {n}")
+    h.weiter()
+    for was, falsch, richtig in (("neue Steine", 14, 13), ("ungerade Zahlen", 24, 25), ("zwanzigstes", 40, 400)):
+        h.zahl(falsch)
+        h.soll(h.g.locator(F + ".ma-hinweis.falsch").count() == 1, f"{falsch} zählt als richtig")
+        h.schau(f"{was} falsch")
+        h.zahl(richtig)
+        h.schau(f"{was} richtig")
+        if richtig != 400:
+            h.weiter()
+
+
+def kurzschrift(h, s):
+    for was, falsch, richtig in (("Nullen", 12, 11), ("Million", 7, 6), ("Sterne", 12, 11)):
+        h.zahl(falsch)
+        h.soll(h.g.locator(F + ".ma-hinweis.falsch").count() == 1, f"{falsch} zählt als richtig")
+        h.schau(f"{was} falsch")
+        h.zahl(richtig)
+        h.schau(f"{was} richtig")
+        h.weiter()
+    wahl(h, "Vergleich", 0, 1)
+
+
+def kettenbrief(h, s):
+    h.klick(".ma-ort button[type=submit]")
+    h.soll("Schreib eine Zahl" in h.text(".ma-echo"), "leeres Feld nicht gemeldet")
+    h.zahl(1000)
+    h.schau("Vermutung")
+    h.weiter()
+    for n in range(2, 16):
+        h.klick(".ma-laufknopf button")
+        h.soll(re.sub(r"\s", "", h.text(".ma-laufzahl")) == f"{n}.Runde:{3**n}Nachrichten", f"Runde {n}: {h.text('.ma-laufzahl')}")
+        h.soll(h.g.locator(F + ".ma-weiter").count() == (n == 15), "zu früh fertig")
+        if n in (8, 12, 15):
+            h.schau(f"Runde {n}")
+    h.soll("1000 vermutet" in h.text(".ma-sprech"), "Vermutung fehlt")
+    h.weiter()
+    h.zahl(3**15)
+    h.soll("nur 3 dazu" in h.text(".ma-echo"), "mal statt plus nicht erklärt")
+    h.schau("plus drei falsch")
+    h.zahl(45)
+    h.schau("plus drei richtig")
+    h.weiter()
+    wahl(h, "Unterschied", 1)
+
+
+def rangfolge(h, s):
+    for was, falsch, richtig in (("Steine", 98, 22), ("Klammer", 25, 49)):
+        h.zahl(falsch)
+        h.soll(h.g.locator(F + ".ma-hinweis.falsch").count() == 1, f"{falsch} zählt als richtig")
+        h.schau(f"{was} falsch")
+        h.zahl(richtig)
+        h.schau(f"{was} richtig")
+        h.weiter()
+    wahl(h, "zuerst", 1, 2)
+
+
 def ordnen(h, s):
     """Diese Art gehört zu js/lernen/stunde.js: jede Zeile antippen, dann prüfen"""
     h.schau("Anfang")
@@ -1439,12 +1542,13 @@ def rechnungen(h, K):
             for y in x.values() if isinstance(x, dict) else x:
                 yield from texte(y)
 
-    teil = r"[(\[]*\d[\d\u202f]*[)\]]*"
+    teil = r"[(\[]*\d[\d\u202f]*(?:\^\d+)?(?:[)\]](?:\^\d+)?)*"
     term = rf"{teil}(?: [+−·:] {teil})*"
-    kette_ = re.compile(rf"(?<![\d\u202f])(?<![+−·=?] )(?<! : ){term}(?: = {term})+(?! [+−·:] )(?![\d₂])")
+    kette_ = re.compile(rf"(?<![\d\u202f])(?<![+−·=?] )(?<! : ){term}(?: = {term})+(?! [+−·:] )(?![\d₂^])")
     n = 0
     for t in texte(K):
         t = re.sub(r"<sub>2</sub>", "₂", t)
+        t = re.sub(r"<sup>(\d+)</sup>", r"^\1", t).replace("²", "^2")
         t = re.sub(r"<br>", " ", re.sub(r"\[\[([^|\]]*)\|.*?\]\]", r"\1", t))
         t = re.sub(r"<[^>]*>|\{[bgp]:|\}", "", t).replace("&lt;", "<")
         h.soll(not re.search(r"\d \d{3}(?!\d)", t), f"große Zahl kann umbrechen: {t[:90]}")
@@ -1453,7 +1557,7 @@ def rechnungen(h, K):
             h.soll(divmod(int(a), int(d)) == (int(q), int(r)), f"{a} : {d} = {q} Rest {r} stimmt nicht")
         t = re.sub(r"\d+ : \d+ = \d+ Rest \d+", "", t)
         for m in kette_.findall(t):
-            klar = m.replace("\u202f", "").replace("−", "-").replace("·", "*").replace(":", "/").replace("[", "(").replace("]", ")")
+            klar = m.replace("\u202f", "").replace("−", "-").replace("·", "*").replace(":", "/").replace("[", "(").replace("]", ")").replace("^", "**")
             W = {eval(x) for x in klar.split(" = ")}
             n += 1
             h.soll(len(W) == 1 or m in FALSCH, f"{m} stimmt nicht")

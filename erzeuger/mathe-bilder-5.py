@@ -707,6 +707,94 @@ def _():
     return s
 
 
+FELS, FELS_D, FELS_H = "#aeb9bf", "#7f8d94", "#cdd6da"
+
+
+def kaphoch(boden=430, himmel_="#d8f1fb", meer=MEER, see=238, fels=FELS, sonst=""):
+    """Steile Klippen am Meer, oben weht eine Fahne. Vorn ein Felsboden mit etwas Gras"""
+    s = f'<rect width="780" height="526" fill="{himmel_}"/>{sonst}<rect y="{see}" width="780" height="300" fill="{meer}"/>' + L(f"M0 {see}H780", 4)
+    s += P(f"M430 {see + 26}L462 {see - 46}L492 {see - 34}L524 {see - 108}L552 {see - 92}L584 {see - 166}L622 {see - 138}L648 {see - 60}L690 {see - 76}L734 {see + 26}Q580 {see + 50} 430 {see + 26}Z", fels, 5)
+    s += L(f"M524 {see - 108}L514 {see - 40}L540 {see + 4}M584 {see - 166}L572 {see - 84}L602 {see - 28}M648 {see - 60}L640 {see - 4}M690 {see - 76}L682 {see - 20}", 4, FELS_D)
+    s += L(f"M586 {see - 164}V{see - 216}", 6) + P(f"M586 {see - 216}L634 {see - 200}L586 {see - 184}Z", ROT, 4.4)
+    return s + P(f"M-10 {boden}L70 {boden - 20}L210 {boden - 6}L330 {boden - 24}L470 {boden - 8}L610 {boden - 22}L700 {boden - 8}L790 {boden - 20}V540H-10Z", FELS_H if fels == FELS else fels, 5)
+
+
+def grasbueschel(x, y, k=1.0):
+    return an(x, y, k, P("M-20 0Q-20 -16 -28 -24Q-12 -18 -8 -4Q-8 -24 0 -34Q8 -22 8 -4Q14 -18 28 -22Q20 -14 20 0Z", GRUEN_D, 4))
+
+
+def hochzahl(x, y, a, n, g=52, farbe=INK):
+    """a hoch n, in der Mitte bei x"""
+    return txt(x, y, f'{a}<tspan dy="{-0.4 * g:.0f}" font-size="{0.62 * g:.0f}">{n}</tspan>', g, farbe)
+
+
+def tafel(x, y, b, h, inhalt):
+    """Schiefertafel an einem Pfosten, x und y sind die linke obere Ecke"""
+    return r(x + b / 2 - 9, y + h - 8, 18, 120, HOLZ_D, 4, 2) + r(x, y, b, h, "#21483a", 7, 12) + inhalt
+
+
+@bild("nat-27", 780, 526)
+def _():
+    # Ein Blatt mit Faltlinien, daneben dasselbe Blatt zusammengefaltet, und der Turm aus 16 Lagen
+    blatt = r(-112, -80, 224, 160, "#fffdf5", 6, 3)
+    blatt += L("M-56 -76V76M0 -76V76M56 -76V76M-108 -40H108M-108 0H108M-108 40H108", 3.4, "#9db4bf", ' stroke-dasharray="9 8"')
+    s = an(208, 384, 1.06, blatt, -5) + P("M316 300Q352 262 392 292", "none", 7) + L("M371 292L393 293L388 271", 7)
+    s += "".join(r(376, 468 - i * 9, 84, 9, "#fffdf5" if i % 2 else "#f3e2b0", 2.6, 2) for i in range(16))
+    s += an(572, 500, 1.1, ham("zeigt"))
+    return kaphoch() + grasbueschel(60, 432) + grasbueschel(730, 430, 0.9) + mitte(s, 86, 676)
+
+
+@bild("nat-28", 780, 526)
+def _():
+    # Quadrat aus 5 mal 5 Steinen, der letzte Winkel ist rot
+    s = "".join(r(108 + j * 47, 262 + i * 47, 42, 42, "#ee7468" if 4 in (i, j) else FELS_H, 5, 9) for i in range(5) for j in range(5))
+    s += tafel(366, 262, 118, 92, hochzahl(425, 330, "5", "2", 60, GOLD)) + an(614, 496, 1.06, deka("zeigt"))
+    return kaphoch(boden=440) + grasbueschel(52, 440, 0.9) + mitte(s, 102, 716)
+
+
+@bild("nat-29", 780, 526)
+def _():
+    random.seed(29)
+    nacht = "".join(f'<circle cx="{random.randint(8, 772)}" cy="{random.randint(70, 228)}" r="{random.choice((1.6, 2, 2.6, 3.4))}" fill="#fff6c9"/>' for _i in range(95))
+    nacht = '<path d="M-10 214Q180 176 330 120T790 20V96Q560 128 420 176T-10 258Z" fill="#4a5f9a" opacity=".55"/>' + nacht + f'<circle cx="116" cy="184" r="34" fill="#fff6c9" stroke="{INK}" stroke-width="5"/>'
+    s = kaphoch(himmel_="#22315c", meer="#1b2748", fels="#5b6a86", sonst=nacht)
+    # Fernrohr auf einem Dreibein
+    t = L("M226 400L180 504M226 400L272 504M226 400V508", 13) + L("M226 400L180 504M226 400L272 504M226 400V508", 6, HOLZ)
+    t += an(226, 384, 1, r(-84, -24, 150, 48, BLAU, 6, 6) + r(56, -32, 30, 64, GOLD, 6, 5) + r(-112, -16, 32, 32, "#8ed6f8", 6, 5), -28)
+    t += r(330, 296, 156, 104, "#fffdf5", 6, 8) + hochzahl(408, 370, "10", "11", 58, BLAU_D) + L("M352 404V500M464 404V500", 9) + L("M352 404V500M464 404V500", 4, HOLZ)
+    return s + mitte(t + an(594, 500, 1.06, ham("denkt")), 98, 680)
+
+
+@bild("nat-30", 780, 526)
+def _():
+    # Jede Säule ist dreimal so hoch wie die davor
+    s = ""
+    for i, (h, t) in enumerate(((8, "3"), (24, "9"), (72, "27"), (216, "81"))):
+        x = 104 + i * 88
+        s += r(x, 500 - h, 74, h, ROT, 5, 5) + txt(x + 37, 486 - h, t, 42, "#fff", extra=f' stroke="{INK}" stroke-width="8" paint-order="stroke"')
+    # Ham Sters Handy mit einem Brief
+    s += an(494, 326, 1, r(-36, -60, 72, 120, "#2f3c43", 6, 12) + r(-27, -46, 54, 84, "#8ed6f8", 3.4, 4) + r(-20, -22, 40, 30, "#fff", 4, 3) + L("M-19 -20L0 -4L19 -20", 4), 12)
+    s += L("M452 272L440 256M476 256L472 236M500 252L506 232", 6, ROT)
+    return kaphoch(boden=446) + grasbueschel(44, 446, 0.9) + mitte(s + an(596, 502, 1.08, ham("ups")), 96, 690)
+
+
+@bild("nat-31", 780, 526)
+def _():
+    sonne = '<circle cx="330" cy="238" r="58" fill="#ffb35c"/>'
+    s = f'<rect width="780" height="526" fill="#ffd3c4"/>{sonne}<rect y="238" width="780" height="300" fill="{MEER}"/>' + L("M0 238H780", 4)
+    s += P("M470 268L502 176L530 190L562 92L596 116L628 62L664 104L688 190L730 172L800 268Q640 292 470 268Z", FELS, 5)
+    s += L("M562 92L552 176L580 236M628 62L618 150L646 216M688 190L682 244M730 172L724 232", 4, FELS_D)
+    s += wellen(420, 470, 300, MEER_H) + wellen(660, 770, 318) + wellen(430, 760, 498, MEER_D)
+    s += an(556, 434, 1.04, schiff()) + wellen(408, 706, 450, MEER_H, 34, 6)
+    # Am Strand liegen 4 einzelne Steine und zwei Quadrate, davor steht die Rechnung
+    s += P("M-10 400Q150 372 300 398Q400 420 420 540H-10Z", SAND, 5)
+    st = lambda x, y: r(x, y, 24, 24, FELS_H, 4, 6)
+    s += "".join(st(x, y) for x, y in ((106, 426), (106, 452), (106, 478), (132, 478)))
+    s += "".join(st(x0 + j * 26, 426 + i * 26) for x0 in (174, 264) for i in range(3) for j in range(3))
+    t = txt(0, 0, f'4 + 3<tspan dy="-20" font-size="32">2</tspan><tspan dy="20" font-size="52"> · 2</tspan>', 52, GOLD)
+    return s + r(214, 372, 18, 48, HOLZ_D, 4, 2) + r(104, 286, 238, 92, "#21483a", 7, 12) + Gr("translate(223 351)", t)
+
+
 def svg_datei(inhalt, b, h):
     return f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {b} {h}"><g stroke-linecap="round" stroke-linejoin="round">{inhalt}</g></svg>\n'
 

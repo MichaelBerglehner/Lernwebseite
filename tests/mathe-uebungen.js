@@ -14,25 +14,29 @@ const SAEULEN = new Function("MZ", lies("saeulen.js") + ";return SAEULEN")(MZ);
 const SYSTEME = require("../js/mathe/systeme.js");
 const RECHNEN = require("../js/mathe/rechnen.js");
 const PUNKT = require("../js/mathe/punkt.js");
+const POTENZ = require("../js/mathe/potenz.js");
 fs.readdirSync(ORT)
   .filter(d => /^uebungen-/.test(d))
   .forEach(d =>
-    new Function("MZ", "TRAINING", "STRAHL", "RASTER", "SAEULEN", "SYSTEME", "RECHNEN", "PUNKT", lies(d))(
-      MZ,
-      TRAINING,
-      STRAHL,
-      RASTER,
-      SAEULEN,
-      SYSTEME,
-      RECHNEN,
-      PUNKT,
-    ),
+    new Function(
+      "MZ",
+      "TRAINING",
+      "STRAHL",
+      "RASTER",
+      "SAEULEN",
+      "SYSTEME",
+      "RECHNEN",
+      "PUNKT",
+      "POTENZ",
+      lies(d),
+    )(MZ, TRAINING, STRAHL, RASTER, SAEULEN, SYSTEME, RECHNEN, PUNKT, POTENZ),
   );
 
 /* ---------- Eigene Helfer, absichtlich anders gerechnet als in den Übungen ---------- */
 const glatt = h =>
   String(h)
     .replace(/<sub>2<\/sub>/g, "₂")
+    .replace(/<sup>/g, "^") // Hochzahlen: 3^2, und 3^? für ein leeres Kästchen
     .replace(/<[^>]*>/g, "")
     .replace(/&lt;/g, "<")
     .replace(/\u00ad/g, "")
@@ -171,11 +175,13 @@ const rechne = s =>
       .replace(/−/g, "-")
       .replace(/·/g, "*")
       .replace(/:/g, "/")
+      .replace(/\^/g, "**")
       .replace(/\[/g, "(")
       .replace(/\]/g, ")")}`,
   )();
 // Jede Rechnung, die irgendwo im Text steht, muss stimmen: „98 − (17 + 25) = 98 − 42 = 56“
-const AUSDRUCK = String.raw`[([]*\d[\d\u202f]*[)\]]*(?: [+−·:] [([]*\d[\d\u202f]*[)\]]*)*`;
+const GLIED = String.raw`[([]*\d[\d\u202f]*(?:\^\d+|[)\]])*`;
+const AUSDRUCK = String.raw`${GLIED}(?: [+−·:] ${GLIED})*`;
 const rechnungen = text =>
   glatt(text).match(new RegExp(String.raw`(?<!\d|\u202f|[+−·=?] | : )${AUSDRUCK}(?: = ${AUSDRUCK})+`, "g")) ||
   [];
@@ -407,7 +413,153 @@ const geteilt = t => {
   return f == `Berechne ${t.z.map(n => glatt(MZ.de(n))).join(" : ")}${r ? " mit Rest" : ""}.` && q == t.a;
 };
 
+/* ---------- Potenzen, ausgerechnet durch wiederholtes Malnehmen ---------- */
+const hoch = (a, n) => {
+  let p = 1;
+  for (let i = 0; i < n; i++) p *= a;
+  return p;
+};
+const potenz = s => hoch(...s.split("^").map(Number));
+const vergleich = (a, b) => (a < b ? "<" : a > b ? ">" : "=");
+const OFT = { doppelt: 2, dreimal: 3, viermal: 4, zehnmal: 10 };
+// Die untere Zeile einer Wachstumstabelle
+const werteZeile = b => [...b.split("<tr>")[2].matchAll(/<td>(.*?)<\/td>/g)].map(m => zahl(glatt(m[1])));
+// Passt die Reihe zu immer + d oder immer · k? Bei genau einer von beiden ist sie eindeutig
+const artDerReihe = W => {
+  const d = W[1] - W[0];
+  const k = W[1] / W[0];
+  const plus = W.every((w, i) => w == W[0] + i * d);
+  const mal = W.every((w, i) => w == W[0] * hoch(k, i));
+  return plus == mal ? null : plus ? ["+", d] : ["·", k];
+};
 const PRUEFE = {
+  potenz: t => {
+    const f = glatt(t.f);
+    let m;
+    if (t.links) return t.a == vergleich(potenz(glatt(t.links)), potenz(glatt(t.rechts)));
+    if ((m = /^Schreib als Potenz: (.*)$/.exec(f))) {
+      const F = m[1].split(" · ");
+      return F.every(x => x == F[0]) && t.a == `${F[0]}^${F.length}`;
+    }
+    if ((m = /hinter (\d+)\^(\d+)\?/.exec(f)))
+      return einzige(t, w => w.split(" · ").length == m[2] && w.split(" · ").every(x => x == m[1]));
+    if ((m = new RegExp(`Wie heißt die ${Z} in der Rechnung (\\d+)\\^(\\d+) = ${Z}\\?`).exec(f))) {
+      const [n, a, e, p] = m.slice(1).map(zahl);
+      const T = { Basis: a, Exponent: e, Potenzwert: p };
+      return hoch(a, e) == p && einzige(t, w => T[w] == n);
+    }
+    return t.a == rechne(/^Berechne (.*)\.$/.exec(f)[1]);
+  },
+  "potenz-suche": t => {
+    const f = glatt(t.f);
+    if (t.danach) {
+      // Genau eine Zahl passt an die leere Stelle
+      const e = zahl(t.danach.replace("= ", ""));
+      const passt = [];
+      for (let x = 1; x < 60; x++) if ((t.basis ? hoch(t.basis, x) : hoch(x, t.exponent)) == e) passt.push(x);
+      return passt.length == 1 && t.a == (t.basis ? `${t.basis}^${passt[0]}` : `${passt[0]}^${t.exponent}`);
+    }
+    const e = zahl(new RegExp(Z).exec(f)[0]);
+    if (t.felder) return t.felder.every(([w, n]) => n > 1 && hoch(zahl(w.replace(" hoch", "")), n) == e);
+    return (
+      t.gleich &&
+      potenz(t.a) == e &&
+      t.a.split("^")[1] > 1 &&
+      glatt(t.l)
+        .split(" oder ")
+        .every(x => potenz(x.split(" = ")[0]) == e)
+    );
+  },
+  quadrat: t => {
+    const f = glatt(t.f);
+    const m = new RegExp(`damit ${Z} herauskommt`).exec(f);
+    return m ? t.a * t.a == zahl(m[1]) : t.a == rechne(/^Berechne (.*)\.$/.exec(f)[1]);
+  },
+  "quadrat-suche": t => {
+    const f = glatt(t.f);
+    const Q = new Set(Array.from({ length: 40 }, (_, i) => (i + 1) * (i + 1)));
+    if (t.art == "mehrfach")
+      return t.w.every((w, i) => Q.has(zahl(w)) == t.a.includes(i)) && t.a.length > 1 && t.a.length < 6;
+    if (t.felder) {
+      const n = zahl(/liegt (\S+)\?/.exec(f)[1]);
+      const unten = Math.max(...[...Q].filter(q => q < n));
+      const oben = Math.min(...[...Q].filter(q => q > n));
+      return !Q.has(n) && t.felder[0][1] == unten && t.felder[1][1] == oben;
+    }
+    if (/fehlt/.test(f)) {
+      const [l, r] = f.replace("Welche Zahl fehlt? ", "").replace("?", t.a).split(" = ");
+      return rechne(l) == rechne(r) && t.a > 0;
+    }
+    return t.a == rechne(/^Berechne (.*)\.$/.exec(f)[1]) && t.a > 0;
+  },
+  zehnerpotenz: t => {
+    const f = glatt(t.f);
+    const wort = w => gelesen(w.replace(/^hundert/, "einhundert"));
+    let m;
+    if ((m = /^Schreib (10\^\d+) ohne/.exec(f))) return t.a == potenz(m[1]);
+    if ((m = /^Wie heißt (10\^\d+) in Worten/.exec(f))) return einzige(t, w => wort(w) == potenz(m[1]));
+    if ((m = /^Wie oft passt (10\^\d+) in (10\^\d+)\?/.exec(f))) return t.a == potenz(m[2]) / potenz(m[1]);
+    if ((m = /^Schreib (.*) als Zehnerpotenz\.$/.exec(f))) return potenz(t.a) == wort(m[1]);
+    m = /^Schreib (?:das Ergebnis )?als Zehnerpotenz: (.*)$/.exec(f);
+    return t.basis == 10 && potenz(t.a) == rechne(m[1]);
+  },
+  "kurz-zehn": t => {
+    const f = glatt(t.f);
+    if (t.links) return t.a == vergleich(rechne(glatt(t.links)), rechne(glatt(t.rechts)));
+    if (t.davor) {
+      const [l, r] = glatt(t.davor).replace(" ·", "").split(" = ").map(zahl);
+      return t.basis == 10 && l == r * potenz(t.a);
+    }
+    return t.a == rechne(/^(?:Berechne|Schreib ohne Exponent:) (.*?)\.?$/.exec(f)[1]);
+  },
+  wachstum: t => {
+    const f = glatt(t.f);
+    let m;
+    if (t.b) {
+      const W = werteZeile(t.b);
+      t.felder.forEach(([w, n]) => (W[+w.replace("Tag ", "")] = n));
+      return W.length == 5 && artDerReihe(W)?.[0] == "·";
+    }
+    if ((m = /Jeder schreibt an (\d+) andere.* in der (\d+)\. Runde an\?/.exec(f)))
+      return t.a == `${m[1]}^${m[2]}`;
+    const k = OFT[/(doppelt|dreimal|viermal|zehnmal) so viele/.exec(f)[1]];
+    let n = +/\d+/.exec(f)[0];
+    if ((m = new RegExp(`mehr als ${Z}\\?`).exec(f))) {
+      let tage = 0;
+      for (; n <= zahl(m[1]); tage++) n *= k;
+      return t.a == tage && tage > 2;
+    }
+    for (let i = 0; i < /nach (\d+) (?:Tagen|Stunden|Minuten)\?/.exec(f)[1]; i++) n *= k;
+    return t.a == n;
+  },
+  "wachsen-art": t => {
+    const f = glatt(t.f);
+    if (t.b) {
+      const W = werteZeile(t.b);
+      const [art, d] = artDerReihe(W);
+      if (t.w) return einzige(t, w => w == `immer ${art} ${d}`);
+      let n = W[0];
+      for (let i = 0; i < /Tag (\d+)\?/.exec(f)[1]; i++) n = art == "+" ? n + d : n * d;
+      return t.a == n;
+    }
+    const A = +/Angebot A: jeden Tag (\d+) €/.exec(f)[1];
+    const k = OFT[/Angebot B: am 1\. Tag 1 €, danach jeden Tag (\S+) so viel/.exec(f)[1]];
+    const B = [0, 1];
+    while (B.length < 20) B.push(B.at(-1) * k);
+    const m = /Was bringt am (\d+)\. Tag mehr/.exec(f);
+    if (m) return A != B[m[1]] && t.w[t.a] == `Angebot ${A > B[m[1]] ? "A" : "B"}`;
+    return t.a == B.findIndex(b => b > A);
+  },
+  "potenz-strich": t => {
+    const s = /^Berechne (.*)\.$/.exec(glatt(t.f))[1];
+    // Jede Zeile der Lösung: natürliche Zahlen, kein Zwischenergebnis unter null
+    return (
+      t.a == rechne(s) &&
+      /\^/.test(s) &&
+      Number.isInteger(t.a) &&
+      !/[-.,]/.test(glatt(t.l).replace(/ − /g, ""))
+    );
+  },
   "fachwort-mal": t => {
     const f = glatt(t.f);
     const m = /Wie heißt die (\d+) in der Rechnung (\d+) ([·:]) (\d+) = (\d+)\?/.exec(f);
@@ -1135,7 +1287,13 @@ for (const id of Object.keys(U)) {
       const t = f();
       const bad = [];
       arten.add(t.art || (t.w ? "wahl" : "zahl"));
-      muster.add(t.f + (t.links || "") + (t.rechts || "") + (t.b || "") + [t.z, t.m, t.d, t.kx, t.ky].join());
+      muster.add(
+        t.f +
+          (t.links || "") +
+          (t.rechts || "") +
+          (t.b || "") +
+          [t.z, t.m, t.d, t.kx, t.ky, t.davor, t.danach, t.art == "mehrfach" && t.w].join(),
+      );
       // eine falsche Antwort, damit auch Tipps mit Zahlen darin geprüft werden
       const falsch =
         t.art == "mehrfach" ? [t.w.findIndex((_, i) => !t.a.includes(i))] : t.art == "klammer" ? t.d : 5;

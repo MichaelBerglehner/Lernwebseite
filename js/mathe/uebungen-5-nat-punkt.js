@@ -981,7 +981,7 @@
         links != e && links > 0 && links % 1 == 0
           ? [[links, "So kommt es heraus, wenn man einfach von links nach rechts rechnet. Punkt vor Strich!"]]
           : [],
-      l: zeilen(s).join(" = "),
+      l: MZ.gleich(zeilen(s)),
     };
   };
 
@@ -1076,7 +1076,7 @@
             `So kommt ${RECHNEN.wert(w) % 1 || RECHNEN.wert(w) < 0 ? "keine natürliche Zahl" : de(RECHNEN.wert(w))} heraus. Gesucht ist ${t.a}.`,
         ],
       ],
-      l: zeilen(s).join(" = "),
+      l: MZ.gleich(zeilen(s)),
     };
   };
 
