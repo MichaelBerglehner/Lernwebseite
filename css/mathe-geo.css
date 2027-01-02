@@ -552,7 +552,7 @@
 .mg-werk > div + div > :empty {
   display: none;
 }
-@container (min-width: 700px) {
+@container (min-width: 660px) {
   .mg-werk {
     grid-template-columns: minmax(0, 1fr) minmax(220px, 290px);
   }
@@ -587,7 +587,7 @@
   .mg-szene .mg {
     max-height: 44vh;
   }
-  @container (min-width: 700px) {
+  @container (min-width: 660px) {
     .mg-szene .mg {
       max-height: 62vh;
     }
@@ -671,6 +671,12 @@
   stroke-width: 2.5;
 }
 /* Haus der Vierecke im Hefteintrag */
+.mg-hauswand {
+  fill: #f4ecdb;
+  stroke: #b79f74;
+  stroke-width: 2;
+  stroke-linejoin: round;
+}
 .mg-raum {
   fill: #fff;
   stroke: #111;
@@ -845,7 +851,7 @@
   grid-template-columns: repeat(auto-fill, minmax(132px, 1fr));
   gap: 6px;
 }
-@container (min-width: 700px) {
+@container (min-width: 660px) {
   .mg-lager {
     grid-template-columns: minmax(0, 1fr);
   }

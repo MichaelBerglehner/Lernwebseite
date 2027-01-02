@@ -122,8 +122,6 @@
         const M = GEO.mitte(A, E, C);
         f.flaeche([A, E, C, D1], "hell");
         f.flaeche([A, E, C, D2], "gelb");
-        f.kreis(A, 3.5, "gitter");
-        f.kreis(C, 4.5, "gitter");
         f.vieleck([A, E, C, D1], "ohne");
         f.vieleck([A, E, C, D2], "ohne");
         [
@@ -141,35 +139,40 @@
   // Haus der Vierecke: unten das allgemeine, oben das Quadrat. Eine Linie heißt: Das obere ist ein besonderes unteres
   const haus = () => {
     const R = {
-      vier: [300, 372, "allgemeines Viereck", "-34,16 30,20 20,-18 -22,-10"],
-      trap: [190, 296, "Trapez", "-36,16 36,16 16,-16 -22,-16"],
-      gltr: [100, 216, "gleichschenkliges Trapez", "-34,16 34,16 18,-16 -18,-16"],
-      para: [300, 216, "Parallelogramm", "-38,15 22,15 38,-15 -22,-15"],
-      drac: [500, 216, "Drachenviereck", "0,24 18,-8 0,-22 -18,-8"],
-      rech: [200, 130, "Rechteck", "-34,15 34,15 34,-15 -34,-15"],
-      raut: [400, 130, "Raute", "0,20 32,0 0,-20 -32,0"],
-      quad: [300, 52, "Quadrat", "-18,18 18,18 18,-18 -18,-18"],
+      vier: [380, 310, "allgemeines Viereck", "-34,16 30,20 20,-18 -22,-10"],
+      trap: [250, 248, "Trapez", "-36,16 36,16 16,-16 -22,-16"],
+      gltr: [134, 186, "gleichschenkliges Trapez", "-34,16 34,16 18,-16 -18,-16"],
+      para: [380, 186, "Parallelogramm", "-38,15 22,15 38,-15 -22,-15"],
+      drac: [626, 186, "Drachenviereck", "0,24 18,-8 0,-22 -18,-8"],
+      rech: [262, 124, "Rechteck", "-34,15 34,15 34,-15 -34,-15"],
+      raut: [498, 124, "Raute", "0,20 32,0 0,-20 -32,0"],
+      quad: [380, 62, "Quadrat", "-18,18 18,18 18,-18 -18,-18"],
     };
     const L = [
-      ["vier", "trap"],
-      ["vier", "drac"],
-      ["trap", "gltr"],
-      ["trap", "para"],
-      ["gltr", "rech"],
-      ["para", "rech"],
-      ["para", "raut"],
-      ["drac", "raut"],
-      ["rech", "quad"],
-      ["raut", "quad"],
-    ];
-    return `<svg viewBox="0 0 600 412" class="mg mg-haus" style="--mb:600px" role="img" aria-label="Haus der Vierecke. Ganz unten das allgemeine Viereck, darüber Trapez und Drachenviereck, dann gleichschenkliges Trapez und Parallelogramm, dann Rechteck und Raute, ganz oben das Quadrat.">${L.map(
-      ([u, o]) => `<path d="M${R[u][0]} ${R[u][1] - 26}L${R[o][0]} ${R[o][1] + 30}" class="mg-l l-duenn"/>`,
-    ).join("")}${Object.values(R)
-      .map(
-        ([x, y, n, P]) =>
-          `<g transform="translate(${x} ${y})"><rect x="-92" y="-30" width="184" height="60" rx="12" class="mg-raum"/><polygon points="${P}" transform="translate(-56 0) scale(.82)" class="mg-v f-gelb"/><text x="24" y="${n.includes(" ") ? -3 : 6}" font-size="17" class="mg-t">${n.replace(" ", '</text><text x="24" y="17" font-size="17" class="mg-t">')}</text></g>`,
-      )
-      .join("")}</svg>`;
+      "vier trap",
+      "vier drac",
+      "trap gltr",
+      "trap para",
+      "gltr rech",
+      "para rech",
+      "para raut",
+      "drac raut",
+    ]
+      .concat(["rech quad", "raut quad"])
+      .map(x => x.split(" ").map(k => R[k]));
+    const raum = ([x, y, n, P]) => {
+      const b = n == "Quadrat" ? 150 : 216;
+      const zeilen = n.length > 16 ? n.split(" ") : [n];
+      return `<g transform="translate(${x} ${y})"><rect x="${-b / 2}" y="-23" width="${b}" height="46" rx="10" class="mg-raum"/><polygon points="${P}" transform="translate(${34 - b / 2} 0) scale(.72)" class="mg-v f-gelb"/>${zeilen
+        .map(
+          (z, i) =>
+            `<text x="${zeilen.length > 1 ? 26 : 30}" y="${zeilen.length > 1 ? i * 16 - 3 : 6}" font-size="${zeilen.length > 1 ? 15.5 : 17}" class="mg-t">${z}</text>`,
+        )
+        .join("")}</g>`;
+    };
+    return `<svg viewBox="0 0 760 346" class="mg" style="--mb:760px" role="img" aria-label="Haus der Vierecke. Ganz unten wohnt das allgemeine Viereck, darüber das Trapez, dann gleichschenkliges Trapez, Parallelogramm und Drachenviereck, dann Rechteck und Raute, unter dem Dach das Quadrat."><path d="M380 3L754 138V343H6V138Z" class="mg-hauswand"/>${L.map(
+      ([u, o]) => `<path d="M${u[0]} ${u[1] - 23}L${o[0]} ${o[1] + 23}" class="mg-l l-duenn"/>`,
+    ).join("")}${Object.values(R).map(raum).join("")}</svg>`;
   };
 
   THEMEN.dv8 = {
@@ -2082,7 +2085,7 @@
                       "Beim {b:Drachenviereck} ist eine Diagonale die [[Symmetrieachse|Grundseite]].",
                       "Ist es AC, dann gilt: a = [[d|b]], b = c und β = [[δ|γ]].",
                       "Die Achse halbiert die Winkel, durch die sie geht, und die andere Diagonale. Beide Diagonalen stehen {g:senkrecht} aufeinander.",
-                      "Ist BD die Achse, dann gilt: a = b, c = d und α = γ.",
+                      "Ist BD die Achse, dann gilt: a = b, c = d und α = γ.",
                     ],
                   },
                 ],
@@ -2351,7 +2354,7 @@
                 titel: "Für dein Heft",
                 min: 7,
                 info: HEFT,
-                ueber: "Parallelogramm im Koordinatensystem",
+                ueber: "Fehlende Ecken berechnen",
                 zeilen: [
                   {
                     kasten: [
@@ -2375,9 +2378,10 @@
                             ],
                           },
                           f => {
-                            GEO.koordinaten(f, -4, 6, -3, 4);
                             const E = { A: [-3, -1], B: [4, -2], C: [5, 3], D: [-2, 4] };
-                            f.vieleck(P4(E), "gelb");
+                            f.flaeche(P4(E), "gelb");
+                            GEO.koordinaten(f, -4, 6, -3, 4);
+                            f.vieleck(P4(E), "ohne");
                             f.pfeil(E.B, E.C, "rotdick");
                             f.pfeil(E.A, E.D, "rotdick");
                             const M = [1, 1];
@@ -2394,10 +2398,10 @@
                       {
                         ohne: true,
                         bsp: [
-                          `Pfeil von B nach C: ${pfeil("5 − 4", "3 − (−2)")} = ${pfeil(1, 5)}`,
-                          "D(−3 + 1 | −1 + 5), also D[[(−2|4)|(4|−2)]]",
-                          `Pfeil von A nach C: ${pfeil(8, 4)}, die Hälfte: ${pfeil(4, 2)}`,
-                          "M(−3 + 4 | −1 + 2), also M[[(1|1)|(4|2)]]",
+                          `Pfeil von B nach C, also [[C minus B|B minus C]]: ${pfeil("5 − 4", "3 − (−2)")} = ${pfeil(1, 5)}`,
+                          "An A angesetzt: D(−3 + 1 | −1 + 5) = D(−2|4)",
+                          `Pfeil von A nach C: ${pfeil(8, 4)}, davon [[die Hälfte|das Doppelte]]: ${pfeil(4, 2)}`,
+                          "An A angesetzt: M(−3 + 4 | −1 + 2) = M(1|1)",
                         ],
                       },
                     ],
@@ -2473,17 +2477,12 @@
             info: "Tippe an, was in die Lücken gehört. Dann zeichne das Haus in dein Heft.",
             ueber: "Haus der Vierecke",
             zeilen: [
+              { bild: haus() },
               {
-                neben: [
-                  { bild: haus() },
-                  {
-                    kasten: [
-                      "Von unten nach oben kommt immer eine Eigenschaft dazu.",
-                      "Jede {b:Raute} ist auch ein Parallelogramm und ein [[Drachenviereck|Rechteck]].",
-                      "Jedes {g:Quadrat} ist auch ein Rechteck, eine Raute und ein [[Trapez|Dreieck]].",
-                      "Umgekehrt gilt das [[nicht|auch]]: Nicht jede Raute ist ein Quadrat.",
-                    ],
-                  },
+                kasten: [
+                  "Jede {b:Raute} ist auch ein Parallelogramm und ein [[Drachenviereck|Rechteck]].",
+                  "Jedes {g:Quadrat} ist auch ein Rechteck, eine Raute und ein [[Trapez|Dreieck]].",
+                  "Umgekehrt gilt das [[nicht|auch]]: Nicht jede Raute ist ein Quadrat.",
                 ],
               },
             ],

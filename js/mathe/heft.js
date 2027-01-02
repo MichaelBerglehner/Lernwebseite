@@ -17,6 +17,7 @@
   const bunt = t =>
     t
       .replace(/(^|[^\wäöüß])([a-fα-δ]) = (?=\d)/g, "$1$2\u00a0=\u00a0") // „α = 50°“ bleibt in einer Zeile
+      .replace(/(\d) (?=(?:cm|dm|mm|m|km)\b)/g, "$1\u00a0") // „4 cm“ auch
       .replace(/\{([bgp]):([^{}]*)\}/g, '<b class="f$1">$2</b>')
       .replace(
         /\[\[(.*?)\]\]/g,

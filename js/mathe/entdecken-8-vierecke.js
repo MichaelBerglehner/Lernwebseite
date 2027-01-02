@@ -33,7 +33,7 @@
       return { A, B: E0, C, D };
     };
     const UM = [
-      [-2, -0.9],
+      [-2.5, -0.9],
       [8.2, 6],
     ];
     const LAENGE = { a: "6 m", b: "5 m", c: "4 m", d: "3 m" };
@@ -720,8 +720,9 @@
       f.vieleck(P4(E), "ohne", schnur);
       stange(f, E.A, E.C, "", [9, 0]);
       stange(f, E.B, E.D, "", [9, 0], "blau");
-      const M = [0, 4];
-      ["A", "C"].forEach(X => f.ecke(E[X], X, M, "", 19));
+      // A und C stehen etwas rechts, sonst läuft die Achse durch die Buchstaben
+      f.ecke(E.A, "A", [-0.8, 1], "", 21);
+      f.ecke(E.C, "C", [-0.8, 7], "", 21);
       f.ecke(E.B, "B", [-9, E.B[1]], "", 19);
       f.ecke(E.D, "D", [9, E.D[1]], "", 19);
     };
@@ -1003,7 +1004,7 @@
         (ort, B) => {
           B.sag(
             "funk",
-            "Jetzt kannst du auch die blauen Streben tauschen. Stell nacheinander ein <b>Rechteck</b>, eine <b>Raute</b> und ein <b>Quadrat</b> ein.",
+            "Jetzt kannst du auch die blauen Streben tauschen. Baue nacheinander ein <b>Rechteck</b>, eine <b>Raute</b> und ein <b>Quadrat</b>.",
           );
           B.tipp("Beim Rechteck zählen die Winkel, bei der Raute die Seiten. Und beim Quadrat?");
           const AUFTRAG = ["Rechteck", "Raute", "Quadrat"];
@@ -1175,8 +1176,9 @@
               text: "Parallelogramm mit den gleichen Pfeilen von B nach C und von A nach D",
             },
             f => {
+              f.flaeche(P4(E), "gelb");
               GEO.koordinaten(f, -5, 5, -4, 4);
-              f.vieleck(P4(E), "gelb");
+              f.vieleck(P4(E), "ohne");
               f.pfeil(E.B, E.C, "rotdick");
               f.pfeil(E.A, E.D, "rotdick");
               const M = mitte(...P4(E));
@@ -1324,10 +1326,10 @@
             links.firstElementChild,
             {
               breite: 480,
-              hoehe: 340,
+              hoehe: 356,
               um: [
-                [-4.6, -4.8],
-                [4.6, 3.6],
+                [-4.6, -5],
+                [4.6, 4],
               ],
               rand: 4,
               text: "Zwei Latten über Kreuz mit einem Gummiband",

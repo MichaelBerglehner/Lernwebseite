@@ -1263,7 +1263,7 @@
         const { o, E } = drachenMasse();
         return zeichne("Konstruiere das Drachenviereck ABCD mit der Achse AC.", {
           E,
-          stuecke: { a: o.a, b: o.b, e: o.e },
+          stuecke: { e: o.e, a: o.a, b: o.b },
           dazu: [ACHSE_AC],
         });
       },
@@ -1305,7 +1305,7 @@
             const { o, E } = drachenMasse();
             return zeichne(`${SELBST} Dann konstruiere das Drachenviereck ABCD mit der Achse BD.`, {
               E: weiter(E),
-              stuecke: { a: o.a, d: o.b, f: o.e },
+              stuecke: { f: o.e, a: o.a, d: o.b },
               dazu: [ACHSE_BD],
               skizze: false,
             });
@@ -1330,7 +1330,7 @@
           `Konstruiere das Drachenviereck ABCD mit der Achse ${bd ? "BD" : "AC"}: ${S} = ${cm(e)}, a = ${cm(a)} und ${W} = ${w}°.`,
           {
             E: bd ? weiter(E) : E,
-            stuecke: { a, [S]: e },
+            stuecke: { [S]: e, a },
             gegeben: [S, "a", W],
             dazu: [
               {
@@ -1410,7 +1410,7 @@
             α,
             "°",
             [[β, "So groß ist δ, denn δ liegt β gegenüber. α liegt neben β."]],
-            "α liegt neben β. Nebeneinanderliegende Winkel sind zusammen 180° groß.",
+            "α liegt neben β. Benachbarte Winkel sind zusammen 180° groß.",
             `180° − ${β}° = ${α}°`,
           ],
           [
@@ -1418,7 +1418,7 @@
             α,
             "°",
             [[β, "So groß ist δ, denn δ liegt β gegenüber. γ liegt neben β."]],
-            "γ liegt neben β. Nebeneinanderliegende Winkel sind zusammen 180° groß.",
+            "γ liegt neben β. Benachbarte Winkel sind zusammen 180° groß.",
             `180° − ${β}° = ${α}°`,
           ],
           [
@@ -1783,8 +1783,8 @@
         const v = pfeil(E[G], E[V]); // derselbe Pfeil führt vom anderen Nachbarn zu X
         const start = bis(
           () => [z(-5, 5), z(-4, 4)],
-          P => ECKEN.every(Y => weit(P, E[Y]) > 2.5),
-          200,
+          P => ECKEN.every(Y => weit(P, E[Y]) > 1.9) && GEO.konvex(ECKEN.map(Y => (Y == X ? P : E[Y]))),
+          3000,
         );
         return {
           f: `Zieh die Ecke ${X} so, dass ABCD ein Parallelogramm wird.`,
@@ -2269,7 +2269,7 @@
                   : "So überschneiden sich die Seiten, oder eine Ecke zeigt nach innen.";
               },
               h: FALSCHHER[name],
-              l: "So geht es zum Beispiel.",
+              l: "Hier siehst du eine von vielen Möglichkeiten.",
             };
           },
         ])(),

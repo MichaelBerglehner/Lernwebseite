@@ -59,13 +59,12 @@ TRAINING.FELDER.gitter = (() => {
           },
         },
         f => {
-          if (t.achsen) GEO.koordinaten(f, Math.ceil(x0), Math.floor(x1), Math.ceil(y0), Math.floor(y1));
-          else GEO.koordinaten(f, Math.ceil(x0), Math.floor(x1), Math.ceil(y0), Math.floor(y1), "gitter");
-          const M = GEO.mitte(...V.map(X => E[X]));
-          f.vieleck(
-            V.map(X => E[X]),
-            art,
-          );
+          const P = V.map(X => E[X]);
+          const M = GEO.mitte(...P);
+          f.flaeche(P, art);
+          const G = [Math.ceil(x0), Math.floor(x1), Math.ceil(y0), Math.floor(y1)];
+          GEO.koordinaten(f, ...G, t.achsen ? "" : "gitter");
+          f.vieleck(P, "ohne");
           t.dazu?.(f, E);
           R.forEach(X => {
             if (Z.includes(X) && !zu) f.griff(E[X], X, "Ecke " + X);

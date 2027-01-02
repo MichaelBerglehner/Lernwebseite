@@ -527,6 +527,7 @@ def rechnungen(h, K, FALSCH=(), mindestens=100):
     kette_ = re.compile(rf"(?<![\d\u202f])(?<![+−·=?] )(?<! : ){term}(?: = {term})+(?! [+−·:] )(?!,?[\d₂^])")
     n = 0
     for t in texte(K):
+        t = re.sub(r'<span class="vek".*?</span>', "Pfeil", t)  # Koordinaten stehen untereinander, das ist keine Rechnung
         t = re.sub(r"<sub>2</sub>", "₂", t)
         t = re.sub(r"<sup>(\d+)</sup>", r"^\1", t).replace("²", "^2")
         t = re.sub(r"<br>", " ", re.sub(r"\[\[([^|\]]*)\|.*?\]\]", r"\1", t))

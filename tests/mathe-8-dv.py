@@ -289,7 +289,7 @@ def gitter(h, ziel, falsch=True):
 
 
 def rahmen(h, s):
-    UM = [(-2, -0.9), (8.2, 6)]
+    UM = [(-2.5, -0.9), (8.2, 6)]
     for w in (55, 122):
         zieh(h, "D", stelle(h, UM, 6, ab(w, 3)))
         h.schau(f"α = {w}°")
