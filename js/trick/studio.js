@@ -68,7 +68,7 @@ const TRICKSTUDIO = (() => {
         "",
       )}</nav><span class="sm-stand" role="status"></span><span class="sm-rueck">${knopf("undo", "zurueck", "")}${knopf("redo", "vorwaerts", "")}${TRICK.gleichgross}</span>`,
     )}<div class="sm"><div class="sm-platz"><div class="sm-buehne"><canvas class="sm-bild" aria-label="Filmbild"></canvas></div></div><div class="sm-werk"></div>
-      <div class="sm-lauf">${knopf("spiel", "spiel", "Abspielen", "ki-haupt")}<button type="button" data-tat="links" aria-label="Ein Bild zurück" title="Ein Bild zurück">${symbol("links")}</button><button type="button" data-tat="rechts" aria-label="Ein Bild vor" title="Ein Bild vor">${symbol("rechts")}</button><output class="sm-zeit"></output><label class="sm-fps" title="Bilder je Sekunde">Bilder/s <select aria-label="Bilder je Sekunde">${[4, 5, 6, 8, 10, 12, 15, 24].map(f => `<option${f == w.F.fps ? " selected" : ""}>${f}</option>`).join("")}</select></label>${TRICK.schleife}</div>
+      <div class="sm-lauf">${knopf("spiel", "spiel", "Abspielen", "ki-haupt")}<button type="button" data-tat="links" aria-label="Ein Bild zurück" title="Ein Bild zurück">${symbol("links")}</button><button type="button" data-tat="rechts" aria-label="Ein Bild vor" title="Ein Bild vor">${symbol("rechts")}</button><output class="sm-zeit"></output><label class="sm-fps" title="Bilder in der Sekunde"><select aria-label="Bilder in der Sekunde">${[4, 5, 6, 8, 10, 12, 15, 24].map(f => `<option${f == w.F.fps ? " selected" : ""}>${f}</option>`).join("")}</select> fps</label>${TRICK.schleife}</div>
       <div class="sm-streifen" aria-label="Filmstreifen"></div><div class="sm-unten"></div></div>`;
     const q = x => raum.querySelector(x);
     const sm = q(".sm");

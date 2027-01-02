@@ -138,11 +138,12 @@
 .sm-leer {
   position: absolute;
   inset: 0;
+  container: leer / size;
   display: grid;
   place-content: center;
   justify-items: center;
   gap: 12px;
-  padding: 14px;
+  padding: 6px;
   background: #fdf6ec;
   text-align: center;
   font-weight: 600;
@@ -152,6 +153,23 @@
   flex-wrap: wrap;
   justify-content: center;
   gap: 8px;
+}
+/* Kleine Bühne: Die Knöpfe sind wichtiger als der Satz darüber */
+@container leer (max-height: 195px) {
+  .sm-leer p {
+    display: none;
+  }
+}
+@container leer (max-height: 150px) {
+  .sm-leer > div {
+    gap: 5px;
+  }
+  .inhalt .trickstudio .sm-leer button,
+  .trickstudio .sm-leer .sm-datei {
+    min-height: 32px;
+    padding-block: 2px;
+    font-size: 13.5px;
+  }
 }
 .trickstudio .sm-datei {
   display: inline-flex;
@@ -1100,7 +1118,8 @@
 
 /* Zu wenig Platz für alle Wörter in einer Reihe: Die Schleife behält nur ihr Zeichen */
 @container raum (max-width: 1020px) {
-  .sm-lauf .sm-rund span {
+  .sm-lauf .sm-rund span,
+  .sm-zeit span {
     display: none;
   }
 }
@@ -1254,8 +1273,12 @@
     display: none;
   }
   .sm-lauf {
-    gap: 5px 6px;
-    padding-inline: 9px;
+    gap: 5px;
+    padding-inline: 8px;
+  }
+  .inhalt .trickstudio .sm-lauf :is([data-tat="links"], [data-tat="rechts"]) {
+    min-width: 38px;
+    padding-inline: 6px;
   }
   .trickstudio .sm-werk input[type="range"] {
     height: 24px;

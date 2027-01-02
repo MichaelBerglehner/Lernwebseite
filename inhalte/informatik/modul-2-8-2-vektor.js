@@ -254,7 +254,7 @@ THEMEN.i282.kapitel.push(
     material: PC,
     start: "Marion Ette hängt an Fäden. „Praktisch“, sagt sie. „Wenn mich jemand aufweckt, zieht er einfach.“ Heute ziehst du. Erst am Arm, dann am Bein, und am Ende tanzt sie. Ob sie will oder nicht.",
     schritte: [
-      { art: "lies", titel: "Wo man sich drehen kann", min: 3, bild: B + "gelenke.svg", alt: "Marion mit gelben Punkten an Schultern, Hüfte und Hals, daneben ein Arm, der sich um seine Schulter dreht",
+      { art: "lies", titel: "Wo man sich drehen kann", min: 3, neben: true, bild: B + "gelenke.svg", alt: "Marion mit gelben Punkten an Schultern, Hüfte und Hals, daneben ein Arm, der sich um seine Schulter dreht",
         text: [
           "Eine Figur besteht aus Teilen: Kopf, Rumpf, Arme, Beine. Jedes Teil dreht sich um einen <b>Drehpunkt</b>, das Gelenk. Beim Arm ist das die Schulter, nicht die Mitte des Arms.",
           "Die Teile hängen aneinander. Neigt sich der Rumpf, gehen Arme und Kopf mit. Profis nennen das Gerüst dahinter <b>Rig</b>.",
@@ -342,7 +342,7 @@ THEMEN.i282.kapitel.push(
           "Wofür ist deines? Für euren Trickfilm, eure Klasse, deinen Verein, einen erfundenen Kanal? Schreib keinen <b>echten Nachnamen</b> hinein, wenn du es später veröffentlichen willst.",
         ],
       },
-      { art: "frei", titel: "Mini-Storyboard", min: 5, info: "Drei Sätze, bevor du loslegst. Es spart dir zwanzig Minuten.", felder: [
+      { art: "frei", titel: "Mini-Storyboard", min: 5, zwei: true, info: "Drei Sätze, bevor du loslegst. Es spart dir zwanzig Minuten.", felder: [
         ["Was sieht man zuerst?", "Ein leerer Nachthimmel. Von unten steigt langsam ein Mond auf."],
         ["Was kommt dann, und wie bewegt es sich?", "Der Name rutscht von links herein und bremst weich ab."],
         ["Wie sieht das letzte Bild aus?", "Mond oben, Name in der Mitte, darunter „Kino für Langsame“. Alles steht eine Sekunde."],

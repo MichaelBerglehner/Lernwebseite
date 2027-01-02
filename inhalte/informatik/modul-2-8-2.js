@@ -66,7 +66,7 @@ THEMEN.i282.kapitel = [
     schritte: [
       { art: "lies", titel: "Neunzig Minuten Blatt", min: 3, figur: " ",
         text: [
-          karten("figuren", [
+          karten("figuren fw-leute", [
             [F + "anni.svg", "Anni Mation", "ist die Regisseurin. Sie fand ihren Film spannend, vor allem das Ende: Da ist das Blatt weg."],
             [F + "hektick.svg", "Hek Tick", "zahlt alles. Seine Flügel schlagen achtzigmal in der Sekunde, und so stellt er sich auch Kino vor."],
             [F + "stillfried.svg", "Stillfried", "spielt die Hauptrolle. Er hat neunzig Minuten lang alles gegeben. Man hat es nur nicht gesehen."],
@@ -83,7 +83,7 @@ THEMEN.i282.kapitel = [
           ["„Und für dieses <b>Stop Motion</b>? Halb so viele wie im Kino, mehr schafft Anne nicht.“", 12, 12, "12 Bilder in der Sekunde. Es ruckelt ein wenig, und genau das gehört dazu."],
         ] },
       },
-      { art: "lies", titel: "Warum man Bewegung sieht", min: 3, bild: B + "leinwand-1.svg", alt: "Ein gezeichneter Ball hüpft auf einem Blatt Papier",
+      { art: "lies", titel: "Warum man Bewegung sieht", min: 3, neben: true, bild: B + "leinwand-1.svg", alt: "Ein gezeichneter Ball hüpft auf einem Blatt Papier",
         text: [
           "Auf der Leinwand bewegt sich <b>nichts</b>. Da steht ein Bild, dann ein anderes, dann wieder eines. Die Bewegung entsteht erst in deinem <b>Gehirn</b>: Sind die Bilder ähnlich und wechseln sie schnell genug, setzt es sie zusammen.",
           "Ein einzelnes Bild heißt <b>Frame</b>. Die <b>Bildrate</b> sagt, wie viele davon in einer Sekunde kommen. Sie steht in <b>fps</b>, das heißt <i>frames per second</i>.",
@@ -128,7 +128,7 @@ THEMEN.i282.kapitel = [
           { t: "Drück auf <b>+ Leeres Blatt</b> und zeichne ihn noch dreimal, jedes Mal etwas höher.", woran: w => `${H.voll(w.F)} von 4 Blättern haben einen Arm.`,
             wenn: w => H.voll(w.F) >= 4 && w.F.bilder.filter(b => b.s?.length).every((b, i, L) => !i || (([p, q]) => p && q && Math.hypot(p[0] - q[0], p[1] - q[1]) > 18)([H.hand(b, SCHULTER), H.hand(L[i - 1], SCHULTER)])), tipp: "Der alte Arm scheint rot durch. Fang an derselben Schulter an und lass nur die Hand weiterwandern." },
           { t: "Drück auf <b>Abspielen</b>.", wenn: w => w.gespielt > 0 && H.voll(w.F) >= 4 },
-          { t: "Stell die Bilder in der Sekunde höher. Was passiert?", frage: ["Stillfried bekommt mehr Arme", "*Er winkt schneller, und der Film ist kürzer", "Der Film wird länger"], falsch: "Es bleiben dieselben Blätter. Sie sind nur schneller vorbei." },
+          { t: "Stell unter dem Bild die <b>fps</b> höher, also die Bilder in der Sekunde. Was passiert?", frage: ["Stillfried bekommt mehr Arme", "*Er winkt schneller, und der Film ist kürzer", "Der Film wird länger"], falsch: "Es bleiben dieselben Blätter. Sie sind nur schneller vorbei." },
         ],
         loesung: w => { w.nimm({ fps: 6, vorlage: "winken", bilder: [0.5, 1.2, 1.9, 2.6].map(a => H.blatt(H.arm(...SCHULTER, a, 150))) }); w.gespielt = 1; },
         ende: "Stillfried hat gewunken. Der ganze Baum schaut ihn an. Er wird rot, glaubt man.",
@@ -150,7 +150,7 @@ THEMEN.i282.kapitel = [
     material: TAB + ", auf Wunsch Papier und Klammer",
     start: "Flip Buch hat seine eigene Meinung zum Filmpalast. „Zu viel Technik“, sagt er und zieht einen kleinen Block aus der Tasche. „Hier. Kino. Passt in jede Achselhöhle.“",
     schritte: [
-      { art: "lies", titel: "Kino ohne Steckdose", min: 3, bild: B + "heft-bauen.svg", alt: "Aus gezeichneten Blättern wird ein Block mit Klammer",
+      { art: "lies", titel: "Kino ohne Steckdose", min: 3, neben: true, bild: B + "heft-bauen.svg", alt: "Aus gezeichneten Blättern wird ein Block mit Klammer",
         text: [
           "Ein Daumenkino ist ein kleiner Block. Auf jedem Blatt steht fast dasselbe Bild, nur ein winziges Stück weiter. Wer die Seiten mit dem Daumen durchlaufen lässt, sieht einen Film.",
           "Erfunden ist das schon lange: Am <b>18. März 1868</b> ließ der Drucker John Barnes Linnett aus Birmingham es patentieren. Er nannte es <b>Kineograph</b>, auf Deutsch ungefähr „Bewegungsschreiber“. Das erste richtige Kino kam fast dreißig Jahre später.",
@@ -164,7 +164,7 @@ THEMEN.i282.kapitel = [
           { art: "langsamer", bild: "ball", text: "Ein Ball rollt ins hohe Gras und <b>bleibt liegen</b>.", tipp: "Am Anfang weit, am Ende eng. Jeder Abstand ist kleiner als der vorige.", gut: "Er rollt aus. Gleiche Regel, nur andersherum." },
         ] },
       },
-      { art: "lies", titel: "So arbeiten Profis", min: 3, bild: B + "zwiebelhaut.svg", alt: "Auf dem Zeichenblatt scheinen die beiden vorigen Bälle blass durch",
+      { art: "lies", titel: "So arbeiten Profis", min: 3, neben: true, bild: B + "zwiebelhaut.svg", alt: "Auf dem Zeichenblatt scheinen die beiden vorigen Bälle blass durch",
         text: [
           "<b>Zwiebelhaut</b> (englisch <i>onion skin</i>): Das vorige Blatt scheint blass durch, wie bei dünnem Papier. So siehst du, wie weit du rücken musst.",
           "<b>Zwei Arten zu zeichnen:</b> Entweder Blatt für Blatt von vorn nach hinten. Oder du zeichnest zuerst <b>Anfang, Ende und die wichtigsten Stellen</b> und füllst dann die Lücken. So weißt du immer, wo du ankommst.",
@@ -227,7 +227,7 @@ THEMEN.i282.kapitel = [
           { werk: "hebtwinkt", bilder: 34, mind: 7, text: "Lou hebt zuerst den Arm und winkt dann. In die Schleife gehört <b>nur das Winken</b>.", gut: "Das Heben wäre nur beim ersten Mal richtig gewesen. Deshalb fängt die Schleife später an." },
         ] },
       },
-      { art: "lies", titel: "Der Dauerbrenner", min: 4, bild: B + "leinwand-2.svg", alt: "Lou Ping dreht sich in einem gelben Reifen",
+      { art: "lies", titel: "Der Dauerbrenner", min: 4, neben: true, bild: B + "leinwand-2.svg", alt: "Lou Ping dreht sich in einem gelben Reifen",
         text: [
           "Das bekannteste Format für kurze Schleifen ist das <b>GIF</b>. Die Firma CompuServe stellte es am 15. Juni <b>1987</b> vor, da gab es noch kein World Wide Web. Ewig im Kreis läuft es, seit ein Browser 1995 damit anfing.",
           karten("weiss", [
