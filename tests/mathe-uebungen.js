@@ -458,7 +458,7 @@ const PRUEFE = {
     const f = glatt(t.f);
     let m = /Welches Ergebnis stimmt\? (.*)$/.exec(f);
     if (m) return einzige(t, w => zahl(w) == rechne(m[1]));
-    if (/verrechnet/.test(f)) return fehlerart(t.b) == t.w[t.a];
+    if (/falsch gemacht/.test(f)) return fehlerart(t.b) == t.w[t.a];
     m = /Zeilen heißen (\d+) und (\d+)\./.exec(f);
     if (m) {
       const a = +ausKaestchen(t.b).get(1).map(x => x[1]).join("").split("·")[0]; // prettier-ignore
