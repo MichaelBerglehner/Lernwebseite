@@ -120,6 +120,7 @@ def T(info, fragen, bild="", titel=""):
 
 
 def A(titel, minuten, info="", fragen=(), bild="", schritte=None):
+    titel = titel.replace("Parallelogramm", "Parallelo\u00adgramm")  # Chrome trennt sonst Parallel-ogramm
     if schritte:
         return dict(titel=titel, min=minuten, schritte=schritte)
     return dict(titel=titel, min=minuten, **T(info, fragen, bild))

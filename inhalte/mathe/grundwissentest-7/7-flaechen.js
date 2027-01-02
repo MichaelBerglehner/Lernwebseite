@@ -30,9 +30,9 @@ JST_UEBEN.push({
   },
 
   reihen: [
-    // ---------- 1: Parallelogramm und Dreieck (leicht) ----------
+    // ---------- 1: Parallelo­gramm und Dreieck (leicht) ----------
     {
-      titel: "Parallelogramm und Dreieck", min: 6,
+      titel: "Parallelo­gramm und Dreieck", min: 6,
       info: "Grundseite und Höhe stehen immer senkrecht aufeinander.",
       aufgaben: [
         ["<img class=\"fragebild\" src=\"bilder/pruefung/g7-7a.svg\" alt=\"Parallelogramm mit einer 6 cm langen Grundseite, 4 cm langen schrägen Seiten und der Höhe 3,5 cm\">Wie groß ist der Flächeninhalt?", "§21|cm²", "6 · 3,5 = 21", ["Grundseite mal Höhe"]],

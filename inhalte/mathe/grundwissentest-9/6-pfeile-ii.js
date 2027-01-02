@@ -61,7 +61,7 @@ JST_UEBEN.push({
       aufgaben: [
         ["<img class=\"fragebild\" src=\"bilder/pruefung/g9-6c.svg\" alt=\"Koordinatensystem mit dem Dreieck P(−3 | 2), Q(−1 | 3), R(−2 | 5) und dem verschobenen Dreieck P′(2 | −1), Q′(4 | 0), R′(3 | 2)\">Das graue Dreieck wurde verschoben. Wie heißt der Vektor?", "§(5|-3)", "Von P(−3 | 2) nach P′(2 | −1): <span class=\"vek\"><i>5</i><i>−3</i></span>", ["Nimm einen Punkt und sein Bild: Spitze P′, Fuß P"]],
         ["Verschiebe P(−4 | 2) mit dem Vektor <span class=\"vek\"><i>6</i><i>−5</i></span>. Wo liegt P′?", "§(2|-3)", "−4 + 6 = 2 und 2 − 5 = −3, also P′(2 | −3)", ["6 nach rechts und 5 nach unten"]],
-        ["Tim verschiebt A(1 | 4) mit <span class=\"vek\"><i>3</i><i>−2</i></span> und erhält A′(−1 | 7). Was hat er falsch gemacht?", ["Er hat in die falsche Richtung verschoben.", "Er hat den Mittelpunkt berechnet.", "*Er hat die beiden Zahlen im Vektor vertauscht."], "Er ist 2 nach links und 3 nach oben gegangen. Richtig ist A′(4 | 2).", ["Wie weit ist Tim nach links und nach oben gegangen?"]],
+        ["Tim verschiebt A(1 | 4) mit <span class=\"vek\"><i>3</i><i>−2</i></span> und landet bei (−1 | 7). Was hat er falsch gemacht?", ["*Er hat die beiden Zahlen im Vektor vertauscht.", "Er hat in die falsche Richtung verschoben.", "Er hat den Mittelpunkt berechnet."], "Er ist 2 nach links und 3 nach oben gegangen. Richtig ist A′(4 | 2).", ["Wie weit ist Tim nach links und nach oben gegangen?"]],
         ["Nach der Verschiebung mit <span class=\"vek\"><i>−4</i><i>3</i></span> liegt Q′ im Ursprung (0 | 0). Wo lag Q?", "§(4|-3)", "Rückwärts mit <span class=\"vek\"><i>4</i><i>−3</i></span>: Q(4 | −3)", ["Der Gegenvektor bringt den Punkt zurück."]],
         ["Eine Figur wird zuerst mit <span class=\"vek\"><i>2</i><i>5</i></span> und dann mit <span class=\"vek\"><i>−6</i><i>1</i></span> verschoben. Welcher einzige Vektor macht dasselbe?", "§(-4|6)", "2 + (−6) = −4 und 5 + 1 = 6, also <span class=\"vek\"><i>−4</i><i>6</i></span>", ["Zähle die oberen Zahlen zusammen, dann die unteren."]],
       ],
@@ -80,9 +80,9 @@ JST_UEBEN.push({
       ],
     },
 
-    // ---------- 5: Parallelogramm ergänzen (mittel) ----------
+    // ---------- 5: Parallelo­gramm ergänzen (mittel) ----------
     {
-      titel: "Parallelogramm ergänzen", min: 8,
+      titel: "Parallelo­gramm ergänzen", min: 8,
       info: "Zeichne die Punkte auf Karopapier. Dann siehst du sofort, ob es stimmt.",
       aufgaben: [
         ["Ein Parallelogramm ABCD hat die Ecken A(0 | 0), B(5 | 1) und D(2 | 4). Wo liegt C?", "§(7|5)", "<span class=\"vpf\">AD</span> = <span class=\"vek\"><i>2</i><i>4</i></span>. Von B aus: 5 + 2 = 7 und 1 + 4 = 5, also C(7 | 5)", ["Von B nach C geht es genauso wie von A nach D."]],

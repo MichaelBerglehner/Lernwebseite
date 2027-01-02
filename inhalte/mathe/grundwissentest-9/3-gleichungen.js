@@ -73,7 +73,7 @@ JST_UEBEN.push({
       aufgaben: [
         ["Welche Zahl darfst du nicht einsetzen?<span class=\"j-rechnung\"><span class=\"br\" role=\"img\" aria-label=\"5 durch (x − 7)\"><i>5</i><i>x − 7</i></span></span>", "§7", "x − 7 = 0 für x = 7", ["Wann ist der Nenner 0?"]],
         ["Welche Zahl darfst du nicht einsetzen?<span class=\"j-rechnung\"><span class=\"br\" role=\"img\" aria-label=\"x + 1 durch (2x + 8)\"><i>x + 1</i><i>2x + 8</i></span></span>", "§-4", "2x + 8 = 0, also 2x = −8 und x = −4. Der Zähler ist egal.", ["Löse 2x + 8 = 0."]],
-        ["Welche beiden Zahlen darfst du nicht einsetzen?<span class=\"j-rechnung\"><span class=\"br\" role=\"img\" aria-label=\"3 durch (x · (x + 5))\"><i>3</i><i>(x · (x + 5))</i></span></span>", "§-5;0", "Ein Produkt ist 0, wenn ein Faktor 0 ist: x = 0 oder x = −5", ["Der Nenner besteht aus zwei Faktoren: x und x + 5"]],
+        ["Welche beiden Zahlen darfst du nicht einsetzen?<span class=\"j-rechnung\"><span class=\"br\" role=\"img\" aria-label=\"3 durch x · (x + 5)\"><i>3</i><i>x · (x + 5)</i></span></span>", "§-5;0", "Ein Produkt ist 0, wenn ein Faktor 0 ist: x = 0 oder x = −5", ["Der Nenner besteht aus zwei Faktoren: x und x + 5"]],
         ["Welche Definitionsmenge passt zu dieser Gleichung?<span class=\"j-rechnung\"><span class=\"br\" role=\"img\" aria-label=\"2 durch (x − 1)\"><i>2</i><i>x − 1</i></span> = <span class=\"br\" role=\"img\" aria-label=\"7 durch (3x)\"><i>7</i><i>3x</i></span></span>", ["D = ℚ \\ {1; 3}", "*D = ℚ \\ {0; 1}", "D = ℚ \\ {−1; 0}", "D = ℚ \\ {1}"], "x − 1 = 0 für x = 1, und 3x = 0 für x = 0", ["Schau dir beide Nenner an."]],
         ["Zu welchem Nenner passt D = ℚ \\ {−2; 0}?", ["x · (x − 2)", "x + 2", "*3x · (x + 2)", "2x"], "3x · (x + 2) ist 0 für x = 0 und für x = −2.", ["Setz −2 und 0 in die Nenner ein. Beide Male muss 0 herauskommen."]],
       ],
@@ -103,10 +103,10 @@ JST_UEBEN.push({
           dinge: [
             ["3x + 1 = 7", 0],
             ["x<sup>2</sup> = 8 − x", 1],
-            ["<span class=\"br\" role=\"img\" aria-label=\"6 durch x\"><i>6</i><i>x</i></span> = x + 1", 0],
+            ["6 : x = x + 1", 0],
             ["5 − x = x + 2", 1],
             ["(x − 2) · (x + 4) = 0", 0],
-            ["<span class=\"br\" role=\"img\" aria-label=\"x durch (x − 2)\"><i>x</i><i>x − 2</i></span> = 0", 1],
+            ["4 : (x − 2) = 4", 1],
           ],
           hilfe: [
             "Kommt links und rechts dasselbe heraus, ist 2 eine Lösung.",

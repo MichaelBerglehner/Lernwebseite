@@ -96,9 +96,9 @@ JST_UEBEN.push({
       ],
     },
 
-    // ---------- 6: Parallelogramm (mittel) ----------
+    // ---------- 6: Parallelo­gramm (mittel) ----------
     {
-      titel: "Parallelogramm", min: 8,
+      titel: "Parallelo­gramm", min: 8,
       info: "Gegenüberliegende Seiten sind parallel und gleich lang.",
       aufgaben: [
         ["<img class=\"fragebild\" src=\"bilder/pruefung/j8-6d.svg\" alt=\"Parallelogramm ABCD mit A(3 | 0), B(6 | 2), C(5 | 6), D(2 | 4). Die Seite von A nach B ist als Pfeil gezeichnet.\"><span class=\"vpf\">AB</span> = <span class=\"vek\"><i>3</i><i>2</i></span>. Welche Koordinaten hat <span class=\"vpf\">DC</span>?", "§(3|2)", "<span class=\"vpf\">DC</span> gehört zum selben Vektor wie <span class=\"vpf\">AB</span>: <span class=\"vek\"><i>3</i><i>2</i></span>", ["Die Seiten liegen sich gegenüber. Zeigen beide Pfeile in dieselbe Richtung?"]],

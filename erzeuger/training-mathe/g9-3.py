@@ -101,7 +101,7 @@ kachel(
         A("Definitionsmenge", 8, "Welche Zahlen machen den Nenner zu 0? Diese Zahlen sind verboten.", [
             ["Welche Zahl darfst du nicht einsetzen? ${5/(x − 7)}$", "§7", "x − 7 = 0 für x = 7", ["Wann ist der Nenner 0?"], verboten(lambda x: x - 7)[0]],
             ["Welche Zahl darfst du nicht einsetzen? ${x + 1/(2x + 8)}$", "§-4", "2x + 8 = 0, also 2x = −8 und x = −4. Der Zähler ist egal.", ["Löse 2x + 8 = 0."], verboten(lambda x: 2 * x + 8)[0]],
-            ["Welche beiden Zahlen darfst du nicht einsetzen? ${3/(x · (x + 5))}$", "§-5;0", "Ein Produkt ist 0, wenn ein Faktor 0 ist: x = 0 oder x = −5", ["Der Nenner besteht aus zwei Faktoren: x und x + 5"], verboten(lambda x: x * (x + 5))],
+            ["Welche beiden Zahlen darfst du nicht einsetzen? ${3/x · (x + 5)}$", "§-5;0", "Ein Produkt ist 0, wenn ein Faktor 0 ist: x = 0 oder x = −5", ["Der Nenner besteht aus zwei Faktoren: x und x + 5"], verboten(lambda x: x * (x + 5))],
             ["Welche Definitionsmenge passt zu dieser Gleichung? ${2/(x − 1)} = {7/(3x)}$", ["*D = ℚ \\ {0; 1}", "D = ℚ \\ {1; 3}", "D = ℚ \\ {−1; 0}", "D = ℚ \\ {1}"], "x − 1 = 0 für x = 1, und 3x = 0 für x = 0", ["Schau dir beide Nenner an."], verboten(lambda x: (x - 1) * 3 * x) == [0, 1]],
             ["Zu welchem Nenner passt D = ℚ \\ {−2; 0}?", ["*3x · (x + 2)", "x · (x − 2)", "x + 2", "2x"], "3x · (x + 2) ist 0 für x = 0 und für x = −2.", ["Setz −2 und 0 in die Nenner ein. Beide Male muss 0 herauskommen."], verboten(lambda x: 3 * x * (x + 2)) == [-2, 0]],
         ]),
@@ -113,7 +113,7 @@ kachel(
             ["${x/(x + 6)} = {1/4}$", "§2", "4x = x + 6, also 3x = 6 und x = 2", ["Über Kreuz: 4 · x = 1 · (x + 6)"], bruch(lambda x: x / (x + 6), lambda x: F(1, 4))],
         ]),
         A("Lösung und Probe", 7, "", schritte=[
-            S("ordnen", "Ist 2 eine Lösung?", "Setz 2 für x ein und rechne beide Seiten aus.", ["Kommt links und rechts dasselbe heraus, ist 2 eine Lösung."], gruppen=["2 ist Lösung", "2 ist keine Lösung"], dinge=[["3x + 1 = 7", 0], ["x^2 = 8 − x", 1], ["{6/x} = x + 1", 0], ["5 − x = x + 2", 1], ["(x − 2) · (x + 4) = 0", 0], ["{x/(x − 2)} = 0", 1]]),
+            S("ordnen", "Ist 2 eine Lösung?", "Setz 2 für x ein und rechne beide Seiten aus.", ["Kommt links und rechts dasselbe heraus, ist 2 eine Lösung."], gruppen=["2 ist Lösung", "2 ist keine Lösung"], dinge=[["3x + 1 = 7", 0], ["x^2 = 8 − x", 1], ["6 : x = x + 1", 0], ["5 − x = x + 2", 1], ["(x − 2) · (x + 4) = 0", 0], ["4 : (x − 2) = 4", 1]]),
             T("Mit der Probe prüfst du dein Ergebnis und auch das von anderen.", [
                 ["Sina hat L = {−1} heraus. Stimmt das? $2 · (x + 3) = −5x − 1$", ["*ja", "nein"], "Links 2 · 2 = 4, rechts 5 − 1 = 4", ["Setz −1 auf beiden Seiten ein."], 2 * (-1 + 3) == -5 * -1 - 1],
                 ["Emil hat L = {3} heraus. Warum kann das nicht stimmen? ${4/(x − 3)} = {1/x}$", ["*Für x = 3 wird ein Nenner 0.", "3 ist keine rationale Zahl.", "Der Zähler 4 ist größer als 1."], "3 gehört nicht zur Definitionsmenge D = ℚ \\ {0; 3}.", ["Setz 3 in die Nenner ein."], verboten(lambda x: x * (x - 3)) == [0, 3]],

@@ -116,9 +116,9 @@ JST_UEBEN.push({
       ],
     },
 
-    // ---------- 6: Trapez und Parallelogramm (mittel) ----------
+    // ---------- 6: Trapez und Parallelo­gramm (mittel) ----------
     {
-      titel: "Trapez und Parallelogramm", min: 7,
+      titel: "Trapez und Parallelo­gramm", min: 7,
       info: "Skizziere die Figur und trag ein, was du kennst.",
       aufgaben: [
         ["<img class=\"fragebild\" src=\"bilder/pruefung/g9-4d.svg\" alt=\"Gleichschenkliges Trapez ABCD mit senkrechter Symmetrieachse. Die Seite AB unten ist 8 cm lang, die Seite CD oben 4 cm.\">Wie lang ist das Stück von A bis genau unter D?", "§2|cm", "Links und rechts bleibt gleich viel übrig: (8 − 4) : 2 = 2", ["Zieh die obere Seite von der unteren ab. Der Rest verteilt sich auf beide Seiten."]],
@@ -168,7 +168,7 @@ JST_UEBEN.push({
             ["Jedes Trapez hat eine Symmetrieachse.", 1],
             ["Jedes Rechteck ist ein Parallelogramm.", 0],
             ["Jede Raute ist ein Quadrat.", 1],
-            ["In einer Raute stehen die Diagonalen senkrecht.", 0],
+            ["Die Diagonalen einer Raute stehen senkrecht aufeinander.", 0],
             ["Jedes Drachenviereck hat parallele Seiten.", 1],
           ],
           hilfe: [

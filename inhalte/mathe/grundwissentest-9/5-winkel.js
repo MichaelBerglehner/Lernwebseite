@@ -94,9 +94,9 @@ JST_UEBEN.push({
       ],
     },
 
-    // ---------- 6: Im Parallelogramm (mittel) ----------
+    // ---------- 6: Im Parallelo­gramm (mittel) ----------
     {
-      titel: "Im Parallelogramm", min: 8,
+      titel: "Im Parallelo­gramm", min: 8,
       info: "[AD] und [AE] sind gleich lang.",
       aufgaben: [
         ["<img class=\"fragebild\" src=\"bilder/pruefung/g9-5l.svg\" alt=\"Parallelogramm ABCD mit dem Winkel 72° bei A. E liegt auf AB. Die Strecken AD und AE sind gleich lang. Gesucht sind der Winkel ε bei E im Dreieck AED, der Winkel δ bei D zwischen DE und DC und der Winkel β bei B.\">Wie groß ist β?", "§108|°", "U-Form an den parallelen Seiten AD und BC: 180° − 72° = 108°", ["72° und β liegen an derselben Seite."]],
@@ -131,7 +131,7 @@ JST_UEBEN.push({
             ["Wechselwinkel an g und h", 0],
             ["Nebenwinkel", 1],
             ["Scheitelwinkel", 0],
-            ["Winkel im U zwischen g und h", 1],
+            ["Winkel im U an g und h", 1],
             ["Stufenwinkel an g und h", 0],
             ["benachbarte Winkel im Parallelogramm", 1],
           ],

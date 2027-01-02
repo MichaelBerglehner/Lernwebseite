@@ -122,11 +122,11 @@ kachel(
             ["Fasse zusammen. $20 − (x − 4)^2$", "§term:-x²+8x+4", "20 − (x^2 − 8x + 16) = 20 − x^2 + 8x − 16 = −x^2 + 8x + 4", ["Setz das Binom zuerst in eine Klammer.", "Das Minus dreht alle drei Zeichen um."], lambda x: 20 - (x - 4) ** 2],
         ]),
         A("Extremwerte ablesen", 7, "Für welches x wird die Klammer 0? Dort ist der Extremwert.", [
-            ["T(x) = 2(x − 3)^2 + 5 hat einen kleinsten Wert. Wie groß ist er?", "§5", "Das Quadrat ist mindestens 0. Dann bleibt 5 übrig.", ["Wie groß ist (x − 3)^2 mindestens?"], min(2 * (x - 3) ** 2 + 5 for x in range(-20, 20))],
-            ["T(x) = 2(x − 3)^2 + 5: Für welches x hat T den kleinsten Wert?", "§3", "x − 3 = 0, also x = 3", ["Wann ist die Klammer 0?"], min(range(-20, 20), key=lambda x: 2 * (x - 3) ** 2 + 5)],
-            ["T(x) = −(x + 4)^2 + 9: Für welches x hat T den größten Wert?", "§-4", "x + 4 = 0, also x = −4", ["Achte auf das Plus in der Klammer."], max(range(-20, 20), key=lambda x: -((x + 4) ** 2) + 9)],
-            ["Welcher Extremwert gehört zu T(x) = −0,5(x − 8)^2 − 3?", ["*Maximum −3 für x = 8", "Minimum −3 für x = 8", "Maximum 8 für x = −3", "Maximum −3 für x = −8"], "Vor der Klammer steht Minus, also ein Maximum. Der Wert ist −3, und zwar bei x = 8.", ["Welches Zeichen steht vor der Klammer?"], max(-0.5 * (x - 8) ** 2 - 3 for x in range(-20, 20)) == -3],
-            ["T(x) = x^2 − 12 hat einen kleinsten Wert. Wie groß ist er?", "§-12", "x^2 ist mindestens 0, und zwar für x = 0. Dann ist T = −12.", ["Setz x = 0 ein."], min(x * x - 12 for x in range(-20, 20))],
+            ["Wie groß ist der kleinste Wert dieses Terms? $T(x) = 2(x − 3)^2 + 5$", "§5", "Das Quadrat ist mindestens 0. Dann bleibt 5 übrig.", ["Wie groß ist (x − 3)^2 mindestens?"], min(2 * (x - 3) ** 2 + 5 for x in range(-20, 20))],
+            ["Für welches x hat dieser Term den kleinsten Wert? $T(x) = 2(x − 3)^2 + 5$", "§3", "x − 3 = 0, also x = 3", ["Wann ist die Klammer 0?"], min(range(-20, 20), key=lambda x: 2 * (x - 3) ** 2 + 5)],
+            ["Für welches x hat dieser Term den größten Wert? $T(x) = −(x + 4)^2 + 9$", "§-4", "x + 4 = 0, also x = −4", ["Achte auf das Plus in der Klammer."], max(range(-20, 20), key=lambda x: -((x + 4) ** 2) + 9)],
+            ["Welcher Extremwert gehört dazu? $T(x) = −0,5(x − 8)^2 − 3$", ["*Maximum −3 für x = 8", "Minimum −3 für x = 8", "Maximum 8 für x = −3", "Maximum −3 für x = −8"], "Vor der Klammer steht Minus, also ein Maximum. Der Wert ist −3, und zwar bei x = 8.", ["Welches Zeichen steht vor der Klammer?"], max(-0.5 * (x - 8) ** 2 - 3 for x in range(-20, 20)) == -3],
+            ["Wie groß ist der kleinste Wert dieses Terms? $T(x) = x^2 − 12$", "§-12", "x^2 ist mindestens 0, und zwar für x = 0. Dann ist T = −12.", ["Setz x = 0 ein."], min(x * x - 12 for x in range(-20, 20))],
         ]),
         A("Term und Extremwert", 8, "", schritte=[
             S("ordnen", "Minimum oder Maximum?", "Schau auf das Zeichen vor dem Quadrat.", ["Ein Quadrat ist nie negativ. Steht Minus davor, kann der Term nur kleiner werden."], gruppen=["Minimum", "Maximum"], dinge=[["3(x − 1)^2 + 4", 0], ["−2(x + 5)^2 + 1", 1], ["8 − (x − 2)^2", 1], ["x^2 + 7", 0], ["−x^2", 1], ["(x + 9)^2 − 6", 0]]),
@@ -134,7 +134,7 @@ kachel(
                 ["Welcher Term hat das Minimum 2 für x = −1?", ["*5(x + 1)^2 + 2", "5(x − 1)^2 + 2", "−5(x + 1)^2 + 2", "5(x + 2)^2 − 1"], "Klammer 0 bei x = −1: (x + 1). Plus davor heißt Minimum, und die 2 steht hinten.", ["Welche Klammer wird für x = −1 null?"], min((5 * (x + 1) ** 2 + 2, x) for x in range(-20, 20)) == (2, -1)],
                 [t1 + "Der Term hat die Form T(x) = 2(x − a)^2 + b. Wie groß ist a?", "§3", "Der kleinste Wert steht bei x = 3, also a = 3.", ["Wo steht in der Tabelle der kleinste Wert?"], 3],
                 [t1 + "Der Term hat die Form T(x) = 2(x − a)^2 + b. Wie groß ist b?", "§5", "Der kleinste Wert ist 5, also b = 5.", ["b ist der kleinste Wert selbst."], 5],
-                ["Welche Aussage über T(x) = (x − 6)^2 + 1 ist falsch?", ["T(6) = 1", "T(x) ist immer positiv.", "*T hat bei x = 1 den Wert 6.", "T(5) = T(7)"], "T(1) = (−5)^2 + 1 = 26", ["Setz in jede Aussage ein."], (1 - 6) ** 2 + 1 == 26],
+                ["Welche Aussage ist falsch? $T(x) = (x − 6)^2 + 1$", ["T(6) = 1", "T(x) ist immer positiv.", "*T hat bei x = 1 den Wert 6.", "T(5) = T(7)"], "T(1) = (−5)^2 + 1 = 26", ["Setz in jede Aussage ein."], (1 - 6) ** 2 + 1 == 26],
             ]),
         ]),
         A("Terme zu Flächen", 9, "Zerlege die Figur oder ergänze sie. Beides führt zum Ziel.", [
@@ -149,7 +149,7 @@ kachel(
             [z1 + "Wie groß ist die Fläche für x = 3?", "§42|m²", "3 · (20 − 6) = 3 · 14 = 42", ["Rechne zuerst die lange Seite aus."], 3 * (20 - 2 * 3)],
             [z1 + "Umgeformt heißt der Term −2(x − 5)^2 + 50. Wie groß ist die größte Fläche?", "§50|m²", "Die Klammer ist 0 für x = 5, dann sind es 50 m².", ["Wann wird am wenigsten von 50 abgezogen?"], max(x * (20 - 2 * x) for x in range(1, 10))],
             [z1 + "Wie lang ist bei der größten Fläche die Seite gegenüber der Wand?", "§10|m", "x = 5, also 20 − 2 · 5 = 10", ["Setz x = 5 in 20 − 2x ein."], 20 - 2 * 5],
-            ["Ein Ball fliegt x Meter weit und ist dann h(x) = −0,1(x − 6)^2 + 4,5 Meter hoch. Wie hoch fliegt er höchstens?", "§4,5|m", "Das Maximum ist 4,5, und zwar bei x = 6.", ["Was wird von 4,5 abgezogen, wenn x = 6 ist?"], max(-0.1 * (x - 6) ** 2 + 4.5 for x in range(0, 13))],
+            ["Der Term gibt an, wie hoch ein Ball in x Metern Entfernung fliegt. Wie hoch fliegt er höchstens? $−0,1(x − 6)^2 + 4,5$", "§4,5|m", "Das Maximum ist 4,5, und zwar bei x = 6.", ["Was wird von 4,5 abgezogen, wenn x = 6 ist?"], max(-0.1 * (x - 6) ** 2 + 4.5 for x in range(0, 13))],
         ]),
         A("Fehler und Tricks", 9, "", schritte=[
             S("ordnen", "Stimmt das für jede Zahl?", "Mach die Probe mit einer Zahl, zum Beispiel x = 2.", ["Ein einziges Gegenbeispiel genügt für „falsch“."], gruppen=["immer wahr", "falsch"], dinge=[["(x + 3)^2 = x^2 + 9", 1], ["5x − x = 4x", 0], ["x^2 · x^3 = x^6", 1], ["(−x)^2 = x^2", 0], ["2 · (3x)^2 = 18x^2", 0], ["−(x − 4) = −x − 4", 1]]),

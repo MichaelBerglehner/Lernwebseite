@@ -161,7 +161,7 @@ kachel(
             [t3 + "Wie groß ist μ?", "§60|°", "[MB] und [MC] sind Radien. Das Dreieck MBC hat also gleiche Basiswinkel: 180° − 60° − 60° = 60°", ["Welche zwei Seiten im Dreieck MBC sind gleich lang?"], 180 - 2 * 60],
         ]),
         A("Begründen", 8, "", schritte=[
-            S("ordnen", "Gleich groß oder zusammen 180°?", "Die Geraden g und h sind dabei immer parallel.", ["F und Z: gleich groß. U und Nebenwinkel: zusammen 180°."], gruppen=["gleich groß", "zusammen 180°"], dinge=[["Wechselwinkel an g und h", 0], ["Nebenwinkel", 1], ["Scheitelwinkel", 0], ["Winkel im U zwischen g und h", 1], ["Stufenwinkel an g und h", 0], ["benachbarte Winkel im Parallelogramm", 1]]),
+            S("ordnen", "Gleich groß oder zusammen 180°?", "Die Geraden g und h sind dabei immer parallel.", ["F und Z: gleich groß. U und Nebenwinkel: zusammen 180°."], gruppen=["gleich groß", "zusammen 180°"], dinge=[["Wechselwinkel an g und h", 0], ["Nebenwinkel", 1], ["Scheitelwinkel", 0], ["Winkel im U an g und h", 1], ["Stufenwinkel an g und h", 0], ["benachbarte Winkel im Parallelogramm", 1]]),
             T("Verlass dich nicht auf dein Auge. Begründe mit den Winkeln.", [
                 [n1 + "Sind g und h parallel?", ["ja", "*nein"], "66° + 118° = 184°. An Parallelen wären es genau 180°.", ["Was gilt für zwei Winkel in einem U?"], 66 + 118 != 180],
                 [n1 + "Wie groß müsste der Winkel an g sein, damit g und h parallel sind? Der Winkel an h bleibt 66°.", "§114|°", "180° − 66° = 114°", ["U-Form: zusammen 180°"], 180 - 66],
