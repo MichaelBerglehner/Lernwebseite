@@ -107,7 +107,7 @@ THEMEN.i283.kapitel = [
         ],
         loesung: w => w.loeseAnalyse(),
       },
-      { art: "auftrag", titel: "Bis Stunde 6 erledigen", min: 10, zusatz: "Hausaufgabe", zeichen: "team", wort: "Zu Hause", dateien: [["Zettel für die Eltern (Vorlage, Word)", "word/IT-2-8-3-elternbrief.docx"]], liste: [
+      { art: "auftrag", titel: "Bis Stunde 6 erledigen", min: 10, zusatz: "Hausaufgabe", zeichen: "team", wort: "Zu Hause", dateien: [["Für Lehrkräfte: Brief an die Eltern (Word)", "word/IT-2-8-3-elternbrief.docx"]], liste: [
         "<b>Frag deine Eltern</b>, ob du für dieses Projekt die App <b>CapCut</b> benutzen darfst. Sie kostet nichts und gehört zu ByteDance, der Firma hinter TikTok. Wer unter 18 ist, braucht laut Nutzungsbedingungen das Einverständnis der Eltern.",
         "<b>Ja?</b> Dann lade sie zu Hause im WLAN. Ein Abo brauchst du nicht, auch kein Probeabo.",
         "<b>Nein, oder kein eigenes Gerät?</b> Kein Problem: Ein Gerät je Team genügt. Außerdem gibt es hier auf der Webseite einen Schneidetisch, der alles kann, was ihr braucht.",
@@ -186,7 +186,7 @@ THEMEN.i283.kapitel = [
         loesung: w => w.loese(),
         ende: "Zehn Fehler, die dir beim Drehen nicht mehr passieren.",
       },
-      { art: "auftrag", titel: "Der Radiergummi haut ab", min: 11, wort: "Zu zweit mit dem Handy", zeichen: "dreh", info: "Genau <b>zehn Minuten</b>. Nur Hände und Dinge, keine Gesichter, keine Stimmen.<br><br>Das Handy ist ausnahmsweise Werkzeug. Danach kommt es weg.",
+      { art: "auftrag", titel: "Der Radiergummi haut ab", min: 11, wort: "Zu zweit mit dem Handy", zeichen: "dreh", info: "Genau <b>zehn Minuten</b>. Nur Hände und Dinge, keine Gesichter, keine Stimmen. Danach kommt das Handy wieder weg.",
         text: ["Die Hauptrolle spielt ein Radiergummi. Er will vom Tisch fliehen. Dreht <b>fünf Einstellungen</b>, jede höchstens fünf Sekunden:"],
         liste: [
           "<b>Totale:</b> der Tisch. Ganz klein mittendrin: der Radiergummi.",
@@ -675,9 +675,9 @@ THEMEN.i283.kapitel = [
         ],
         stopp: "Seid ihr mit den vier Regeln einverstanden? Wo habt ihr noch Fragen?",
       },
-      { art: "auftrag", titel: "Erlaubnis einholen", min: 10, zusatz: "Hausaufgabe", zeichen: "team", wort: "Zu Hause", dateien: [["Einwilligung zum Filmen (Vorlage, Word)", "word/IT-2-8-3-einwilligung.docx"]], liste: [
+      { art: "auftrag", titel: "Erlaubnis einholen", min: 10, zusatz: "Hausaufgabe", zeichen: "team", wort: "Zu Hause", dateien: [["Für Lehrkräfte: Einwilligung zum Filmen (Word)", "word/IT-2-8-3-einwilligung.docx"]], liste: [
         "Überleg, ob du im Film zu sehen oder zu hören sein willst. Beides ist in Ordnung: Ja und Nein.",
-        "Bei Ja: Lass den Zettel von deinen Eltern unterschreiben und unterschreib selbst.",
+        "Bei Ja: Lass den Zettel, den du von deiner Lehrkraft bekommst, von deinen Eltern unterschreiben und unterschreib selbst.",
         "Willst du jemanden außerhalb der Klasse filmen, zum Beispiel für ein Interview? Dann braucht auch diese Person einen Zettel.",
         "Bring ihn <b>vor Stunde 11</b> mit. Ohne Zettel keine Aufnahme.",
       ] },

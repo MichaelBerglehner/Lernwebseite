@@ -167,7 +167,7 @@
           ${weg ? '<canvas class="fk-plan fk-klein" role="img" aria-label="Der Weg der Kamera von oben"></canvas>' : `<button type="button" class="ki-haupt fk-aus" data-tat="foto">${FILM.symbol("foto")}<span>Aufnehmen</span></button>`}</div>
           ${
             achse
-              ? '<div class="fk-karte"><canvas class="fk-plan" role="img" aria-label="Das Filmset von oben"></canvas><p class="fk-legende">Zieh die Kamera über die Karte. Die gestrichelte Linie ist die <b>Handlungsachse</b>.</p></div>'
+              ? '<div class="fk-karte"><canvas class="fk-plan" role="img" aria-label="Das Filmset von oben"></canvas><p class="fk-legende">Zieh die Kamera über die Karte.<span> Gestrichelt: die <b>Handlungsachse</b>.</span></p></div>'
               : ""
           }
           <div class="fk-regler">${
