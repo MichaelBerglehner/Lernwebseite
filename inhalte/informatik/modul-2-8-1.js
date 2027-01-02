@@ -49,7 +49,7 @@ THEMEN.i281.kapitel = [
       },
       { art: "lies", titel: "Zwei Baupläne für ein Bild", min: 3, figur: " ",
         text: [
-          karten("weiss", [
+          karten("weiss figuren", [
             [B + "kopf-ixel.svg", "Pixelgrafik", "Ein Raster aus kleinen Quadraten. Der Computer merkt sich für jedes <b>Pixel</b> eine Farbe. Fotos sind immer Pixelgrafiken."],
             [B + "kopf-ektor.svg", "Vektorgrafik", "Eine Liste von Formen: „Kreis, Mitte 200 | 150, Radius 80, Braun“. Der Computer zeichnet sie bei jeder Größe neu. Logos, Schriften und Verkehrsschilder sind meistens Vektorgrafiken."],
           ]),
@@ -191,7 +191,7 @@ THEMEN.i281.kapitel = [
       },
       { art: "lies", titel: "Kuhmpression", min: 3, figur: " ",
         text: [
-          karten("weiss", [
+          karten("weiss figuren", [
             [B + "kopf-gans.svg", "Verlustfrei", "P. N. Gans fasst Gleiches zusammen: „50-mal Weiß“. Beim Öffnen ist jedes Pixel wieder da. So arbeiten <b>PNG</b> und <b>GIF</b>."],
             [B + "kopf-gams.svg", "Verlustbehaftet", "J. P. Gams springt über Kleinigkeiten hinweg, die das Auge kaum bemerkt. Das spart viel mehr, ist aber für immer weg. So arbeitet <b>JPG</b>."],
           ]),
@@ -253,7 +253,7 @@ THEMEN.i281.kapitel = [
       },
       { art: "lies", titel: "Licht oder Druckfarbe?", min: 3, figur: " ",
         text: [
-          karten("weiss", [
+          karten("weiss figuren", [
             [B + "kopf-rgbaer.svg", "RGB: Rot, Grün, Blau", "Bildschirme mischen <b>Licht</b>. Je mehr du dazugibst, desto heller wird es, alle drei zusammen ergeben Weiß. Das heißt <b>additiv</b>. Werte: 0 bis 255."],
             [B + "kopf-yak.svg", "CMYK: Cyan, Magenta, Yellow, Key", "Drucker mischen <b>Farbe auf Papier</b>. Je mehr du dazugibst, desto dunkler wird es. Das heißt <b>subtraktiv</b>. „Key“ ist Schwarz. Werte: 0 % bis 100 %."],
           ]),

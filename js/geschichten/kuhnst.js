@@ -61,7 +61,7 @@ const KUHNST = (() => {
     ["gans", "P. N. Gans", "Wo nichts ist, lasse ich auch nichts hin. Man nennt das durchsichtig."],
     ["ektor", "V. Ektor", "Kreis, Mitte 150 | 150, Radius 100. Mehr muss ich nicht wissen, und es ist immer scharf."],
     ["fink", "G. I. Fink", "Tschilp tschilp tschilp. Tschilp tschilp tschilp. Tschilp tschilp tschilp."],
-    ["bea", "Bea Zier", "Geradeaus fliegen kann jede. Ich brauche zwei Griffe und ein bisschen Schwung."],
+    ["bea-zier", "Bea Zier", "Geradeaus fliegen kann jede. Ich brauche zwei Griffe und ein bisschen Schwung."],
     ["yak", "C. M. Yak", "Neongrün? Gibt’s bei mir nicht. Ich drucke, ich leuchte nicht."],
     ["graf", "Graf Ik", "Eine halbe Kuh, gespiegelt. Hm. Aus der Ferne ist das beinahe … nein. Noch nicht."],
     ["geier", "S. V. Geier", "Ich kreise hier seit Stunden in tausend Metern Höhe. Euer Motiv ist von oben noch scharf."],
@@ -127,18 +127,19 @@ const KUHNST = (() => {
     });
     return k;
   }
-  function haenge(n, teil, c) {
+  // klar: Der Hintergrund ist schon durchsichtig
+  function haenge(n, teil, c, klar) {
     if (!c?.width || !KUEHE[n - 1].muster.teile.includes(teil)) return;
     const M = KUEHE[n - 1].muster;
     const klein = c.width <= 64;
-    const m = klein ? 1 : Math.min(1, (M.art ? 420 : 260) / c.width);
+    const m = klein ? 1 : Math.min(1, (M.art || klar ? 420 : 260) / c.width);
     let k = leinwand(c.width * m, c.height * m);
     const g = k.getContext("2d", { willReadFrequently: true });
     g.imageSmoothingEnabled = !klein;
     g.imageSmoothingQuality = "high";
     g.drawImage(c, 0, 0, k.width, k.height);
     if (teil == "tasse") k = popart(k);
-    else if (M.art != "foto" && teil != "boden" && teil != "streifen" && teil != "weltall") ohneWeiss(k);
+    else if (!klar && M.art != "foto" && teil != "boden" && teil != "streifen" && teil != "weltall") ohneWeiss(k);
     const foto = ["tasse", "auge", "weltall"].includes(teil);
     (S[n] ||= {})[teil] = foto ? k.toDataURL("image/jpeg", 0.86) : k.toDataURL("image/png");
     sichere();
@@ -146,10 +147,16 @@ const KUHNST = (() => {
   // Steht bei einem Schritt kuhnst: "herz", kommt das fertige Bild aus der Werkstatt auf die Kuh
   THEMEN.i281.kapitel.forEach((k, i) =>
     k.schritte.forEach(s => {
-      if (s.kuhnst) s.bildFertig = c => [].concat(s.kuhnst).forEach(t => {
-        const [teil, nr] = t.split(":"); // "fertig:14" legt es auf eine andere Kuh
-        haenge(+nr || i + 1, teil, c);
-      });
+      if (!s.kuhnst) return;
+      const teile = [].concat(s.kuhnst).map(t => t.split(":")); // "fertig:14" legt es auf eine andere Kuh
+      const alle = (c, klar) => teile.forEach(([teil, nr]) => haenge(+nr || i + 1, teil, c, klar));
+      s.bildFertig = c => {
+        if (s.art != "vektor") return alle(c);
+        // Vektorgrafiken noch einmal ohne weißes Blatt und ohne Skizze zeichnen, damit Weißes weiß bleibt
+        VEKTOR.leinwand(VEKTOR.innen().D, 480, { ohneVorlage: true }).then(k => alle(k, true));
+        // Das eigene Motiv geht als Vektorgrafik an Anprobe und Ausstellungstafel
+        if (teile.some(([t]) => t == "motiv" || t == "fertig")) VEKTOR.svg().then(TAFEL.motivSvg).catch(() => {});
+      };
     }),
   );
 
@@ -263,12 +270,17 @@ const KUHNST = (() => {
     an(el, G) {
       el.querySelector(".kn-ab")?.addEventListener("click", () => zug(G));
       el.querySelector(".ge-merk input")?.addEventListener("change", e => {
-        if (e.target.checked) return setTimeout(sichere);
+        if (e.target.checked)
+          return setTimeout(() => {
+            sichere();
+            TAFEL.sichere();
+          });
         try {
           localStorage.removeItem(BILDER);
         } catch (x) {
           // dann war auch nichts gespeichert
         }
+        TAFEL.vergiss();
       });
     },
 

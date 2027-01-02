@@ -21,6 +21,15 @@
     const m = svg.getScreenCTM().inverse();
     return [e.clientX * m.a + m.e, e.clientY * m.d + m.f];
   };
+  // Alle Seiten einer Stunde entstehen auf einmal. f(da) läuft bei jedem Umblättern und weiß, ob man gerade auf der Seite von el ist.
+  // So kennt ein Spiel auch, was erst in den Schritten davor entstanden ist
+  const beimBlaettern = (el, f) => {
+    const neu = () => {
+      if (!el.isConnected) return removeEventListener("folie", neu);
+      f(!el.closest(".folie")?.hidden);
+    };
+    addEventListener("folie", neu);
+  };
 
   /* ---------- Stunde 8: Flugschule ----------
      daten: { runden: [{ k: [[x, y], …] Knoten, soll: [[x, y], …] Griffe der Reihe nach, start: [[x, y], …], art: "r" oder "e" (mittlerer Knoten),
@@ -497,6 +506,7 @@
             : `<p class="kw-paar"><span>${esc(neu[0])}</span><i>+</i><span>${esc(neu[1])}</span></p><p class="kw-kniff">${esc(neu[2])}</p><p class="ziele"><button type="button" class="laden" data-ja>Behalten</button><button type="button" class="hell" data-nein>Weitermelken</button></p>`;
           k.stand(I.paare.length);
           k.melde(fertig ? "Sechs Ideen. Keine davon muss gut sein, eine genügt." : `Such dir <b>${d.behalte}</b> Ideen aus, die du zeichnen könntest.`, fertig ? "ja" : "");
+          if (!fertig) k.weiter("Mehr Wörter", sammeln);
           TAFEL.merke();
           if (fertig) gut();
         };
@@ -533,8 +543,10 @@
       "Dir fällt nichts ein? Dann zeichne eines der beiden Wörter und versteck das andere darin.",
     ],
     bau(el, d, gut, k) {
-      const I = TAFEL.d.ideen;
-      const P = I.paare?.length ? I.paare : [["deine erste Idee", "", ""], ["das Gegenteil davon", "", ""], ["nur aus Kreisen", "", ""], ["nur aus geraden Linien", "", ""], ["mit einer versteckten Zahl", "", ""], ["so einfach wie ein Verkehrsschild", "", ""]];
+      // Ohne Ideen aus der Maschine: sechs Wege, eine einzige Idee zu zeichnen
+      const SONST = ["deine erste Idee", "das Gegenteil davon", "nur aus Kreisen", "nur aus geraden Linien", "mit einer versteckten Zahl", "so einfach wie ein Verkehrsschild"].map(t => [t, "", ""]);
+      const ideen = () => (TAFEL.d.ideen.paare?.length ? TAFEL.d.ideen.paare.slice(0, 6) : SONST);
+      let P = ideen();
       const ganz = d.minuten * 60;
       let [i, rest, uhr] = [0, ganz, 0];
       const esc = t => String(t).replace(/[&<>"]/g, z => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[z]);
@@ -582,12 +594,19 @@
       };
       q("[data-vor]").onclick = vor;
       zeig();
+      beimBlaettern(el, da => {
+        if (!da) return uhr && halt(); // wer weiterblättert, hält die Uhr an
+        if (i || rest < ganz) return;
+        P = ideen();
+        q(".sp-fuss").outerHTML = k.fuss(P.length, "Papier und Stift bereit? Zeichne zu jeder Idee <b>eine</b> Skizze.");
+        zeig();
+      });
       el.loese = () => P.forEach(vor);
     },
   });
 
   /* ---------- Stunde 13: Anprobe ----------
-     Nimmt das Motiv aus der Vektorwerkstatt (KUHNST) oder eine eigene Datei */
+     Nimmt das Motiv aus der Vektorwerkstatt oder eine eigene Datei (TAFEL.motiv), sonst ein Beispiel */
   const HOODIE = "M66 34C42 40 28 62 16 114L42 122L54 90V144H146V90L158 122L184 114C172 62 158 40 134 34C122 24 78 24 66 34Z";
   const KAPUZE = "M66 34C70 14 130 14 134 34C126 50 114 58 100 62C86 58 74 50 66 34Z";
   const hoodie = (u, f, m = "motiv") =>
@@ -608,9 +627,20 @@
         ["Banner, 50 Meter entfernt", u => `<span class="kw-auf fern"><i></i><img class="motiv" src="${u}" alt=""></span>`],
       ];
       const W = ORTE.map(() => null);
-      let u = KUHNST.S[13]?.fertig || KUHNST.S[12]?.motiv || "bilder/werkstatt/beispiel-motiv.svg";
-      el.innerHTML = `<label class="dateifeld">${u.startsWith("data:") ? "Das ist dein Motiv aus der Werkstatt. Andere Datei (SVG oder PNG):" : "Noch hängt hier ein Beispiel. Lade dein Motiv als SVG oder PNG:"} <input type="file" accept=".svg,.png,image/svg+xml,image/png"></label><div class="kw-orte"></div>${k.fuss(ORTE.length, "Beurteile dein Motiv an jedem Ort.")}`;
+      let u = "";
+      el.innerHTML = `<label class="dateifeld"><span></span> <input type="file" accept=".svg,.png,image/svg+xml,image/png"></label><div class="kw-orte"></div>${k.fuss(ORTE.length, "Beurteile dein Motiv an jedem Ort.")}`;
       const q = s => el.querySelector(s);
+      // Ein neues Motiv wird auch neu beurteilt
+      const hole = () => {
+        const m = TAFEL.motiv();
+        const jetzt = m || "bilder/werkstatt/beispiel-motiv.svg";
+        if (jetzt == u) return;
+        u = jetzt;
+        W.fill(null);
+        q(".dateifeld span").textContent = m ? "Das ist dein Motiv. Andere Datei (SVG oder PNG):" : "Noch hängt hier ein Beispiel. Dein Motiv (SVG oder PNG):";
+        k.melde("Beurteile dein Motiv an jedem Ort.");
+        zeig();
+      };
       const zeig = () => {
         q(".kw-orte").innerHTML = ORTE.map(([n, f], i) => `<figure class="${W[i] == null ? "" : W[i] ? "gehts" : "gehtnicht"}"><div>${f(u)}</div><figcaption>${n}</figcaption><span role="group" aria-label="${n}"><button type="button" data-w="${i}.1" aria-pressed="${W[i] === 1}">passt</button><button type="button" data-w="${i}.0" aria-pressed="${W[i] === 0}">geht besser</button></span></figure>`).join("");
         const da = W.filter(x => x != null).length;
@@ -646,15 +676,10 @@
       q("[type=file]").onchange = e => {
         const f = e.target.files[0];
         if (!f) return;
-        TAFEL.motivAus(f).then(
-          x => {
-            u = x;
-            zeig();
-          },
-          () => k.melde("Diese Datei lässt sich nicht öffnen. Speichere dein Motiv als SVG oder PNG.", "nein"),
-        );
+        TAFEL.motivAus(f).then(hole, () => k.melde("Diese Datei lässt sich nicht öffnen. Speichere dein Motiv als SVG oder PNG.", "nein"));
       };
-      zeig();
+      hole();
+      beimBlaettern(el, da => da && hole());
       el.loese = () => ORTE.forEach((_, i) => q(`[data-w="${i}.1"]`).click());
     },
   });
@@ -736,7 +761,7 @@
           kuh.classList.add("weg");
           const ja = mein.has(wo);
           k.melde(
-            `${ja ? `<b>BINGO!</b> Feld ${wo + 1} gehört dir. Glückwunsch zu diesem wunderschönen Fladen.` : `Platsch auf Feld ${wo + 1}. Das gehörte dir nicht. Mit mehr richtigen Antworten hättest du mehr Felder.`} ${richtig >= FR.length * 0.75 ? "Du bist fit." : "Schau dir die Stunden noch einmal an, bei denen du geraten hast."}`,
+            `${ja ? `<b>BINGO!</b> Feld ${wo + 1} gehört dir. Glückwunsch zu diesem wunderschönen Fladen.` : `Platsch auf Feld ${wo + 1}. Das gehörte dir nicht. ${richtig < FR.length ? "Mit mehr richtigen Antworten hättest du mehr Felder." : "Alles richtig und trotzdem Pech: So ist Kuhfladen-Bingo."}`} ${richtig >= FR.length * 0.75 ? "Du bist fit." : "Schau dir die Stunden noch einmal an, bei denen du geraten hast."}`,
             ja ? "ja" : "",
           );
           if (richtig < FR.length * 0.5) return k.weiter("Noch einmal von vorne", neu);

@@ -12,7 +12,7 @@ const karten = (art, K) => `<div class="pq-karten ${art}">${K.map(([b, n, t]) =>
 THEMEN.i281.kapitel.push(
   // ---------- 11: Die Ideenmelkmaschine ----------
   {
-    titel: "Die Ideenmelkmaschine", bild: "bilder/informatik/i281-11.svg", figur: F + "genia.svg", info: "Projekt, Teil 1: Ideen und Skizzen",
+    titel: "Die Ideenmelk\u00ADmaschine", bild: "bilder/informatik/i281-11.svg", figur: F + "genia.svg", info: "Projekt, Teil 1: Ideen und Skizzen",
     material: "Computer oder Tablet, Papier und Stift",
     start: "Bald habt ihr euren Abschluss. Und was kommt auf den Hoodie? „Bitte kein Faultier mit Doktorhut“, sagt Graf Ik. „Davon habe ich schon neun.“ Genia L. krempelt die Ärmel hoch und holt ihre Maschine.",
     schritte: [
@@ -50,7 +50,7 @@ THEMEN.i281.kapitel.push(
           "Der Kritzel-Test: Schau ein Motiv fünf Sekunden an, drehe dich um und zeichne es. Klappt das, ist es einfach und einprägsam.",
         ],
       },
-      { art: "spiel", titel: "Genias Ideenmelkmaschine", min: 7, wort: "Sammle", figur: " ", info: "Zwei Dinge, die nicht zusammengehören, ergeben oft die beste Idee.", name: "kuh-ideen",
+      { art: "spiel", titel: "Genias Ideenmelk\u00ADmaschine", min: 7, wort: "Sammle", figur: " ", info: "Zwei Dinge, die nicht zusammengehören, ergeben oft die beste Idee.", name: "kuh-ideen",
         daten: {
           wenigstens: 8, behalte: 6,
           spalten: [

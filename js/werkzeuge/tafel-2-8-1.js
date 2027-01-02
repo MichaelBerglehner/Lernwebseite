@@ -8,7 +8,9 @@
 
    TAFEL.d              die Daten, Aufbau siehe leer()
    TAFEL.merke()        nach jeder Änderung aufrufen
-   TAFEL.motivAus(f)    liest eine SVG- oder PNG-Datei, das Ergebnis ist eine Adresse für <img>. Das Motiv kommt auch auf die Kühe
+   TAFEL.motivAus(f)    liest eine SVG- oder PNG-Datei und legt das Motiv auch auf die Kühe
+   TAFEL.motivSvg(t)    dasselbe mit dem Text einer SVG-Datei, so kommt das Motiv direkt aus der Vektorwerkstatt (js/geschichten/kuhnst.js)
+   TAFEL.motiv()        Adresse des Motivs für <img> oder ""
 
    In den Inhalten: { art: "spiel", name: "kuh-tafel", daten: { teil: "wahl" } }. Die Teile stehen unten bei TEILE. */
 const TAFEL = (() => {
@@ -90,20 +92,32 @@ const TAFEL = (() => {
     const [w, h] = [b.naturalWidth || 600, b.naturalHeight || 600];
     const m = 420 / Math.max(w, h);
     const c = KUHNST.leinwand(w * m, h * m);
-    c.getContext("2d").drawImage(b, 0, 0, c.width, c.height);
-    KUHNST.haenge(13, "fertig", c);
-    KUHNST.haenge(14, "fertig", c);
+    const g = c.getContext("2d", { willReadFrequently: true });
+    g.drawImage(b, 0, 0, c.width, c.height);
+    const klar = g.getImageData(0, 0, 1, 1).data[3] < 40; // Die Ecke ist durchsichtig, also auch der Hintergrund
+    KUHNST.haenge(13, "fertig", c, klar);
+    KUHNST.haenge(14, "fertig", c, klar);
   };
+  // Ausgeblendete Ebenen und die Skizze (Vorlage) gehören nicht zum Motiv
+  function motivSvg(t) {
+    const x = new DOMParser().parseFromString(t, "image/svg+xml");
+    if (x.querySelector("parsererror") || x.documentElement.nodeName != "svg") throw new Error("kein SVG");
+    x.querySelectorAll('[data-vor="1"], g[style*="display:none"], script').forEach(g => g.remove());
+    d.motiv = "data:image/svg+xml;base64," + btoa(unescape(encodeURIComponent(new XMLSerializer().serializeToString(x))));
+    merke();
+  }
   async function motivAus(f) {
     if (f.size > 6e6) throw new Error("zu groß");
-    let u = await lies(f, "readAsDataURL");
-    // Manche Geräte nennen SVG-Dateien „application/octet-stream“
-    if (/\.svg$/i.test(f.name)) u = u.replace(/^data:[^;]*;/, "data:image/svg+xml;");
-    if (!/^data:image\/(svg\+xml|png|jpeg);/.test(u)) throw new Error("falsche Art");
-    await aufKuh(u);
-    d.motiv = u;
-    merke();
-    return u;
+    // Manche Geräte nennen SVG-Dateien „application/octet-stream“, deshalb zählt die Endung
+    if (/\.svg$/i.test(f.name) || f.type == "image/svg+xml") motivSvg(await lies(f, "readAsText"));
+    else {
+      const u = await lies(f, "readAsDataURL");
+      if (!/^data:image\/(png|jpeg);/.test(u)) throw new Error("falsche Art");
+      await bildAus(u);
+      d.motiv = u;
+      merke();
+    }
+    await aufKuh(d.motiv);
   }
   const motiv = () => d.motiv || KUHNST.S[13]?.fertig || KUHNST.S[12]?.motiv || "";
 
@@ -259,7 +273,7 @@ const TAFEL = (() => {
       el.onchange = e => {
         const f = e.target.files?.[0];
         if (!f) return;
-        if ("motiv" in e.target.dataset) motivAus(f).then(zeig, () => k.melde("Diese Datei lässt sich nicht öffnen. Speichere dein Motiv als SVG oder PNG.", "nein"));
+        if ("motiv" in e.target.dataset) motivAus(f).then(() => zeig(), () => k.melde("Diese Datei lässt sich nicht öffnen. Speichere dein Motiv als SVG oder PNG.", "nein"));
         if ("laden" in e.target.dataset) oeffnen(f).then(baue, () => k.melde("Das ist keine Ausstellungstafel. Gesucht ist die Datei, die du hier gespeichert hast.", "nein"));
       };
       el.onclick = e => {
@@ -286,6 +300,12 @@ const TAFEL = (() => {
         }
       };
       baue();
+      // Alle Seiten einer Stunde entstehen auf einmal: beim Aufschlagen neu zeichnen, falls sich davor etwas geändert hat
+      const neu = () => {
+        if (!el.isConnected) return removeEventListener("folie", neu);
+        if (x.teil == "tafel" && !el.closest(".folie")?.hidden) zeig();
+      };
+      addEventListener("folie", neu);
       el.loese = async () => {
         Object.assign(d, {
           titel: "Endlich Weide",
@@ -308,5 +328,5 @@ const TAFEL = (() => {
     },
   });
 
-  return { d, merke, motivAus, motiv, seite, oeffnen, vergiss, sichere, innen };
+  return { d, merke, motivAus, motivSvg, motiv, seite, oeffnen, vergiss, sichere };
 })();
