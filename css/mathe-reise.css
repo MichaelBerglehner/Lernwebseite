@@ -249,6 +249,7 @@
 
 .mr-stunden span {
   font-size: 14.5px;
+  hyphens: auto;
 }
 
 .mr-stunden.kurz {

@@ -13,6 +13,7 @@ Mit diesen Programmen hat Claude die Bilder, Arbeitsblätter, Excel-Dateien und 
 | `mathe-figuren.py` | Die Crew in Mathematik, Klasse 5 und 6: Alba Tross, Deka und Ham Ster in je vier Haltungen |
 | `mathe-bilder-5.py` | Mathematik, Klasse 5: Seekarte, Kutter, Muscheln, Beutel, Kisten und die Bilder der Kacheln. Braucht `mathe-figuren.py` als Baukasten. Mit Namen dahinter nur diese Bilder. |
 | `mathe-bilder-8.py` | Mathematik, Klasse 8, „Dreiecke und Vierecke“: die vierzehn Teile der Bühne, die Bilder der Kacheln und die Dinge neben den Sprechblasen. Mit Namen dahinter nur diese Bilder |
+| `mathe-bilder-8-terme.py` | Mathematik, Klasse 8, „Terme und Gleichungen“: der Pausenhof in Teilen, die Bilder der Kacheln und die Dinge neben den Sprechblasen. Braucht `mathe-bilder-8.py` als Baukasten |
 | `bilder-mathe-jahrgangsstufentest.py` | Bilder zum Jahrgangsstufentest: Kachel in Klasse 8 und Bilder der Themen |
 | `training-it….py` | IT-Training mit Zeichnungen |
 | `bilder-….py` | Bilder der Kacheln und Zeichnungen |

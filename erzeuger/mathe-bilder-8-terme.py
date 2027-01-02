@@ -337,8 +337,8 @@ def _():
     s = f'<rect width="780" height="526" fill="{PFLASTER}"/>'
     for j in range(2):
         for i in range(3):
-            s += platte(196 + i * 146, 226 + j * 106, 142, 102, XY, "xy", 40)
-    return s + mass(198, 470, 626, 470, "3x", 44, 34) + mass(160, 228, 160, 432, "2y", 44, 40)
+            s += platte(196 + i * 146, 200 + j * 106, 142, 102, XY, "xy", 40)
+    return s + mass(198, 438, 626, 438, "3x", 44, 34) + mass(160, 202, 160, 406, "2y", 44, 40)
 
 
 @kachel(3)
@@ -347,7 +347,7 @@ def _():
     z = r(190, 176, 400, 420, HOLZ, 6, 14) + r(216, 208, 348, 400, "#fff", 5, 5) + r(320, 156, 140, 44, STAHL, 5, 12)
     z += txt(390, 282, "5x + 2 · 3x", 46) + txt(390, 352, "= 5x + 6x", 46) + txt(390, 422, "= 11x", 46, "#1b7a3d")
     s += Gr("rotate(-4 390 380)", z + haken(516, 404, 1.3))
-    return s + Gr("translate(668 300) rotate(18)", r(-15, -86, 30, 150, ORANGE, 5, 3) + P("M-15 64L0 98L15 64Z", "#f7dcb4", 5) + r(-15, -104, 30, 22, "#f7a8b8", 5, 6))
+    return s + Gr("translate(646 300) rotate(18)", r(-15, -86, 30, 150, ORANGE, 5, 3) + P("M-15 64L0 98L15 64Z", "#f7dcb4", 5) + r(-15, -104, 30, 22, "#f7a8b8", 5, 6))
 
 
 @kachel(4)
@@ -359,10 +359,10 @@ def _():
 
 @kachel(5)
 def _():
-    s = boden(WIESE, 210)
-    s += platte(110, 246, 330, 190, "#8fce7a", sw=6) + platte(440, 246, 230, 190, "#f6c8d4", sw=6)
-    s += "".join(kraut(168 + i * 74, 344 + 76 * j, 1.5) for i in range(4) for j in range(2)) + "".join(blume(486 + i * 70, 350 + 76 * j, (ROT, ORANGE, LILA)[(i + j) % 3], 1.5) for i in range(3) for j in range(2))
-    return s + mass(112, 470, 436, 470, "b", 42, 30) + mass(444, 470, 668, 470, "c", 42, 30) + mass(78, 250, 78, 432, "a", 42, 32)
+    s = boden(WIESE, 190)
+    s += platte(110, 220, 330, 190, "#8fce7a", sw=6) + platte(440, 220, 230, 190, "#f6c8d4", sw=6)
+    s += "".join(kraut(168 + i * 74, 318 + 76 * j, 1.5) for i in range(4) for j in range(2)) + "".join(blume(486 + i * 70, 324 + 76 * j, (ROT, ORANGE, LILA)[(i + j) % 3], 1.5) for i in range(3) for j in range(2))
+    return s + mass(112, 440, 436, 440, "b", 42, 30) + mass(444, 440, 668, 440, "c", 42, 30) + mass(78, 224, 78, 406, "a", 42, 32)
 
 
 @kachel(6)
@@ -387,7 +387,7 @@ def _():
 def _():
     s = boden(WIESE, 190) + platte(256, 196, 190, 190, XX, "a²", 52, 6) + platte(446, 196, 90, 190, X, "ab", 36, 6) + platte(256, 386, 190, 90, X, "ab", 36, 6) + platte(446, 386, 90, 90, EINS, "b²", 36, 6)
     s += txt(228, 306, "a", 42) + txt(228, 444, "b", 42)
-    return s + txt(648, 352, "(a + b)²", 46) + an(118, 430, 1, ci(0, 0, 44, ORANGE, 6) + L("M-44 0H44M0 -44V44M-32 -30Q-8 0 -32 30M32 -30Q8 0 32 30", 4.4))
+    return s + txt(634, 352, "(a + b)²", 42) + an(118, 430, 1, ci(0, 0, 44, ORANGE, 6) + L("M-44 0H44M0 -44V44M-32 -30Q-8 0 -32 30M32 -30Q8 0 32 30", 4.4))
 
 
 @kachel(9)
@@ -398,10 +398,10 @@ def _():
         for i in range(5):
             if i < 3 and j < 3 or (i, j) == (4, 4):
                 continue
-            s += platte(236 + i * u, 220 + j * u, u, u, EINS if i > 2 and j > 2 else X, "", sw=5)
-    s += platte(236, 220, 3 * u, 3 * u, XX, "x²", 46, 6)
-    s += f'<rect x="{236 + 4 * u}" y="{220 + 4 * u}" width="{u}" height="{u}" fill="none" stroke="#fff" stroke-width="5" stroke-dasharray="9 8"/>'
-    return s + Gr("rotate(16 560 420)", platte(538, 384, u, u, EINS, "", sw=5)) + L("M532 430Q510 440 488 430", 5, "#fff") + L("M500 420L486 430L500 441", 5, "#fff") + txt(624, 312, "(x + 2)²", 44, "#fff")
+            s += platte(150 + i * u, 220 + j * u, u, u, EINS if i > 2 and j > 2 else X, "", sw=5)
+    s += platte(150, 220, 3 * u, 3 * u, XX, "x²", 46, 6)
+    s += f'<rect x="{150 + 4 * u}" y="{220 + 4 * u}" width="{u}" height="{u}" fill="none" stroke="#fff" stroke-width="5" stroke-dasharray="9 8"/>'
+    return s + Gr("rotate(16 474 420)", platte(452, 384, u, u, EINS, "", sw=5)) + L("M446 430Q424 440 402 430", 5, "#fff") + L("M414 420L400 430L414 441", 5, "#fff") + txt(530, 312, "(x + 2)²", 44, "#fff")
 
 
 @kachel(10)

@@ -126,6 +126,7 @@ Die Seiten selbst liegen hier oben:
 | Hefteinträge und Aufgaben in Mathematik | [`inhalte/mathe/`](inhalte/mathe), eine Datei je Klasse |
 | Alle Stunden zu „Natürliche Zahlen“ in Klasse 5, Inseln und Crew | [`inhalte/mathe/klasse-5-natuerliche-zahlen.js`](inhalte/mathe/klasse-5-natuerliche-zahlen.js) |
 | Alle Stunden zu „Dreiecke und Vierecke“ in Klasse 8 II/III | [`inhalte/mathe/klasse-8-dreiecke-vierecke.js`](inhalte/mathe/klasse-8-dreiecke-vierecke.js) |
+| Alle Stunden zu „Terme und Gleichungen“ in Klasse 8 II/III | [`inhalte/mathe/klasse-8-terme-gleichungen.js`](inhalte/mathe/klasse-8-terme-gleichungen.js) |
 | Übungen mit drei Stufen in Mathematik | [`js/mathe/`](js/mathe): `uebungen-5-nat.js`, eine Datei je Lernbereich |
 | Welcher Lernbereich kommt in welcher Klasse? | [`inhalte/mathe/klassen.js`](inhalte/mathe/klassen.js) |
 | Jahrgangsstufentest in Klasse 8: Termin, neuer Test, Erklärungen | [`inhalte/mathe/jahrgangsstufentest-8/tests.js`](inhalte/mathe/jahrgangsstufentest-8/tests.js) |

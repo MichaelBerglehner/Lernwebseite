@@ -2,7 +2,7 @@
 
 | Ordner oder Datei | Inhalt |
 | --- | --- |
-| `mathe/` | Bilder der Kacheln in Mathematik. `nat-6.svg` gehört zu „Natürliche Zahlen“, Kachel 6. Dazu die Seekarte (`karte.svg`), der Kutter „Plusminus“ (`schiff.svg`) und im Ordner `figuren/` die Crew: Alba Tross, Deka und Ham Ster. `zaehlwerk.jpg` und `zaehlwerk-teile.jpg` zeigen das Zählwerk aus dem 3D-Drucker. |
+| `mathe/` | Bilder der Kacheln in Mathematik. `nat-6.svg` gehört zu „Natürliche Zahlen“, Kachel 6. Dazu die Seekarte (`karte.svg`), der Kutter „Plusminus“ (`schiff.svg`) und im Ordner `figuren/` die Crew: Alba Tross, Deka und Ham Ster. `zaehlwerk.jpg` und `zaehlwerk-teile.jpg` zeigen das Zählwerk aus dem 3D-Drucker. Klasse 8: `buehne/` gehört zu „Dreiecke und Vierecke“, `pausenhof/` zu „Terme und Gleichungen“, mit den Teilen der Übersicht (`teil-….svg`) und den Bildern der Kacheln. |
 | `informatik/` | Bilder der Kacheln und Zeichnungen in Informatik. `i14-3.svg` gehört zu Modul 1.4, Kachel 3. |
 | `pruefung/` | Titelbilder (`k-…`) und Zeichnungen im Prüfungstraining |
 | `spiele/` | Bilder der Lernspiele und das Eichhörnchen |

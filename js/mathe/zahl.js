@@ -102,7 +102,7 @@ const MZ = (() => {
   const GLIED =
     "(?:\\d[\\d\u00a0]*(?:,\\d+)?[a-zα-ω]{0,2}|[a-zα-ω]{1,2})(?:[¹²³⁴-⁹]|\ue000\\d+\ue001|[)\\]}])*";
   const TEIL = `[([{]*${GLIED}(?:[([{]+${GLIED})*`;
-  const TERME = new RegExp(`(?<![\\wäöüßÄÖÜ,])−?${TEIL}(?: [+−·:] ${TEIL})+(?![\\wäöüß])`, "g");
+  const TERME = new RegExp(`(^|[^\\wäöüßÄÖÜ,])(−?${TEIL}(?: [+−·:] ${TEIL})+)(?![\\wäöüß])`, "g");
   const fest = (t, bis = 12) =>
     String(t)
       .replace(/<sup>(\d+)<\/sup>/g, "\ue000$1\ue001")
@@ -114,10 +114,13 @@ const MZ = (() => {
               .replace(RECHNUNG, r =>
                 r.replace(/[\ue000\ue001]/g, "").length <= bis ? r.replace(/ /g, "\u00a0") : r,
               )
-              .replace(TERME, r =>
-                /[a-zα-ω]/.test(r) && r.replace(/[\ue000\ue001]/g, "").length <= bis + 4
-                  ? r.replace(/ /g, "\u00a0")
-                  : r,
+              .replace(
+                TERME,
+                (_, vor, r) =>
+                  vor +
+                  (/[a-zα-ω]/.test(r) && r.replace(/[\ue000\ue001]/g, "").length <= bis + 4
+                    ? r.replace(/ /g, "\u00a0")
+                    : r),
               )
               .replace(/([\d\ue001]) (?=(?:€|km|cm|dm|mm|m|kg|g|l|Uhr)(?![\wäöü]))/g, "$1\u00a0")
               .replace(

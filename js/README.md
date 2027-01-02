@@ -155,7 +155,8 @@ Pythia versteht echtes Python, aber ohne Installation und ohne Internet: Alles h
 | `videofenster.js` | Fenster mit einem oder mehreren Videos. YouTube wird erst nach einem Klick geladen, „Zurück“ schließt das Fenster |
 | `reise.js` | die Seekarte über den Kacheln: Inseln, Schiff, Sterne, ein Knopf für jede Stunde, Merken im Browser. Geht auch ohne Seekarte, mit eigenem Bild und Gruppen von Kacheln |
 | `laden.js` | holt die Dateien eines großen Lernbereichs erst, wenn ihn jemand öffnet. `PAKETE` sagt, welche das sind |
-| `buehne.js` | Übersicht zu „Dreiecke und Vierecke“ in Klasse 8: eine Bühne aus vierzehn Teilen, die mit den Sternen wächst. Dazu die Bilder neben den Sprechblasen |
+| `bauplan.js` | Übersicht eines Lernbereichs in Klasse 8: ein Bild aus lauter Teilen, das mit den Sternen wächst. Zu jeder Kachel gehört ein Teil. Dazu die Bilder neben den Sprechblasen |
+| `buehne.js`, `pausenhof.js` | die Angaben dazu: Bühne für „Dreiecke und Vierecke“, Pausenhof für „Terme und Gleichungen“. Namen der Teile, Reihenfolge, Abschnitte, Texte |
 | `geo.js` | ebene Geometrie: rechnet Dreiecke und Vierecke aus beliebigen Stücken aus, Schnittpunkte, Spiegelbilder, welche besonderen Vierecke eine Figur ist, und zeichnet Figuren mit Maßen und Winkeln. Kommt beim Rechnen ohne Webseite aus |
 | `brett.js` | Zeichenbrett zum Konstruieren: Maß antippen, Punkt antippen, und der Kreis oder Schenkel entsteht. Für Vierecke gibt es dazu Parallele, Spiegeln, Lot, halben Winkel und Strecken zu einem Hilfspunkt. Schreibt die Konstruktionsbeschreibung mit und sagt, warum ein Schritt nicht passt |
 | `gitter.js` | Figur im Koordinatensystem. Als Antwortfeld zieht man Ecken auf ganze Zahlen, zum Beispiel bis ein Parallelogramm entsteht |
@@ -163,10 +164,16 @@ Pythia versteht echtes Python, aber ohne Installation und ohne Internet: Alles h
 | `werkbank.js` | Handgriffe, die viele Werkstätten in Geometrie brauchen: Aufbau mit Zeichnung und Knöpfen, erst vermuten, dann nachsehen, Stangen und Gelenke zeichnen |
 | `uebungen-8-dreiecke.js`, `uebungen-8-vierecke.js` | die Übungen zu „Dreiecke und Vierecke“ in Klasse 8, von der Dreiecksungleichung bis zum Maßstab und von der Winkelsumme im Viereck bis zum Haus der Vierecke |
 | `entdecken-8-dreiecke.js`, `entdecken-8-vierecke.js` | die Werkstätten dazu: Stangen zusammenbauen, Stehleiter, Schablone, Funkgerät, Kamerakran, Scheinwerfer und das Seil am schiefen Mast, danach wackliger Rahmen, Rampe, Lautsprecherbox, Drache, Hebebühne, Bühnenplan und zwei Latten über Kreuz |
+| `term.js` | rechnet mit Termen: lesen, zusammenfassen, ausmultiplizieren, zerlegen, zwei Terme vergleichen, sagen, was noch nicht fertig ist. Alles als Brüche, ohne Rundungsfehler. Kommt ohne Webseite aus |
+| `term-felder.js` | Antwortfelder für Terme mit eigenen Tasten für x, Hochzahlen und Rechenzeichen: ein Term, Zeile für Zeile wie im Heft, Lücken in einer Formel |
+| `platten.js` | zeichnet Terme als Flächen aus Platten x², Streifen x und Einern, dazu das Malkreuz |
+| `uebungen-8-terme.js`, `entdecken-8-terme.js` | Übungen und Werkstätten zu „Terme und Gleichungen“ in Klasse 8: vom Zusammenfassen über Klammern und Ausklammern bis zu den binomischen Formeln |
 
 **Mehrere Stunden in einer Kachel:** In den Inhalten statt `schritte` eine Liste `stunden: [{ titel, start, material, lehrer, schritte }, ...]` angeben. Jede Stunde bekommt einen Knopf auf der Kachel und eine eigene Adresse, zum Beispiel `mathe.html#5-nat-6-2`. Das geht auch mit zehn Stunden.
 
 **Großer Lernbereich, eigene Dateien:** In `laden.js` bei `PAKETE` das Kürzel mit seinen Dateien eintragen, die Inhalte zuletzt. Bis sie geladen sind, und wenn das nicht klappt, zeigt die Seite den kurzen Inhalt aus `klasse-….js`.
+
+**Terme:** Terme stehen überall so da, wie man sie liest: `4x² − 12xy + 9y²`, Hochzahlen als ², ³, ⁴. Eine Aufgabe zum Eintippen heißt `{ f: "Multipliziere aus.", b: "3 · (x + 2)", art: "term", a: "3x + 6" }`. Die Reihenfolge der Glieder ist egal. Stimmt ein Term, ist aber noch nicht fertig, sagt die Seite das und zählt keinen Fehler. Bei `x` stehen typische Fehler mit ihrem Tipp, verglichen wird der Wert. Mehr dazu oben in `term-felder.js`.
 
 **Konstruieren:** Eine Aufgabe auf dem Zeichenbrett heißt `{ art: "brett", brett: { stuecke: { c: 6, α: 50, b: 4 } } }`. Mehr braucht es bei Dreiecken nicht. Ein Viereck bekommt dazu `vier: true`. Dort ist a = AB, b = BC, c = CD, d = DA, e = AC und f = BD. Reichen Kreise und Winkel nicht, stehen unter `dazu` weitere Werkzeuge, zum Beispiel `{ k: "p", art: "parallel", text: "c ∥ a", zu: "AB", neu: "CD" }`. Alles andere steht oben in `brett.js`. Ein fertiges Bild für den Hefteintrag liefert `BRETT.bildchen(...)`.
 
