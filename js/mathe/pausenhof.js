@@ -27,7 +27,8 @@ const PAUSENHOF = () =>
       ["Kiosk", "der"],
       ["Einweihung", "die"],
     ],
-    stapel: [6, 13, 3, 7, 8, 12, 16, 10, 2, 11, 5, 1, 9, 4, 15, 14, 17],
+    stapel: [6, 12, 3, 7, 8, 10, 2, 11, 5, 1, 9, 4, 13, 16, 14, 15, 17],
+    masse: "1200 / 560",
     abschnitte: [
       ["Terme", "Zusammenfassen, Klammern auflösen, ausmultiplizieren und ausklammern", 1],
       [

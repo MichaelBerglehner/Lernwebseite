@@ -2142,6 +2142,13 @@
           },
           {
             art: "training",
+            was: "t8-einfach",
+            titel: "Gleichungen aus Klasse 7",
+            zusatz: "Zum Auffrischen",
+            info: STERNE,
+          },
+          {
+            art: "training",
             was: "t8-menge",
             titel: "Eine, keine oder jede Zahl?",
             ...schnell,

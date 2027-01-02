@@ -258,6 +258,31 @@
   background: #ffe98a;
 }
 
+/* Beispiel hinter dem Hilfe-Knopf, in der schmalen Spalte links */
+.tippfeld .mt-gl {
+  gap: 1px 4px;
+  font-size: 0.82em;
+  line-height: 1.35;
+}
+.tippfeld .mt-menge {
+  margin-top: 2px;
+}
+.tippfeld .mt-op {
+  padding-left: 4px;
+}
+.tippfeld .mt-gross {
+  font-size: 1.1em;
+}
+.tippfeld .mt-schritte {
+  gap: 2px;
+  font-size: 1em;
+}
+.mt-da {
+  padding: 0 4px;
+  border-radius: 5px;
+  background: #d8f5cf;
+}
+
 /* ---------- Extremwert: Minimum oder Maximum ---------- */
 .mt-art {
   display: flex;

@@ -3,7 +3,7 @@
 .mb-bild {
   position: relative;
   overflow: hidden;
-  aspect-ratio: 1200 / 470;
+  aspect-ratio: var(--masse, 1200 / 470);
   border-bottom: 3px solid var(--ink);
   background: #5b6aa3;
 }

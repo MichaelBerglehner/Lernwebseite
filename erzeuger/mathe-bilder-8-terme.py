@@ -4,8 +4,8 @@ Aufruf im Ordner der Webseite: python3 erzeuger/mathe-bilder-8-terme.py         
                                python3 erzeuger/mathe-bilder-8-terme.py helm te-1      nur diese Bilder
 
 Ergebnis: bilder/mathe/pausenhof/*.svg
-Kleine Bilder neben den Sprechblasen: helm, licht, plan, richtig, konfetti. Titelbilder der Kacheln: te-1 bis te-10.
-Teile der Übersicht: teil-0 (der leere Hof) und teil-1 bis teil-10, für jede Kachel einer. Alle sind gleich groß.
+Kleine Bilder neben den Sprechblasen: helm, licht, plan, richtig, konfetti. Titelbilder der Kacheln: te-1 bis te-17.
+Teile der Übersicht: teil-0 (der leere Hof) und teil-1 bis teil-17, für jede Kachel einer. Alle sind gleich groß.
 Das Bild des ganzen Lernbereichs heißt ter8b und liegt eine Ebene höher: bilder/mathe/ter8b.svg
 Die Platten haben dieselben Farben wie in css/mathe-term.css. Die Überschrift einer Kachel verdeckt den oberen Teil des
 Bildes, Wichtiges steht deshalb unten. Kurze Namen (P, L, ci …): siehe mathe-figuren.py und mathe-bilder-8.py.
@@ -42,8 +42,8 @@ def bild(name, b, h):
 
 
 def teil(n):
-    """Ein Stück vom Hof für die Übersicht, alle haben dieselbe Zeichenfläche 1200 x 470"""
-    return bild(f"teil-{n}", 1200, 470)
+    """Ein Stück vom Hof für die Übersicht, alle haben dieselbe Zeichenfläche 1200 x 560"""
+    return bild(f"teil-{n}", 1200, 560)
 
 
 def kachel(n):
@@ -91,6 +91,12 @@ def bank(x, y, k=1.0):
     s = L("M-42 0V-26M42 0V-26", 8) + L("M-42 0V-26M42 0V-26", 3.4, STAHL_D) + L("M-40 -26L-46 -58M40 -26L46 -58", 7)
     s += r(-56, -60, 112, 10, HOLZ, 3.4, 3) + r(-55, -46, 110, 10, HOLZ, 3.4, 3) + r(-58, -30, 116, 11, HOLZ, 3.6, 3)
     return an(x, y, k, s)
+
+
+def brezel():
+    """Breze, der Punkt ist unten in der Mitte"""
+    d = "M0 -18C-16 -52 -52 -50 -46 -24C-42 -4 -14 2 16 -40M0 -18C16 -52 52 -50 46 -24C42 -4 14 2 -16 -40"
+    return L(d, 21) + L(d, 12, "#b06a2c") + L("M-38 -38l5 4M38 -38l-5 4M-30 -12l5 -3M30 -12l-5 -3", 4, "#fff6e0")
 
 
 def rad(x, y, f, k=1.0):
@@ -166,7 +172,7 @@ def frauenkirche(x, y, k=1.0, f="#9fb9c9"):
 
 @teil(0)
 def _():
-    s = '<rect width="1200" height="470" fill="#c6e9f8"/><rect y="150" width="1200" height="160" fill="#dff3fa"/>'
+    s = '<rect width="1200" height="560" fill="#c6e9f8"/><rect y="150" width="1200" height="160" fill="#dff3fa"/>'
     s += ci(1110, 62, 34, "#ffe27a", 0) + wolke(420, 92, 1.1) + wolke(760, 70, 0.9) + wolke(960, 124, 0.7)
     # Stadt und Bäume weit hinten
     s += "".join(fl(f"M{x} 300V{y}H{x + b}V300Z", f) for x, y, b, f in ((560, 226, 60, "#b9cdd8"), (626, 214, 44, "#adc4d1"), (830, 222, 70, "#b9cdd8"), (906, 208, 50, "#adc4d1"), (1010, 220, 80, "#b9cdd8"), (1096, 206, 110, "#adc4d1")))
@@ -185,15 +191,15 @@ def _():
     s += r(356, 190, 92, 110, "#7fb8d6", 4.4, 2) + L("M402 192V298", 3.6) + L("M392 246V262M412 246V262", 5) + P("M344 190L352 172H452L460 190Z", ROT, 4)
     s += "".join(r(x, 244, 40, 34, "#cfeaf6", 3.4, 2) for x in (14, 71, 128, 185, 242, 299))
     # Boden: Pflaster links, Wiese rechts
-    s += P("M-10 298H1210V480H-10Z", PFLASTER, 4.4)
-    for y in (322, 352, 392, 438):
+    s += P("M-10 298H1210V570H-10Z", PFLASTER, 4.4)
+    for y in (322, 352, 392, 438, 492, 550):
         s += L(f"M0 {y}H1200", 2.4, FUGE)
-    for i in range(-6, 34):
-        s += L(f"M{i * 44 + 100} 300L{i * 62 - 130} 470", 2.4, FUGE)
-    s += P("M632 298H1210V480H1180Q1020 440 820 452Q700 452 690 400Q686 340 632 298Z", WIESE, 4)
+    for i in range(-6, 40):
+        s += L(f"M{i * 44 + 100} 300L{i * 71.5 - 252} 560", 2.4, FUGE)
+    s += P("M632 298H1210V570H566Q580 510 640 490Q704 470 690 400Q686 340 632 298Z", WIESE, 4)
     z = random.Random(4)
-    for _i in range(34):
-        x, y = z.randint(730, 1190), z.randint(312, 440)
+    for _i in range(52):
+        x, y = z.randint(730, 1190), z.randint(312, 552)
         s += L(f"M{x - 4} {y}l-2 -7M{x} {y}v-9M{x + 4} {y}l2 -7", 2.2, WIESE_D)
     return s
 
@@ -237,7 +243,7 @@ def _():
 
 @teil(4)
 def _():
-    return bank(724, 340, 0.84) + bank(900, 328, 0.84)
+    return bank(724, 340, 0.84) + bank(950, 328, 0.84)
 
 
 @teil(5)
@@ -300,6 +306,94 @@ def _():
     s = "".join(L(f"M{x} {y}V{z}", 11) + L(f"M{x} {y}V{z}", 5, STAHL) for x, y, z in ((322, 352, 196), (628, 346, 176)))
     s += P("M322 198Q470 226 628 178Q588 214 566 262Q452 226 322 198Z", "#ff9a2e", 4.4) + fl("M330 201Q470 228 618 184Q600 196 588 214Q460 232 330 201Z", "#ffc266")
     return s + L("M566 262L584 330", 3.6) + P("M576 332H592L588 320H580Z", "#3b4754", 3.4)
+
+
+@teil(11)
+def _():
+    """Springbrunnen"""
+    s = P("M684 428C684 458 792 458 792 428Z", "#c3ccd2", 4.4) + ell(738, 428, 54, 15, "#c3ccd2", 4.4) + ell(738, 428, 43, 10, "#8fd0f2", 3.4)
+    s += P("M729 426V392H747V426Z", "#c3ccd2", 4) + ell(738, 391, 21, 7, "#c3ccd2", 4)
+    for a in (-1, 1):
+        for b, h in ((34, 62), (19, 50)):
+            d = f"M{738 + 3 * a} 388Q{738 + b * 0.55 * a} {388 - h} {738 + b * a} 424"
+            s += L(d, 6.4) + L(d, 3, "#7cc8f0")
+    return s + L("M738 388V348", 6.4) + L("M738 388V348", 3, "#7cc8f0") + ci(738, 342, 4, "#7cc8f0", 2.4)
+
+
+@teil(12)
+def _():
+    """Kletterwand"""
+    s = P("M782 326L796 310H890L904 326V338H782Z", "#4b8dbf", 4.2) + L("M782 326H904", 3)
+    s += P("M802 318V158L820 140H866L884 162V318Z", "#eec48a", 4.6) + L("M843 142V316M804 226H882", 2.4, "#c99a5c")
+    z = random.Random(7)
+    F = [ROT, BLAU, GRUEN, GELB, LILA]
+    for i, (x, y) in enumerate(((818, 300), (852, 292), (872, 268), (830, 262), (814, 236), (858, 240), (838, 212), (870, 204), (818, 188), (852, 176), (836, 158))):
+        s += Gr(f"translate({x} {y}) rotate({z.randint(-40, 40)})", P("M-7 3Q-8 -5 0 -5Q9 -5 7 3Q0 7 -7 3Z", F[i % 5], 2.8))
+    return s + L("M866 140V122", 4) + P("M866 122L888 129L866 136Z", ROT, 3.2)
+
+
+@teil(13)
+def _():
+    """Schulgarten mit Zaun"""
+    f = flaeche(34, 262, 54, 242, 546, 480)
+    s = viereck(f, 0, 1, 0, 1, ERDE, 4) + "".join(L(f"M{f(0.03, v)[0]:.0f} {f(0, v)[1]:.0f}H{f(0.97, v)[0]:.0f}", 3, "#7d5433") for v in (0.34, 0.68))
+    zaun = lambda x0, x1, y, k: "".join(P(f"M{x} {y}V{y - 22 * k:.0f}L{x + 4.5 * k:.1f} {y - 28 * k:.0f}L{x + 9 * k:.1f} {y - 22 * k:.0f}V{y}Z", HOLZ, 2.8) for x in range(x0, x1, round(17 * k))) + "".join(L(f"M{x0 - 3} {y - d * k:.0f}H{x1 + 3}", 3, HOLZ_D) for d in (8, 17))
+    s = zaun(52, 242, 482, 0.8) + s
+    for i in range(6):
+        x, y = f(0.1 + i * 0.16, 0.74)
+        s += kraut(round(x), round(y), 0.5, (BLATT, "#7cc36a")[i % 2])
+    for i in range(5):
+        x, y = f(0.14 + i * 0.18, 0.42)
+        s += ci(round(x), round(y) - 8, 9, ORANGE, 3) + L(f"M{x:.0f} {y - 16:.0f}q3 -6 8 -6M{x:.0f} {y - 16:.0f}V{y:.0f}", 2.4, "#3f8a3a")
+    for i in range(6):
+        x, y = f(0.09 + i * 0.165, 0.1)
+        s += blume(round(x), round(y), GELB, 0.72, "#7a4d22")
+    return s + zaun(36, 262, 554, 1)
+
+
+@teil(14)
+def _():
+    """Wippe"""
+    s = P("M700 498L676 548H724Z", STAHL_D, 4.4) + L("M652 549H748", 5)
+    b = r(-98, -7, 196, 12, GELB, 4.2, 6)
+    for a, f in ((-1, ROT), (1, BLAU)):
+        b += r(a * 84 - 15, -14, 30, 9, f, 3.8, 4) + L(f"M{a * 58} -6V-26M{a * 58 - 8} -26H{a * 58 + 8}", 5)
+    return s + Gr("translate(700 500) rotate(-9)", b)
+
+
+@teil(15)
+def _():
+    """Schaukel"""
+    s = ell(1000, 551, 128, 8, "#8cc26f", 0)
+    for x in (884, 1116):
+        for a in (-20, 20):
+            s += L(f"M{x} 452L{x + a} 552", 12) + L(f"M{x} 452L{x + a} 552", 5.4, ROT)
+    s += L("M876 452H1124", 13) + L("M876 452H1124", 6, GELB)
+    for x, dx, f in ((946, -14, BLAU), (1050, 12, GRUEN)):
+        s += L(f"M{x - 16} 455L{x - 16 + dx} 524M{x + 16} 455L{x + 16 + dx} 524", 3) + r(x - 22 + dx, 522, 44, 9, f, 3.8, 4)
+    return s
+
+
+@teil(16)
+def _():
+    """Kiosk"""
+    s = r(322, 486, 128, 68, "#f4e6cf", 4.4, 3) + r(336, 492, 100, 30, "#3b4754", 3.8, 2)
+    s += an(360, 521, 0.42, brezel()) + an(392, 521, 0.42, brezel()) + r(410, 502, 18, 20, "#fff", 3, 2)
+    s += r(316, 520, 140, 10, HOLZ, 4, 3) + txt(386, 549, "KIOSK", 17)
+    for i in range(7):
+        x = 312 + i * 21.2
+        s += P(f"M{x:.1f} 484L{x + 3:.1f} 462H{x + 24.2 if i < 6 else x + 18:.1f}L{x + 21.2:.1f} 484Q{x + 10.6:.1f} 495 {x:.1f} 484Z", ROT if i % 2 == 0 else "#fff", 3.6)
+    return s
+
+
+@teil(17)
+def _():
+    """Einweihung: Wimpel und Luftballons"""
+    s = _m.wimpel(474, 92, 866, 130, 10, 34)
+    for x, y, f in ((292, 152, ROT), (318, 120, GELB), (346, 148, BLAU), (276, 196, GRUEN), (362, 190, LILA)):
+        s += L(f"M{x} {y + 22}Q{(x + 322) / 2} {y + 60} 322 262", 2.4) + P(f"M{x} {y + 22}C{x - 26} {y + 6} {x - 20} {y - 24} {x} {y - 24}C{x + 20} {y - 24} {x + 26} {y + 6} {x} {y + 22}Z", f, 3.6)
+        s += L(f"M{x - 9} {y - 9}Q{x - 7} {y - 15} {x - 2} {y - 16}", 3, "#fff")
+    return s
 
 
 # ================= Titelbilder der Kacheln =================
@@ -412,10 +506,112 @@ def _():
     return s + an(616, 424, 1.7, helm())
 
 
+@kachel(11)
+def _():
+    """Wasserbogen mit Pfeilen, der höchste ist rot"""
+    s = boden(WIESE, 440)
+    f = lambda x: 214 + 0.0044 * (x - 390) ** 2
+    d = "M" + "L".join(f"{x} {f(x):.1f}" for x in range(158, 624, 6))
+    s += P("M118 440V404H196V440Z", "#c3ccd2", 5) + L(f"{d}", 24) + L(f"{d}", 15, "#8fd0f2")
+    for x in range(222, 600, 84):
+        g = x == 390
+        y = f(x) + 16
+        w = f"M{x} 456V{y:.0f}M{x - 14} {y + 16:.0f}L{x} {y:.0f}L{x + 14} {y + 16:.0f}"
+        s += L(w, 13 if g else 11) + L(w, 7 if g else 5.4, ROT if g else "#fff")
+    s += L("M110 458H676", 7) + "".join(ci(610 + a, 440 + b, c, "#8fd0f2", 3.4) for a, b, c in ((-20, -14, 7), (8, -26, 6), (28, -8, 8)))
+    return s + txt(432, 322, "max", 31, ROT)
+
+
+@kachel(12)
+def _():
+    """Ein Quadrat, dem vier Einer fehlen"""
+    s = f'<rect width="780" height="526" fill="{PFLASTER}"/>'
+    u = 44
+    for j in range(7):
+        for i in range(7):
+            x, y = 130 + i * u, 190 + j * u
+            if i < 4 and j < 4:
+                continue
+            if i < 4 and j > 3 or j < 4 and i > 3:
+                continue
+            n = (j - 4) * 3 + i - 4
+            s += platte(x, y, u, u, EINS if n < 5 else "#f3f0e8", "", sw=5) if n < 5 else f'<rect x="{x}" y="{y}" width="{u}" height="{u}" fill="#f3f0e8" stroke="{INK}" stroke-width="4" stroke-dasharray="9 8"/>'
+    s += platte(130, 190, 4 * u, 4 * u, XX, "x²", 56, 6)
+    s += "".join(platte(130 + (4 + i) * u, 190, u, 4 * u, X, "x", 30) + platte(130, 190 + (4 + i) * u, 4 * u, u, X, "x", 30) for i in range(3))
+    s += "".join(Gr(f"rotate({w} {x} {y})", platte(x - 22, y - 22, 44, 44, EINS, "1", 26)) for x, y, w in ((520, 380, 12), (584, 404, -9), (534, 450, -14), (606, 462, 10)))
+    return s + L("M492 408Q470 424 452 424", 6) + L("M466 412L450 424L466 438", 6) + txt(596, 290, "(x + 3)² − 4", 42)
+
+
+@kachel(13)
+def _():
+    """Garten mit Zaun"""
+    s = boden(WIESE, 180) + r(182, 212, 340, 216, "#b98a5c", 0, 0)
+    s += "".join(kraut(232 + i * 80, 302 + j * 96, 1.3) for i in range(4) for j in range(2))
+    for x, y, b, h in ((176, 206, 352, 0), (176, 434, 352, 0), (176, 206, 0, 228), (528, 206, 0, 228)):
+        s += L(f"M{x} {y}h{b}v{h}", 15) + L(f"M{x} {y}h{b}v{h}", 8, HOLZ)
+    for x, y in [(176 + i * 88, y) for i in range(5) for y in (206, 434)] + [(x, 206 + j * 76) for j in (1, 2) for x in (176, 528)]:
+        s += ci(x, y, 13, HOLZ_D, 5)
+    return s + mass(182, 470, 522, 470, "x", 44, 30) + mass(576, 212, 576, 428, "10 − x", 44, -84)
+
+
+@kachel(14)
+def _():
+    """Wippe im Gleichgewicht"""
+    s = boden(WIESE, 440)
+    s += P("M390 356L334 458H446Z", STAHL_D, 6) + L("M284 460H496", 7) + r(110, 336, 560, 20, GELB, 6, 9)
+    for x, y in ((140, 272), (204, 272), (172, 208)):
+        s += platte(x, y, 62, 62, XX, "x", 36)
+    s += ci(296, 314, 21, ORANGE, 5)
+    for i in range(7):
+        s += ci(498 + (i % 4) * 45, 314 - (i // 4) * 43, 21, ORANGE, 5)
+    return s + platte(408, 272, 62, 62, XX, "x", 36)
+
+
+@kachel(15)
+def _():
+    """Zwei Schaukeln, zwei gleich große Flächen"""
+    s = boden(WIESE, 430)
+    for x in (92, 688):
+        for a in (-44, 44):
+            s += L(f"M{x} 186L{x + a} 470", 20) + L(f"M{x} 186L{x + a} 470", 10, ROT)
+    s += L("M70 186H710", 22) + L("M70 186H710", 11, GELB)
+    for x, t, f in ((248, "x(x + 5)", XX), (532, "(x + 2)²", X)):
+        s += L(f"M{x - 78} 192V316M{x + 78} 192V316", 5) + r(x - 100, 314, 200, 84, f, 6, 12) + txt(x, 370, t, 40)
+    return s + txt(390, 376, "=", 62)
+
+
+@kachel(16)
+def _():
+    """Kiosk mit Zahlenrätsel"""
+    s = boden(PFLASTER, 440)
+    s += r(104, 206, 372, 270, "#f4e6cf", 6, 6) + r(134, 250, 312, 110, "#3b4754", 5, 4)
+    s += an(212, 356, 0.95, brezel()) + an(330, 356, 0.95, brezel()) + r(82, 358, 416, 24, HOLZ, 5.6, 6) + txt(290, 444, "KIOSK", 46)
+    for i in range(6):
+        x = 86 + i * 68
+        s += P(f"M{x} 232L{x + 6} 176H{x + 62}L{x + 68} 232Q{x + 34} 262 {x} 232Z", ROT if i % 2 == 0 else "#fff", 5.4)
+    s += Gr("rotate(5 610 330)", r(516, 210, 196, 236, "#fff", 6, 6) + ci(614, 226, 9, ROT, 4) + txt(614, 296, "3x + 4", 44) + txt(614, 352, "=", 44) + txt(614, 410, "5x − 10", 44))
+    return s
+
+
+@kachel(17)
+def _():
+    """Einweihung: das Band wird durchgeschnitten"""
+    s = boden(WIESE, 330) + _m.wimpel(-20, 150, 800, 150, 11, 44)
+    for x in (96, 684):
+        s += r(x - 13, 270, 26, 210, STAHL, 6, 5) + ci(x, 262, 19, GELB, 6)
+    s += P("M108 336Q240 372 372 350L366 392Q240 412 108 376Z", ROT, 6) + P("M672 336Q560 372 430 356L438 398Q560 412 672 376Z", ROT, 6)
+    s += Gr("translate(404 386) rotate(-90)", L("M-62 -24L44 16M-62 24L44 -16", 17) + L("M-62 -24L44 16M-62 24L44 -16", 9, STAHL) + "".join(f'<ellipse cx="-88" cy="{a * 32}" rx="30" ry="21" fill="none" stroke="{INK}" stroke-width="17"/><ellipse cx="-88" cy="{a * 32}" rx="30" ry="21" fill="none" stroke="{BLAU}" stroke-width="9"/>' for a in (-1, 1)) + ci(0, 0, 8, "#fff", 4))
+    z = random.Random(3)
+    for _i in range(26):
+        x, y = z.randint(130, 650), z.randint(226, 330)
+        s += Gr(f"rotate({z.randint(0, 90)} {x} {y})", r(x, y, 13, 9, z.choice([ROT, GELB, BLAU, GRUEN, LILA]), 2.6, 2))
+    return s + an(596, 486, 1.25, helm())
+
+
 @bild("ter8b", 780, 526)
 def _():
     """Der ganze Lernbereich: der fertige Hof, ganz nah"""
-    alle = "".join(BILDER[f"teil-{i}"][0]() for i in (0, 6, 7, 8, 2, 10, 5, 9, 4))
+    alle = "".join(BILDER[f"teil-{i}"][0]() for i in (0, 6, 12, 7, 8, 2, 11, 10, 5, 9, 4))
     return '<rect width="780" height="526" fill="#c6e9f8"/>' + Gr("translate(-382 -8) scale(1.14)", alle)
 
 

@@ -49,7 +49,7 @@
         ]);
         return {
           f: `T(x) = ${s}. Berechne T(${x}).`,
-          art: "antwort",
+          art: "wert",
           a: m * x + n,
           x: [
             [
@@ -73,7 +73,7 @@
         const p = m * x;
         return {
           f: `T(x) = ${s}. Berechne T(−${-x}).`,
-          art: "antwort",
+          art: "wert",
           a,
           x: [
             [-q + p + n, `(−${-x})² ist positiv, denn (−${-x}) · (−${-x}) = ${q}.`],

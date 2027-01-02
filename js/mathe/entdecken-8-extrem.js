@@ -38,23 +38,23 @@
           const f = x => 9 - (x - 3) ** 2;
           const { links, seite } = werk(
             ort,
-            `<div class="mt-breit">${formel("T(x) = −(x − 3)² + 9")}</div><div class="mg-wahl" role="group" aria-label="Zahl für x"><span>x =</span>${X.map(x => `<button type="button" data-x="${x}" aria-pressed="false">${x}</button>`).join("")}</div><p class="mt-rechnung" role="status"></p><div></div>`,
+            `<div class="mg-wahl" role="group" aria-label="Zahl für x"><span>x =</span>${X.map(x => `<button type="button" data-x="${x}" aria-pressed="false">${x}</button>`).join("")}</div><p class="mt-rechnung" role="status"></p><div></div>`,
           );
-          const [, , rechnung, platz] = seite.children;
+          const [, rechnung, platz] = seite.children;
           const war = new Set();
           const zeig = (alle = false) =>
-            (links.innerHTML = pfeile(X, X.map(f), {
+            (links.innerHTML = `${formel("T(x) = −(x − 3)² + 9")}${pfeile(X, X.map(f), {
               von: -0.4,
               bis: 6.6,
               oben: 9.6,
               unten: 0,
               breite: 310,
-              hoehe: 330,
+              hoehe: 300,
               offen: x => !war.has(x),
               kurve: alle && f,
               mark: alle ? 3 : null,
               text: `Pfeile für x = ${[...war].join(", ")}`,
-            }));
+            })}`);
           const fragen = nurEinmal(() => {
             seite.querySelector(".mg-wahl").hidden = true;
             rechnung.hidden = true;
@@ -149,7 +149,7 @@
             B.frage(
               {
                 f: "Woran erkennst du, ob es ein Minimum oder ein Maximum ist?",
-                w: ["am Zeichen vor der Klammer", "am Zeichen in der Klammer", "an der letzten Zahl"],
+                w: ["Zeichen vor der Klammer", "Zeichen in der Klammer", "letzte Zahl"],
                 a: 0,
                 kurz: true,
                 h: "Tippe noch einmal auf + und − und sieh dir die Pfeile an.",
@@ -168,7 +168,7 @@
               unten: -5,
               oben: 9,
               breite: 310,
-              hoehe: 320,
+              hoehe: 250,
               yk: 2,
               kurve: f,
               mark: m,
@@ -413,7 +413,7 @@
             B.frage(
               {
                 f: "Welches Rechteck hat die größte Fläche?",
-                w: ["ein Quadrat", "ein langes, schmales Rechteck", "Alle sind gleich groß."],
+                w: ["ein Quadrat", "ein schmales Rechteck", "alle gleich"],
                 a: 0,
                 kurz: true,
                 h: "Welcher Pfeil ist der längste? Wie lang sind dort die beiden Seiten?",
@@ -423,7 +423,7 @@
             ),
           );
           const zeig = () => {
-            links.innerHTML = garten(x, 10 - x, 24);
+            links.innerHTML = garten(x, 10 - x, 22);
             werte.innerHTML = tafel([
               ["Zaun", `2 · ${x} m + 2 · ${10 - x} m = 20 m`],
               ["Fläche", `${x} · ${10 - x} = <b>${x * (10 - x)} m²</b>`, x == 5 ? "ja" : ""],
@@ -438,7 +438,7 @@
                 unten: 0,
                 oben: 26,
                 breite: 310,
-                hoehe: 170,
+                hoehe: 146,
                 yk: 10,
                 name: "Fläche",
                 offen: v => !war.has(v),
@@ -516,7 +516,7 @@
         (ort, B) => {
           B.sag(
             "helm",
-            "Toni hat eine Idee: Der Garten kommt direkt an die <b>Schulwand</b>. Dort braucht ihr keinen Zaun. Wie viel Platz gibt es jetzt höchstens?",
+            "Toni hat eine Idee: Der Garten kommt an die <b>Schulwand</b>, dort braucht ihr keinen Zaun. Wie viel Platz gibt es jetzt höchstens?",
           );
           const { links, seite } = werk(ort, "<div></div><div></div><div></div>");
           const [r1, werte, platz] = seite.children;
@@ -530,7 +530,7 @@
                 e: "m²",
                 a: 50,
                 x: [
-                  [25, "So groß war er ohne die Wand. Schieb weiter, bis die Fläche nicht mehr wächst."],
+                  [25, "So groß war er ohne die Wand. Schieb weiter!"],
                   [5, "Das ist die Breite. Gefragt ist die Fläche."],
                 ],
                 h: "Schieb den Regler, bis die Fläche am größten ist.",

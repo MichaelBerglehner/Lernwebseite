@@ -13,7 +13,7 @@
      e        Einheiten für beide Zahlen: ["m²", "m"]
    wert       eine Zahl, auch mit Minus und Komma
      a        -2.5
-     links    steht davor, zum Beispiel "x ="
+     vorne    steht davor, zum Beispiel "x ="
      e        Einheit dahinter
 
    GLEICHUNG.weg("3x + 2 = x + 6")      Lösungsweg: [[links, rechts, was gerechnet wird], ...]
@@ -166,6 +166,7 @@ const GLEICHUNG = (() => {
   }
 
   FELDER.gleichung = {
+    muster: t => MZ.fest(t.l),
     html: t =>
       `<form class="ma-form mt-form"><div class="mt-gl">${zeile([...getrennt(t.s), ""])}</div><div class="mt-zeile">${ein("Nächste Zeile")}${KNOPF}</div>${tasten([X(t.s)], true)}${t.leicht ? "" : '<div class="mt-sonder"><span>x ist weg? Dann stimmt die Gleichung für</span><button type="button" data-l="alle">jede Zahl</button><button type="button" data-l="keine">keine Zahl</button></div>'}</form>`,
     an(el, t, pruef) {
@@ -223,12 +224,14 @@ const GLEICHUNG = (() => {
     },
     tipp: el => el.hinweis || undefined,
     zeig: el => el.querySelector(".mt-ein").classList.add("nein"),
+    // Mit Lösungsweg l steht darunter gleich die ganze Rechnung, sonst geht sie in diesen Zeilen weiter
     loese(el, t) {
       const i = el.querySelector(".mt-ein");
       const blatt = el.querySelector(".mt-gl");
       const da = blatt.lastElementChild;
       const geloest =
         el.gewaehlt || (da.classList.contains("ja") && istFertig(el.letzte) && !i.classList.contains("nein"));
+      if (!geloest && t.l) return el.firstElementChild.remove();
       if (!geloest) {
         const W = weg(el.letzte);
         da.querySelector(".mt-op").innerHTML = W[0][2] ? "| " + TERM.html(W[0][2]) : "";
@@ -256,8 +259,11 @@ const GLEICHUNG = (() => {
   const BEISPIEL = "Hier gehört eine Zahl hinein, zum Beispiel 7 oder −2,5.";
 
   FELDER.wert = {
+    // Ist es eine Textaufgabe, genügen links Text und Rechnung, die Zeichnung fehlt dann
+    muster: t =>
+      `${MZ.fest(t.f, 20)}${t.b && !t.gl ? `<div class="ma-bild">${t.b}</div>` : "<br>"}${MZ.fest(t.l)}`,
     html: t =>
-      `<form class="ma-form mt-form"><div class="mt-zeile">${t.links ? `<span class="mt-links">${t.links}</span>` : ""}${kasten("Deine Antwort", 5, t.e)}${KNOPF}</div>${tasten([], false, true)}</form>`,
+      `<form class="ma-form mt-form"><div class="mt-zeile">${t.vorne ? `<span class="mt-links">${t.vorne}</span>` : ""}${kasten("Deine Antwort", 5, t.e)}${KNOPF}</div>${tasten([], false, true)}</form>`,
     an(el, t, pruef) {
       const i = el.querySelector(".mt-ein");
       fuehre(i);

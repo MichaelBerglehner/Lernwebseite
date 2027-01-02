@@ -185,7 +185,7 @@ def uebersicht(h, K, o):
 def los(o, werke):
     """o: thema (Kürzel), adresse, ort (Name im Browser), nr (Nummer des Lernbereichs), gruppen (Kacheln je Abschnitt), stunden,
     erstes, zweites, voll (Texte der Übersicht), abschnitte (erste Kachel jedes Teils mit eigenem Zirkel), texte (so viele
-    Rechnungen stehen mindestens in den Texten), terme: Texte mit Variablen"""
+    Rechnungen stehen mindestens in den Texten), terme: Texte mit Variablen, falsch: Diese Rechnungen stehen absichtlich da"""
 
     def entdecken(h, s):
         h.schau("Anfang")
@@ -210,7 +210,7 @@ def los(o, werke):
         g.locator(".mb-bild").wait_for()
         h.alle = json.loads(g.evaluate(f"JSON.stringify(THEMEN.{o['thema']}.kapitel)"))
         if not NUR:
-            rechnungen(h, h.alle, mindestens=o["texte"], terme=o.get("terme", False))
+            rechnungen(h, h.alle, o.get("falsch", ()), o["texte"], o.get("terme", False))
             uebersicht(h, h.alle, o)
         if not TEXTE:
             spiele(h, {**ARTEN, "entdecken": entdecken}, NUR)

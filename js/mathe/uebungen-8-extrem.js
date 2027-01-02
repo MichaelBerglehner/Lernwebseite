@@ -68,7 +68,7 @@
         return {
           f: `Ein quadratischer Term hat bei x = ${de(p)} und bei x = ${de(q)} denselben Wert ${de(w)}. Bei welchem x liegt sein Extremwert?`,
           art: "wert",
-          links: "x =",
+          vorne: "x =",
           a: m + halb,
           h: "Die Werte sind links und rechts vom Extremwert gleich. Er liegt also genau in der Mitte.",
           l: `Mitte von ${de(p)} und ${de(q)}: (${de(p)} ${vz(q)} ${betrag(q)}) : 2 = ${de(m + halb)}`,

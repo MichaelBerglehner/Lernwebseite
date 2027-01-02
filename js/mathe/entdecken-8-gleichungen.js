@@ -45,10 +45,10 @@
       haufen("b", L, b0 - 3, Math.min(b, 3) * 23 + 7, zeilen(b) * 23, "einen Ball")
     );
   };
-  // Zeichnung mit Brett zum Kippen. Zurück kommt stell(links, rechts) zum Beladen, x ist die Zahl der Bälle in jeder Kiste
+  // Zeichnung mit Brett zum Kippen. Zurück kommt stell(links, rechts) zum Beladen, x ist die Zahl der Bälle in jeder Kiste.
+  // Lässt sich nichts antippen, genügt ein kleineres Bild
   const wippe = (ort, x, tippbar = true) => {
-    ort.innerHTML =
-      '<svg viewBox="0 42 470 184" class="mg mp-bild mt-wippe" style="--mb:600px" role="group" aria-label="Wippe"><path d="M235 146L204 222H266Z" class="mt-bock"/><path d="M150 222H320" class="mt-boden"/><g class="mt-brett"></g></svg>';
+    ort.innerHTML = `<svg viewBox="0 42 470 184" class="mg mp-bild mt-wippe" style="--mb:${tippbar ? 600 : 430}px" role="group" aria-label="Wippe"><path d="M235 146L204 222H266Z" class="mt-bock"/><path d="M150 222H320" class="mt-boden"/><g class="mt-brett"></g></svg>`;
     const brett = ort.querySelector(".mt-brett");
     return (l, r) => {
       const d = (l.k - r.k) * x + l.b - r.b;
@@ -400,7 +400,7 @@
           B.tipp("Stell die Breite so ein, dass beide Flächen gleich groß sind.");
           const { links, seite } = werk(ort, "<div></div><div></div>");
           const [r1, werte] = seite.children;
-          let x = 7;
+          let x = 6;
           const zeig = () => {
             links.innerHTML = `<div class="mt-paar">${platz("vorher", x + 5, x, 15, "f-pxx")}${platz("nachher", x + 2, x + 2, 15, "f-px")}</div>`;
             const [a, b] = [x * (x + 5), (x + 2) ** 2];

@@ -38,8 +38,8 @@ PASST = """was => {
     const R = r.getBoundingClientRect();
     if ([...r.children].some(k => { const K = k.getBoundingClientRect(); return K.right > R.right + 2 || K.left < R.left - 2; })) m.push("Ziffer neben den Kästchen");
   }
-  // Im Hefteintrag zum Dualsystem steht, wie man eine Dualzahl vorliest: eins, null, null, eins
-  const t = document.querySelector(".folie:not([hidden])").innerText.replace(/Lies: [a-z, ]+/, "");
+  // Im Hefteintrag zum Dualsystem steht, wie man eine Dualzahl vorliest: eins, null, null, eins. Und eine Klammer „wird null“.
+  const t = document.querySelector(".folie:not([hidden])").innerText.replace(/Lies: [a-z, ]+/, "").replace(/([a-zäöü]) null(?=[ ?.,])/g, "$1 0");
   const x = t.match(/undefined|NaN|\\[object|null/);
   if (x) m.push("Text enthält " + x[0]);
   return m;
@@ -207,6 +207,23 @@ ANTWORTE = """([falsch]) => {
     I.forEach((i, j) => (i.value = L[j] + (j ? "" : falsch ? " + 1" : "")));
     pruefe();
   }
+  // Zahlen, Extremwerte und Gleichungen: Mit einem Fehler ist die Zahl um 1 zu groß oder der falsche Knopf gedrückt
+  const komma = n => String(Math.round(n * 1e6) / 1e6).replace(".", ",").replace("-", "−");
+  if (art == "wert") { I[0].value = komma(t.a + d); pruefe(); }
+  if (art == "extrem") {
+    e.querySelector(`[data-e=${t.a[0]}]`).click();
+    [t.a[1] + d, t.a[2]].forEach((w, i) => (I[i].value = komma(w)));
+    pruefe();
+  }
+  if (art == "gleichung") {
+    const g = TERM.gl(t.s);
+    if (g.art != "eine") e.querySelector(`[data-l=${falsch == (g.art == "alle") ? "keine" : "alle"}]`).click();
+    else {
+      const [l, r] = t.s.split(" = ");
+      I[0].value = falsch ? `${l} + 1 = ${r}` : GLEICHUNG.weg(t.s).pop().slice(0, 2).join(" = ");
+      pruefe();
+    }
+  }
   if (art == "brett") (BRETTSCHRITTE)(e, t.brett, falsch);
   // Ecken auf dem Gitter: Mit einem Fehler bleibt alles, wie es am Anfang war
   if (art == "gitter") {
@@ -281,6 +298,17 @@ class Hand:
         """Einen Term eintippen und prüfen, in einer Werkstatt"""
         self.g.locator(F + ".ma-ort .mt-ein").first.fill(text)
         self.klick(".ma-ort button[type=submit]")
+
+    def luecken(self, *W):
+        """Alle Lücken eines Terms füllen und prüfen, in einer Werkstatt"""
+        for i, w in enumerate(W):
+            self.g.locator(F + ".ma-ort .mt-luecke").nth(i).fill(str(w))
+        self.klick(".ma-ort button[type=submit]")
+
+    def extrem(self, art, wert, x):
+        """Minimum oder Maximum antippen, Extremwert und x eintragen und prüfen"""
+        self.klick(f".ma-ort [data-e={art}]")
+        self.luecken(*(str(w).replace(".", ",").replace("-", "−") for w in (wert, x)))
 
     def ziffern(self, n):
         """Schriftliches Ergebnis von rechts nach links tippen. Der Cursor springt von selbst weiter."""
@@ -514,8 +542,17 @@ def kette(h, s):
             h.zahl(W[0] + falsch, *W[1:])
         elif t.get("art") in ("term", "zeilen"):
             h.term(f"({t['a']}) + 1" if falsch else t["a"])
+        elif t.get("art") == "luecken":
+            W = re.findall(r"\[\[(.+?)\]\]", t["m"])
+            h.luecken(W[0] + falsch * " + 1", *W[1:])
+        elif t.get("art") == "extrem":
+            art, wert, x = t["a"]
+            h.extrem(art, wert + falsch, x)
+        elif t.get("art") == "gleichung":
+            links, rechts = t["s"].split(" = ")
+            h.term(f"{links} + 1 = {rechts}" if falsch else h.g.evaluate("s => GLEICHUNG.weg(s).pop().slice(0, 2).join(' = ')", t["s"]))
         else:
-            h.zahl(t["a"] + falsch)
+            h.zahl(str(t["a"] + falsch).replace(".", ","))
 
     for i, t in enumerate(s["kette"]):
         if t.get("versuche") != 1:
@@ -540,7 +577,7 @@ def rechnungen(h, K, FALSCH=(), mindestens=100, terme=False):
             for y in x.values() if isinstance(x, dict) else x:
                 yield from texte(y)
 
-    teil = r"[(\[]*\d[\d\u202f]*(?:,\d+)?(?:\^\d+)?(?:[)\]](?:\^\d+)?)*"
+    teil = r"[(\[]*−?\d[\d\u202f]*(?:,\d+)?(?:\^\d+)?(?:[)\]](?:\^\d+)?)*"
     term = rf"{teil}(?: [+−·:] {teil})*"
     kette_ = re.compile(rf"(?<![\d\u202f])(?<![+−·=?] )(?<! : ){term}(?: = {term})+(?! [+−·:] )(?!,?[\d₂^])")
     n = 0
@@ -568,6 +605,8 @@ def rechnungen(h, K, FALSCH=(), mindestens=100, terme=False):
         t = re.sub(r"(ggT|kgV)\([\d;\s]+\)(?: = (?=\d))?", "", t)
         for m in kette_.findall(t):
             klar = m.replace("\u202f", "").replace("−", "-").replace("·", "*").replace(":", "/").replace("[", "(").replace("]", ")").replace("^", "**").replace(",", ".")
+            if terme and any(x.count("(") != x.count(")") for x in klar.split(" = ")):
+                continue  # der Anfang der Klammer steht beim weggelassenen Term
             W = {round(eval(x), 6) for x in klar.split(" = ")}
             n += 1
             h.soll(len(W) == 1 or m in FALSCH, f"{m} stimmt nicht")

@@ -217,7 +217,10 @@ const TERMFELD = (() => {
   };
 
   /* ---------- Zeile für Zeile ---------- */
+  // Beispiel hinter dem Hilfe-Knopf: Frage und Lösungsweg, der Weg beginnt schon mit dem Term
+  const muster = t => `${MZ.fest(t.f, 20)}<br>${MZ.fest(t.l)}`;
   FELDER.zeilen = {
+    muster,
     html: t =>
       `<form class="ma-form mt-form"><ol class="mt-blatt"><li>${t.links ? `<span class="mt-links">${TERM.html(t.links)} =</span>` : ""}<span>${TERM.zeig(t.s)}</span></li></ol><div class="mt-zeile"><span class="mt-links">=</span>${ein("Nächste Zeile")}${KNOPF}</div>${tasten(t.v || variablen(t.s + " " + t.a))}</form>`,
     an(el, t, pruef) {
@@ -268,6 +271,11 @@ const TERMFELD = (() => {
   /* ---------- Lücken in einem Term ---------- */
   const LUECKE = /\[\[(.+?)\]\]/g;
   FELDER.luecken = {
+    // Mauer und Malkreuz sind für die Spalte links zu breit, da genügt der Lösungsweg
+    muster: t =>
+      /mt-(mauer|kreuz)/.test(t.m)
+        ? muster(t)
+        : `${MZ.fest(t.f, 20)}<br>${TERM.html(t.m.replace(LUECKE, '<b class="mt-da">$1</b>'))}${/mt-schritte/.test(t.m) ? "" : "<br>"}${MZ.fest(t.l)}`,
     html(t) {
       const L = [...t.m.matchAll(LUECKE)].map(m => m[1]);
       let n = 0;

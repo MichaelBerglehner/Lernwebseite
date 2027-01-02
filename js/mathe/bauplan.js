@@ -10,6 +10,7 @@
                  Lernbereich neben den Sprechblasen, statt der Crew aus Klasse 5
      teile       [[Name, Artikel], ...], "die*" für mehrere: [["Dach", "das"], ["Boxentürme", "die*"]]. "*" geht ohne Artikel
      stapel      so liegen die Teile übereinander, das hinterste zuerst
+     masse       Breite zu Höhe der Bilder, sonst "1200 / 470"
      abschnitte  [[Überschrift, Satz, Nummer der ersten Kachel], ...]
      zirkel      { 8: 1, 14: 9 }: Kachel 8 braucht alle Teile ab 1
      name, text  Überschrift und Text unter dem Bild
@@ -63,7 +64,7 @@ const BAUPLAN = (() => {
       const naechste = T.findIndex((_, i) => h.da(i + 1) && h.offen(i + 1)) + 1;
       const offen = naechste && h.offen(naechste);
       const fertige = T.filter((_, i) => steht[i]).map(t => t.name);
-      return `<section class="mr mb"><div class="mb-bild" role="img" aria-label="${o.bild}. ${n ? `Fertig: ${fertige.join(", ")}` : "Noch ist nichts aufgebaut."}"><img src="${pfad("teil-0")}" alt="">${o.stapel
+      return `<section class="mr mb"><div class="mb-bild"${o.masse ? ` style="--masse:${o.masse}"` : ""} role="img" aria-label="${o.bild}. ${n ? `Fertig: ${fertige.join(", ")}` : "Noch ist nichts aufgebaut."}"><img src="${pfad("teil-0")}" alt="">${o.stapel
         .filter(h.da)
         .map(i => `<img src="${pfad("teil-" + i)}" alt=""${steht[i - 1] ? ' class="da"' : ""}>`)
         .join(
