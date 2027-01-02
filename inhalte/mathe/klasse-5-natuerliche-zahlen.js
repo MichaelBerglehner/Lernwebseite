@@ -65,6 +65,9 @@
       .join("")}</tr></thead><tbody><tr>${[...z].map(c => `<td>${c}</td>`).join("")}</tr></tbody></table>`;
   const ZEICHEN = `<table class="ma-tafel ma-zeichen"><thead><tr>${[..."IVXLCDM"].map((c, i) => `<th scope="col"><b class="${i % 2 ? "fg" : "fb"}">${c}</b></th>`).join("")}</tr></thead><tbody><tr>${[..."IVXLCDM"].map(c => `<td>${SYSTEME.WERT[c]}</td>`).join("")}</tr></tbody></table>`;
 
+  // Material zum Anfassen: [Name, Seite]
+  const ZAEHLWERK = ["Zählwerk aus dem 3D-Drucker", "zaehlwerk.html"];
+
   const LOS = "Jede Aufgabe kommt einmal dran. Nach einem Fehler siehst du gleich, wie es geht.";
   const STERNE =
     "Fünf richtige Antworten füllen die Bojen. Dann bekommst du einen Stern und die nächste Stufe wartet.";
@@ -90,7 +93,7 @@
         start:
           "„Wer die größere Zahl sagt, gewinnt!“ Ham Ster ist sicher, dass ihn keiner schlägt. Er kennt nämlich die größte Zahl der Welt. Behauptet er jedenfalls. Trittst du gegen ihn an?",
         material: "Papier und Stift",
-        lehrer: { buch: "S. 20, Nr. 1 und 2, und S. 21, Nr. 8 und 9", heft: "S. 6" },
+        lehrer: { buch: "S. 20, Nr. 1 und 2, und S. 21, Nr. 8 und 9", heft: "S. 6", anfassen: ZAEHLWERK },
         schritte: [
           {
             art: "warm",
@@ -745,6 +748,7 @@
               buch: "S. 25, Nr. 1 und 2, und S. 26, Nr. 3",
               heft: "S. 6",
               bett: "Natürliche Zahlen - große Zahlen",
+              anfassen: ZAEHLWERK,
             },
             schritte: [
               {

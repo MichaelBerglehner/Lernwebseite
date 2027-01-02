@@ -40,3 +40,18 @@ Im Ordner `edi` liegen die Teile aus Modul 2.4.6. Wofür sie da sind, steht auf 
 | `form-1-klammer.stl` und die anderen | jede Grundform einzeln: Klammer, Haken, Ständer, Becher, Drehteil, Schild |
 
 Alle Teile liegen schon richtig und brauchen keine Stützen. Erzeugt werden sie mit `erzeuger/druckteile-2-4-6.py` aus den Bauplänen in `inhalte/informatik/kundschaft-2-4-6.js`.
+
+## Mathematik 5: Natürliche Zahlen
+
+Im Ordner `zaehlwerk` liegt Dekas Zählwerk: sechs Räder mit den Ziffern 0 bis 9 auf einer Achse. Wie man es druckt, zusammenbaut, prüft und im Unterricht einsetzt, steht auf der Seite [Zählwerk drucken](https://www.herrberglehner.de/zaehlwerk.html). **Bisher hat es niemand gedruckt**, es ist nur am Computer entworfen und durchgerechnet.
+
+| Datei | Inhalt |
+| --- | --- |
+| `achse.3mf`, `achse.stl` | die Achse, massiv: 4 Wände, 100 % Füllung |
+| `drei-raeder.3mf` | drei Räder, zweimal drucken, einmal für E, Z, H und einmal für T, ZT, HT: 3 Wände, 30 % Füllung |
+| `rad.stl` | ein Rad einzeln, alle sechs sind gleich |
+| `staender-und-einsatz.3mf` | Ständer (4 Wände) und Einsatz mit den Federn (3 Wände), beide mit 30 % Füllung, zusammen 216 × 68 mm auf der Platte |
+| `staender.stl`, `einsatz.stl` | dieselben zwei Teile einzeln |
+| `einsatz-weich.stl`, `einsatz-fest.stl` | derselbe Einsatz mit dünneren (1 mm) oder dickeren Federn (1,4 mm), falls die Räder zu fest oder zu leicht klicken |
+
+Auch diese Teile brauchen keine Stützen. Sie kommen nicht aus einem Programm in `erzeuger/`, sondern aus dem 3D-Modell [Dekas Zählwerk](https://claude.ai/artifact/N4dPu8g5sAht9qtgxY4h4p), das in Claude gebaut wurde. Es lässt sich nur mit dem Konto von Herrn Berglehner öffnen. Wer dort etwas ändert, tauscht danach alle Dateien in diesem Ordner aus.
