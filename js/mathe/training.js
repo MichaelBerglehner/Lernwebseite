@@ -53,6 +53,8 @@ const TRAINING = (() => {
     ">": "größer als",
     "∈": "ist Element von",
     "∉": "ist kein Element von",
+    "|": "ist Teiler von",
+    "∤": "ist kein Teiler von",
   };
   const sperre = (el, an = true) =>
     el.querySelectorAll("input, button:not(.ma-weiter)").forEach(b => (b.disabled = an));
