@@ -97,7 +97,11 @@ const KLANG = (() => {
     const N = 8192;
     const M = new Float64Array(N / 2);
     let z = 0;
-    for (let ab = 0; ab + N <= y.length && z < 60; ab += Math.max(N / 2, Math.floor((y.length - N) / 60)), z++) {
+    for (
+      let ab = 0;
+      ab + N <= y.length && z < 60;
+      ab += Math.max(N / 2, Math.floor((y.length - N) / 60)), z++
+    ) {
       const re = new Float64Array(N);
       const im = new Float64Array(N);
       for (let i = 0; i < N; i++) re[i] = y[ab + i] * (0.5 - 0.5 * Math.cos((2 * Math.PI * i) / N));
@@ -105,7 +109,10 @@ const KLANG = (() => {
       for (let i = 0; i < N / 2; i++) M[i] += re[i] * re[i] + im[i] * im[i];
     }
     return baender.map(([a, b]) => {
-      const [i, j] = [Math.floor((a * N) / RATE), Math.max(Math.floor((a * N) / RATE) + 1, Math.ceil((b * N) / RATE))];
+      const [i, j] = [
+        Math.floor((a * N) / RATE),
+        Math.max(Math.floor((a * N) / RATE) + 1, Math.ceil((b * N) / RATE)),
+      ];
       let s = 0;
       for (let k = i; k < j; k++) s += M[k] || 0;
       return 10 * Math.log10((s / Math.max(1, z) / (N * N)) * 8 + 1e-12);
@@ -166,7 +173,8 @@ const KLANG = (() => {
     if (ctx.state == "suspended") ctx.resume();
     return ctx;
   };
-  const VERSION = typeof document == "undefined" ? "" : (document.currentScript?.src.match(/\?.*$/) || [""])[0];
+  const VERSION =
+    typeof document == "undefined" ? "" : (document.currentScript?.src.match(/\?.*$/) || [""])[0];
   const lager = {};
   async function entpacke(daten) {
     const O = globalThis.OfflineAudioContext || globalThis.webkitOfflineAudioContext;
@@ -176,7 +184,9 @@ const KLANG = (() => {
       const r = o.decodeAudioData(daten, ja, nein);
       if (r?.then) r.then(ja, nein);
     });
-    let y = Array.from({ length: Math.min(2, p.numberOfChannels) }, (_, i) => Float32Array.from(p.getChannelData(i)));
+    let y = Array.from({ length: Math.min(2, p.numberOfChannels) }, (_, i) =>
+      Float32Array.from(p.getChannelData(i)),
+    );
     if (p.sampleRate != RATE) y = y.map(k => umrechnen(k, p.sampleRate));
     return { y, dauer: y[0].length / RATE };
   }

@@ -28,18 +28,16 @@ const SET = {};
   };
   const auge = (b, p, r, { zu, blick = [0, 0], weiss = "#fff", pupille = 0.55, lid = "#fff" } = {}) => {
     if (zu)
-      return b
-        .ei(p, r, lid)
-        .strich(
-          [-1, -0.5, 0, 0.5, 1].map(x => [
-            p[0] + x * r * 0.8,
-            p[1] - r * 1.02 * Math.cos(x),
-            p[2] - r * 0.25 * (1 - x * x),
-          ]),
-          r * 0.24,
-          T,
-          { vor: r * 1.6 },
-        );
+      return b.ei(p, r, lid).strich(
+        [-1, -0.5, 0, 0.5, 1].map(x => [
+          p[0] + x * r * 0.8,
+          p[1] - r * 1.02 * Math.cos(x),
+          p[2] - r * 0.25 * (1 - x * x),
+        ]),
+        r * 0.24,
+        T,
+        { vor: r * 1.6 },
+      );
     b.ei(p, r, weiss, { glatt: true });
     b.ei(
       [p[0] + blick[0] * r * 0.45, p[1] - r * 0.72, p[2] + blick[1] * r * 0.45],
@@ -194,7 +192,8 @@ const SET = {};
             });
           }
           if (pose.mund > 0.08) offen(b, [0, yy - 0.02, 0.17], 0.075, 0.02 + 0.06 * pose.mund);
-          else bogen(b, [0, yy - 0.02, pose.traurig ? 0.185 : 0.165], 0.12, pose.traurig ? -0.03 : 0.035, 0.018);
+          else
+            bogen(b, [0, yy - 0.02, pose.traurig ? 0.185 : 0.165], 0.12, pose.traurig ? -0.03 : 0.035, 0.018);
         },
         { x: -(pose.kopf?.[0] || 0), z: pose.kopf?.[1] || 0 },
       );
@@ -233,11 +232,17 @@ const SET = {};
           b.ei([0, -0.05, 0.1], [0.27, 0.2, 0.1], BA, { rand: false, vor: 0.04 });
           for (const s of [-1, 1]) {
             b.ei([s * 0.17, 0, 0.3], 0.1, GR);
-            auge(b, [s * 0.17, -0.05, 0.31], 0.075, { zu: pose.zu, blick: pose.blick, lid: GR, weiss: "#fff6c9" });
+            auge(b, [s * 0.17, -0.05, 0.31], 0.075, {
+              zu: pose.zu,
+              blick: pose.blick,
+              lid: GR,
+              weiss: "#fff6c9",
+            });
             b.ei([s * 0.045, -0.235, 0.19], [0.012, 0.01, 0.012], T, { vor: 0.06, rand: false, glatt: true });
           }
           if (pose.mund > 0.08) offen(b, [0, -0.22, 0.1], 0.14, 0.02 + 0.06 * pose.mund);
-          else bogen(b, [0, -0.235, pose.traurig ? 0.13 : 0.1], 0.21, pose.traurig ? -0.03 : 0.045, 0.016, 0.34);
+          else
+            bogen(b, [0, -0.235, pose.traurig ? 0.13 : 0.1], 0.21, pose.traurig ? -0.03 : 0.045, 0.016, 0.34);
         },
         { x: -(pose.kopf?.[0] || 0), z: pose.kopf?.[1] || 0 },
       );
@@ -319,10 +324,15 @@ const SET = {};
                   { vor: 0.08 },
                 );
             if (pose.traurig)
-              b.ei([s * 0.12, -0.1, 0.02 - ((pose.traene || 0) % 1) * 0.2], [0.016, 0.016, 0.026], "#7fd0f5", {
-                vor: 0.1,
-                dick: 0.5,
-              });
+              b.ei(
+                [s * 0.12, -0.1, 0.02 - ((pose.traene || 0) % 1) * 0.2],
+                [0.016, 0.016, 0.026],
+                "#7fd0f5",
+                {
+                  vor: 0.1,
+                  dick: 0.5,
+                },
+              );
           }
           // Krone
           for (let i = 0; i < 5; i++) {
@@ -398,12 +408,23 @@ const SET = {};
         b.stab([0, 0.16, 0.4 + i * 0.18], 0.05, [0, 0.25, 0.44 + i * 0.18], 0.01, "#55656f", { vor: 0.02 });
       const v = pose.vorn || [40, 70];
       for (const s of [-1, 1])
-        glied(b, [s * 0.2, -0.02, 0.76], richtung(A(pose, "arm", (s + 1) / 2) || 14, v[(s + 1) / 2], s), 0.3, 0.055, GR);
+        glied(
+          b,
+          [s * 0.2, -0.02, 0.76],
+          richtung(A(pose, "arm", (s + 1) / 2) || 14, v[(s + 1) / 2], s),
+          0.3,
+          0.055,
+          GR,
+        );
       // Tüte Chips
       b.in([0.06, -0.3, 0.66], () => {
         b.kiste([0, 0, 0], [0.24, 0.1, 0.3], "#f0a81c");
         b.kiste([0, -0.001, 0.02], [0.245, 0.102, 0.1], "#a5140d");
-        b.ei([-0.04, 0, 0.16], [0.06, 0.03, 0.05], "#ffe08a").ei([0.05, 0, 0.17], [0.05, 0.03, 0.05], "#ffe08a");
+        b.ei([-0.04, 0, 0.16], [0.06, 0.03, 0.05], "#ffe08a").ei(
+          [0.05, 0, 0.17],
+          [0.05, 0.03, 0.05],
+          "#ffe08a",
+        );
       });
       b.in(
         [0, -0.02, 1.02],
@@ -533,47 +554,39 @@ const SET = {};
   DING.brunnen = (b, { dach = true, wasser = 0 } = {}) => {
     const ring = vorn => {
       for (let z = 0; z < 3; z++)
-        for (let i = 0; i < 12; i++) if (Math.sin((i + (z % 2) * 0.5) * 30 * G) < -0.01 == vorn) DING.stein(b, i, z);
+        for (let i = 0; i < 12; i++)
+          if (Math.sin((i + (z % 2) * 0.5) * 30 * G) < -0.01 == vorn) DING.stein(b, i, z);
     };
-    b.gruppe(
-      () => {
-        b.kreis([0, 0, 0.44], 0.6, "#3c9fca", { vor: -0.3, n: 28 });
-        if (wasser)
-          for (let i = 0; i < 2; i++) {
-            const r = ((wasser + i * 0.5) % 1) * 0.5 + 0.06;
-            b.kreis([0, 0, 0.45], r, "none", { rand: "#c8ecfa", vor: -0.1, n: 24, dick: 0.8 });
-          }
-        ring(false);
-      },
-      [0, 0.4, 0.3],
-    );
+    b.gruppe(() => {
+      b.kreis([0, 0, 0.44], 0.6, "#3c9fca", { vor: -0.3, n: 28 });
+      if (wasser)
+        for (let i = 0; i < 2; i++) {
+          const r = ((wasser + i * 0.5) % 1) * 0.5 + 0.06;
+          b.kreis([0, 0, 0.45], r, "none", { rand: "#c8ecfa", vor: -0.1, n: 24, dick: 0.8 });
+        }
+      ring(false);
+    }, [0, 0.4, 0.3]);
     b.gruppe(() => ring(true), [0, -0.55, 0.3]);
     if (!dach) return;
-    b.gruppe(
-      () => {
-        for (const s of [-1, 1]) b.stab([s * 0.7, 0, 0.5], 0.045, [s * 0.7, 0, 1.72], 0.045, "#9a6a3c");
-        b.stab([-0.72, 0, 1.42], 0.035, [0.72, 0, 1.42], 0.035, "#b07f4c");
-        b.stab([0, 0, 1.4], 0.008, [0, 0, 1.12], 0.008, "#6b4a2a", { dick: 0.6 });
-        b.stab([0, 0, 0.98], 0.08, [0, 0, 1.1], 0.1, "#c98d4e");
-      },
-      [0, 0.2, 1.2],
-    );
-    b.gruppe(
-      () => {
-        for (const s of [-1, 1])
-          b.flaeche(
-            [
-              [-0.95, s * 0.5, 1.68],
-              [0.95, s * 0.5, 1.68],
-              [0.95, 0, 2.12],
-              [-0.95, 0, 2.12],
-            ],
-            s < 0 ? "#c7553a" : "#a8432c",
-            { vor: 0.1 },
-          );
-      },
-      [0, -0.1, 1.9],
-    );
+    b.gruppe(() => {
+      for (const s of [-1, 1]) b.stab([s * 0.7, 0, 0.5], 0.045, [s * 0.7, 0, 1.72], 0.045, "#9a6a3c");
+      b.stab([-0.72, 0, 1.42], 0.035, [0.72, 0, 1.42], 0.035, "#b07f4c");
+      b.stab([0, 0, 1.4], 0.008, [0, 0, 1.12], 0.008, "#6b4a2a", { dick: 0.6 });
+      b.stab([0, 0, 0.98], 0.08, [0, 0, 1.1], 0.1, "#c98d4e");
+    }, [0, 0.2, 1.2]);
+    b.gruppe(() => {
+      for (const s of [-1, 1])
+        b.flaeche(
+          [
+            [-0.95, s * 0.5, 1.68],
+            [0.95, s * 0.5, 1.68],
+            [0.95, 0, 2.12],
+            [-0.95, 0, 2.12],
+          ],
+          s < 0 ? "#c7553a" : "#a8432c",
+          { vor: 0.1 },
+        );
+    }, [0, -0.1, 1.9]);
   };
   /* Monopteros: runder Tempel auf einem Hügel im Englischen Garten */
   DING.monopteros = b => {
@@ -772,7 +785,8 @@ const SET = {};
     if (tisch)
       b.in([3.3, 0.9, 0], () =>
         b.gruppe(() => {
-          for (const x of [-1.1, 1.1]) for (const y of [-0.4, 0.4]) b.stab([x, y, 0], 0.05, [x, y, 0.78], 0.06, "#8a5a30");
+          for (const x of [-1.1, 1.1])
+            for (const y of [-0.4, 0.4]) b.stab([x, y, 0], 0.05, [x, y, 0.78], 0.06, "#8a5a30");
           b.kiste([0, 0, 0.82], [2.6, 1.1, 0.09], "#a87140", { vor: 0.3 });
           b.ei([-0.6, -0.2, 0.89], [0.24, 0.2, 0.03], "#ffd21f", { vor: 0.9 });
           b.stab([0.3, 0, 0.87], 0.07, [0.3, 0, 0.9], 0.07, "#ffd21f", { vor: 0.9 }).stab(

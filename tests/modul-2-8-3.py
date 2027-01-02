@@ -304,7 +304,10 @@ def h3_2(l):
     l.klick('[data-art="niere"]')
     l.regler('[data-r="dreh"]', 180)
     l.regler('[data-r="nah"]', 0.3)
-    pr(l.wo + ": falsch herum sind die Chips lauter", l.js("return w.abstand") < l.js("w.stell({ dreh: 0 }); return w.abstand"))
+    pr(
+        l.wo + ": falsch herum sind die Chips lauter",
+        l.js("return w.abstand") < l.js("w.stell({ dreh: 0 }); return w.abstand"),
+    )
     l.regler('[data-r="dreh"]', 0)
     l.regler('[data-r="nah"]', 0.2)
     l.ziel(1)
@@ -334,7 +337,11 @@ def h3_6(l):
     """Chromium piept anstelle eines Mikrofons: Man hört etwas, die Anzeige muss sich bewegen"""
     l.tat("los")
     l.s.wait_for_timeout(1600)
-    pr(l.wo + ": Mikrofon an", "Los" in l.g.locator('[data-tat="los"]').inner_text(), l.g.locator('[data-tat="los"]').inner_text())
+    pr(
+        l.wo + ": Mikrofon an",
+        "Los" in l.g.locator('[data-tat="los"]').inner_text(),
+        l.g.locator('[data-tat="los"]').inner_text(),
+    )
     l.js("w.schaff(0.8)")
     l.ziel(1)
 
@@ -439,7 +446,13 @@ def h4_4(l):
 
 def h4_6(l):
     l.geladen()
-    hz = lambda r, f: l.regler(f'[data-r="{r}"]', l.js("for (let i = 0; i <= 400; i++) { const x = i / 400; if (20 * 2 ** (x * Math.log2(1000)) >= a) return x; } return 1", f))
+    hz = lambda r, f: l.regler(
+        f'[data-r="{r}"]',
+        l.js(
+            "for (let i = 0; i <= 400; i++) { const x = i / 400; if (20 * 2 ** (x * Math.log2(1000)) >= a) return x; } return 1",
+            f,
+        ),
+    )
     for v in (0.2, 0.3, 0.34, 0.38):
         l.regler('[data-r="hoch"]', v)
         l.s.wait_for_timeout(200)
@@ -526,7 +539,10 @@ def rand(l, i, seite, sekunden):
     klipp(l, i)
     g = l.g.locator(f".sn-klip >> nth={i}").locator(f"i.{seite}")
     r = g.bounding_box()
-    breit = l.js("const k = el.querySelectorAll('.sn-klip')[a]; const e = w.film.bild[a]; return k.getBoundingClientRect().width / (e.bis - e.von)", i)
+    breit = l.js(
+        "const k = el.querySelectorAll('.sn-klip')[a]; const e = w.film.bild[a]; return k.getBoundingClientRect().width / (e.bis - e.von)",
+        i,
+    )
     x, y = r["x"] + r["width"] / 2, r["y"] + r["height"] / 2
     l.s.mouse.move(x, y)
     l.s.mouse.down()
@@ -590,7 +606,11 @@ def h5_8(l):
     l.g.locator(".sn-musik select").select_option("hopser")
     l.s.wait_for_timeout(700)
     l.ziel(3)
-    pr(l.wo + ": Titel bleibt Text", not l.g.locator(".sn-text b b").count() and "<b>nass</b>" in l.g.locator(".sn-text").inner_text(), l.g.locator(".sn-text").inner_text())
+    pr(
+        l.wo + ": Titel bleibt Text",
+        not l.g.locator(".sn-text b b").count() and "<b>nass</b>" in l.g.locator(".sn-text").inner_text(),
+        l.g.locator(".sn-text").inner_text(),
+    )
     ganz(l)
     l.ziel(4)
 
@@ -747,10 +767,13 @@ class Spiel(Spielhand):
             gesehen |= set(self.g.locator(".pq-fische article > p:not(.erst)").all_inner_texts())
             self.klick(".sp-fuss .weiter")
         pr(self.wo + ": alle Ideen kommen vor", len(gesehen) >= 24, len(gesehen))
-        self.klick('.pq-fische [data-i]:not([disabled])')
+        self.klick(".pq-fische [data-i]:not([disabled])")
         self.klick(".pq-korb [data-nimm]")
         self.s.wait_for_function("typeof FILMMAPPE != 'undefined' && FILMMAPPE.d.thema", timeout=8000)
-        pr(self.wo + ": Idee steht in der Filmmappe", self.js("() => !!FILMMAPPE.d.art && FILMMAPPE.d.thema.length > 15"))
+        pr(
+            self.wo + ": Idee steht in der Filmmappe",
+            self.js("() => !!FILMMAPPE.d.art && FILMMAPPE.d.thema.length > 15"),
+        )
 
     def paula_kommandos(self):
         self.klick('.pq-wahl [data-r="3"]')
@@ -761,7 +784,9 @@ class Spiel(Spielhand):
 
     def paula_anschluss(self):
         r = self.g.locator(".such svg").bounding_box()
-        punkt = lambda x, y: self.s.mouse.click(r["x"] + r["width"] * x / self.d["b"], r["y"] + r["height"] * y / self.d["h"])
+        punkt = lambda x, y: self.s.mouse.click(
+            r["x"] + r["width"] * x / self.d["b"], r["y"] + r["height"] * y / self.d["h"]
+        )
         punkt(330, 30)
         pr(self.wo + ": daneben", "auch schon so" in self.satz(), self.satz())
         for i, (x, y, _r, _t) in enumerate(self.d["stellen"]):
@@ -791,7 +816,11 @@ def mappe(s, u):
     hin = lambda a: (s.evaluate("h => (location.hash = h)", f"#10-i-i283-{a}"), s.wait_for_timeout(700))
     g = s.locator(".folie:not([hidden])")
     feld = lambda f, t: g.locator(f'[data-f="{f}"]').first.fill(t)
-    fertig = lambda a: pr(f"{wo} {a}: Blatt ist fertig", "Überspringen" not in s.locator(".vor").inner_text(), g.locator(".pm-satz").last.inner_text())
+    fertig = lambda a: pr(
+        f"{wo} {a}: Blatt ist fertig",
+        "Überspringen" not in s.locator(".vor").inner_text(),
+        g.locator(".pm-satz").last.inner_text(),
+    )
     offen = lambda a: pr(f"{wo} {a}: noch nicht fertig", "Überspringen" in s.locator(".vor").inner_text())
     s.goto("about:blank")
     s.goto(u + "#10-i-i283-9/3")
@@ -814,7 +843,10 @@ def mappe(s, u):
         zeile += 1
     while "Überspringen" in s.locator(".vor").inner_text() and zeile < 12:
         g.locator('[data-zeile="h"]').click()
-        feld(f"szenen.0.zeilen.{zeile}.t", "Er rutscht noch ein Stück weiter. Alle im Raum halten die Luft an, denn gleich fällt er hinunter.")
+        feld(
+            f"szenen.0.zeilen.{zeile}.t",
+            "Er rutscht noch ein Stück weiter. Alle im Raum halten die Luft an, denn gleich fällt er hinunter.",
+        )
         zeile += 1
     fertig("Drehbuch")
     hin("10/2")
@@ -830,7 +862,10 @@ def mappe(s, u):
         s.mouse.move(r["x"] + 130, r["y"] + 90, steps=4)
         s.mouse.up()
     fertig("Storyboard")
-    pr(wo + ": Zeichnungen sind in der Mappe", s.evaluate("FILMMAPPE.d.bilder.filter(b => b.bild.startsWith('data:image')).length") == 6)
+    pr(
+        wo + ": Zeichnungen sind in der Mappe",
+        s.evaluate("FILMMAPPE.d.bilder.filter(b => b.bild.startsWith('data:image')).length") == 6,
+    )
     hin("10/3")
     for f, t in (("tage.0.wann", "Dienstag"), ("tage.0.wo", "Raum 12"), ("dinge.0.t", "Radiergummi"), ("dinge.0.wer", "Mia"), ("dinge.1.t", "Handy"), ("dinge.1.wer", "Can")):  # fmt: skip
         feld(f, t)
@@ -878,9 +913,16 @@ def mappe(s, u):
         g.locator('[data-l="speichern"]').click()
     datei = f"{ORT}/Filmmappe.html"
     d.value.save_as(datei)
-    pr(wo + ": Dateiname", d.value.suggested_filename.startswith("Filmmappe") and d.value.suggested_filename.endswith(".html"), d.value.suggested_filename)
+    pr(
+        wo + ": Dateiname",
+        d.value.suggested_filename.startswith("Filmmappe") and d.value.suggested_filename.endswith(".html"),
+        d.value.suggested_filename,
+    )
     t = open(datei, encoding="utf-8").read()
-    pr(wo + ": Datei lässt sich lesen", all(x in t for x in ("Radiergummi", "Testpublikum", "Dienstag")) and "<i>froh</i>" not in t)
+    pr(
+        wo + ": Datei lässt sich lesen",
+        all(x in t for x in ("Radiergummi", "Testpublikum", "Dienstag")) and "<i>froh</i>" not in t,
+    )
     s.goto("about:blank")
     s.goto(u + "#10-i-i283-9/3")
     s.wait_for_selector(".folie:not([hidden]) [data-w=auf]")
@@ -891,7 +933,11 @@ def mappe(s, u):
     fertig("wieder geöffnet")
     s.evaluate("FILMMAPPE.auf('blick')")
     s.wait_for_timeout(300)
-    pr(wo + ": alle sieben Blätter fertig", s.locator("dialog .fb-lage li.ja").count() == 7, s.locator("dialog .fb-lage").inner_text())
+    pr(
+        wo + ": alle sieben Blätter fertig",
+        s.locator("dialog .fb-lage li.ja").count() == 7,
+        s.locator("dialog .fb-lage").inner_text(),
+    )
     pr(wo + ": Titel bleibt Text", not s.locator("dialog h3 i").count())
     s.keyboard.press("Escape")
     # Ein kaputtes und ein böses Dokument
@@ -912,7 +958,14 @@ def mappe(s, u):
 
 # ---------- Film-Check ----------
 GUT = [["brunnen", 1.7, 5], ["kugel", 0.3, 2.3], ["quak", 1.7, 4.2], ["deal", 0.3, 3.8], ["deal", 6.6, 8.6], ["flucht", 0.4, 3], ["tuer", 0.3, 3.3, "schwarz"]]  # fmt: skip
-SCHLECHT = [["kugel", 0.3, 2.3], ["brunnen", 0, 3.5], ["quak", 1.7, 4.2], ["deal", 2, 6], ["flucht", 0.4, 3], ["tuer", 0.3, 3.3]]
+SCHLECHT = [
+    ["kugel", 0.3, 2.3],
+    ["brunnen", 0, 3.5],
+    ["quak", 1.7, 4.2],
+    ["deal", 2, 6],
+    ["flucht", 0.4, 3],
+    ["tuer", 0.3, 3.3],
+]
 
 
 def baue_film(s, u, name, bild):
@@ -931,7 +984,9 @@ def baue_film(s, u, name, bild):
 
 def check(s, u):
     F = {n: baue_film(s, u, n, b) for n, b in (("gut", GUT), ("schlecht", SCHLECHT))}
-    w = lambda t: s.evaluate(f"(() => {{ const w = document.querySelector('.folie:not([hidden]) .ki').w; return {t} }})()")
+    w = lambda t: s.evaluate(
+        f"(() => {{ const w = document.querySelector('.folie:not([hidden]) .ki').w; return {t} }})()"
+    )
     for name in ("schlecht", "gut"):
         s.goto("about:blank")
         s.goto(u + "#10-i-i283-6/9")
@@ -943,7 +998,11 @@ def check(s, u):
             pr("Film-Check: guter Film bekommt alle Haken", w("w.alles()"), w("w.punkte.filter(p => !p.ok)"))
             pr("Film-Check: Schritt gelöst", "Überspringen" not in s.locator(".vor").inner_text())
         else:
-            pr("Film-Check: Reihenfolge, Klappe, Gerd fallen auf", not any(L.get(k) for k in ("reihe", "klappe", "gerd")), L)
+            pr(
+                "Film-Check: Reihenfolge, Klappe, Gerd fallen auf",
+                not any(L.get(k) for k in ("reihe", "klappe", "gerd")),
+                L,
+            )
             pr("Film-Check: Schritt noch offen", "Überspringen" in s.locator(".vor").inner_text())
     s.goto("about:blank")
     s.goto(u + "#10-i-i283-14/3")
@@ -1009,7 +1068,11 @@ def frei(s, u):
     for i in range(8):
         s.locator(".pm-reiter button").nth(i).click()
         s.wait_for_timeout(200)
-        pr(f"{wo}: Blatt {i + 1}", s.locator(".fb-platz .pm-blatt").inner_text().strip() and not s.evaluate(REST), s.evaluate(REST))
+        pr(
+            f"{wo}: Blatt {i + 1}",
+            s.locator(".fb-platz .pm-blatt").inner_text().strip() and not s.evaluate(REST),
+            s.evaluate(REST),
+        )
     pr(wo + ": nichts gespeichert", s.evaluate("localStorage.length") == 0)
     # Drehmaterial
     wo = "Drehmaterial"

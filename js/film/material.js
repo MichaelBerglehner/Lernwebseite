@@ -38,9 +38,11 @@
     ["quak", "Quak"],
   ];
   const nr = k => KLIPPS.findIndex(x => x[0] == k) + 1;
-  const name = k => `${String(nr(k)).padStart(2, "0")} ${KLIPPS[nr(k) - 1][1].replace(/[^\p{L}\p{N} -]/gu, "")}.mp4`;
+  const name = k =>
+    `${String(nr(k)).padStart(2, "0")} ${KLIPPS[nr(k) - 1][1].replace(/[^\p{L}\p{N} -]/gu, "")}.mp4`;
   const pfad = (d, a) => `medien/film/${d}.${a}${VERSION}`;
-  const spieler = (d, t) => `<audio controls preload="none" src="${pfad(d, "mp3")}" aria-label="${t}"></audio>`;
+  const spieler = (d, t) =>
+    `<audio controls preload="none" src="${pfad(d, "mp3")}" aria-label="${t}"></audio>`;
 
   document.getElementById("inhalt").innerHTML = `
     <section class="dm-paket"><h2>Alle Klipps für Stunde 6</h2><p>Sechs kurze Videos, zusammen etwa 5 MB.</p>
@@ -55,7 +57,7 @@
 
   /* ---------- Paket laden ---------- */
   const stand = document.querySelector(".dm-stand");
-  const laden = blob => (datei => {
+  const laden = blob => datei => {
     const a = document.createElement("a");
     a.href = URL.createObjectURL(blob);
     a.download = datei;
@@ -63,7 +65,7 @@
     a.click();
     a.remove();
     setTimeout(() => URL.revokeObjectURL(a.href), 30000);
-  });
+  };
   const kannTeilen = F => {
     try {
       // Am Computer ist Herunterladen einfacher
@@ -101,7 +103,8 @@
           laden(f)(f.name);
           await new Promise(r => setTimeout(r, 350)); // sonst verschluckt der Browser welche
         }
-        stand.innerHTML = "<b>Fertig.</b> Die Videos liegen bei deinen Downloads. Fragt der Browser nach, erlaube mehrere Downloads.";
+        stand.innerHTML =
+          "<b>Fertig.</b> Die Videos liegen bei deinen Downloads. Fragt der Browser nach, erlaube mehrere Downloads.";
       }
     } catch (x) {
       console.error(x);

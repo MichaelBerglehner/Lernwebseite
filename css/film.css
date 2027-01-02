@@ -111,9 +111,7 @@
   left: 28px;
   padding: 1px 9px 1px 22px;
   border-radius: 6px;
-  background:
-    radial-gradient(circle at 12px 50%, #ff3b30 5px, transparent 5.5px),
-    rgb(17 24 27 / 62%);
+  background: radial-gradient(circle at 12px 50%, #ff3b30 5px, transparent 5.5px), rgb(17 24 27 / 62%);
   color: #fff;
   font:
     600 13px/1.5 Poppins,
@@ -198,7 +196,8 @@
   list-style: none;
   background:
     repeating-linear-gradient(90deg, #fff 0 8px, transparent 8px 18px) 5px 3px / 100% 5px repeat-x,
-    repeating-linear-gradient(90deg, #fff 0 8px, transparent 8px 18px) 5px calc(100% - 3px) / 100% 5px repeat-x,
+    repeating-linear-gradient(90deg, #fff 0 8px, transparent 8px 18px) 5px calc(100% - 3px) / 100% 5px
+      repeat-x,
     #1b2429;
   border-radius: 4px;
 }
@@ -223,7 +222,9 @@
   width: 100%;
   aspect-ratio: 16/9;
   object-fit: cover;
-  font: 700 20px/1 Poppins, sans-serif;
+  font:
+    700 20px/1 Poppins,
+    sans-serif;
 }
 .fk-streifen i {
   color: #8fa3b0;
@@ -1919,7 +1920,8 @@
   border-radius: 8px;
   background:
     repeating-linear-gradient(90deg, #fff 0 9px, transparent 9px 19px) 5px 3px / 100% 5px no-repeat,
-    repeating-linear-gradient(90deg, #fff 0 9px, transparent 9px 19px) 5px calc(100% - 3px) / 100% 5px no-repeat,
+    repeating-linear-gradient(90deg, #fff 0 9px, transparent 9px 19px) 5px calc(100% - 3px) / 100% 5px
+      no-repeat,
     #1c262b;
 }
 .fb-streifen ol {
@@ -2405,7 +2407,9 @@
   border-radius: 12px;
   background: #fff;
   color: var(--ink);
-  font: 700 17px/1.2 Poppins, sans-serif;
+  font:
+    700 17px/1.2 Poppins,
+    sans-serif;
   cursor: pointer;
 }
 .inhalt .klappe3 :is(.kl3-zahlen, .kl3-was) button,

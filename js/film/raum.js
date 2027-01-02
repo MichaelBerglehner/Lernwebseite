@@ -17,11 +17,7 @@ const RAUM = (() => {
   const TINTE = "#11181b";
   const plus = (a, b, k = 1) => [a[0] + b[0] * k, a[1] + b[1] * k, a[2] + b[2] * k];
   const mal = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
-  const kreuz = (a, b) => [
-    a[1] * b[2] - a[2] * b[1],
-    a[2] * b[0] - a[0] * b[2],
-    a[0] * b[1] - a[1] * b[0],
-  ];
+  const kreuz = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
   const laenge = a => Math.hypot(a[0], a[1], a[2]);
 
   /* ---------- Matrizen: drei Achsen und ein Ort ---------- */

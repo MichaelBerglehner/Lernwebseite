@@ -43,7 +43,9 @@
       t += d;
       if (y - x < 0.002) return [s];
       const M = { ...s, von: s.von + x, bis: s.von + y };
-      return [{ ...s, bis: s.von + x }, f(M), { ...s, von: s.von + y }].filter(z => z && z.bis - z.von > 0.004);
+      return [{ ...s, bis: s.von + x }, f(M), { ...s, von: s.von + y }].filter(
+        z => z && z.bis - z.von > 0.004,
+      );
     });
   }
   function rendern(y, st) {
@@ -77,7 +79,9 @@
       const ziel = m.ducken && h > 0.03 ? 0.25 : 1;
       zu += (ziel - zu) * (ziel < zu ? 0.0006 : 0.00006);
       const f = ende && i > n - ende ? (n - i) / ende : 1;
-      K.forEach((k, j) => (k[i] = Math.max(-1, Math.min(1, s + (musik[j][i % musik[j].length] || 0) * g * zu * f))));
+      K.forEach(
+        (k, j) => (k[i] = Math.max(-1, Math.min(1, s + (musik[j][i % musik[j].length] || 0) * g * zu * f))),
+      );
     }
     return K;
   }
@@ -94,8 +98,24 @@
   function spur(raum, d, W) {
     const kann = k => (d.werkzeuge || []).includes(k);
     const q = x => raum.querySelector(x);
-    const leer = () => ({ stuecke: [], ein: 0, aus: 0, filter: null, musik: d.musik ? { name: d.musik, db: -8, ducken: false, aus: 0, nach: 0 } : null });
-    const w = { st: leer(), y: null, worte: [], original: 0, eigene: false, aus: null, kopf: 0, zurueck: [], gehoert: false };
+    const leer = () => ({
+      stuecke: [],
+      ein: 0,
+      aus: 0,
+      filter: null,
+      musik: d.musik ? { name: d.musik, db: -8, ducken: false, aus: 0, nach: 0 } : null,
+    });
+    const w = {
+      st: leer(),
+      y: null,
+      worte: [],
+      original: 0,
+      eigene: false,
+      aus: null,
+      kopf: 0,
+      zurueck: [],
+      gehoert: false,
+    };
     let musik = null; // die geladene Musik
     let fertig = null; // der fertige Ton zum Abspielen: Kanäle
     let E = null; // die Stimme nach allen Schnitten
@@ -111,13 +131,21 @@
         <div class="ft-leiste">${FILM.knopf("spiel", "spiel", "Abspielen", "ki-haupt")}${FILM.knopf("auswahl", "spiel", "Nur Auswahl")}${FILM.knopf("zurueck", "zurueck", "Rückgängig")}<span class="ki-luft"></span><label class="ft-zoom"><span>Lupe</span><input type="range" min="1" max="8" step="0.1" value="1"></label><label class="ft-schieb" hidden><span>Ausschnitt</span><input type="range" min="0" max="1" step="0.001" value="0"></label></div>
         <div class="ft-leiste ft-tun">${kann("schneiden") ? FILM.knopf("schneiden", "schere", "Herausschneiden") : ""}${kann("stumm") ? FILM.knopf("stumm", "ton", "Stumm") : ""}${kann("laut") ? FILM.knopf("lauter", "", "Lauter") + FILM.knopf("leiser", "", "Leiser") : ""}${kann("schneiden") || kann("stumm") || kann("laut") ? '<em class="ft-hinweis"></em>' : ""}</div>
         ${kann("filter") ? `<div class="ft-filter"><canvas role="img" aria-label="So laut sind die tiefen, mittleren und hohen Töne"></canvas><div><label><span>Hochpass<small> (nimmt tiefe Töne weg)</small>: <b data-f="hoch"></b></span><input type="range" data-r="hoch" min="0" max="1" step="0.005"></label><label><span>Tiefpass<small> (nimmt hohe Töne weg)</small>: <b data-f="tief"></b></span><input type="range" data-r="tief" min="0" max="1" step="0.005"></label></div></div>` : ""}
-        ${kann("blenden") || kann("musik") ? `<div class="ft-misch">${
-          kann("musik")
-            ? `<label><span>Musik</span><select data-m="name"><option value="">keine</option>${Object.entries(MUSIK)
-                .map(([k, [n, a]]) => `<option value="${k}">${n} (${a})</option>`)
-                .join("")}</select></label><label><span>Lautstärke der Musik: <b data-f="db"></b></span><input type="range" data-m="db" min="-40" max="0" step="1"></label><label class="ft-haken"><input type="checkbox" data-m="ducken"> leiser, wenn jemand spricht</label>`
+        ${
+          kann("blenden") || kann("musik")
+            ? `<div class="ft-misch">${
+                kann("musik")
+                  ? `<label><span>Musik</span><select data-m="name"><option value="">keine</option>${Object.entries(
+                      MUSIK,
+                    )
+                      .map(([k, [n, a]]) => `<option value="${k}">${n} (${a})</option>`)
+                      .join(
+                        "",
+                      )}</select></label><label><span>Lautstärke der Musik: <b data-f="db"></b></span><input type="range" data-m="db" min="-40" max="0" step="1"></label><label class="ft-haken"><input type="checkbox" data-m="ducken"> leiser, wenn jemand spricht</label>`
+                  : ""
+              }${kann("blenden") ? '<label><span>Einblenden: <b data-f="ein"></b></span><input type="range" data-b="ein" min="0" max="3" step="0.1"></label><label><span>Ausblenden: <b data-f="aus"></b></span><input type="range" data-b="aus" min="0" max="3" step="0.1"></label>' : ""}</div>`
             : ""
-        }${kann("blenden") ? '<label><span>Einblenden: <b data-f="ein"></b></span><input type="range" data-b="ein" min="0" max="3" step="0.1"></label><label><span>Ausblenden: <b data-f="aus"></b></span><input type="range" data-b="aus" min="0" max="3" step="0.1"></label>' : ""}</div>` : ""}
+        }
       </div>`;
 
     const c = q(".ft-welle canvas");
@@ -132,7 +160,8 @@
       if (!w.y) return;
       E = rendern(w.y, { ...w.st, ein: w.st.musik ? 0 : w.st.ein, aus: w.st.musik ? 0 : w.st.aus });
       fertig = [E];
-      if (w.st.musik && musik?.name == w.st.musik.name) fertig = mische(E, musik.y, { ...w.st.musik, aus: w.st.aus, nach: w.st.aus ? 1.5 : 0 });
+      if (w.st.musik && musik?.name == w.st.musik.name)
+        fertig = mische(E, musik.y, { ...w.st.musik, aus: w.st.aus, nach: w.st.aus ? 1.5 : 0 });
       w.kopf = Math.min(w.kopf, dauer());
       neu = true;
     }
@@ -243,7 +272,9 @@
           x.globalAlpha = stumm ? 0.3 : 1;
           x.fillStyle = FARBE[o.art] || "#1d7ca1";
           x.beginPath();
-          x.roundRect ? x.roundRect(X, H + 4 * s, Y - X, fuss - 8 * s, 5 * s) : x.rect(X, H + 4 * s, Y - X, fuss - 8 * s);
+          x.roundRect
+            ? x.roundRect(X, H + 4 * s, Y - X, fuss - 8 * s, 5 * s)
+            : x.rect(X, H + 4 * s, Y - X, fuss - 8 * s);
           x.fill();
           x.save();
           x.clip();
@@ -330,20 +361,37 @@
     const hertz = f => Math.round(f).toLocaleString("de-DE") + "\u00a0Hz";
     function anzeige() {
       const da = !!w.y;
-      q(".ft-laenge").textContent = da ? FILM.sekunden(dauer()) + (Math.abs(dauer() - w.original) > 0.01 ? ` (vorher ${FILM.sekunden(w.original)})` : "") : "";
+      q(".ft-laenge").textContent = da
+        ? FILM.sekunden(dauer()) +
+          (Math.abs(dauer() - w.original) > 0.01 ? ` (vorher ${FILM.sekunden(w.original)})` : "")
+        : "";
       raum.querySelectorAll("[data-tat]").forEach(k => {
         const t = k.dataset.tat;
         if (t == "auf") return;
-        k.disabled = !da || (["schneiden", "stumm", "lauter", "leiser", "auswahl"].includes(t) && !w.aus) || (t == "zurueck" && !w.zurueck.length);
+        k.disabled =
+          !da ||
+          (["schneiden", "stumm", "lauter", "leiser", "auswahl"].includes(t) && !w.aus) ||
+          (t == "zurueck" && !w.zurueck.length);
       });
       const hin = q(".ft-hinweis");
-      if (hin) hin.textContent = !da ? "" : w.aus ? `Markiert: ${FILM.sekunden(w.aus[1] - w.aus[0])}` : "Zieh über die Wellenform, um etwas zu markieren.";
+      if (hin)
+        hin.textContent = !da
+          ? ""
+          : w.aus
+            ? `Markiert: ${FILM.sekunden(w.aus[1] - w.aus[0])}`
+            : "Zieh über die Wellenform, um etwas zu markieren.";
       q(".ft-schieb").hidden = zoom < 1.05;
       const F = w.st.filter || {};
       raum.querySelectorAll("[data-f]").forEach(e => {
         const k = e.dataset.f;
         const m = w.st.musik;
-        e.textContent = { hoch: F.hoch ? "unter " + hertz(F.hoch) : "aus", tief: F.tief ? "über " + hertz(F.tief) : "aus", ein: FILM.sekunden(w.st.ein), aus: FILM.sekunden(w.st.aus), db: m ? `${m.db}\u00a0dB`.replace("-", "−") : "" }[k];
+        e.textContent = {
+          hoch: F.hoch ? "unter " + hertz(F.hoch) : "aus",
+          tief: F.tief ? "über " + hertz(F.tief) : "aus",
+          ein: FILM.sekunden(w.st.ein),
+          aus: FILM.sekunden(w.st.aus),
+          db: m ? `${m.db}\u00a0dB`.replace("-", "−") : "",
+        }[k];
       });
       raum.querySelectorAll("[data-r]").forEach(r => {
         const k = r.dataset.r;
@@ -357,7 +405,10 @@
         else [r.checked, r.disabled] = [!!m?.ducken, !m];
       });
       const g = q(".ft-groesse");
-      if (g) g.textContent = fertig ? `${FILM.megabyte(44 + fertig[0].length * 2 * fertig.length)}, ${fertig.length > 1 ? "Stereo" : "Mono"}` : "";
+      if (g)
+        g.textContent = fertig
+          ? `${FILM.megabyte(44 + fertig[0].length * 2 * fertig.length)}, ${fertig.length > 1 ? "Stereo" : "Mono"}`
+          : "";
       filterbild();
       neu = true;
     }
@@ -369,7 +420,8 @@
       if (P) {
         w.kopf = Math.min(P.ort(), dauer());
         // Der Ausschnitt wandert mit
-        if (zoom > 1 && (w.kopf > fenster + sicht() * 0.95 || w.kopf < fenster)) fenster = KI.klemme(w.kopf - sicht() * 0.1, 0, dauer() - sicht());
+        if (zoom > 1 && (w.kopf > fenster + sicht() * 0.95 || w.kopf < fenster))
+          fenster = KI.klemme(w.kopf - sicht() * 0.1, 0, dauer() - sicht());
         neu = true;
       }
       if (!neu && c.width == Math.round(c.clientWidth * Math.min(2, devicePixelRatio || 1))) return;
@@ -442,10 +494,15 @@
     };
     const lauter = db => {
       merkeAlt();
-      w.st.stuecke = aendere(w.st.stuecke, ...w.aus, s => ({ ...s, db: KI.klemme((s.db || 0) + db, -30, 30), stumm: false }));
+      w.st.stuecke = aendere(w.st.stuecke, ...w.aus, s => ({
+        ...s,
+        db: KI.klemme((s.db || 0) + db, -30, 30),
+        stumm: false,
+      }));
       rechne();
       const [a, b] = w.aus.map(t => Math.round(t * R));
-      if (KLANG.pegel(E, a, b).spitze > -0.1) W.melde("Achtung, rot bedeutet <b>übersteuert</b>: Lauter geht es nicht, es kratzt.", "nein");
+      if (KLANG.pegel(E, a, b).spitze > -0.1)
+        W.melde("Achtung, rot bedeutet <b>übersteuert</b>: Lauter geht es nicht, es kratzt.", "nein");
     };
     raum.addEventListener("click", e => {
       const k = e.target.closest("[data-tat]");
@@ -460,7 +517,11 @@
       if (e.target.closest(".ft-zoom")) {
         const m = fenster + sicht() / 2;
         zoom = +e.target.value;
-        const mitte = w.aus ? (w.aus[0] + w.aus[1]) / 2 : w.kopf > fenster && w.kopf < fenster + sicht() ? w.kopf : m;
+        const mitte = w.aus
+          ? (w.aus[0] + w.aus[1]) / 2
+          : w.kopf > fenster && w.kopf < fenster + sicht()
+            ? w.kopf
+            : m;
         fenster = KI.klemme(mitte - sicht() / 2, 0, Math.max(0, dauer() - sicht()));
         q(".ft-schieb input").value = dauer() - sicht() > 0 ? fenster / (dauer() - sicht()) : 0;
         return anzeige();
@@ -563,7 +624,10 @@
         try {
           const t = await b.stopp();
           nimm(KLANG.mono(t.y), [], true);
-          W.melde(`Im Kasten: ${FILM.sekunden(w.original)}. Hör sie dir an. Nichts davon verlässt dein Gerät.`, "ja");
+          W.melde(
+            `Im Kasten: ${FILM.sekunden(w.original)}. Hör sie dir an. Nichts davon verlässt dein Gerät.`,
+            "ja",
+          );
         } catch (e) {
           W.melde("Diese Aufnahme hat nicht geklappt. Versuch es noch einmal.", "nein");
         }
@@ -577,7 +641,10 @@
       try {
         mik = await KLANG.mikrofon();
       } catch (e) {
-        return W.melde("Ich bekomme kein Mikrofon. Erlaube es im Browser, oder nimm mit der App für Sprachmemos auf und öffne die Datei hier.", "nein");
+        return W.melde(
+          "Ich bekomme kein Mikrofon. Erlaube es im Browser, oder nimm mit der App für Sprachmemos auf und öffne die Datei hier.",
+          "nein",
+        );
       }
       band = mik.aufnehmen();
       knopfText("auf", "Stopp", "stopp");
@@ -610,7 +677,9 @@
       kaputt: () => w.worte.filter(o => !["aeh", "stoer"].includes(o.art) && rest(o) < 0.9).map(o => o.t),
       unterschied() {
         const M = { true: [], false: [] };
-        for (const [o, a, b, , stumm] of lage()) if (!stumm && E) M[o.art == "leise"].push(KLANG.pegel(E, Math.round(a * R), Math.round(b * R)).mittel);
+        for (const [o, a, b, , stumm] of lage())
+          if (!stumm && E)
+            M[o.art == "leise"].push(KLANG.pegel(E, Math.round(a * R), Math.round(b * R)).mittel);
         const mittel = L => 10 * Math.log10(L.reduce((s, p) => s + 10 ** (p / 10), 0) / L.length);
         return M.true.length && M.false.length ? mittel(M.false) - mittel(M.true) : 99;
       },
@@ -620,7 +689,9 @@
         if (!w.st.musik || musik?.name != w.st.musik.name || !E) return 99;
         // Nur dort messen, wo gesprochen wird
         const L = lage().filter(z => !z[4]);
-        const stimme = L.length ? Math.max(...L.map(z => KLANG.pegel(E, Math.round(z[1] * R), Math.round(z[2] * R)).mittel)) : KLANG.pegel(E).mittel + 3;
+        const stimme = L.length
+          ? Math.max(...L.map(z => KLANG.pegel(E, Math.round(z[1] * R), Math.round(z[2] * R)).mittel))
+          : KLANG.pegel(E).mittel + 3;
         return stimme - (musik.pegel + w.st.musik.db - (w.st.musik.ducken ? 12 : 0));
       },
       markiere(a, b) {
@@ -656,7 +727,13 @@
       // Für den Test: eine Aufnahme ohne Mikrofon
       probe: (y, worte = []) => nimm(y, worte, true),
       bereit: null,
-      stand: () => ({ st: w.st, eigene: w.eigene, y: w.eigene ? w.y : null, original: w.original, gehoert: w.gehoert }),
+      stand: () => ({
+        st: w.st,
+        eigene: w.eigene,
+        y: w.eigene ? w.y : null,
+        original: w.original,
+        gehoert: w.gehoert,
+      }),
       async setze(s) {
         await w.bereit;
         if (s.eigene && s.y) nimm(s.y, [], true);
@@ -671,7 +748,13 @@
     });
     w.bereit = d.datei
       ? KLANG.hole(d.datei)
-          .then(t => nimm(KLANG.mono(t.y), (KLANGDATEN.worte[d.datei] || []).map(o => ({ ...o })), false))
+          .then(t =>
+            nimm(
+              KLANG.mono(t.y),
+              (KLANGDATEN.worte[d.datei] || []).map(o => ({ ...o })),
+              false,
+            ),
+          )
           .catch(e => {
             console.warn(e);
             W.melde("Die Aufnahme konnte nicht geladen werden. Prüfe die Internetverbindung.", "nein");
@@ -726,7 +809,10 @@
       x.fillStyle = f;
       x.fill();
       x.stroke();
-      for (const [a, b] of [[0.28, -0.34], [0.78, -0.24]]) {
+      for (const [a, b] of [
+        [0.28, -0.34],
+        [0.78, -0.24],
+      ]) {
         x.beginPath();
         x.arc(r * a, r * b, r * 0.26, 0, 7);
         x.fillStyle = "#fff";
@@ -773,7 +859,8 @@
       x.strokeStyle = "#fff";
       x.lineWidth = h / 150;
       x.beginPath();
-      for (let i = 0; i <= 60; i++) x[i ? "lineTo" : "moveTo"]((i * b) / 60, G[1] + Math.sin(i * 0.9 + t * 2.4) * h * 0.008);
+      for (let i = 0; i <= 60; i++)
+        x[i ? "lineTo" : "moveTo"]((i * b) / 60, G[1] + Math.sin(i * 0.9 + t * 2.4) * h * 0.008);
       x.stroke();
       x.font = `700 ${h * 0.058}px Poppins, sans-serif`;
       x.textBaseline = "middle";
@@ -828,7 +915,11 @@
     }
     const punkte = () =>
       (q(".ft-punkte").innerHTML =
-        art == "spiel" || w.fertig ? `<mark>${KI.prozent(w.anteil)}</mark> im grünen Bereich` : mikro && art == "probe" ? "Stell die Verstärkung so ein, dass Paula im Grünen schwimmt." : "");
+        art == "spiel" || w.fertig
+          ? `<mark>${KI.prozent(w.anteil)}</mark> im grünen Bereich`
+          : mikro && art == "probe"
+            ? "Stell die Verstärkung so ein, dass Paula im Grünen schwimmt."
+            : "");
     const knopf = (t, s) => (q('[data-tat="los"]').innerHTML = `${FILM.symbol(s)}<span>${t}</span>`);
 
     const schluss = () => {
@@ -839,7 +930,9 @@
       w.fertig = laut > DAUER * 0.25 * 30 || !mikro;
       w.bestes = Math.max(w.bestes, w.fertig ? w.anteil : 0);
       knopf(mikro ? "Noch einmal sprechen" : "Noch einmal", mikro ? "mikro" : "spiel");
-      q(".ft-text")?.querySelectorAll("span").forEach(s => s.classList.remove("dran"));
+      q(".ft-text")
+        ?.querySelectorAll("span")
+        .forEach(s => s.classList.remove("dran"));
       W.melde(
         !w.fertig
           ? "Da war kaum etwas zu hören. Dreh die Verstärkung auf oder geh näher ans Mikrofon."
@@ -876,7 +969,9 @@
         }
         w.anteil = laut ? gut / laut : 0;
         const z = Math.floor(((t - t0) / DAUER) * zeilen.length);
-        q(".ft-text")?.querySelectorAll("span").forEach((s, i) => s.classList.toggle("dran", i == z));
+        q(".ft-text")
+          ?.querySelectorAll("span")
+          .forEach((s, i) => s.classList.toggle("dran", i == z));
         punkte();
         if (t - t0 > DAUER) schluss();
       }
@@ -926,17 +1021,26 @@
         w.laeuft = true;
         knopf("Stopp", "stopp");
       } catch (x_) {
-        W.melde(mikro ? "Ich bekomme kein Mikrofon. Erlaube es im Browser, oder überspring die Aufgabe mit dem Pfeil rechts." : "Das Band konnte nicht geladen werden.", "nein");
+        W.melde(
+          mikro
+            ? "Ich bekomme kein Mikrofon. Erlaube es im Browser, oder überspring die Aufgabe mit dem Pfeil rechts."
+            : "Das Band konnte nicht geladen werden.",
+          "nein",
+        );
       }
     });
     const reg = q(".ft-regel input");
-    const zeig = () => (q(".ft-regel b").textContent = `${w.regler > 0 ? "+" : ""}${w.regler} dB`.replace("-", "−"));
+    const zeig = () =>
+      (q(".ft-regel b").textContent = `${w.regler > 0 ? "+" : ""}${w.regler} dB`.replace("-", "−"));
     reg.addEventListener("input", () => {
       w.regler = +reg.value;
       band?.P.laut(KLANG.ausDb(Math.min(12, w.regler - 4)));
       zeig();
     });
-    addEventListener("folie", () => !raum.closest(".folie")?.hidden || (mik?.aus(), (mik = null), KLANG.stille()));
+    addEventListener(
+      "folie",
+      () => !raum.closest(".folie")?.hidden || (mik?.aus(), (mik = null), KLANG.stille()),
+    );
     zeig();
     Object.assign(w, {
       STUFEN,

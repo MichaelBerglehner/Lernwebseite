@@ -8,7 +8,11 @@
   const ARTEN = {
     kugel: ["Kugel", "hört nach allen Seiten gleich gut", () => 1],
     niere: ["Niere", "hört nach vorn gut, nach hinten fast nichts", a => (1 + Math.cos(a)) / 2],
-    keule: ["Keule", "hört nur einen schmalen Streifen vor sich", a => Math.abs(0.25 + 0.75 * Math.cos(a)) * (0.55 + 0.45 * Math.cos(a / 2) ** 6)],
+    keule: [
+      "Keule",
+      "hört nur einen schmalen Streifen vor sich",
+      a => Math.abs(0.25 + 0.75 * Math.cos(a)) * (0.55 + 0.45 * Math.cos(a / 2) ** 6),
+    ],
   };
   const G = Math.PI / 180;
   const GERD = { weit: 1.6, w: 168 }; // So weit weg sitzt Gerd vom Mikrofon, in dieser Richtung (0: Paula)
@@ -27,7 +31,7 @@
       const q = y => raum.querySelector(y);
       const arten = d.arten || Object.keys(ARTEN);
       const w = { art: "kugel", dreh: 150, nah: 1.2, ...d.start, beste: {} };
-      raum.innerHTML = `${W.kopf('<b>Mikrofon zwischen Paula und Gerd</b>')}
+      raum.innerHTML = `${W.kopf("<b>Mikrofon zwischen Paula und Gerd</b>")}
         <div class="fr"><div class="fr-plan"><svg viewBox="0 0 640 330" role="img" aria-label="Paula links, Gerd mit Chips rechts, dazwischen das Mikrofon"></svg></div>
         <div class="fr-regler"><div class="fk-wahl" role="group" aria-label="Richtwirkung"><span>Mikrofon:</span>${arten.map(a => `<button type="button" data-art="${a}">${ARTEN[a][0]}</button>`).join("")}</div>
         <label><span>Mikrofon drehen</span><input type="range" data-r="dreh" min="-180" max="180" step="2"></label>
@@ -54,7 +58,11 @@
         });
         const { stimme, chips } = hoere(w.art, w.dreh, w.nah);
         const wellen = (x, y, s, n, farbe) =>
-          Array.from({ length: 3 }, (_, i) => `<path d="M${x + s * (34 + i * 13)} ${y - 15 - i * 8}a${26 + i * 12} ${26 + i * 12} 0 0 ${s > 0 ? 1 : 0} 0 ${30 + i * 16}" fill="none" stroke="${farbe}" stroke-width="4" opacity="${KI.klemme((n + 22 - i * 5) / 16, 0.12, 1)}"/>`).join("");
+          Array.from(
+            { length: 3 },
+            (_, i) =>
+              `<path d="M${x + s * (34 + i * 13)} ${y - 15 - i * 8}a${26 + i * 12} ${26 + i * 12} 0 0 ${s > 0 ? 1 : 0} 0 ${30 + i * 16}" fill="none" stroke="${farbe}" stroke-width="4" opacity="${KI.klemme((n + 22 - i * 5) / 16, 0.12, 1)}"/>`,
+          ).join("");
         svg.innerHTML = `<rect width="640" height="330" fill="#a5d77c"/><path d="M0 250Q160 232 320 246T640 238V330H0Z" fill="#8fd06a"/>
           <path d="M${punkte.join("L")}Z" fill="#ffd21f" fill-opacity=".55" stroke="#11181b" stroke-width="3" stroke-dasharray="7 6"/>
           ${wellen(P[0] + 20, P[1] - 30, 1, stimme, "#1d7ca1")}${wellen(C[0] - 6, C[1] + 4, -1, chips, "#a5140d")}
@@ -65,7 +73,10 @@
         w.chips = chips;
         w.abstand = stimme - chips;
         if (stimme > -20) w.beste[w.art] = Math.max(w.beste[w.art] ?? -99, w.abstand);
-        for (const [k, n] of [["s", stimme], ["c", chips]]) {
+        for (const [k, n] of [
+          ["s", stimme],
+          ["c", chips],
+        ]) {
           const e = q(`.fr-messer .${k}`);
           e.firstChild.style.width = `${KI.klemme((n + 40) * 1.75, 2, 100)}%`;
           e.nextElementSibling.textContent = `${Math.round(n) > 0 ? "+" : ""}${Math.round(n).toString().replace("-", "−")} dB`;
@@ -78,7 +89,9 @@
               : w.abstand > -3
                 ? "Chips und Paula sind fast gleich laut."
                 : "Man hört fast nur Chips.";
-        raum.querySelectorAll("[data-art]").forEach(k => k.setAttribute("aria-pressed", k.dataset.art == w.art));
+        raum
+          .querySelectorAll("[data-art]")
+          .forEach(k => k.setAttribute("aria-pressed", k.dataset.art == w.art));
         raum.querySelectorAll("[data-r]").forEach(r => (r.value = w[r.dataset.r]));
         if (knoten) {
           const t = KLANG.buehne().currentTime;
@@ -146,7 +159,10 @@
         zug(dx, dy, e) {
           const r = svg.getBoundingClientRect();
           const { M } = ort();
-          const [x, y] = [((e.clientX - r.left) / r.width) * 640 - M[0], ((e.clientY - r.top) / r.height) * 330 - M[1]];
+          const [x, y] = [
+            ((e.clientX - r.left) / r.width) * 640 - M[0],
+            ((e.clientY - r.top) / r.height) * 330 - M[1],
+          ];
           let g = 180 - Math.atan2(y, x) / G;
           if (g > 180) g -= 360;
           w.dreh = Math.round(g / 2) * 2;

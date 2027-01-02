@@ -42,7 +42,8 @@
     const i = GRENZEN.findIndex(g => r < g);
     const groesse = [...REIHE].reverse()[i < 0 ? 6 : i];
     const w = st.hoch;
-    const perspektive = w >= 48 ? "vogel" : w > 14 ? "aufsicht" : w >= -9 ? "normal" : w > -25 ? "untersicht" : "frosch";
+    const perspektive =
+      w >= 48 ? "vogel" : w > 14 ? "aufsicht" : w >= -9 ? "normal" : w > -25 ? "untersicht" : "frosch";
     return { groesse, perspektive, r };
   }
 
@@ -195,7 +196,9 @@
                   ["paula", "Paula Quappe"],
                 ]
                   .map(([k, n]) => `<option value="${k}">${n}</option>`)
-                  .join("")}</select></label><label>Wo? <select data-s="platz"><option value="see">am Brunnen</option><option value="schloss">im Schloss</option></select></label><label><input type="checkbox" data-s="gitter"> Drittelraster</label></div>`
+                  .join(
+                    "",
+                  )}</select></label><label>Wo? <select data-s="platz"><option value="see">am Brunnen</option><option value="schloss">im Schloss</option></select></label><label><input type="checkbox" data-s="gitter"> Drittelraster</label></div>`
               : ""
           }
           <ol class="fk-streifen"></ol>
@@ -225,10 +228,32 @@
         }
         SET.wald(b, { t: ruhig ? 0 : t, weit: true, set: achse });
         if (achse) {
-          b.in([-0.85, -1.4, 0], () => FIGUR.axel(b, { kostuem: true, vorn: [0, 30], mund: ruhig ? 0 : Math.max(0, Math.sin(t * 9)) * (t % 4 < 2) }), { z: 90 });
-          b.in([0.85, -1.4, 0], () => FIGUR.grazia(b, { mund: ruhig ? 0 : Math.max(0, Math.sin(t * 9)) * (t % 4 > 2) }), { z: -90 });
+          b.in(
+            [-0.85, -1.4, 0],
+            () =>
+              FIGUR.axel(b, {
+                kostuem: true,
+                vorn: [0, 30],
+                mund: ruhig ? 0 : Math.max(0, Math.sin(t * 9)) * (t % 4 < 2),
+              }),
+            { z: 90 },
+          );
+          b.in(
+            [0.85, -1.4, 0],
+            () => FIGUR.grazia(b, { mund: ruhig ? 0 : Math.max(0, Math.sin(t * 9)) * (t % 4 > 2) }),
+            { z: -90 },
+          );
         } else if (film?.W.geht) {
-          b.in([K.x, -1.4, 0.03 * Math.abs(Math.sin(t * 8))], () => FIGUR.axel(b, { lauf: Math.sin(t * 8), arm: [20, 20], vorn: [25 * Math.sin(t * 8), -25 * Math.sin(t * 8)] }), { z: 84 });
+          b.in(
+            [K.x, -1.4, 0.03 * Math.abs(Math.sin(t * 8))],
+            () =>
+              FIGUR.axel(b, {
+                lauf: Math.sin(t * 8),
+                arm: [20, 20],
+                vorn: [25 * Math.sin(t * 8), -25 * Math.sin(t * 8)],
+              }),
+            { z: 84 },
+          );
         } else b.in([FIG[0], FIG[1], 0], () => puppe(b, t));
         return [b.teile, KLIPP.WIESE];
       };
@@ -238,7 +263,7 @@
         const K = KLIPP.auf(o.x, o.y, 1.3, p, wen == "beide" ? 42 : 24);
         // Immer gleich groß: Wer näher steht, nimmt einen größeren Bildwinkel
         const e = Math.hypot(p[0] - o.x, p[1] - o.y);
-        K.weite = Math.max(12, Math.min(70, ((2 * Math.atan((wen == "beide" ? 1.15 : 0.5) / e)) / RAUM.G)));
+        K.weite = Math.max(12, Math.min(70, (2 * Math.atan((wen == "beide" ? 1.15 : 0.5) / e)) / RAUM.G));
         return K;
       };
       const kamera = () => (achse ? achsenkamera() : kran(w.st, FIG));
@@ -372,9 +397,16 @@
           const p = PERSON[w.wen];
           const gesicht =
             w.wen == "beide" ||
-            (w.wen == "axel" ? w.ort.x - p[0] : p[0] - w.ort.x) > 0.25 * Math.hypot(w.ort.x - p[0], w.ort.y - p[1]);
+            (w.wen == "axel" ? w.ort.x - p[0] : p[0] - w.ort.x) >
+              0.25 * Math.hypot(w.ort.x - p[0], w.ort.y - p[1]);
           if (w.fotos.length >= 4) w.fotos = [];
-          w.fotos.push({ url, wen: w.wen, seite: w.ort.y < -1.4 ? "vorn" : "hinten", gesicht, ort: { ...w.ort } });
+          w.fotos.push({
+            url,
+            wen: w.wen,
+            seite: w.ort.y < -1.4 ? "vorn" : "hinten",
+            gesicht,
+            ort: { ...w.ort },
+          });
           const [v, f] = w.fotos.slice(-2);
           W.melde(
             f && v.seite != f.seite
@@ -421,7 +453,10 @@
           } else {
             if (w.fotos.length >= 8) w.fotos.shift();
             w.fotos.push(f);
-            W.melde(`${GROESSEN[E.groesse][0]}, ${BLICKE[E.perspektive][0]}. Tippe unten auf ein Bild, dann wird es gespeichert.`, "ja");
+            W.melde(
+              `${GROESSEN[E.groesse][0]}, ${BLICKE[E.perspektive][0]}. Tippe unten auf ein Bild, dann wird es gespeichert.`,
+              "ja",
+            );
           }
         }
         neu = true;
@@ -432,7 +467,12 @@
       /* ---------- Kamerabewegungen erkennen ---------- */
       const starte = () => {
         const n = runden[w.runde];
-        film = { W: WEGE[n], ab: performance.now() + 250, offen: film?.nr == w.runde && film.offen, nr: w.runde };
+        film = {
+          W: WEGE[n],
+          ab: performance.now() + 250,
+          offen: film?.nr == w.runde && film.offen,
+          nr: w.runde,
+        };
         plan.hidden = !film.offen;
       };
       const rate = art => {
@@ -480,15 +520,32 @@
         raum.querySelectorAll("[data-r]").forEach(r => {
           r.value = r.dataset.r == "ab" ? regler(w.st.ab) : w.st[r.dataset.r];
         });
-        raum.querySelectorAll("[data-wen]").forEach(k => k.setAttribute("aria-pressed", k.dataset.wen == w.wen));
+        raum
+          .querySelectorAll("[data-wen]")
+          .forEach(k => k.setAttribute("aria-pressed", k.dataset.wen == w.wen));
         const s = q(".fk-streifen");
         const feld = (f, name) =>
           `<li${f ? ' class="da"' : ""}>${f ? (modus == "frei" ? `<button type="button" data-speicher="${w.fotos.indexOf(f)}" title="Bild speichern"><img src="${f.url}" alt=""></button>` : `<img src="${f.url}" alt="">`) : "<i>?</i>"}<span>${name}</span></li>`;
         s.hidden = weg;
-        if (sammeln) s.innerHTML = sammeln.map(k => feld(w.fotos.find(f => f.groesse == k || f.perspektive == k), NAME[k][0])).join("");
+        if (sammeln)
+          s.innerHTML = sammeln
+            .map(k =>
+              feld(
+                w.fotos.find(f => f.groesse == k || f.perspektive == k),
+                NAME[k][0],
+              ),
+            )
+            .join("");
         else if (achse)
           s.innerHTML = [0, 1, 2, 3]
-            .map(i => feld(w.fotos[i], w.fotos[i] ? { beide: "beide", axel: "Frosch", grazia: "Prinzessin" }[w.fotos[i].wen] : `Bild ${i + 1}`))
+            .map(i =>
+              feld(
+                w.fotos[i],
+                w.fotos[i]
+                  ? { beide: "beide", axel: "Frosch", grazia: "Prinzessin" }[w.fotos[i].wen]
+                  : `Bild ${i + 1}`,
+              ),
+            )
             .join("");
         else s.innerHTML = w.fotos.map(f => feld(f, GROESSEN[f.groesse][0])).join("");
         if (achse) q('[data-tat="reihe"]').disabled = w.fotos.length < 2;
@@ -574,7 +631,12 @@
           { passive: false },
         );
         c.addEventListener("keydown", e => {
-          const z = { ArrowLeft: ["rund", -6], ArrowRight: ["rund", 6], ArrowUp: ["hoch", 4], ArrowDown: ["hoch", -4] }[e.key];
+          const z = {
+            ArrowLeft: ["rund", -6],
+            ArrowRight: ["rund", 6],
+            ArrowUp: ["hoch", 4],
+            ArrowDown: ["hoch", -4],
+          }[e.key];
           if (z) w.st[z[0]] += z[1];
           else if (e.key == "+") w.st.ab *= 0.88;
           else if (e.key == "-") w.st.ab *= 1.14;
@@ -590,12 +652,17 @@
         const setz = e => {
           const r = plan.getBoundingClientRect();
           const massstab = (2 * KARTE.z * Math.tan((KARTE.weite * RAUM.G) / 2)) / r.height;
-          setzOrt(KARTE.x + (e.clientX - r.left - r.width / 2) * massstab, KARTE.y - (e.clientY - r.top - r.height / 2) * massstab);
+          setzOrt(
+            KARTE.x + (e.clientX - r.left - r.width / 2) * massstab,
+            KARTE.y - (e.clientY - r.top - r.height / 2) * massstab,
+          );
         };
         plan.tabIndex = 0;
         FILM.ziehe(plan, { ab: setz, zug: (dx, dy, e) => setz(e) });
         plan.addEventListener("keydown", e => {
-          const z = { ArrowLeft: [-0.3, 0], ArrowRight: [0.3, 0], ArrowUp: [0, 0.3], ArrowDown: [0, -0.3] }[e.key];
+          const z = { ArrowLeft: [-0.3, 0], ArrowRight: [0.3, 0], ArrowUp: [0, 0.3], ArrowDown: [0, -0.3] }[
+            e.key
+          ];
           if (!z) return;
           e.preventDefault();
           e.stopPropagation();
@@ -633,12 +700,30 @@
         rate,
         weiter: () => q('[data-tat="weiter"]')?.click(),
         loese() {
-          if (modus == "groesse") for (const ab of [15, 8, 3.6, 2.15, 1.45, 0.92, 0.5]) (w.stell({ ab, hoch: 3 }), foto());
-          if (modus == "perspektive") for (const [ab, hoch] of [[5, 70], [3, 3], [1.9, -50]]) (w.stell({ ab, hoch }), foto());
+          if (modus == "groesse")
+            for (const ab of [15, 8, 3.6, 2.15, 1.45, 0.92, 0.5]) (w.stell({ ab, hoch: 3 }), foto());
+          if (modus == "perspektive")
+            for (const [ab, hoch] of [
+              [5, 70],
+              [3, 3],
+              [1.9, -50],
+            ])
+              (w.stell({ ab, hoch }), foto());
           if (modus == "ansage")
             runden.forEach(([g, p]) => {
-              const ab = { weit: 15, totale: 7, halbtotale: 3.6, halbnah: 2.2, nah: 1.45, gross: 0.92, detail: 0.5 }[g || "halbnah"];
-              w.stell({ ab, hoch: { vogel: 66, aufsicht: 30, normal: 2, untersicht: -17, frosch: -50 }[p || "normal"] });
+              const ab = {
+                weit: 15,
+                totale: 7,
+                halbtotale: 3.6,
+                halbnah: 2.2,
+                nah: 1.45,
+                gross: 0.92,
+                detail: 0.5,
+              }[g || "halbnah"];
+              w.stell({
+                ab,
+                hoch: { vogel: 66, aufsicht: 30, normal: 2, untersicht: -17, frosch: -50 }[p || "normal"],
+              });
               foto();
             });
           if (weg)

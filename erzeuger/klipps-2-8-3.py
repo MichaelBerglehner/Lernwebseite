@@ -26,10 +26,36 @@ B, H, FPS = 1280, 720, 25
 ZIEL = Path("medien/film")
 nur = sys.argv[1:]
 # Zeitpunkt für das Standbild eines Klipps
-STILL = {"brunnen": 3.4, "kugel": 1.7, "weint": 2.6, "quak": 3.4, "deal": 2.4, "flucht": 2.3, "tuer": 3.6, "teller": 2.6, "wurf": 2.0, "doch": 3.6}
-MUSIK = {"swing": "Tümpel-Swing", "nebel": "Nebel im Schilf", "seerose": "Seerose", "nachricht": "Tagesquak", "hopser": "Hopserlauf", "abspann": "Abspann"}
+STILL = {
+    "brunnen": 3.4,
+    "kugel": 1.7,
+    "weint": 2.6,
+    "quak": 3.4,
+    "deal": 2.4,
+    "flucht": 2.3,
+    "tuer": 3.6,
+    "teller": 2.6,
+    "wurf": 2.0,
+    "doch": 3.6,
+}
+MUSIK = {
+    "swing": "Tümpel-Swing",
+    "nebel": "Nebel im Schilf",
+    "seerose": "Seerose",
+    "nachricht": "Tagesquak",
+    "hopser": "Hopserlauf",
+    "abspann": "Abspann",
+}
 # Kamerakran: Abstand, Höhe in Grad
-GROESSEN = {"weit": (15, 4), "totale": (8, 4), "halbtotale": (3.7, 3), "halbnah": (2.2, 3), "nah": (1.45, 3), "gross": (0.95, 2), "detail": (0.5, 2)}
+GROESSEN = {
+    "weit": (15, 4),
+    "totale": (8, 4),
+    "halbtotale": (3.7, 3),
+    "halbnah": (2.2, 3),
+    "nah": (1.45, 3),
+    "gross": (0.95, 2),
+    "detail": (0.5, 2),
+}
 BLICKE = {"vogel": (4.6, 64), "normal": (3.4, 2), "frosch": (1.9, -44)}
 
 with sync_playwright() as p:

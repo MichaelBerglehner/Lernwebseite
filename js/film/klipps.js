@@ -84,7 +84,10 @@ const KLIPP = (() => {
       const noch = zw(t, 3.9, 6);
       const oben = t > 2.2 && t < 3.5 ? 4 * wirf * (1 - wirf) : 0;
       stell(b, "grazia", [1.15, -0.3, 0], -70, {
-        arm: [30 + 60 * puls(t, 2, 3.6) + 50 * puls(t, 3.8, 5), 30 + 60 * puls(t, 2, 3.6) + 50 * puls(t, 3.8, 5)],
+        arm: [
+          30 + 60 * puls(t, 2, 3.6) + 50 * puls(t, 3.8, 5),
+          30 + 60 * puls(t, 2, 3.6) + 50 * puls(t, 3.8, 5),
+        ],
         vorn: [55, 55],
         kopf: [ueb(t, 2.2, 2.8, -6, 26) - ueb(t, 3.2, 3.6, 0, 26) - 24 * zw(t, 5.9, 6.3), 0],
         mund: t > 6.05 ? 0.9 : 0,
@@ -127,11 +130,16 @@ const KLIPP = (() => {
       b.kreis([0, 1.2, 0.441], 0.5, "#3c9fca", { rand: false, vor: -0.95, n: 30 });
       const s = zw(t, 0.2, 3.2);
       if (s < 1)
-        b.ei([0.02, 1.12, 0.41 - s * 0.06], 0.13 * (1 - s * 0.62), ["#ffc81a", "#d3b85f", "#8fae8f"][Math.min(2, Math.floor(s * 3))], {
-          vor: 0.1,
-          glatt: s > 0.3,
-          rand: s > 0.35 ? "#2f7fa6" : undefined,
-        });
+        b.ei(
+          [0.02, 1.12, 0.41 - s * 0.06],
+          0.13 * (1 - s * 0.62),
+          ["#ffc81a", "#d3b85f", "#8fae8f"][Math.min(2, Math.floor(s * 3))],
+          {
+            vor: 0.1,
+            glatt: s > 0.3,
+            rand: s > 0.35 ? "#2f7fa6" : undefined,
+          },
+        );
       for (let i = 0; i < 9; i++) {
         const a = 0.5 + i * 0.38;
         const w = zw(t, a, a + 0.9);
@@ -246,7 +254,13 @@ const KLIPP = (() => {
         vorn: [0, t > 7.8 ? 60 : 0],
         arm: [0, t > 7.8 ? 20 : 0],
       });
-      ding(b, "kugel", t < 8.4 ? [-0.42, -0.62, 0.62 + 0.04 * Math.sin(t * 3)] : [ueb(t, 8.4, 9.2, -0.42, 0.55), -0.62, 0.66 + 0.25 * puls(t, 8.4, 9.2)]);
+      ding(
+        b,
+        "kugel",
+        t < 8.4
+          ? [-0.42, -0.62, 0.62 + 0.04 * Math.sin(t * 3)]
+          : [ueb(t, 8.4, 9.2, -0.42, 0.55), -0.62, 0.66 + 0.25 * puls(t, 8.4, 9.2)],
+      );
       if (t > 3.8 && t < 6.6)
         stell(b, "gerd", [gx, -1.3, 0], 70, {
           lauf: Math.sin(t * 9),
@@ -376,12 +390,18 @@ const KLIPP = (() => {
             zu: t > 2.5 && t < 4.9,
             lauf: flug > 0 && flug < 1 ? Math.sin(t * 25) : 0,
           }),
-        { z: flug < 1 ? 60 - 60 * flug : 0, x: flug > 0 && flug < 1 ? -50 * puls(t, 1.9, 2.5) : 0, k: [1.1, platt, 1] },
+        {
+          z: flug < 1 ? 60 - 60 * flug : 0,
+          x: flug > 0 && flug < 1 ? -50 * puls(t, 1.9, 2.5) : 0,
+          k: [1.1, platt, 1],
+        },
       );
       if (t > 2.5 && t < 4.4)
         for (let i = 0; i < 5; i++) {
           const w = t * 3 + (i * 2 * Math.PI) / 5;
-          b.ei([-3.1 + Math.cos(w) * 0.55, 2.3 + Math.sin(w) * 0.16, 2.95 - 1.35 * rutsch], 0.06, "#ffd21f", { vor: 1 });
+          b.ei([-3.1 + Math.cos(w) * 0.55, 2.3 + Math.sin(w) * 0.16, 2.95 - 1.35 * rutsch], 0.06, "#ffd21f", {
+            vor: 1,
+          });
         }
       return { K, dinge: b.teile, o: SAAL };
     },
@@ -433,7 +453,9 @@ const KLIPP = (() => {
     ctx.fillStyle = "#000";
     ctx.fillRect(0, 0, b, H);
     ctx.fillStyle = "#fff";
-    [...lochbild(name, t)].forEach((z, i) => z == "1" && ctx.fillRect((i + 0.16) * B, H * 0.16, B * 0.68, H * 0.68));
+    [...lochbild(name, t)].forEach(
+      (z, i) => z == "1" && ctx.fillRect((i + 0.16) * B, H * 0.16, B * 0.68, H * 0.68),
+    );
   }
   // Liest die Lochung aus einem Bild. hell(i): Helligkeit in der Mitte von Loch i, 0 bis 255. Ergebnis: [Name, Zeit] oder null
   function lies(hell) {
@@ -482,6 +504,24 @@ const KLIPP = (() => {
       ["doch", 0.6, 5.6, "weich"],
     ],
   };
-  return { male, zw, weich, ueb, puls, auf, KAM, klappe, WIESE, SAAL, FILME, lochung, lochbild, lies, LOECHER, STREIFEN, TAKT };
+  return {
+    male,
+    zw,
+    weich,
+    ueb,
+    puls,
+    auf,
+    KAM,
+    klappe,
+    WIESE,
+    SAAL,
+    FILME,
+    lochung,
+    lochbild,
+    lies,
+    LOECHER,
+    STREIFEN,
+    TAKT,
+  };
 })();
 if (typeof module != "undefined") module.exports = { KLIPPS, KLIPP };

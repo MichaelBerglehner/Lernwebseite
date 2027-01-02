@@ -105,7 +105,8 @@ const FILMSTAND = {
       folie: "breit",
       zeichen: "filmmappe",
       pruefbar: true,
-      html: s => `${s.text ? `<div class="fb-text">${s.text}</div>` : ""}<div class="fb-platz"><p>Die Filmmappe wird geladen …</p></div>`,
+      html: s =>
+        `${s.text ? `<div class="fb-text">${s.text}</div>` : ""}<div class="fb-platz"><p>Die Filmmappe wird geladen …</p></div>`,
       aktiv(el, s, h, gut) {
         const platz = el.querySelector(".fb-platz");
         const los = () =>
@@ -113,7 +114,8 @@ const FILMSTAND = {
             .then(() => el.isConnected && FILMMAPPE.zeig(platz, s.mappe, { ...s.daten, gut }))
             .catch(e => {
               console.error(e);
-              platz.innerHTML = '<p>Die Filmmappe konnte nicht geladen werden. <button type="button">Noch einmal versuchen</button></p>';
+              platz.innerHTML =
+                '<p>Die Filmmappe konnte nicht geladen werden. <button type="button">Noch einmal versuchen</button></p>';
               platz.querySelector("button").onclick = los;
             });
         wennDran(el, los);

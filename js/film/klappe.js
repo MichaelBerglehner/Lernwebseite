@@ -6,9 +6,12 @@
 const DREHKLAPPE = (el, { gut = () => {}, geaendert = () => {} } = {}) => {
   const VERSION = (document.querySelector('script[src*="/film/klappe.js"]')?.src.match(/\?.*$/) || [""])[0];
   const MITTEL = typeof FILMMAPPE != "undefined" ? FILMMAPPE : null;
-  const ORDNUNG = "erste zweite dritte vierte fünfte sechste siebte achte neunte zehnte elfte zwölfte".split(" ");
+  const ORDNUNG = "erste zweite dritte vierte fünfte sechste siebte achte neunte zehnte elfte zwölfte".split(
+    " ",
+  );
   const st = { phase: "bereit", i: 0, szene: 1, bild: 1, take: 1, titel: "" };
-  const esc = t => String(t ?? "").replace(/[&<>"]/g, z => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[z]);
+  const esc = t =>
+    String(t ?? "").replace(/[&<>"]/g, z => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[z]);
   const bilder = () => (MITTEL?.d.da ? MITTEL.d.bilder.filter(b => b.bild || b.was || b.g) : []);
   const ton = new Audio(`medien/film/g-klappe.mp3${VERSION}`);
   ton.preload = "auto";
@@ -19,14 +22,24 @@ const DREHKLAPPE = (el, { gut = () => {}, geaendert = () => {} } = {}) => {
   const reihe = () => {
     const B = bilder();
     if (!B.length) return [];
-    const L = typeof FILMBLAETTER != "undefined" ? FILMBLAETTER.plan.nachOrt(MITTEL.d).flatMap(g => g.L.map(([b]) => b)) : B;
+    const L =
+      typeof FILMBLAETTER != "undefined"
+        ? FILMBLAETTER.plan.nachOrt(MITTEL.d).flatMap(g => g.L.map(([b]) => b))
+        : B;
     return [...L.filter(b => !b.ok), ...L.filter(b => b.ok)];
   };
   const dran = () => reihe()[st.i];
   const nr = b => MITTEL.d.bilder.indexOf(b) + 1;
   const werte = () => {
     const b = dran();
-    return b ? { szene: b.szene + 1, bild: nr(b), take: b.takes + (st.phase == "fertig" || st.phase == "bitte" ? 0 : 1), b } : { szene: st.szene, bild: st.bild, take: st.take };
+    return b
+      ? {
+          szene: b.szene + 1,
+          bild: nr(b),
+          take: b.takes + (st.phase == "fertig" || st.phase == "bitte" ? 0 : 1),
+          b,
+        }
+      : { szene: st.szene, bild: st.bild, take: st.take };
   };
   const TEXTE = {
     bereit: ["", "Ruhe bitte!"],
@@ -137,7 +150,16 @@ if (typeof KI != "undefined")
         da: { get: () => K.st.da || 0 },
         takes: { get: () => K.st.takes || 0 },
         K: { value: K },
-        stand: { value: () => ({ da: K.st.da, takes: K.st.takes, szene: K.st.szene, bild: K.st.bild, take: K.st.take, titel: K.st.titel }) },
+        stand: {
+          value: () => ({
+            da: K.st.da,
+            takes: K.st.takes,
+            szene: K.st.szene,
+            bild: K.st.bild,
+            take: K.st.take,
+            titel: K.st.titel,
+          }),
+        },
         setze: {
           value(s) {
             Object.assign(K.st, s);

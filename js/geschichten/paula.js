@@ -19,43 +19,189 @@ const PAULA = (() => {
   const platz = (x, y, a, b, teil, bild, lohn) => ({ x, y, a, b, teil, bild, lohn });
   const PLAETZE = [
     platz(9, 87, 18, 92, [["titel"]], "", "Der Film hat jetzt einen <b>Titel</b>. Immerhin!"),
-    platz(25, 89, 50, 93, [["brunnen", 1.9, 7.2, "schwarz"]], "brunnen", "Die <b>erste Szene</b> ist im Kasten. Ohne Finger vor der Linse."),
-    platz(41, 87, 82, 92, [["kugel", 0.3, 3.2]], "kugel", "Blubb: Man sieht die <b>Kugel sinken</b>, und man hört es auch."),
-    platz(57, 89, 82, 79.5, [["weint", 1.5, 4.2]], "weint", "Grazia <b>weint</b> jetzt ohne Chips im Hintergrund."),
-    platz(73, 87, 50, 80.5, [["quak", 1.8, 5.6]], "quak", "<b>Axels erster Auftritt</b> als Frosch ist geschnitten. Hart natürlich."),
-    platz(89, 89, 18, 79.5, [["deal", 0.4, 3.8], ["deal", 6.7, 9.5]], "deal", "<b>Der Handel</b> steht. Gerd ist herausgeschnitten."),
-    platz(81, 68, 18, 67, [["flucht", 0.5, 4.8]], "flucht", "<b>Nix wie weg!</b> Die Verfolgung passt jetzt auf Terrys USB-Stick."),
-    platz(64, 70, 50, 68, [["tuer", 0.3, 5.7, "schwarz"]], "tuer", "<b>Klopf, klopf.</b> Alles selbst gemacht, sagt Rob. Er ist ein bisschen traurig."),
-    platz(47, 68, 82, 67, [["teller", 0.4, 4.6]], "teller", "<b>Das Abendessen</b> stand gar nicht im Märchen. Es war eine Idee beim Angeln."),
-    platz(30, 70, 82, 54.5, [["wurf", 1.1, 5.2]], "wurf", "<b>An die Wand!</b> Rike hat dafür eine Wand aus Schaumstoff gebaut."),
-    platz(13, 68, 50, 55.5, [["pannen"], ["deal", 3.7, 6.6]], "deal", "Gerds Auftritt läuft jetzt im <b>Abspann</b>, bei den Pannen. Er hat geweint vor Glück."),
-    platz(22, 48, 18, 54.5, [["abspann"]], "wurf", "Im <b>Abspann</b> stehen alle Namen. Auch der von Rikes Gurke."),
-    platz(39, 49, 30, 42, [["doch", 0.6, 5.6, "weich"]], "doch", "Die <b>letzte Szene</b>. Paula hat den Frosch selbst gespielt!"),
-    platz(56, 48, 68, 42, [["rose"]], "doch", "<b>Die Goldene Seerose</b> geht an: Paula Quappe. Und an dich."),
+    platz(
+      25,
+      89,
+      50,
+      93,
+      [["brunnen", 1.9, 7.2, "schwarz"]],
+      "brunnen",
+      "Die <b>erste Szene</b> ist im Kasten. Ohne Finger vor der Linse.",
+    ),
+    platz(
+      41,
+      87,
+      82,
+      92,
+      [["kugel", 0.3, 3.2]],
+      "kugel",
+      "Blubb: Man sieht die <b>Kugel sinken</b>, und man hört es auch.",
+    ),
+    platz(
+      57,
+      89,
+      82,
+      79.5,
+      [["weint", 1.5, 4.2]],
+      "weint",
+      "Grazia <b>weint</b> jetzt ohne Chips im Hintergrund.",
+    ),
+    platz(
+      73,
+      87,
+      50,
+      80.5,
+      [["quak", 1.8, 5.6]],
+      "quak",
+      "<b>Axels erster Auftritt</b> als Frosch ist geschnitten. Hart natürlich.",
+    ),
+    platz(
+      89,
+      89,
+      18,
+      79.5,
+      [
+        ["deal", 0.4, 3.8],
+        ["deal", 6.7, 9.5],
+      ],
+      "deal",
+      "<b>Der Handel</b> steht. Gerd ist herausgeschnitten.",
+    ),
+    platz(
+      81,
+      68,
+      18,
+      67,
+      [["flucht", 0.5, 4.8]],
+      "flucht",
+      "<b>Nix wie weg!</b> Die Verfolgung passt jetzt auf Terrys USB-Stick.",
+    ),
+    platz(
+      64,
+      70,
+      50,
+      68,
+      [["tuer", 0.3, 5.7, "schwarz"]],
+      "tuer",
+      "<b>Klopf, klopf.</b> Alles selbst gemacht, sagt Rob. Er ist ein bisschen traurig.",
+    ),
+    platz(
+      47,
+      68,
+      82,
+      67,
+      [["teller", 0.4, 4.6]],
+      "teller",
+      "<b>Das Abendessen</b> stand gar nicht im Märchen. Es war eine Idee beim Angeln.",
+    ),
+    platz(
+      30,
+      70,
+      82,
+      54.5,
+      [["wurf", 1.1, 5.2]],
+      "wurf",
+      "<b>An die Wand!</b> Rike hat dafür eine Wand aus Schaumstoff gebaut.",
+    ),
+    platz(
+      13,
+      68,
+      50,
+      55.5,
+      [["pannen"], ["deal", 3.7, 6.6]],
+      "deal",
+      "Gerds Auftritt läuft jetzt im <b>Abspann</b>, bei den Pannen. Er hat geweint vor Glück.",
+    ),
+    platz(
+      22,
+      48,
+      18,
+      54.5,
+      [["abspann"]],
+      "wurf",
+      "Im <b>Abspann</b> stehen alle Namen. Auch der von Rikes Gurke.",
+    ),
+    platz(
+      39,
+      49,
+      30,
+      42,
+      [["doch", 0.6, 5.6, "weich"]],
+      "doch",
+      "Die <b>letzte Szene</b>. Paula hat den Frosch selbst gespielt!",
+    ),
+    platz(
+      56,
+      48,
+      68,
+      42,
+      [["rose"]],
+      "doch",
+      "<b>Die Goldene Seerose</b> geht an: Paula Quappe. Und an dich.",
+    ),
   ];
   const N = PLAETZE.length;
   const REIHE = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 13, 12, 11, 14];
   const KARTEN = {
     titel: { t: "Der Froschkönig\nJetzt rede ich.", dauer: 2.6, bild: "bilder/informatik/i283-2.svg" },
     pannen: { t: "Pannen vom Dreh", dauer: 1.3, bild: "bilder/informatik/i283-4.svg" },
-    abspann: { t: "Abspann\nRegie: Paula Quappe\nFrosch: Axel Lotl und Paula Quappe\nPrinzessin: Grazia Ös", dauer: 3.4 },
-    rose: { t: "Die Goldene Seerose\ngeht an: Paula Quappe", dauer: 3.4, bild: "bilder/informatik/i283-14.svg" },
+    abspann: {
+      t: "Abspann\nRegie: Paula Quappe\nFrosch: Axel Lotl und Paula Quappe\nPrinzessin: Grazia Ös",
+      dauer: 3.4,
+    },
+    rose: {
+      t: "Die Goldene Seerose\ngeht an: Paula Quappe",
+      dauer: 3.4,
+      bild: "bilder/informatik/i283-14.svg",
+    },
   };
   const SAETZE = [
     ["paula", "Paula Quappe", "Wir haben eine Kamera, einen See und keinen Frosch. Was soll da schiefgehen?"],
-    ["carmen", "Carmen Ra", "Ich habe alles in der Totalen gedreht. Und in der Nahen. Und mein Auge, aus Versehen."],
-    ["grazia", "Grazia Ös", "Von unten sehe ich aus wie eine Königin. Ab sofort dreht ihr mich nur noch von unten."],
-    ["mick", "Mick Rofon", "Der Wetterfrosch hat neunmal „äh“ gesagt. Ich habe sie gesammelt. Sie sind im Schrank."],
+    [
+      "carmen",
+      "Carmen Ra",
+      "Ich habe alles in der Totalen gedreht. Und in der Nahen. Und mein Auge, aus Versehen.",
+    ],
+    [
+      "grazia",
+      "Grazia Ös",
+      "Von unten sehe ich aus wie eine Königin. Ab sofort dreht ihr mich nur noch von unten.",
+    ],
+    [
+      "mick",
+      "Mick Rofon",
+      "Der Wetterfrosch hat neunmal „äh“ gesagt. Ich habe sie gesammelt. Sie sind im Schrank.",
+    ],
     ["gerd", "Gerd Äusch", "Stört es, wenn ich hier sitze? Und esse? Und atme?"],
-    ["hartmut", "Hartmut Schnitt", "Ich habe alles Überflüssige weggeschnitten. Jetzt sind es noch elf Sekunden."],
+    [
+      "hartmut",
+      "Hartmut Schnitt",
+      "Ich habe alles Überflüssige weggeschnitten. Jetzt sind es noch elf Sekunden.",
+    ],
     ["axel", "Axel Lotl", "Beim Sturz in den Brunnen ist ein Arm ab. Macht nichts. Wächst nach."],
     ["terry", "Terry Min", "Wir liegen vier Uhren hinter dem Zeitplan. Aber der Film passt auf den Stick."],
-    ["rob", "Rob Kopie", "Ich habe heute etwas ganz allein gemacht. Ein Foto von einem Stein. Es gehört jetzt mir!"],
+    [
+      "rob",
+      "Rob Kopie",
+      "Ich habe heute etwas ganz allein gemacht. Ein Foto von einem Stein. Es gehört jetzt mir!",
+    ],
     ["anke", "Anke Unke", "Eine Kaulquappe schreibt ein Drehbuch. Das wird nichts."],
     ["rike", "Rike Wisit", "Das Schloss ist fertig. Bitte nicht anlehnen und nicht hineinbeißen."],
-    ["adebar", "Adebar", "Szene 2, Bild 7, die dreiundvierzigste. Ich sage nichts dazu. Ich halte die Klappe."],
-    ["blenda", "Blenda Weich", "Nur eine einzige Überblendung im ganzen Film? Na gut. Dafür ist sie sehr, sehr langsam."],
-    ["axel", "Axel Lotl", "Ich werde nie erwachsen, das ist bei Axolotln so. Den Schluss muss jemand anderes spielen. Paula?"],
+    [
+      "adebar",
+      "Adebar",
+      "Szene 2, Bild 7, die dreiundvierzigste. Ich sage nichts dazu. Ich halte die Klappe.",
+    ],
+    [
+      "blenda",
+      "Blenda Weich",
+      "Nur eine einzige Überblendung im ganzen Film? Na gut. Dafür ist sie sehr, sehr langsam.",
+    ],
+    [
+      "axel",
+      "Axel Lotl",
+      "Ich werde nie erwachsen, das ist bei Axolotln so. Den Schluss muss jemand anderes spielen. Paula?",
+    ],
     ["anke", "Anke Unke", "Ich habe geweint. Es war sicher der Wind. Vier von fünf Seerosen."],
   ];
   const stufe = n => (n > 11 ? 5 : n > 8 ? 4 : n > 5 ? 3 : n > 2 ? 2 : 1);
@@ -91,7 +237,11 @@ const PAULA = (() => {
     const tafel = () => {
       if (!fehlt.length) return;
       const k = "fehlt" + fehlt[0];
-      karten[k] = { t: `Hier fehlt noch etwas\n${fehlt.length == 1 ? `Stunde ${fehlt[0]}` : `aus ${fehlt.length} Stunden`}`, dauer: 1.5, leer: true };
+      karten[k] = {
+        t: `Hier fehlt noch etwas\n${fehlt.length == 1 ? `Stunde ${fehlt[0]}` : `aus ${fehlt.length} Stunden`}`,
+        dauer: 1.5,
+        leer: true,
+      };
       film.push([k]);
       fehlt = [];
     };
@@ -117,7 +267,8 @@ const PAULA = (() => {
     }
     d.className = "ts-kino inhalt";
     d.setAttribute("aria-label", "Paulas Film");
-    d.innerHTML = '<div class="ki filmstudio"><p class="ki-warten">Der Vorhang geht auf …</p></div><button type="button" class="laden zu">Schließen</button>';
+    d.innerHTML =
+      '<div class="ki filmstudio"><p class="ki-warten">Der Vorhang geht auf …</p></div><button type="button" class="laden zu">Schließen</button>';
     d.querySelector(".zu").onclick = () => d.close();
     d.showModal();
     const el = d.querySelector(".ki");
@@ -126,12 +277,22 @@ const PAULA = (() => {
       if (!d.open) return;
       KILABOR(
         el,
-        { programm: "schnitt", frei: true, daten: { modus: "kino", titel: `Der Froschkönig: ${G.zaehl()} von ${N} Teilen`, ...zusammen(G.S.fertig), musik: "seerose" } },
+        {
+          programm: "schnitt",
+          frei: true,
+          daten: {
+            modus: "kino",
+            titel: `Der Froschkönig: ${G.zaehl()} von ${N} Teilen`,
+            ...zusammen(G.S.fertig),
+            musik: "seerose",
+          },
+        },
         { stand: { sterne: {}, arbeit: {}, merken() {} } },
       );
     } catch (e) {
       console.error(e);
-      el.innerHTML = '<p class="ki-warten">Der Film konnte nicht geladen werden. Prüfe die Internetverbindung.</p>';
+      el.innerHTML =
+        '<p class="ki-warten">Der Film konnte nicht geladen werden. Prüfe die Internetverbindung.</p>';
     }
   }
 
@@ -152,11 +313,18 @@ const PAULA = (() => {
       const s = PLAETZE[hier < 0 ? N - 1 : hier];
       const letzte = [...REIHE].reverse().find(i => da[i - 1]);
       const bild = letzte && PLAETZE[letzte - 1].bild;
-      const weiter = hier < 0 ? "" : ` <a href="#${p}-i283-${hier + 1}">${n ? `Weiter mit Stunde ${hier + 1}` : "Los mit Stunde 1"}</a>`;
-      return `<div class="ts-rahmen"><div class="ts-see"><div class="ts-leinwand${bild ? "" : " leer"}">${bild ? `<img src="${B}film-${bild}.jpg" alt="">` : n ? "<b>Der Froschkönig</b>" : "<b>Demnächst hier</b>"}${n ? '<button type="button" class="ts-ab">Film ab!</button>' : ""}</div>${PLAETZE.map((q, i) => {
-        const lage = da[i] ? "geschafft" : i == hier ? "kommt als Nächstes" : "noch offen";
-        return `<a href="#${p}-i283-${i + 1}" class="ts-blatt${da[i] ? " da" : i == hier ? " hier" : ""}" style="--x:${q.x}%;--y:${q.y}%;--a:${q.a}%;--b:${q.b}%" title="${i + 1}: ${K[i].titel}" aria-label="${i + 1}: ${K[i].titel}, ${lage}">${da[i] ? `<img src="${B}ding-${i + 1}.svg" alt="">` : ""}<b>${i + 1}</b></a>`;
-      }).join("")}<span class="ts-paula s${stufe(n)}" style="--x:${s.x}%;--y:${s.y}%;--a:${s.a}%;--b:${s.b}%" aria-hidden="true"><img src="${B}paula-see-${stufe(n)}.svg" alt=""></span></div></div><div class="ts-rede" role="status"><img src="${F}${wer == "paula" && n ? `paula-${stufe(n)}` : wer}.svg" alt=""><p><b>${name}:</b> „${satz}“${weiter}</p></div><div class="vb-unten"><div class="vb-text"><h3>Sei kein Frosch!</h3><p>${
+      const weiter =
+        hier < 0
+          ? ""
+          : ` <a href="#${p}-i283-${hier + 1}">${n ? `Weiter mit Stunde ${hier + 1}` : "Los mit Stunde 1"}</a>`;
+      return `<div class="ts-rahmen"><div class="ts-see"><div class="ts-leinwand${bild ? "" : " leer"}">${bild ? `<img src="${B}film-${bild}.jpg" alt="">` : n ? "<b>Der Froschkönig</b>" : "<b>Demnächst hier</b>"}${n ? '<button type="button" class="ts-ab">Film ab!</button>' : ""}</div>${PLAETZE.map(
+        (q, i) => {
+          const lage = da[i] ? "geschafft" : i == hier ? "kommt als Nächstes" : "noch offen";
+          return `<a href="#${p}-i283-${i + 1}" class="ts-blatt${da[i] ? " da" : i == hier ? " hier" : ""}" style="--x:${q.x}%;--y:${q.y}%;--a:${q.a}%;--b:${q.b}%" title="${i + 1}: ${K[i].titel}" aria-label="${i + 1}: ${K[i].titel}, ${lage}">${da[i] ? `<img src="${B}ding-${i + 1}.svg" alt="">` : ""}<b>${i + 1}</b></a>`;
+        },
+      ).join(
+        "",
+      )}<span class="ts-paula s${stufe(n)}" style="--x:${s.x}%;--y:${s.y}%;--a:${s.a}%;--b:${s.b}%" aria-hidden="true"><img src="${B}paula-see-${stufe(n)}.svg" alt=""></span></div></div><div class="ts-rede" role="status"><img src="${F}${wer == "paula" && n ? `paula-${stufe(n)}` : wer}.svg" alt=""><p><b>${name}:</b> „${satz}“${weiter}</p></div><div class="vb-unten"><div class="vb-text"><h3>Sei kein Frosch!</h3><p>${
         n == N
           ? "14 Stunden, ein Film, null Küsse. <b>Paula ist ein Frosch, und du bist vom Fach!</b>"
           : n
@@ -194,7 +362,8 @@ const PAULA = (() => {
       knopf: "Goldene Seerose drucken",
       haus: "Festival am Kleinhesseloher See, Jury: Anke Unke",
       titel: "Die Goldene Seerose",
-      satz: (z, N) => `hat in <b>${z} von ${N} Stunden</b> der Kaulquappe Paula beim Filmen geholfen, einen eigenen Film gedreht und war dabei kein Frosch.`,
+      satz: (z, N) =>
+        `hat in <b>${z} von ${N} Stunden</b> der Kaulquappe Paula beim Filmen geholfen, einen eigenen Film gedreht und war dabei kein Frosch.`,
       liste: [
         "Einstellungsgrößen, Perspektiven und Kamerabewegungen gezielt einsetzen",
         "Sprache aufnehmen, schneiden, filtern und mischen",

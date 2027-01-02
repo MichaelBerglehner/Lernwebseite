@@ -65,7 +65,19 @@ const FILMMAPPE = (() => {
         { k: "t", wer: "", t: "" },
       ],
     }),
-    bild: () => ({ bild: "", g: "", p: "normal", b: "fest", was: "", ton: "", s: 4, szene: 0, takes: 0, gut: 0, ok: false }),
+    bild: () => ({
+      bild: "",
+      g: "",
+      p: "normal",
+      b: "fest",
+      was: "",
+      ton: "",
+      s: 4,
+      szene: 0,
+      takes: 0,
+      gut: 0,
+      ok: false,
+    }),
     dinge: () => ({ t: "", wer: "", da: false }),
     personen: () => ({ n: "", wie: "gesicht", ok: false }),
     material: () => ({ art: "Musik", t: "", von: "", liz: "", ort: "" }),
@@ -107,7 +119,21 @@ const FILMMAPPE = (() => {
     naechstes: "",
   });
 
-  const M = { d: leer(), ARTEN, GROESSEN, BLICKE, WEGE, MATERIAL, LIZENZEN, WIE, TEAM, ZEILE, esc, lade, frage };
+  const M = {
+    d: leer(),
+    ARTEN,
+    GROESSEN,
+    BLICKE,
+    WEGE,
+    MATERIAL,
+    LIZENZEN,
+    WIE,
+    TEAM,
+    ZEILE,
+    esc,
+    lade,
+    frage,
+  };
   const hoerer = new Set();
   let merkt = false;
   let offen = false; // gibt es Änderungen, die weder in einer Datei noch im Browser stehen?
@@ -142,7 +168,9 @@ const FILMMAPPE = (() => {
   const objekt = o => (o && typeof o == "object" && !Array.isArray(o) ? o : {});
   const aus = (K, k, sonst = "") => (Object.hasOwn(K, k) ? k : sonst);
   const bild = b =>
-    typeof b == "string" && b.length < 2e6 && /^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(b) ? b : "";
+    typeof b == "string" && b.length < 2e6 && /^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(b)
+      ? b
+      : "";
   const vier = (L, n) => Array.from({ length: TEAM }, (_, i) => text(objekt({ ...L })[i], n));
   function sauber(x) {
     const q = objekt(x);
@@ -150,7 +178,18 @@ const FILMMAPPE = (() => {
     d.da = true;
     d.nr = /^[a-z0-9]{8}$/.test(q.nr) ? q.nr : "";
     d.zeit = +q.zeit || 0;
-    for (const k of ["titel", "klasse", "thema", "botschaft", "publikum", "kiwas", "aendern", "stolz", "schwer", "naechstes"])
+    for (const k of [
+      "titel",
+      "klasse",
+      "thema",
+      "botschaft",
+      "publikum",
+      "kiwas",
+      "aendern",
+      "stolz",
+      "schwer",
+      "naechstes",
+    ])
       d[k] = text(q[k]);
     for (const k of ["ortok", "selbst", "niemand"]) d[k] = !!q[k];
     d.team = vier(q.team, 24);
@@ -165,7 +204,11 @@ const FILMMAPPE = (() => {
           io: s.io == "aussen" ? "aussen" : "innen",
           ort: text(s.ort, 60),
           tag: s.tag == "Nacht" ? "Nacht" : "Tag",
-          zeilen: liste(s.zeilen, z => z && { k: "htg".includes(z.k) && z.k ? z.k : "h", wer: text(z.wer, 24), t: text(z.t, 400) }, 30),
+          zeilen: liste(
+            s.zeilen,
+            z => z && { k: "htg".includes(z.k) && z.k ? z.k : "h", wer: text(z.wer, 24), t: text(z.t, 400) },
+            30,
+          ),
         },
     );
     d.bilder = liste(
@@ -191,7 +234,11 @@ const FILMMAPPE = (() => {
       const t = objekt(objekt({ ...q.tage })[i]);
       return { wann: text(t.wann, 40), wo: text(t.wo, 60) };
     });
-    d.personen = liste(q.personen, z => z && { n: text(z.n, 40), wie: aus(WIE, z.wie, "gesicht"), ok: !!z.ok }, 20);
+    d.personen = liste(
+      q.personen,
+      z => z && { n: text(z.n, 40), wie: aus(WIE, z.wie, "gesicht"), ok: !!z.ok },
+      20,
+    );
     d.material = liste(
       q.material,
       z =>
@@ -204,7 +251,11 @@ const FILMMAPPE = (() => {
         },
       20,
     );
-    d.test = liste(q.test, z => z && { wer: text(z.wer, 40), gut: text(z.gut, 200), wunsch: text(z.wunsch, 200) }, 6);
+    d.test = liste(
+      q.test,
+      z => z && { wer: text(z.wer, 40), gut: text(z.gut, 200), wunsch: text(z.wunsch, 200) },
+      6,
+    );
     if (q.film && typeof q.film == "object")
       d.film = {
         name: text(q.film.name, 120),
@@ -254,7 +305,8 @@ const FILMMAPPE = (() => {
     M.d = leer();
     M.aendere(() => {});
   };
-  const inhalt = () => !!(M.d.titel || M.d.thema || M.d.team.some(Boolean) || M.d.bilder.some(b => b.bild || b.was));
+  const inhalt = () =>
+    !!(M.d.titel || M.d.thema || M.d.team.some(Boolean) || M.d.bilder.some(b => b.bild || b.was));
   M.ungesichert = () => M.d.da && offen;
   addEventListener("beforeunload", e => {
     if (M.ungesichert() && inhalt()) e.preventDefault();
@@ -274,18 +326,27 @@ const FILMMAPPE = (() => {
   M.boarddauer = (d = M.d) => d.bilder.reduce((a, b) => a + (b.bild || b.was ? b.s : 0), 0);
   M.uhr = s => `${Math.floor(Math.round(s) / 60)}:${String(Math.round(s) % 60).padStart(2, "0")}`;
   M.ortvon = (s, kurz) =>
-    !s ? "" : kurz ? s.ort || "Ort fehlt" : `${s.io == "aussen" ? "Außen" : "Innen"}, ${s.ort || "Ort fehlt"}, ${s.tag}`;
+    !s
+      ? ""
+      : kurz
+        ? s.ort || "Ort fehlt"
+        : `${s.io == "aussen" ? "Außen" : "Innen"}, ${s.ort || "Ort fehlt"}, ${s.tag}`;
   // Der Abspann entsteht von selbst
   M.abspann = (d = M.d) => {
     const L = [];
     const leute = M.leute(d);
-    if (leute.length) L.push(`Ein Film von ${leute.length > 1 ? leute.slice(0, -1).join(", ") + " und " + leute.at(-1) : leute[0]}`);
+    if (leute.length)
+      L.push(
+        `Ein Film von ${leute.length > 1 ? leute.slice(0, -1).join(", ") + " und " + leute.at(-1) : leute[0]}`,
+      );
     const spielen = d.personen.filter(p => p.n.trim() && p.wie != "versteckt").map(p => p.n.trim());
     if (!d.niemand && spielen.length) L.push(`Vor der Kamera und am Mikrofon: ${spielen.join(", ")}`);
     for (const m of d.material.filter(m => m.t.trim())) {
       const [n, kurz] = LIZENZEN[m.liz] || ["", ""];
       const von = m.von.trim();
-      L.push(`${m.art}: „${m.t.trim()}“${von ? ` von ${von}` : ""}${kurz ? `, ${kurz}` : m.liz == "selbst" ? `, ${n}` : ""}${/^(by|bysa|bync)$/.test(m.liz) && m.ort.trim() ? `, ${m.ort.trim()}` : ""}`);
+      L.push(
+        `${m.art}: „${m.t.trim()}“${von ? ` von ${von}` : ""}${kurz ? `, ${kurz}` : m.liz == "selbst" ? `, ${n}` : ""}${/^(by|bysa|bync)$/.test(m.liz) && m.ort.trim() ? `, ${m.ort.trim()}` : ""}`,
+      );
     }
     if (d.ki == "ja" && d.kiwas.trim()) L.push(`Mit KI erzeugt: ${d.kiwas.trim()}`);
     L.push(`${d.klasse.trim() ? `Klasse ${d.klasse.trim()}, ` : ""}${new Date().getFullYear()}`);
@@ -340,7 +401,11 @@ const FILMMAPPE = (() => {
   };
   M.nimm = async (datei, fertig) => {
     const d = M.lies(datei.size < 3e7 ? await datei.text().catch(() => "") : "");
-    if (!d) return fertig?.(`„${esc(datei.name)}“ ist keine Filmmappe. Such die Datei, die mit „Filmmappe“ beginnt.`, false);
+    if (!d)
+      return fertig?.(
+        `„${esc(datei.name)}“ ist keine Filmmappe. Such die Datei, die mit „Filmmappe“ beginnt.`,
+        false,
+      );
     const los = () => {
       M.uebernimm(d);
       fertig?.(`Die Filmmappe „${esc(M.titel(d))}“ ist offen.`, true);
@@ -350,7 +415,12 @@ const FILMMAPPE = (() => {
     if (!(M.d.da && inhalt() && M.d.zeit != d.zeit && (aelter || M.ungesichert()))) return los();
     const wann = z =>
       z
-        ? new Date(z).toLocaleString("de-DE", { day: "numeric", month: "long", hour: "2-digit", minute: "2-digit" }) + " Uhr"
+        ? new Date(z).toLocaleString("de-DE", {
+            day: "numeric",
+            month: "long",
+            hour: "2-digit",
+            minute: "2-digit",
+          }) + " Uhr"
         : "unbekannt";
     frage(
       `${aelter ? "Die Datei ist älter als die Mappe, die hier gerade offen ist." : "Hier ist noch eine Mappe offen, die nicht gespeichert ist."}<br>Datei: ${esc(M.titel(d))}, ${wann(d.zeit)}<br>Offen: ${esc(M.titel())}, ${wann(M.d.zeit)}`,

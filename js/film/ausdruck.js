@@ -53,7 +53,9 @@ footer{margin-top:40px;padding-top:12px;border-top:1.5px solid #b9c3c8;color:#59
       `<div class="buch"><h3>${i + 1}. ${e(M.ortvon(s)).toUpperCase()}</h3>${s.zeilen
         .filter(z => voll(z.t))
         .map(z =>
-          z.k == "t" ? `<p class="s"><b>${e(z.wer).toUpperCase() || "?"}</b><span>${e(z.t)}</span></p>` : `<p class="${z.k}">${z.k == "g" ? "Ton: " : ""}${e(z.t)}</p>`,
+          z.k == "t"
+            ? `<p class="s"><b>${e(z.wer).toUpperCase() || "?"}</b><span>${e(z.t)}</span></p>`
+            : `<p class="${z.k}">${z.k == "g" ? "Ton: " : ""}${e(z.t)}</p>`,
         )
         .join("")}</div>`;
     const bilder = d.bilder.filter(b => b.bild || voll(b.was));
@@ -83,7 +85,13 @@ ${teil(
       g =>
         `<h3>${e(g.ort)}</h3>${tabelle(
           ["Bild", "Einstellung", "Das passiert", "Takes", "im Kasten"],
-          g.L.map(([b, i]) => [i + 1, M.GROESSEN[b.g] || "", e(b.was), b.takes || "", b.ok ? '<span class="ja">✓</span>' : ""]),
+          g.L.map(([b, i]) => [
+            i + 1,
+            M.GROESSEN[b.g] || "",
+            e(b.was),
+            b.takes || "",
+            b.ok ? '<span class="ja">✓</span>' : "",
+          ]),
         )}`,
     )
     .join("")}${
@@ -102,14 +110,26 @@ ${teil(
       ? "<p>Im Film ist kein Mensch zu erkennen oder zu hören.</p>"
       : tabelle(
           ["Person", "So kommt sie vor", "Einwilligung"],
-          d.personen.filter(p => voll(p.n)).map(p => [e(p.n), M.WIE[p.wie], p.wie == "versteckt" ? "nicht nötig" : p.ok ? '<span class="ja">liegt vor</span>' : '<span class="nein">fehlt</span>']),
+          d.personen
+            .filter(p => voll(p.n))
+            .map(p => [
+              e(p.n),
+              M.WIE[p.wie],
+              p.wie == "versteckt"
+                ? "nicht nötig"
+                : p.ok
+                  ? '<span class="ja">liegt vor</span>'
+                  : '<span class="nein">fehlt</span>',
+            ]),
         )
   }<p>Erlaubnis für den Drehort: ${d.ortok ? '<span class="ja">ja</span>' : '<span class="nein">noch offen</span>'}</p>${
     d.selbst
       ? "<p>Alles im Film ist vom Team selbst.</p>"
       : tabelle(
           ["Material", "Titel", "Von wem", "Erlaubt, weil"],
-          d.material.filter(m => voll(m.t)).map(m => [m.art, e(m.t), e(m.von), M.LIZENZEN[m.liz]?.[0] || '<span class="nein">?</span>']),
+          d.material
+            .filter(m => voll(m.t))
+            .map(m => [m.art, e(m.t), e(m.von), M.LIZENZEN[m.liz]?.[0] || '<span class="nein">?</span>']),
         )
   }<p><b>Mit KI erzeugt:</b> ${d.ki == "ja" ? e(d.kiwas) : d.ki || "keine Angabe"}</p><h3>Abspann</h3><p>${M.abspann(d).map(e).join("<br>")}</p>`,
 )}
@@ -148,10 +168,14 @@ ${extra}
 `;
   return {
     datei: d =>
-      seite(d, `<script type="application/json" id="filmmappe">${JSON.stringify(d).replace(/</g, "\\u003c")}</script>`),
+      seite(
+        d,
+        `<script type="application/json" id="filmmappe">${JSON.stringify(d).replace(/</g, "\\u003c")}</script>`,
+      ),
     drucken(d) {
       const f = window.open("", "_blank");
-      if (!f) return alert("Der Browser hat das neue Fenster gesperrt. Speichert die Mappe und druckt die Datei.");
+      if (!f)
+        return alert("Der Browser hat das neue Fenster gesperrt. Speichert die Mappe und druckt die Datei.");
       f.document.write(seite(d));
       f.document.close();
       f.onafterprint = () => f.close();

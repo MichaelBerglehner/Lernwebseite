@@ -18,7 +18,8 @@
   const BITS = [2, 4, 8, 16];
   const BREITEN = [160, 320, 640, 1280, 1920];
   const ABSTAENDE = [1, 4, 12, 24];
-  const komma = (x, n = 1) => x.toLocaleString("de-DE", { maximumFractionDigits: n }).replace(/\./g, "\u202f");
+  const komma = (x, n = 1) =>
+    x.toLocaleString("de-DE", { maximumFractionDigits: n }).replace(/\./g, "\u202f");
 
   /* ---------- Der Exportschalter ---------- */
   const FORMATE = {
@@ -28,7 +29,12 @@
     wav: ["WAV", "nur Ton, ungepresst"],
     gif: ["GIF", "Bilder ohne Ton"],
   };
-  const AUFLOESUNG = { 360: [0.6, "360p"], 720: [2.5, "720p (HD)"], 1080: [8, "1080p (Full HD)"], 2160: [35, "2160p (4K)"] };
+  const AUFLOESUNG = {
+    360: [0.6, "360p"],
+    720: [2.5, "720p (HD)"],
+    1080: [8, "1080p (Full HD)"],
+    2160: [35, "2160p (4K)"],
+  };
   // Dateigröße in MB. h: Höhe des Bildes, sek: Länge. Die Datenraten sind übliche Werte
   function dateigroesse(format, h, sek) {
     if (format == "mp3") return (0.128 * sek) / 8;
@@ -40,37 +46,79 @@
     beamer: {
       bild: "terry",
       name: "Terry Min",
-      wunsch: "Der Film (2 Minuten) läuft heute Abend auf dem Beamer in der Aula. Er soll scharf sein und auf jedem Laptop laufen. Der Stick hat noch 500 MB frei.",
+      wunsch:
+        "Der Film (2 Minuten) läuft heute Abend auf dem Beamer in der Aula. Er soll scharf sein und auf jedem Laptop laufen. Der Stick hat noch 500 MB frei.",
       sek: 120,
-      gut: (f, h) => (f != "mp4" ? (f == "mov" ? "Das sind mehrere Gigabyte. So viel Platz ist auf dem Stick nicht." : "Auf dem Beamer will man Bild und Ton.") : h == 1080 ? "" : h == 2160 ? "4K kann kaum ein Schulbeamer zeigen, und die Datei passt nicht mehr auf den Stick." : "Auf der großen Leinwand sieht man jede Unschärfe. Nimm mehr Pixel."),
+      gut: (f, h) =>
+        f != "mp4"
+          ? f == "mov"
+            ? "Das sind mehrere Gigabyte. So viel Platz ist auf dem Stick nicht."
+            : "Auf dem Beamer will man Bild und Ton."
+          : h == 1080
+            ? ""
+            : h == 2160
+              ? "4K kann kaum ein Schulbeamer zeigen, und die Datei passt nicht mehr auf den Stick."
+              : "Auf der großen Leinwand sieht man jede Unschärfe. Nimm mehr Pixel.",
     },
     mail: {
       bild: "anke",
       name: "Anke Unke",
-      wunsch: "Ich muss den Film (1 Minute) für meine Kritik sehen. Unterwegs, auf dem Handy. Per Mail gehen höchstens 20 MB. Bestimmt klappt das wieder nicht.",
+      wunsch:
+        "Ich muss den Film (1 Minute) für meine Kritik sehen. Unterwegs, auf dem Handy. Per Mail gehen höchstens 20 MB. Bestimmt klappt das wieder nicht.",
       sek: 60,
-      gut: (f, h) => (f != "mp4" ? (f == "mov" ? "Viel zu groß für eine Mail." : "Ohne Bild oder ohne Ton gibt es nichts zu kritisieren.") : h == 720 ? "" : h == 360 ? "Passt, aber es geht schärfer und bleibt trotzdem unter 20 MB." : "Mehr als 20 MB, die Mail kommt zurück."),
+      gut: (f, h) =>
+        f != "mp4"
+          ? f == "mov"
+            ? "Viel zu groß für eine Mail."
+            : "Ohne Bild oder ohne Ton gibt es nichts zu kritisieren."
+          : h == 720
+            ? ""
+            : h == 360
+              ? "Passt, aber es geht schärfer und bleibt trotzdem unter 20 MB."
+              : "Mehr als 20 MB, die Mail kommt zurück.",
     },
     radio: {
       bild: "blenda",
       name: "Blenda Weich",
-      wunsch: "Mein Interview (5 Minuten) kommt als Podcast auf die Schulwebseite. Bitte so klein, dass es auch mit schwachem Netz sofort losgeht.",
+      wunsch:
+        "Mein Interview (5 Minuten) kommt als Podcast auf die Schulwebseite. Bitte so klein, dass es auch mit schwachem Netz sofort losgeht.",
       sek: 300,
-      gut: f => (f == "mp3" ? "" : f == "wav" ? "WAV klingt gut, ist hier aber elfmal so groß." : "Für einen Podcast braucht niemand ein Bild."),
+      gut: f =>
+        f == "mp3"
+          ? ""
+          : f == "wav"
+            ? "WAV klingt gut, ist hier aber elfmal so groß."
+            : "Für einen Podcast braucht niemand ein Bild.",
     },
     schnitt: {
       bild: "mick",
       name: "Mick Rofon",
-      wunsch: "Ich will an der Tonaufnahme (5 Minuten) noch weiterarbeiten. Es darf nichts verloren gehen. Platz ist genug.",
+      wunsch:
+        "Ich will an der Tonaufnahme (5 Minuten) noch weiterarbeiten. Es darf nichts verloren gehen. Platz ist genug.",
       sek: 300,
-      gut: f => (f == "wav" ? "" : f == "mp3" ? "MP3 wirft Teile des Tons für immer weg. Bei jedem neuen Speichern wird es schlechter." : "Mick braucht nur den Ton."),
+      gut: f =>
+        f == "wav"
+          ? ""
+          : f == "mp3"
+            ? "MP3 wirft Teile des Tons für immer weg. Bei jedem neuen Speichern wird es schlechter."
+            : "Mick braucht nur den Ton.",
     },
     abgabe: {
       bild: "paula",
       name: "Paula Quappe",
-      wunsch: "Unser Film (3 Minuten) muss in die Abgabe der Lernplattform. Dort sind 100 MB erlaubt. Er soll im Klassenzimmer gut aussehen.",
+      wunsch:
+        "Unser Film (3 Minuten) muss in die Abgabe der Lernplattform. Dort sind 100 MB erlaubt. Er soll im Klassenzimmer gut aussehen.",
       sek: 180,
-      gut: (f, h) => (f != "mp4" ? (f == "mov" ? "Viel zu groß, der Upload bricht ab." : "Bild und Ton gehören beide dazu.") : h == 720 ? "" : h == 360 ? "Passt, aber im Klassenzimmer wirkt es verwaschen. Es ist noch Platz." : "Mehr als 100 MB, die Plattform nimmt es nicht an."),
+      gut: (f, h) =>
+        f != "mp4"
+          ? f == "mov"
+            ? "Viel zu groß, der Upload bricht ab."
+            : "Bild und Ton gehören beide dazu."
+          : h == 720
+            ? ""
+            : h == 360
+              ? "Passt, aber im Klassenzimmer wirkt es verwaschen. Es ist noch Platz."
+              : "Mehr als 100 MB, die Plattform nimmt es nicht an.",
     },
   };
   KI.Presse = { RATEN, BITS, BREITEN, dateigroesse, KUNDEN, FORMATE };
@@ -156,11 +204,30 @@
     });
     function zeige() {
       q(".fp-teil").innerHTML =
-        knoepfe("rate", RATEN.map(r => [r, komma(r, 0)]), w.rate, "Messungen je Sekunde") +
-        knoepfe("bit", BITS.map(b => [b, `${b} Bit`]), w.bit, "Genauigkeit") +
-        knoepfe("kanaele", [[1, "Mono"], [2, "Stereo"]], w.kanaele, "Kanäle");
+        knoepfe(
+          "rate",
+          RATEN.map(r => [r, komma(r, 0)]),
+          w.rate,
+          "Messungen je Sekunde",
+        ) +
+        knoepfe(
+          "bit",
+          BITS.map(b => [b, `${b} Bit`]),
+          w.bit,
+          "Genauigkeit",
+        ) +
+        knoepfe(
+          "kanaele",
+          [
+            [1, "Mono"],
+            [2, "Stereo"],
+          ],
+          w.kanaele,
+          "Kanäle",
+        );
       const byte = (w.rate * w.bit * w.kanaele * 60) / 8;
-      q(".fp-rechnung").innerHTML = `${komma(w.rate, 0)} × ${w.bit} Bit × ${w.kanaele} × 60 s = ${komma(byte * 8, 0)} Bit = <mark>${komma(byte / 1e6, 2)} MB</mark> je Minute`;
+      q(".fp-rechnung").innerHTML =
+        `${komma(w.rate, 0)} × ${w.bit} Bit × ${w.kanaele} × 60 s = ${komma(byte * 8, 0)} Bit = <mark>${komma(byte / 1e6, 2)} MB</mark> je Minute`;
       neu = true;
     }
     KLANG.hole(d.datei || "ansage")
@@ -208,7 +275,7 @@
     const w = { breite: d.breite || 1280, guete: d.guete || 90, groesse: 0, fertig: null };
     const klipp = d.klipp || "weint";
     const t = d.t ?? 2.6;
-    raum.innerHTML = `${W.kopf("<b>Filmpresse: Bild</b><span class=\"fp-stand\"></span>")}
+    raum.innerHTML = `${W.kopf('<b>Filmpresse: Bild</b><span class="fp-stand"></span>')}
       <div class="fp"><div class="fp-paar"><figure><canvas class="fp-gross" role="img" aria-label="Das gepresste Bild"></canvas><figcaption>gepresst</figcaption></figure><figure><canvas class="fp-lupe" role="img" aria-label="Ausschnitt vergrößert"></canvas><figcaption>Lupe: 6-fach</figcaption></figure></div>
       <div class="fp-teil"></div><label class="fp-regler"><span>Qualität <b></b></span><input type="range" min="1" max="95" step="1"></label><p class="fp-rechnung"></p></div>`;
     const [G, L] = [q(".fp-gross"), q(".fp-lupe")];
@@ -247,12 +314,18 @@
       w.groesse = blob.size;
       const roh = c.width * c.height * 3;
       q(".fp-stand").innerHTML = `<mark>${FILM.megabyte(blob.size)}</mark>`;
-      q(".fp-rechnung").innerHTML = `Ungepresst: ${c.width} × ${c.height} Pixel × 3 Byte = ${FILM.megabyte(roh)}. Gepresst ist es nur noch <b>${komma((blob.size / roh) * 100)} %</b> davon.`;
+      q(".fp-rechnung").innerHTML =
+        `Ungepresst: ${c.width} × ${c.height} Pixel × 3 Byte = ${FILM.megabyte(roh)}. Gepresst ist es nur noch <b>${komma((blob.size / roh) * 100)} %</b> davon.`;
       male();
       W.pruefe();
     }
     const zeige = () => {
-      q(".fp-teil").innerHTML = knoepfe("breite", BREITEN.map(b => [b, `${b} × ${(b * 9) / 16}`]), w.breite, "Auflösung");
+      q(".fp-teil").innerHTML = knoepfe(
+        "breite",
+        BREITEN.map(b => [b, `${b} × ${(b * 9) / 16}`]),
+        w.breite,
+        "Auflösung",
+      );
       q(".fp-regler input").value = w.guete;
       q(".fp-regler b").textContent = `${w.guete} von 95`;
     };
@@ -319,7 +392,9 @@
     const unterschied = (a, b) => {
       const c = leinwand(B, H);
       const x = c.getContext("2d");
-      const [p, r] = [a, b].map(k => k.getContext("2d", { willReadFrequently: true }).getImageData(0, 0, B, H));
+      const [p, r] = [a, b].map(k =>
+        k.getContext("2d", { willReadFrequently: true }).getImageData(0, 0, B, H),
+      );
       const z = x.createImageData(B, H);
       for (let i = 0; i < z.data.length; i += 4) {
         for (let j = 0; j < 3; j++) z.data[i + j] = 128 + (r.data[i + j] - p.data[i + j]) / 2;
@@ -353,18 +428,35 @@
       if (!R || !M) return;
       q(".fp-gross").getContext("2d").drawImage(M[w.i], 0, 0);
       q(".fp-lupe").getContext("2d").drawImage(R[w.i].bild, 0, 0);
-      q(".fp-was").innerHTML = R[w.i].art == "S" ? `In der Datei: ganzes Bild, ${FILM.megabyte(R[w.i].byte)}` : `In der Datei: nur die Änderung, ${FILM.megabyte(R[w.i].byte)}`;
+      q(".fp-was").innerHTML =
+        R[w.i].art == "S"
+          ? `In der Datei: ganzes Bild, ${FILM.megabyte(R[w.i].byte)}`
+          : `In der Datei: nur die Änderung, ${FILM.megabyte(R[w.i].byte)}`;
       raum.querySelectorAll(".fp-balken button").forEach((k, i) => k.classList.toggle("dran", i == w.i));
     };
     function zeige() {
       const max = Math.max(...R.map(r => r.byte));
-      q(".fp-balken").innerHTML = R.map((r, i) => `<button type="button" data-i="${i}" class="${r.art == "S" ? "ganz" : ""}" title="Bild ${i + 1}: ${FILM.megabyte(r.byte)}" aria-label="Bild ${i + 1}, ${r.art == "S" ? "ganz" : "Änderung"}, ${FILM.megabyte(r.byte)}"><i style="height:${Math.max(4, (r.byte / max) * 100)}%"></i></button>`).join("");
+      q(".fp-balken").innerHTML = R.map(
+        (r, i) =>
+          `<button type="button" data-i="${i}" class="${r.art == "S" ? "ganz" : ""}" title="Bild ${i + 1}: ${FILM.megabyte(r.byte)}" aria-label="Bild ${i + 1}, ${r.art == "S" ? "ganz" : "Änderung"}, ${FILM.megabyte(r.byte)}"><i style="height:${Math.max(4, (r.byte / max) * 100)}%"></i></button>`,
+      ).join("");
       q(".fp-teil").innerHTML =
-        knoepfe("szene", szenen.map(s => [s, KLIPPS[s].name]), w.szene, "Szene") +
-        knoepfe("abstand", ABSTAENDE.map(a => [a, a == 1 ? "jedes Bild" : a == N ? "nur das erste" : `jedes ${a}.`]), w.abstand, "Ganze Bilder (Schlüsselbilder)");
+        knoepfe(
+          "szene",
+          szenen.map(s => [s, KLIPPS[s].name]),
+          w.szene,
+          "Szene",
+        ) +
+        knoepfe(
+          "abstand",
+          ABSTAENDE.map(a => [a, a == 1 ? "jedes Bild" : a == N ? "nur das erste" : `jedes ${a}.`]),
+          w.abstand,
+          "Ganze Bilder (Schlüsselbilder)",
+        );
       const roh = B * H * 3 * N;
       q(".fp-stand").innerHTML = `<mark>${FILM.megabyte(w.summe)}</mark>`;
-      q(".fp-rechnung").innerHTML = `Ungepresst: ${B} × ${H} × 3 Byte × ${N} Bilder = ${FILM.megabyte(roh)}. Jetzt: <b>${komma((w.summe / roh) * 100)} %</b>, das sind ${komma((w.summe * 8) / (N / FPS) / 1e6, 2)} Megabit je Sekunde.`;
+      q(".fp-rechnung").innerHTML =
+        `Ungepresst: ${B} × ${H} × 3 Byte × ${N} Bilder = ${FILM.megabyte(roh)}. Jetzt: <b>${komma((w.summe / roh) * 100)} %</b>, das sind ${komma((w.summe * 8) / (N / FPS) / 1e6, 2)} Megabit je Sekunde.`;
       male();
     }
     let t0 = 0;
@@ -416,8 +508,18 @@
       e.className = "fp fp-schalter";
       e.innerHTML = k
         ? `<div class="fp-kunde"><img src="bilder/figuren/${k.bild}.svg" alt=""><p><b>${k.name}:</b> „${k.wunsch}“</p></div>
-           ${knoepfe("format", Object.entries(FORMATE).map(([f, [n, t]]) => [f, `${n}<small>${t}</small>`]), w.format, "Format")}
-           ${knoepfe("h", Object.entries(AUFLOESUNG).map(([h, [, n]]) => [h, n]), mitBild ? w.h : 0, "Auflösung")}
+           ${knoepfe(
+             "format",
+             Object.entries(FORMATE).map(([f, [n, t]]) => [f, `${n}<small>${t}</small>`]),
+             w.format,
+             "Format",
+           )}
+           ${knoepfe(
+             "h",
+             Object.entries(AUFLOESUNG).map(([h, [, n]]) => [h, n]),
+             mitBild ? w.h : 0,
+             "Auflösung",
+           )}
            <div class="fp-zeile"><p class="fp-rechnung">${w.format ? `Dateigröße: etwa <mark>${mb >= 1000 ? komma(mb / 1000) + " GB" : komma(mb, mb < 10 ? 1 : 0) + " MB"}</mark> bei ${k.sek / 60 == 1 ? "einer Minute" : `${k.sek / 60} Minuten`}` : "Wähle zuerst ein Format."}</p>${FILM.knopf("raus", "rechts", "Herausgeben", "ki-haupt")}</div>`
         : `<div class="fp-kunde"><img src="bilder/figuren/terry.svg" alt=""><p><b>Terry Min:</b> „Alle bedient! Der Exportschalter macht jetzt Mittag.“</p></div><p>${w.fehler ? `Zwischendurch ${w.fehler == 1 ? "kam eine Datei" : `kamen ${w.fehler} Dateien`} zurück. Das gehört dazu.` : "Keine einzige Datei kam zurück."}</p>`;
       raum.append(e);
@@ -457,7 +559,13 @@
         raus();
       },
       loese() {
-        const L = { beamer: ["mp4", 1080], mail: ["mp4", 720], radio: ["mp3"], schnitt: ["wav"], abgabe: ["mp4", 720] };
+        const L = {
+          beamer: ["mp4", 1080],
+          mail: ["mp4", 720],
+          radio: ["mp3"],
+          schnitt: ["wav"],
+          abgabe: ["mp4", 720],
+        };
         while (w.n < kunden.length) w.gib(...L[kunden[w.n]]);
       },
       stand: () => ({ n: w.n, richtig: w.richtig, fehler: w.fehler }),

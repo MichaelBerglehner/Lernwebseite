@@ -42,11 +42,19 @@
               .map((w, j) => {
                 const soll = s.pausen[j] || 0;
                 const ist = s.p[j] || 0;
-                const pf = pruef && !(ist == soll || (ist && !soll && s.darf?.includes(j)) || (ist == 1 && soll == 2 && s.locker));
+                const pf =
+                  pruef &&
+                  !(
+                    ist == soll ||
+                    (ist && !soll && s.darf?.includes(j)) ||
+                    (ist == 1 && soll == 2 && s.locker)
+                  );
                 const bf = pruef && s.b.has(j) && !s.betont.some(g => g.includes(j));
                 const ef = pruef && s.ende[j] && s.e[j] != s.ende[j];
                 return `<button type="button" class="wort${s.b.has(j) ? " an" : ""}${bf ? " nein" : ""}" data-w="${i}.${j}" aria-pressed="${s.b.has(j)}">${w}</button>${
-                  s.ende[j] ? `<button type="button" class="ton${ef ? " nein" : ""}" data-e="${i}.${j}" aria-label="Stimme am Satzende">${{ runter: "↘", hoch: "↗" }[s.e[j]] || ""}</button>` : ""
+                  s.ende[j]
+                    ? `<button type="button" class="ton${ef ? " nein" : ""}" data-e="${i}.${j}" aria-label="Stimme am Satzende">${{ runter: "↘", hoch: "↗" }[s.e[j]] || ""}</button>`
+                    : ""
                 }${j < s.w.length - 1 || s.pausen[j] ? `<button type="button" class="luecke${ist ? " an" : ""}${pf ? " nein" : ""}" data-p="${i}.${j}" aria-label="Pause nach ${w.replace(/[^\p{L}]/gu, "")}">${PAUSE[ist] || ""}</button>` : ""}`;
               })
               .join("")}</p>`,
@@ -105,7 +113,9 @@
       p.onclick = pruefe;
       el.querySelector(".sp-fuss").append(p);
       el.loese = () => {
-        S.forEach(s => Object.assign(s, { p: { ...s.pausen }, b: new Set(s.betont.map(g => g[0])), e: { ...s.ende } }));
+        S.forEach(s =>
+          Object.assign(s, { p: { ...s.pausen }, b: new Set(s.betont.map(g => g[0])), e: { ...s.ende } }),
+        );
         pruefe();
       };
     },
@@ -168,19 +178,34 @@
       "Nehmt etwas, das ihr wirklich drehen könnt: ein Ort, den es in der Schule gibt, und Dinge, die ihr habt.",
     ],
     bau(el, d, gut, k) {
-      const NAME = { erklaer: "Erklärfilm", tutorial: "Anleitung", sketch: "Sketch", werbung: "Werbefilm", doku: "Reportage", interview: "Interview" };
+      const NAME = {
+        erklaer: "Erklärfilm",
+        tutorial: "Anleitung",
+        sketch: "Sketch",
+        werbung: "Werbefilm",
+        doku: "Reportage",
+        interview: "Interview",
+      };
       let L = [];
       const mag = new Set();
       el.innerHTML = `<div class="pq-see"><img src="bilder/paula/angeln.svg" alt="Paula sitzt im Boot und angelt"><div class="pq-fische" aria-live="polite"></div></div><div class="pq-korb"><h4>Im Eimer</h4><ul></ul></div>${k.fuss(0, "Werft die Angel aus. Was euch gefällt, kommt in den Eimer.")}`;
       const q = s => el.querySelector(s);
       const korb = () => {
         q(".pq-korb").hidden = !mag.size;
-        q(".pq-korb ul").innerHTML = [...mag].map(i => `<li><span><b>${NAME[d.ideen[i][0]]}:</b> ${d.ideen[i][1]}</span><button type="button" data-nimm="${i}">In die Filmmappe</button></li>`).join("");
+        q(".pq-korb ul").innerHTML = [...mag]
+          .map(
+            i =>
+              `<li><span><b>${NAME[d.ideen[i][0]]}:</b> ${d.ideen[i][1]}</span><button type="button" data-nimm="${i}">In die Filmmappe</button></li>`,
+          )
+          .join("");
       };
       const wirf = () => {
         if (L.length < 3) L = k.misch(d.ideen.map((_, i) => i)).filter(i => !mag.has(i));
         q(".pq-fische").innerHTML = L.splice(0, 3)
-          .map(i => `<article><h4>${NAME[d.ideen[i][0]]}</h4><p>${d.ideen[i][1]}</p><p class="erst"><b>Erstes Bild:</b> ${d.ideen[i][2]}</p><button type="button" data-i="${i}">In den Eimer</button></article>`)
+          .map(
+            i =>
+              `<article><h4>${NAME[d.ideen[i][0]]}</h4><p>${d.ideen[i][1]}</p><p class="erst"><b>Erstes Bild:</b> ${d.ideen[i][2]}</p><button type="button" data-i="${i}">In den Eimer</button></article>`,
+          )
           .join("");
         q(".pq-see").classList.add("da");
         q(".weiter").textContent = "Noch einmal auswerfen";
@@ -193,7 +218,12 @@
           b.disabled = true;
           b.textContent = "Ist im Eimer";
           korb();
-          k.melde(mag.size > 2 ? "Genug geangelt. Stimmt ab: Jede Person hat zwei Stimmen." : "Gute Wahl. Vielleicht beißt noch etwas Besseres an.", "ja");
+          k.melde(
+            mag.size > 2
+              ? "Genug geangelt. Stimmt ab: Jede Person hat zwei Stimmen."
+              : "Gute Wahl. Vielleicht beißt noch etwas Besseres an.",
+            "ja",
+          );
           gut();
         } else if (b?.dataset.nimm) {
           const [art, idee] = d.ideen[b.dataset.nimm];
@@ -202,7 +232,10 @@
             await FILMSTAND.mappe();
             FILMMAPPE.aendere(x => Object.assign(x, { art, thema: idee }));
             b.textContent = "Steht drin";
-            k.melde("Die Idee steht in der Filmmappe. Auf der nächsten Seite macht ihr sie zu eurer eigenen.", "ja");
+            k.melde(
+              "Die Idee steht in der Filmmappe. Auf der nächsten Seite macht ihr sie zu eurer eigenen.",
+              "ja",
+            );
           } catch (x) {
             console.error(x);
             b.disabled = false;
@@ -223,11 +256,31 @@
   /* ---------- Stunde 11: Kommandos am Set ---------- */
   const RUFE = [
     ["terry", "Terry Min", "Ruhe bitte, wir drehen!", ""],
-    ["paula-3", "Paula", "Ton ab!", "Wenn jetzt noch jemand redet, ist es auf der Aufnahme. Erst muss Ruhe sein."],
-    ["mick", "Mick Rofon", "Läuft!", "Mick hat noch gar nichts eingeschaltet. Erst muss jemand „Ton ab!“ rufen."],
-    ["paula-3", "Paula", "Kamera ab!", "Erst der Ton, dann die Kamera. Das hat Tradition: Früher war Film teuer, Tonband war billig."],
+    [
+      "paula-3",
+      "Paula",
+      "Ton ab!",
+      "Wenn jetzt noch jemand redet, ist es auf der Aufnahme. Erst muss Ruhe sein.",
+    ],
+    [
+      "mick",
+      "Mick Rofon",
+      "Läuft!",
+      "Mick hat noch gar nichts eingeschaltet. Erst muss jemand „Ton ab!“ rufen.",
+    ],
+    [
+      "paula-3",
+      "Paula",
+      "Kamera ab!",
+      "Erst der Ton, dann die Kamera. Das hat Tradition: Früher war Film teuer, Tonband war billig.",
+    ],
     ["carmen", "Carmen Ra", "Kamera läuft!", "Carmen wartet noch auf ihr Kommando."],
-    ["adebar", "Adebar", "Szene 1, Bild 4, die erste!", "Die Klappe muss auf Bild und Ton zu sehen und zu hören sein. Dafür müssen beide laufen."],
+    [
+      "adebar",
+      "Adebar",
+      "Szene 1, Bild 4, die erste!",
+      "Die Klappe muss auf Bild und Ton zu sehen und zu hören sein. Dafür müssen beide laufen.",
+    ],
     ["paula-3", "Paula", "Und bitte!", "Axel würde losspielen, und niemand nimmt ihn auf."],
     ["paula-3", "Paula", "Danke, aus!", "Da wurde ja noch gar nicht gespielt."],
   ];
@@ -241,8 +294,12 @@
       const N = RUFE.length;
       let n = 0;
       let fehler = 0;
-      const karte = (i, dran) => `<img src="${KOPF(RUFE[i][0])}" alt=""><span><small>${RUFE[i][1]}</small>${dran ? `„${RUFE[i][2]}“` : RUFE[i][2]}</span>`;
-      el.innerHTML = `<ol class="pq-rufe">${RUFE.map(() => "<li></li>").join("")}</ol><div class="pq-wahl">${k.misch(RUFE.map((_, i) => i)).map(i => `<button type="button" data-r="${i}">${karte(i, true)}</button>`).join("")}</div>${k.fuss(N, "Wer ruft zuerst?")}`;
+      const karte = (i, dran) =>
+        `<img src="${KOPF(RUFE[i][0])}" alt=""><span><small>${RUFE[i][1]}</small>${dran ? `„${RUFE[i][2]}“` : RUFE[i][2]}</span>`;
+      el.innerHTML = `<ol class="pq-rufe">${RUFE.map(() => "<li></li>").join("")}</ol><div class="pq-wahl">${k
+        .misch(RUFE.map((_, i) => i))
+        .map(i => `<button type="button" data-r="${i}">${karte(i, true)}</button>`)
+        .join("")}</div>${k.fuss(N, "Wer ruft zuerst?")}`;
       const Z = [...el.querySelectorAll(".pq-rufe li")];
       Z[0].className = "dran";
       el.querySelector(".pq-wahl").onclick = e => {
@@ -261,9 +318,24 @@
         k.stand(++n);
         if (n < N) {
           Z[n].className = "dran";
-          return k.melde(["", "Es ist still. Und jetzt?", "Mick drückt auf Aufnahme.", "Der Ton läuft. Weiter?", "Carmen drückt auf Aufnahme.", "Alles läuft. Wer fehlt noch?", "KLAPP! Axel holt tief Luft.", "Axel spielt. Er spielt wirklich gut. Und wann ist Schluss?"][n], "ja");
+          return k.melde(
+            [
+              "",
+              "Es ist still. Und jetzt?",
+              "Mick drückt auf Aufnahme.",
+              "Der Ton läuft. Weiter?",
+              "Carmen drückt auf Aufnahme.",
+              "Alles läuft. Wer fehlt noch?",
+              "KLAPP! Axel holt tief Luft.",
+              "Axel spielt. Er spielt wirklich gut. Und wann ist Schluss?",
+            ][n],
+            "ja",
+          );
         }
-        k.melde(`${k.sterne(1 - fehler / N)} Im Kasten! Sprecht die Rufe jetzt laut mit verteilten Rollen.`, "ja");
+        k.melde(
+          `${k.sterne(1 - fehler / N)} Im Kasten! Sprecht die Rufe jetzt laut mit verteilten Rollen.`,
+          "ja",
+        );
         gut();
       };
     },

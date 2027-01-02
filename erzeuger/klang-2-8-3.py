@@ -153,7 +153,9 @@ def sprich(saetze, f0=230, mund=1.3, quak=0.3, tempo=1.0, melodie=0.14):
                     d = (KNALL[y][4] + 32) / tempo
                     teile.append(("knall", d, y))
                 t += d / 1000
-        woerter.append({"t": text, "von": round(ab, 3), "bis": round(t, 3), **({"art": o["art"]} if "art" in o else {})})
+        woerter.append(
+            {"t": text, "von": round(ab, 3), "bis": round(t, 3), **({"art": o["art"]} if "art" in o else {})}
+        )
     gesamt = n(t + 0.06)
     # Verlauf von Formanten, Lautstärke und Tonhöhe
     F = np.full((3, gesamt), np.nan)
@@ -172,9 +174,11 @@ def sprich(saetze, f0=230, mund=1.3, quak=0.3, tempo=1.0, melodie=0.14):
             H[s] = e[4]
         elif e[0] == "reib":
             a, b, _, laut, stimme = REIB[e[2]]
-            R_[s] += band(wuerfel.standard_normal(m + 400), a * min(mund, 1.15), b)[400:] * laut * np.sin(
-                np.linspace(0, np.pi, m)
-            ) ** 0.5
+            R_[s] += (
+                band(wuerfel.standard_normal(m + 400), a * min(mund, 1.15), b)[400:]
+                * laut
+                * np.sin(np.linspace(0, np.pi, m)) ** 0.5
+            )
             A[s] = stimme
         elif e[0] == "knall":
             f2, f3, a, b, _, laut, stimme = KNALL[e[2]]
@@ -190,7 +194,9 @@ def sprich(saetze, f0=230, mund=1.3, quak=0.3, tempo=1.0, melodie=0.14):
             for j, f in enumerate((260, f2, f3)):
                 F[j, i + zu : i + m] = f
         i += d
-    glatt = lambda x, ms: np.convolve(x, np.hanning(n(ms / 1000)) / np.hanning(n(ms / 1000)).sum(), "same")  # noqa: E731
+    glatt = lambda x, ms: np.convolve(
+        x, np.hanning(n(ms / 1000)) / np.hanning(n(ms / 1000)).sum(), "same"
+    )  # noqa: E731
     for j in range(3):  # Lücken füllen, dann verschleifen
         ok = ~np.isnan(F[j])
         F[j] = np.interp(np.arange(gesamt), np.flatnonzero(ok), F[j][ok]) if ok.any() else 500
@@ -239,21 +245,33 @@ def g_platsch():
     dazu(y, band(rausch(0.9), 250, 1400) * abkling(0.9, 0.22), 0.03, 0.9)
     dazu(y, np.sin(2 * np.pi * (150 * zeit(0.25) - 130 * zeit(0.25) ** 2)) * abkling(0.25, 0.07), 0, 0.5)
     for i in range(11):
-        dazu(y, blase(wuerfel.uniform(350, 900), wuerfel.uniform(0.04, 0.09)), 0.16 + i * 0.075 + wuerfel.uniform(0, 0.04), 0.2)
+        dazu(
+            y,
+            blase(wuerfel.uniform(350, 900), wuerfel.uniform(0.04, 0.09)),
+            0.16 + i * 0.075 + wuerfel.uniform(0, 0.04),
+            0.2,
+        )
     return norm(y, 0.85)
 
 
 def g_blubb(s=3.6):
     y = np.zeros(n(s))
     for i in range(10):
-        dazu(y, blase(wuerfel.uniform(260, 520), wuerfel.uniform(0.08, 0.16), 2.6), 0.5 + i * 0.3 + wuerfel.uniform(0, 0.1), 0.5)
+        dazu(
+            y,
+            blase(wuerfel.uniform(260, 520), wuerfel.uniform(0.08, 0.16), 2.6),
+            0.5 + i * 0.3 + wuerfel.uniform(0, 0.1),
+            0.5,
+        )
     return norm(y, 0.5)
 
 
 def g_klopfen():
     y = np.zeros(n(1.1))
     for i in range(3):
-        k = np.sin(2 * np.pi * 168 * zeit(0.22)) * abkling(0.22, 0.045) + 0.6 * np.sin(2 * np.pi * 335 * zeit(0.22)) * abkling(0.22, 0.022)
+        k = np.sin(2 * np.pi * 168 * zeit(0.22)) * abkling(0.22, 0.045) + 0.6 * np.sin(
+            2 * np.pi * 335 * zeit(0.22)
+        ) * abkling(0.22, 0.022)
         dazu(y, k + 0.5 * band(rausch(0.22), 400, 2400) * abkling(0.22, 0.008), 0.02 + i * 0.32, 1)
     return norm(y, 0.9)
 
@@ -285,7 +303,9 @@ def g_knusper(s=0.55, dicht=70):
     y = np.zeros(n(s))
     for _ in range(int(dicht * s)):
         d = wuerfel.uniform(0.004, 0.014)
-        dazu(y, band(rausch(0.03), 2200, 9500) * abkling(0.03, d), wuerfel.uniform(0, s - 0.04), wuerfel.uniform(0.3, 1))
+        dazu(
+            y, band(rausch(0.03), 2200, 9500) * abkling(0.03, d), wuerfel.uniform(0, s - 0.04), wuerfel.uniform(0.3, 1)
+        )
     return norm(y * huelle(s, 0.02, 0.08), 0.75)
 
 
@@ -308,7 +328,12 @@ def g_vogel(s):
         f = wuerfel.uniform(3000, 4300)
         for i in range(wuerfel.integers(2, 5)):
             t = zeit(0.075)
-            dazu(y, np.sin(2 * np.pi * (f * t + 7500 * t * t * wuerfel.choice((-1, 1)))) * huelle(0.075, 0.012, 0.03), t0 + i * 0.1, 0.5)
+            dazu(
+                y,
+                np.sin(2 * np.pi * (f * t + 7500 * t * t * wuerfel.choice((-1, 1)))) * huelle(0.075, 0.012, 0.03),
+                t0 + i * 0.1,
+                0.5,
+            )
         t0 += wuerfel.uniform(0.7, 1.7)
     return y
 
@@ -362,7 +387,9 @@ def hz(note):
 
 
 def holz(f, s=0.5):  # Marimba
-    return (np.sin(2 * np.pi * f * zeit(s)) + 0.28 * np.sin(2 * np.pi * 3.93 * f * zeit(s)) * abkling(s, 0.035)) * abkling(s, 0.16)
+    return (
+        np.sin(2 * np.pi * f * zeit(s)) + 0.28 * np.sin(2 * np.pi * 3.93 * f * zeit(s)) * abkling(s, 0.035)
+    ) * abkling(s, 0.16)
 
 
 def zupf(f, s=0.5):
@@ -370,16 +397,26 @@ def zupf(f, s=0.5):
 
 
 def bass(f, s=0.4):
-    return (np.sin(2 * np.pi * f * zeit(s)) + 0.45 * np.sin(4 * np.pi * f * zeit(s)) + 0.2 * np.sin(6 * np.pi * f * zeit(s))) * abkling(
-        s, 0.3
-    ) * huelle(s, 0.004, 0.04)
+    return (
+        (
+            np.sin(2 * np.pi * f * zeit(s))
+            + 0.45 * np.sin(4 * np.pi * f * zeit(s))
+            + 0.2 * np.sin(6 * np.pi * f * zeit(s))
+        )
+        * abkling(s, 0.3)
+        * huelle(s, 0.004, 0.04)
+    )
 
 
 def klari(f, s=0.5):
     t = zeit(s)
     v = 1 + 0.004 * np.sin(2 * np.pi * 5.2 * t) * np.minimum(1, t / 0.25)
     p = 2 * np.pi * f * np.cumsum(v) / SR
-    return sum(np.sin(k * p) * g for k, g in ((1, 1), (3, 0.36), (5, 0.15), (2, 0.06), (7, 0.05))) * huelle(s, 0.025, 0.06) * 0.6
+    return (
+        sum(np.sin(k * p) * g for k, g in ((1, 1), (3, 0.36), (5, 0.15), (2, 0.06), (7, 0.05)))
+        * huelle(s, 0.025, 0.06)
+        * 0.6
+    )
 
 
 def flaeche(f, s=2.0):
@@ -392,16 +429,24 @@ def flaeche(f, s=2.0):
 
 def blech(f, s=0.5):
     t = zeit(s)
-    return sum(np.sin(2 * np.pi * k * f * t) * k**-0.9 * np.minimum(1, t / (0.012 * k)) for k in range(1, 9)) * huelle(s, 0.012, 0.07) * 0.42
+    return (
+        sum(np.sin(2 * np.pi * k * f * t) * k**-0.9 * np.minimum(1, t / (0.012 * k)) for k in range(1, 9))
+        * huelle(s, 0.012, 0.07)
+        * 0.42
+    )
 
 
 def trommel():
     t = zeit(0.22)
-    return np.sin(2 * np.pi * (52 * t + 11 * np.exp(-t / 0.018) * -0.1 + 0)) * abkling(0.22, 0.07) + 0.3 * abkling(0.22, 0.004)
+    return np.sin(2 * np.pi * (52 * t + 11 * np.exp(-t / 0.018) * -0.1 + 0)) * abkling(0.22, 0.07) + 0.3 * abkling(
+        0.22, 0.004
+    )
 
 
 def wirbel():
-    return band(rausch(0.16), 900, 7000) * abkling(0.16, 0.045) * 0.8 + 0.4 * np.sin(2 * np.pi * 190 * zeit(0.16)) * abkling(0.16, 0.03)
+    return band(rausch(0.16), 900, 7000) * abkling(0.16, 0.045) * 0.8 + 0.4 * np.sin(
+        2 * np.pi * 190 * zeit(0.16)
+    ) * abkling(0.16, 0.03)
 
 
 def rassel(s=0.05):
@@ -502,12 +547,19 @@ def m_nebel():
 def m_seerose():
     """Seerose: ruhig, 72 Schläge"""
     b = Band_(72, 32, 2.5)
-    AK = [("F2", "A3", "C4", "F4", "A4"), ("D2", "A3", "D4", "F4", "A4"), ("Hb1", "Hb3", "D4", "F4", "Hb4"), ("C2", "G3", "C4", "E4", "G4")]
+    AK = [
+        ("F2", "A3", "C4", "F4", "A4"),
+        ("D2", "A3", "D4", "F4", "A4"),
+        ("Hb1", "Hb3", "D4", "F4", "Hb4"),
+        ("C2", "G3", "C4", "E4", "G4"),
+    ]
     for i in range(8):
         g, *A = AK[i % 4]
         b.spiel(flaeche, (g, A[0], A[2]), i * 4, 4.5, 0.15)
         for j in range(8):
-            b.spiel(zupf, [A[0], A[1], A[2], A[3], A[2], A[1], A[2], A[1]][j], i * 4 + j / 2, 1, 0.2, 0.35 * (-1) ** j, 0.9)
+            b.spiel(
+                zupf, [A[0], A[1], A[2], A[3], A[2], A[1], A[2], A[1]][j], i * 4 + j / 2, 1, 0.2, 0.35 * (-1) ** j, 0.9
+            )
     b.melodie(klari, "-:16 C5:2 A4:1 F4:1 D5:2 C5:1 A4:1 Hb4:1.5 C5:.5 D5:1 F5:1 E5:3 -:1", 0, 0.2, 0.1)
     return b.fertig(0.34)
 
@@ -559,7 +611,13 @@ def m_abspann():
         for j in (0, 2):
             b.ton(trommel(), i * 4 + j, 0.42)
             b.ton(wirbel(), i * 4 + j + 1, 0.13)
-    b.melodie(blech, "G4:1.5 A4:.5 C5:2 H4:1.5 A4:.5 G4:2 C5:1.5 D5:.5 E5:2 F5:1 E5:1 C5:2 E5:1.5 D5:.5 C5:2 D5:1.5 C5:.5 H4:2 A4:1 C5:1 F5:1 D5:1 C5:4", 0, 0.24, 0.1)
+    b.melodie(
+        blech,
+        "G4:1.5 A4:.5 C5:2 H4:1.5 A4:.5 G4:2 C5:1.5 D5:.5 E5:2 F5:1 E5:1 C5:2 E5:1.5 D5:.5 C5:2 D5:1.5 C5:.5 H4:2 A4:1 C5:1 F5:1 D5:1 C5:4",
+        0,
+        0.24,
+        0.1,
+    )
     return b.fertig(0.24)
 
 
@@ -586,7 +644,15 @@ def misch(s, *L, atmo=0.02, voegel=0.0):
 
 @stueck("brunnen")
 def _():
-    return misch(8, (0.88, g_klappe(), 0.9), (2.2, g_hops(), 0.5), (3.9, g_hops(), 0.5), (6.0, g_platsch(), 1), (6.2, sprich([("", "a h a", {"lang": 1.5, "hoch": 5})], **GRAZIA)[0], 0.5), voegel=0.12)
+    return misch(
+        8,
+        (0.88, g_klappe(), 0.9),
+        (2.2, g_hops(), 0.5),
+        (3.9, g_hops(), 0.5),
+        (6.0, g_platsch(), 1),
+        (6.2, sprich([("", "a h a", {"lang": 1.5, "hoch": 5})], **GRAZIA)[0], 0.5),
+        voegel=0.12,
+    )
 
 
 @stueck("kugel")
@@ -601,7 +667,10 @@ def _():
 
 @stueck("quak")
 def _():
-    a, _ = sprich([("", "k v a k"), 0.16, ("", "h a l o:"), 0.1, ("", "z u: x s t"), ("", "d u:"), ("", "v a s", {"hoch": 3})], **FROSCH)
+    a, _ = sprich(
+        [("", "k v a k"), 0.16, ("", "h a l o:"), 0.1, ("", "z u: x s t"), ("", "d u:"), ("", "v a s", {"hoch": 3})],
+        **FROSCH,
+    )
     return misch(6, (0.78, g_klappe(), 0.9), (1.9, g_platsch(), 0.8), (3.0, g_bling(), 0.8), (3.5, a, 0.9), voegel=0.08)
 
 
@@ -609,7 +678,9 @@ def _():
 def _():
     a, _ = sprich([("", "k u: g @ l"), ("", "g e: g @ n"), ("", "f R OY n t S a f t", {"hoch": 2})], **FROSCH)
     b, _ = sprich([("", "h m m m", {"lang": 1.6}), ("", "j a:", {"hoch": 2})], **GRAZIA)
-    c, _ = sprich([("", "n a", {"lang": 1.5}), ("", "g u: t"), 0.1, ("", "f O n"), ("", "m i: 6"), ("", "aU s")], **GRAZIA)
+    c, _ = sprich(
+        [("", "n a", {"lang": 1.5}), ("", "g u: t"), 0.1, ("", "f O n"), ("", "m i: 6"), ("", "aU s")], **GRAZIA
+    )
     return misch(
         10, (0.6, a, 0.9), (2.55, b, 0.75), (3.95, g_knusper(0.6), 0.9), (4.75, g_knusper(0.5), 1), (5.35, g_schlurf(0.5), 0.9), (5.75, g_ruelps(), 0.7), (7.0, c, 0.8), (8.4, g_hops(), 0.5), (9.1, g_bling(), 0.6),
         *[(3.95 + i * 0.35, g_schritt(), 0.9) for i in range(8)], voegel=0.08,
@@ -618,14 +689,33 @@ def _():
 
 @stueck("flucht")
 def _():
-    a, _ = sprich([("", "v a 6 t @", {"hoch": 4}), 0.5, ("", "m aI n @"), ("", "k u: g @ l", {"hoch": 3})], **{**FROSCH, "f0": 185})
-    return misch(6, *[(0.6 + i * 0.315, g_schritt(), 0.9) for i in range(15)], *[(1.36 + i * 0.683, g_hops(), 0.7) for i in range(7)], (1.15, a, 0.85), voegel=0.08)
+    a, _ = sprich(
+        [("", "v a 6 t @", {"hoch": 4}), 0.5, ("", "m aI n @"), ("", "k u: g @ l", {"hoch": 3})],
+        **{**FROSCH, "f0": 185},
+    )
+    return misch(
+        6,
+        *[(0.6 + i * 0.315, g_schritt(), 0.9) for i in range(15)],
+        *[(1.36 + i * 0.683, g_hops(), 0.7) for i in range(7)],
+        (1.15, a, 0.85),
+        voegel=0.08,
+    )
 
 
 @stueck("tuer")
 def _():
-    a, _ = sprich([("", "h a l o:", {"hoch": 4}), 0.14, ("", "f E 6 S p R O x @ n"), ("", "I s t"), ("", "f E 6 S p R O x @ n")], **{**FROSCH, "tempo": 1.18})
-    return misch(6.5, (0.45, g_klopfen(), 1), (1.55, g_klopfen()[: n(0.75)], 0.9), (2.4, g_knarz(0.95), 1), (3.85, a, 0.9), atmo=0.01)
+    a, _ = sprich(
+        [("", "h a l o:", {"hoch": 4}), 0.14, ("", "f E 6 S p R O x @ n"), ("", "I s t"), ("", "f E 6 S p R O x @ n")],
+        **{**FROSCH, "tempo": 1.18},
+    )
+    return misch(
+        6.5,
+        (0.45, g_klopfen(), 1),
+        (1.55, g_klopfen()[: n(0.75)], 0.9),
+        (2.4, g_knarz(0.95), 1),
+        (3.85, a, 0.9),
+        atmo=0.01,
+    )
 
 
 @stueck("teller")
@@ -638,7 +728,15 @@ def _():
 def _():
     a, _ = sprich([("", "R aU s", {"hoch": 6, "lang": 1.7})], **GRAZIA)
     b, _ = sprich([("", "a: a:", {"hoch": 7, "lang": 1.2})], **{**FROSCH, "f0": 230})
-    return misch(6, (1.15, a, 0.9), (1.9, b, 0.8), (2.5, g_patsch(), 1.1), (3.2, g_rutsch(1.35), 1), (4.6, g_hops()[::-1], 0.6), atmo=0.01)
+    return misch(
+        6,
+        (1.15, a, 0.9),
+        (1.9, b, 0.8),
+        (2.5, g_patsch(), 1.1),
+        (3.2, g_rutsch(1.35), 1),
+        (4.6, g_hops()[::-1], 0.6),
+        atmo=0.01,
+    )
 
 
 @stueck("doch")
@@ -705,7 +803,9 @@ def _():
     y, w = sprich(WETTER, **PAULA)
     WORTE["brummen"] = w
     t = np.arange(len(y)) / SR
-    brumm = np.sin(2 * np.pi * 50 * t) * 0.5 + np.sin(2 * np.pi * 100 * t) * 0.8 + np.sin(2 * np.pi * 150 * t + 1) * 0.55
+    brumm = (
+        np.sin(2 * np.pi * 50 * t) * 0.5 + np.sin(2 * np.pi * 100 * t) * 0.8 + np.sin(2 * np.pi * 150 * t + 1) * 0.55
+    )
     pfeif = np.sin(2 * np.pi * 7600 * t) * (1 + 0.1 * np.sin(2 * np.pi * 3 * t))
     return norm(y * 0.62 + brumm * 0.13 + pfeif * 0.07, 0.8)
 
@@ -713,16 +813,29 @@ def _():
 @stueck("leise")
 def _():
     """Ein Interview: Grazia ganz nah am Mikrofon, Axel weit weg"""
-    a, w = sprich([0.3, ("Wie ist das", "v i: I s t d a s", {"hoch": 1}), ("Wasser?", "v a s 6", {"hoch": 4}), 0.3], **GRAZIA)
-    b, v = sprich([0.1, ("Nass.", "n a s", {"lang": 1.3}), 0.15, ("Sehr nass.", "z e: 6 n a s", {"lang": 1.1}), 0.4], **FROSCH)
+    a, w = sprich(
+        [0.3, ("Wie ist das", "v i: I s t d a s", {"hoch": 1}), ("Wasser?", "v a s 6", {"hoch": 4}), 0.3], **GRAZIA
+    )
+    b, v = sprich(
+        [0.1, ("Nass.", "n a s", {"lang": 1.3}), 0.15, ("Sehr nass.", "z e: 6 n a s", {"lang": 1.1}), 0.4], **FROSCH
+    )
     d = len(a) / SR
-    WORTE["leise"] = w + [{**x, "von": round(x["von"] + d, 3), "bis": round(x["bis"] + d, 3), "art": "leise"} for x in v]
+    WORTE["leise"] = w + [
+        {**x, "von": round(x["von"] + d, 3), "bis": round(x["bis"] + d, 3), "art": "leise"} for x in v
+    ]
     # Genug Luft nach oben: Sechsmal „Lauter“ (18 dB) darf Axel nicht übersteuern
     y = np.concatenate([a * 0.85, b * 0.11])
     return sanft(y) + g_atmo(len(y) / SR, 0.004)
 
 
-for name, f in {"swing": m_swing, "nebel": m_nebel, "seerose": m_seerose, "nachricht": m_nachricht, "hopser": m_hopser, "abspann": m_abspann}.items():
+for name, f in {
+    "swing": m_swing,
+    "nebel": m_nebel,
+    "seerose": m_seerose,
+    "nachricht": m_nachricht,
+    "hopser": m_hopser,
+    "abspann": m_abspann,
+}.items():
     STUECKE["musik-" + name] = f
 for name, f in {
     "klappe": g_klappe, "platsch": g_platsch, "klopfen": g_klopfen, "knarz": g_knarz, "patsch": g_patsch, "knusper": g_knusper, "bling": g_bling,
@@ -752,7 +865,9 @@ if __name__ == "__main__":
         y = f()
         dauer[name] = round(np.atleast_2d(y).shape[1] / SR, 3)
         sichere(name, y)
-        print(f"{name:16} {dauer[name]:6.2f} s  Spitze {np.max(np.abs(y)):.2f}  Mittel {np.sqrt(np.mean(np.square(y))):.3f}")
+        print(
+            f"{name:16} {dauer[name]:6.2f} s  Spitze {np.max(np.abs(y)):.2f}  Mittel {np.sqrt(np.mean(np.square(y))):.3f}"
+        )
     if not nur:
         Path("js/film/klangdaten.js").write_text(
             "/* Wann welches Wort zu hören ist, in Sekunden. Kommt aus erzeuger/klang-2-8-3.py, bitte nur dort ändern.\n"

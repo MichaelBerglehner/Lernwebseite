@@ -26,7 +26,11 @@
   const WEICH = 0.8; // Sekunden für eine Überblendung
   const SCHWARZ = 0.5;
   const KURZ = 0.4; // kürzer darf kein Klipp werden
-  const BLENDEN = { "": ["hart", "Harter Schnitt"], weich: ["weich", "Überblendung"], schwarz: ["schwarz", "Schwarzblende"] };
+  const BLENDEN = {
+    "": ["hart", "Harter Schnitt"],
+    weich: ["weich", "Überblendung"],
+    schwarz: ["schwarz", "Schwarzblende"],
+  };
   const FILTER = { "": "ohne Filter", sw: "Schwarz-Weiß", nacht: "Nacht", alt: "Alter Film", warm: "Sommer" };
   const MUSIK = { swing: "Tümpel-Swing (fröhlich)", nebel: "Nebel im Schilf (spannend)", seerose: "Seerose (ruhig)", nachricht: "Tagesquak (Nachrichten)", hopser: "Hopserlauf (Verfolgung)", abspann: "Abspann (feierlich)" }; // prettier-ignore
 
@@ -34,7 +38,8 @@
   function plan(bild) {
     let t = 0;
     return bild.map((e, i) => {
-      if (i && e.blende == "weich") t -= Math.min(WEICH, (e.bis - e.von) / 2, (bild[i - 1].bis - bild[i - 1].von) / 2);
+      if (i && e.blende == "weich")
+        t -= Math.min(WEICH, (e.bis - e.von) / 2, (bild[i - 1].bis - bild[i - 1].von) / 2);
       const ab = t;
       t += e.bis - e.von;
       return { ...e, ab, ende: t };
@@ -72,7 +77,10 @@
     if (!K) return;
     if (K.video || K.img) {
       const q = K.video || K.img;
-      const [qb, qh] = [q.videoWidth || q.naturalWidth || q.width || 16, q.videoHeight || q.naturalHeight || q.height || 9];
+      const [qb, qh] = [
+        q.videoWidth || q.naturalWidth || q.width || 16,
+        q.videoHeight || q.naturalHeight || q.height || 9,
+      ];
       const [s1, s2] = [b / qb, h / qh];
       // Kleine Unterschiede im Seitenverhältnis abschneiden, große mit schwarzen Balken zeigen
       const s = Math.abs(s1 / s2 - 1) < 0.05 ? Math.max(s1, s2) : Math.min(s1, s2);
@@ -188,7 +196,13 @@
       x.fillRect(0, 0, 1280, 720);
       if (b) {
         const s = Math.max(1280 / b.naturalWidth, 720 / b.naturalHeight);
-        x.drawImage(b, (1280 - b.naturalWidth * s) / 2, (720 - b.naturalHeight * s) / 2, b.naturalWidth * s, b.naturalHeight * s);
+        x.drawImage(
+          b,
+          (1280 - b.naturalWidth * s) / 2,
+          (720 - b.naturalHeight * s) / 2,
+          b.naturalWidth * s,
+          b.naturalHeight * s,
+        );
         x.fillStyle = "rgba(17,24,27,.58)";
         x.fillRect(0, 0, 1280, 720);
       } else if (leer) {
@@ -226,11 +240,26 @@
     const esc = KI.esc;
     let nr = 1;
     let neu = true; // Bild neu malen
-    const eintrag = ([klip, von, bis, blende = "", mehr]) => ({ id: nr++, klip, von: von ?? 0, bis: bis ?? alle[klip].dauer, blende, filter: "", stumm: false, ...mehr });
+    const eintrag = ([klip, von, bis, blende = "", mehr]) => ({
+      id: nr++,
+      klip,
+      von: von ?? 0,
+      bis: bis ?? alle[klip].dauer,
+      blende,
+      filter: "",
+      stumm: false,
+      ...mehr,
+    });
     const alle = { ...KLIPPS }; // dazu kommen Tafeln und eigene Dateien
-    for (const [k, o] of Object.entries(d.karten || {})) alle[k] = { kuerzel: k, ...tafel(o, () => (neu = true)) };
+    for (const [k, o] of Object.entries(d.karten || {}))
+      alle[k] = { kuerzel: k, ...tafel(o, () => (neu = true)) };
     const w = {
-      film: { bild: [], text: [], ueber: [], musik: d.musik ? { db: -12, ...(d.musik.name ? d.musik : { name: d.musik }) } : null },
+      film: {
+        bild: [],
+        text: [],
+        ueber: [],
+        musik: d.musik ? { db: -12, ...(d.musik.name ? d.musik : { name: d.musik }) } : null,
+      },
       T: 0,
       wahl: null, // { art: "bild" | "text" | "ueber" | "blende", id }
       zurueck: [],
@@ -257,10 +286,24 @@
           kino
             ? ""
             : analyse
-            ? `${FILM.knopf("marke", "schere", "Schnitt!", "ft-rot sn-marke")}<span class="sn-stand" role="status"></span>`
-            : `${kann("teilen") ? FILM.knopf("teilen", "schere", "Teilen") : ""}${kann("loeschen") ? FILM.knopf("loeschen", "weg", "Löschen") : ""}${kann("ordnen") ? FILM.knopf("links", "links", "", "sn-eng") + FILM.knopf("rechts", "rechts", "", "sn-eng") : ""}${kann("ton") ? FILM.knopf("stumm", "ton", "Ton aus") : ""}${kann("text") ? FILM.knopf("text", "", "+ Text") : ""}${FILM.knopf("zurueck", "zurueck", "Rückgängig", "sn-zur")}`
+              ? `${FILM.knopf("marke", "schere", "Schnitt!", "ft-rot sn-marke")}<span class="sn-stand" role="status"></span>`
+              : `${kann("teilen") ? FILM.knopf("teilen", "schere", "Teilen") : ""}${kann("loeschen") ? FILM.knopf("loeschen", "weg", "Löschen") : ""}${kann("ordnen") ? FILM.knopf("links", "links", "", "sn-eng") + FILM.knopf("rechts", "rechts", "", "sn-eng") : ""}${kann("ton") ? FILM.knopf("stumm", "ton", "Ton aus") : ""}${kann("text") ? FILM.knopf("text", "", "+ Text") : ""}${FILM.knopf("zurueck", "zurueck", "Rückgängig", "sn-zur")}`
         }</div>
-        ${analyse ? "" : `<div class="sn-zeile"><div class="sn-extra"></div>${kann("musik") ? `<label class="sn-musik">${FILM.symbol("ton")}<select aria-label="Musik"><option value="">keine Musik</option>${Object.entries(MUSIK).map(([k, n]) => `<option value="${k}">${n}</option>`).join("")}</select><input type="range" min="-30" max="0" step="1" aria-label="Lautstärke der Musik"></label>` : ""}</div>`}
+        ${
+          analyse
+            ? ""
+            : `<div class="sn-zeile"><div class="sn-extra"></div>${
+                kann("musik")
+                  ? `<label class="sn-musik">${FILM.symbol("ton")}<select aria-label="Musik"><option value="">keine Musik</option>${Object.entries(
+                      MUSIK,
+                    )
+                      .map(([k, n]) => `<option value="${k}">${n}</option>`)
+                      .join(
+                        "",
+                      )}</select><input type="range" min="-30" max="0" step="1" aria-label="Lautstärke der Musik"></label>`
+                  : ""
+              }</div>`
+        }
         <div class="sn-tisch" ${analyse ? "hidden" : ""}><div class="sn-lineal"></div><div class="sn-text"></div><div class="sn-ueber"></div><div class="sn-bild"></div><div class="sn-ton"></div><i class="sn-kopf" aria-hidden="true"></i></div>
         ${kann("export") ? `<div class="sn-export" hidden><label>Auflösung <select data-e="h"><option value="360">360p (klein)</option><option value="720" selected>720p (HD)</option><option value="1080">1080p (Full HD)</option></select></label><label>Bilder je Sekunde <select data-e="fps"><option>12</option><option selected>25</option></select></label><label class="sn-haken"><input type="checkbox" data-e="streifen" checked> Filmstreifen oben (daran erkennt der Film-Check das Drehmaterial)</label><p>Der Film läuft einmal durch und wird dabei aufgenommen. Lass die Seite so lange offen.</p>${FILM.knopf("export", "spiel", "Los", "ki-haupt")}</div>` : ""}
       </div>`;
@@ -286,8 +329,20 @@
     const klangAlle = () => {
       const S = new Set([...w.film.bild, ...w.film.ueber].map(e => e.klip));
       return Promise.all([
-        ...[...S].filter(k => KLIPPS[k]).map(k => KLANG.hole(k).then(t => (w.klang[k] = t.y)).catch(() => {})),
-        ...(w.film.musik ? [KLANG.hole("musik-" + w.film.musik.name).then(t => (w.klang["musik-" + w.film.musik.name] = t.y)).catch(() => {})] : []),
+        ...[...S]
+          .filter(k => KLIPPS[k])
+          .map(k =>
+            KLANG.hole(k)
+              .then(t => (w.klang[k] = t.y))
+              .catch(() => {}),
+          ),
+        ...(w.film.musik
+          ? [
+              KLANG.hole("musik-" + w.film.musik.name)
+                .then(t => (w.klang["musik-" + w.film.musik.name] = t.y))
+                .catch(() => {}),
+            ]
+          : []),
       ]);
     };
     // Eigene Videos: Jeder Eintrag auf der Zeitleiste bekommt sein eigenes Videoelement, sonst ruckelt es am Schnitt
@@ -303,7 +358,10 @@
       return film_[e.id];
     };
     const stelleVideos = (T, laeuft) => {
-      for (const e of [...plan(w.film.bild), ...w.film.ueber.map(o => ({ ...o, ende: o.bis, bis: o.von + o.bis - o.ab }))]) {
+      for (const e of [
+        ...plan(w.film.bild),
+        ...w.film.ueber.map(o => ({ ...o, ende: o.bis, bis: o.von + o.bis - o.ab })),
+      ]) {
         if (!alle[e.klip]?.url || alle[e.klip].img) continue;
         const v = hol(e).video;
         const t = KI.klemme(e.von + T - e.ab, e.von, e.bis);
@@ -347,7 +405,17 @@
       const spiel = (e, endeT, vorn, hinten, laut) => {
         const g = A.createGain();
         g.connect(summe);
-        rampe(g, [[e.ab, vorn ? 0 : laut], [e.ab + (vorn || 0.01), laut], [endeT - (hinten || 0.01), laut], [endeT, 0]], t0, T0);
+        rampe(
+          g,
+          [
+            [e.ab, vorn ? 0 : laut],
+            [e.ab + (vorn || 0.01), laut],
+            [endeT - (hinten || 0.01), laut],
+            [endeT, 0],
+          ],
+          t0,
+          T0,
+        );
         const K = alle[e.klip];
         if (K.url && !K.img) {
           const h = hol(e);
@@ -369,7 +437,13 @@
       B.forEach((e, i) => {
         if (e.ende <= T0 || e.stumm) return;
         const n = B[i + 1];
-        spiel(e, e.ende, e.blende == "weich" && i ? WEICH : e.blende == "schwarz" ? SCHWARZ : 0, n?.blende == "weich" ? WEICH : n?.blende == "schwarz" ? SCHWARZ : 0, 1);
+        spiel(
+          e,
+          e.ende,
+          e.blende == "weich" && i ? WEICH : e.blende == "schwarz" ? SCHWARZ : 0,
+          n?.blende == "weich" ? WEICH : n?.blende == "schwarz" ? SCHWARZ : 0,
+          1,
+        );
       });
       w.film.ueber.forEach(o => o.bis > T0 && !o.stumm && spiel({ ...o }, o.bis, 0, 0, 0.7));
       const m = w.film.musik;
@@ -378,7 +452,16 @@
         const g = A.createGain();
         g.connect(summe);
         const v = KLANG.ausDb(m.db);
-        rampe(g, [[0, v], [Math.max(0.1, ende() - 1.6), v], [Math.max(0.2, ende()), 0]], t0, T0);
+        rampe(
+          g,
+          [
+            [0, v],
+            [Math.max(0.1, ende() - 1.6), v],
+            [Math.max(0.2, ende()), 0],
+          ],
+          t0,
+          T0,
+        );
         const s = A.createBufferSource();
         s.buffer = p;
         s.loop = true;
@@ -443,7 +526,12 @@
         } else stelleVideos(w.T, true);
         neu = true;
       }
-      if (c.clientWidth && Math.abs(c.clientWidth * Math.min(2, devicePixelRatio || 1) - c.width) > 2 && c.width < 960) neu = true;
+      if (
+        c.clientWidth &&
+        Math.abs(c.clientWidth * Math.min(2, devicePixelRatio || 1) - c.width) > 2 &&
+        c.width < 960
+      )
+        neu = true;
       if (!neu || ms - letztes < 30) return;
       letztes = ms;
       neu = false;
@@ -479,7 +567,14 @@
       e.height = Math.round(hoch * r);
       const y = e.getContext("2d");
       const B = (e.height * 16) / 9;
-      for (let X = 0; X < e.width; X += B) y.drawImage(klein(k, Math.round((von + ((X + B * 0.4) / e.width) * (bis - von)) * 2) / 2), X, 0, B, e.height);
+      for (let X = 0; X < e.width; X += B)
+        y.drawImage(
+          klein(k, Math.round((von + ((X + B * 0.4) / e.width) * (bis - von)) * 2) / 2),
+          X,
+          0,
+          B,
+          e.height,
+        );
       return e;
     };
 
@@ -495,13 +590,18 @@
       const pro = t => (t / skala) * 100;
       const breit = tisch.clientWidth || 600;
       const schritt = [1, 2, 5, 10, 20].find(s => (s / skala) * breit > 38) || 30;
-      q(".sn-lineal").innerHTML = Array.from({ length: Math.floor(skala / schritt) + 1 }, (_, i) => `<span style="left:${pro(i * schritt)}%">${i * schritt} s</span>`).join("");
+      q(".sn-lineal").innerHTML = Array.from(
+        { length: Math.floor(skala / schritt) + 1 },
+        (_, i) => `<span style="left:${pro(i * schritt)}%">${i * schritt} s</span>`,
+      ).join("");
       const reihe = q(".sn-bild");
       reihe.innerHTML = B.map((e, i) => {
         const K = alle[e.klip];
         const an = w.wahl?.art == "bild" && w.wahl.id == e.id;
         return `<button type="button" class="sn-klip${an ? " an" : ""}" data-id="${e.id}" style="left:${pro(e.ab)}%;width:${pro(e.ende - e.ab)}%" aria-pressed="${an}" aria-label="${esc(K.name)}, ${FILM.sekunden(e.ende - e.ab)}"><span>${esc(K.name)}</span><em>${FILM.sekunden(e.ende - e.ab)}</em>${e.stumm ? `<b title="Ton aus">${FILM.symbol("ton")}</b>` : ""}${an && kann("kuerzen") ? '<i class="l" title="Anfang kürzen"></i><i class="r" title="Ende kürzen"></i>' : ""}</button>${
-          i && (kann("blende") || e.blende) ? `<button type="button" class="sn-blende${w.wahl?.art == "blende" && w.wahl.id == e.id ? " an" : ""} ${BLENDEN[e.blende][0]}" data-blende="${e.id}" style="left:${pro(e.ab + (e.blende == "weich" ? WEICH / 2 : 0))}%" aria-label="Übergang: ${BLENDEN[e.blende][1]}"></button>` : ""
+          i && (kann("blende") || e.blende)
+            ? `<button type="button" class="sn-blende${w.wahl?.art == "blende" && w.wahl.id == e.id ? " an" : ""} ${BLENDEN[e.blende][0]}" data-blende="${e.id}" style="left:${pro(e.ab + (e.blende == "weich" ? WEICH / 2 : 0))}%" aria-label="Übergang: ${BLENDEN[e.blende][1]}"></button>`
+            : ""
         }`;
       }).join("");
       reihe.querySelectorAll(".sn-klip").forEach((k, i) => {
@@ -512,12 +612,16 @@
         const s = q(art == "text" ? ".sn-text" : ".sn-ueber");
         s.hidden = !w.film[art].length;
         s.innerHTML = w.film[art]
-          .map(o => `<button type="button" class="sn-chip${w.wahl?.art == art && w.wahl.id == o.id ? " an" : ""}" data-chip="${art}.${o.id}" style="left:${pro(o.ab)}%;width:${pro(o.bis - o.ab)}%">${esc(art == "text" ? o.t.split("\n")[0] : alle[o.klip].name)}<i class="r"></i></button>`)
+          .map(
+            o =>
+              `<button type="button" class="sn-chip${w.wahl?.art == art && w.wahl.id == o.id ? " an" : ""}" data-chip="${art}.${o.id}" style="left:${pro(o.ab)}%;width:${pro(o.bis - o.ab)}%">${esc(art == "text" ? o.t.split("\n")[0] : alle[o.klip].name)}<i class="r"></i></button>`,
+          )
           .join("");
       }
       const m = w.film.musik;
       q(".sn-ton").hidden = !m;
-      q(".sn-ton").innerHTML = m && ende() ? `<span style="width:${pro(ende())}%">♪ ${MUSIK[m.name]}</span>` : "";
+      q(".sn-ton").innerHTML =
+        m && ende() ? `<span style="width:${pro(ende())}%">♪ ${MUSIK[m.name]}</span>` : "";
       kopf();
     }
     function zeige() {
@@ -549,8 +653,19 @@
       }
       // Zeile mit Angaben zu dem, was gerade gewählt ist
       const x_ = q(".sn-extra");
-      if (x_ && !x_.contains(document.activeElement?.matches?.("input[type=text],textarea") ? document.activeElement : null)) {
-        const waehle = (L, ist, name) => `<span>${name}</span>${Object.entries(L).map(([k, n]) => `<button type="button" data-w="${k}" aria-pressed="${k == ist}">${[].concat(n).at(-1)}</button>`).join("")}`;
+      if (
+        x_ &&
+        !x_.contains(
+          document.activeElement?.matches?.("input[type=text],textarea") ? document.activeElement : null,
+        )
+      ) {
+        const waehle = (L, ist, name) =>
+          `<span>${name}</span>${Object.entries(L)
+            .map(
+              ([k, n]) =>
+                `<button type="button" data-w="${k}" aria-pressed="${k == ist}">${[].concat(n).at(-1)}</button>`,
+            )
+            .join("")}`;
         x_.innerHTML = !e
           ? kann("kuerzen") || kann("blende")
             ? `<em>${B.length ? "Tippe auf einen Klipp." + (kann("blende") ? " Auf das weiße Quadrat dazwischen für den Übergang." : "") : ""}</em>`
@@ -558,10 +673,29 @@
           : w.wahl.art == "blende"
             ? waehle(BLENDEN, e.blende, "Übergang:")
             : w.wahl.art == "text"
-              ? `<label>Text <input type="text" maxlength="90" value="${esc(e.t.replace(/\n/g, " | "))}"></label><select aria-label="Art">${[["titel", "Titel"], ["unten", "Untertitel"], ["abspann", "Abspann"]].map(([k, n]) => `<option value="${k}"${k == e.art ? " selected" : ""}>${n}</option>`).join("")}</select>`
+              ? `<label>Text <input type="text" maxlength="90" value="${esc(e.t.replace(/\n/g, " | "))}"></label><select aria-label="Art">${[
+                  ["titel", "Titel"],
+                  ["unten", "Untertitel"],
+                  ["abspann", "Abspann"],
+                ]
+                  .map(([k, n]) => `<option value="${k}"${k == e.art ? " selected" : ""}>${n}</option>`)
+                  .join("")}</select>`
               : w.wahl.art == "ueber"
-                ? waehle({ or: "oben rechts", ol: "oben links", ur: "unten rechts", ul: "unten links" }, e.ecke, "Platz:")
-                : `${kann("filter") ? `<label class="sn-filter">Filter <select>${Object.entries(FILTER).map(([k, n]) => `<option value="${k}"${k == e.filter ? " selected" : ""}>${n}</option>`).join("")}</select></label>` : `<em>${esc(alle[e.klip].name)}: ${kann("kuerzen") ? "Zieh an den gelben Rändern, um ihn zu kürzen." : esc(alle[e.klip].text || "")}</em>`}`;
+                ? waehle(
+                    { or: "oben rechts", ol: "oben links", ur: "unten rechts", ul: "unten links" },
+                    e.ecke,
+                    "Platz:",
+                  )
+                : `${
+                    kann("filter")
+                      ? `<label class="sn-filter">Filter <select>${Object.entries(FILTER)
+                          .map(
+                            ([k, n]) =>
+                              `<option value="${k}"${k == e.filter ? " selected" : ""}>${n}</option>`,
+                          )
+                          .join("")}</select></label>`
+                      : `<em>${esc(alle[e.klip].name)}: ${kann("kuerzen") ? "Zieh an den gelben Rändern, um ihn zu kürzen." : esc(alle[e.klip].text || "")}</em>`
+                  }`;
       }
       zeichneTisch();
       neu = true;
@@ -606,7 +740,12 @@
         const leer_ = !w.film.text.length;
         const o = leer_
           ? { t: "Mein Titel", ab: 0, bis: Math.min(3, ende()), art: "titel" }
-          : { t: "Noch ein Text", ab: Math.min(w.T, Math.max(0, ende() - 3)), bis: Math.min(ende(), w.T + 3), art: "unten" };
+          : {
+              t: "Noch ein Text",
+              ab: Math.min(w.T, Math.max(0, ende() - 3)),
+              bis: Math.min(ende(), w.T + 3),
+              art: "unten",
+            };
         o.id = nr++;
         w.film.text.push(o);
         w.wahl = { art: "text", id: o.id };
@@ -651,7 +790,15 @@
     const alsOverlay = k => {
       merkeAlt();
       const ab = Math.min(w.T, Math.max(0, ende() - 1));
-      const o = { id: nr++, klip: k, von: 0, ab, bis: Math.min(ende(), ab + Math.min(4, alle[k].dauer)), ecke: "or", stumm: true };
+      const o = {
+        id: nr++,
+        klip: k,
+        von: 0,
+        ab,
+        bis: Math.min(ende(), ab + Math.min(4, alle[k].dauer)),
+        ecke: "or",
+        stumm: true,
+      };
       w.film.ueber.push(o);
       w.wahl = { art: "ueber", id: o.id };
       w.T = ab + 0.2;
@@ -659,7 +806,9 @@
     };
 
     raum.addEventListener("click", e => {
-      const k = e.target.closest("[data-tat], [data-blende], [data-chip], [data-w], [data-dazu], [data-ueber]");
+      const k = e.target.closest(
+        "[data-tat], [data-blende], [data-chip], [data-w], [data-dazu], [data-ueber]",
+      );
       if (!k || k.disabled) return;
       const D = k.dataset;
       if (D.tat) {
@@ -842,8 +991,23 @@
             const b = new Image();
             b.src = url;
             await b.decode();
-            alle[k] = { kuerzel: k, name: f.name.replace(/\.[^.]*$/, ""), dauer: 4, url, datei, img: b, stills: [b] };
-          } else alle[k] = { kuerzel: k, name: f.name.replace(/\.[^.]*$/, ""), url, datei, ...(await videodaten(url)) };
+            alle[k] = {
+              kuerzel: k,
+              name: f.name.replace(/\.[^.]*$/, ""),
+              dauer: 4,
+              url,
+              datei,
+              img: b,
+              stills: [b],
+            };
+          } else
+            alle[k] = {
+              kuerzel: k,
+              name: f.name.replace(/\.[^.]*$/, ""),
+              url,
+              datei,
+              ...(await videodaten(url)),
+            };
           regal();
         } catch (e) {
           URL.revokeObjectURL(url);
@@ -856,13 +1020,26 @@
     /* ---------- Projekt sichern ----------
        In der Datei steht nur, was wo auf der Zeitleiste liegt. Eigene Videos öffnet man beim nächsten Mal noch einmal dazu, der
        Schneidetisch erkennt sie an Name, Größe und Länge. */
-    const filmname = () => (w.film.text[0]?.t || "Mein Film").replace(/[^\p{L}\p{N} _.-]+/gu, " ").trim().slice(0, 50) || "Mein Film";
+    const filmname = () =>
+      (w.film.text[0]?.t || "Mein Film")
+        .replace(/[^\p{L}\p{N} _.-]+/gu, " ")
+        .trim()
+        .slice(0, 50) || "Mein Film";
     function sichere() {
       if (!w.film.bild.length) return W.melde("Noch liegt nichts auf der Zeitleiste.");
       const dateien = {};
-      for (const e of [...w.film.bild, ...w.film.ueber]) if (alle[e.klip]?.datei) dateien[e.klip] = { ...alle[e.klip].datei, dauer: alle[e.klip].dauer };
-      FILM.lade(new Blob([JSON.stringify({ art: "schneidetisch", v: 1, film: w.film, dateien })], { type: "application/json" }), `${filmname()} Projekt.json`);
-      W.melde(`<b>Gesichert.</b> In der Datei steht dein Schnitt${Object.keys(dateien).length ? ", aber nicht deine Videos. Heb sie gut auf und öffne sie beim nächsten Mal dazu." : "."}`, "ja");
+      for (const e of [...w.film.bild, ...w.film.ueber])
+        if (alle[e.klip]?.datei) dateien[e.klip] = { ...alle[e.klip].datei, dauer: alle[e.klip].dauer };
+      FILM.lade(
+        new Blob([JSON.stringify({ art: "schneidetisch", v: 1, film: w.film, dateien })], {
+          type: "application/json",
+        }),
+        `${filmname()} Projekt.json`,
+      );
+      W.melde(
+        `<b>Gesichert.</b> In der Datei steht dein Schnitt${Object.keys(dateien).length ? ", aber nicht deine Videos. Heb sie gut auf und öffne sie beim nächsten Mal dazu." : "."}`,
+        "ja",
+      );
     }
     let wartet = null; // geöffnetes Projekt, dem vielleicht noch Videos fehlen
     async function oeffne(f) {
@@ -871,12 +1048,18 @@
         if (o.art != "schneidetisch" || !Array.isArray(o.film?.bild)) throw new Error("kein Projekt");
         wartet = o;
       } catch (e) {
-        return W.melde("Das ist kein Projekt vom Schneidetisch. Gesucht ist eine Datei, die mit „Projekt.json“ endet.", "nein");
+        return W.melde(
+          "Das ist kein Projekt vom Schneidetisch. Gesucht ist eine Datei, die mit „Projekt.json“ endet.",
+          "nein",
+        );
       }
       baueAuf();
     }
     const dieselbe = (K, f) =>
-      K.datei && (K.datei.groesse == f.groesse || (K.datei.name == f.name && Math.abs(K.dauer - f.dauer) < 0.3) || (!K.img && Math.abs(K.dauer - f.dauer) < 0.02));
+      K.datei &&
+      (K.datei.groesse == f.groesse ||
+        (K.datei.name == f.name && Math.abs(K.dauer - f.dauer) < 0.3) ||
+        (!K.img && Math.abs(K.dauer - f.dauer) < 0.02));
     function baueAuf() {
       if (!wartet) return;
       const wo = {};
@@ -887,7 +1070,9 @@
         else fehlt.push(String(f.name));
       }
       if (fehlt.length)
-        return W.melde(`Fast fertig. Öffne noch ${fehlt.length > 1 ? "diese Dateien" : "diese Datei"} über „Eigene Videos und Bilder“: <b>${fehlt.slice(0, 8).map(esc).join(", ")}${fehlt.length > 8 ? " …" : ""}</b>`);
+        return W.melde(
+          `Fast fertig. Öffne noch ${fehlt.length > 1 ? "diese Dateien" : "diese Datei"} über „Eigene Videos und Bilder“: <b>${fehlt.slice(0, 8).map(esc).join(", ")}${fehlt.length > 8 ? " …" : ""}</b>`,
+        );
       // Nur übernehmen, was der Schneidetisch kennt
       const gibt = (L, k) => Object.hasOwn(L, String(k));
       const klip = k => (gibt(wo, k) ? wo[k] : gibt(KLIPPS, k) ? k : "");
@@ -901,15 +1086,38 @@
       wartet = null;
       halt();
       merkeAlt();
-      w.film.bild = F.bild.filter(e => klip(e.klip)).map(e => ({ ...teil(e), blende: gibt(BLENDEN, e.blende) ? e.blende : "", filter: gibt(FILTER, e.filter) ? e.filter : "", stumm: !!e.stumm }));
+      w.film.bild = F.bild
+        .filter(e => klip(e.klip))
+        .map(e => ({
+          ...teil(e),
+          blende: gibt(BLENDEN, e.blende) ? e.blende : "",
+          filter: gibt(FILTER, e.filter) ? e.filter : "",
+          stumm: !!e.stumm,
+        }));
       const ende_ = ende();
       const spanne = e => {
         const ab = zahl(e.ab, 0, Math.max(0, ende_ - 0.3), 0);
         return { ab, bis: zahl(e.bis, ab + 0.3, Math.max(ab + 0.3, ende_), ab + 3) };
       };
-      w.film.text = (F.text || []).map(e => ({ id: nr++, t: String(e.t).slice(0, 300), art: ["titel", "unten", "abspann"].includes(e.art) ? e.art : "unten", ...spanne(e) }));
-      w.film.ueber = (F.ueber || []).filter(e => klip(e.klip)).map(e => ({ id: nr++, klip: klip(e.klip), von: zahl(e.von, 0, alle[klip(e.klip)].dauer, 0), ecke: /^[ou][lr]$/.test(e.ecke) ? e.ecke : "or", stumm: !!e.stumm, ...spanne(e) }));
-      w.film.musik = gibt(MUSIK, F.musik?.name) ? { name: F.musik.name, db: zahl(F.musik.db, -30, 0, -12) } : null;
+      w.film.text = (F.text || []).map(e => ({
+        id: nr++,
+        t: String(e.t).slice(0, 300),
+        art: ["titel", "unten", "abspann"].includes(e.art) ? e.art : "unten",
+        ...spanne(e),
+      }));
+      w.film.ueber = (F.ueber || [])
+        .filter(e => klip(e.klip))
+        .map(e => ({
+          id: nr++,
+          klip: klip(e.klip),
+          von: zahl(e.von, 0, alle[klip(e.klip)].dauer, 0),
+          ecke: /^[ou][lr]$/.test(e.ecke) ? e.ecke : "or",
+          stumm: !!e.stumm,
+          ...spanne(e),
+        }));
+      w.film.musik = gibt(MUSIK, F.musik?.name)
+        ? { name: F.musik.name, db: zahl(F.musik.db, -30, 0, -12) }
+        : null;
       w.wahl = null;
       w.T = 0;
       for (const e of w.film.bild) holKlang(e.klip);
@@ -950,20 +1158,36 @@
     /* ---------- Export: Der Film läuft einmal durch und wird dabei aufgenommen ---------- */
     async function exportiere() {
       if (w.rendert || !ende()) return;
-      const art = ["video/mp4;codecs=avc1.42E01E,mp4a.40.2", "video/mp4", "video/webm;codecs=vp9,opus", "video/webm;codecs=vp8,opus", "video/webm"].find(a => globalThis.MediaRecorder?.isTypeSupported?.(a));
+      const art = [
+        "video/mp4;codecs=avc1.42E01E,mp4a.40.2",
+        "video/mp4",
+        "video/webm;codecs=vp9,opus",
+        "video/webm;codecs=vp8,opus",
+        "video/webm",
+      ].find(a => globalThis.MediaRecorder?.isTypeSupported?.(a));
       const e = document.createElement("canvas");
       const H = +q('[data-e="h"]').value;
       const fps = +q('[data-e="fps"]').value;
       [e.width, e.height] = [(H * 16) / 9, H];
-      if (!art || !e.captureStream) return W.melde("Dieser Browser kann keine Filme bauen. Nimm Chrome, Edge, Firefox oder einen neueren Safari.", "nein");
+      if (!art || !e.captureStream)
+        return W.melde(
+          "Dieser Browser kann keine Filme bauen. Nimm Chrome, Edge, Firefox oder einen neueren Safari.",
+          "nein",
+        );
       halt();
       await klangAlle();
       w.rendert = true;
       const A = KLANG.buehne();
       const ziel = A.createMediaStreamDestination();
       const y = e.getContext("2d");
-      const strom = new MediaStream([...e.captureStream(fps).getVideoTracks(), ...ziel.stream.getAudioTracks()]);
-      const R = new MediaRecorder(strom, { mimeType: art, videoBitsPerSecond: { 360: 1.5e6, 720: 5e6, 1080: 9e6 }[H] });
+      const strom = new MediaStream([
+        ...e.captureStream(fps).getVideoTracks(),
+        ...ziel.stream.getAudioTracks(),
+      ]);
+      const R = new MediaRecorder(strom, {
+        mimeType: art,
+        videoBitsPerSecond: { 360: 1.5e6, 720: 5e6, 1080: 9e6 }[H],
+      });
       const teile = [];
       R.ondataavailable = z => z.data.size && teile.push(z.data);
       const fertig = new Promise(r => (R.onstop = r));
@@ -1015,7 +1239,10 @@
     }
 
     /* ---------- Filmanalyse ---------- */
-    const schnitte = () => plan(w.film.bild).slice(1).map(e => e.ab);
+    const schnitte = () =>
+      plan(w.film.bild)
+        .slice(1)
+        .map(e => e.ab);
     function marke() {
       if (!P) return W.melde("Drück erst auf „Abspielen“.", "");
       const s = schnitte();
@@ -1051,10 +1278,22 @@
       r.hidden = false;
       const WAHL = ["Weit", "Totale", "Halbtotale", "Halbnah", "Nah", "Groß", "Detail"];
       r.innerHTML = `<table><thead><tr><th>Einstellung</th><th>Größe</th></tr></thead><tbody>${d.protokoll
-        .map(([k], i) => `<tr><td></td><td><span>${esc(alle[k].name)}</span><select data-p="${i}" aria-label="Einstellungsgröße von ${esc(alle[k].name)}"><option value="">wählen …</option>${WAHL.map(g => `<option${w.protokoll[i] == g ? " selected" : ""}>${g}</option>`).join("")}</select></td></tr>`)
+        .map(
+          ([k], i) =>
+            `<tr><td></td><td><span>${esc(alle[k].name)}</span><select data-p="${i}" aria-label="Einstellungsgröße von ${esc(alle[k].name)}"><option value="">wählen …</option>${WAHL.map(g => `<option${w.protokoll[i] == g ? " selected" : ""}>${g}</option>`).join("")}</select></td></tr>`,
+        )
         .join("")}</tbody></table>`;
-      r.querySelectorAll("tr td:first-child").forEach((z, i) => z.append(klein(d.protokoll[i][0], (KLIPPS[d.protokoll[i][0]].nutz[0] + KLIPPS[d.protokoll[i][0]].nutz[1]) / 2)));
-      r.querySelectorAll("select").forEach((s, i) => w.protokoll[i] && s.classList.add(w.protokoll[i] == d.protokoll[i][1] ? "ja" : "nein"));
+      r.querySelectorAll("tr td:first-child").forEach((z, i) =>
+        z.append(
+          klein(
+            d.protokoll[i][0],
+            (KLIPPS[d.protokoll[i][0]].nutz[0] + KLIPPS[d.protokoll[i][0]].nutz[1]) / 2,
+          ),
+        ),
+      );
+      r.querySelectorAll("select").forEach(
+        (s, i) => w.protokoll[i] && s.classList.add(w.protokoll[i] == d.protokoll[i][1] ? "ja" : "nein"),
+      );
     }
     if (analyse)
       raum.closest(".ki").addEventListener("keydown", e => {
@@ -1064,18 +1303,34 @@
       });
 
     /* ---------- Auskünfte für die Aufträge ---------- */
-    const sichtbar = (k, a, b) => w.film.bild.filter(e => e.klip == k).reduce((s, e) => s + Math.max(0, Math.min(b, e.bis) - Math.max(a, e.von)), 0);
+    const sichtbar = (k, a, b) =>
+      w.film.bild
+        .filter(e => e.klip == k)
+        .reduce((s, e) => s + Math.max(0, Math.min(b, e.bis) - Math.max(a, e.von)), 0);
     Object.assign(w, {
       gesamt: ende,
       plan: () => plan(w.film.bild),
       reihe: () => w.film.bild.map(e => e.klip).filter((k, i, L) => k != L[i - 1]),
       muell(was) {
-        return Object.values(KLIPPS).reduce((s, K) => s + K.muell.reduce((z, [a, b, n]) => z + (!was || n == was ? sichtbar(K.kuerzel, a + 0.12, b - 0.12) : 0), 0), 0);
+        return Object.values(KLIPPS).reduce(
+          (s, K) =>
+            s +
+            K.muell.reduce(
+              (z, [a, b, n]) => z + (!was || n == was ? sichtbar(K.kuerzel, a + 0.12, b - 0.12) : 0),
+              0,
+            ),
+          0,
+        );
       },
       nutz(k) {
         const K = KLIPPS[k];
-        const M = K.muell.reduce((s, [a, b]) => s + Math.max(0, Math.min(b, K.nutz[1]) - Math.max(a, K.nutz[0])), 0);
-        const da = sichtbar(k, ...K.nutz) - K.muell.reduce((s, [a, b]) => s + sichtbar(k, Math.max(a, K.nutz[0]), Math.min(b, K.nutz[1])), 0);
+        const M = K.muell.reduce(
+          (s, [a, b]) => s + Math.max(0, Math.min(b, K.nutz[1]) - Math.max(a, K.nutz[0])),
+          0,
+        );
+        const da =
+          sichtbar(k, ...K.nutz) -
+          K.muell.reduce((s, [a, b]) => s + sichtbar(k, Math.max(a, K.nutz[0]), Math.min(b, K.nutz[1])), 0);
         return da / (K.nutz[1] - K.nutz[0] - M);
       },
       uebergang(a, b) {
@@ -1124,7 +1379,15 @@
       oeffne,
       exportiere,
       spiele,
-      stand: () => ({ film: JSON.parse(JSON.stringify(w.film)), gesehen: w.gesehen, marken: w.marken, treffer: w.treffer, daneben: w.daneben, protokoll: w.protokoll, exportiert: w.exportiert }),
+      stand: () => ({
+        film: JSON.parse(JSON.stringify(w.film)),
+        gesehen: w.gesehen,
+        marken: w.marken,
+        treffer: w.treffer,
+        daneben: w.daneben,
+        protokoll: w.protokoll,
+        exportiert: w.exportiert,
+      }),
       setze(s) {
         Object.assign(w, s);
         // Eigene Dateien sind nach dem Blättern nicht mehr da
@@ -1143,7 +1406,8 @@
     regal();
     if (analyse) stand();
     zeige();
-    if (typeof ResizeObserver != "undefined") new ResizeObserver(() => raum.isConnected && zeichneTisch()).observe(tisch);
+    if (typeof ResizeObserver != "undefined")
+      new ResizeObserver(() => raum.isConnected && zeichneTisch()).observe(tisch);
     w.film.bild.forEach(e => holKlang(e.klip));
     return w;
   }

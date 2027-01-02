@@ -138,7 +138,8 @@
   border-radius: 8px;
   background:
     repeating-linear-gradient(90deg, #fff 0 9px, transparent 9px 19px) 6px 4px / 100% 6px no-repeat,
-    repeating-linear-gradient(90deg, #fff 0 9px, transparent 9px 19px) 6px calc(100% - 4px) / 100% 6px no-repeat,
+    repeating-linear-gradient(90deg, #fff 0 9px, transparent 9px 19px) 6px calc(100% - 4px) / 100% 6px
+      no-repeat,
     #1c262b;
 }
 .pq-streifen > * {
@@ -371,8 +372,7 @@
   border-radius: 16px;
   background:
     repeating-linear-gradient(45deg, rgb(29 124 161 / 13%) 0 2px, transparent 2px 20px),
-    repeating-linear-gradient(-45deg, rgb(29 124 161 / 13%) 0 2px, transparent 2px 20px),
-    #fff;
+    repeating-linear-gradient(-45deg, rgb(29 124 161 / 13%) 0 2px, transparent 2px 20px), #fff;
   font-size: 19px;
   line-height: 1.4;
   transition: opacity 0.25s;
@@ -479,7 +479,8 @@
   border-radius: 10px;
   background:
     repeating-linear-gradient(90deg, #fff 0 9px, transparent 9px 19px) 6px 4px / 100% 6px no-repeat,
-    repeating-linear-gradient(90deg, #fff 0 9px, transparent 9px 19px) 6px calc(100% - 4px) / 100% 6px no-repeat,
+    repeating-linear-gradient(90deg, #fff 0 9px, transparent 9px 19px) 6px calc(100% - 4px) / 100% 6px
+      no-repeat,
     #1c262b;
 }
 .pq-rufe li {
