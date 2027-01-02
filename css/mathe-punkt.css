@@ -200,6 +200,409 @@
   text-align: center;
 }
 
+/* ---------- Werkstätten ---------- */
+/* Bild und Bedienung nebeneinander, solange Platz ist */
+.ma-nebenan {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 16px 30px;
+}
+
+.ma-nebenan > :last-child {
+  display: grid;
+  flex: 1 1 260px;
+  gap: 12px;
+  justify-items: start;
+}
+
+.ma-nebenan.eng {
+  align-items: center;
+}
+
+/* Weniger, mehr */
+.ma-regler {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.ma-regler b {
+  min-width: 5.4em;
+  font-size: 1.15em;
+  text-align: center;
+}
+
+.inhalt .ma-regler button {
+  min-width: 56px;
+  min-height: 48px;
+  padding: 2px 14px;
+  border: 3px solid var(--ink);
+  border-radius: 12px;
+  background: #fff;
+  color: var(--ink);
+  font-size: 22px;
+  font-weight: 700;
+}
+
+/* Was schon gefunden ist */
+.ma-funde {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  max-width: 330px;
+}
+
+.ma-funde span {
+  min-width: 48px;
+  padding: 4px 9px 5px;
+  border: 2.5px dashed #8b999f;
+  border-radius: 9px;
+  color: #59676d;
+  font-weight: 700;
+  text-align: center;
+}
+
+.ma-funde .da {
+  border: 2.5px solid var(--ink);
+  background: #d9f2c9;
+  color: var(--ink);
+}
+
+/* Kokosnüsse in Reihen */
+.ma-nuesse {
+  --g: 27px;
+  display: grid;
+  gap: 4px;
+  width: fit-content;
+  padding: 12px 14px;
+  border: 3px solid var(--ink);
+  border-radius: 14px;
+  background: #f6dfa4;
+}
+
+.ma-nuesse.klein {
+  --g: 17px;
+}
+
+.ma-nussplatz .ma-nuesse {
+  align-content: start;
+  min-height: 272px;
+}
+
+.ma-nuesse p {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin: 0;
+}
+
+.ma-nuesse i {
+  flex: none;
+  width: var(--g);
+  height: var(--g);
+  border: 2px solid var(--ink);
+  border-radius: 50%;
+  background: radial-gradient(circle at 36% 34%, #c98a4b 0 22%, #8f5a2c 23%);
+}
+
+.ma-nuesse .uebrig {
+  margin-top: 6px;
+}
+
+.ma-nuesse .uebrig i {
+  background: #e8483b;
+}
+
+.ma-nuesse .uebrig span {
+  margin-left: 6px;
+  color: #a5140d;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+/* Wie oft kann man etwas herausnehmen? */
+.ma-koerbe {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px 18px;
+}
+
+.ma-korb {
+  display: grid;
+  gap: 8px;
+  justify-items: start;
+  width: 290px;
+  padding: 10px 16px 14px;
+  border: 3px solid var(--ink);
+  border-radius: 14px;
+  background: #fff6dc;
+}
+
+.ma-korb > b {
+  font-size: 1.25em;
+}
+
+.ma-korb .haufen {
+  align-content: flex-start;
+  min-height: 66px;
+}
+
+.ma-korb p {
+  font-weight: 700;
+}
+
+.inhalt .ma-korb button {
+  min-height: 44px;
+}
+
+/* Ziffern rutschen in der Stellenwerttafel */
+.ma-schiebetafel :is(th, td) {
+  width: 70px;
+}
+
+.ma-schiebetafel td {
+  height: 58px;
+  font-size: 32px;
+  font-weight: 700;
+}
+
+/* Palmenfeld mit zwei Schnitten */
+.ma-feldplatz {
+  flex: none;
+  cursor: crosshair;
+  touch-action: manipulation;
+}
+
+.ma-palmenfeld {
+  display: block;
+  width: 440px;
+  max-width: 100%;
+  height: auto;
+}
+
+.ma-palmenfeld .leicht {
+  fill: #cdeab9;
+}
+
+.ma-palmenfeld .schwer {
+  fill: #ffe0b5;
+}
+
+.ma-palmenfeld .palmen path {
+  fill: none;
+  stroke: #3d7f2b;
+  stroke-width: 9;
+  stroke-linecap: round;
+  stroke-dasharray: 0 18;
+}
+
+.ma-palmenfeld .schnitt {
+  fill: none;
+  stroke: #e8483b;
+  stroke-width: 4;
+}
+
+.ma-palmenfeld .zettel {
+  fill: #fff;
+  stroke: var(--ink);
+  stroke-width: 2;
+}
+
+.ma-palmenfeld text {
+  fill: var(--ink);
+  font-size: 17px;
+  font-weight: 700;
+  text-anchor: middle;
+}
+
+.ma-schnitte {
+  display: grid;
+  gap: 8px;
+}
+
+.ma-schnitte label {
+  display: grid;
+  gap: 2px;
+  font-weight: 600;
+}
+
+.ma-schnitte input {
+  width: 240px;
+  height: 28px;
+  margin: 0;
+  accent-color: #1b6d8c;
+}
+
+/* Große Pakete für die Boote */
+.ma-paketform label {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  font-size: 1.08em;
+  font-weight: 700;
+}
+
+.inhalt .ma-paketform input {
+  flex: none;
+  width: 130px;
+}
+
+.ma-paketliste {
+  min-width: 330px;
+}
+
+.ma-paketliste tbody {
+  height: 40px;
+}
+
+.ma-nebenan > .ma-schilder {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+/* Ein Schein und drei Münzen */
+.ma-geld {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 18px;
+}
+
+.ma-geld .schein {
+  display: grid;
+  place-items: center;
+  width: 168px;
+  height: 84px;
+  border: 3px solid var(--ink);
+  border-radius: 8px;
+  background: repeating-linear-gradient(
+    115deg,
+    #cfd8dc 0 12px,
+    #dfe6e9 12px 24px
+  );
+  font-size: 30px;
+}
+
+.ma-geld i {
+  display: grid;
+  place-items: center;
+  width: 70px;
+  height: 70px;
+  border: 3px solid var(--ink);
+  border-radius: 50%;
+  background: radial-gradient(circle, #f2cf63 0 55%, #d5dbde 57%);
+  font-size: 19px;
+  font-style: normal;
+  font-weight: 700;
+}
+
+/* Vier Vieren */
+.inhalt .ma-vierer .ma-opwahl {
+  min-width: 52px;
+  border-style: dashed;
+  border-radius: 50%;
+  background: #e3f3fa;
+}
+
+/* Drei Wege, eine Zahl */
+.inhalt .ma-wegliste {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  font-size: 1.08em;
+  list-style: none;
+}
+
+.ma-wegliste li {
+  width: fit-content;
+  margin: 0;
+  padding: 6px 14px;
+  border: 2.5px solid var(--ink);
+  border-radius: 10px;
+  background: #fff6dc;
+}
+
+/* Rote und weiße Kacheln */
+.ma-kacheln {
+  display: grid;
+  grid-template-columns: repeat(var(--n), 36px);
+  width: fit-content;
+  border: 3px solid var(--ink);
+  background: var(--ink);
+  gap: 2px;
+}
+
+.ma-kacheln i {
+  height: 36px;
+  background: #fffdf5;
+}
+
+.ma-kacheln .rot {
+  background: #ee7468;
+}
+
+.ma-kachelrechnung {
+  font-size: 1.25em;
+  font-weight: 600;
+  line-height: 1.6;
+}
+
+.ma-kachelrechnung .rot {
+  color: #b3261a;
+}
+
+/* Zerrissene Geschichte */
+.ma-geschichte {
+  display: grid;
+  gap: 8px;
+  max-width: 640px;
+}
+
+.inhalt .ma-geschichte button {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 50px;
+  padding: 6px 18px 6px 10px;
+  border: 3px solid var(--ink);
+  border-radius: 4px 14px 6px 12px;
+  background: #fffdf3;
+  color: var(--ink);
+  font-weight: 600;
+  text-align: left;
+}
+
+.inhalt .ma-geschichte button.ja {
+  background: #e3f6d8;
+}
+
+.inhalt .ma-ent .ma-geschichte button:disabled {
+  opacity: 1;
+}
+
+.ma-geschichte i {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border: 2.5px solid var(--ink);
+  border-radius: 50%;
+  background: #fff;
+  font-style: normal;
+  font-weight: 700;
+}
+
+@media (hover: hover) {
+  .inhalt :is(.ma-regler, .ma-geschichte) button:hover:not(:disabled) {
+    background: #fff6c9;
+  }
+}
+
 /* ---------- In der Spalte links, als Beispiel ---------- */
 .tippfeld .ma-punktrechnung {
   --k: min(21px, calc(226px / var(--n)));
@@ -233,6 +636,36 @@
   .ma-kreuz :is(th, td) {
     height: 46px;
   }
+
+  .ma-nebenan > :last-child {
+    gap: 9px;
+  }
+
+  .ma-nuesse {
+    --g: 24px;
+    padding: 8px 12px;
+  }
+
+  .ma-nussplatz .ma-nuesse {
+    min-height: 240px;
+  }
+
+  .ma-palmenfeld {
+    width: 380px;
+  }
+
+  .ma-kacheln {
+    grid-template-columns: repeat(var(--n), 32px);
+  }
+
+  .ma-kacheln i {
+    height: 32px;
+  }
+
+  .inhalt .ma-geschichte button {
+    min-height: 44px;
+    padding-block: 3px;
+  }
 }
 
 /* ---------- Handy ---------- */
@@ -254,5 +687,73 @@
   .inhalt .ma-kreuzform input {
     width: 60px;
     font-size: 17px;
+  }
+
+  .ma-nuesse {
+    --g: 22px;
+    padding: 8px 10px;
+  }
+
+  .ma-nuesse.klein {
+    --g: 9px;
+    gap: 2px;
+  }
+
+  .ma-nuesse.klein i {
+    border-width: 1px;
+  }
+
+  .ma-nuesse.klein p {
+    gap: 2px;
+  }
+
+  .ma-nussplatz .ma-nuesse {
+    min-height: 224px;
+  }
+
+  .ma-korb {
+    width: 100%;
+  }
+
+  .ma-korb .haufen {
+    min-height: 40px;
+  }
+
+  .ma-schiebetafel :is(th, td) {
+    width: 46px;
+  }
+
+  .ma-schiebetafel td {
+    height: 46px;
+    font-size: 25px;
+  }
+
+  .ma-feldplatz {
+    width: 100%;
+  }
+
+  .ma-paketliste {
+    min-width: 0;
+    width: 100%;
+  }
+
+  .ma-kacheln {
+    grid-template-columns: repeat(var(--n), 27px);
+  }
+
+  .ma-kacheln i {
+    height: 27px;
+  }
+
+  .ma-geld .schein {
+    width: 130px;
+    height: 66px;
+    font-size: 25px;
+  }
+
+  .ma-geld i {
+    width: 56px;
+    height: 56px;
+    font-size: 16px;
   }
 }

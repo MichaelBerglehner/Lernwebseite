@@ -46,6 +46,40 @@ PASST = """was => {
   return m;
 }"""
 
+# Schriftlich mal und geteilt, Schritt für Schritt, mit eigenem Rechenweg. falsch: im ersten offenen Schritt daneben.
+# Der erste Fehler in einem Schritt zählt noch nicht, deshalb wird dann gleich noch einmal falsch getippt.
+SCHRITTE = """(e, [a, b], art, falsch) => {
+  const ziffer = (n, i) => Math.floor(n / 10 ** i) % 10;
+  const S = {};
+  if (art == "mal") {
+    const Z = [];
+    [...String(b)].forEach(c => (+c ? Z.push(a * c) : (Z[Z.length - 1] *= 10)));
+    Z.forEach((n, i) => (S["z" + i] = Z.length == 1 ? a * b : n));
+    S.e = a * b;
+  } else {
+    let [t, k] = [0, 0];
+    for (const c of String(a)) {
+      t = t * 10 + +c;
+      if (!k && t < b) continue;
+      const q = Math.floor(t / b);
+      S["q" + k] = q;
+      S["p" + k] = q * b;
+      t -= q * b;
+      S["r" + k++] = t;
+    }
+  }
+  const dran = () => [...e.querySelectorAll("input.dran:not(:disabled)")].sort((x, y) => x.dataset.p.split(",")[1] - y.dataset.p.split(",")[1]);
+  const fuelle = plus => dran().forEach(i => {
+    const [s, k] = i.dataset.p.split(",");
+    i.value = (ziffer(S[s], k) + plus) % 10;
+    i.dispatchEvent(new Event("input", { bubbles: true }));
+  });
+  if (falsch) {
+    fuelle(1);
+    if (!e.parentElement.querySelector(".ma-rueck, .ma-hinweis.falsch")) fuelle(2);
+  } else for (let n = 0; n < 60 && dran().length; n++) fuelle(0);
+}"""
+
 # Antwortet auf die Aufgabe t im Element e. falsch: eine falsche Antwort geben
 ANTWORTE = """([falsch]) => {
   const W = document.querySelector(".folie:not([hidden]) .ma-training");
@@ -94,14 +128,15 @@ ANTWORTE = """([falsch]) => {
     });
     pruefe();
   }
-  if (art == "mauer") { I.forEach((i, j) => (i.value = +i.dataset.a + (j ? 0 : d))); pruefe(); }
+  if (art == "mal" || art == "geteilt") (SCHRITTE)(e, t.z, art, falsch);
+  if (art == "mauer" || art == "kreuz") { I.forEach((i, j) => (i.value = +i.dataset.a + (j ? 0 : d))); pruefe(); }
   if (art == "klammer") {
     (falsch ? [0, 1] : t.k).forEach(k => e.querySelector(`[data-k="${k}"]`).click());
     pruefe();
   }
   if (art == "strahl") { e.griff.setze(falsch ? (t.a == t.s.bis ? t.s.von : t.s.bis) : t.a); pruefe(); }
   return (t.w || (t.links && t.z) || []).length;
-}"""
+}""".replace("SCHRITTE", SCHRITTE)
 
 
 class Hand:
@@ -151,6 +186,10 @@ class Hand:
         self.g.locator(F + ".ma-ort [data-p='e,0']").click()
         self.g.keyboard.type(str(n)[::-1])
         self.klick(".ma-ort button[type=submit]")
+
+    def schriftlich(self, z, art, falsch=False):
+        """Schriftlich mal oder geteilt in einer Werkstatt"""
+        self.g.evaluate(f"([s, z, art, falsch]) => ({SCHRITTE})(document.querySelector(s), z, art, falsch)", [F + ".ma-antwort", z, art, falsch])
 
     def weiter(self):
         self.klick(".ma-weiter")
@@ -960,6 +999,232 @@ def textknacker(h, s):
     wahl(h, "andersherum", 1)
 
 
+# ---------- Malediven ----------
+def reihen(h, s):
+    h.soll("4 bleiben übrig" in h.text(".ma-echo"), "Rest nicht gemeldet")
+    for n in (4, 3, 2, 1):
+        h.klick("[data-d='-1']")
+        h.soll(f"{n} · {24 // n} = 24" in h.text(".ma-echo"), f"{n} Reihen: {h.text('.ma-echo')}")
+    h.soll(h.g.locator(F + "[data-d='-1']").is_disabled(), "weniger als eine Reihe")
+    h.schau("eine Reihe")
+    for _ in range(4):
+        h.klick("[data-d='1']")
+    h.klick("[data-d='1']")
+    h.soll("nur gedreht" in h.text(".ma-echo"), "6 Reihen: gedrehtes Rechteck nicht erkannt")
+    h.schau("sechs Reihen")
+    h.klick("[data-d='1']")
+    h.soll(h.g.locator(F + ".ma-weiter").count() == 0, "zu früh fertig")
+    h.klick("[data-d='1']")
+    h.schau("alle gefunden")
+    h.weiter()
+    h.klick(".ma-wahl button", 1)
+    h.klick(".ma-ort button[type=submit]")
+    h.schau("Bild falsch")
+    h.klick(".ma-wahl button", 1)
+    for i in (0, 2, 3, 5):
+        h.klick(".ma-wahl button", i)
+    h.klick(".ma-ort button[type=submit]")
+    h.schau("Bild richtig")
+    h.weiter()
+    h.zahl(8)
+    h.schau("Umkehrung falsch")
+    h.zahl(17)
+
+
+def nichts(h, s):
+    h.zahl(3)
+    h.soll("Ham Ster" in h.text(".ma-echo"), "3 · 0 = 3 nicht erklärt")
+    h.schau("mal 0 falsch")
+    h.zahl(0)
+    h.schau("mal 0 richtig")
+    h.weiter()
+    nimm = lambda: h.klick(".ma-korb:last-child button")
+    nimm()
+    h.schau("Korb")
+    for _ in range(3):
+        nimm()
+    h.soll(h.g.locator(F + ".ma-korb").count() == 2, "zweiter Korb fehlt")
+    h.schau("zweiter Korb")
+    for _ in range(5):
+        h.soll(h.g.locator(F + ".ma-weiter").count() == 0, "zu früh fertig")
+        nimm()
+    h.soll("nie fertig" in h.text(".ma-sprech"), "es hört nicht auf")
+    h.schau("nie fertig")
+    h.weiter()
+    wahl(h, "Probe", 1)
+
+
+def schieben(h, s):
+    mal = lambda: h.klick("[data-d=mal]")
+    mal()
+    h.schau("470")
+    h.klick("[data-d=teil]")
+    h.soll(h.text(".ma-echo") == "" and h.g.locator(F + "[data-d=teil]").is_disabled(), "zurück auf 47 geht nicht")
+    for _ in range(3):
+        h.soll(h.g.locator(F + ".ma-weiter").count() == 0, "zu früh fertig")
+        mal()
+    h.soll("3-mal" in h.text(".ma-echo"), f"falsch gezählt: {h.text('.ma-echo')}")
+    h.schau("47 000")
+    h.weiter()
+    for falsch, richtig in ((30, 1000), (2000, 20000), (30, 3)):
+        h.zahl(falsch)
+        h.soll(h.g.locator(F + ".ma-hinweis.falsch").count() == 1, f"{falsch} zählt als richtig")
+        h.schau(f"{richtig} falsch")
+        h.zahl(richtig)
+        h.schau(f"{richtig} richtig")
+        if richtig != 3:
+            h.weiter()
+
+
+def vierfelder(h, s):
+    stelle = lambda s, n: h.g.evaluate("([s, n]) => { const r = document.querySelector(s); r.value = n; r.dispatchEvent(new Event('input')); }", [f"{F}[data-s={s}]", n])
+    leicht = lambda: h.g.locator(F + ".ma-funde .da").count()
+    h.soll(leicht() == 0, "12 · 6 soll nicht leicht sein")
+    stelle("x", 1)
+    stelle("y", 12)
+    h.schau("Schnitt am Rand")
+    stelle("x", 10)
+    stelle("y", 10)
+    h.soll(leicht() == 3 and h.g.locator(F + ".ma-weiter").count() == 0, f"{leicht()} leichte Felder bei 10 und 10")
+    h.schau("drei leichte Felder")
+    r = h.g.locator(F + ".ma-palmenfeld").bounding_box()
+    h.g.mouse.click(r["x"] + r["width"] * 20.2 / 24, r["y"] + r["height"] * 9.9 / 13)
+    h.soll(leicht() == 4, "Schnitt bei 20 und 10 geht nicht")
+    h.schau("vier leichte Felder")
+    h.weiter()
+    h.zahl(200, 40, 60, 7, 307)
+    h.schau("Malkreuz falsch")
+    h.zahl(200, 40, 60, 12, 312)
+    h.schau("Malkreuz richtig")
+    h.weiter()
+    wahl(h, "Zeile", 1)
+
+
+def pakete(h, s):
+    h.klick(".ma-ort button[type=submit]")
+    h.soll("Schreib eine Zahl" in h.text(".ma-echo"), "leeres Feld nicht gemeldet")
+    h.zahl(400)
+    h.soll("4800" in h.text(".ma-echo"), "zu viele Nüsse nicht gemeldet")
+    h.schau("zu viele")
+    for n, rest in ((100, "2520"), (100, "1320"), (50, "720"), (50, "120")):
+        h.zahl(n)
+        h.soll(h.text(".ma-schild b") == rest, f"nach {n}: {h.text('.ma-schild b')} übrig")
+    h.schau("fast leer")
+    h.soll(h.g.locator(F + ".ma-weiter").count() == 0, "zu früh fertig")
+    h.zahl(10)
+    h.soll("in 5 Schritten" in h.text(".ma-echo"), "Schritte falsch gezählt")
+    h.schau("alles verteilt")
+    h.weiter()
+    wahl(h, "die 3", 1)
+    h.weiter()
+    wahl(h, "ein Hunderter", 1)
+
+
+def schein(h, s):
+    h.zahl(16)
+    h.schau("Geld falsch")
+    h.zahl(11)
+    h.schau("Geld richtig")
+    h.weiter()
+    wahl(h, "Fehler", 1)
+    h.weiter()
+    wahl(h, "jedes Kind", 0, 1)
+    h.weiter()
+    wahl(h, "eine Flasche", 1, 0)
+
+
+def vierer(h, s):
+    ops = lambda: h.g.locator(F + "[data-o]").all_inner_texts()
+
+    def setze(soll, klammer=None):
+        for i, c in enumerate(soll):
+            while ops()[i] != c:
+                h.klick(f"[data-o='{i}']")
+        for k in klammer or ():
+            h.klick(f"[data-k='{k}']")
+        n = h.text(".ma-vierer > b:last-child")
+        if klammer:
+            h.klick("[data-k='0']")  # Klammer wieder weg
+        return n
+
+    h.soll(setze("+++") == "16", "4 + 4 + 4 + 4")
+    h.soll(setze("::+") == "…", "4 : 4 : 4 + 4 geht nicht auf")
+    h.schau("geht nicht auf")
+    for o, k, n in (("−+−", None, "0"), (":·:", None, "1"), (":+:", None, "2"), ("++:", (0, 2), "3")):
+        h.soll(setze(o, k) == n, f"{o} {k}: nicht {n}")
+    h.soll(h.g.locator(F + ".ma-weiter").count() == 0, "zu früh fertig")
+    h.schau("vier Zahlen")
+    h.klick("[data-k='3']")
+    h.soll("zweite Vier" in h.text(".ma-echo"), "halbe Klammer: kein Hinweis")
+    h.klick("[data-k='3']")
+    h.soll(setze("·+:", (0, 2)) == "5", "(4 · 4 + 4) : 4")
+    h.schau("fünf Zahlen")
+    for o, k, n in (("−·+", (0, 1), "4"), ("+:+", (0, 1), "6"), ("+−:", None, "7"), ("·:+", None, "8"), (":++", None, "9")):
+        h.soll(setze(o, k) == n, f"{o} {k}: nicht {n}")
+    h.soll("Alle zehn" in h.text(".ma-sprech"), "zehn Zahlen nicht gefeiert")
+    h.schau("zehn Zahlen")
+    h.weiter()
+
+
+def wege(h, s):
+    paar = lambda a, b: (h.klick(".ma-paare button", a), h.klick(".ma-paare button", b))
+    paar(0, 1)
+    h.schau("erster Weg")
+    paar(1, 0)
+    h.soll("schon" in h.text(".ma-echo"), "doppelter Weg zählt")
+    paar(2, 1)
+    h.soll(h.g.locator(F + ".ma-weiter").count() == 0, "zu früh fertig")
+    paar(0, 2)
+    h.soll(h.text(".ma-wegliste").count("1700") == 3, "nicht dreimal 1700")
+    h.schau("drei Wege")
+    h.weiter()
+    wahl(h, "bequem", 0, 2)
+    h.weiter()
+    h.zahl(8)
+    h.schau("geteilt falsch")
+    h.zahl(2)
+    h.schau("geteilt richtig")
+    h.weiter()
+    wahl(h, "versteckte 4", 0, 1)
+
+
+def kacheln(h, s):
+    for i in range(3):
+        h.soll(h.g.locator(F + ".ma-weiter").count() == 0, "zu früh fertig")
+        h.klick("[data-d='-1']")
+    h.soll("6 · 4 + 6 · 6" in h.text(".ma-kachelrechnung"), "Rechnung passt nicht zur Grenze")
+    h.schau("verschoben")
+    h.weiter()
+    wahl(h, "warum 60", 1)
+    h.weiter()
+    for falsch, richtig in ((2, 12), (130, 10)):
+        h.zahl(falsch)
+        h.schau(f"{richtig} falsch")
+        h.zahl(richtig)
+        h.schau(f"{richtig} richtig")
+        if richtig == 12:
+            h.weiter()
+
+
+def geschichte(h, s):
+    streifen_ = lambda i: h.klick(".ma-geschichte button", i)
+    for i in (2, 0, 3):
+        streifen_(i)
+        h.soll(h.g.locator(F + ".ma-hinweis.falsch").count() == 1, f"Streifen {i + 1} zählt als erster")
+    h.schau("falscher Anfang")
+    for i in (1, 3, 0):
+        streifen_(i)
+    h.soll(h.g.locator(F + ".ma-weiter").count() == 0, "zu früh fertig")
+    streifen_(2)
+    h.schau("geordnet")
+    h.weiter()
+    h.zahl(96)
+    h.schau("heile Flaschen falsch")
+    h.zahl(90)
+    h.weiter()
+    wahl(h, "Ausdruck", 0, 2)
+
+
 def ordnen(h, s):
     """Diese Art gehört zu js/lernen/stunde.js: jede Zeile antippen, dann prüfen"""
     h.schau("Anfang")
@@ -989,6 +1254,8 @@ def kette(h, s):
             h.zahl(t["tasten"][-1] if falsch else t["a"])
         elif t.get("art") == "schrift":
             h.ziffern(t["a"] + falsch)
+        elif t.get("art") in ("mal", "geteilt"):
+            h.schriftlich(t["z"], t["art"], falsch)
         elif t.get("art") == "mauer":
             W = [t["m"][int(r)][int(c)] for r, c in (o.split(",") for o in sorted(t["offen"]))]
             h.zahl(W[0] + falsch, *W[1:])
@@ -1146,6 +1413,8 @@ FALSCH = {
     "64 − 24 − 10 + 5 = 45",
     "3648 + 2977 = 6624",
     "3648 + 2977 = 5626",
+    "1 = 2",
+    "6 + 4 · 10 − 3 = 97",
 }
 
 
@@ -1169,6 +1438,9 @@ def rechnungen(h, K):
         t = re.sub(r"<br>", " ", re.sub(r"\[\[([^|\]]*)\|.*?\]\]", r"\1", t))
         t = re.sub(r"<[^>]*>|\{[bgp]:|\}", "", t).replace("&lt;", "<")
         t = re.sub(r"(?<=\d)\u00a0(?=\d{3})", "\u202f", t)
+        for a, d, q, r in re.findall(r"(\d+) : (\d+) = (\d+) Rest (\d+)", t):
+            h.soll(divmod(int(a), int(d)) == (int(q), int(r)), f"{a} : {d} = {q} Rest {r} stimmt nicht")
+        t = re.sub(r"\d+ : \d+ = \d+ Rest \d+", "", t)
         for m in kette_.findall(t):
             klar = m.replace("\u202f", "").replace("−", "-").replace("·", "*").replace(":", "/").replace("[", "(").replace("]", ")")
             W = {eval(x) for x in klar.split(" = ")}
